@@ -679,13 +679,13 @@
       setText("adminPostCount", num(list.length) + "টি পোস্ট দেখাচ্ছে");
       if (!box) return;
       box.innerHTML = list.slice(0, 50).map(function (x) {
-        return '<div class="admin-post-row"><div class="admin-post-info">' +
+        return '<div class="admin-post-row" data-admin-row="' + esc(x.slug) + '"><div class="admin-post-info">' +
           '<a href="posts/' + esc(x.slug) + '">' + esc(x.title) + "</a>" +
           "<small>" + esc(x.category || "") + (x.district ? " · " + esc(x.district) : "") +
           (x.date ? " · " + esc(x.date) : "") + "</small></div>" +
           '<span class="admin-post-btns">' +
-          '<a class="btn btn-outline admin-mini" href="admin/#/collections/posts/entries/' + esc(x.slug) + '">✏️ এডিট</a>' +
-          '<a class="btn btn-danger admin-mini" target="_blank" rel="noopener" href="https://github.com/Habib2k30/vromon-ar-golpo/delete/main/content/posts/' + esc(x.slug) + '.md">🗑️ মুছুন</a>' +
+          '<button type="button" class="btn btn-outline admin-mini" data-edit-slug="' + esc(x.slug) + '">✏️ এডিট</button>' +
+          '<button type="button" class="btn btn-danger admin-mini" data-del-slug="' + esc(x.slug) + '" data-del-title="' + esc(x.title) + '">🗑️ মুছুন</button>' +
           "</span></div>";
       }).join("") || '<p class="profile-empty">কোনো পোস্ট পাওয়া যায়নি।</p>';
     }

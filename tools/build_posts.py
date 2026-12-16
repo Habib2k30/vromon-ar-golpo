@@ -341,7 +341,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bh"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bh">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bl"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bl">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -1021,11 +1021,55 @@ def profile_page():
 <div class="stat-box"><strong id="adminCountryCount">…</strong><span>দেশ (আনুমানিক)</span></div>
 </div>
 <div class="profile-actions admin-actions">
-<a class="btn btn-primary" href="admin/">✍️ নতুন পোস্ট করুন</a>
-<a class="btn btn-outline" href="admin/">📚 সব পোস্ট (অ্যাডমিন)</a>
+<button type="button" class="btn btn-primary" id="adminNewPostBtn">✍️ নতুন পোস্ট করুন</button>
+<button type="button" class="btn btn-outline" id="adminAllPostsBtn">📚 সব পোস্ট (অ্যাডমিন)</button>
 <a class="btn btn-outline" href="submit">📩 পাঠানো তথ্য দেখুন</a>
 </div>
 <p class="admin-note">পাঠানো তথ্য (আমাদেরকে পাঠান ফর্ম) ফেসবুক গ্রুপ/ইমেইলে আসে — ওয়েবসাইটে সরাসরি সেভ হয় না। যাচাই করে অ্যাডমিন থেকে পোস্ট করুন।</p>
+<div id="postEditor" class="post-editor" hidden>
+<h4 class="admin-sub" id="peHeading">✍️ নতুন পোস্ট লিখুন</h4>
+<details id="peTokenBox" class="pe-token-box">
+<summary>🔑 প্রথমবার: GitHub টোকেন বসান (একবারই লাগবে)</summary>
+<ol class="pe-steps">
+<li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">এই লিংকে ক্লিক করে GitHub-এ টোকেন বানানোর পেজ খুলুন</a> (আপনার GitHub অ্যাকাউন্টে লগইন থাকতে হবে)।</li>
+<li>Token name-এ লিখুন: <b>vromon-ar-golpo post</b> · Expiration: যতদিন চান (যেমন 1 year)।</li>
+<li>Repository access-এ <b>Only select repositories</b> বেছে শুধু <b>Habib2k30/vromon-ar-golpo</b> সিলেক্ট করুন।</li>
+<li>Permissions → Repository permissions → <b>Contents</b>-এ <b>Read and write</b> দিন। আর কিছু লাগবে না।</li>
+<li>Generate token চেপে টোকেনটা কপি করে নিচে বসিয়ে সেভ করুন।</li>
+</ol>
+<p class="admin-note">🔒 টোকেন শুধু এই ব্রাউজারেই সেভ থাকে, GitHub ছাড়া আর কোথাও পাঠানো হয় না। কারো সঙ্গে শেয়ার করবেন না। টোকেন দিয়ে শুধু এই ওয়েবসাইটের repo-তেই পোস্ট বসানো/মুছা যাবে।</p>
+<label class="pe-field">GitHub টোকেন<input id="peToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+<div class="profile-actions">
+<button type="button" class="btn btn-primary" id="peTokenSave">টোকেন সেভ করুন</button>
+<button type="button" class="btn btn-outline" id="peTokenRemove">টোকেন মুছুন</button>
+</div>
+<p class="admin-note" id="peTokenState"></p>
+</details>
+<form id="postEditorForm" class="pe-form" novalidate>
+<label class="pe-field">শিরোনাম *<input id="peTitle" type="text" maxlength="200" placeholder="যেমন: কুয়াকাটা ভ্রমণ গাইড"></label>
+<label class="pe-field">ইংরেজি ঠিকানা (slug) *<input id="peSlug" type="text" maxlength="80" placeholder="যেমন: kuakata-new-guide" autocomplete="off"><small>পোস্টের লিংক হবে posts/এই-ঠিকানা — শুধু ছোট ইংরেজি অক্ষর, সংখ্যা আর -</small></label>
+<div class="pe-grid">
+<label class="pe-field">ক্যাটাগরি<select id="peCategory"><option>জেলা গাইড</option><option>দর্শনীয় স্থান</option><option>হোটেল ও রিসোর্ট</option><option>বিশ্বভ্রমণ</option><option>ট্রেনের তথ্য</option><option>ট্রিপ প্ল্যানার</option><option selected>ভ্রমণ টিপস</option><option>ঘোষণা</option></select></label>
+<label class="pe-field">জেলা (ঐচ্ছিক)<select id="peDistrict"><option value="">জেলা বাছুন…</option>{district_options}</select></label>
+<label class="pe-field">তারিখ<input id="peDate" type="date"></label>
+</div>
+<label class="pe-field">সংক্ষিপ্ত বর্ণনা (SEO)<textarea id="peDesc" rows="2" maxlength="300" placeholder="Google-এ দেখানোর জন্য ১–২ লাইন…"></textarea></label>
+<label class="pe-field">কভার ছবির লিংক (URL)<input id="peCover" type="url" placeholder="https://… (নিজের বা কপিরাইটমুক্ত ছবি)"></label>
+<label class="pe-field">ছবির ক্রেডিট ও লাইসেন্স<input id="peCoverCredit" type="text" placeholder="নিজের ছবি হলে: ছবি: আহসান হাবিব ইমন"></label>
+<div class="pe-checks">
+<label><input id="pePopular" type="checkbox"> ⭐ জনপ্রিয় গাইডে দেখান</label>
+<label><input id="peDraft" type="checkbox"> ড্রাফট (প্রকাশ না করে রাখুন)</label>
+</div>
+<label class="pe-field">মূল লেখা (Markdown)<textarea id="peBody" rows="16" placeholder="## শিরোনাম&#10;&#10;এখানে লেখা লিখুন… **বোল্ড**, - তালিকা, [লিংক](posts/…) চলবে।"></textarea></label>
+<div class="profile-actions">
+<button type="submit" class="btn btn-primary" id="pePublishBtn">🚀 পোস্ট প্রকাশ করুন</button>
+<button type="button" class="btn btn-outline" id="peCloseBtn">বন্ধ করুন</button>
+</div>
+<p class="admin-note pe-status" id="peStatus" role="status" aria-live="polite"></p>
+</form>
+<h4 class="admin-sub">👀 প্রিভিউ</h4>
+<div id="pePreview" class="pe-preview"></div>
+</div>
 <h4 class="admin-sub">🌍 দেশ অনুযায়ী ইউজার <small>(টাইমজোন থেকে আনুমানিক)</small></h4>
 <div id="adminCountries"><p class="profile-empty">ইউজারের তথ্য লোড হচ্ছে…</p></div>
 <h4 class="admin-sub">👥 সাম্প্রতিক ইউজার</h4>
@@ -1055,7 +1099,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/profile.js?v=20261216bi" defer></script>"""
+<script src="js/profile.js?v=20261216bl" defer></script><script src="js/post-editor.js?v=20261216bl" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(
