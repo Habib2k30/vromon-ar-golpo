@@ -444,7 +444,7 @@ ORG = {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "
                   "https://www.youtube.com/@HabibTheBangladeshiTraveler",
                   "https://www.tiktok.com/@bangladeshitravelerhabib"]}
 
-GA4_ID = "G-DL2311BN92"  # Google Analytics 4 (Vromon R Golpo)
+GA4_ID = "G-2X0JY0Y4BD"  # Google Analytics 4 (Vromon R Golpo)
 # কুকি সম্মতি: gtag.js শুধু ব্যবহারকারী ব্যানারে মেনে নিলেই লোড হয়
 # (js/cookie-consent.js)। আগে মেনে নেওয়া থাকলে সঙ্গে সঙ্গে লোড হয়।
 GA4_SNIPPET = """<!-- Google tag (gtag.js) — কুকি সম্মতির পরেই লোড হয় -->
@@ -459,10 +459,10 @@ GA4_SNIPPET = """<!-- Google tag (gtag.js) — কুকি সম্মতি�
     gtag('consent', 'update', {analytics_storage:'granted'});
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DL2311BN92';
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2X0JY0Y4BD';
     document.head.appendChild(s);
     gtag('js', new Date());
-    gtag('config', 'G-DL2311BN92');
+    gtag('config', 'G-2X0JY0Y4BD');
   };
   try {
     var __vrgConsent = JSON.parse(localStorage.getItem('vrg-cookie-consent') || 'null');
