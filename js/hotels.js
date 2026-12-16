@@ -30,7 +30,7 @@ function cardHTML(h) {
     : `<p class="hotel-price">ভাড়া ফোনে যাচাই করুন</p>`;
   const call = h.tel
     ? `<a class="btn-call" href="tel:${h.tel}">📞 ${h.phone}</a>`
-    : `<a class="btn-call" href="districts/${h.slug}.html">গাইডে দেখুন</a>`;
+    : `<a class="btn-call" href="districts/${h.slug}">গাইডে দেখুন</a>`;
   return `<article class="hotel-card">
     <div class="hotel-card-top">
       <span class="hotel-emoji">${h.type === "রিসোর্ট" ? "🌿" : "🏨"}</span>
@@ -38,11 +38,11 @@ function cardHTML(h) {
     </div>
     <div class="hotel-card-body">
       <h3>${h.name}</h3>
-      <p class="hotel-place">📍 ${h.area ? h.area + ", " : ""}<a href="districts/${h.slug}.html">${h.district}</a> (${h.division} বিভাগ)</p>
+      <p class="hotel-place">📍 ${h.area ? h.area + ", " : ""}<a href="districts/${h.slug}">${h.district}</a> (${h.division} বিভাগ)</p>
       ${note ? `<p class="hotel-note-text">${note}</p>` : ""}
       ${price}
     </div>
-    <div class="hotel-actions">${call}<a class="btn-guide" href="districts/${h.slug}.html">জেলা গাইড</a></div>
+    <div class="hotel-actions">${call}<a class="btn-guide" href="districts/${h.slug}">জেলা গাইড</a></div>
   </article>`;
 }
 

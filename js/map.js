@@ -82,11 +82,11 @@
 
   // জেলাভিত্তিক পোস্ট (posts/ ফোল্ডারের আসল পোস্ট)
   var POSTS = {
-    khulna: [{ title: "খুলনা ভ্রমণ গাইড", url: "posts/khulna-travel-guide.html" }],
-    patuakhali: [{ title: "কুয়াকাটা ভ্রমণ গাইড", url: "posts/kuakata-travel-guide.html" }],
-    jhenaidah: [{ title: "ঝিনাইদহ ভ্রমণ গাইড", url: "posts/jhenaidah-travel-guide.html" }],
-    bogura: [{ title: "বগুড়া ভ্রমণ গাইড", url: "posts/bogura-travel-guide.html" }],
-    narayanganj: [{ title: "সোনারগাঁও ভ্রমণ গাইড", url: "posts/sonargaon-travel-guide.html" }]
+    khulna: [{ title: "খুলনা ভ্রমণ গাইড", url: "posts/khulna-travel-guide" }],
+    patuakhali: [{ title: "কুয়াকাটা ভ্রমণ গাইড", url: "posts/kuakata-travel-guide" }],
+    jhenaidah: [{ title: "ঝিনাইদহ ভ্রমণ গাইড", url: "posts/jhenaidah-travel-guide" }],
+    bogura: [{ title: "বগুড়া ভ্রমণ গাইড", url: "posts/bogura-travel-guide" }],
+    narayanganj: [{ title: "সোনারগাঁও ভ্রমণ গাইড", url: "posts/sonargaon-travel-guide" }]
   };
 
   // সরলীকৃত বাংলাদেশ আউটলাইন — নিজে বসানো সীমান্ত বিন্দু (lng, lat), ঘড়ির কাঁটার দিকে
@@ -137,9 +137,9 @@
         }).join("") + '</ul>';
     }
     html += '<div class="map-panel-btns">' +
-      '<a class="btn btn-primary" href="districts/' + dist.slug + '.html">জেলা গাইড পড়ুন →</a>';
+      '<a class="btn btn-primary" href="districts/' + dist.slug + '">জেলা গাইড পড়ুন →</a>';
     if (HOTEL_SLUGS.indexOf(dist.slug) !== -1) {
-      html += '<a class="btn btn-outline" href="hotels.html?district=' + dist.slug + '">হোটেল ও রিসোর্ট</a>';
+      html += '<a class="btn btn-outline" href="hotels?district=' + dist.slug + '">হোটেল ও রিসোর্ট</a>';
     }
     html += '</div>';
     panel.innerHTML = html;

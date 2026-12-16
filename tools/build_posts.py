@@ -3,7 +3,7 @@
 # প্রতিটি পোস্ট তার ক্যাটাগরির পেজে নিজে নিজে বসে যায়।
 import html, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build_districts import ROOT, HEADER, FOOTER, md_to_html
+from build_districts import ROOT, header, footer, md_to_html
 
 CONTENT = ROOT / "content" / "posts"
 OUT = ROOT / "posts"
@@ -29,25 +29,25 @@ def parse_post(path):
     meta["body"] = text.strip()
     return meta
 
-def shell(title, desc, main_html):
-    header = HEADER.replace("../", "")
-    footer = FOOTER.replace("../", "")
-    # posts/ ফোল্ডার থেকে লিংক এক ধাপ ওপরে
-    header = header.replace('href="index.html', 'href="../index.html').replace('href="hotels.html', 'href="../hotels.html').replace('href="districts/', 'href="../districts/')
-    footer = footer.replace('href="index.html', 'href="../index.html').replace('href="hotels.html', 'href="../hotels.html').replace('href="districts/', 'href="../districts/')
+def shell(title, desc, main_html, path=""):
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(title)} | ভ্রমণ আর গল্প</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/posts/{path}">
+<meta property="og:title" content="{html.escape(title)} | ভ্রমণ আর গল্প">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="article">
+<link rel="icon" href="../images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/district.css">
 </head><body>
-{header}
+{header("../", "posts")}
 <main>{main_html}</main>
-{footer}
+{footer("../")}
 </body></html>"""
 
 def main():
@@ -66,9 +66,9 @@ def main():
                           + (f"<figcaption><span>{credit}</span></figcaption>" if credit else "") + "</figure>")
         cat_slug = CATEGORY_SLUG.get(p["category"], "travel-tips")
         main_html = f"""
-<section class="district-hero" style="background:linear-gradient(145deg,#073325,#12805c)">
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
 <div class="container">
-<p class="breadcrumb"><a href="../index.html">হোম</a> › <a href="index.html">পোস্ট</a> › <a href="category-{cat_slug}.html">{html.escape(p['category'])}</a></p>
+<p class="breadcrumb"><a href="../">হোম</a> › <a href="./">ভ্রমণ পোস্ট</a> › <a href="category-{cat_slug}">{html.escape(p['category'])}</a></p>
 <h1>{html.escape(p['title'])}</h1>
 <p class="district-hero-sub">{html.escape(p.get('description',''))}</p>
 <p class="breadcrumb" style="margin-top:12px">✍️ আহসান হাবিব ইমন{(' · ' + html.escape(p['date'])) if p.get('date') else ''}{(' · 📍 ' + html.escape(p['district'])) if p.get('district') else ''}</p>
@@ -85,7 +85,7 @@ def main():
 </div></div>
 </article></div>"""
         (OUT / f"{p['slug']}.html").write_text(
-            shell(p["title"], p.get("description", p["title"]), main_html), encoding="utf-8")
+            shell(p["title"], p.get("description", p["title"]), main_html, p["slug"]), encoding="utf-8")
 
     def cards(items):
         if not items:
@@ -94,26 +94,26 @@ def main():
 <article class="guide-card"><div class="guide-body">
 <div class="guide-meta"><span class="chip">{html.escape(p['category'])}</span>{f'<span class="chip">{html.escape(p["date"])}</span>' if p.get('date') else ''}</div>
 <h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
-<a class="guide-link" href="{p['slug']}.html">পড়ুন →</a>
+<a class="guide-link" href="{p['slug']}">পড়ুন →</a>
 </div></article>""" for p in items) + "</div>"
 
     # সব পোস্টের পেজ
     main_html = f"""
-<section class="district-hero" style="background:linear-gradient(145deg,#073325,#12805c)">
-<div class="container"><p class="breadcrumb"><a href="../index.html">হোম</a> › পোস্ট</p>
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
+<div class="container"><p class="breadcrumb"><a href="../">হোম</a> › ভ্রমণ পোস্ট</p>
 <h1>সব পোস্ট</h1><p class="district-hero-sub">ক্যাটাগরি অনুযায়ী সাজানো ভ্রমণের গল্প, গাইড আর টিপস।</p></div></section>
 <section class="section"><div class="container">{cards(posts)}</div></section>"""
-    (OUT / "index.html").write_text(shell("সব পোস্ট", "ভ্রমণ আর গল্পের সব পোস্ট", main_html), encoding="utf-8")
+    (OUT / "index.html").write_text(shell("সব পোস্ট", "ভ্রমণ আর গল্পের সব পোস্ট", main_html, ""), encoding="utf-8")
 
     # ক্যাটাগরি পেজ
     for cat, slug in CATEGORY_SLUG.items():
         items = [p for p in posts if p["category"] == cat]
         main_html = f"""
-<section class="district-hero" style="background:linear-gradient(145deg,#073325,#12805c)">
-<div class="container"><p class="breadcrumb"><a href="../index.html">হোম</a> › <a href="index.html">পোস্ট</a> › {cat}</p>
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
+<div class="container"><p class="breadcrumb"><a href="../">হোম</a> › <a href="./">ভ্রমণ পোস্ট</a> › {cat}</p>
 <h1>{cat}</h1></div></section>
 <section class="section"><div class="container">{cards(items)}</div></section>"""
-        (OUT / f"category-{slug}.html").write_text(shell(cat, f"{cat} ক্যাটাগরির পোস্ট", main_html), encoding="utf-8")
+        (OUT / f"category-{slug}.html").write_text(shell(cat, f"{cat} ক্যাটাগরির পোস্ট", main_html, f"category-{slug}"), encoding="utf-8")
 
     print(f"posts built: {len(posts)} (+ index + {len(CATEGORY_SLUG)} category pages)")
 

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ভ্রমণ বাজেট ক্যালকুলেটর | ভ্রমণ আর গল্প</title>
+<meta name="description" content="ভ্রমণের আনুমানিক বাজেট হিসাব করুন — কতজন, কতদিন, প্রতিদিনের খরচ আর যাতায়াত বসালেই মোট খরচের ধারণা।">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/calculator">
+<meta property="og:title" content="ভ্রমণ বাজেট ক্যালকুলেটর | ভ্রমণ আর গল্প">
+<meta property="og:description" content="ভ্রমণের আনুমানিক বাজেট হিসাব করুন — কতজন, কতদিন, প্রতিদিনের খরচ আর যাতায়াত বসালেই মোট খরচের ধারণা।">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/district.css">
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner">
+<span class="topbar-text">🌿 ভ্রমণ আর গল্প — ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span>
+<span class="topbar-social">
+<a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+<a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>
+<a href="https://www.tiktok.com/@bangladeshitravelerhabib" target="_blank" rel="noopener" aria-label="টিকটক"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/></svg></a>
+</span></div></div>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="./" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="images/logo.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
+<button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু"><a href="./">হোম</a><a href="districts/">জেলা গাইড</a><a href="posts/">ভ্রমণ পোস্ট</a><a href="hotels">হোটেল ও রিসোর্ট</a><a href="calculator" aria-current="page" class="active">ভ্রমণ বাজেট ক্যালকুলেটর</a><a href="about">আমার সম্পর্কে</a><a class="nav-search" href="#heroSearch" aria-label="খুঁজুন">🔍</a></nav>
+</div></header>
+<main>
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
+<div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › ভ্রমণ বাজেট ক্যালকুলেটর</p>
+<h1>🧮 ভ্রমণ বাজেট ক্যালকুলেটর</h1>
+<p class="district-hero-sub">কতজন যাচ্ছেন, কতদিন থাকবেন আর দিনে আনুমানিক কত খরচ হতে পারে — বসালেই মোট বাজেটের ধারণা পেয়ে যাবেন।</p>
+</div></section>
+<section class="section"><div class="container calc-wrap">
+<div>
+<p class="kicker">খরচের হিসাব</p>
+<h2>আগে বাজেট, তারপর ব্যাগ গোছানো</h2>
+<p>যাতায়াতের খরচ আলাদা করে যোগ করুন — বাস, ট্রেন বা লঞ্চের ভাড়া সবার মোট হিসেবে বসান। থাকা, খাওয়া আর ঘোরাঘুরির খরচ জনপ্রতি প্রতিদিনের ঘরে বসালে হিসাবটা কাছাকাছি হবে।</p>
+<p class="note">মনে রাখবেন: খরচ, রুট ও ভাড়া বদলাতে পারে। এগুলো শুধু প্রাথমিক ধারণা — ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
+<p style="margin-top:18px"><a class="btn btn-outline" href="districts/">জেলা গাইডে খরচের হিসাব দেখুন →</a></p>
+</div>
+<form class="calc-card" id="calcForm">
+<label>কতজন যাচ্ছেন?
+<input type="number" id="calcPeople" min="1" max="100" value="2" required></label>
+<label>কতদিনের ভ্রমণ?
+<input type="number" id="calcDays" min="1" max="60" value="2" required></label>
+<label>জনপ্রতি প্রতিদিনের খরচ (৳)
+<input type="number" id="calcPerDay" min="0" step="50" value="1500" required></label>
+<label>যাতায়াত খরচ — সবার মোট (৳)
+<input type="number" id="calcTransport" min="0" step="50" value="2000" required></label>
+<div class="calc-result" aria-live="polite">
+<span>আনুমানিক মোট বাজেট</span>
+<strong id="calcTotal">৳৮,০০০</strong>
+<small id="calcPerPerson">জনপ্রতি ৳৪,০০০</small>
+</div>
+</form>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container footer-grid">
+<div><p class="footer-brand">ভ্রমণ আর গল্প</p>
+<p class="footer-tagline">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</p>
+<p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p></div>
+<nav aria-label="গাইড মেনু"><h3>গাইড</h3>
+<a href="districts/">জেলা গাইড</a><a href="posts/">ভ্রমণ পোস্ট</a>
+<a href="posts/category-hotel-resort">এলাকা অনুযায়ী হোটেল পোস্ট</a><a href="./#map">মানচিত্রে জেলা খুঁজুন</a></nav>
+<nav aria-label="টুলস মেনু"><h3>টুলস</h3>
+<a href="hotels">হোটেল ও রিসোর্ট</a><a href="calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>
+<a href="about">আমার সম্পর্কে</a><a href="contact">যোগাযোগ</a>
+<a href="privacy-policy">গোপনীয়তা নীতি</a><a href="terms">শর্তাবলি</a></nav>
+<nav aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
+<a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপ — ভ্রমণ আর গল্প</a>
+<a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">ইউটিউব — Habib - The Bangladeshi Traveler</a>
+<a href="https://www.tiktok.com/@bangladeshitravelerhabib" target="_blank" rel="noopener">টিকটক — @bangladeshitravelerhabib</a></nav>
+</div><div class="container footer-bottom">
+<p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
+<p>© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
+</div></footer>
+<nav class="mobile-nav" aria-label="মোবাইল মেনু">
+<a href="./"><span>🏠</span>হোম</a><a href="districts/"><span>📍</span>জেলা</a>
+<a href="hotels"><span>🏨</span>হোটেল</a><a href="posts/"><span>✍️</span>পোস্ট</a>
+<a href="calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
+<script src="js/menu.js"></script>
+<script src="js/calculator.js"></script>
+</body>
+</html>

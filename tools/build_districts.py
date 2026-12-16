@@ -48,10 +48,10 @@ DISTRICTS = [
 ]
 
 DIV_COLOR = {
-    "ঢাকা":"linear-gradient(145deg,#0e5c43,#12805c)","চট্টগ্রাম":"linear-gradient(145deg,#0b5e7a,#1293b8)",
-    "খুলনা":"linear-gradient(145deg,#14532d,#22a06b)","রাজশাহী":"linear-gradient(145deg,#b45309,#f59e0b)",
-    "বরিশাল":"linear-gradient(145deg,#155e75,#0891b2)","সিলেট":"linear-gradient(145deg,#166534,#4ade80)",
-    "রংপুর":"linear-gradient(145deg,#7c4a12,#d97706)","ময়মনসিংহ":"linear-gradient(145deg,#365314,#65a30d)",
+    "ঢাকা":"linear-gradient(145deg,#1a1a1a,#7c2d12)","চট্টগ্রাম":"linear-gradient(145deg,#262626,#c2410c)",
+    "খুলনা":"linear-gradient(145deg,#171717,#9a3412)","রাজশাহী":"linear-gradient(145deg,#1c1917,#b45309)",
+    "বরিশাল":"linear-gradient(145deg,#1a1a1a,#83350a)","সিলেট":"linear-gradient(145deg,#262626,#d97706)",
+    "রংপুর":"linear-gradient(145deg,#171717,#a16207)","ময়মনসিংহ":"linear-gradient(145deg,#1c1c1c,#ea580c)",
 }
 
 # ড্রাফট নেই এমন জেলার সংক্ষিপ্ত পরিচিতি (পূর্ণাঙ্গ গাইড ব্লগে আছে / শীঘ্রই আসছে)
@@ -86,6 +86,7 @@ def inline(text):
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'(?<!\*)\*([^*\n]+)\*(?!\*)', r'<em>\1</em>', text)
     text = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', text)
+    text = re.sub(r'\[([^\]]+)\]\(((?:\.\./|\./)?[A-Za-z0-9_\-./?=&%]+)\)', r'<a href="\2">\1</a>', text)
     text = text.replace("<strong>বাংলাদেশের সেরা ১০টি ভ্রমণ স্থান</strong>",
                         f'<a href="{TOP10}" target="_blank" rel="noopener"><strong>বাংলাদেশের সেরা ১০টি ভ্রমণ স্থান</strong></a>')
     for i, a in enumerate(anchors):
@@ -227,36 +228,57 @@ def md_to_html(lines):
         out.append(f"<p>{inline(' '.join(para))}</p>")
     return "\n".join(out), toc, cover
 
-HEADER = """<header class="site-header"><div class="container header-inner">
-<a class="brand" href="../index.html"><span class="brand-mark"><svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="22" fill="#0b3d2e"/><path d="M8 32 L18 16 L25 26 L30 19 L40 32 Z" fill="#f5b942"/><circle cx="34" cy="13" r="4" fill="#ff7a45"/></svg></span>
-<span class="brand-text"><strong>ভ্রমণ আর গল্প</strong><small>বাংলাদেশ ঘুরুন, গল্প জমান</small></span></a>
-<button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="main-nav" id="mainNav">
-<a href="../index.html#divisions">বিভাগ</a><a href="index.html">৬৪ জেলা</a>
-<a href="../index.html#popular">জনপ্রিয় গাইড</a><a href="../hotels.html">হোটেল ও রিসোর্ট</a>
-<a href="../index.html#tools">ট্রিপ প্ল্যানার</a><a href="../index.html#calculator">বাজেট ক্যালকুলেটর</a>
-<a class="nav-cta" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপ</a>
-</nav></div></header>"""
+FB="https://www.facebook.com/groups/985112460059912"
+YT="https://www.youtube.com/@HabibTheBangladeshiTraveler"
+TT="https://www.tiktok.com/@bangladeshitravelerhabib"
 
-FOOTER = """<footer class="site-footer"><div class="container footer-grid">
+def header(p="", current=""):
+    home = p if p else "./"
+    items=[("home","হোম",home),("districts","জেলা গাইড",p+"districts/"),
+           ("posts","ভ্রমণ পোস্ট",p+"posts/"),("hotels","হোটেল ও রিসোর্ট",p+"hotels"),
+           ("calculator","ভ্রমণ বাজেট ক্যালকুলেটর",p+"calculator"),("about","আমার সম্পর্কে",p+"about")]
+    nav="".join(f'<a href="{u}"{" aria-current=\"page\" class=\"active\"" if k==current else ""}>{t}</a>' for k,t,u in items)
+    return f'''<div class="topbar"><div class="container topbar-inner">
+<span class="topbar-text">🌿 ভ্রমণ আর গল্প — ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span>
+<span class="topbar-social">
+<a href="{FB}" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+<a href="{YT}" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>
+<a href="{TT}" target="_blank" rel="noopener" aria-label="টিকটক"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/></svg></a>
+</span></div></div>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
+<button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-search" href="{p}#heroSearch" aria-label="খুঁজুন">🔍</a></nav>
+</div></header>'''
+
+def footer(p=""):
+    home = p if p else "./"
+    return f'''<footer class="site-footer"><div class="container footer-grid">
 <div><p class="footer-brand">ভ্রমণ আর গল্প</p>
+<p class="footer-tagline">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</p>
 <p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p></div>
-<nav><h3>গাইড</h3><a href="../index.html#divisions">বিভাগসমূহ</a><a href="index.html">৬৪ জেলা</a><a href="../index.html#popular">জনপ্রিয় গাইড</a></nav>
-<nav><h3>টুলস</h3><a href="../index.html#tools">ট্রিপ প্ল্যানার</a><a href="../hotels.html">হোটেল ও রিসোর্ট</a><a href="../index.html#calculator">বাজেট ক্যালকুলেটর</a></nav>
-<nav><h3>যুক্ত থাকুন</h3>
-<a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপ</a>
-<a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">ইউটিউব চ্যানেল</a>
-<a href="https://www.tiktok.com/@bangladeshitravelerhabib" target="_blank" rel="noopener">টিকটক</a></nav>
+<nav aria-label="গাইড মেনু"><h3>গাইড</h3>
+<a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/">ভ্রমণ পোস্ট</a>
+<a href="{p}posts/category-hotel-resort">এলাকা অনুযায়ী হোটেল পোস্ট</a><a href="{home}#map">মানচিত্রে জেলা খুঁজুন</a></nav>
+<nav aria-label="টুলস মেনু"><h3>টুলস</h3>
+<a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>
+<a href="{p}about">আমার সম্পর্কে</a><a href="{p}contact">যোগাযোগ</a>
+<a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a></nav>
+<nav aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
+<a href="{FB}" target="_blank" rel="noopener">ফেসবুক গ্রুপ — ভ্রমণ আর গল্প</a>
+<a href="{YT}" target="_blank" rel="noopener">ইউটিউব — Habib - The Bangladeshi Traveler</a>
+<a href="{TT}" target="_blank" rel="noopener">টিকটক — @bangladeshitravelerhabib</a></nav>
 </div><div class="container footer-bottom">
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p>© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
 </div></footer>
-<nav class="mobile-nav"><a href="../index.html"><span>🏠</span>হোম</a><a href="index.html"><span>📍</span>জেলা</a>
-<a href="../hotels.html"><span>🏨</span>হোটেল</a><a href="../index.html#tools"><span>🧭</span>প্ল্যানার</a>
-<a href="../index.html#calculator"><span>🧮</span>বাজেট</a></nav>
-<script>const b=document.getElementById('menuBtn'),nv=document.getElementById('mainNav');
-b.addEventListener('click',()=>{const o=nv.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-nv.addEventListener('click',e=>{if(e.target.closest('a'))nv.classList.remove('open')});</script>"""
+<nav class="mobile-nav" aria-label="মোবাইল মেনু">
+<a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
+<a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>পোস্ট</a>
+<a href="{p}calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
+<script src="{p}js/menu.js"></script>'''
+HEADER = header("../", "districts")
+FOOTER = footer("../")
 
 def page(slug, name, division, title, desc, article, toc, cover, related):
     cover_html = ""
@@ -275,8 +297,8 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     hotel_btn = ""
     data_js = ROOT / "js" / "hotels-data.js"
     if data_js.exists() and f'"slug": "{slug}"' in data_js.read_text(encoding="utf-8"):
-        hotel_btn = f'<a class="btn btn-primary" href="../hotels.html?district={slug}">🏨 {name} জেলার হোটেল ও রিসোর্ট দেখুন</a>'
-    rel = "".join(f'<a class="district-card" href="{s}.html"><span class="pin">📍</span>'
+        hotel_btn = f'<a class="btn btn-primary" href="../hotels?district={slug}">🏨 {name} জেলার হোটেল ও রিসোর্ট দেখুন</a>'
+    rel = "".join(f'<a class="district-card" href="{s}"><span class="pin">📍</span>'
                   f'<span><strong>{n}</strong><small>{division} বিভাগ</small></span><span class="arrow">→</span></a>'
                   for s, n in related)
     return f"""<!DOCTYPE html>
@@ -284,17 +306,19 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(title)} | ভ্রমণ আর গল্প</title>
 <meta name="description" content="{html.escape(desc or title)}">
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#1a1a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}">
 <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/district.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230b3d2e'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='%23f5b942'>ভ</text></svg>">
+<link rel="icon" href="../images/logo.png">
+
 </head><body>
 {HEADER}
 <main>
 <section class="district-hero" style="background:{DIV_COLOR[division]}">
 <div class="container">
-<p class="breadcrumb"><a href="../index.html">হোম</a> › <a href="index.html">৬৪ জেলা</a> › {division} বিভাগ › {name}</p>
+<p class="breadcrumb"><a href="../">হোম</a> › <a href="./">জেলা গাইড</a> › {division} বিভাগ › {name}</p>
 <h1>{name} ভ্রমণ গাইড</h1>
 <p class="district-hero-sub">{html.escape(desc or (name + ' জেলার দর্শনীয় স্থান, যাতায়াত, থাকা-খাওয়া ও খরচের পূর্ণাঙ্গ গাইড।'))}</p>
 </div></section>
@@ -315,7 +339,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div>
 <section class="section section-alt"><div class="container">
 <div class="section-head"><div><p class="kicker">{division} বিভাগের আরও জেলা</p><h2>আশপাশের গাইড</h2></div>
-<a class="text-link" href="index.html">সব ৬৪ জেলা →</a></div>
+<a class="text-link" href="./">সব ৬৪ জেলা →</a></div>
 <div class="district-grid">{rel}</div>
 </div></section>
 </main>
@@ -361,7 +385,7 @@ def main():
     # সব জেলার তালিকার পেজ
     groups = ""
     for div, items in by_div.items():
-        cards = "".join(f'<a class="district-card" href="{s}.html"><span class="pin">📍</span>'
+        cards = "".join(f'<a class="district-card" href="{s}"><span class="pin">📍</span>'
                         f'<span><strong>{n}</strong><small>{div} বিভাগ</small></span><span class="arrow">→</span></a>'
                         for s, n in items)
         groups += (f'<section class="section" style="padding:36px 0"><div class="container">'
@@ -373,16 +397,18 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড | ভ্রমণ আর গল্প</title>
 <meta name="description" content="বাংলাদেশের ৮ বিভাগের ৬৪ জেলার ভ্রমণ গাইড — দর্শনীয় স্থান, যাতায়াত, হোটেল ও খরচের হিসাব সহজ বাংলায়।">
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#1a1a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/districts/">
+<link rel="icon" href="../images/logo.png">
 <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/district.css">
 </head><body>
 {HEADER}
 <main>
-<section class="district-hero" style="background:linear-gradient(145deg,#073325,#12805c)">
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
 <div class="container">
-<p class="breadcrumb"><a href="../index.html">হোম</a> › ৬৪ জেলা</p>
+<p class="breadcrumb"><a href="../">হোম</a> › জেলা গাইড</p>
 <h1>৬৪ জেলার ভ্রমণ গাইড</h1>
 <p class="district-hero-sub">বিভাগ অনুযায়ী জেলা বেছে নিন — প্রতিটি গাইডে দর্শনীয় স্থান, যাতায়াত, থাকা-খাওয়া আর খরচের হিসাব।</p>
 </div></section>
