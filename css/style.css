@@ -987,3 +987,12 @@ body{top:0!important}
 }
 .food-map-popup .food-place{color:#e85d04;font-weight:600;margin:.15rem 0 0;font-size:.92rem}
 .food-map-result>span:first-child{font-size:1.4rem}
+
+/* ফুটারের নিচের লিংক এক লাইনে (specificity: .site-footer nav grid-কে হারাতে) */
+.site-footer nav.footer-small-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin-top:4px;font-size:.88rem;font-weight:600;color:#7a5a40}
+.site-footer nav.footer-small-links a{padding:2px 0;color:#5c4633;text-decoration:none;white-space:nowrap}
+.site-footer nav.footer-small-links a::before{content:none}
+.site-footer nav.footer-small-links a:hover{color:#c2410c;text-decoration:underline;text-underline-offset:3px;transform:none}
+@media(max-width:560px){
+  .site-footer nav.footer-small-links{gap:2px 7px;font-size:.8rem}
+}

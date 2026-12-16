@@ -270,7 +270,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216ak"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216al"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -307,6 +307,8 @@ DISTRICT_STATION = {"মৌলভীবাজার": "শ্রীমঙ্গ�
 def train_widget(p):
     """পোস্টের একদম শেষে ট্রেন রুট বাছাই — সার্চে সরাসরি ট্রেন পেজে
     ওই রুটের ট্রেন, স্টপেজ ও যাত্রার সময় দেখায় (?from=&to=)।"""
+    if p.get("category") == "বিশ্বভ্রমণ":
+        return ""  # বিদেশের পোস্টে বাংলাদেশের ট্রেন উইজেট মানায় না
     district = re.sub(r"\s*\(.*?\)\s*$", "", p.get("district", "")).strip()
     to_station = district if district in TRAIN_STATIONS else DISTRICT_STATION.get(district, "চট্টগ্রাম")
     if to_station == "ঢাকা":
@@ -421,8 +423,14 @@ def related_posts(current, posts, limit=6):
     district = _clean_district(current.get("district", ""))
     others = [q for q in posts if q["slug"] != current["slug"]]
     if not district:
-        picks = [q for q in others if q.get("popular", "").lower() == "true"][:limit]
-        heading, sub = "আরও পড়ুন", "পাঠকদের পছন্দের জনপ্রিয় গাইডগুলো দেখে নিন।"
+        if current.get("category") == "বিশ্বভ্রমণ":
+            same_cat = [q for q in others if q["category"] == "বিশ্বভ্রমণ"]
+            pop = [q for q in others if q.get("popular", "").lower() == "true" and q not in same_cat]
+            picks = (same_cat + pop)[:limit]
+            heading, sub = "বিশ্বভ্রমণে আরও দেখুন", "অন্য দেশের গাইড আর পাঠকদের পছন্দের জনপ্রিয় পোস্টগুলো দেখে নিন।"
+        else:
+            picks = [q for q in others if q.get("popular", "").lower() == "true"][:limit]
+            heading, sub = "আরও পড়ুন", "পাঠকদের পছন্দের জনপ্রিয় গাইডগুলো দেখে নিন।"
     else:
         same = [q for q in others if _clean_district(q.get("district", "")) == district]
         def pop(q): return q.get("popular", "").lower() == "true"

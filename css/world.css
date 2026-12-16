@@ -87,3 +87,6 @@
  .combo-days-badge{margin-left:0}
  .combo-head{flex-wrap:wrap}
 }
+
+.world-post-btn{display:inline-block;margin-top:.7rem;background:#e85d04;color:#fff;font-weight:700;text-decoration:none;padding:.55rem 1rem;border-radius:999px}
+.world-post-btn:hover{background:#141414}

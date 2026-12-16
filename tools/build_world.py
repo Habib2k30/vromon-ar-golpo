@@ -161,6 +161,10 @@ COMBOS = [
 REGIONS = [("asia","এশিয়া"),("middleeast","মধ্যপ্রাচ্য"),("other","অন্যান্য")]
 VISAS = [("arrival","অন-অ্যারাইভাল"),("evisa","ই-ভিসা"),("visa","ভিসা লাগে")]
 
+# দেশের বিস্তারিত পোস্ট (content/posts/<slug>.md) — পোস্ট তৈরি হলে এখানে slug যোগ করুন,
+# কার্ডে "বিস্তারিত পোস্ট" বাটন ও পপআপে লিংক নিজে নিজে আসবে।
+POST_LINKS = {"ভারত": "india-travel-guide"}
+
 def world_posts_html(world_posts):
     if world_posts:
         cards = []
@@ -188,12 +192,15 @@ def build_world_page(world_posts=None):
     for name, eng, emoji, region, visa, badge, visa_detail, places, best, budget, flight, intro in COUNTRIES:
         region_name = dict(REGIONS)[region]
         search = html.escape(f"{name} {eng} {places} {region_name} {badge}")
+        post_slug = POST_LINKS.get(name, "")
+        post_btn = (f'<a class="world-post-btn" href="posts/{post_slug}">📖 বিস্তারিত পোস্ট পড়ুন →</a>'
+                    if post_slug else "")
         cards.append(f'''<article class="world-card" data-region="{region}" data-visa="{visa}" data-search="{search}"
  tabindex="0" role="button" aria-haspopup="dialog" aria-label="{html.escape(name)} — বিস্তারিত দেখুন"
  data-name="{html.escape(name)}" data-emoji="{emoji}" data-region-name="{region_name}"
  data-badge="{html.escape(badge)}" data-visa-detail="{html.escape(visa_detail)}"
  data-places="{html.escape(places)}" data-best="{html.escape(best)}"
- data-budget="{html.escape(budget)}" data-flight="{html.escape(flight)}" data-intro="{html.escape(intro)}">
+ data-budget="{html.escape(budget)}" data-flight="{html.escape(flight)}" data-intro="{html.escape(intro)}" data-post="{post_slug}">
 <div class="world-card-hero"><span class="world-flag" aria-hidden="true">{emoji}</span>
 <span class="world-visa-badge visa-{visa}">{html.escape(badge)}</span></div>
 <div class="world-card-body"><h2>{html.escape(name)}</h2>
@@ -202,7 +209,7 @@ def build_world_page(world_posts=None):
 <p class="world-places"><strong>বিখ্যাত জায়গা:</strong> {html.escape(places)}</p>
 <p class="world-meta"><span>🗓️ সেরা সময়: {html.escape(best)}</span>
 <span>💰 আনুমানিক বাজেট: {html.escape(budget)}</span></p>
-<span class="world-link">বিস্তারিত দেখুন →</span></div></article>''')
+<span class="world-link">বিস্তারিত দেখুন →</span>{post_btn}</div></article>''')
     combo_cards = []
     for title, emoji, days, route, steps, budget, tips in COMBOS:
         steps_html = "".join(
@@ -266,6 +273,7 @@ def build_world_page(world_posts=None):
    <p><strong>🛂 ভিসা</strong><span id="worldModalVisa"></span></p>
   </div>
   <p class="world-modal-note">⚠️ {VISA_NOTE} {BUDGET_NOTE}</p>
+  <p id="worldModalPost" hidden><a class="world-post-btn" id="worldModalPostLink" href="#">📖 বিস্তারিত পোস্ট পড়ুন →</a></p>
  </div>
 </div>
 <script>
@@ -310,12 +318,15 @@ function openModal(c){{
  document.getElementById('worldModalFlight').textContent=c.dataset.flight;
  document.getElementById('worldModalBudget').textContent=c.dataset.budget+' — আনুমানিক, যাচাই করুন';
  document.getElementById('worldModalVisa').textContent=c.dataset.visaDetail;
+ var mp=document.getElementById('worldModalPost');
+ if(c.dataset.post){{document.getElementById('worldModalPostLink').href='posts/'+c.dataset.post;mp.hidden=false;}}
+ else{{mp.hidden=true;}}
  modal.hidden=false; document.body.style.overflow='hidden';
  document.getElementById('worldModalClose').focus();
 }}
 function closeModal(){{modal.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}}
 cards.forEach(function(c){{
- c.addEventListener('click',function(){{openModal(c);}});
+ c.addEventListener('click',function(e){{if(e.target.closest('a'))return;openModal(c);}});
  c.addEventListener('keydown',function(e){{if(e.key==='Enter'||e.key===' '){{e.preventDefault();openModal(c);}}}});
 }});
 document.getElementById('worldModalClose').addEventListener('click',closeModal);
@@ -346,7 +357,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216ak"><link rel="stylesheet" href="css/world.min.css?v=20261216ai">
+<link rel="stylesheet" href="css/style.min.css?v=20261216al"><link rel="stylesheet" href="css/world.min.css?v=20261216am">
 </head><body>
 {header("", "world")}
 <main>{main_html}</main>

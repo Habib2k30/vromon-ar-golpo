@@ -573,10 +573,10 @@ def footer(p=""):
 <a class="social-btn btn-tt" href="{TT}" target="_blank" rel="noopener"><span class="social-ico ico-tt" aria-hidden="true">♪</span><span class="social-text"><strong>টিকটক —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
 <a class="social-btn btn-play" href="{PLAY}" target="_blank" rel="noopener"><span class="social-ico ico-play" aria-hidden="true">▶</span><span class="social-text"><strong>গুগল প্লে স্টোর —</strong><small>Imaginex Creations</small></span><span class="social-arrow" aria-hidden="true">→</span></a></nav>
 </div><div class="container footer-bottom">
-<nav class="footer-small-links" aria-label="অন্যান্য লিংক"><a href="{p}privacy-policy">গোপনীয়তা নীতি</a><span aria-hidden="true">·</span><a href="{p}terms">শর্তাবলি</a><span aria-hidden="true">·</span><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><span aria-hidden="true">·</span><a href="{p}about">আমার সম্পর্কে</a></nav>
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p class="footer-copy">© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
 <p class="footer-powered">ভ্রমণ আর গল্প — Powered by <a href="{PLAY}" target="_blank" rel="noopener">Imaginex Creations</a></p>
+<nav class="footer-small-links" aria-label="অন্যান্য লিংক"><a href="{p}privacy-policy">গোপনীয়তা নীতি</a><span aria-hidden="true">·</span><a href="{p}terms">শর্তাবলি</a><span aria-hidden="true">·</span><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><span aria-hidden="true">·</span><a href="{p}about">আমার সম্পর্কে</a></nav>
 </div></footer>
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
@@ -620,7 +620,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216ak"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216al"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -719,7 +719,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216ak"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216al"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 </head><body>
 {HEADER}
 <main>
