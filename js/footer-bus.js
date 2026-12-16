@@ -50,39 +50,53 @@
   // বাসের চলাচল — JS requestAnimationFrame দিয়ে (CSS animation নয়),
   // তাই prefers-reduced-motion বা global animation:none থাকলেও বাস চলবে
   // (ব্যবহারকারী স্পষ্টভাবে চলমান বাস চেয়েছেন)।
-  // চক্র ৪০ সেকেন্ড: প্রতিটি স্ট্যান্ডে ২ সেকেন্ড থামে, মাঝে ধীরে চলে।
-  var buses = document.querySelectorAll(".route-bus");
-  if (buses.length) {
+  // চক্র ৭২ সেকেন্ড: প্রতিটি স্টেশনে ১০ সেকেন্ড থামে (থামা স্টেশন
+  // পপ-আপ হয়), স্টেশন থেকে স্টেশনে যেতে ১০ সেকেন্ড, শেষে ফেড।
+  var strips = [];
+  document.querySelectorAll(".footer-route").forEach(function (strip) {
+    var bus = strip.querySelector(".route-bus");
+    if (bus) strips.push({ bus: bus, stops: strip.querySelectorAll(".route-stop") });
+  });
+  if (strips.length) {
     var STOPS = [0, 33.333, 66.666, 100];
-    var CYCLE = 40000, PAUSE = 2000, LEG = 10000;
+    var PAUSE = 10000, LEG = 10000, TAIL = 2000;
+    var CYCLE = 4 * PAUSE + 3 * LEG + TAIL; // 72000
     function busState(t) {
       var x = ((t % CYCLE) + CYCLE) % CYCLE;
-      if (x < PAUSE) return { left: STOPS[0], opacity: Math.min(1, x / 600) };
-      for (var i = 0; i < 3; i++) {
-        var legStart = PAUSE + i * (LEG + PAUSE);
-        if (x < legStart + LEG) {
-          var f = (x - legStart) / LEG;
-          return { left: STOPS[i] + (STOPS[i + 1] - STOPS[i]) * f, opacity: 1 };
+      for (var i = 0; i < 4; i++) {
+        var pauseStart = i * (PAUSE + LEG);
+        if (x < pauseStart + PAUSE) {
+          // স্টেশন i-তে থামা — শুধু একদম শুরুতে হালকা ফেড-ইন
+          var op = (i === 0) ? Math.min(1, x / 600) : 1;
+          return { left: STOPS[i], opacity: op, stop: i };
         }
-        if (x < legStart + LEG + PAUSE) return { left: STOPS[i + 1], opacity: 1 };
+        if (i < 3 && x < pauseStart + PAUSE + LEG) {
+          var f = (x - pauseStart - PAUSE) / LEG;
+          return { left: STOPS[i] + (STOPS[i + 1] - STOPS[i]) * f, opacity: 1, stop: -1 };
+        }
       }
-      // শেষ স্ট্যান্ডের পর ফেড-আউট, তারপর অদৃশ্যভাবে শুরুতে ফেরা
-      var tail = x - (PAUSE + 3 * LEG + 3 * PAUSE); // 38000 থেকে
-      if (tail < 1000) return { left: STOPS[3], opacity: 1 - tail / 1000 };
-      return { left: STOPS[0], opacity: 0 };
+      // শেষ স্টেশনে ১০ সেকেন্ড থামার পর ফেড-আউট, তারপর শুরুতে ফেরা
+      var tail = x - (4 * PAUSE + 3 * LEG);
+      if (tail < 1000) return { left: STOPS[3], opacity: 1 - tail / 1000, stop: -1 };
+      return { left: STOPS[0], opacity: 0, stop: -1 };
     }
     var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
     function frame(now) {
-      var st = busState(now - t0 + 2500); // শুরুতেই চলতে দেখা যাক
-      buses.forEach(function (bus) {
-        bus.style.left = st.left.toFixed(3) + "%";
-        bus.style.opacity = st.opacity.toFixed(3);
+      // পেজ খুললেই বাস চলতে দেখা যাক — প্রথম স্টেশন ছেড়ে ১.৫ সেকেন্ড এগিয়ে থেকে শুরু
+      var st = busState(now - t0 + PAUSE + 1500);
+      strips.forEach(function (s) {
+        s.bus.style.left = st.left.toFixed(3) + "%";
+        s.bus.style.opacity = st.opacity.toFixed(3);
+        s.stops.forEach(function (el, i) {
+          el.classList.toggle("active", i === st.stop);
+        });
       });
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
     // টেস্টের জন্য
     window.__footerBusState = busState;
+    window.__footerBusTiming = { CYCLE: CYCLE, PAUSE: PAUSE, LEG: LEG };
   }
 
 })();

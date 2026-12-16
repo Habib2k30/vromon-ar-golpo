@@ -542,25 +542,30 @@ body.map-popup-open{overflow:hidden}
    রুট প্রতিদিন বদলায় (js/footer-bus.js, Asia/Dhaka তারিখ অনুযায়ী)।
    কোনো রুট-লেবেল লেখা নেই — শুধু স্ট্যান্ডের নাম। */
 .site-footer::before{display:none}
-.footer-route{padding:16px 0 24px}
-.footer-route-track{position:relative;height:88px;margin:0 36px}
-.footer-route-line{position:absolute;left:-14px;right:-14px;top:56px;height:28px;border-radius:6px;background:linear-gradient(180deg,#3a3a3a,#232323 55%,#171717);box-shadow:0 3px 10px rgba(20,12,4,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+/* রোড পুরো প্রস্থে (edge-to-edge), স্ট্রিপটা ওপরে তোলা — রোডের নিচে বেশি ফাঁকা জায়গা */
+.site-footer>.footer-route{width:100%;max-width:none;padding:6px 0 42px}
+.footer-route-track{position:relative;height:84px;margin:0 64px}
+.footer-route-line{position:absolute;left:-100vw;right:-100vw;top:48px;height:28px;border-radius:0;background:linear-gradient(180deg,#3a3a3a,#232323 55%,#171717);box-shadow:0 3px 10px rgba(20,12,4,.35),inset 0 1px 0 rgba(255,255,255,.18)}
 .footer-route-line::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:3px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#ffffff 0 22px,transparent 22px 40px);border-radius:2px;opacity:.92}
 .footer-route-line::after{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 10px,transparent 10px 20px)}
-.route-stop{position:absolute;top:0;left:var(--x);transform:translateX(-50%);width:96px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
-.route-stop-name{font-size:.82rem;font-weight:800;color:#141414;background:rgba(255,255,255,.78);border:1px solid rgba(194,65,12,.4);border-radius:999px;padding:1px 10px;white-space:nowrap;line-height:1.5}
+.route-stop{position:absolute;top:0;left:var(--x);transform:translateX(-50%);width:96px;display:flex;flex-direction:column;align-items:center;pointer-events:none;transform-origin:50% 100%;transition:transform .35s ease}
+.route-stop-name{font-size:.82rem;font-weight:800;color:#141414;background:rgba(255,255,255,.78);border:1px solid rgba(194,65,12,.4);border-radius:999px;padding:1px 10px;white-space:nowrap;line-height:1.5;transition:background .35s ease,color .35s ease,box-shadow .35s ease,border-color .35s ease}
 .route-stop-sign{font-size:19px;line-height:1.25;margin-top:3px}
-.route-stop::after{content:"";width:2px;height:14px;background:#e85d04;border-radius:2px}
-.route-bus{position:absolute;top:28px;left:0;z-index:2;font-size:34px;line-height:1;transform:translateX(-50%) scaleX(-1);filter:drop-shadow(0 3px 3px rgba(20,12,4,.3));will-change:left,opacity;pointer-events:none}
+.route-stop::after{content:"";width:2px;height:14px;background:#e85d04;border-radius:2px;transition:box-shadow .35s ease}
+/* বাস স্টেশনে থামলে সেই স্টেশন পপ-আপ হয় — বড় হয়ে ওঠে, orange glow */
+.route-stop.active{transform:translateX(-50%) translateY(-7px) scale(1.24);z-index:3}
+.route-stop.active .route-stop-name{background:linear-gradient(90deg,#f97316,#e85d04);color:#fff;border-color:#c2410c;box-shadow:0 0 0 3px rgba(249,115,22,.35),0 6px 18px rgba(232,93,4,.55)}
+.route-stop.active::after{box-shadow:0 0 8px 2px rgba(232,93,4,.8)}
+.route-bus{position:absolute;top:20px;left:0;z-index:2;font-size:34px;line-height:1;transform:translateX(-50%) scaleX(-1);filter:drop-shadow(0 3px 3px rgba(20,12,4,.3));will-change:left,opacity;pointer-events:none}
 /* বাস JS (requestAnimationFrame) দিয়ে চলে — CSS animation/reduced-motion-এর ওপর নির্ভর নয়; JS না থাকলে শুরুর স্ট্যান্ডে স্থির */
 @media(max-width:640px){
-  .footer-route{padding-bottom:20px}
-  .footer-route-track{margin:0 26px;height:82px}
+  .site-footer>.footer-route{padding:4px 0 36px}
+  .footer-route-track{margin:0 46px;height:80px}
   .route-stop{width:70px}
   .route-stop-name{font-size:.7rem;padding:0 7px}
   .route-stop-sign{font-size:16px}
-  .route-bus{font-size:28px;top:32px}
-  .footer-route-line{top:54px;height:24px;left:-8px;right:-8px}
+  .route-bus{font-size:28px;top:24px}
+  .footer-route-line{top:46px;height:24px}
 }
 /* বাসের রোড স্ট্রিপ ফুটারের একদম ওপরে — orange লাইন নেই */
 .site-footer{padding-top:0}
