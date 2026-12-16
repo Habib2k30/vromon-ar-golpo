@@ -113,6 +113,21 @@
   function apply(scroll) {
     var from = fromSel.value, to = toSel.value;
     var q = search ? search.value.trim() : "";
+    var hasQuery = !!(from || to || q);
+    // সার্চ-ফার্স্ট (ট্রেন পেজের মতো): শুরুতে শুধু হিরো + খোঁজার অংশ +
+    // জনপ্রিয় রুট + প্রম্পট; রুট/নাম বাছলেই কেবল ওই রুটের বাস ও বাকি সেকশন
+    document.querySelectorAll(".bus-extra").forEach(function (el) {
+      el.style.display = hasQuery ? "" : "none";
+    });
+    var prompt = document.getElementById("busPrompt");
+    if (prompt) prompt.style.display = hasQuery ? "none" : "";
+    if (!hasQuery) {
+      chips.forEach(function (chip) { chip.classList.remove("active"); });
+      if (count) count.textContent = "রুট বাছুন বা বাসের নাম লিখুন — শুধু ওই রুটের বাস দেখাবে।";
+      if (empty) empty.hidden = true;
+      if (suggestBox) { suggestBox.hidden = true; suggestBox.innerHTML = ""; }
+      return;
+    }
     var shown = 0;
     cards.forEach(function (card, i) {
       var cf = card.getAttribute("data-from"), ct = card.getAttribute("data-to");
@@ -179,8 +194,8 @@
     }
     else if (suggestBox) { suggestBox.hidden = true; suggestBox.innerHTML = ""; }
     if (scroll) {
-      var grid = document.getElementById("busGrid");
-      if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+      var filters = document.getElementById("busFilters");
+      if (filters) filters.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
   fromSel.addEventListener("change", function () { apply(false); });

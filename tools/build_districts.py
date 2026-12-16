@@ -503,11 +503,12 @@ def breadcrumb_ld(items):
 
 def header(p="", current=""):
     home = p if p else "./"
+    # ট্রেনের তথ্য + বাস খুঁজুন মূল মেনুতে নয় — শুধু ⋮ (তিন ডট) মেনুতে
     items=[("home","হোম",home),("posts","ভ্রমণ পোস্ট",p+"posts/"),
-           ("hotels","হোটেল",p+"hotels"),("train","ট্রেনের তথ্য",p+"train"),("bus","বাস খুঁজুন",p+"bus"),
+           ("hotels","হোটেল",p+"hotels"),
            ("calculator","ক্যালকুলেটর",p+"calculator"),("profile","<span class=\"nav-profile-avatar\" aria-hidden=\"true\"><span class=\"nav-profile-ico\">👤</span></span><span class=\"nav-profile-label\">আমার প্রোফাইল</span>",p+"profile"),("about","আমাদের সম্পর্কে",p+"about")]
     def nav_item(k,t,u):
-        cls="nav-about" if k=="about" else ("nav-profile" if k=="profile" else ("nav-calc" if k=="calculator" else ("nav-bus" if k=="bus" else "")))
+        cls="nav-about" if k=="about" else ("nav-profile" if k=="profile" else ("nav-calc" if k=="calculator" else ""))
         if k==current: cls=(cls+" active").strip()
         cur=' aria-current="page"' if k==current else ""
         cls_attr=f' class="{cls}"' if cls else ""
@@ -660,7 +661,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bu"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bw"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -778,7 +779,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bu"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bw"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
 </head><body>
 {HEADER}
 <main>

@@ -422,6 +422,9 @@ def main():
 </div>
 </div></section>
 <section class="section bus-page-section"><div class="container">
+<div class="bus-sec-head bus-search-head"><span class="bus-sec-ico" aria-hidden="true">🔍</span>
+<div><h2>বাস খুঁজুন</h2>
+<p class="bus-sec-sub">কোথা থেকে কোথায় যাবেন বাছলেই শুধু ওই পথের বাস দেখাবে — অপারেটর, ভাড়া, ছাড়ার সময় ও কাউন্টার নম্বরসহ।</p></div></div>
 <div class="bus-filters" id="busFilters">
 <div class="bus-filter-head"><p class="bus-filter-title">📍 কোথা থেকে → 🏁 কোথায় যাবেন</p>
 <p class="bus-count" id="busCount" aria-live="polite"></p></div>
@@ -431,25 +434,26 @@ def main():
 <button type="button" id="busSwap" class="bus-swap" aria-label="শুরুর ও গন্তব্য জায়গা অদলবদল করুন" title="অদলবদল">⇄</button>
 <label>কোথায় যাবেন
 <select id="busTo"><option value="">সব জায়গা</option>{opts}</select></label>
-<button type="button" id="busReset" class="bus-reset">সব দেখুন</button>
+<button type="button" id="busReset" class="bus-reset">আবার খুঁজুন</button>
 </div>
 <p class="bus-chips-label">⭐ জনপ্রিয় রুট:</p>
 <div class="bus-chips" aria-label="জনপ্রিয় রুট">{chips}</div>
 <p class="bus-filter-hint">💡 জায়গা বাছলেই শুধু ওই পথের রুট দেখাবে (যাওয়া-ফেরা দুই দিকই)। সরাসরি রুট না থাকলে কাছের বড় শহর হয়ে যাওয়ার পরামর্শ আসবে।</p>
 </div>
-<p class="note bus-note">⚠️ নিচের ভাড়া ও ছাড়ার সময় <strong>আনুমানিক</strong> — Shohoz/bdtickets তালিকা, অপারেটরদের তথ্য ও BRTA ভাড়া তালিকা মিলিয়ে সাজানো। ঈদ ও ছুটির দিনে ভাড়া-সময় বদলাতে পারে। টিকিট কাটার আগে যাত্রার তারিখ দিয়ে অনলাইনে বা কাউন্টারে কল করে সর্বশেষ ভাড়া, সময় ও আসন যাচাই করে নিন।</p>
-<div class="bus-grid" id="busGrid">{cards}</div>
+<div class="bus-prompt" id="busPrompt"><span aria-hidden="true">🚌</span><p><strong>কোথায় যাবেন?</strong> ওপরে কোথা থেকে–কোথায় বাছুন, জনপ্রিয় রুটে ক্লিক করুন, অথবা বাসের নাম লিখুন — শুধু ওই রুটের বাসই দেখাবে।</p></div>
+<p class="note bus-note bus-extra">⚠️ নিচের ভাড়া ও ছাড়ার সময় <strong>আনুমানিক</strong> — Shohoz/bdtickets তালিকা, অপারেটরদের তথ্য ও BRTA ভাড়া তালিকা মিলিয়ে সাজানো। ঈদ ও ছুটির দিনে ভাড়া-সময় বদলাতে পারে। টিকিট কাটার আগে যাত্রার তারিখ দিয়ে অনলাইনে বা কাউন্টারে কল করে সর্বশেষ ভাড়া, সময় ও আসন যাচাই করে নিন।</p>
+<div class="bus-grid bus-extra" id="busGrid">{cards}</div>
 <p class="empty-note" id="busEmpty" hidden></p>
 <div class="bus-suggest-box" id="busSuggest" hidden></div>
 
-<section class="bus-block" id="counters">
+<section class="bus-block bus-extra" id="counters">
 <div class="bus-sec-head"><span class="bus-sec-ico" aria-hidden="true">📞</span>
 <div><h2>কাউন্টার ও হেল্পলাইন নম্বর</h2>
 <p class="bus-sec-sub">প্রধান বাস অপারেটরদের হেল্পলাইন ও ঢাকার কাউন্টার নম্বর — নম্বরে ট্যাপ করলেই কল হবে। নম্বর বদলাতে পারে, যাত্রার আগে যাচাই করুন। অনলাইন টিকিটের হেল্পলাইন: Shohoz <a class="notranslate" translate="no" href="tel:16374"><strong>১৬৩৭৪</strong></a>, bdtickets <a class="notranslate" translate="no" href="tel:16460"><strong>১৬৪৬০</strong></a>।</p></div></div>
 <div class="bus-dir-grid">{"".join(dir_cards)}</div>
 </section>
 
-<section class="bus-block" id="ticket-guide">
+<section class="bus-block bus-extra" id="ticket-guide">
 <div class="bus-sec-head"><span class="bus-sec-ico" aria-hidden="true">🎫</span>
 <div><h2>অনলাইনে বাসের টিকিট কাটার নিয়ম</h2>
 <p class="bus-sec-sub">Shohoz, bdtickets, অপারেটরের নিজস্ব ওয়েবসাইট/অ্যাপ বা কাউন্টার থেকে টিকিট কাটা যায়।</p></div></div>
@@ -478,21 +482,21 @@ def main():
 </ul></div>
 </div></section>
 
-<section class="bus-block" id="bus-faq">
+<section class="bus-block bus-extra" id="bus-faq">
 <div class="bus-sec-head"><span class="bus-sec-ico" aria-hidden="true">❓</span>
 <div><h2>সাধারণ প্রশ্ন</h2>
 <p class="bus-sec-sub">টিকিট, ভাড়া, কাউন্টার নম্বর ও ঈদের অগ্রিম টিকিট নিয়ে প্রশ্নের উত্তর।</p></div></div>
 <div class="faq-list">{faq_html}</div>
 </section>
 
-<div class="guide-cta">
+<div class="guide-cta bus-extra">
 <h2>আমাদের সাথে যুক্ত থাকুন</h2>
 <p>নতুন গাইড আর ভ্রমণের গল্প সবার আগে পেতে যুক্ত হোন। গন্তব্যের জেলা গাইড ও হোটেলের নম্বরও এই ওয়েবসাইটেই পাবেন — <a href="districts/">জেলা গাইড</a> ও <a href="hotels">হোটেল পোস্ট</a> দেখুন। ট্রেনে যেতে চাইলে <a href="train">ট্রেনের তথ্য</a> পেজ আছে।</p>
 <div class="community-btns">
 <a class="btn btn-fb" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপ — <u><b>ভ্রমণ আর গল্প</b></u></a>
 <a class="btn btn-yt" href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">ইউটিউব — <u><b>Habib - The Bangladeshi Traveler</b></u></a>
 </div></div>
-<p class="note bus-note">বিঃদ্রঃ বাসের রুট, ভাড়া, ছাড়ার সময় ও কাউন্টার নম্বর যেকোনো সময় বদলে যেতে পারে। এখানে দেওয়া তথ্য শুধু প্রাথমিক ধারণা — টিকিট কাটার আগে অপারেটর, কাউন্টার বা অনলাইন টিকিট সাইটে যাত্রার তারিখ দিয়ে সর্বশেষ তথ্য যাচাই করে নিন।</p>
+<p class="note bus-note bus-extra">বিঃদ্রঃ বাসের রুট, ভাড়া, ছাড়ার সময় ও কাউন্টার নম্বর যেকোনো সময় বদলে যেতে পারে। এখানে দেওয়া তথ্য শুধু প্রাথমিক ধারণা — টিকিট কাটার আগে অপারেটর, কাউন্টার বা অনলাইন টিকিট সাইটে যাত্রার তারিখ দিয়ে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 </div></section>'''
     page = f'''<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -505,12 +509,12 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bu"><link rel="stylesheet" href="css/district.min.css?v=20261216bm"><link rel="stylesheet" href="css/bus.min.css?v=20261216bu">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bw"><link rel="stylesheet" href="css/district.min.css?v=20261216bm"><link rel="stylesheet" href="css/bus.min.css?v=20261216bw">
 </head><body>
 {header("", "bus")}
 <main>{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/bus.js?v=20261216bu" defer></script>
+<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/bus.js?v=20261216bw" defer></script>
 </body></html>'''
     (ROOT / "bus.html").write_text(page, encoding="utf-8")
     print(f"bus.html built: {len(ROUTES)} routes, {len(OPERATORS)} operators")
