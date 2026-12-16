@@ -543,9 +543,9 @@ def footer(p=""):
 <a href="{p}about">আমার সম্পর্কে</a><a href="{p}contact">যোগাযোগ</a>
 <a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a></nav>
 <nav class="footer-social" aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
-<a class="social-btn" href="{FB}" target="_blank" rel="noopener"><span class="social-ico ico-fb" aria-hidden="true">f</span>ফেসবুক গ্রুপ — ভ্রমণ আর গল্প</a>
-<a class="social-btn" href="{YT}" target="_blank" rel="noopener"><span class="social-ico ico-yt" aria-hidden="true">▶</span>ইউটিউব — Habib - The Bangladeshi Traveler</a>
-<a class="social-btn" href="{TT}" target="_blank" rel="noopener"><span class="social-ico ico-tt" aria-hidden="true">♪</span>টিকটক — @bangladeshitravelerhabib</a></nav>
+<a class="social-btn btn-fb" href="{FB}" target="_blank" rel="noopener"><span class="social-ico ico-fb" aria-hidden="true">f</span><span class="social-text"><strong>ফেসবুক গ্রুপ —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
+<a class="social-btn btn-yt" href="{YT}" target="_blank" rel="noopener"><span class="social-ico ico-yt" aria-hidden="true">▶</span><span class="social-text"><strong>ইউটিউব —</strong><small>Habib - The Bangladeshi Traveler</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
+<a class="social-btn btn-tt" href="{TT}" target="_blank" rel="noopener"><span class="social-ico ico-tt" aria-hidden="true">♪</span><span class="social-text"><strong>টিকটক —</strong><small>@bangladeshitravelerhabib</small></span><span class="social-arrow" aria-hidden="true">→</span></a></nav>
 </div><div class="container footer-bottom">
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p class="footer-copy">© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
@@ -592,7 +592,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.css?v=20261216q"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216r"><link rel="stylesheet" href="../css/district.css">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -691,7 +691,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.css?v=20261216q"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216r"><link rel="stylesheet" href="../css/district.css">
 </head><body>
 {HEADER}
 <main>
