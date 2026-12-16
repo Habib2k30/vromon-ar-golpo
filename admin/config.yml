@@ -8,8 +8,8 @@ backend:
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 locale: bn
-site_url: https://vromonrgolpo.blogspot.com
-display_url: https://vromonrgolpo.blogspot.com
+site_url: https://habib2k30.github.io/vromon-ar-golpo/
+display_url: https://habib2k30.github.io/vromon-ar-golpo/
 
 collections:
   - name: posts
@@ -32,11 +32,81 @@ collections:
           - "ভ্রমণ টিপস"
           - "ঘোষণা"
         default: "ভ্রমণ টিপস"
-      - { label: "জেলা (যদি থাকে)", name: "district", widget: "string", required: false }
+      - label: "জেলা (ম্যাপ ও হোটেল পেজে বসানোর জন্য)"
+        name: "district"
+        widget: "select"
+        required: false
+        options:
+          - "ঢাকা"
+          - "গাজীপুর"
+          - "নারায়ণগঞ্জ"
+          - "টাঙ্গাইল"
+          - "কিশোরগঞ্জ"
+          - "মানিকগঞ্জ"
+          - "মুন্সীগঞ্জ"
+          - "নরসিংদী"
+          - "ফরিদপুর"
+          - "গোপালগঞ্জ"
+          - "মাদারীপুর"
+          - "রাজবাড়ী"
+          - "শরীয়তপুর"
+          - "চট্টগ্রাম"
+          - "কক্সবাজার"
+          - "বান্দরবান"
+          - "রাঙ্গামাটি"
+          - "খাগড়াছড়ি"
+          - "কুমিল্লা"
+          - "চাঁদপুর"
+          - "ব্রাহ্মণবাড়িয়া"
+          - "ফেনী"
+          - "নোয়াখালী"
+          - "লক্ষ্মীপুর"
+          - "খুলনা"
+          - "যশোর"
+          - "কুষ্টিয়া"
+          - "সাতক্ষীরা"
+          - "বাগেরহাট"
+          - "ঝিনাইদহ"
+          - "মাগুরা"
+          - "নড়াইল"
+          - "চুয়াডাঙ্গা"
+          - "মেহেরপুর"
+          - "রাজশাহী"
+          - "বগুড়া"
+          - "পাবনা"
+          - "সিরাজগঞ্জ"
+          - "নওগাঁ"
+          - "নাটোর"
+          - "চাঁপাইনবাবগঞ্জ"
+          - "জয়পুরহাট"
+          - "বরিশাল"
+          - "পটুয়াখালী"
+          - "ভোলা"
+          - "বরগুনা"
+          - "পিরোজপুর"
+          - "ঝালকাঠি"
+          - "সিলেট"
+          - "মৌলভীবাজার"
+          - "হবিগঞ্জ"
+          - "সুনামগঞ্জ"
+          - "রংপুর"
+          - "দিনাজপুর"
+          - "কুড়িগ্রাম"
+          - "গাইবান্ধা"
+          - "লালমনিরহাট"
+          - "নীলফামারী"
+          - "পঞ্চগড়"
+          - "ঠাকুরগাঁও"
+          - "ময়মনসিংহ"
+          - "জামালপুর"
+          - "নেত্রকোণা"
+          - "শেরপুর"
       - { label: "তারিখ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
       - { label: "সংক্ষিপ্ত বর্ণনা (SEO)", name: "description", widget: "text", required: false }
       - { label: "কভার ছবি", name: "cover", widget: "image", required: false }
       - { label: "ছবির ক্রেডিট ও লাইসেন্স", name: "cover_credit", widget: "string", required: false,
           hint: "নিজের ছবি হলে 'ছবি: আহসান হাবিব ইমন' লিখুন। অন্যের ছবি শুধু ফ্রি লাইসেন্সের হলে লেখক ও লাইসেন্স লিখুন — কপিরাইটযুক্ত ছবি দেবেন না।" }
+      - { label: "জনপ্রিয় গাইডে দেখান", name: "popular", widget: "boolean", default: false, required: false,
+          hint: "চালু করলে পোস্টটা জনপ্রিয় গাইড পেজেও দেখা যাবে।" }
       - { label: "ড্রাফট (প্রকাশ না করে রাখুন)", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "মূল লেখা", name: "body", widget: "markdown" }

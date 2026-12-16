@@ -232,12 +232,57 @@ FB="https://www.facebook.com/groups/985112460059912"
 YT="https://www.youtube.com/@HabibTheBangladeshiTraveler"
 TT="https://www.tiktok.com/@bangladeshitravelerhabib"
 
+SITE = "https://habib2k30.github.io/vromon-ar-golpo"
+ORG = {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "url": SITE + "/",
+       "logo": SITE + "/images/logo.png",
+       "founder": {"@type": "Person", "name": "আহসান হাবিব ইমন"},
+       "sameAs": ["https://www.facebook.com/groups/985112460059912",
+                  "https://www.youtube.com/@HabibTheBangladeshiTraveler",
+                  "https://www.tiktok.com/@bangladeshitravelerhabib"]}
+
+def seo_tags(title, desc, url, og_type="website", jsonld=None):
+    """OG + Twitter + robots + JSON-LD ট্যাগ (সব পেজে একই নিয়মে)।"""
+    import json as _json
+    full = f"{title} | ভ্রমণ আর গল্প"
+    tags = [
+        '<meta name="robots" content="index,follow">',
+        f'<meta property="og:title" content="{html.escape(full)}">',
+        f'<meta property="og:description" content="{html.escape(desc)}">',
+        f'<meta property="og:type" content="{og_type}">',
+        f'<meta property="og:url" content="{url}">',
+        '<meta property="og:site_name" content="ভ্রমণ আর গল্প">',
+        '<meta property="og:locale" content="bn_BD">',
+        f'<meta property="og:image" content="{SITE}/images/logo.png">',
+        '<meta name="twitter:card" content="summary">',
+        f'<meta name="twitter:title" content="{html.escape(full)}">',
+        f'<meta name="twitter:description" content="{html.escape(desc)}">',
+        f'<meta name="twitter:image" content="{SITE}/images/logo.png">',
+    ]
+    if jsonld:
+        tags.append('<script type="application/ld+json">'
+                    + _json.dumps(jsonld, ensure_ascii=False) + "</script>")
+    return "\n".join(tags)
+
+def breadcrumb_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1,
+                                 "name": name, "item": url}
+                                for i, (name, url) in enumerate(items)]}
+
+
 def header(p="", current=""):
     home = p if p else "./"
-    items=[("home","হোম",home),("districts","জেলা গাইড",p+"districts/"),
-           ("posts","ভ্রমণ পোস্ট",p+"posts/"),("hotels","হোটেল ও রিসোর্ট",p+"hotels"),
+    items=[("home","হোম",home),("posts","ভ্রমণ পোস্ট",p+"posts/"),
+           ("hotels","হোটেল ও রিসোর্ট",p+"hotels"),
            ("calculator","ভ্রমণ বাজেট ক্যালকুলেটর",p+"calculator"),("about","আমার সম্পর্কে",p+"about")]
-    nav="".join(f'<a href="{u}"{" aria-current=\"page\" class=\"active\"" if k==current else ""}>{t}</a>' for k,t,u in items)
+    def nav_item(k,t,u):
+        cur=' aria-current="page" class="active"' if k==current else ""
+        return f'<a href="{u}"{cur}>{t}</a>'
+    # "৬৪ জেলা" ড্রপডাউন: প্যানেল js/menu.js তৈরি করে; JS ছাড়া লিংক districts/ পেজে যায়
+    drop_cur=' aria-current="page" class="nav-drop-toggle active"' if current=="districts" else ' class="nav-drop-toggle"'
+    drop=(f'<span class="nav-item has-drop" data-district-menu>'
+          f'<a href="{p}districts/"{drop_cur} aria-haspopup="true" aria-expanded="false">৬৪ জেলা <span class="caret" aria-hidden="true">▾</span></a></span>')
+    nav=nav_item(*items[0])+drop+"".join(nav_item(*i) for i in items[1:])
     return f'''<div class="topbar"><div class="container topbar-inner">
 <span class="topbar-text">🌿 ভ্রমণ আর গল্প — ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span>
 <span class="topbar-social">
@@ -258,7 +303,7 @@ def footer(p=""):
 <p class="footer-tagline">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</p>
 <p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p></div>
 <nav aria-label="গাইড মেনু"><h3>গাইড</h3>
-<a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/">ভ্রমণ পোস্ট</a>
+<a href="{p}districts/">জেলা গাইড</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}posts/">ভ্রমণ পোস্ট</a>
 <a href="{p}posts/category-hotel-resort">এলাকা অনুযায়ী হোটেল পোস্ট</a><a href="{home}#map">মানচিত্রে জেলা খুঁজুন</a></nav>
 <nav aria-label="টুলস মেনু"><h3>টুলস</h3>
 <a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>
@@ -297,7 +342,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     hotel_btn = ""
     data_js = ROOT / "js" / "hotels-data.js"
     if data_js.exists() and f'"slug": "{slug}"' in data_js.read_text(encoding="utf-8"):
-        hotel_btn = f'<a class="btn btn-primary" href="../hotels?district={slug}">🏨 {name} জেলার হোটেল ও রিসোর্ট দেখুন</a>'
+        hotel_btn = f'<a class="btn btn-primary" href="../posts/{slug}-hotels">🏨 {name} জেলার হোটেল ও রিসোর্ট দেখুন</a>'
     rel = "".join(f'<a class="district-card" href="{s}"><span class="pin">📍</span>'
                   f'<span><strong>{n}</strong><small>{division} বিভাগ</small></span><span class="arrow">→</span></a>'
                   for s, n in related)
@@ -310,6 +355,12 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}">
+{seo_tags(title, desc or title, f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}", "article",
+  [{"@context": "https://schema.org", "@type": "TouristDestination", "name": name + " জেলা",
+    "description": desc or title, "url": f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}",
+    "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
+   breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
+                  (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
 <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/district.css">
 <link rel="icon" href="../images/logo.png">
 
@@ -401,6 +452,11 @@ def main():
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/districts/">
+{seo_tags("বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড", "বাংলাদেশের ৮ বিভাগের ৬৪ জেলার ভ্রমণ গাইড — দর্শনীয় স্থান, যাতায়াত, হোটেল ও খরচের হিসাব সহজ বাংলায়।",
+  SITE + "/districts/", "website",
+  [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড",
+    "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
+   breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
 <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/district.css">
 </head><body>

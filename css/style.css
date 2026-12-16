@@ -183,6 +183,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .card-grid{grid-template-columns:repeat(2,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
+@media(max-width:520px){.pin-label{font-size:9px}}
 @media(max-width:820px){
   .menu-btn{display:block}
   .main-nav{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:14px 5%;gap:2px;border-bottom:1px solid var(--line);display:none;box-shadow:var(--shadow)}
@@ -211,16 +212,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 /* ===== Bangladesh map ===== */
 .map-wrap{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:28px;align-items:start}
-.map-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.map-box{background:linear-gradient(160deg,#ffb703,#ff7a45);border:1px solid var(--line);border-radius:12px;padding:14px}
 #bdMap{display:block;width:100%;height:auto}
-.map-land{fill:#fff4ea;stroke:#1a1a1a;stroke-width:1.6;stroke-linejoin:round}
+.map-land{fill:#fff;stroke:#e85d04;stroke-width:1.8;stroke-linejoin:round}
 .map-pin{cursor:pointer;outline:none}
 .pin-hit{fill:transparent}
-.pin-dot{fill:var(--accent);stroke:#fff;stroke-width:1.4;transition:r .15s}
-.pin-label{font-family:"Hind Siliguri",sans-serif;font-size:13px;font-weight:700;fill:#1a1a1a;paint-order:stroke;stroke:#fff;stroke-width:3px;opacity:0;pointer-events:none;transition:opacity .15s}
+.pin-dot{fill:#e85d04;stroke:#fff;stroke-width:1.2}
+.pin-label{font-family:"Hind Siliguri",sans-serif;font-size:10.5px;font-weight:600;fill:#1a1a1a;paint-order:stroke;stroke:#fff;stroke-width:2.6px;pointer-events:none}
 .map-pin:hover .pin-dot,.map-pin:focus-visible .pin-dot{fill:#1a1a1a}
-.map-pin:hover .pin-label,.map-pin:focus-visible .pin-label,.map-pin.active .pin-label{opacity:1}
-.map-pin.active .pin-dot{fill:#1a1a1a;stroke:var(--accent);stroke-width:2.4}
+.map-pin:hover .pin-label,.map-pin:focus-visible .pin-label,.map-pin.active .pin-label{font-size:14px;font-weight:700;fill:#e85d04}
+.map-pin.active .pin-dot{fill:#ff7a45;stroke:#1a1a1a;stroke-width:2.4}
+.map-pin.active .pin-hit{fill:rgba(255,122,69,.35);stroke:#e85d04;stroke-width:1.6}
 .map-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;position:sticky;top:86px}
 .map-panel h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;font-size:1.55rem;color:#1a1a1a;margin-bottom:8px}
 .map-panel-text{color:var(--muted)}
@@ -277,3 +279,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .hero-stats{border-top:1px solid var(--line)}
 .hero-stats strong{color:var(--accent)}
 .hero-stats span{color:var(--muted)}
+
+.map-credit{font-size:.78rem;color:#fff;font-weight:600;margin-top:8px;text-align:center}
+
+/* ===== "৬৪ জেলা" ড্রপডাউন মেগা-মেনু ===== */
+.has-drop{position:relative;display:inline-flex}
+.nav-drop-toggle .caret{font-size:.75em;color:var(--accent)}
+.drop-panel{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(4px);width:240px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:70;font-weight:500}
+.drop-panel::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+.has-drop:hover .drop-panel,.has-drop:focus-within .drop-panel,.has-drop.open .drop-panel{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.has-drop.closed .drop-panel{opacity:0!important;visibility:hidden!important}
+.drop-panel a{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:8px;color:var(--ink);white-space:nowrap}
+.drop-panel a:hover,.drop-panel a:focus-visible{background:#fff4ea;color:var(--accent)}
+.drop-all{font-weight:700;color:var(--accent);border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;margin-bottom:4px}
+.drop-div{position:relative}
+.drop-arrow{color:var(--accent);font-weight:700}
+.drop-sub{position:absolute;top:-8px;left:calc(100% + 4px);width:210px;max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s;z-index:71}
+.drop-sub::before{content:"";position:absolute;top:0;bottom:0;left:-8px;width:8px}
+.drop-div:hover .drop-sub,.drop-div:focus-within .drop-sub{opacity:1;visibility:visible}
+@media(max-width:820px){
+  .has-drop{display:block}
+  .nav-drop-toggle{display:flex;justify-content:space-between;align-items:center}
+  .drop-panel{position:static;transform:none;width:auto;opacity:1;visibility:visible;display:none;box-shadow:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:2px 0 8px 14px}
+  .drop-panel::before{display:none}
+  .has-drop.open .drop-panel{display:block}
+  .has-drop:hover .drop-panel,.has-drop:focus-within .drop-panel{transform:none}
+  .drop-panel a{padding:10px 6px;border-bottom:0}
+  .drop-all{border-bottom:1px solid var(--line)}
+  .drop-sub{position:static;width:auto;max-height:none;opacity:1;visibility:visible;display:none;box-shadow:none;border:0;padding:0 0 4px 16px}
+  .drop-sub::before{display:none}
+  .drop-div.open .drop-sub{display:block}
+  .drop-div .drop-arrow{transition:transform .18s}
+  .drop-div.open .drop-arrow{transform:rotate(90deg)}
+}

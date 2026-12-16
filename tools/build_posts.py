@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # অ্যাডমিন ড্যাশবোর্ড থেকে করা পোস্ট (content/posts/*.md) থেকে HTML পেজ বানায়।
 # প্রতিটি পোস্ট তার ক্যাটাগরির পেজে নিজে নিজে বসে যায়।
-import html, pathlib, re, sys
+import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build_districts import ROOT, header, footer, md_to_html
+from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld
 
 CONTENT = ROOT / "content" / "posts"
 OUT = ROOT / "posts"
@@ -12,6 +12,11 @@ CATEGORY_SLUG = {
     "ট্রেনের তথ্য": "train", "ট্রিপ প্ল্যানার": "trip-planner",
     "ভ্রমণ টিপস": "travel-tips", "ঘোষণা": "announcement",
 }
+
+# জেলার নাম -> slug / বিভাগ (অ্যাডমিনে জেলা বাছলে ম্যাপ ও হোটেল পেজে বসানোর জন্য)
+DISTRICT_SLUG = {'ঢাকা': 'dhaka', 'গাজীপুর': 'gazipur', 'নারায়ণগঞ্জ': 'narayanganj', 'টাঙ্গাইল': 'tangail', 'কিশোরগঞ্জ': 'kishoreganj', 'মানিকগঞ্জ': 'manikganj', 'মুন্সীগঞ্জ': 'munshiganj', 'নরসিংদী': 'narsingdi', 'ফরিদপুর': 'faridpur', 'গোপালগঞ্জ': 'gopalganj', 'মাদারীপুর': 'madaripur', 'রাজবাড়ী': 'rajbari', 'শরীয়তপুর': 'shariatpur', 'চট্টগ্রাম': 'chattogram', 'কক্সবাজার': 'coxs-bazar', 'বান্দরবান': 'bandarban', 'রাঙ্গামাটি': 'rangamati', 'খাগড়াছড়ি': 'khagrachhari', 'কুমিল্লা': 'cumilla', 'চাঁদপুর': 'chandpur', 'ব্রাহ্মণবাড়িয়া': 'brahmanbaria', 'ফেনী': 'feni', 'নোয়াখালী': 'noakhali', 'লক্ষ্মীপুর': 'lakshmipur', 'খুলনা': 'khulna', 'যশোর': 'jashore', 'কুষ্টিয়া': 'kushtia', 'সাতক্ষীরা': 'satkhira', 'বাগেরহাট': 'bagerhat', 'ঝিনাইদহ': 'jhenaidah', 'মাগুরা': 'magura', 'নড়াইল': 'narail', 'চুয়াডাঙ্গা': 'chuadanga', 'মেহেরপুর': 'meherpur', 'রাজশাহী': 'rajshahi', 'বগুড়া': 'bogura', 'পাবনা': 'pabna', 'সিরাজগঞ্জ': 'sirajganj', 'নওগাঁ': 'naogaon', 'নাটোর': 'natore', 'চাঁপাইনবাবগঞ্জ': 'chapainawabganj', 'জয়পুরহাট': 'joypurhat', 'বরিশাল': 'barishal', 'পটুয়াখালী': 'patuakhali', 'ভোলা': 'bhola', 'বরগুনা': 'barguna', 'পিরোজপুর': 'pirojpur', 'ঝালকাঠি': 'jhalokathi', 'সিলেট': 'sylhet', 'মৌলভীবাজার': 'moulvibazar', 'হবিগঞ্জ': 'habiganj', 'সুনামগঞ্জ': 'sunamganj', 'রংপুর': 'rangpur', 'দিনাজপুর': 'dinajpur', 'কুড়িগ্রাম': 'kurigram', 'গাইবান্ধা': 'gaibandha', 'লালমনিরহাট': 'lalmonirhat', 'নীলফামারী': 'nilphamari', 'পঞ্চগড়': 'panchagarh', 'ঠাকুরগাঁও': 'thakurgaon', 'ময়মনসিংহ': 'mymensingh', 'জামালপুর': 'jamalpur', 'নেত্রকোণা': 'netrokona', 'শেরপুর': 'sherpur'}
+DISTRICT_DIVISION = {'ঢাকা': 'ঢাকা', 'গাজীপুর': 'ঢাকা', 'নারায়ণগঞ্জ': 'ঢাকা', 'টাঙ্গাইল': 'ঢাকা', 'কিশোরগঞ্জ': 'ঢাকা', 'মানিকগঞ্জ': 'ঢাকা', 'মুন্সীগঞ্জ': 'ঢাকা', 'নরসিংদী': 'ঢাকা', 'ফরিদপুর': 'ঢাকা', 'গোপালগঞ্জ': 'ঢাকা', 'মাদারীপুর': 'ঢাকা', 'রাজবাড়ী': 'ঢাকা', 'শরীয়তপুর': 'ঢাকা', 'চট্টগ্রাম': 'চট্টগ্রাম', 'কক্সবাজার': 'চট্টগ্রাম', 'বান্দরবান': 'চট্টগ্রাম', 'রাঙ্গামাটি': 'চট্টগ্রাম', 'খাগড়াছড়ি': 'চট্টগ্রাম', 'কুমিল্লা': 'চট্টগ্রাম', 'চাঁদপুর': 'চট্টগ্রাম', 'ব্রাহ্মণবাড়িয়া': 'চট্টগ্রাম', 'ফেনী': 'চট্টগ্রাম', 'নোয়াখালী': 'চট্টগ্রাম', 'লক্ষ্মীপুর': 'চট্টগ্রাম', 'খুলনা': 'খুলনা', 'যশোর': 'খুলনা', 'কুষ্টিয়া': 'খুলনা', 'সাতক্ষীরা': 'খুলনা', 'বাগেরহাট': 'খুলনা', 'ঝিনাইদহ': 'খুলনা', 'মাগুরা': 'খুলনা', 'নড়াইল': 'খুলনা', 'চুয়াডাঙ্গা': 'খুলনা', 'মেহেরপুর': 'খুলনা', 'রাজশাহী': 'রাজশাহী', 'বগুড়া': 'রাজশাহী', 'পাবনা': 'রাজশাহী', 'সিরাজগঞ্জ': 'রাজশাহী', 'নওগাঁ': 'রাজশাহী', 'নাটোর': 'রাজশাহী', 'চাঁপাইনবাবগঞ্জ': 'রাজশাহী', 'জয়পুরহাট': 'রাজশাহী', 'বরিশাল': 'বরিশাল', 'পটুয়াখালী': 'বরিশাল', 'ভোলা': 'বরিশাল', 'বরগুনা': 'বরিশাল', 'পিরোজপুর': 'বরিশাল', 'ঝালকাঠি': 'বরিশাল', 'সিলেট': 'সিলেট', 'মৌলভীবাজার': 'সিলেট', 'হবিগঞ্জ': 'সিলেট', 'সুনামগঞ্জ': 'সিলেট', 'রংপুর': 'রংপুর', 'দিনাজপুর': 'রংপুর', 'কুড়িগ্রাম': 'রংপুর', 'গাইবান্ধা': 'রংপুর', 'লালমনিরহাট': 'রংপুর', 'নীলফামারী': 'রংপুর', 'পঞ্চগড়': 'রংপুর', 'ঠাকুরগাঁও': 'রংপুর', 'ময়মনসিংহ': 'ময়মনসিংহ', 'জামালপুর': 'ময়মনসিংহ', 'নেত্রকোণা': 'ময়মনসিংহ', 'শেরপুর': 'ময়মনসিংহ'}
+HOTEL_CATEGORY = "হোটেল ও রিসোর্ট"
 
 def parse_post(path):
     text = path.read_text(encoding="utf-8")
@@ -29,26 +34,69 @@ def parse_post(path):
     meta["body"] = text.strip()
     return meta
 
-def shell(title, desc, main_html, path=""):
+def shell(title, desc, main_html, path="", prefix="../", current="posts", canonical=None, extra_css="", jsonld=None, og_type="article"):
+    url = canonical or f"{SITE}/posts/{path}"
+    seo = seo_tags(title, desc, url, og_type, jsonld)
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(title)} | ভ্রমণ আর গল্প</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="theme-color" content="#1a1a1a">
-<link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/posts/{path}">
-<meta property="og:title" content="{html.escape(title)} | ভ্রমণ আর গল্প">
-<meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:type" content="article">
-<link rel="icon" href="../images/logo.png">
+<link rel="canonical" href="{url}">
+{seo}
+<link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="{prefix}css/style.css"><link rel="stylesheet" href="{prefix}css/district.css">{extra_css}
 </head><body>
-{header("../", "posts")}
+{header(prefix, current)}
 <main>{main_html}</main>
-{footer("../")}
+{footer(prefix)}
 </body></html>"""
+
+def hotel_info_box(p):
+    """অ্যাডমিন থেকে করা হোটেল পোস্টেও জেলা গাইডের যাতায়াত/দর্শনীয় স্থানের লিংক বসে।"""
+    if p["category"] != HOTEL_CATEGORY or not p.get("district"):
+        return ""
+    if "কিভাবে যাবেন" in p["body"]:
+        return ""
+    slug = DISTRICT_SLUG.get(p["district"])
+    if not slug:
+        return ""
+    d = html.escape(p["district"])
+    return (f'<div class="guide-cta"><h2>কিভাবে যাবেন ও কি কি দেখবেন</h2>'
+            f'<p>{d} যাওয়ার রুট, ভাড়া, দর্শনীয় স্থান আর খরচের হিসাব জেলা গাইডে পাবেন।</p>'
+            f'<div class="community-btns"><a class="btn btn-primary" href="../districts/{slug}">{d} জেলা গাইড পড়ুন →</a>'
+            f'<a class="btn btn-outline" href="../hotels">সব এলাকার হোটেল পোস্ট</a></div></div>')
+
+def post_cards(items, prefix=""):
+    """পোস্ট কার্ডের গ্রিড; prefix: posts/ থেকে হলে "", রুট থেকে হলে "posts/" """
+    if not items:
+        return '<p class="empty-note">এই ক্যাটাগরিতে এখনো কোনো পোস্ট নেই।</p>'
+    out = []
+    for p in items:
+        div = DISTRICT_DIVISION.get(p.get("district", ""), "")
+        search = html.escape(f"{p['title']} {p.get('district','')} {div} {p['category']}")
+        chips = f'<span class="chip">{html.escape(p["category"])}</span>'
+        if p.get("district"):
+            chips += f'<span class="chip">📍 {html.escape(p["district"])}</span>'
+        if p.get("date"):
+            chips += f'<span class="chip">{html.escape(p["date"])}</span>'
+        out.append(f"""
+<article class="guide-card post-card" data-division="{html.escape(div)}" data-search="{search}"><div class="guide-body">
+<div class="guide-meta">{chips}</div>
+<h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
+<a class="guide-link" href="{prefix}{p['slug']}">পড়ুন →</a>
+</div></article>""")
+    return '<div class="card-grid">' + "".join(out) + "</div>"
+
+def hero(crumb, title, sub=""):
+    return f"""
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
+<div class="container"><p class="breadcrumb">{crumb}</p>
+<h1>{title}</h1>{f'<p class="district-hero-sub">{sub}</p>' if sub else ''}</div></section>"""
+
 
 def main():
     OUT.mkdir(exist_ok=True)
@@ -77,6 +125,7 @@ def main():
 <article class="guide-article" style="margin-inline:auto">
 {cover_html}
 {article}
+{hotel_info_box(p)}
 <div class="guide-cta"><h2>আমাদের সাথে যুক্ত থাকুন</h2>
 <p>নতুন গাইড আর ভ্রমণের গল্প সবার আগে পেতে যুক্ত হোন।</p>
 <div class="community-btns">
@@ -84,38 +133,139 @@ def main():
 <a class="btn btn-yt" href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">ইউটিউব — <u><b>Habib - The Bangladeshi Traveler</b></u></a>
 </div></div>
 </article></div>"""
+        post_ld = [{"@context": "https://schema.org", "@type": "BlogPosting",
+                    "headline": p["title"], "description": p.get("description", p["title"]),
+                    "url": f"{SITE}/posts/{p['slug']}", "inLanguage": "bn",
+                    "author": {"@type": "Person", "name": "আহসান হাবিব ইমন"},
+                    "publisher": ORG,
+                    **({"datePublished": p["date"]} if p.get("date") else {})},
+                   breadcrumb_ld([("হোম", SITE + "/"), ("ভ্রমণ পোস্ট", SITE + "/posts/"),
+                                  (p["category"], f"{SITE}/posts/category-{cat_slug}"),
+                                  (p["title"], f"{SITE}/posts/{p['slug']}")])]
         (OUT / f"{p['slug']}.html").write_text(
-            shell(p["title"], p.get("description", p["title"]), main_html, p["slug"]), encoding="utf-8")
+            shell(p["title"], p.get("description", p["title"]), main_html, p["slug"], jsonld=post_ld),
+            encoding="utf-8")
 
-    def cards(items):
-        if not items:
-            return '<p class="empty-note">এই ক্যাটাগরিতে এখনো কোনো পোস্ট নেই।</p>'
-        return '<div class="card-grid">' + "".join(f"""
-<article class="guide-card"><div class="guide-body">
-<div class="guide-meta"><span class="chip">{html.escape(p['category'])}</span>{f'<span class="chip">{html.escape(p["date"])}</span>' if p.get('date') else ''}</div>
-<h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
-<a class="guide-link" href="{p['slug']}">পড়ুন →</a>
-</div></article>""" for p in items) + "</div>"
+    travel = [p for p in posts if p["category"] != HOTEL_CATEGORY]
+    hotel_posts = [p for p in posts if p["category"] == HOTEL_CATEGORY]
+    popular = [p for p in posts if p.get("popular", "").lower() == "true"]
 
-    # সব পোস্টের পেজ
-    main_html = f"""
-<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
-<div class="container"><p class="breadcrumb"><a href="../">হোম</a> › ভ্রমণ পোস্ট</p>
-<h1>সব পোস্ট</h1><p class="district-hero-sub">ক্যাটাগরি অনুযায়ী সাজানো ভ্রমণের গল্প, গাইড আর টিপস।</p></div></section>
-<section class="section"><div class="container">{cards(posts)}</div></section>"""
-    (OUT / "index.html").write_text(shell("সব পোস্ট", "ভ্রমণ আর গল্পের সব পোস্ট", main_html, ""), encoding="utf-8")
+    # ভ্রমণ পোস্ট পেজ — হোটেল পোস্ট বাদে বাকি সব; হোটেলের আলাদা সেকশন লিংক
+    main_html = hero('<a href="../">হোম</a> › ভ্রমণ পোস্ট', "ভ্রমণ পোস্ট",
+                     "জেলা গাইড, ভ্রমণের গল্প আর টিপস — ক্যাটাগরি অনুযায়ী সাজানো।") + f"""
+<section class="section"><div class="container">{post_cards(travel)}
+<div class="hotel-post-banner" style="margin-top:28px"><div><h2>হোটেল ও রিসোর্টের পোস্ট</h2>
+<p>এলাকা অনুযায়ী হোটেলের তালিকা আলাদা পেজে সাজানো আছে।</p></div>
+<a class="btn btn-primary" href="../hotels">হোটেল পোস্ট দেখুন →</a></div>
+</div></section>"""
+    (OUT / "index.html").write_text(
+        shell("ভ্রমণ পোস্ট", "ভ্রমণ আর গল্পের ভ্রমণ পোস্ট — জেলা গাইড, গল্প আর টিপস", main_html, "",
+              og_type="website",
+              jsonld=[{"@context": "https://schema.org", "@type": "Blog", "name": "ভ্রমণ পোস্ট",
+                       "url": SITE + "/posts/", "inLanguage": "bn", "publisher": ORG},
+                      breadcrumb_ld([("হোম", SITE + "/"), ("ভ্রমণ পোস্ট", SITE + "/posts/")])]),
+        encoding="utf-8")
 
     # ক্যাটাগরি পেজ
     for cat, slug in CATEGORY_SLUG.items():
         items = [p for p in posts if p["category"] == cat]
-        main_html = f"""
-<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
-<div class="container"><p class="breadcrumb"><a href="../">হোম</a> › <a href="./">ভ্রমণ পোস্ট</a> › {cat}</p>
-<h1>{cat}</h1></div></section>
-<section class="section"><div class="container">{cards(items)}</div></section>"""
-        (OUT / f"category-{slug}.html").write_text(shell(cat, f"{cat} ক্যাটাগরির পোস্ট", main_html, f"category-{slug}"), encoding="utf-8")
+        main_html = hero(f'<a href="../">হোম</a> › <a href="./">ভ্রমণ পোস্ট</a> › {cat}', cat) + f"""
+<section class="section"><div class="container">{post_cards(items)}</div></section>"""
+        (OUT / f"category-{slug}.html").write_text(
+            shell(cat, f"{cat} ক্যাটাগরির পোস্ট — ভ্রমণ আর গল্প", main_html, f"category-{slug}",
+                  og_type="website",
+                  jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": cat,
+                           "url": f"{SITE}/posts/category-{slug}", "inLanguage": "bn", "publisher": ORG},
+                          breadcrumb_ld([("হোম", SITE + "/"), ("ভ্রমণ পোস্ট", SITE + "/posts/"),
+                                         (cat, f"{SITE}/posts/category-{slug}")])]),
+            encoding="utf-8")
 
-    print(f"posts built: {len(posts)} (+ index + {len(CATEGORY_SLUG)} category pages)")
+    # হোটেল ও রিসোর্ট পেজ — অ্যাডমিনে হোটেল ক্যাটাগরির পোস্ট করলেই এখানে কার্ড বসে
+    divisions = sorted({DISTRICT_DIVISION.get(p.get("district", ""), "") for p in hotel_posts} - {""})
+    div_options = "".join(f'<option value="{html.escape(d)}">{html.escape(d)} বিভাগ</option>' for d in divisions)
+    main_html = hero('<a href="./">হোম</a> › হোটেল ও রিসোর্ট', "🏨 হোটেল ও রিসোর্ট",
+                     "এলাকা অনুযায়ী হোটেল পোস্ট — কিভাবে যাবেন, কোথায় থাকবেন, আনুমানিক ভাড়া আর ফোন নম্বরসহ। কার্ডে ক্লিক করলেই সেই এলাকার পোস্ট খুলবে।") + f"""
+<section class="section"><div class="container">
+<div class="hotel-filters"><div class="filter-search">
+<label class="sr-only" for="hotelSearch">জেলা বা এলাকা খুঁজুন</label>
+<input id="hotelSearch" type="search" placeholder="🔍 জেলা বা এলাকার নাম লিখুন…" autocomplete="off"></div>
+<div class="filter-controls"><label>বিভাগ
+<select id="divisionSelect"><option value="">সব বিভাগ</option>{div_options}</select></label></div></div>
+<p class="hotel-count" id="hotelCount" aria-live="polite"></p>
+<div id="hotelGrid">{post_cards(hotel_posts, prefix="posts/")}</div>
+<p class="empty-note" id="hotelEmpty" hidden>এই নামে কোনো হোটেল পোস্ট পাওয়া যায়নি। অন্য জেলার নাম দিয়ে খুঁজুন।</p>
+<div class="hotel-note"><h2>বুকিংয়ের আগে মনে রাখুন</h2><ul>
+<li>ভাড়াগুলো আনুমানিক — মৌসুম, সাপ্তাহিক ছুটি ও রুমের ধরন অনুযায়ী বদলাতে পারে। বুকিংয়ের আগে ফোনে ভাড়া ও সুবিধা যাচাই করে নিন।</li>
+<li>অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিশ্চিত হোন। ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাতে সতর্ক থাকুন।</li>
+<li>শীতের মৌসুম ও লম্বা ছুটিতে জনপ্রিয় জায়গার হোটেল আগেই ভরে যায় — আগেভাগে বুকিং করুন।</li></ul></div>
+<div class="hotel-cta"><h2>আপনার হোটেল বা রিসোর্ট তালিকায় যোগ করতে চান?</h2>
+<p>হোটেলের নাম, জেলা, এলাকা, ভাড়া আর ফোন নম্বর আমাদের ফেসবুক গ্রুপে পাঠান — যাচাই করে তালিকায় যোগ করা হবে।</p>
+<a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
+</div></section>
+<script src="js/hotels.js"></script>"""
+    (ROOT / "hotels.html").write_text(
+        shell("হোটেল ও রিসোর্ট — এলাকা অনুযায়ী হোটেল পোস্ট",
+              "বাংলাদেশের এলাকা অনুযায়ী হোটেল ও রিসোর্টের পোস্ট — কিভাবে যাবেন, কোথায় থাকবেন, আনুমানিক ভাড়া ও ফোন নম্বরসহ।",
+              main_html, prefix="", current="hotels",
+              canonical="https://habib2k30.github.io/vromon-ar-golpo/hotels",
+              extra_css='<link rel="stylesheet" href="css/hotels.css">', og_type="website",
+              jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
+                       "name": "হোটেল ও রিসোর্ট — এলাকা অনুযায়ী হোটেল পোস্ট",
+                       "url": SITE + "/hotels", "inLanguage": "bn", "publisher": ORG},
+                      breadcrumb_ld([("হোম", SITE + "/"), ("হোটেল ও রিসোর্ট", SITE + "/hotels")])]),
+        encoding="utf-8")
+
+    # জনপ্রিয় গাইড পেজ — হাতে বাছাই করা তালিকা + অ্যাডমিনে "জনপ্রিয়" চিহ্নিত পোস্ট
+    main_html = hero('<a href="./">হোম</a> › জনপ্রিয় গাইড', "⭐ জনপ্রিয় গাইড",
+                     "পাঠকদের সবচেয়ে পছন্দের ভ্রমণ গাইডগুলো এক জায়গায়। কার্ডে ক্লিক করলেই সেই গাইডের আলাদা পেজ খুলবে।") + f"""
+<section class="section"><div class="container">
+<div class="card-grid" id="popularGrid"></div>
+<h2 style="margin:36px 0 18px">আরও জনপ্রিয় পোস্ট</h2>
+{post_cards(popular, prefix="posts/") if popular else '<p class="empty-note">শীঘ্রই আরও জনপ্রিয় পোস্ট যোগ হবে।</p>'}
+</div></section>
+<script src="js/guides-data.js"></script>
+<script src="js/popular.js"></script>"""
+    (ROOT / "popular.html").write_text(
+        shell("জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
+              "ভ্রমণ আর গল্পের জনপ্রিয় ভ্রমণ গাইড — কক্সবাজার, শ্রীমঙ্গল, সুন্দরবন, কুয়াকাটা, বান্দরবান, সিলেটসহ পাঠকদের পছন্দের গাইড।",
+              main_html, prefix="", current="",
+              canonical="https://habib2k30.github.io/vromon-ar-golpo/popular", og_type="website",
+              jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
+                       "name": "জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
+                       "url": SITE + "/popular", "inLanguage": "bn", "publisher": ORG},
+                      breadcrumb_ld([("হোম", SITE + "/"), ("জনপ্রিয় গাইড", SITE + "/popular")])]),
+        encoding="utf-8")
+
+    # পোস্ট ইনডেক্স — ম্যাপের প্যানেল জেলা অনুযায়ী পোস্ট দেখাতে ব্যবহার করে
+    index = {}
+    for p in posts:
+        slug = DISTRICT_SLUG.get(p.get("district", ""))
+        if slug:
+            index.setdefault(slug, []).append(
+                {"title": p["title"], "url": f"posts/{p['slug']}", "category": p["category"]})
+    (ROOT / "js" / "posts-index.js").write_text(
+        "// অ্যাডমিন পোস্টের জেলা-ভিত্তিক ইনডেক্স — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না" + chr(10)
+        + "window.POSTS_INDEX = " + json.dumps(index, ensure_ascii=False) + ";" + chr(10), encoding="utf-8")
+
+    # sitemap — সব পেজ, clean URL
+    base = "https://habib2k30.github.io/vromon-ar-golpo"
+    urls = [base + "/"]
+    for f in sorted(ROOT.glob("*.html")):
+        if f.name not in ("index.html",) and not f.name.startswith("preview"):
+            urls.append(f"{base}/{f.stem}")
+    urls.append(f"{base}/districts/")
+    urls += [f"{base}/districts/{f.stem}" for f in sorted((ROOT / "districts").glob("*.html")) if f.name != "index.html"]
+    urls.append(f"{base}/posts/")
+    urls += [f"{base}/posts/{f.stem}" for f in sorted(OUT.glob("*.html")) if f.name != "index.html"]
+    import datetime
+    today = datetime.date.today().isoformat()
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls]
+    sm.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+
+    print(f"posts built: {len(posts)} (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}; + hotels.html, popular.html, posts-index, sitemap)")
 
 if __name__ == "__main__":
     main()

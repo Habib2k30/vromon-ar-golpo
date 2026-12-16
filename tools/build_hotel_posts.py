@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+# এলাকা অনুযায়ী হোটেল পোস্ট (content/posts/<slug>-hotels.md) তৈরি করে।
+# তথ্য: js/hotels-data.js (হোটেল) + districts/<slug>.html (যাতায়াত/দর্শনীয় স্থান)।
+# কোনো তথ্য বানানো হয় না — গাইডে না থাকলে শুধু গাইডের লিংক দেওয়া হয়।
+import html, json, pathlib, re
+from collections import OrderedDict
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BN = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+bn = lambda n: str(n).translate(BN)
+
+def load_hotels():
+    raw = (ROOT / "js" / "hotels-data.js").read_text(encoding="utf-8")
+    return json.loads(raw[raw.index("["):raw.rindex("]") + 1])
+
+def strip_tags(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+def guide_sections(slug):
+    """জেলা গাইড থেকে (যাতায়াত অনুচ্ছেদ, যাতায়াত অ্যাঙ্কর, দর্শনীয় স্থানের নাম, অ্যাঙ্কর)"""
+    page = ROOT / "districts" / f"{slug}.html"
+    if not page.exists():
+        return "", "", [], ""
+    t = page.read_text(encoding="utf-8")
+    toc = re.findall(r'href="#(sec-\d+)">([^<]+)</a>', t)
+    transport_anchor = sights_anchor = ""
+    for anchor, title in toc:
+        if not transport_anchor and ("কিভাবে যাবেন" in title or "যাতায়াত" in title):
+            transport_anchor = anchor
+        if not sights_anchor and "যা যা দেখবেন" in title:
+            sights_anchor = anchor
+    transport_text = ""
+    if transport_anchor:
+        m = re.search(rf'id="{transport_anchor}"[^>]*>(.*?)(?=<h2 |</article>)', t, re.S)
+        pm = re.search(r"<p>(.*?)</p>", m.group(1), re.S) if m else None
+        if pm:
+            transport_text = strip_tags(pm.group(1))
+            if len(transport_text) > 420:
+                transport_text = transport_text[:420].rsplit(" ", 1)[0] + "…"
+    sights = []
+    if sights_anchor:
+        m = re.search(rf'id="{sights_anchor}"[^>]*>(.*?)(?=<h2 |</article>)', t, re.S)
+        if m:
+            sights = [strip_tags(x) for x in re.findall(r"<h3[^>]*>(.*?)</h3>", m.group(1), re.S)][:8]
+    return transport_text, transport_anchor, sights, sights_anchor
+
+def main():
+    groups = OrderedDict()
+    for h in load_hotels():
+        groups.setdefault(h["slug"], []).append(h)
+    out = ROOT / "content" / "posts"
+    for slug, hotels in groups.items():
+        district, division = hotels[0]["district"], hotels[0]["division"]
+        transport_text, t_anchor, sights, s_anchor = guide_sections(slug)
+        guide = f"../districts/{slug}"
+        lines = [
+            "---",
+            f'title: "{district} হোটেল ও রিসোর্ট: থাকার জায়গা, ভাড়া ও ফোন নম্বর"',
+            'category: "হোটেল ও রিসোর্ট"',
+            f'district: "{district}"',
+            "date: 2026-12-16",
+            f'description: "{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের তালিকা — কিভাবে যাবেন, কোথায় থাকবেন, এলাকা, আনুমানিক ভাড়া ও ফোন নম্বরসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"',
+            "draft: false",
+            "---",
+            "",
+            f"{district} ({division} বিভাগ) ঘুরতে গেলে কিভাবে যাবেন, কোথায় থাকবেন আর কি কি দেখবেন — এই পোস্টে সব একসাথে দিলাম। ভ্রমণ আর গল্পের জেলা গাইডের পাশাপাশি এই তালিকা দেখে থাকার জায়গা ঠিক করে ফেলতে পারবেন।",
+            "",
+            "## কিভাবে যাবেন",
+            "",
+        ]
+        if transport_text:
+            lines += [transport_text, ""]
+        lines.append(f"বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [{district} জেলা গাইডের যাতায়াত অংশ]({guide}{'#' + t_anchor if t_anchor else ''}) পড়ুন।")
+        lines += ["", "## কোথায় থাকবেন", "",
+                  f"{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের তালিকা — এলাকা, আনুমানিক ভাড়া আর ফোন নম্বরসহ:", ""]
+        for i, h in enumerate(hotels, 1):
+            lines += [f"### {bn(i)}. {h['name']}", "", f"- **ধরন:** {h['type']}"]
+            if h.get("area"):
+                lines.append(f"- **এলাকা:** {h['area']}")
+            if h.get("price"):
+                lines.append(f"- **আনুমানিক ভাড়া:** {h['price']} (প্রতি রাত)")
+            if h.get("phone"):
+                lines.append(f"- **ফোন:** {h['phone']}")
+            lines.append("")
+        lines += ["## কি কি দেখবেন", ""]
+        if sights:
+            lines += [f"{district} গেলে যেসব জায়গা দেখতে পারেন:", ""]
+            lines += [f"- {s}" for s in sights]
+            lines.append("")
+        lines.append(f"প্রতিটা জায়গার বিস্তারিত তথ্য, সেরা সময় আর খরচের হিসাব [{district} জেলা গাইডে]({guide}{'#' + s_anchor if s_anchor else ''}) পাবেন।")
+        lines += ["", "## বুকিংয়ের আগে মনে রাখুন", "",
+                  "- ভাড়াগুলো আনুমানিক — মৌসুম, সাপ্তাহিক ছুটি ও রুমের ধরন অনুযায়ী বদলাতে পারে। বুকিংয়ের আগে ফোনে ভাড়া ও সুবিধা যাচাই করে নিন।",
+                  "- অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিশ্চিত হোন। ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাতে সতর্ক থাকুন।",
+                  "- শীতের মৌসুম ও লম্বা ছুটিতে জনপ্রিয় জায়গার হোটেল আগেই ভরে যায় — আগেভাগে বুকিং করুন।",
+                  "",
+                  f"আরও এলাকার হোটেল দেখতে [হোটেল ও রিসোর্ট পেজ](../hotels) দেখুন, আর ঘোরার পরিকল্পনার জন্য [{district} জেলা গাইড]({guide}) পড়ুন।",
+                  "",
+                  "*বিঃদ্রঃ খরচ, ভাড়া ও ফোন নম্বর সময়ের সাথে বদলাতে পারে। দেওয়া তথ্য শুধু প্রাথমিক ধারণা — বুকিং ও ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।*",
+                  ""]
+        (out / f"{slug}-hotels.md").write_text("\n".join(lines), encoding="utf-8")
+    print(f"hotel posts written: {len(groups)}")
+
+if __name__ == "__main__":
+    main()
