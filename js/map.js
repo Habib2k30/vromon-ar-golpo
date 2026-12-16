@@ -2,9 +2,8 @@
 // জেলার সীমানা: geoBoundaries BGD ADM2 (CC BY 3.0 IGO), উৎস Bangladesh Bureau of Statistics / OCHA ROAP — সরলীকৃত রূপ।
 (function () {
   var svg = document.getElementById("bdMap");
-  var panel = document.getElementById("mapPanel");
   var sidePanel = document.getElementById("mapSidePanel");
-  if (!svg || !panel) return;
+  if (!svg) return;
 
   // জেলা সদরের আনুমানিক স্থানাঙ্ক (lat/lng)
   var DISTRICTS = [

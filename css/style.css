@@ -845,7 +845,7 @@ body{top:0!important}
 .place-map-note{color:var(--muted);font-size:.9rem;margin-top:6px}
 .bd-map:not(.places-mode) .place-pins{display:none}
 .bd-map.places-mode .map-pin{display:none}
-.bd-map.places-mode .district-shape{pointer-events:none;fill:#fffaf3}
+.bd-map.places-mode .district-shape{pointer-events:none;fill:#fffaf3;stroke:#e85d04;stroke-width:calc(1.1px / var(--map-zoom,1))}
 .place-pin{cursor:pointer;outline:none}
 .place-pin-hit{fill:transparent}
 .place-pin-dot{stroke:#fff;stroke-width:1.1}

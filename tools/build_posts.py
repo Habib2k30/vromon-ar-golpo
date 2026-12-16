@@ -270,7 +270,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216ap"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216at"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -1087,7 +1087,7 @@ def place_map_home(posts):
     # ম্যাপের lazy-load তালিকায় পিনের ডেটা + লজিক (ম্যাপের কাছাকাছি গেলেই লোড)
     text = re.sub(r'\["js/posts-index\.js[^]]*\]',
                   '["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an",'
-                  '"js/map.js?v=20261216an","js/place-pins-data.js?v=20261216ao",'
+                  '"js/map.js?v=20261216at","js/place-pins-data.js?v=20261216ao",'
                   '"js/place-map.js?v=20261216ao"]',
                   text, count=1)
     idx.write_text(text, encoding="utf-8")
