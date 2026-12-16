@@ -501,7 +501,7 @@ def header(p="", current=""):
     drop=(f'<span class="nav-item has-drop" data-district-menu>'
           f'<a href="{p}districts/"{drop_cur} aria-haspopup="true" aria-expanded="false">সমগ্র বাংলাদেশ <span class="caret" aria-hidden="true">▾</span></a></span>')
     # "ভ্রমণ আর গল্প" ড্রপডাউন (ভ্রমণ পোস্টের আগে): বিখ্যাত স্থান/খাবার/জনপ্রিয় গাইড
-    story_active=" active" if current in ("famous","food","popular","submit") else ""
+    story_active=" active" if current in ("explore","famous","food","popular","submit") else ""
     def story_item(u,ico,t,sub):
         return (f'<a role="menuitem" href="{u}"><span class="story-ico" aria-hidden="true">{ico}</span>'
                 f'<span class="story-txt"><strong>{t}</strong><small>{sub}</small></span>'
@@ -509,6 +509,7 @@ def header(p="", current=""):
     story=(f'<span class="nav-item has-drop has-story" data-story-menu>'
            f'<button type="button" class="nav-drop-toggle story-toggle{story_active}" aria-haspopup="true" aria-expanded="false">ভ্রমণ আর গল্প <span class="caret" aria-hidden="true">▾</span></button>'
            f'<span class="drop-panel story-panel" role="menu">'
+           + story_item(p+"explore","🧭","এক্সপ্লোর — সব একসাথে","জায়গা, গাইড, হোটেল, খাবার ও ট্রেন")
            + story_item(p+"famous","⭐","বিখ্যাত দর্শনীয় স্থান","বাংলাদেশের সেরা জায়গাগুলো")
            + story_item(p+"food","🍽️","জেলাভিত্তিক বিখ্যাত খাবার","কোন এলাকার কোন খাবার, কোথায় পাবেন")
            + story_item(p+"popular","🔥","জনপ্রিয় গাইড","পাঠকদের সবচেয়ে পছন্দের গাইড")
@@ -520,6 +521,7 @@ def header(p="", current=""):
           f'<button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="আরও মেনু"><span aria-hidden="true">⋮</span></button>'
           f'<span class="more-panel" role="menu">'
           f'<a role="menuitem" href="{home}#heroSearch">🔍 সার্চ</a>'
+          f'<a role="menuitem" href="{p}explore">🧭 এক্সপ্লোর</a>'
           f'<a role="menuitem" href="{p}famous">⭐ বিখ্যাত দর্শনীয় স্থান</a>'
           f'<a role="menuitem" href="{p}food">🍽️ বিখ্যাত খাবার</a>'
           f'<a role="menuitem" href="{p}submit">📩 আমাদেরকে পাঠান</a>'
@@ -558,7 +560,7 @@ def footer(p=""):
 <p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p>
 <p class="footer-chips"><span>৬৪ জেলার গাইড</span><span>৮ বিভাগ</span><span>হোটেলের ফোন নম্বরসহ</span></p></div>
 <nav aria-label="গাইড মেনু"><h3>গাইড</h3>
-<a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}famous">বিখ্যাত দর্শনীয় স্থান</a><a href="{p}food">বিখ্যাত খাবার</a><a href="{p}posts/">ভ্রমণ পোস্ট</a>
+<a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="{p}explore">এক্সপ্লোর</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}famous">বিখ্যাত দর্শনীয় স্থান</a><a href="{p}food">বিখ্যাত খাবার</a><a href="{p}posts/">ভ্রমণ পোস্ট</a>
 <a href="{p}posts/category-hotel-resort">এলাকা অনুযায়ী হোটেল পোস্ট</a><a href="{home}#map">মানচিত্রে জেলা খুঁজুন</a></nav>
 <nav aria-label="টুলস মেনু"><h3>টুলস</h3>
 <a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}train">ট্রেনের তথ্য</a><a href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>
@@ -616,7 +618,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216ae"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216ah"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -715,7 +717,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216ae"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216ah"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 </head><body>
 {HEADER}
 <main>

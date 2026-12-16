@@ -262,7 +262,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216ae"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216ah"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -568,6 +568,109 @@ def famous_page(posts):
     return len(famous)
 
 
+def explore_page(posts):
+    """এক্সপ্লোর পেজ (/explore) — সব পোস্ট একসাথে খোঁজার ডিসকভারি হাব।
+    অ্যাডমিন/CI থেকে নতুন পোস্ট হলেই কার্ড, সংখ্যা ও JSON-LD আপডেট হবে।"""
+    divisions = ["ঢাকা", "চট্টগ্রাম", "খুলনা", "রাজশাহী", "বরিশাল", "সিলেট", "রংপুর", "ময়মনসিংহ"]
+    cats = ["দর্শনীয় স্থান", "জেলা গাইড", "হোটেল ও রিসোর্ট", "ভ্রমণ টিপস"]
+    cat_counts = {c: sum(1 for p in posts if p["category"] == c) for c in cats}
+    div_counts = {d: sum(1 for p in posts
+                         if DISTRICT_DIVISION.get(_clean_district(p.get("district", ""))) == d)
+                  for d in divisions}
+    popular_n = sum(1 for p in posts if p.get("popular", "").lower() == "true")
+    cards = []
+    for p in posts:
+        district = _clean_district(p.get("district", ""))
+        division = DISTRICT_DIVISION.get(district, "")
+        img, onerror = post_card_image(p)
+        search = html.escape(norm_text(
+            f"{p['title']} {district} {division} {p['category']} {p.get('description','')} "
+            + doc_aliases(norm_text(f"{p['title']} {district} {p['category']}"))))
+        star = '<span class="famous-star" title="জনপ্রিয়">⭐</span>' if p.get("popular", "").lower() == "true" else ""
+        place = f'<span class="place">📍 {html.escape(district)}</span>' if district else ""
+        thumb = (f'<a class="guide-thumb famous-thumb" href="posts/{p["slug"]}">'
+                 + (f'<img src="{html.escape(img)}" alt="{html.escape(p["title"])}" loading="lazy" decoding="async" onerror="{onerror}">' if img else "")
+                 + place + star + "</a>")
+        meta = f'<span class="chip">{html.escape(p["category"])}</span>'
+        if district: meta += f'<span class="chip">📍 {html.escape(district)}</span>'
+        if division: meta += f'<span class="chip">{html.escape(division)} বিভাগ</span>'
+        cards.append(f"""
+<article class="guide-card post-card explore-card" data-division="{html.escape(division)}" data-category="{html.escape(p['category'])}" data-title="{html.escape(p['title'])}" data-date="{html.escape(p.get('date',''))}" data-search="{search}">{thumb}<div class="guide-body">
+<div class="guide-meta">{meta}</div>
+<h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
+<a class="guide-link" href="posts/{p['slug']}">বিস্তারিত পড়ুন →</a>
+</div></article>""")
+    chips = '<button type="button" class="famous-chip explore-chip active" data-division="">সব বিভাগ</button>' + "".join(
+        f'<button type="button" class="famous-chip explore-chip" data-division="{d}">{d} ({bn_num(div_counts[d])})</button>'
+        for d in divisions if div_counts[d])
+    div_options = "".join(f'<option value="{d}">{d} বিভাগ</option>' for d in divisions if div_counts[d])
+    cat_options = "".join(f'<option value="{c}">{c} ({bn_num(cat_counts[c])})</option>' for c in cats if cat_counts[c])
+    tiles = "".join([
+        f'<a class="explore-tile" href="posts/category-sightseeing-place"><span class="explore-ico">🏞️</span><strong>দর্শনীয় স্থান</strong><small>{bn_num(cat_counts["দর্শনীয় স্থান"])}টি জায়গার গাইড</small></a>',
+        f'<a class="explore-tile" href="districts/"><span class="explore-ico">🗺️</span><strong>জেলা গাইড</strong><small>৬৪ জেলার পূর্ণ গাইড</small></a>',
+        f'<a class="explore-tile" href="hotels"><span class="explore-ico">🏨</span><strong>হোটেল ও রিসোর্ট</strong><small>ফোন নম্বর ও ভাড়াসহ</small></a>',
+        f'<a class="explore-tile" href="food"><span class="explore-ico">🍽️</span><strong>বিখ্যাত খাবার</strong><small>কোন এলাকার কোন খাবার</small></a>',
+        f'<a class="explore-tile" href="train"><span class="explore-ico">🚆</span><strong>ট্রেনের তথ্য</strong><small>সময়সূচি, স্টপেজ ও ভাড়া</small></a>',
+        f'<a class="explore-tile" href="popular"><span class="explore-ico">🔥</span><strong>জনপ্রিয় গাইড</strong><small>{bn_num(popular_n)}টি পাঠক-পছন্দের গাইড</small></a>',
+    ])
+    main_html = f"""
+<section class="famous-hero explore-hero"><div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › এক্সপ্লোর</p>
+<h1>🧭 এক্সপ্লোর — কোথায় ঘুরবেন?</h1>
+<p class="famous-hero-sub">বাংলাদেশের সব ভ্রমণ গাইড এক পেজে — দর্শনীয় স্থান, জেলা গাইড আর হোটেলের পোস্ট। নাম লিখে খুঁজুন, বিভাগ বা ক্যাটাগরি বেছে নিন, কিংবা এলোমেলো ঘুরে নতুন জায়গা আবিষ্কার করুন।</p>
+<ul class="famous-stats"><li><strong>{bn_num(len(posts))}</strong><span>মোট পোস্ট</span></li>
+<li><strong>{bn_num(cat_counts["দর্শনীয় স্থান"])}</strong><span>দর্শনীয় স্থান</span></li>
+<li><strong>৬৪</strong><span>জেলা</span></li>
+<li><strong>{bn_num(popular_n)}</strong><span>জনপ্রিয় গাইড</span></li></ul>
+</div></section>
+<section class="section"><div class="container">
+<nav class="explore-tiles" aria-label="ক্যাটাগরি">{tiles}</nav>
+<div class="famous-filters">
+<div class="filter-search"><label class="sr-only" for="exploreSearch">জায়গা, জেলা বা বিষয় খুঁজুন</label>
+<input id="exploreSearch" type="search" placeholder="🔍 জায়গার নাম, জেলা বা Cox's Bazar লিখুন…" autocomplete="off"></div>
+<div class="filter-controls">
+<label>বিভাগ<select id="exploreDivision"><option value="">সব বিভাগ</option>{div_options}</select></label>
+<label>ক্যাটাগরি<select id="exploreCategory"><option value="">সব ক্যাটাগরি</option>{cat_options}</select></label>
+<label>সাজান<select id="exploreSort"><option value="random">🎲 এলোমেলো</option><option value="name">নামের ক্রমে</option><option value="new">নতুন আগে</option></select></label>
+</div>
+<div class="famous-chips" role="group" aria-label="বিভাগ বাছুন">{chips}</div>
+</div>
+<p class="hotel-count" id="exploreCount" aria-live="polite"></p>
+<div class="card-grid" id="exploreGrid">{''.join(cards)}</div>
+<p class="empty-note" id="exploreEmpty" hidden>এই নামে কিছু পাওয়া যায়নি। অন্য নাম, জেলা বা বিভাগ দিয়ে খুঁজুন।</p>
+<div class="explore-more-wrap"><button type="button" class="btn btn-primary" id="exploreMore" hidden>আরও দেখুন ↓</button></div>
+<div class="hotel-post-banner" style="margin-top:32px"><div><h2>আরও আবিষ্কার করুন</h2>
+<p>বিখ্যাত জায়গা, জেলার বিখ্যাত খাবার, হোটেলের নম্বর আর ট্রেনের সময়সূচি।</p></div>
+<span class="famous-banner-btns"><a class="btn btn-primary" href="famous">⭐ বিখ্যাত স্থান</a>
+<a class="btn btn-outline" href="food">🍽️ বিখ্যাত খাবার</a>
+<a class="btn btn-outline" href="hotels">🏨 হোটেল</a>
+<a class="btn btn-outline" href="train">🚆 ট্রেন</a></span></div>
+</div></section>
+<script src="js/explore.js?v=20261216ag" defer></script>"""
+    desc = (f"বাংলাদেশ ভ্রমণের সব গাইড এক পেজে — {bn_num(len(posts))}টি পোস্ট: "
+            f"{bn_num(cat_counts['দর্শনীয় স্থান'])}টি দর্শনীয় স্থান, ৬৪ জেলার গাইড ও হোটেল। "
+            "নাম, বিভাগ ও ক্যাটাগরি অনুযায়ী খুঁজে নতুন জায়গা আবিষ্কার করুন।")
+    (ROOT / "explore.html").write_text(
+        shell("এক্সপ্লোর — কোথায় ঘুরবেন? সব ভ্রমণ গাইড একসাথে", desc, main_html,
+              prefix="", current="explore", canonical=SITE + "/explore", og_type="website",
+              jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
+                       "name": "এক্সপ্লোর — কোথায় ঘুরবেন? সব ভ্রমণ গাইড একসাথে",
+                       "description": desc, "url": SITE + "/explore",
+                       "inLanguage": "bn", "publisher": ORG,
+                       "mainEntity": {"@type": "ItemList",
+                                      "name": "ভ্রমণ আর গল্পের সব পোস্ট",
+                                      "numberOfItems": len(posts),
+                                      "itemListElement": [
+                                          {"@type": "ListItem", "position": i + 1,
+                                           "name": p["title"],
+                                           "url": f"{SITE}/posts/{p['slug']}"}
+                                          for i, p in enumerate(posts)]}},
+                      breadcrumb_ld([("হোম", SITE + "/"),
+                                     ("এক্সপ্লোর", SITE + "/explore")])]),
+        encoding="utf-8")
+    return len(posts)
+
+
 def submit_page():
     """আমাদেরকে পাঠান পেজ (/submit) — পাঠক নিজের এলাকার তথ্য/খাবার/ছবি
     পাঠাতে পারবেন। স্ট্যাটিক সাইটে ব্যাকএন্ড নেই, তাই ফর্মের লেখা তৈরি করে
@@ -656,6 +759,322 @@ def submit_page():
                                      ("আমাদেরকে পাঠান", SITE + "/submit")])]),
         encoding="utf-8")
 
+
+
+# ---------- এই মাসে কোথায় ঘুরবেন (হোমপেজ) ----------
+# মাস অনুযায়ী ঋতুভিত্তিক সাজেশন — আমাদের নিজের পোস্ট থেকে বাছাই।
+# বন্ধ জায়গা (সাজেক) সাজেশনে নেই; সুন্দরবন জুন–আগস্ট বন্ধ বলে ওই মাসে নেই;
+# টাঙ্গুয়ার হাওরে হাউসবোট নিষেধাজ্ঞা থাকায় সতর্কতাসহ শুধু বর্ষায় রাখা।
+MONTHLY_PICKS = {
+    1: [("coxs-bazar-sea-beach", "কক্সবাজার সমুদ্র সৈকত", "শীতের শুকনো আবহাওয়ায় সমুদ্রস্নান ও সূর্যাস্তের সেরা সময়।"),
+        ("saint-martin-island", "সেন্ট মার্টিন দ্বীপ", "জাহাজ চলার মৌসুম — যাওয়ার আগে অনুমোদিত জাহাজ ও পাসের নিয়ম যাচাই করুন।"),
+        ("sundarbans-karamjal", "সুন্দরবন করমজল", "শীতে বনের ভেতর হাঁটা আরামদায়ক, অতিথি পাখিও দেখা মেলে।"),
+        ("kuakata-sea-beach", "কুয়াকাটা সমুদ্র সৈকত", "একই সৈকত থেকে সূর্যোদয় ও সূর্যাস্ত — শীতে আকাশ পরিষ্কার থাকে।"),
+        ("tetulia-panchagarh", "তেঁতুলিয়া, পঞ্চগড়", "পরিষ্কার শীতের সকালে দূরে কাঞ্চনজঙ্ঘা দেখা যাওয়ার সম্ভাবনা থাকে।"),
+        ("godkhali-flower-garden", "গদখালী ফুলের বাগান, যশোর", "শীতের ফুলে ভরা মাঠ — ফুলের মৌসুমের সেরা সময়।")],
+    2: [("sreemangal-tea-garden", "শ্রীমঙ্গলের চা বাগান", "বসন্তের শুরুতে সবুজ চা বাগান আর হালকা কুয়াশার সকাল।"),
+        ("lawachara-sreemangal", "লাউয়াছড়া জাতীয় উদ্যান", "শুকনো মৌসুমে বনের পথে হাঁটা সহজ, বন্যপ্রাণী দেখার সুযোগ বেশি।"),
+        ("kaptai-lake-rangamati", "কাপ্তাই লেক, রাঙ্গামাটি", "শান্ত লেকের পানিতে নৌকা ভ্রমণের জন্য আরামদায়ক আবহাওয়া।"),
+        ("sonargaon-panam-nagar", "সোনারগাঁও ও পানাম নগর", "রোদ কম থাকায় পুরোনো নগরী হেঁটে ঘোরা আরামদায়ক।"),
+        ("shat-gombuj-mosque", "ষাট গম্বুজ মসজিদ, বাগেরহাট", "শীতের শেষে ঐতিহাসিক স্থাপনা ঘোরার ভালো সময়।"),
+        ("nilgiri-bandarban", "নীলগিরি, বান্দরবান", "পাহাড়ে মেঘ আর ঠান্ডা হাওয়া — যাওয়ার আগে প্রশাসনের সর্বশেষ নির্দেশনা যাচাই করুন।")],
+    3: [("birishiri-china-clay-hills", "বিরিশিরি চীনামাটির পাহাড়", "বসন্তে নীল হ্রদ আর সাদা পাহাড়ের রঙ সবচেয়ে ফুটে ওঠে।"),
+        ("alutila-cave-khagrachhari", "আলুটিলা গুহা, খাগড়াছড়ি", "বর্ষার আগে গুহা পার হওয়া তুলনামূলক নিরাপদ ও সহজ।"),
+        ("patenga-sea-beach", "পতেঙ্গা সমুদ্র সৈকত, চট্টগ্রাম", "গরম বাড়ার আগে বিকেলের সমুদ্র হাওয়া উপভোগের সময়।"),
+        ("paharpur-somapura-naogaon", "পাহাড়পুর সোমপুর মহাবিহার", "খোলা প্রাঙ্গণে হাঁটার জন্য বসন্তের আবহাওয়া সুবিধাজনক।"),
+        ("kantajew-temple-dinajpur", "কান্তজিউ মন্দির, দিনাজপুর", "উত্তরের ঐতিহ্য ঘোরার জন্য আরামদায়ক মৌসুম।"),
+        ("ahsan-manzil", "আহসান মঞ্জিল, ঢাকা", "বুড়িগঙ্গার পাড়ে বসন্তের বিকেল কাটানোর ভালো জায়গা।")],
+    4: [("hatirjheel", "হাতিরঝিল, ঢাকা", "বৈশাখের বিকেলে লেকের ধারে হাঁটা আর নৌকা ভ্রমণ।"),
+        ("national-museum-dhaka", "জাতীয় জাদুঘর, শাহবাগ", "প্রচণ্ড গরমে শীতাতপ নিয়ন্ত্রিত জাদুঘরে ইতিহাসের সফর।"),
+        ("mawa-padma-bridge", "মাওয়া ও পদ্মা সেতু", "পদ্মার ইলিশ আর নদীর হাওয়া — গরমে একটু স্বস্তি।"),
+        ("durgasagar-dighi", "দুর্গাসাগর দীঘি, বরিশাল", "বিশাল দীঘির পাড়ে ছায়াঘেরা বিশ্রামের জায়গা।"),
+        ("guthia-mosque", "গুঠিয়া মসজিদ, বরিশাল", "দক্ষিণের সফরে একদিনের জন্য সুন্দর গন্তব্য।"),
+        ("satchari-habiganj", "সাতছড়ি জাতীয় উদ্যান", "বর্ষার আগে বনের সবুজ আর পাখির ডাক উপভোগ করুন।")],
+    5: [("rajshahi-padma-par", "রাজশাহী পদ্মা পাড়", "আমের মৌসুম শুরু — বাগানের আম আর পদ্মার সূর্যাস্ত একসাথে।"),
+        ("choto-sona-mosque-chapai", "ছোট সোনা মসজিদ, চাঁপাইনবাবগঞ্জ", "আমের রাজধানীতে ঐতিহাসিক মসজিদ দর্শন।"),
+        ("ramsagar-dinajpur", "রামসাগর, দিনাজপুর", "লিচুর মৌসুমে দিনাজপুর সফরের সঙ্গে রামসাগর।"),
+        ("madhabkunda-moulvibazar", "মাধবকুণ্ড জলপ্রপাত", "প্রথম বৃষ্টিতে জলপ্রপাতে পানি বাড়তে শুরু করে।"),
+        ("jaflong-sylhet", "জাফলং, সিলেট", "বর্ষার আগে পিয়াইন নদীর স্বচ্ছ পানি আর পাহাড়ের দৃশ্য।"),
+        ("lalbagh-fort", "লালবাগ কেল্লা, ঢাকা", "সকালের দিকে গেলে গরম এড়িয়ে মোগল দুর্গ ঘোরা যায়।")],
+    6: [("rajshahi-padma-par", "রাজশাহী পদ্মা পাড়", "ভরা আমের মৌসুম — রাজশাহীর আম খাওয়ার সেরা সময়।"),
+        ("puthia-temple-rajshahi", "পুঠিয়া মন্দির কমপ্লেক্স", "আম সফরের সঙ্গে প্রাচীন মন্দির নগরী দেখে আসুন।"),
+        ("hamham-waterfall", "হামহাম জলপ্রপাত, মৌলভীবাজার", "বর্ষা শুরু হতেই জলপ্রপাত প্রাণ ফিরে পায়।"),
+        ("ratargul-sylhet", "রাতারগুল সোয়াম্প ফরেস্ট", "পানি বাড়লে নৌকায় জলাবন ঘোরার মৌসুম শুরু।"),
+        ("nikli-haor", "নিকলী হাওর, কিশোরগঞ্জ", "হাওরে পানি আসতে শুরু করলে নৌকা ভ্রমণ জমে ওঠে।"),
+        ("madhabkunda-moulvibazar", "মাধবকুণ্ড জলপ্রপাত", "বর্ষার পানিতে ঝরনার আসল রূপ দেখা যায়।")],
+    7: [("bisnakandi-sylhet", "বিছনাকান্দি, সিলেট", "ভরা বর্ষায় পাহাড়ি ঝরনা আর পাথরের নদীর সেরা রূপ।"),
+        ("bholaganj-sada-pathor", "ভোলাগঞ্জ সাদা পাথর", "বর্ষায় ধলাই নদীর পানি আর সাদা পাথরের মেলা।"),
+        ("ratargul-sylhet", "রাতারগুল সোয়াম্প ফরেস্ট", "জলাবনে নৌকা ভ্রমণের ভরা মৌসুম।"),
+        ("nikli-haor", "নিকলী হাওর, কিশোরগঞ্জ", "দিগন্তজোড়া পানিতে নৌকা ভ্রমণের সেরা সময়।"),
+        ("bhimruli-floating-guava-market", "ভিমরুলি ভাসমান পেয়ারা বাজার", "পেয়ারার মৌসুমে নৌকায় ভাসমান বাজার — জুলাই-আগস্টই সেরা।"),
+        ("niladri-lake-sunamganj", "নীলাদ্রি লেক, সুনামগঞ্জ", "বর্ষায় লেকের নীল পানি আর সবুজ টিলা।")],
+    8: [("bhimruli-floating-guava-market", "ভিমরুলি ভাসমান পেয়ারা বাজার", "পেয়ারা বাজারের ভরা মৌসুম — সকাল সকাল পৌঁছান।"),
+        ("kuriana-guava-garden", "কুড়িয়ানা পেয়ারা বাগান, পিরোজপুর", "খালের দুই পাড়ে পেয়ারা বাগান নৌকায় ঘুরে দেখুন।"),
+        ("chalan-bil-natore", "চলন বিল, নাটোর", "বর্ষায় চলন বিল বিশাল জলরাশিতে রূপ নেয়।"),
+        ("chandpur-ilish-machghat", "চাঁদপুর ইলিশের মাছঘাট", "ইলিশের ভরা মৌসুমে মাছঘাটের ব্যস্ততা দেখুন।"),
+        ("lalakhal-sylhet", "লালাখাল, সিলেট", "বর্ষায় সারি নদীর সবুজ পানি আর পাহাড়ের দৃশ্য।"),
+        ("tanguar-haor-sunamganj", "টাঙ্গুয়ার হাওর, সুনামগঞ্জ", "হাউসবোটে নিষেধাজ্ঞা চলছে বলে জানা যায় — যাওয়ার আগে সর্বশেষ নিয়ম অবশ্যই যাচাই করুন।")],
+    9: [("chandpur-ilish-machghat", "চাঁদপুর ইলিশের মাছঘাট", "শরতে ইলিশের মৌসুম — তাজা ইলিশ কেনা ও খাওয়ার সময়।"),
+        ("mawa-padma-bridge", "মাওয়া ও পদ্মা সেতু", "শরতের আকাশের নিচে পদ্মা আর ইলিশ ভাজা।"),
+        ("meghna-char-mini-coxs-bazar", "মেঘনা চর (মিনি কক্সবাজার)", "বর্ষা শেষে চরের বালু আর নদীর দৃশ্য — নিরাপত্তা নির্দেশনা মেনে যান।"),
+        ("hatirjheel", "হাতিরঝিল, ঢাকা", "শরতের সন্ধ্যায় লেকের ধারে কাশফুল আর আলো।"),
+        ("birishiri-china-clay-hills", "বিরিশিরি চীনামাটির পাহাড়", "বর্ষা শেষে সোমেশ্বরী নদী আর নীল হ্রদ পরিষ্কার হয়ে ওঠে।"),
+        ("jaflong-sylhet", "জাফলং, সিলেট", "বর্ষার পর পাহাড় সবুজ, নদীর পানি স্বচ্ছ।")],
+    10: [("kuakata-sea-beach", "কুয়াকাটা সমুদ্র সৈকত", "শরতের পরিষ্কার আকাশে সূর্যোদয়-সূর্যাস্ত দুটোই।"),
+         ("coxs-bazar-sea-beach", "কক্সবাজার সমুদ্র সৈকত", "ভিড় বাড়ার আগেই শরতের সমুদ্র উপভোগ করুন।"),
+         ("kaptai-lake-rangamati", "কাপ্তাই লেক, রাঙ্গামাটি", "শরতে লেকের পানি শান্ত, পাহাড় সবুজ।"),
+         ("sreemangal-tea-garden", "শ্রীমঙ্গলের চা বাগান", "শরতের হালকা কুয়াশায় চা বাগানের সকাল।"),
+         ("shalban-vihara-moynamoti", "ময়নামতি শালবন বিহার, কুমিল্লা", "আরামদায়ক আবহাওয়ায় প্রাচীন বিহার দর্শন।"),
+         ("nilgiri-bandarban", "নীলগিরি, বান্দরবান", "মেঘের মৌসুম — যাওয়ার আগে প্রশাসনের সর্বশেষ নির্দেশনা যাচাই করুন।")],
+    11: [("saint-martin-island", "সেন্ট মার্টিন দ্বীপ", "জাহাজের মৌসুম শুরুর দিক — অনুমোদিত জাহাজ ও পাসের নিয়ম যাচাই করে যান।"),
+         ("sundarbans-karamjal", "সুন্দরবন করমজল", "বর্ষার বন্ধ শেষে বন আবার খোলা — শীতের আগে ভালো সময়।"),
+         ("nijhum-dwip", "নিঝুম দ্বীপ, নোয়াখালী", "শীতে হরিণ আর অতিথি পাখি দেখার মৌসুম শুরু।"),
+         ("monpura-island", "মনপুরা দ্বীপ, ভোলা", "হেমন্তে দ্বীপের শান্ত প্রকৃতি আর মেঘনার দৃশ্য।"),
+         ("char-kukri-mukri", "চর কুকরি-মুকরি, ভোলা", "শীতের আগে উপকূলের বন আর পাখি দেখার সুযোগ।"),
+         ("tetulia-panchagarh", "তেঁতুলিয়া, পঞ্চগড়", "আকাশ পরিষ্কার হলে কাঞ্চনজঙ্ঘা দেখার সম্ভাবনা বাড়ে।")],
+    12: [("coxs-bazar-sea-beach", "কক্সবাজার সমুদ্র সৈকত", "শীতের ছুটিতে সমুদ্রস্নান আর সূর্যাস্তের সেরা সময়।"),
+         ("kuakata-sea-beach", "কুয়াকাটা সমুদ্র সৈকত", "পরিষ্কার শীতের আকাশে এক সৈকতে সূর্যোদয় ও সূর্যাস্ত।"),
+         ("sundarbans-karamjal", "সুন্দরবন করমজল", "শীতে বন ভ্রমণ আরামদায়ক, অতিথি পাখির দেখা মেলে।"),
+         ("saint-martin-island", "সেন্ট মার্টিন দ্বীপ", "জাহাজ চলার মৌসুম — অনুমোদিত জাহাজ ও পাসের নিয়ম যাচাই করে যান।"),
+         ("tetulia-panchagarh", "তেঁতুলিয়া, পঞ্চগড়", "শীতের পরিষ্কার সকালে কাঞ্চনজঙ্ঘা দেখার সম্ভাবনা সবচেয়ে বেশি।"),
+         ("godkhali-flower-garden", "গদখালী ফুলের বাগান, যশোর", "শীতের ফুলে রঙিন মাঠ — ছবি তোলার সেরা সময়।")],
+}
+
+MONTHLY_JS_LOGIC = r"""
+(function(){
+  var grid=document.getElementById('monthlyGrid');
+  if(!grid||!window.MONTHLY_PICKS)return;
+  var names=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  var loc=['জানুয়ারিতে','ফেব্রুয়ারিতে','মার্চে','এপ্রিলে','মে মাসে','জুনে','জুলাইয়ে','আগস্টে','সেপ্টেম্বরে','অক্টোবরে','নভেম্বরে','ডিসেম্বরে'];
+  var title=document.getElementById('monthlyTitle');
+  var sub=document.getElementById('monthlySub');
+  var cur;
+  try{cur=parseInt(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',month:'numeric'}).format(new Date()),10)-1;}
+  catch(e){cur=new Date().getMonth();}
+  var shown=cur;
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function render(m){
+    shown=((m%12)+12)%12;
+    if(title)title.textContent='🗓️ '+loc[shown]+' কোথায় ঘুরবেন?';
+    if(sub)sub.textContent=shown===cur?'এই মাসের আবহাওয়া ও মৌসুম অনুযায়ী বাছাই করা জায়গা':'আগে থেকে পরিকল্পনা করুন — '+names[shown]+' মাসের সাজেশন';
+    var picks=window.MONTHLY_PICKS[shown+1]||[];
+    grid.innerHTML=picks.map(function(p){
+      var img=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" onerror="this.remove()">':'';
+      return '<a class="guide-card monthly-card" href="'+esc(p.url)+'">'
+        +'<span class="monthly-thumb">'+img+'<span class="monthly-month">'+esc(names[shown])+'</span></span>'
+        +'<span class="guide-body"><span class="guide-meta"><span class="chip">📍 '+esc(p.district)+'</span></span>'
+        +'<h3>'+esc(p.name)+'</h3><p>'+esc(p.why)+'</p>'
+        +'<span class="guide-link">বিস্তারিত পড়ুন →</span></span></a>';
+    }).join('');
+  }
+  var prev=document.getElementById('monthlyPrev'),next=document.getElementById('monthlyNext'),now=document.getElementById('monthlyNow');
+  if(prev)prev.addEventListener('click',function(){render(shown-1);});
+  if(next)next.addEventListener('click',function(){render(shown+1);});
+  if(now)now.addEventListener('click',function(){render(cur);});
+  render(cur);
+})();
+"""
+
+def monthly_home(posts):
+    """হোমপেজে 'এই মাসে কোথায় ঘুরবেন' সেকশন + js/monthly.js তৈরি।
+    কার্ডের ছবি/জেলা পোস্ট থেকে নিজে নিজে আসে; সেকশন index.html-এ
+    মার্কারসহ বসে, তাই build_posts আবার চালালেও থাকে।"""
+    by_slug = {p["slug"]: p for p in posts}
+    data = {}
+    missing = []
+    for month, picks in MONTHLY_PICKS.items():
+        items = []
+        for slug, name, why in picks:
+            p = by_slug.get(slug)
+            if not p:
+                missing.append(slug); continue
+            img, _ = post_card_image(p)
+            items.append({"name": name, "why": why, "url": f"posts/{slug}",
+                          "district": _clean_district(p.get("district", "")), "img": img})
+        data[month] = items
+    if missing:
+        print("monthly: missing posts skipped:", ", ".join(sorted(set(missing))))
+    (ROOT / "js" / "monthly.js").write_text(
+        "// এই মাসে কোথায় ঘুরবেন — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
+        "window.MONTHLY_PICKS = " + json.dumps(data, ensure_ascii=False) + ";\n"
+        + MONTHLY_JS_LOGIC, encoding="utf-8")
+    section = """<!-- ===== MONTHLY PICKS ===== -->
+  <section class="section section-alt" id="monthly">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">মৌসুম অনুযায়ী সাজেশন</p>
+          <h2 id="monthlyTitle">🗓️ এই মাসে কোথায় ঘুরবেন?</h2>
+          <p class="monthly-sub" id="monthlySub">এই মাসের আবহাওয়া ও মৌসুম অনুযায়ী বাছাই করা জায়গা</p>
+        </div>
+        <div class="monthly-nav">
+          <button type="button" id="monthlyPrev" aria-label="আগের মাসের সাজেশন">‹ আগের মাস</button>
+          <button type="button" id="monthlyNow">এই মাস</button>
+          <button type="button" id="monthlyNext" aria-label="পরের মাসের সাজেশন">পরের মাস ›</button>
+        </div>
+      </div>
+      <div class="card-grid" id="monthlyGrid"></div>
+      <noscript><p class="monthly-sub">মাস অনুযায়ী সাজেশন দেখতে JavaScript চালু করুন, অথবা <a class="text-link" href="famous">বিখ্যাত দর্শনীয় স্থান</a> দেখুন।</p></noscript>
+      <p class="monthly-note">ঋতু ও আবহাওয়া অনুযায়ী সাজেশন — যাওয়ার আগে সর্বশেষ তথ্য ও স্থানীয় নির্দেশনা যাচাই করে নিন।</p>
+    </div>
+  </section>
+"""
+    idx = ROOT / "index.html"
+    if not idx.exists():
+        return
+    text = idx.read_text(encoding="utf-8")
+    text = re.sub(r"<!-- ===== MONTHLY PICKS ===== -->.*?</section>\n", "", text, count=1, flags=re.S)
+    anchor = "<!-- ===== MAP ===== -->"
+    if anchor in text:
+        text = text.replace(anchor, section + "\n" + anchor, 1)
+    script = '<script src="js/monthly.js?v=20261216ag" defer></script>'
+    text = re.sub(r'<script src="js/monthly\.js[^"]*" defer></script>', "", text)
+    text = text.replace('<script src="js/main.js', script + '\n<script src="js/main.js', 1)
+    idx.write_text(text, encoding="utf-8")
+    print(f"monthly: {sum(len(v) for v in data.values())} picks, 12 months, section+js updated")
+
+# ---------- পর্যটন ম্যাপ: দর্শনীয় স্থানের পিন (হোমপেজ) ----------
+# ২১৬টি দর্শনীয় স্থান পোস্টের পিন জেলার কেন্দ্রের (js/map.js-এর DISTRICTS
+# lat/lng) চারপাশে সর্পিলভাবে ছড়িয়ে বসে — অবস্থান আনুমানিক, পেজেও নোট আছে।
+# ক্যাটাগরি শিরোনাম+বর্ণনার কীওয়ার্ডে ঠিক হয়; মিল না পেলে ঐতিহ্য ও ইতিহাস।
+PLACE_CATEGORIES = [
+    ("সৈকত ও দ্বীপ", "🏖️", ["সমুদ্র সৈকত", "সৈকত", "দ্বীপ", "ইনানী", "পতেঙ্গা", "বালুচর",
+                              "মেরিন ড্রাইভ", "সমুদ্র", "নিঝুম", "মনপুরা", "সেন্ট মার্টিন", "সেন্টমার্টিন"]),
+    ("পাহাড় ও ঝর্ণা", "⛰️", ["পাহাড়", "ঝরনা", "ঝর্ণা", "জলপ্রপাত", "গুহা", "টিলা", "নীলগিরি",
+                              "সাজেক", "খুম", "শৃঙ্গ", "বগালেক", "চিম্বুক", "মেঘলা"]),
+    ("হাওর ও নদী", "🌊", ["হাওর", "নদী", "নদ", "লেক", "হ্রদ", "বিল", "দীঘি", "দিঘি", "পুকুর",
+                           "জলাবন", "ঝিল", "ঘাট", "সোয়াম্প", "ভাসমান", "কাপ্তাই", "রাতারগুল",
+                           "বিছনাকান্দি", "ভোলাগঞ্জ", "জাফলং", "লালাখাল", "নীলাদ্রি",
+                           "সেতু", "ব্রিজ", "পদ্মা পাড়"]),
+    ("বন ও প্রকৃতি", "🌳", ["জাতীয় উদ্যান", "সুন্দরবন", "চা বাগান", "সাফারি", "অভয়ারণ্য",
+                            "ম্যানগ্রোভ", "বোটানিক্যাল", "ইকো পার্ক", "ফুলের বাগান", "বাগান",
+                            "বন্যপ্রাণী", "পার্ক", " বন", "বন ও", "বনভূমি", "অরণ্য",
+                            "লাউয়াছড়া", "সাতছড়ি", "রেমা"]),
+    ("ধর্মীয় স্থান", "🕌", ["মসজিদ", "মন্দির", "মাজার", "গির্জা", "প্যাগোডা", "আশ্রম", "দরগা",
+                            "মঠ", "বৌদ্ধ বিহার", "বিহার", "শাহজালাল", "খান জাহান"]),
+    ("ঐতিহ্য ও ইতিহাস", "🏛️", ["কেল্লা", "প্রাসাদ", "রাজবাড়ি", "জমিদার", "জাদুঘর", "স্মৃতিসৌধ",
+                                "মহাবিহার", "দুর্গ", "মঞ্জিল", "নীলকুঠি", "স্থলবন্দর",
+                                "বিশ্ববিদ্যালয়", "সংসদ", "লজ", "বাড়ি", "নগর", "গড়", "সমাধি",
+                                "মিনার", "বাসর", "মেধ", "তাজমহল", "জিরো পয়েন্ট", "সীমান্ত",
+                                "বাজার", "হাট", "স্টেশন", "সেন্টার", "স্মৃতি"]),
+]
+
+def _place_category(p):
+    best, best_score = "ঐতিহ্য ও ইতিহাস", 0
+    for cat, _icon, kws in PLACE_CATEGORIES:
+        score = sum((3 if kw in p["title"] else 0)
+                    + (2 if kw in p.get("description", "") else 0) for kw in kws)
+        if score > best_score:
+            best, best_score = cat, score
+    return best
+
+def _district_centroids():
+    """js/map.js-এর DISTRICTS থেকে জেলার lat/lng (একই ডেটা, দুই জায়গায় নয়)।"""
+    text = (ROOT / "js" / "map.js").read_text(encoding="utf-8")
+    out = {}
+    for slug, lat, lng in re.findall(
+            r'\{name:"[^"]+",slug:"([^"]+)",div:"[^"]+",lat:([\d.]+),lng:([\d.]+)\}', text):
+        out[slug] = (float(lat), float(lng))
+    return out
+
+def place_map_home(posts):
+    """হোমপেজ ম্যাপে দর্শনীয় স্থানের পিন: js/place-pins-data.js তৈরি +
+    index.html-এর ম্যাপ সেকশনে টগল/ফিল্টার/পপআপ/প্ল্যানের HTML বসানো।
+    অ্যাডমিন/CI থেকে নতুন দর্শনীয় পোস্ট হলেই পিন নিজে নিজে যোগ হবে।"""
+    import math
+    centroids = _district_centroids()
+    sights = [p for p in posts if p["category"] == "দর্শনীয় স্থান"
+              and DISTRICT_SLUG.get(_clean_district(p.get("district", "")))]
+    by_district = collections.defaultdict(list)
+    for p in sights:
+        by_district[_clean_district(p["district"])].append(p)
+    pins, counts = [], collections.Counter()
+    for district, group in by_district.items():
+        slug = DISTRICT_SLUG[district]
+        lat, lng = centroids.get(slug, (23.8, 90.4))
+        # map.js-এর একই প্রজেকশন (viewBox 460x652)
+        cx, cy = (lng - 87.95) * 0.9157 * 105.76, (26.72 - lat) * 105.76
+        for i, p in enumerate(sorted(group, key=lambda q: q["slug"])):
+            if i == 0:
+                x, y = cx, cy
+            else:  # সোনালি কোণে সর্পিল ছড়ানো — একই জেলার পিন গায়ে গায়ে লাগবে না
+                ang = i * 2.39996
+                r = min(15.0, 4.2 * math.sqrt(i))
+                x, y = cx + r * math.cos(ang), cy + r * math.sin(ang) * 1.25
+            cat = _place_category(p)
+            counts[cat] += 1
+            name = re.split(r"\s+[—–-]\s+", p["title"])[0].strip()
+            name = re.sub(r",\s*" + re.escape(district) + r"$", "", name).strip()
+            img, _ = post_card_image(p)
+            pins.append({"slug": p["slug"], "name": name, "district": district,
+                         "div": DISTRICT_DIVISION.get(district, ""), "cat": cat,
+                         "img": img, "desc": p.get("description", ""),
+                         "pop": p.get("popular", "").lower() == "true",
+                         "x": round(x, 1), "y": round(y, 1),
+                         "hotel": f"posts/{slug}-hotels"})
+    pins.sort(key=lambda q: (not q["pop"], q["name"]))
+    (ROOT / "js" / "place-pins-data.js").write_text(
+        "// দর্শনীয় স্থানের পিন — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
+        "// অবস্থান আনুমানিক: জেলার কেন্দ্রের চারপাশে ছড়ানো, জায়গার হুবহু অবস্থান নয়।\n"
+        "window.PLACE_PINS = " + json.dumps(pins, ensure_ascii=False) + ";\n",
+        encoding="utf-8")
+    bn = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+    def num(n): return str(n).translate(bn)
+    chips = [f'<button type="button" class="place-chip active" data-cat="">সব '
+             f'<span>{num(len(pins))}</span></button>']
+    for cat, icon, _kws in PLACE_CATEGORIES:
+        chips.append(f'<button type="button" class="place-chip" data-cat="{cat}">'
+                     f'{icon} {cat} <span>{num(counts[cat])}</span></button>')
+    toolbar = f"""<!-- PLACE MAP UI -->
+      <div class="map-mode-toggle" role="tablist" aria-label="ম্যাপের ধরন">
+        <button type="button" id="mapModeDistrict" class="active" role="tab" aria-selected="true">🗺️ জেলা ম্যাপ</button>
+        <button type="button" id="mapModePlaces" role="tab" aria-selected="false">📍 দর্শনীয় স্থান পিন ({num(len(pins))}টি)</button>
+      </div>
+      <div class="place-map-tools" id="placeMapTools" hidden>
+        <div class="place-map-search">
+          <input type="search" id="placeSearch" placeholder="🔍 জায়গার নাম খুঁজুন — যেমন সাজেক, কুয়াকাটা, লালবাগ" aria-label="দর্শনীয় স্থান খুঁজুন">
+          <button type="button" id="tripPlanBtn" class="trip-plan-btn">🧳 আমার ট্রিপ প্ল্যান (<span id="tripPlanCount">০</span>)</button>
+        </div>
+        <div class="place-chips" id="placeChips">{''.join(chips)}</div>
+        <p class="place-map-count" id="placeMapCount" aria-live="polite"></p>
+        <p class="place-map-note">পিনের অবস্থান আনুমানিক — জেলার মাঝামাঝি ছড়িয়ে বসানো, জায়গাটির হুবহু অবস্থান নয়। যাওয়ার আগে গাইডে বিস্তারিত দেখে নিন।</p>
+      </div>
+<!-- /PLACE MAP UI -->
+      """
+    card = """<!-- PLACE CARD --><div class="place-card" id="placeCard" hidden></div><!-- /PLACE CARD -->"""
+    modal = """<!-- TRIP PLAN MODAL -->
+      <div class="trip-plan-backdrop" id="tripPlanModal" hidden>
+        <div class="trip-plan-modal" role="dialog" aria-modal="true" aria-labelledby="tripPlanTitle">
+          <button type="button" class="map-popup-close" id="tripPlanClose" aria-label="বন্ধ করুন">✕</button>
+          <h3 id="tripPlanTitle">🧳 আমার ট্রিপ প্ল্যান</h3>
+          <div id="tripPlanList"></div>
+          <div class="trip-plan-actions">
+            <button type="button" id="tripPlanClear" class="btn btn-ghost">সব মুছে ফেলুন</button>
+          </div>
+          <p class="place-map-note">প্ল্যান আপনার এই ব্রাউজারেই সেভ থাকে — অন্য ফোন/কম্পিউটারে দেখা যাবে না।</p>
+        </div>
+      </div>
+<!-- /TRIP PLAN MODAL -->
+  """
+    idx = ROOT / "index.html"
+    if not idx.exists():
+        return
+    text = idx.read_text(encoding="utf-8")
+    text = re.sub(r"<!-- PLACE MAP UI -->.*?<!-- /PLACE MAP UI -->\n\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- PLACE CARD -->.*?<!-- /PLACE CARD -->", "", text, flags=re.S)
+    text = re.sub(r"<!-- TRIP PLAN MODAL -->.*?<!-- /TRIP PLAN MODAL -->\n\s*", "", text, flags=re.S)
+    text = text.replace('<div class="map-wrap">', toolbar + '<div class="map-wrap">', 1)
+    text = text.replace("</svg>", "</svg>\n          " + card, 1)
+    text = text.replace("<!-- ===== POPULAR GUIDES ===== -->",
+                        modal + "<!-- ===== POPULAR GUIDES ===== -->", 1)
+    # ম্যাপের lazy-load তালিকায় পিনের ডেটা + লজিক (ম্যাপের কাছাকাছি গেলেই লোড)
+    text = re.sub(r'\["js/posts-index\.js[^]]*\]',
+                  '["js/posts-index.js?v=20261216c","js/map.js?v=20261216f",'
+                  '"js/place-pins-data.js?v=20261216ah","js/place-map.js?v=20261216ah"]',
+                  text, count=1)
+    idx.write_text(text, encoding="utf-8")
+    print(f"place pins: {len(pins)} pins, " +
+          ", ".join(f"{c} {counts[c]}" for c, _i, _k in PLACE_CATEGORIES))
 
 def main():
     OUT.mkdir(exist_ok=True)
@@ -825,6 +1244,7 @@ def main():
         encoding="utf-8")
 
     famous_count = famous_page(posts)
+    explore_count = explore_page(posts)
     submit_page()
 
     # পোস্ট ইনডেক্স — ম্যাপের প্যানেল জেলা অনুযায়ী পোস্ট দেখাতে ব্যবহার করে
@@ -864,7 +1284,9 @@ def main():
     refresh_district_post_sections()
     refresh_division_pages()
     update_hero_stats(posts)
-    print(f"posts built: {len(posts)} (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}; + hotels.html, popular.html, famous.html, posts-index, search-index {search_docs} docs, sitemap)")
+    monthly_home(posts)
+    place_map_home(posts)
+    print(f"posts built: {len(posts)} (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}, explore {explore_count}; + hotels.html, popular.html, famous.html, explore.html, posts-index, search-index {search_docs} docs, sitemap)")
 
 if __name__ == "__main__":
     main()
