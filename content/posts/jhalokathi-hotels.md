@@ -1,11 +1,11 @@
 ---
-title: "ঝালকাঠির সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৫টি)"
+title: "ঝালকাঠির হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৫টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "ঝালকাঠি"
 date: 2026-12-16
 description: "ঝালকাঠি জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — আরাফাত বোডিং, জেলা পরিষদ ডাকবাংলো কাঠালিয়া, ধানসিঁড়ি রেস্ট হাউসসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bishkhali_river_in_Jhalokathi%2C_Bangladesh.jpg?width=900"
-cover_credit: "ঝালকাঠি — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ঝালকাঠি — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bishkhali_river_in_Jhalokathi,_Bangladesh.jpg)"
 draft: false
 ---
 

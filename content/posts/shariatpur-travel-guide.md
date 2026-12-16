@@ -5,7 +5,7 @@ district: "শরীয়তপুর"
 date: 2026-11-03
 description: "শরীয়তপুর ঘুরে দেখা: পদ্মা সেতুর জাজিরা প্রান্ত, চর, সুরেশ্বর দরবার, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Multipurpose_Bridge.jpg"
-cover_credit: "পদ্মা সেতু, জাজিরা প্রান্তের দিক থেকে — ছবি: Jubair Bin Iqbal, Wikimedia Commons"
+cover_credit: "পদ্মা সেতু, জাজিরা প্রান্তের দিক থেকে — ছবি: Jubair Bin Iqbal, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_Multipurpose_Bridge.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** চরে যাওয়ার নৌকায় লাইফ জ্যাকেট পরুন, ভাড়া আগেই ঠিক করুন; বর্ষায় চর ডুবে থাকে, নদীভাঙন ও স্রোতের ঝুঁকি থাকে; ধানুকা মনসা বাড়ি পারিবারিক সম্পত্তি — অনুমতি নিয়ে ঢুকুন
 
 ![বাংলাদেশের মানচিত্রে শরীয়তপুর জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Shariatpur_District_locator_map.svg)
-*ছবি: Nafsadh, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Shariatpur_District_locator_map.svg)*
+*ছবি: Nafsadh, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Shariatpur_District_locator_map.svg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -64,7 +64,7 @@ draft: false
 **ব্যবহারিক টিপস:** সেতুর অ্যাপ্রোচ সড়ক ও মহাসড়কে যানবাহনের গতি বেশি — রাস্তা পারাপারে সতর্ক থাকুন, নিষিদ্ধ জায়গায় গাড়ি থামাবেন না, কর্তৃপক্ষের নির্দেশনা মেনে চলুন। নদীপাড়ের ভাঙনপ্রবণ ধারে নামবেন না।
 
 ![পদ্মা সেতু, জাজিরা প্রান্তের দিক থেকে](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Multipurpose_Bridge.jpg)
-*ছবি: Jubair Bin Iqbal, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_Multipurpose_Bridge.jpg)*
+*ছবি: Jubair Bin Iqbal, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_Multipurpose_Bridge.jpg)*
 
 ### ২. পদ্মার চরে নৌকা ভ্রমণ
 
@@ -87,7 +87,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি জীবন্ত ধর্মীয় স্থান — শালীন পোশাক পরুন, নামাজ ও রওজার এলাকায় নীরবতা বজায় রাখুন, ছবি তোলার আগে অনুমতি নিন, দায়িত্বশীলদের নির্দেশনা মেনে চলুন।
 
 ![সুরেশ্বর দরবার শরীফ, নড়িয়া, শরীয়তপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Sureswar_Darbar_Sharif_(02).jpg)
-*ছবি: Md Saiful Islam Khan (Aopu), Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sureswar_Darbar_Sharif_(02).jpg)*
+*ছবি: Md Saiful Islam Khan (Aopu), Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sureswar_Darbar_Sharif_(02).jpg)*
 
 ### ৪. ধানুকা মনসা বাড়ি (ময়ূর ভট্টের বাড়ি), সদর
 
@@ -110,7 +110,7 @@ draft: false
 **ব্যবহারিক টিপস:** মঠের অবস্থা জীর্ণ, আশপাশে আগাছা থাকতে পারে — ভেতরে ওঠার চেষ্টা করবেন না, সাবধানে হাঁটুন। যাওয়ার রাস্তা সব জায়গায় ভালো নয়, স্থানীয়দের কাছে পথ জিজ্ঞেস করে নিন।
 
 ![রুদ্রকর মঠ, শরীয়তপুর সদর](https://commons.wikimedia.org/wiki/Special:FilePath/Rudrakar_Moth_45.jpg)
-*ছবি: Radman Siddiki, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rudrakar_Moth_45.jpg)*
+*ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rudrakar_Moth_45.jpg)*
 
 ### ৬. বুড়িরহাট জামে মসজিদ, সদর
 

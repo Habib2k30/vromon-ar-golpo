@@ -5,7 +5,7 @@ district: "ব্রাহ্মণবাড়িয়া"
 date: 2026-12-16
 description: "কালভৈরব মন্দির ব্রাহ্মণবাড়িয়া: মেড্ডায় বিশাল শিবমূর্তির ইতিহাস, উচ্চতা নিয়ে সূত্রভেদ, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kal Bhairab in Brahmanbaria, Bangladesh-2.jpg?width=900"
-cover_credit: "কালভৈরব মন্দিরের প্রধান ফটক, মেড্ডা — ছবি: Subrata Roy, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "কালভৈরব মন্দিরের প্রধান ফটক, মেড্ডা — ছবি: Subrata Roy, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kal_Bhairab_in_Brahmanbaria,_Bangladesh-2.jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳৭০০–১,৮০০
 
 ![কালভৈরব মন্দিরের প্রধান ফটক, মেড্ডা](https://commons.wikimedia.org/wiki/Special:FilePath/Kal Bhairab in Brahmanbaria, Bangladesh-2.jpg?width=900)
-*কালভৈরব মন্দিরের প্রধান ফটক, মেড্ডা — ছবি: Subrata Roy, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kal Bhairab in Brahmanbaria, Bangladesh-2.jpg)*
+*কালভৈরব মন্দিরের প্রধান ফটক, মেড্ডা — ছবি: Subrata Roy, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kal_Bhairab_in_Brahmanbaria,_Bangladesh-2.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

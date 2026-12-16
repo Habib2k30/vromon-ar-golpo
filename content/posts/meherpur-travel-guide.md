@@ -5,7 +5,7 @@ district: "মেহেরপুর"
 date: 2026-12-15
 description: "মেহেরপুর ঘুরে দেখা: ঢাকা থেকে মুজিবনগর স্মৃতিসৌধ, আমঝুপি নীলকুঠি, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Foggy_Morning_Bhairab_River_Meherpur_Bangladesh.jpg?width=900"
-cover_credit: "মেহেরপুরে ভৈরব নদী — ছবি: Ashikul Islam Anik, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মেহেরপুরে ভৈরব নদী — ছবি: Ashikul Islam Anik, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Foggy_Morning_Bhairab_River_Meherpur_Bangladesh.jpg)"
 popular: false
 draft: false
 ---
@@ -35,7 +35,7 @@ draft: false
 - **বিকেল ৪:০০** — ফেরার বাস; রাত ১০–১১টার দিকে ঢাকা
 
 ![মুজিবনগর স্মৃতিসৌধের আকাশ থেকে তোলা ছবি, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/1.মুজিবনগর_স্মৃতিসৌধ.jpg)
-*ছবি: Pinu Rahman, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:1.মুজিবনগর_স্মৃতিসৌধ.jpg)*
+*ছবি: Pinu Rahman, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:1.%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A6%97%E0%A6%B0_%E0%A6%B8%E0%A7%8D%E0%A6%AE%E0%A7%83%E0%A6%A4%E0%A6%BF%E0%A6%B8%E0%A7%8C%E0%A6%A7.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -84,7 +84,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** সকাল ৮–১১টা, নভেম্বর–মার্চ। **কতক্ষণ:** ২–৩ ঘণ্টা (অর্ধেক দিন ধরে রাখুন)। **টিকিট ও সময়:** প্রবেশ ফ্রি বলে জানা যায় (কিছু সূত্রে ৳১০–৩০ টিকিটের কথা আছে); খোলা থাকে সকাল ৯টা–বিকেল ৫টা বলে জানা যায় — রওনা হওয়ার আগে মিলিয়ে নিন। **ব্যবহারিক নোট:** এটা জাতীয় স্মৃতিস্থান — শালীন পোশাক পরুন, আওয়াজ কম রাখুন, ভাস্কর্যে উঠবেন না। ১৭ এপ্রিল মুজিবনগর দিবসে প্রচণ্ড ভিড় হয় — ওইদিন গেলে ভোরে পৌঁছান। শহর থেকে অটো/সিএনজিতে ৳৫০–৮০ (একদিকে, আনুমানিক)।
 
 ![মুজিবনগর স্মৃতিসৌধ, মেহেরপুর — ২৩টি ত্রিভুজ স্তম্ভ আর লাল বেদী](https://commons.wikimedia.org/wiki/Special:FilePath/Historic_Mujibnagar_Memorial,_Meherpur.ঐতিহাসিক_মেহেরপুর,_মুজিবনগর_স্মৃতিসৌধ।.jpg)
-*ছবি: Ashikul Islam Anik, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Historic_Mujibnagar_Memorial,_Meherpur.ঐতিহাসিক_মেহেরপুর,_মুজিবনগর_স্মৃতিসৌধ।.jpg)*
+*ছবি: Ashikul Islam Anik, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Historic_Mujibnagar_Memorial,_Meherpur.%E0%A6%90%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95_%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0,_%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A6%97%E0%A6%B0_%E0%A6%B8%E0%A7%8D%E0%A6%AE%E0%A7%83%E0%A6%A4%E0%A6%BF%E0%A6%B8%E0%A7%8C%E0%A6%A7%E0%A5%A4.jpg)*
 
 ### ২. আমঝুপি নীলকুঠি
 
@@ -95,7 +95,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** সকাল বা বিকেল, নভেম্বর–ফেব্রুয়ারি। **কতক্ষণ:** ১–১.৫ ঘণ্টা। **টিকিট:** প্রবেশ ~৳১০–২০ (সূত্রভেদে ৳১০ বা ৳২০ — রওনা হওয়ার আগে মিলিয়ে নিন)। **ব্যবহারিক নোট:** চারপাশে সীমানা প্রাচীর নেই — গবাদি পশু ঘুরে বেড়ায়, সাবধানে হাঁটুন। নীল চাষের নিষ্ঠুর ইতিহাসটা মনে রেখে জায়গাটাকে শ্রদ্ধার চোখে দেখুন। শহর থেকে অটোতে ৳৩০–৪০ (একদিকে, আনুমানিক)।
 
 ![আমঝুপি নীলকুঠি, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Amjhupi_Kuthi.jpg)
-*ছবি: Masum-al-hasan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Amjhupi_Kuthi.jpg)*
+*ছবি: Masum-al-hasan, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Amjhupi_Kuthi.jpg)*
 
 ### ৩. ভাটপাড়া নীলকুঠি
 

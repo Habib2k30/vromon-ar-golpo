@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:31
 description: "রংপুর জেলার পার্ক ও উদ্যান: চিকলী বিল ও ওয়াটার পার্ক, কালেক্টরেট সুরভী উদ্যান, ভিন্ন জগৎ পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=900"
-cover_credit: "রংপুরের তাজহাট জমিদার বাড়ি (রাজবাড়ি) — ছবি: Davidbstanley, Wikimedia Commons "
+cover_credit: "রংপুরের তাজহাট জমিদার বাড়ি (রাজবাড়ি) — ছবি: Davidbstanley, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tajhat_Jamidar_Palace.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৪৫০–১৫০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![রংপুরের তাজহাট জমিদার বাড়ি (রাজবাড়ি)](https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=900)
-*ছবি: Davidbstanley, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tajhat_Jamidar_Palace.jpg)*
+*ছবি: Davidbstanley, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tajhat_Jamidar_Palace.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -50,7 +50,7 @@ draft: false
 **ব্যবহারিক টিপস:** অংশভেদে প্রবেশ ফি আলাদা হতে পারে, গেটে যাচাই করুন; নৌকায় শিশুদের নজরে রাখুন।
 
 ![রংপুরের তাজহাট জমিদার বাড়ি (রাজবাড়ি)](https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=900)
-*ছবি: Davidbstanley, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tajhat_Jamidar_Palace.jpg)*
+*ছবি: Davidbstanley, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tajhat_Jamidar_Palace.jpg)*
 
 ### ২. কালেক্টরেট সুরভী উদ্যান
 
@@ -63,7 +63,7 @@ draft: false
 **ব্যবহারিক টিপস:** বাগানের ফুল ছিঁড়বেন না, স্মৃতিস্তম্ভের মর্যাদা রাখুন।
 
 ![রংপুরের কারমাইকেল কলেজের প্রশাসনিক ভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Carmichael_College_Administrative_and_Bengali_Department_Building.jpg?width=900)
-*ছবি: Masnad, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Carmichael_College_Administrative_and_Bengali_Department_Building.jpg)*
+*ছবি: Masnad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Carmichael_College_Administrative_and_Bengali_Department_Building.jpg)*
 
 ### ৩. ভিন্ন জগৎ পার্ক
 
@@ -76,7 +76,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ও রাইডের ফি আগে জেনে বাজেট করুন।
 
 ![পায়রাবন্দে বেগম রোকেয়া স্মৃতিকেন্দ্রে বেগম রোকেয়ার ভাস্কর্য](https://commons.wikimedia.org/wiki/Special:FilePath/Begum_Rokeya_statue.jpg?width=900)
-*ছবি: Auyon, Wikimedia Commons, CC BY-SA 3.0 (ভাস্কর্য: আইভি জামান) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Begum_Rokeya_statue.jpg)*
+*ছবি: Auyon, Wikimedia Commons, CC BY 2.5 (ভাস্কর্য: আইভি জামান) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Begum_Rokeya_statue.jpg)*
 
 ### ৪. প্রয়াস সেনা বিনোদন পার্ক, ঘাঘট
 
@@ -89,7 +89,7 @@ draft: false
 **ব্যবহারিক টিপস:** পিকনিকের বুকিং ও প্রবেশের নিয়ম আগে জেনে নিন।
 
 ![কারমাইকেল কলেজের প্রশাসনিক ভবন, রংপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Administrative_Building_of_Carmichael_College.jpg?width=900)
-*ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Administrative_Building_of_Carmichael_College.jpg)*
+*ছবি: Carmichael College, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Administrative_Building_of_Carmichael_College.jpg)*
 
 ## খরচের ধারণা
 

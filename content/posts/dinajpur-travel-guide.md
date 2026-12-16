@@ -5,7 +5,7 @@ district: "দিনাজপুর"
 date: 2026-11-19
 description: "কান্তজিউ মন্দির, রামসাগর, নয়াবাদ মসজিদ ও রাজবাড়িসহ দিনাজপুর ভ্রমণের যাতায়াত, হোটেল, খাবার ও ২ দিনের খরচের বিস্তারিত তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nayabad_Mosque_Font_views.jpg"
-cover_credit: "নয়াবাদ মসজিদের সামনের দৃশ্য — ছবি: Jahangir Alam Onuchcha / Wikimedia Commons"
+cover_credit: "নয়াবাদ মসজিদের সামনের দৃশ্য — ছবি: Jahangir Alam Onuchcha / Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nayabad_Mosque_Font_views.jpg)"
 popular: false
 draft: false
 ---
@@ -68,7 +68,7 @@ draft: false
 
 ![কান্তজিউ মন্দিরের পোড়ামাটির কারুকাজ](https://commons.wikimedia.org/wiki/Special:FilePath/Kantanagar_Temple_(6).jpg)
 
-*ছবি: Nasir Khan Saikat / Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kantanagar_Temple_(6).jpg)*
+*ছবি: Nasir Khan Saikat / Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kantanagar_Temple_(6).jpg)*
 
 ### ২. নয়াবাদ মসজিদ
 
@@ -80,7 +80,7 @@ draft: false
 
 ![নয়াবাদ মসজিদের সামনের দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Nayabad_Mosque_Font_views.jpg)
 
-*ছবি: Jahangir Alam Onuchcha / Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nayabad_Mosque_Font_views.jpg)*
+*ছবি: Jahangir Alam Onuchcha / Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nayabad_Mosque_Font_views.jpg)*
 
 ### ৩. রামসাগর
 
@@ -90,9 +90,9 @@ draft: false
 
 সকাল বা বিকেলে গেলে রোদ কম থাকে এবং পানির ধারে হাঁটা আরামদায়ক হয়। পুরো এলাকা ঘুরতে ২–৩ ঘণ্টা রাখুন। প্রবেশ ফি সূত্রভেদে প্রায় ২০–৩০ টাকা দেখা গেছে; নৌকা, খাবার বা অন্য সুবিধার খরচ আলাদা হতে পারে। গেটে বর্তমান ফি ও খোলার সময় মিলিয়ে নিন। পাড়ের কাছে পিচ্ছিল জায়গায় সতর্ক থাকুন এবং পানিতে নামার আগে স্থানীয় নির্দেশনা জানুন।
 
-![রামসাগর দিঘির পানির দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Ramsagar_in_Dinajpur.jpg)
+![রামসাগর দিঘির পানির দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Ramsagar_in_Dinajpur_.jpg?width=900)
 
-*ছবি: Salim_Khandoker / Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ramsagar_in_Dinajpur.jpg)*
+*ছবি: Salim_Khandoker (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ramsagar_in_Dinajpur_.jpg)*
 
 ### ৪. দিনাজপুর রাজবাড়ি
 

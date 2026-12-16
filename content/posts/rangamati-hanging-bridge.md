@@ -5,7 +5,7 @@ district: "রাঙ্গামাটি"
 date: 2026-12-16
 description: "রাঙ্গামাটি ঝুলন্ত সেতু: পর্যটন কমপ্লেক্সে অবস্থান, টিকিটের দাম, পানি বাড়লে বন্ধ থাকার তথ্য, যাওয়ার উপায় ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rangamati_Hanging_Bridge_View.jpg?width=900"
-cover_credit: "রাঙ্গামাটির ঝুলন্ত সেতু — ছবি: Md. Asifur Rahaman, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "রাঙ্গামাটির ঝুলন্ত সেতু — ছবি: Md. Asifur Rahaman, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rangamati_Hanging_Bridge_View.jpg)"
 popular: false
 draft: false
 ---

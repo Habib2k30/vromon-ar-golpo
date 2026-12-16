@@ -5,7 +5,7 @@ district: "চাঁদপুর"
 date: 2026-11-30
 description: "চাঁদপুর ঘুরে দেখা: ঢাকা থেকে লঞ্চ-বাস ভাড়া, তিন নদীর মোহনা, ইলিশ ঘাট, হাজীগঞ্জ মসজিদ, খরচ ও হোটেল।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur_seen_from_the_river_05.jpg?width=900"
-cover_credit: "চাঁদপুর — ছবি: Kritzolina, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "চাঁদপুর — ছবি: Kritzolina, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandpur_seen_from_the_river_05.jpg)"
 popular: false
 draft: false
 ---
@@ -19,7 +19,7 @@ draft: false
 - **সম্ভাব্য খরচ:** ২ দিন ১ রাতে জনপ্রতি ৳২,৫৪০–৪,৩৪০ (প্রায় ৳২,৫০০–৪,৪০০)।
 
 ![তিন নদীর মোহনা — বড় স্টেশন মোলহেড, চাঁদপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Boro%20Station.jpg)
-*ছবি: DelwarHossain, CC BY-SA 4.0 — বড় স্টেশন মোলহেড; পদ্মা, মেঘনা ও ডাকাতিয়া নদীর মিলনস্থল। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandpur%20Boro%20Station.jpg)*
+*ছবি: DelwarHossain, CC BY-SA 4.0 — বড় স্টেশন মোলহেড; পদ্মা, মেঘনা ও ডাকাতিয়া নদীর মিলনস্থল। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandpur_Boro_Station.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -55,7 +55,7 @@ draft: false
 লঞ্চঘাট ও বাস টার্মিনাল থেকে শহরের ভেতরে রিকশা ও অটোরিকশা চলে। মোলহেড, বড় স্টেশন ও অঙ্গীকার ভাস্কর্য শহরের ভেতরেই, রিকশায় ৳২০–৫০-এ ঘোরা যায়। হাজীগঞ্জ ও ফরিদগঞ্জ যেতে সিএনজি বা বাস লাগে, ভাড়া ৳৩০–১০০ (দূরত্বভেদে)।
 
 ![চাঁদপুর লঞ্চঘাট](https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Lanch%20Ghat.jpg)
-*ছবি: AsikBinRahim, CC BY-SA 4.0 — চাঁদপুর লঞ্চঘাট, দেশের অন্যতম গুরুত্বপূর্ণ নদীবন্দর। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandpur%20Lanch%20Ghat.jpg)*
+*ছবি: AsikBinRahim, CC BY-SA 4.0 — চাঁদপুর লঞ্চঘাট, দেশের অন্যতম গুরুত্বপূর্ণ নদীবন্দর। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandpur_Lanch_Ghat.jpg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো
 
@@ -102,7 +102,7 @@ draft: false
 **ইলিশ কেনার টিপস:** দরদাম করে কিনুন; তাজা ইলিশ চিনবেন লাল ফুলকা, উজ্জ্বল চোখ আর শক্ত শরীর দেখে। অক্টোবর ২০২৬-এর দাম ছিল: ১ কেজি ওজনের ইলিশ ৳২,২০০–২,৬০০, ৭০০–৮০০ গ্রামের ৳২,০০০–২,২০০ প্রতি কেজি, ৪০০–৫০০ গ্রামের ৳১,৩০০–১,৫০০ প্রতি কেজি। দাম মৌসুম ও সরবরাহভেদে বদলায়, তাই ঘাটে গিয়ে মিলিয়ে নিন। বাড়ি নিতে চাইলে বরফের বাক্স কিনে নিন। নিষেধাজ্ঞার সময় জাটকা (ছোট ইলিশ) কিনবেন না।
 
 ![চাঁদপুরে মা ইলিশ](https://commons.wikimedia.org/wiki/Special:FilePath/Safe%20mother%20hilsa%20fish.jpg)
-*ছবি: DelwarHossain, CC BY-SA 4.0 — চাঁদপুরে স্পিডবোটে মা ইলিশ; মা ইলিশ রক্ষায় প্রতি বছর অক্টোবরে ২২ দিনের নিষেধাজ্ঞা থাকে। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Safe%20mother%20hilsa%20fish.jpg)*
+*ছবি: DelwarHossain, CC BY-SA 4.0 — চাঁদপুরে স্পিডবোটে মা ইলিশ; মা ইলিশ রক্ষায় প্রতি বছর অক্টোবরে ২২ দিনের নিষেধাজ্ঞা থাকে। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Safe_mother_hilsa_fish.jpg)*
 
 ### ৩. রক্তধারা স্মৃতিসৌধ
 
@@ -132,7 +132,7 @@ draft: false
 **টিপস:** মসজিদে ঢোকার সময় শালীন পোশাক পরুন, জুতা খুলে ঢুকুন, নামাজের সময় ছবি তোলা থেকে বিরত থাকুন।
 
 ![হাজীগঞ্জ বড় মসজিদ, চাঁদপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Hajigonj%20big%20mosque.jpg)
-*ছবি: DelwarHossain, CC BY-SA 4.0 — হাজীগঞ্জ বড় মসজিদ, চাঁদপুর। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hajigonj%20big%20mosque.jpg)*
+*ছবি: DelwarHossain, CC BY-SA 4.0 — হাজীগঞ্জ বড় মসজিদ, চাঁদপুর। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hajigonj_big_mosque.jpg)*
 
 ### ৬. লোহাগড় মঠ
 
@@ -153,7 +153,7 @@ draft: false
 **টিপস:** বাসিন্দাদের বাড়ির অংশে ঢুকবেন না; মসজিদে নামাজের সময় শান্ত থাকুন।
 
 ![রূপসা জমিদার বাড়ি, চাঁদপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Rupsha%20Zamindar%20Bari%2001.jpg)
-*ছবি: Kritzolina, CC BY-SA 4.0 — রূপসা জমিদার বাড়ি, ফরিদগঞ্জ, চাঁদপুর। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rupsha%20Zamindar%20Bari%2001.jpg)*
+*ছবি: Kritzolina, CC BY-SA 4.0 — রূপসা জমিদার বাড়ি, ফরিদগঞ্জ, চাঁদপুর। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rupsha_Zamindar_Bari_01.jpg)*
 
 ### ৮. মেঘনার চর — মিনি কক্সবাজার
 

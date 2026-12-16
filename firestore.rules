@@ -1,37 +1,113 @@
 rules_version = '2';
 
 // ভ্রমণ আর গল্প — Firestore নিরাপত্তা নিয়ম
-// Firebase Console → Firestore Database → Rules-এ এই পুরোটা বসিয়ে Publish করুন।
-// সাধারণ ইউজার: শুধু নিজের তথ্য (users/{নিজের uid}) পড়তে/লিখতে পারবে।
-// অ্যাডমিন (habibexpress4@gmail.com): সব ইউজারের তথ্য পড়তে পারবে
-// (অ্যাডমিন প্যানেলে ইউজার সংখ্যা ও দেশ অনুযায়ী তালিকার জন্য)।
+// ⚠️ এই ফাইল বদলালেই সাইটে কার্যকর হয় না — Firebase Console →
+// Firestore Database → Rules-এ এই পুরোটা বসিয়ে Publish করতে হবে।
+// সাধারণ ইউজার: শুধু নিজের তথ্য (users/{নিজের uid}) পড়তে/লিখতে পারবে,
+// তাও শুধু নিচের অনুমোদিত ফিল্ডগুলো, নির্দিষ্ট আকারের মধ্যে।
+// অ্যাডমিন (habibexpress4@gmail.com, ইমেইল যাচাই করা থাকতে হবে):
+// সব ইউজারের তথ্য পড়তে পারবে ও নোটিফিকেশন পাঠাতে/মুছতে পারবে।
 // notifications: সবাই পড়তে পারবে (বেল 🔔), লেখা/মুছা শুধু অ্যাডমিন।
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email == 'habibexpress4@gmail.com';
+        && 'email' in request.auth.token
+        && request.auth.token.email == 'habibexpress4@gmail.com'
+        && 'email_verified' in request.auth.token
+        && request.auth.token.email_verified == true;
+    }
+
+    // ঐচ্ছিক স্ট্রিং ফিল্ড: থাকলে স্ট্রিং হতে হবে ও দৈর্ঘ্যের সীমার মধ্যে
+    function optStr(d, field, maxLen) {
+      return !(field in d) || (d[field] is string && d[field].size() <= maxLen);
+    }
+    // ঐচ্ছিক তালিকা ফিল্ড: থাকলে list হতে হবে ও আইটেম সংখ্যার সীমার মধ্যে
+    // (Rules-এ তালিকার প্রতিটি আইটেম ঘুরে যাচাই করা যায় না — ক্লায়েন্ট
+    //  js/auth.js প্রতিটি আইটেম স্যানিটাইজ করে পাঠায়।)
+    function optList(d, field, maxItems) {
+      return !(field in d) || (d[field] is list && d[field].size() <= maxItems);
+    }
+    function optNum(d, field, maxVal) {
+      return !(field in d)
+        || ((d[field] is int || d[field] is float) && d[field] >= 0 && d[field] <= maxVal);
+    }
+
+    function validUser(d) {
+      return d.keys().hasOnly([
+          'displayName', 'name', 'email', 'district', 'country', 'timezone',
+          'language', 'plan', 'history', 'visited', 'visitedCountries',
+          'visitedPhotos', 'visitedPhotosJson', 'stats', 'updatedAt'])
+        && optStr(d, 'displayName', 100)
+        && optStr(d, 'name', 100)
+        && optStr(d, 'district', 60)
+        && optStr(d, 'country', 60)
+        && optStr(d, 'timezone', 60)
+        && optStr(d, 'language', 20)
+        // email থাকলে নিজের লগইন ইমেইলের সঙ্গেই মিলতে হবে
+        && optStr(d, 'email', 254)
+        && (!('email' in d) || !('email' in request.auth.token)
+            || d.email == request.auth.token.email)
+        && optList(d, 'plan', 200)
+        && optList(d, 'history', 30)
+        && optList(d, 'visited', 64)
+        && optList(d, 'visitedCountries', 16)
+        // ছবি: নতুন ফরম্যাটে একটাই JSON স্ট্রিং — মোট আকারের সীমা এখানেই
+        // যাচাই হয় (~৭০০KB)। পুরনো map ফরম্যাট শুধু আগের ডেটা পড়া/মাইগ্রেশনের
+        // জন্য রাখা; ক্লায়েন্ট সেভের সময় map মুছে JSON-এ নিয়ে যায়।
+        // (Rules-এ map-এর সব value যোগ করে মোট আকার মাপা যায় না, তাই
+        //  মোট সীমা কার্যকর করতে JSON স্ট্রিং ফরম্যাট ব্যবহার করা হয়েছে।)
+        && optStr(d, 'visitedPhotosJson', 700000)
+        && (!('visitedPhotos' in d)
+            || (d.visitedPhotos is map && d.visitedPhotos.size() <= 64))
+        && (!('stats' in d) || (d.stats is map
+            && d.stats.keys().hasOnly(['places', 'food', 'reviews', 'photos', 'points'])
+            && optNum(d.stats, 'places', 100000)
+            && optNum(d.stats, 'food', 100000)
+            && optNum(d.stats, 'reviews', 100000)
+            && optNum(d.stats, 'photos', 100000)
+            && optNum(d.stats, 'points', 1000000)))
+        && (!('updatedAt' in d) || d.updatedAt is timestamp);
     }
 
     match /users/{userId} {
       // নিজের তথ্য নিজে; অ্যাডমিন সবার তথ্য পড়তে পারবে
       allow read: if request.auth != null
         && (request.auth.uid == userId || isAdmin());
-      // লেখা/বদলানো/মুছা শুধু নিজের তথ্যে
-      allow create, update, delete: if request.auth != null
+      // লেখা/বদলানো শুধু নিজের তথ্যে, অনুমোদিত ফিল্ড ও আকারের মধ্যে
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && validUser(request.resource.data);
+      allow delete: if request.auth != null
         && request.auth.uid == userId;
+    }
+
+    function validNotification(d) {
+      return d.keys().hasOnly(['title', 'body', 'link', 'createdBy', 'createdAt'])
+        && 'title' in d
+        && d.title is string
+        && d.title.size() > 0
+        && d.title.size() <= 200
+        && optStr(d, 'body', 500)
+        // link: খালি, আপেক্ষিক পথ (posts/... বা /...), অথবা এই সাইটেরই https ঠিকানা।
+        // javascript:/data:/অন্য সাইটের লিংক চলবে না।
+        && optStr(d, 'link', 500)
+        && (!('link' in d) || d.link == ''
+            || d.link.matches('^#[^\\s]*$')
+            || d.link.matches('^/[^/\\s][^\\s]*$')
+            || d.link.matches('^[A-Za-z0-9._~-]+(/[A-Za-z0-9._~%/-]*)?([?#][^\\s]*)?$')
+            || d.link.matches('^https://habib2k30[.]github[.]io/vromon-ar-golpo(/[^\\s]*)?$'))
+        && (!('createdBy' in d) || d.createdBy == 'habibexpress4@gmail.com')
+        && (!('createdAt' in d) || d.createdAt is timestamp);
     }
 
     match /notifications/{notifId} {
       // বেলের নোটিফিকেশন সবাই দেখতে পারবে (লগইন ছাড়াও)
       allow read: if true;
-      // পাঠানো/বদলানো/মুছা শুধু অ্যাডমিন
-      allow create: if isAdmin()
-        && request.resource.data.title is string
-        && request.resource.data.title.size() > 0
-        && request.resource.data.title.size() <= 200;
-      allow update, delete: if isAdmin();
+      // পাঠানো/বদলানো/মুছা শুধু অ্যাডমিন (যাচাই করা ইমেইলসহ)
+      allow create, update: if isAdmin() && validNotification(request.resource.data);
+      allow delete: if isAdmin();
     }
 
     // অন্য সব জায়গায় প্রবেশ বন্ধ

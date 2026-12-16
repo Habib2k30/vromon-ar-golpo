@@ -1,9 +1,11 @@
 ---
-title: "নড়াইলের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৫টি)"
+title: "নড়াইলের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৫টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "নড়াইল"
 date: 2026-12-16
 description: "নড়াইল জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অরুণিমা রিসোর্ট গলফ ক্লাব, চিত্রা রিসোর্ট, নিরিবিলি পিকনিক স্পট আবাসিক হোটেলসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE_%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0_%E0%A6%A4%E0%A7%80%E0%A6%B0%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%81%E0%A6%A7%E0%A6%BE_%E0%A6%98%E0%A6%BE%E0%A6%9F,_%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2.jpg?width=900"
+cover_credit: "চিত্রা নদীর তীরে বাঁধা ঘাট, নড়াইল — ছবি: Mamunkhl, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE_%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0_%E0%A6%A4%E0%A7%80%E0%A6%B0%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%81%E0%A6%A7%E0%A6%BE_%E0%A6%98%E0%A6%BE%E0%A6%9F,_%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2.jpg)"
 draft: false
 ---
 

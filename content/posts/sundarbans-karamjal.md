@@ -5,7 +5,7 @@ district: "খুলনা"
 date: 2026-12-16
 description: "সুন্দরবন করমজল: হরিণ ও কুমির প্রজনন কেন্দ্র, মংলা থেকে নৌকা, বন বিভাগের অনুমতি, বন্ধের মৌসুম, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Deers_of_Sundarbans_17.jpg?width=900"
-cover_credit: "করমজলে চিত্রা হরিণ, সুন্দরবন — ছবি: Fabian Roudra Baroi, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "করমজলে চিত্রা হরিণ, সুন্দরবন — ছবি: Fabian Roudra Baroi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Deers_of_Sundarbans_17.jpg)"
 popular: true
 draft: false
 ---

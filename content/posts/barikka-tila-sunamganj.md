@@ -5,7 +5,7 @@ district: "সুনামগঞ্জ"
 date: 2026-12-16
 description: "বারিক্কা টিলা বা বারেক টিলা, তাহিরপুর, সুনামগঞ্জ: যাদুকাটা নদী ও মেঘালয়ের পাহাড়ের দৃশ্য, কিভাবে যাবেন, সেরা সময়, আনুমানিক খরচ ও তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jadukata_river,_Bangladesh.jpg?width=900"
-cover_credit: "বারিক্কা টিলার পাশ দিয়ে বয়ে যাওয়া যাদুকাটা নদী — ছবি: Asikul Islam Himel, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "বারিক্কা টিলার পাশ দিয়ে বয়ে যাওয়া যাদুকাটা নদী — ছবি: Asikul Islam Himel, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jadukata_river,_Bangladesh.jpg)"
 popular: false
 draft: false
 ---

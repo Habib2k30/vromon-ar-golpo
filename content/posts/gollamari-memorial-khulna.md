@@ -5,7 +5,7 @@ district: "খুলনা"
 date: 2026-12-16
 description: "গল্লামারি স্মৃতিসৌধ খুলনা: ১৯৭১ সালের বধ্যভূমির ইতিহাস, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gollamari_Sritisoudho.jpg?width=900"
-cover_credit: "খুলনার গল্লামারি স্মৃতিসৌধ — ছবি: Sumon Mallick, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "খুলনার গল্লামারি স্মৃতিসৌধ — ছবি: Sumon Mallick, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gollamari_Sritisoudho.jpg)"
 draft: false
 ---
 খুলনা শহরের দক্ষিণে ময়ূর নদীর পাড়ে গল্লামারি স্মৃতিসৌধ নীরবে দাঁড়িয়ে আছে ১৯৭১ সালের মুক্তিযুদ্ধের এক বেদনাদায়ক অধ্যায়ের সাক্ষী হয়ে। এটি দক্ষিণাঞ্চলের অন্যতম বড় বধ্যভূমি হিসেবে পরিচিত বলে জানা যায়। আনন্দ-ভ্রমণের জায়গা না হলেও ইতিহাস জানতে ও শহীদদের প্রতি শ্রদ্ধা জানাতে খুলনায় এলে এখানে কিছুক্ষণ থামা উচিত। এই লেখায় জায়গাটির ইতিহাস, কিভাবে যাবেন ও আনুমানিক খরচ সাজিয়ে দিলাম।

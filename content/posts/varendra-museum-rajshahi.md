@@ -5,7 +5,7 @@ district: "রাজশাহী"
 date: 2026-12-16
 description: "বরেন্দ্র জাদুঘর রাজশাহী: বাংলাদেশের সবচেয়ে পুরোনো জাদুঘর, সংগ্রহ, কিভাবে যাবেন, খোলার সময়, টিকিট ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Varendra_Research_Museum_0883.jpg?width=900"
-cover_credit: "রাজশাহীর বরেন্দ্র জাদুঘর — ছবি: Galib Tufan, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
+cover_credit: "রাজশাহীর বরেন্দ্র জাদুঘর — ছবি: Galib Tufan, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Varendra_Research_Museum_0883.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** শহরের ভেতর থেকে এসে জনপ্রতি প্রায় ৳২২০–৪২০ (যাতায়াত, টিকিট ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![বরেন্দ্র জাদুঘর, রাজশাহী](https://commons.wikimedia.org/wiki/Special:FilePath/Varendra_Research_Museum_0883.jpg?width=900)
-*ছবি: Galib Tufan, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Varendra_Research_Museum_0883.jpg)*
+*ছবি: Galib Tufan, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Varendra_Research_Museum_0883.jpg)*
 
 ## রাজশাহী শহর থেকে যাওয়ার উপায়
 

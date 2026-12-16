@@ -5,7 +5,7 @@ district: "সুনামগঞ্জ"
 date: 2026-12-16
 description: "টাঙ্গুয়ার হাওর সুনামগঞ্জ: হাউসবোটে নিষেধাজ্ঞা ও সর্বশেষ নিয়ম, কিভাবে যাবেন, সেরা সময়, আনুমানিক খরচ, নিরাপত্তা ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tanguar%20haor,%20Bangladesh%2001.jpg?width=900"
-cover_credit: "সুনামগঞ্জের টাঙ্গুয়ার হাওর — ছবি: Abdul Momin, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "সুনামগঞ্জের টাঙ্গুয়ার হাওর — ছবি: Abdul Momin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tanguar_haor,_Bangladesh_01.jpg)"
 popular: true
 draft: false
 ---

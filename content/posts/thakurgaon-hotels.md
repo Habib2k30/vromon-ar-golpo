@@ -1,11 +1,11 @@
 ---
-title: "ঠাকুরগাঁওের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৬টি)"
+title: "ঠাকুরগাঁওের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৬টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "ঠাকুরগাঁও"
 date: 2026-12-16
 description: "ঠাকুরগাঁও জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — ইএসডিএফ গেস্ট হাউস ঠাকুরগাঁও, সোনার বাংলা রিসোর্ট, হোটেল অ্যাড্রেস ইনসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Circuit_house%2C_Thakurgaon.jpg?width=900"
-cover_credit: "ঠাকুরগাঁও — ছবি: Anup Sadi, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ঠাকুরগাঁও — ছবি: Anup Sadi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Circuit_house,_Thakurgaon.jpg)"
 draft: false
 ---
 

@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:58
 description: "মুন্সীগঞ্জের পার্ক: মানা বে ওয়াটার পার্ক (গজারিয়া), ডিসি পার্ক, মডার্ন পার্ক অ্যান্ড রিসোর্ট, মাওয়া নদীপাড় ও আড়িয়াল বিল — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ferry_in_Mawa_Ghat_Munshiganj_Bangladesh_(4).JPG?width=900"
-cover_credit: "মাওয়া ঘাট, মুন্সীগঞ্জ — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0)"
+cover_credit: "মাওয়া ঘাট, মুন্সীগঞ্জ — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ferry_in_Mawa_Ghat_Munshiganj_Bangladesh_(4).JPG)"
 popular: false
 draft: false
 ---

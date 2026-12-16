@@ -5,7 +5,7 @@ district: "ঝালকাঠি"
 date: 2026-12-16
 description: "ঝালকাঠির সুগন্ধা নদী: নদীর পাড়, পৌর মিনি পার্ক, লঞ্চঘাট, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচের সব তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Jhalokati_District_locator_map.svg?width=900"
-cover_credit: "বাংলাদেশের মানচিত্রে ঝালকাঠি জেলার অবস্থান — মানচিত্র: Nafsadh, Wikimedia Commons (CC0)"
+cover_credit: "বাংলাদেশের মানচিত্রে ঝালকাঠি জেলার অবস্থান — মানচিত্র: Nafsadh, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Jhalokati_District_locator_map.svg)"
 popular: false
 draft: false
 ---

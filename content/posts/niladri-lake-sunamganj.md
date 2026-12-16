@@ -5,7 +5,7 @@ district: "সুনামগঞ্জ"
 date: 2026-12-16
 description: "নীলাদ্রি লেক বা শহীদ সিরাজ লেক, টেকেরঘাট, তাহিরপুর, সুনামগঞ্জ: ইতিহাস, কিভাবে যাবেন, সেরা সময়, আনুমানিক খরচ ও নিরাপত্তা তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_blue_lake_of_niladri.jpg?width=900"
-cover_credit: "টেকেরঘাটের নীলাদ্রি লেক — ছবি: Emonjnu, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "টেকেরঘাটের নীলাদ্রি লেক — ছবি: Emonjnu, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_blue_lake_of_niladri.jpg)"
 popular: true
 draft: false
 ---

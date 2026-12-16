@@ -1,9 +1,11 @@
 ---
-title: "জামালপুরের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৯টি)"
+title: "জামালপুরের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৯টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "জামালপুর"
 date: 2026-12-16
 description: "জামালপুর জেলার ৯টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — গ্র্যান্ড দেলোয়ার, হোটেল গ্র্যান্ড সেফির, হোটেল তাজমহলসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Hazrat_Shah_Jamal,_Jamalpur_(2).jpg?width=900"
+cover_credit: "হযরত শাহ জামালের মাজার, জামালপুর — ছবি: Nahian, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shrine_of_Hazrat_Shah_Jamal,_Jamalpur_(2).jpg)"
 draft: false
 ---
 

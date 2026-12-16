@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-02
 description: "জাতীয় সংসদ ভবন ঢাকা: লুই কানের স্থাপত্য, ইতিহাস, কিভাবে যাবেন, ভেতরে ঢোকার নিয়ম, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jatiya_Sangsad_Bhaban,_Dhaka,_Bangladesh.jpg?width=900"
-cover_credit: "ঢাকার জাতীয় সংসদ ভবন — ছবি: Subarashitours, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ঢাকার জাতীয় সংসদ ভবন — ছবি: Subarashitours, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jatiya_Sangsad_Bhaban,_Dhaka,_Bangladesh.jpg)"
 popular: true
 draft: false
 ---
@@ -58,7 +58,7 @@ draft: false
 **ব্যবহারিক টিপস:** ভেতরে ঢোকার চেষ্টা করবেন না; অনুমতি ছাড়া মূল ভবনের দিকে এগিয়ে যাওয়া বা নিষিদ্ধ জায়গায় ছবি তোলা থেকে বিরত থাকুন।
 
 ![জাতীয় সংসদ ভবন, শেরেবাংলা নগর](https://commons.wikimedia.org/wiki/Special:FilePath/Sangshad_3.jpg?width=900)
-*ছবি: Rossi101, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sangshad_3.jpg)*
+*ছবি: Rossi101, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sangshad_3.jpg)*
 
 ### ২. মানিক মিয়া এভিনিউ ও সবুজ চত্বর
 

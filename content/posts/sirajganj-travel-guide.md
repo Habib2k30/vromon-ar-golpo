@@ -5,7 +5,7 @@ district: "সিরাজগঞ্জ"
 date: 2026-11-22
 description: "সিরাজগঞ্জ ঘুরে দেখা: যমুনা ব্রিজ, চায়না বাঁধ, শাহজাদপুর রবীন্দ্র কাছারিবাড়ি, নবরত্ন মন্দির, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Boat%20in%20the%20Jamuna%20Bridge%20West%20Bank%20Eco-Park%2C%20Bangladesh.jpg"
-cover_credit: "যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা — ছবি: Ashraful Islam Shimul, CC BY-SA 4.0 (Wikimedia Commons)"
+cover_credit: "যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা — ছবি: Ashraful Islam Shimul, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** জায়গাগুলো কয়েকটি উপজেলায় ছড়ানো — একদিনে সব হবে না, তাই কোন দিন কোন দিক যাবেন আগে ঠিক করে নিন। যমুনায় সাঁতার নামা বিপজ্জনক, নদীর কিনারায় সতর্ক থাকুন
 
 ![সিরাজগঞ্জের দিক থেকে যমুনা সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg)
-*ছবি: George achik, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg)*
+*ছবি: George achik, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jomuna_Brige_Morning_time,_In_Shirajgonj,_Bangladesh.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -82,7 +82,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** বিকেল থেকে সূর্যাস্ত; শরতে কাশফুল, শীতে চর। **কতক্ষণ:** ১.৫–২.৫ ঘণ্টা। **টিপস:** যমুনায় সাঁতার নামবেন না — স্রোত প্রবল, বাঁধের কাছে পানিতে নামতে গিয়ে দুর্ঘটনার খবর আছে। পিচ্ছিল ব্লক আর কিনারা থেকে শিশুদের দূরে রাখুন। নৌকায় উঠলে লাইফ জ্যাকেট পরুন, ভাড়া, পথ আর ফেরার জায়গা আগেই ঠিক করুন।
 
 ![যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা](https://commons.wikimedia.org/wiki/Special:FilePath/Boat%20in%20the%20Jamuna%20Bridge%20West%20Bank%20Eco-Park%2C%20Bangladesh.jpg)
-*ছবি: Ashraful Islam Shimul, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boat%20in%20the%20Jamuna%20Bridge%20West%20Bank%20Eco-Park%2C%20Bangladesh.jpg)*
+*ছবি: Ashraful Islam Shimul, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg)*
 
 ### ৩. শাহজাদপুর রবীন্দ্র কাছারিবাড়ি (রবীন্দ্র স্মৃতি জাদুঘর)
 
@@ -93,7 +93,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** নভেম্বর–ফেব্রুয়ারি, সকালে। **কতক্ষণ:** ১–১.৫ ঘণ্টা। **টিপস:** গুরুত্বপূর্ণ — ২০২৫ সালের জুনে এক ঘটনার পর দর্শনার্থী প্রবেশ কিছুদিন বন্ধ ছিল, পরে খুললেও ২০২৬ সালের মে মাসে বড় সংস্কারকাজের জন্য জাদুঘর আবার দর্শনার্থীদের জন্য বন্ধ ছিল বলে সংবাদে এসেছে; সংস্কার শেষ হওয়ার কথা ছিল ২০২৬ সালের জুনের মধ্যে। এখন পুরোপুরি খুলেছে কিনা যাচাই করা যায়নি — রওনা হওয়ার আগে অবশ্যই খোলা আছে কিনা জেনে নিন। টিকিট নিয়েও মতভেদ আছে (কোথাও ৳২০, কোথাও দেশি দর্শনার্থী ৳৩০) — গেটে মিলিয়ে নিন। বন্ধের দিন ও খোলার সময়ও আগে জেনে নিন।
 
 ![শাহজাদপুর রবীন্দ্র কাছারিবাড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Rabindra%20Kachari%20Bari%20%28Shahzadpur%29%2002.jpg)
-*ছবি: Khalidrahman, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rabindra%20Kachari%20Bari%20%28Shahzadpur%29%2002.jpg)*
+*ছবি: Khalidrahman, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rabindra_Kachari_Bari_(Shahzadpur)_02.jpg)*
 
 ### ৪. হাটিকুমরুল নবরত্ন মন্দির (উল্লাপাড়া)
 
@@ -104,7 +104,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** নভেম্বর–ফেব্রুয়ারি, সকাল বা বিকেলের নরম আলোয়। **কতক্ষণ:** ৪৫ মিনিট–১ ঘণ্টা। **টিপস:** হাটিকুমরুল গোলচত্বর থেকে মন্দির প্রায় ১ কিমি — রিকশা, ভ্যান বা সিএনজিতে যাওয়া যায়। টিকিট, খোলার সময় ও বন্ধের দিন যাচাই করা যায়নি — গিয়ে জেনে নিন। পুরনো কাঠামোয় ওঠা বা দেয়ালে হাত দেওয়া থেকে বিরত থাকুন।
 
 ![হাটিকুমরুল নবরত্ন মন্দিরের সম্মুখভাগ](https://commons.wikimedia.org/wiki/Special:FilePath/Nabaratna%20Temple%20front%20View.jpg)
-*ছবি: Rehan Uddin Mahmud, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nabaratna%20Temple%20front%20View.jpg)*
+*ছবি: Rehan Uddin Mahmud, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nabaratna_Temple_front_View.jpg)*
 
 ### ৫. এনায়েতপুর দরবার শরীফ (বেলকুচি)
 
@@ -123,7 +123,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** জুলাই–সেপ্টেম্বর (আষাঢ়–শ্রাবণে পানি সবচেয়ে বেশি, ভাদ্র–আশ্বিন পর্যন্ত থাকতে পারে)। **কতক্ষণ:** নৌকায় ১.৫–৩ ঘণ্টা। **টিপস:** যাত্রী নৌকায় কুন্দইল সেতু পর্যন্ত জনপ্রতি প্রায় ৳২০ আর পুরো নৌকা ঘণ্টায় প্রায় ৳১০০–২০০ — এমন হিসাব ২০২৬ সালের প্রতিবেদনে এসেছে; ভাড়া নৌকা, পথ ও মৌসুম অনুযায়ী বদলায়, ওঠার আগে ঠিক করে নিন। লাইফ জ্যাকেট পরুন, ঝড়ের আবহাওয়ায় নৌকায় উঠবেন না, সন্ধ্যার আগেই ফিরুন।
 
 ![বর্ষায় চলনবিলের বিস্তীর্ণ জলরাশি](https://commons.wikimedia.org/wiki/Special:FilePath/Chalan%20Beel.jpg)
-*ছবি: Jubair Bin Iqbal, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chalan%20Beel.jpg)*
+*ছবি: Jubair Bin Iqbal, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chalan_Beel.jpg)*
 
 ### ৭. তাঁতপল্লি ও কাপড়ের হাট (শাহজাদপুর, বেলকুচি ও এনায়েতপুর)
 

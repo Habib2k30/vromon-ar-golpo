@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:23
 description: "রাজশাহী জেলার পার্ক ও উদ্যান: শহীদ এ.এইচ.এম কামারুজ্জামান কেন্দ্রীয় উদ্যান ও চিড়িয়াখানা, পদ্মা গার্ডেন ও টি-বাঁধ, শহীদ জিয়া শিশু পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20and%20boat%20at%20Shaheed%20A.H.M%20Qamaruzzaman%20Central%20Park%2C%20Rajshahi.jpg?width=900"
-cover_credit: "কেন্দ্রীয় উদ্যানের লেক ও নৌকা, রাজশাহী — ছবি: Kazi Faysal (Wikimedia Commons)"
+cover_credit: "কেন্দ্রীয় উদ্যানের লেক ও নৌকা, রাজশাহী — ছবি: Kazi Faysal (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lake_and_boat_at_Shaheed_A.H.M_Qamaruzzaman_Central_Park,_Rajshahi.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৩০০–১০০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![কেন্দ্রীয় উদ্যানের লেক ও নৌকা, রাজশাহী](https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20and%20boat%20at%20Shaheed%20A.H.M%20Qamaruzzaman%20Central%20Park%2C%20Rajshahi.jpg?width=900)
-*ছবি: Kazi Faysal (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lake%20and%20boat%20at%20Shaheed%20A.H.M%20Qamaruzzaman%20Central%20Park%2C%20Rajshahi.jpg)*
+*ছবি: Kazi Faysal (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lake_and_boat_at_Shaheed_A.H.M_Qamaruzzaman_Central_Park,_Rajshahi.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -49,7 +49,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ফি ও খোলার সময় গেটের নোটিশে যাচাই করে নিন; ছুটির দিনে ভিড় বেশি হয়।
 
 ![কেন্দ্রীয় উদ্যানের লেক ও নৌকা, রাজশাহী](https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20and%20boat%20at%20Shaheed%20A.H.M%20Qamaruzzaman%20Central%20Park%2C%20Rajshahi.jpg?width=900)
-*ছবি: Kazi Faysal (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lake%20and%20boat%20at%20Shaheed%20A.H.M%20Qamaruzzaman%20Central%20Park%2C%20Rajshahi.jpg)*
+*ছবি: Kazi Faysal (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lake_and_boat_at_Shaheed_A.H.M_Qamaruzzaman_Central_Park,_Rajshahi.jpg)*
 
 ### ২. পদ্মা গার্ডেন ও টি-বাঁধ
 
@@ -61,7 +61,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নদীর পাড়ে শিশুদের হাত ধরে রাখুন; বর্ষায় পানি বেড়ে গেলে বাঁধের নিচে নামবেন না।
 
-![রাজশাহীতে পদ্মা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River%2C_Rajshahi_(03?width=900)
+![রাজশাহীতে পদ্মা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River,_Rajshahi_(03).JPG?width=900)
 *ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_River,_Rajshahi_(03).JPG)*
 
 ### ৩. শহীদ জিয়া শিশু পার্ক
@@ -75,7 +75,7 @@ draft: false
 **ব্যবহারিক টিপস:** কোন রাইড চালু আছে তা গেটে জেনে টিকিট কাটুন; রাইডের ফি আলাদা হতে পারে।
 
 ![রাজশাহীর শহীদ জিয়া শিশু পার্ক](https://commons.wikimedia.org/wiki/Special:FilePath/Shahid_Zia_Shishu_Park_23.jpg?width=900)
-*ছবি: Nahid.rajbd, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shahid_Zia_Shishu_Park_23.jpg)*
+*ছবি: Nahid.rajbd, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shahid_Zia_Shishu_Park_23.jpg)*
 
 ## খরচের ধারণা
 

@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:05
 description: "কক্সবাজারের পার্ক: ডুলাহাজারা সাফারি পার্ক, হিমছড়ি ও মেধাকচ্ছপিয়া জাতীয় উদ্যান, রেডিয়েন্ট ফিশ ওয়ার্ল্ড, সি পার্ল ওয়াটার পার্ক — খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Himchari_National_Park_(2).jpg?width=900"
-cover_credit: "হিমছড়ি জাতীয় উদ্যান, কক্সবাজার — ছবি: Rocky Masum, Wikimedia Commons"
+cover_credit: "হিমছড়ি জাতীয় উদ্যান, কক্সবাজার — ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Himchari_National_Park_(2).jpg)"
 popular: false
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **আনুমানিক খরচ:** জাতীয় উদ্যানে কম খরচে, ওয়াটার পার্কের প্যাকেজে জনপ্রতি হাজারের বেশি হতে পারে (আনুমানিক, যাচাই করে নিন)
 
 ![হিমছড়ি জাতীয় উদ্যান, কক্সবাজার](https://commons.wikimedia.org/wiki/Special:FilePath/Himchari_National_Park_(2).jpg?width=900)
-*ছবি: Rocky Masum, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Himchari_National_Park_(2).jpg)*
+*ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Himchari_National_Park_(2).jpg)*
 
 ## পার্কগুলো একে একে
 
@@ -77,7 +77,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্যাকেজে কী কী অন্তর্ভুক্ত (খাবার, লকার, পোশাক) আগেই জেনে নিন; শিশুদের সবসময় চোখে চোখে রাখুন, স্লাইডের নিয়ম মানুন।
 
 ![কক্সবাজারের মেরিন ড্রাইভ](https://commons.wikimedia.org/wiki/Special:FilePath/Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox's_Bazar.jpg?width=900)
-*ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox's_Bazar.jpg)*
+*ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox%27s_Bazar.jpg)*
 
 ### 6. দরিয়ানগর ইকো পার্ক এলাকা
 

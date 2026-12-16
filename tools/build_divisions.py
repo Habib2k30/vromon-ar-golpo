@@ -187,7 +187,7 @@ def division_page(div, posts_by_district):
     slug, name, tagline, emoji, hero, credit, intro = div
     districts = DISTRICTS_BY_DIV[name]
     total = sum(len(posts_by_district.get(dn, [])) for _ds, dn in districts)
-    title = f"{name} বিভাগের ভ্রমণ গাইড: {len(districts)} জেলার দর্শনীয় স্থান ও পোস্ট"
+    title = f"{name} বিভাগের ভ্রমণ গাইড: {_bn(len(districts))} জেলার সব পোস্ট"
     desc = (f"{name} বিভাগের {_bn(len(districts))}টি জেলার সব ভ্রমণ পোস্ট এক পেজে — "
             f"দর্শনীয় স্থান, জেলা গাইড, হোটেল ও রিসোর্টের ফোন নম্বরসহ {_bn(total)}টি পোস্ট। {tagline}।")
     url = f"{SITE}/divisions/{slug}"
@@ -210,12 +210,12 @@ def division_page(div, posts_by_district):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
-{seo_tags(title, desc, url, "website", jsonld)}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bw"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
+{seo_tags(title, desc, url, "website", jsonld, image=hero)}
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bx"><link rel="stylesheet" href="../css/district.min.css?v=20261216bx">
 <link rel="icon" href="../images/logo.png">
 </head><body>
 {header("../", "districts")}
-<main>
+<main id="main" tabindex="-1">
 <section class="district-hero division-hero" style="background:{DIV_COLOR[name]}">
 <img class="division-hero-photo" src="{html.escape(hero)}" alt="{html.escape(name)} বিভাগ" fetchpriority="high" decoding="async" onerror="this.remove()">
 <div class="container">
@@ -263,12 +263,12 @@ def divisions_index(posts_by_district):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
-{seo_tags(title, desc, url, "website", jsonld)}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bw"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
+{seo_tags(title, desc, url, "website", jsonld, image=hero)}
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bx"><link rel="stylesheet" href="../css/district.min.css?v=20261216bx">
 <link rel="icon" href="../images/logo.png">
 </head><body>
 {header("../", "districts")}
-<main>
+<main id="main" tabindex="-1">
 <section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
 <div class="container">
 <p class="breadcrumb"><a href="../">হোম</a> › বিভাগ</p>

@@ -5,7 +5,7 @@ district: "মাগুরা"
 date: 2026-12-12
 description: "মাগুরা ঘুরে দেখা: রাজা সীতারামের প্রাসাদ, ফররুখ আহমদের জন্মভিটা, চণ্ডীদাস-রজকিনীর ঘাট, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kadirpara_Babu_Zamindar_Bari.jpg"
-cover_credit: "কাদিরপাড়া বাবু জমিদার বাড়ি, শ্রীপুর, মাগুরা — ছবি: Wikimedia Commons"
+cover_credit: "কাদিরপাড়া বাবু জমিদার বাড়ি, শ্রীপুর, মাগুরা — ছবি: শিল্পে মুন্সিদের মুন্সিয়ানা, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kadirpara_Babu_Zamindar_Bari.jpg)"
 popular: false
 draft: false
 ---
@@ -37,7 +37,7 @@ draft: false
 - **বিকেল ৫:০০** — ফেরার বাস; রাত ৯–১০টার দিকে ঢাকা
 
 ![রাজা সীতারাম রায়ের প্রাসাদ, মোহাম্মদপুর, মাগুরা](https://commons.wikimedia.org/wiki/Special:FilePath/Sitaram01.jpg)
-*ছবি: Tanmoy kairy, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sitaram01.jpg)*
+*ছবি: Tanmoy kairy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sitaram01.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -114,7 +114,7 @@ draft: false
 সবচেয়ে উপযুক্ত সময় সকালের দিকে, নভেম্বর–ফেব্রুয়ারিতে। দুটি বাড়ি দেখতে সময় লাগবে ১.৫–২ ঘণ্টা। প্রবেশ বিনামূল্যে। প্রায়োগিক নোট: দুটি বাড়িই ধ্বংসপ্রায় — ভেতরে ঢুকবেন না, ছাদে উঠবেন না। শ্রীপুরে এলে কাছেই **কাদিরপাড়া বাবু জমিদার বাড়ি**ও দেখে নিতে পারেন — কাদিরপাড়া গ্রামে মুন্সি জমিদারদের পুরোনো বাড়ি আর রাধাকান্ত মন্দিরের ধ্বংসাবশেষ, শ্রীপুর সদর থেকে প্রায় ১২ কিমি পূর্বে।
 
 ![কাদিরপাড়া বাবু জমিদার বাড়ি, শ্রীপুর, মাগুরা](https://commons.wikimedia.org/wiki/Special:FilePath/Kadirpara_Babu_Zamindar_Bari.jpg)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kadirpara_Babu_Zamindar_Bari.jpg)*
+*ছবি: শিল্পে মুন্সিদের মুন্সিয়ানা, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kadirpara_Babu_Zamindar_Bari.jpg)*
 
 ### ৬. ভাতের ভিটা, টিলা গ্রাম
 

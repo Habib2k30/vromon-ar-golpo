@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:33
 description: "পঞ্চগড় জেলার পার্ক ও উদ্যান: জেলা প্রশাসন ইকো পার্ক, তেঁতুলিয়া ডাকবাংলো পিকনিক কর্নার, সমতলের চা বাগান ও বোদার হিমালিকা শিশু পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sher-e-Bangla_park_panchagarh.jpg?width=900"
-cover_credit: "পঞ্চগড়ের শেরে বাংলা পার্ক — ছবি: Nisad.nhn (Nazmul Hossain Nisad), Wikimedia Commons"
+cover_credit: "পঞ্চগড়ের শেরে বাংলা পার্ক — ছবি: Nisad.nhn (Nazmul Hossain Nisad), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sher-e-Bangla_park_panchagarh.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৪৫০–১৫০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![পঞ্চগড়ের শেরে বাংলা পার্ক](https://commons.wikimedia.org/wiki/Special:FilePath/Sher-e-Bangla_park_panchagarh.jpg?width=900)
-*ছবি: Nisad.nhn (Nazmul Hossain Nisad), Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sher-e-Bangla_park_panchagarh.jpg)*
+*ছবি: Nisad.nhn (Nazmul Hossain Nisad), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sher-e-Bangla_park_panchagarh.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -49,7 +49,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ফি ও সময় গেটে যাচাই করুন।
 
 ![পঞ্চগড়ের শেরে বাংলা পার্ক](https://commons.wikimedia.org/wiki/Special:FilePath/Sher-e-Bangla_park_panchagarh.jpg?width=900)
-*ছবি: Nisad.nhn (Nazmul Hossain Nisad), Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sher-e-Bangla_park_panchagarh.jpg)*
+*ছবি: Nisad.nhn (Nazmul Hossain Nisad), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sher-e-Bangla_park_panchagarh.jpg)*
 
 ### ২. তেঁতুলিয়া ডাকবাংলো পিকনিক কর্নার
 
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** কাঞ্চনজঙ্ঘা দেখা আবহাওয়ার ওপর নির্ভর করে — মেঘ থাকলে দেখা নাও মিলতে পারে, সেই প্রস্তুতি রাখুন।
 
 ![তেঁতুলিয়ায় মহানন্দা নদী, পেছনে কাঞ্চনজঙ্ঘা](https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda_from_Tetulia.jpg?width=900)
-*ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda_from_Tetulia.jpg)*
+*ছবি: Nasif05, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda_from_Tetulia.jpg)*
 
 ### ৩. সমতলের চা বাগান ও বোদার হিমালিকা শিশু পার্ক
 

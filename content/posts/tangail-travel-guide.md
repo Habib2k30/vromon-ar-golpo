@@ -5,7 +5,7 @@ district: "টাঙ্গাইল"
 date: 2026-11-11
 description: "টাঙ্গাইল ঘুরে দেখা: মহেরা জমিদার বাড়ি, আতিয়া মসজিদ, পাকুটিয়া, মধুপুর বন, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg"
-cover_credit: "টাঙ্গাইলের আতিয়া মসজিদ — ছবি: Babul abdul malek, Wikimedia Commons"
+cover_credit: "টাঙ্গাইলের আতিয়া মসজিদ — ছবি: Babul abdul malek, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg)"
 popular: false
 draft: false
 ---
@@ -58,7 +58,7 @@ draft: false
 **কী কী আছে দেখার:** চৌধুরী লজ, আনন্দ লজ, মহারাজ লজ ও কালীচরণ লজ — প্রতিটি ভবনেই আলাদা স্থাপত্যশৈলী; সামনে বিশাখা সাগর দিঘি, পেছনে রানী পুকুর ও পাশড়া পুকুর, ফুলের বাগান আর ছোট শিশু পার্ক। **সবচেয়ে উপযুক্ত সময়:** সকাল বা বিকেলের নরম আলোয়; ছুটির দিনে বেশি সময় খোলা থাকে। **কতক্ষণ:** ১–২ ঘণ্টা। **টিপস:** প্রবেশ টিকিট জনপ্রতি প্রায় ৳১০০ (৫ বছরের ঊর্ধ্বে); খোলার সময় নিয়ে সূত্রে ভিন্নতা আছে — কর্মদিবসে দুপুর সাড়ে ৩টা ও ছুটির দিনে সন্ধ্যা ৬টা পর্যন্ত বলে এক তালিকায় মেলে, আবার প্রতিদিন সকাল ১০টা–সন্ধ্যা ৬টা বলেও উল্লেখ আছে। পুলিশ ট্রেনিং সেন্টার এলাকা বলে নির্ধারিত সময় ও সাইনবোর্ডের নিয়ম মেনে ঘুরুন, রওনা হওয়ার আগে সময় মিলিয়ে নিন।
 
 ![মহেরা জমিদার বাড়ির পাশড়া পুকুর](https://commons.wikimedia.org/wiki/Special:FilePath/Mohera_Zamindar_Bari_Pashra_Pond_03.jpg)
-*ছবি: Anik Sarker, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mohera_Zamindar_Bari_Pashra_Pond_03.jpg)*
+*ছবি: Anik Sarker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mohera_Zamindar_Bari_Pashra_Pond_03.jpg)*
 
 ### ২. আতিয়া মসজিদ (দেলদুয়ার)
 
@@ -67,7 +67,7 @@ draft: false
 **কী কী আছে দেখার:** টেরাকোটার কারুকাজ, বাঁকা কার্নিশ, পাশের পুকুরে মসজিদের প্রতিচ্ছবি আর কাছের আদম কাশ্মীরীর মাজার। **সবচেয়ে উপযুক্ত সময়:** সকাল বা বিকেল; জুমার দিন দুপুরে ভিড় বেশি থাকে। **কতক্ষণ:** ৪৫ মিনিট–১ ঘণ্টা। **টিপস:** প্রবেশে ফি লাগে না বলে জানা যায়। নামাজের সময় ভেতরে ঢুকতে চাইলে অনুমতি নিন, জুতা খুলে ঢুকুন ও পোশাকে শালীনতা রাখুন।
 
 ![টাঙ্গাইলের আতিয়া মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg)
-*ছবি: Babul abdul malek, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg)*
+*ছবি: Babul abdul malek, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg)*
 
 ### ৩. পাকুটিয়া জমিদার বাড়ি (নাগরপুর)
 
@@ -76,7 +76,7 @@ draft: false
 **কী কী আছে দেখার:** তিনটি প্রাসাদের কারুকাজ, নাটমন্দির, কালীমন্দির ও পুকুরপাড়। **সবচেয়ে উপযুক্ত সময়:** অক্টোবর–মার্চের আরামদায়ক আবহাওয়ায়, সকাল বা বিকেলে। **কতক্ষণ:** ১ ঘণ্টা। **টিপস:** প্রবেশ ফি ও খোলার সময় নিয়ে নিশ্চিত তথ্য মেলেনি — একটি তালিকায় জনপ্রতি ৳২০–৩০ ও সকাল ৯টা থেকে সূর্যাস্ত পর্যন্ত খোলা বলে উল্লেখ আছে, তবে কলেজ চলাকালীন ভেতরে ঢোকার অনুমতি নাও মিলতে পারে। রওনা হওয়ার আগে স্থানীয়ভাবে খোঁজ নিন, আর কলেজের কাজে বিঘ্ন ঘটাবেন না।
 
 ![নাগরপুরের পাকুটিয়া জমিদার বাড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Pakutia_Zamindar_Bari_with_GoArif.jpg)
-*ছবি: ArifHossain.ED, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Pakutia_Zamindar_Bari_with_GoArif.jpg)*
+*ছবি: ArifHossain.ED, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Pakutia_Zamindar_Bari_with_GoArif.jpg)*
 
 ### ৪. করটিয়া জমিদার বাড়ি
 
@@ -103,7 +103,7 @@ draft: false
 **কী কী আছে দেখার:** গম্বুজ আর মিনারসহ বিশাল মসজিদ ভবন, নদীর পাড়ের পরিবেশ। **সবচেয়ে উপযুক্ত সময়:** সকাল বা বিকেলের নরম আলোয়। **কতক্ষণ:** ৪৫ মিনিট–১ ঘণ্টা। **টিপস:** এটি চালু ধর্মীয় স্থান — নামাজের সময় ভিড় থাকে, পোশাকে শালীনতা রাখুন ও অনুমতি ছাড়া ভেতরে ছবি তুলবেন না। জায়গাটি শহর থেকে দূরে, তাই ধনবাড়ী বা মধুপুরের দিনের সঙ্গে মিলিয়ে পরিকল্পনা করুন।
 
 ![গোপালপুরের ২০১ গম্বুজ মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Historical_201_dome_mosque_of_Bangladesh.jpg)
-*ছবি: Shafiul Islam Shaikot, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Historical_201_dome_mosque_of_Bangladesh.jpg)*
+*ছবি: Shafiul Islam Shaikot, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Historical_201_dome_mosque_of_Bangladesh.jpg)*
 
 ### ৮. যমুনা সেতু এলাকা ও যমুনা নদী
 

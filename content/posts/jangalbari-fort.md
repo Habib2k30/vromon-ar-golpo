@@ -5,7 +5,7 @@ district: "কিশোরগঞ্জ"
 date: 2026-12-08
 description: "ঈশা খাঁর জঙ্গলবাড়ি কিশোরগঞ্জ: বারো ভূঁইয়ার নেতার দ্বিতীয় রাজধানীর ইতিহাস, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mosque_of_Junglebari_Fort.jpg?width=900"
-cover_credit: "জঙ্গলবাড়ি দুর্গের মসজিদ — ছবি: Wikimedia Commons"
+cover_credit: "জঙ্গলবাড়ি দুর্গের মসজিদ — ছবি: Sazid311, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mosque_of_Junglebari_Fort.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,১০০–২,১০০ (বিস্তারিত নিচে)
 
 ![জঙ্গলবাড়ি দুর্গের মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Mosque_of_Junglebari_Fort.jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mosque_of_Junglebari_Fort.jpg)*
+*ছবি: Sazid311, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mosque_of_Junglebari_Fort.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -64,7 +64,7 @@ draft: false
 **ব্যবহারিক টিপস:** চালু মসজিদ — শালীন পোশাক পরুন, জুতা খুলুন, নামাজের সময় বিরক্ত করবেন না।
 
 ![ঈশা খাঁর জঙ্গলবাড়ি জামে মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Isha_Khan_Jangalbari_jame_Mosjid%2CKishoreganj.jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Isha_Khan_Jangalbari_jame_Mosjid%2CKishoreganj.jpg)*
+*ছবি: Frameofashik, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Isha_Khan_Jangalbari_jame_Mosjid,Kishoreganj.jpg)*
 
 ### ৩. পরিখা, প্রাচীর ও পুকুর
 

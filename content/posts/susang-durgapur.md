@@ -5,7 +5,7 @@ district: "নেত্রকোণা"
 date: 2026-12-16
 description: "সুসং দুর্গাপুর নেত্রকোণা: সোমেশ্বরী নদী, হাজং-গারো সংস্কৃতি, সুসং রাজবাড়ি, রানীখং মিশন, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Someshwari_River,_Durgapur,_Netrokona_1.jpg?width=900"
-cover_credit: "সোমেশ্বরী নদী, দুর্গাপুর, নেত্রকোণা — ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "সোমেশ্বরী নদী, দুর্গাপুর, নেত্রকোণা — ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Someshwari_River,_Durgapur,_Netrokona_1.jpg)"
 popular: false
 draft: false
 ---

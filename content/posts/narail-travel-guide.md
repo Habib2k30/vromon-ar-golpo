@@ -5,7 +5,7 @@ district: "নড়াইল"
 date: 2026-12-13
 description: "নড়াইল ঘুরে দেখা: এস এম সুলতান কমপ্লেক্স, চিত্রা নদী, মধুমতি সেতু, জোড় বাংলা মন্দির, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/House_of_SM_Sultan.jpg"
-cover_credit: "এস এম সুলতানের একাডেমিতে শিশুরা আঁকা শিখছে, নড়াইল — ছবি: Jubair1985, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "এস এম সুলতানের একাডেমিতে শিশুরা আঁকা শিখছে, নড়াইল — ছবি: Jubair1985, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:House_of_SM_Sultan.jpg)"
 popular: false
 draft: false
 ---
@@ -35,7 +35,7 @@ draft: false
 - **বিকেল ৪:৪৬** — রূপসী বাংলা এক্সপ্রেসে ফেরা; রাত ৭টায় ঢাকা
 
 ![এস এম সুলতানের বাসভবন, মসিমদিয়া, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/এস.এম_সুলতানের_বাসভবন.jpg)
-*ছবি: Reaid Hossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:এস.এম_সুলতানের_বাসভবন.jpg)*
+*ছবি: Reaid Hossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%8F%E0%A6%B8.%E0%A6%8F%E0%A6%AE_%E0%A6%B8%E0%A7%81%E0%A6%B2%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%AD%E0%A6%AC%E0%A6%A8.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -104,7 +104,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** বিকেল ৪–৬টা — সূর্যাস্তের আলোয় নদী সবচেয়ে সুন্দর। **কতক্ষণ:** ১–১.৫ ঘণ্টা। **ব্যবহারিক নোট:** নৌকার ভাড়া ওঠার আগেই ঠিক করে নিন; লাইফ জ্যাকেট থাকলে পরে নিন। সাঁতার না জানলে গভীর পানিতে নামবেন না। বর্ষায় নদীর স্রোত বেশি থাকে — তখন লম্বা নৌকা ভ্রমণ এড়িয়ে চলুন।
 
 ![চিত্রা নদীর তীরে বাঁধা ঘাট, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/চিত্রা_নদীর_তীরে_বাঁধা_ঘাট,_নড়াইল.jpg)
-*ছবি: Mamunkhl, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:চিত্রা_নদীর_তীরে_বাঁধা_ঘাট,_নড়াইল.jpg)*
+*ছবি: Mamunkhl, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE_%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0_%E0%A6%A4%E0%A7%80%E0%A6%B0%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%81%E0%A6%A7%E0%A6%BE_%E0%A6%98%E0%A6%BE%E0%A6%9F,_%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2.jpg)*
 
 ### ৩. নড়াইল জমিদার বাড়ি
 

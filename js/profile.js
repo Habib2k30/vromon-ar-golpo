@@ -16,14 +16,38 @@
     catch (e) { return fb; }
   }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  // প্রোফাইল ছবির ঠিকানা: শুধু https/আপেক্ষিক (javascript:/data: নয়)
+  function safePhotoUrl(raw) {
+    var u = String(raw == null ? "" : raw).trim();
+    if (!u || /[\s<>"']/.test(u) || /^\/\//.test(u)) return "";
+    if (/^https:\/\//i.test(u)) return u;
+    if (u.indexOf(location.origin + "/") === 0) return u;
+    if (/^(\/|\.\/|\.\.\/)/.test(u)) return u;
+    if (/^[A-Za-z0-9._~%/-]+([?#][^\s]*)?$/.test(u) && u.indexOf(":") === -1) return u;
+    return "";
+  }
+  // ঘোরা জেলার ছবি: শুধু নিজের তোলা data:image (jpeg/png/webp)
+  function safeDataPhoto(v) {
+    return (typeof v === "string" &&
+      /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) ? v : "";
+  }
+  function cleanPhotos(obj) {
+    var out = {};
+    if (obj && typeof obj === "object" && !Array.isArray(obj)) {
+      Object.keys(obj).slice(0, 64).forEach(function (k) {
+        var v = safeDataPhoto(obj[k]);
+        if (v && /^[A-Za-z0-9][A-Za-z0-9-]*$/.test(k)) out[k] = v;
+      });
+    }
+    return out;
+  }
 
   var profile = lsGet("vrg-profile", {});           // {displayName, district, stats}
   function uniqStrings(v){var out=[];(Array.isArray(v)?v:[]).forEach(function(s){if(typeof s==="string"&&s&&out.indexOf(s)===-1)out.push(s);});return out;}
   var COUNTRY_SLUGS=["india","nepal","bhutan","thailand","malaysia","singapore","bali","maldives","sri-lanka","dubai","saudi-arabia","turkey","vietnam","china","japan","egypt"];
   var visited = uniqStrings(lsGet("vrg-visited-districts", [])); // [district slug]
   var visitedC = uniqStrings(lsGet("vrg-visited-countries", [])).filter(function(s){return COUNTRY_SLUGS.indexOf(s)!==-1;});
-  var visitedPhotos = lsGet("vrg-visited-photos", {}); // {slug: dataURL jpeg}
-  if (!visitedPhotos || typeof visitedPhotos !== "object" || Array.isArray(visitedPhotos)) visitedPhotos = {};
+  var visitedPhotos = cleanPhotos(lsGet("vrg-visited-photos", {})); // {slug: dataURL jpeg}
   var user = null, districts = null;                // food-data থেকে
 
   function stats() {
@@ -47,7 +71,8 @@
     var img = document.getElementById("cardPhotoImg");
     var fb = document.getElementById("cardPhotoFallback");
     var headImg = document.getElementById("profilePhoto");
-    var src = (user && user.photoURL) || (headImg && !headImg.hidden ? headImg.src : "");
+    var src = safePhotoUrl(user && user.photoURL) ||
+      (headImg && !headImg.hidden ? safePhotoUrl(headImg.src) : "");
     if (img) {
       img.referrerPolicy = "no-referrer";
       img.onerror = function(){ img.hidden=true; if(fb) fb.hidden=false; };
@@ -145,7 +170,7 @@
       if (e.target.checked && visited.indexOf(slug) === -1) visited.push(slug);
       if (!e.target.checked) visited = visited.filter(function (s) { return s !== slug; });
       lsSet("vrg-visited-districts", visited);
-      saveCloud();
+      saveCloudDebounced();
       renderAll();
       toast((e.target.checked ? "✅ " : "বাদ দেওয়া হয়েছে: ") + districtName(slug) +
         " — জেলা ঘোরা " + num(visited.length) + "/৬৪");
@@ -164,7 +189,7 @@
     if (on) visited.push(slug);
     else visited = visited.filter(function (x) { return x !== slug; });
     lsSet("vrg-visited-districts", visited);
-    saveCloud(); renderAll();
+    saveCloudDebounced(); renderAll();
     toast((on ? "✅ " : "বাদ দেওয়া হয়েছে: ") + districtName(slug) +
       " — জেলা ঘোরা " + num(visited.length) + "/৬৪");
     return on;
@@ -207,12 +232,12 @@
   function showMapPhoto(d) {
     var panel = document.getElementById("mapPhotoPanel");
     if (!panel) return;
-    var photo = visitedPhotos[d.slug];
+    var photo = safeDataPhoto(visitedPhotos[d.slug]);
     var isVisited = visited.indexOf(d.slug) !== -1;
     panel.hidden = false;
     panel.innerHTML = "<b>📍 " + esc(d.district) + "</b>" +
       (isVisited ? " — ঘোরা হয়েছে ✅" : " — এখনো ঘোরা হয়নি") +
-      (photo ? '<img class="map-photo-img" src="' + photo + '" alt="' + esc(d.district) + ' জেলায় আমার ছবি">'
+      (photo ? '<img class="map-photo-img" src="' + esc(photo) + '" alt="' + esc(d.district) + ' জেলায় আমার ছবি">'
              : '<p class="profile-empty">' + (isVisited
                  ? "এই জেলার ছবি এখনো দেওয়া হয়নি — নিচের তালিকা থেকে ছবি যোগ করুন।"
                  : "ঘুরে এলে উপরে জেলাটা বেছে নিয়ে নিজের ছবি রাখতে পারবেন।") + "</p>") +
@@ -229,13 +254,17 @@
       box.innerHTML = '<p class="profile-empty">আগে উপরে ঘোরা জেলাগুলো বেছে নিন — তারপর প্রতিটির পাশে ছবি দিতে পারবেন।</p>';
     } else {
       box.innerHTML = '<div class="visited-photo-grid">' + visited.map(function (slug) {
-        var photo = visitedPhotos[slug];
+        var photo = safeDataPhoto(visitedPhotos[slug]);
         return '<div class="visited-photo-card">' +
-          (photo ? '<img class="visited-photo-img" data-photo-view="' + esc(slug) + '" src="' + photo +
+          (photo ? '<img class="visited-photo-img" tabindex="0" role="button" aria-label="' +
+                   esc(districtName(slug)) + ' জেলার ছবি বড় করে দেখুন" data-photo-view="' + esc(slug) +
+                   '" src="' + esc(photo) +
                    '" alt="' + esc(districtName(slug)) + ' জেলায় আমার ছবি" loading="lazy">'
                  : '<div class="visited-photo-empty">📷</div>') +
           "<b>" + esc(districtName(slug)) + "</b>" +
-          '<label class="btn btn-outline photo-btn">' + (photo ? "ছবি বদলান" : "ছবি যোগ করুন") +
+          '<label class="btn btn-outline photo-btn" tabindex="0" role="button" aria-label="' +
+          esc(districtName(slug)) + ' জেলার ' + (photo ? "ছবি বদলান" : "ছবি যোগ করুন") + '">' +
+          (photo ? "ছবি বদলান" : "ছবি যোগ করুন") +
           '<input type="file" accept="image/*" hidden data-photo-input="' + esc(slug) + '"></label>' +
           (photo ? '<button type="button" class="photo-del" data-photo-del="' + esc(slug) + '">ছবি মুছুন</button>' : "") +
           "</div>";
@@ -245,14 +274,31 @@
     }
     var card = document.getElementById("cardPhotos");
     if (card) {
-      var withPhoto = visited.filter(function (slug) { return visitedPhotos[slug]; }).slice(0, 4);
+      var withPhoto = visited.filter(function (slug) { return safeDataPhoto(visitedPhotos[slug]); }).slice(0, 4);
       card.innerHTML = withPhoto.map(function (slug) {
-        return '<figure><img src="' + visitedPhotos[slug] + '" alt="' + esc(districtName(slug)) +
+        return '<figure><img src="' + esc(safeDataPhoto(visitedPhotos[slug])) + '" alt="' + esc(districtName(slug)) +
           ' জেলায় আমার ছবি" loading="lazy"><figcaption>' + esc(districtName(slug)) + "</figcaption></figure>";
       }).join("");
     }
     if (!box.dataset.done) {
       box.dataset.done = "1";
+      // কীবোর্ড: ছবি যোগ/বদলের লেবেল ও ছবিতে Enter/Space
+      box.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var label = e.target.closest && e.target.closest("label.photo-btn");
+        if (label) {
+          e.preventDefault();
+          var input = label.querySelector("input[type=file]");
+          if (input) input.click();
+          return;
+        }
+        var view = e.target.getAttribute && e.target.getAttribute("data-photo-view");
+        if (view && safeDataPhoto(visitedPhotos[view])) {
+          e.preventDefault();
+          var d = (districts || []).filter(function (x) { return x.slug === view; })[0];
+          if (d) showMapPhoto(d);
+        }
+      });
       box.addEventListener("change", function (e) {
         var slug = e.target.getAttribute && e.target.getAttribute("data-photo-input");
         if (!slug || !e.target.files || !e.target.files[0]) return;
@@ -262,7 +308,7 @@
             window.alert("ছবির জায়গা শেষ — আগে কোনো ছবি মুছে তারপর নতুন ছবি দিন।");
             return;
           }
-          visitedPhotos[slug] = dataUrl;
+          visitedPhotos[slug] = dataUrl; if (user) dirtyBeforeLoad = true;
           try { localStorage.setItem("vrg-visited-photos", JSON.stringify(visitedPhotos)); }
           catch (err) {
             delete visitedPhotos[slug];
@@ -276,7 +322,7 @@
         var del = e.target.getAttribute && e.target.getAttribute("data-photo-del");
         if (del) {
           if (!window.confirm(districtName(del) + " জেলার ছবি মুছে ফেলবেন?")) return;
-          delete visitedPhotos[del];
+          delete visitedPhotos[del]; if (user) dirtyBeforeLoad = true;
           lsSet("vrg-visited-photos", visitedPhotos);
           saveCloud(); renderAll();
           return;
@@ -301,7 +347,7 @@
       if (e.target.checked && visitedC.indexOf(slug) === -1) visitedC.push(slug);
       if (!e.target.checked) visitedC = visitedC.filter(function (s) { return s !== slug; });
       lsSet("vrg-visited-countries", visitedC);
-      saveCloud();
+      saveCloudDebounced();
       renderAll();
     });
   }
@@ -313,6 +359,35 @@
     }
     return Promise.resolve(false);
   }
+  // চেকবক্স টগলে প্রতি ক্লিকে ক্লাউডে না পাঠিয়ে একটু থেমে (৬০০ms) একবার পাঠানো হয়
+  var cloudTimer = null, cloudPendingUid = null;
+  var dirtyBeforeLoad = false; // ক্লাউড লোডের আগেই ইউজার বদলালে তার বদলই থাকবে
+  function saveCloudDebounced() {
+    var u = window.VRGAuth && window.VRGAuth.user();
+    // লগইন অবস্থায় বদলালেই কেবল ক্লাউড লোডের ওপর প্রাধান্য পায়;
+    // anonymous বদল ক্লাউডের বিদ্যমান ডেটাকে overwrite করবে না।
+    if (u) dirtyBeforeLoad = true;
+    cloudPendingUid = u ? u.uid : null;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(function () {
+      cloudTimer = null;
+      var now = window.VRGAuth && window.VRGAuth.user();
+      // এর মধ্যে সাইন আউট/অন্য অ্যাকাউন্ট হলে পুরনো সেভ যাবে না
+      if (now && cloudPendingUid && now.uid === cloudPendingUid) saveCloud();
+      cloudPendingUid = null;
+    }, 600);
+  }
+  function flushCloudSave() {
+    if (!cloudTimer) return;
+    clearTimeout(cloudTimer); cloudTimer = null;
+    var now = window.VRGAuth && window.VRGAuth.user();
+    if (now && cloudPendingUid && now.uid === cloudPendingUid) saveCloud();
+    cloudPendingUid = null;
+  }
+  window.addEventListener("beforeunload", flushCloudSave);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") flushCloudSave();
+  });
   function toast(msg, ok) {
     var t = document.getElementById("profileToast");
     if (!t) { t = document.createElement("div"); t.id = "profileToast"; document.body.appendChild(t); }
@@ -336,7 +411,9 @@
   function renderSaved() {
     var box = document.getElementById("savedPlaces");
     if (!box) return;
-    var list = plan();
+    var list = plan().filter(function (slug) {
+      return /^[A-Za-z0-9][A-Za-z0-9-]*$/.test(slug);
+    });
     if (!list.length) {
       box.innerHTML = '<p class="profile-empty">এখনো কোনো জায়গা সেভ করা হয়নি। ' +
         '<a href="./#map">ম্যাপে পিনে চাপ দিয়ে</a> “+ ট্রিপ প্ল্যানে যোগ করুন” বাটনে পছন্দের জায়গা সাজিয়ে রাখুন।</p>';
@@ -385,6 +462,10 @@
 
   // ---------- এডিট ----------
   function initEdit() {
+    var nameInput = document.getElementById("editName");
+    if (nameInput && !nameInput.getAttribute("maxlength")) {
+      nameInput.setAttribute("maxlength", "100");
+    }
     var btn = document.getElementById("profileEditBtn");
     var form = document.getElementById("profileEditForm");
     if (!btn || !form) return;
@@ -525,20 +606,21 @@
     c.arcTo(x, y, x + w, y, r); c.closePath();
   }
   function loadVisitedPhotoImgs() {
-    var slugs = visited.filter(function (slug) { return visitedPhotos[slug]; }).slice(0, 4);
+    var slugs = visited.filter(function (slug) { return safeDataPhoto(visitedPhotos[slug]); }).slice(0, 4);
     return Promise.all(slugs.map(function (slug) {
       return new Promise(function (res) {
         var img = new Image();
         img.onload = function () { res({ img: img, name: districtName(slug) }); };
         img.onerror = function () { res(null); };
-        img.src = visitedPhotos[slug];
+        img.src = safeDataPhoto(visitedPhotos[slug]);
       });
     })).then(function (list) { return list.filter(Boolean); });
   }
   function loadAvatar() {
     return new Promise(function (res) {
       var headImg = document.getElementById("profilePhoto");
-      var src = (user && user.photoURL) || (headImg && !headImg.hidden ? headImg.src : "");
+      var src = safePhotoUrl(user && user.photoURL) ||
+        (headImg && !headImg.hidden ? safePhotoUrl(headImg.src) : "");
       if (!src) return res(null);
       var img = new Image();
       img.crossOrigin = "anonymous";
@@ -601,8 +683,12 @@
       if (!window.confirm("আবার নিশ্চিত করুন — অ্যাকাউন্ট মুছে ফেলা হবে।")) return;
       btn.disabled = true;
       window.VRGAuth.deleteAccount().then(function () {
-        ["vrg-trip-plan", "vrg-history", "vrg-profile", "vrg-visited-districts", "vrg-visited-countries", "vrg-visited-photos"]
+        if (window.VRGAuth.clearLocalUserData) window.VRGAuth.clearLocalUserData();
+        ["vrg-trip-plan", "vrg-history", "vrg-profile", "vrg-visited-districts",
+         "vrg-visited-countries", "vrg-visited-photos", "vrg-data-uid", "vrg-github-token"]
           .forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+        try { sessionStorage.removeItem("vrg-github-token"); } catch (e) {}
+        profile = {}; visited = []; visitedC = []; visitedPhotos = {};
         if (status) { status.hidden = false; status.textContent = "আপনার অ্যাকাউন্ট ও তথ্য মুছে ফেলা হয়েছে।"; }
         setTimeout(function () { location.reload(); }, 1200);
       }).catch(function (e) {
@@ -625,6 +711,11 @@
     if (!panel) return;
     var admin = isAdminUser(u);
     adminUser = admin ? u : null;
+    if (!admin && u && window.VRGAuth.isAdminEmail && window.VRGAuth.isAdminEmail(u) &&
+        !u.emailVerified && panel.dataset.unverifiedNote !== u.uid) {
+      panel.dataset.unverifiedNote = u.uid;
+      toast("⚠️ অ্যাডমিন ট্যাব দেখতে ইমেইল যাচাই (verification) সম্পূর্ণ করুন — ইমেইলে পাঠানো লিংকে ক্লিক করে আবার সাইন ইন করুন।", false);
+    }
     if (tab) tab.hidden = !admin;
     if (!admin) {
       panel.hidden = true;
@@ -646,7 +737,7 @@
     panel.dataset.done = (u && u.uid) || "1";
     // ইউজার সংখ্যা + দেশ অনুযায়ী
     window.VRGAuth.loadAllUsers().then(function (users) {
-      setText("adminUserCount", num(users.length));
+      setText("adminUserCount", num(users.length) + (users.length >= 200 ? "+" : ""));
       var byCountry = {};
       users.forEach(function (x) {
         var c = x.country || "অজানা";
@@ -759,6 +850,10 @@
             loadNotifList();
           })
           .catch(function (e) {
+            if (e && e.message === "bad-link") {
+              nSay("লিংক ঠিক নয় — শুধু এই সাইটের আপেক্ষিক পথ (যেমন posts/...) বা এই সাইটের https ঠিকানা দেওয়া যাবে।");
+              return;
+            }
             nSay((e && e.code === "permission-denied")
               ? "পাঠানো যায়নি — Firestore Rules আপডেট করে Publish করতে হবে (firestore.rules ফাইলটি Firebase Console → Firestore → Rules-এ বসান)।"
               : "পাঠানো যায়নি — আবার চেষ্টা করুন। (" + ((e && (e.code || e.message)) || "") + ")");
@@ -781,8 +876,12 @@
     }
     box.innerHTML = '<ol class="saved-list">' + list.slice(0, 15).map(function (x, i) {
       var when = x.time ? new Date(x.time).toLocaleDateString("bn-BD", { day: "numeric", month: "long" }) : "";
+      // লিংক slug থেকেই বানানো হয় — সংরক্ষিত url (javascript: ইত্যাদি) বিশ্বাস করা হয় না
+      var href = (x && /^[A-Za-z0-9][A-Za-z0-9-]*$/.test(String(x.slug || "")))
+        ? "posts/" + x.slug : "";
+      var label = esc((x && (x.title || x.slug)) || "");
       return "<li><span class=\"saved-no\">" + num(i + 1) + "</span>" +
-        '<a href="' + esc(x.url || ("posts/" + x.slug)) + '">' + esc(x.title || x.slug) + "</a>" +
+        (href ? '<a href="' + esc(href) + '">' + label + "</a>" : "<span>" + label + "</span>") +
         (when ? ' <small class="history-when">' + esc(when) + "</small>" : "") + "</li>";
     }).join("") + "</ol>";
   }
@@ -806,53 +905,84 @@
         if (tries < 50) setTimeout(function () { hookAuth(tries + 1); }, 100);
         return;
       }
+      var lastUid = null;
       window.VRGAuth.onUser(function (u) {
         user = u;
+        if (!u) {
+          initAdmin(u);
+          // সত্যিকারের সাইন আউট (আগে লগইন ছিল): আগের ইউজারের তথ্য UI থেকেও সরানো
+          // (লোকাল স্টোরেজ auth.js ইতিমধ্যে মুছে দিয়েছে)। প্রথম লোডে anonymous
+          // অবস্থায় লোকাল ডেটা যেমন আছে তেমনই থাকে।
+          if (lastUid) {
+            profile = {}; visited = []; visitedC = []; visitedPhotos = {};
+            dirtyBeforeLoad = false;
+            var en = document.getElementById("editName");
+            var ed = document.getElementById("editDistrict");
+            if (en) en.value = "";
+            if (ed) ed.value = "";
+            var picker0 = document.getElementById("visitedPicker");
+            if (picker0) { picker0.dataset.done = ""; picker0.innerHTML = ""; }
+            renderHistory();
+          }
+          lastUid = null;
+          renderAll(); prefillEdit();
+          return;
+        }
+        var uid = u.uid;
+        var isNewLogin = lastUid !== uid;
+        lastUid = uid;
+        // লোকাল ডেটা অন্য uid-এর হলে মুছে ফেলা হয় — আগের ইউজারের ডেটা
+        // এই অ্যাকাউন্টে মিশবে না। ট্যাগ না থাকলে anonymous ডেটা seed হতে পারে।
+        var maySeed = window.VRGAuth.prepareLocalForUser
+          ? window.VRGAuth.prepareLocalForUser(uid) : true;
+        if (!maySeed) {
+          profile = {}; visited = []; visitedC = []; visitedPhotos = {};
+          dirtyBeforeLoad = false;
+          renderHistory();
+        }
         initAdmin(u);
-        if (u) {
+        if (isNewLogin) {
           window.VRGAuth.loadProfile().then(function (d) {
-            if (!d) return;
-            if (d._exists) { if(d.displayName) profile.displayName=d.displayName; profile.district=d.district||""; }
-            if (d.stats) profile.stats = d.stats;
-            if (d.visited && d.visited.length) {
-              d.visited.forEach(function (s) { if (visited.indexOf(s) === -1) visited.push(s); });
-              lsSet("vrg-visited-districts", visited);
+            if (!d || !user || user.uid !== uid) return;
+            var seedNeeded = false;
+            // ক্লাউডে ফিল্ড থাকলে সেটাই মূল (খালি হলেও replace — মুছে ফেলা
+            // জেলা/ছবি লোকাল থেকে ফিরে আসবে না)। ফিল্ড না থাকলে লোকাল
+            // (anonymous) ডেটা দিয়ে ক্লাউড seed হয়।
+            if (d._hasName) profile.displayName = d.displayName;
+            else if (maySeed && profile.displayName) seedNeeded = true;
+            if (d._hasDistrict) profile.district = d.district;
+            else if (maySeed && profile.district) seedNeeded = true;
+            profile.stats = d.stats || null;
+            if (dirtyBeforeLoad) {
+              // ক্লাউড লোডের আগেই ইউজার নিজে বদলেছেন — তার বদলটাই ক্লাউডে যাবে
+              seedNeeded = true;
+            } else {
+              if (d._hasVisited) visited = uniqStrings(d.visited);
+              else if (maySeed && visited.length) seedNeeded = true;
+              if (d._hasVisitedCountries) {
+                visitedC = uniqStrings(d.visitedCountries).filter(function (x) {
+                  return COUNTRY_SLUGS.indexOf(x) !== -1;
+                });
+              } else if (maySeed && visitedC.length) seedNeeded = true;
+              if (d._hasVisitedPhotos) visitedPhotos = cleanPhotos(d.visitedPhotos);
+              else if (maySeed && Object.keys(visitedPhotos).length) seedNeeded = true;
             }
-            if (d.visitedCountries && d.visitedCountries.length) {
-              d.visitedCountries.forEach(function (s) { if (visitedC.indexOf(s) === -1) visitedC.push(s); });
-              lsSet("vrg-visited-countries", visitedC);
-            }
-            if (d.visitedPhotos && typeof d.visitedPhotos === "object") {
-              Object.keys(d.visitedPhotos).forEach(function (k) {
-                if (typeof d.visitedPhotos[k] === "string" &&
-                    d.visitedPhotos[k].indexOf("data:image/") === 0 && !visitedPhotos[k]) {
-                  visitedPhotos[k] = d.visitedPhotos[k];
-                }
-              });
-              try { localStorage.setItem("vrg-visited-photos", JSON.stringify(visitedPhotos)); } catch (e) {}
-            }
-            if (d.history && d.history.length) {
-              var local = [];
-              try { local = JSON.parse(localStorage.getItem("vrg-history") || "[]"); } catch (e) {}
-              var by = {};
-              local.concat(d.history).forEach(function (x) {
-                if (x && x.slug && (!by[x.slug] || (x.time || 0) > (by[x.slug].time || 0))) by[x.slug] = x;
-              });
-              var merged = Object.keys(by).map(function (k) { return by[k]; })
-                .sort(function (a, b) { return (b.time || 0) - (a.time || 0); }).slice(0, 30);
-              try { localStorage.setItem("vrg-history", JSON.stringify(merged)); } catch (e) {}
-              renderHistory();
-            }
+            dirtyBeforeLoad = false;
             lsSet("vrg-profile", profile);
+            lsSet("vrg-visited-districts", visited);
+            lsSet("vrg-visited-countries", visitedC);
+            try { localStorage.setItem("vrg-visited-photos", JSON.stringify(visitedPhotos)); } catch (e) {}
+            if (seedNeeded) saveCloud(true);
             var box = document.getElementById("visitedPicker");
             if (box) { box.dataset.done = ""; box.innerHTML = ""; }
-            renderCountryPicker(); renderAll(); renderMaps(); prefillEdit();
+            renderCountryPicker(); renderAll(); renderMaps(); prefillEdit(); renderHistory();
           });
         }
         renderAll(); prefillEdit();
       });
     })(0);
     window.addEventListener("vrg-plan-synced", renderAll);
+    window.addEventListener("vrg-history-synced", renderHistory);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

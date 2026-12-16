@@ -5,7 +5,7 @@ district: "ব্রাহ্মণবাড়িয়া"
 date: 2026-12-16
 description: "হরিপুর বড়বাড়ি নাসিরনগর: হরিণবেড় গ্রামে তিতাস তীরের তিনতলা জমিদার বাড়ি, ইতিহাস, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/হরিপুর বড়বাড়ি 02.jpg?width=900"
-cover_credit: "হরিপুর বড়বাড়ির সামনের দৃশ্য, হরিণবেড় — ছবি: Mohammad Hedayet Sarker, Wikimedia Commons"
+cover_credit: "হরিপুর বড়বাড়ির সামনের দৃশ্য, হরিণবেড় — ছবি: Mohammad Hedayet Sarker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%AC%E0%A6%A1%E0%A6%BC%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_02.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে গেলে জনপ্রতি প্রায় ৳১,১০০–২,৪০০ (দল বেঁধে গেলে কম)
 
 ![হরিপুর বড়বাড়ির সামনের দৃশ্য, হরিণবেড়](https://commons.wikimedia.org/wiki/Special:FilePath/হরিপুর বড়বাড়ি 02.jpg?width=900)
-*হরিপুর বড়বাড়ির সামনের দৃশ্য, হরিণবেড় — ছবি: Mohammad Hedayet Sarker, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:হরিপুর বড়বাড়ি 02.jpg)*
+*হরিপুর বড়বাড়ির সামনের দৃশ্য, হরিণবেড় — ছবি: Mohammad Hedayet Sarker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%AC%E0%A6%A1%E0%A6%BC%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_02.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

@@ -1,6 +1,8 @@
 // ভ্রমণ আর গল্প — নোটিফিকেশন বেল (প্রোফাইলের পাশে)
 // উৎস: Firestore "notifications" কালেকশন (অ্যাডমিন প্যানেল থেকে পাঠানো)।
 // সেটা না পেলে/খালি থাকলে সর্বশেষ পোস্টগুলোই আপডেট হিসেবে দেখায়।
+// লোড হয় শুধু বেলে ক্লিক/ফোকাস করলে (lazy) — প্রতি পেজে Firestore
+// SDK বা query চলে না। তাই নতুনের ব্যাজও প্রথমবার বেল খোলার পর আসে।
 // সৎ নোট: এটা সাইট খোলা থাকলে দেখা নোটিফিকেশন। সাইট বন্ধ থাকলেও
 // ফোনে পুশ পাঠাতে Firebase Cloud Messaging (FCM) + VAPID key +
 // service worker সেটআপ আলাদা করে লাগবে — পরে করা যাবে।
@@ -50,11 +52,21 @@
     try { return d.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }); }
     catch (e) { return ""; }
   }
+  // লিংক শুধু এই সাইটের: আপেক্ষিক পথ, #অ্যাংকর, বা এই সাইটের https ঠিকানা।
+  // javascript:/data:/অন্য সাইটের লিংক বাদ (আইটেম তখন বাটন হিসেবে থাকে)।
   function itemHref(x) {
     var link = String(x.link || "").trim();
-    if (!link) return "";
-    if (/^https?:\/\//i.test(link)) return link;
-    return base + link.replace(/^\//, "");
+    if (!link || link.length > 500 || /[\s<>"']/.test(link) || /^\/\//.test(link)) return "";
+    if (/^#[^\s]*$/.test(link)) return link;
+    if (/^https:\/\/habib2k30\.github\.io\/vromon-ar-golpo(\/[^\s]*)?$/.test(link)) return link;
+    if (/^\//.test(link)) {
+      // রুট-আপেক্ষিক: সাইটের বেস পথের ভেতরে রাখা হয়
+      return base + link.replace(/^\/+/, "").replace(/^vromon-ar-golpo\//, "");
+    }
+    if (/^[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~%/-]*)?([?#][^\s]*)?$/.test(link)) {
+      return base + link;
+    }
+    return "";
   }
   function panelHtml() {
     var list;
@@ -122,8 +134,12 @@
     var btn = w.querySelector(".nav-bell");
     var panel = w.querySelector(".nav-bell-panel");
     if (!btn || !panel) return;
+    // বেলে ফোকাস/মাউস এলেই লোড শুরু (ক্লিকের আগেই তৈরি থাকে)
+    btn.addEventListener("focus", ensureLoad);
+    btn.addEventListener("mouseenter", ensureLoad);
     btn.addEventListener("click", function (ev) {
       ev.stopPropagation();
+      ensureLoad();
       var opening = !w.classList.contains("open");
       closeAll(w);
       w.classList.toggle("open", opening);
@@ -195,13 +211,19 @@
       return (posts || []).map(function (p) {
         return {
           id: "post-" + p.slug,
-          title: "নতুন পোস্ট: " + p.title,
-          body: [p.category, p.district].filter(Boolean).join(" · "),
+          title: ("নতুন পোস্ট: " + String(p.title || "")).slice(0, 200),
+          body: [p.category, p.district].filter(Boolean).join(" · ").slice(0, 500),
           link: "posts/" + p.slug,
           time: p.date ? new Date(p.date + "T12:00:00").getTime() : 0
         };
       });
     });
+  }
+  var loadStarted = false;
+  function ensureLoad() {
+    if (loadStarted) return;
+    loadStarted = true;
+    load();
   }
   function load() {
     var fromDb = (window.VRGAuth && window.VRGAuth.loadNotifications)
@@ -224,5 +246,6 @@
     });
   }
   render();
-  load();
+  // আগে প্রতি পেজেই load() চলত (Firestore SDK + query)। এখন শুধু
+  // বেল খুললে/ফোকাস করলে লোড হয় — পেজ হালকা থাকে।
 })();

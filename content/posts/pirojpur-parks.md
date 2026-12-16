@@ -1,12 +1,12 @@
 ---
-title: "পিরোজপুরের পার্ক ও বিনোদনকেন্দ্র — রিভারভিউ ইকোপার্ক (ডিসি পার্ক), ভান্ডারিয়া শিশু পার্ক: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "পিরোজপুরের পার্ক ও বিনোদনকেন্দ্র — রিভারভিউ ইকোপার্ক (ডিসি পার্ক)সহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "পিরোজপুর"
 date: 2026-12-16
 published: 2026-12-16T19:51
 description: "পিরোজপুরের পার্ক: বলেশ্বর নদীর পাড়ে রিভারভিউ ইকোপার্ক বা ডিসি পার্ক, ভান্ডারিয়া শিশু পার্ক ও থানা ইকো পার্ক, আর অসম্পূর্ণ শহর শিশু পার্কের বর্তমান অবস্থা — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AD%E0%A6%BE%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%A8_%E0%A6%AA%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%BE_%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0.jpg?width=900"
-cover_credit: "পিরোজপুরের ভাসমান পেয়ারা বাজার — ছবি: Anindita Roy, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "পিরোজপুরের ভাসমান পেয়ারা বাজার — ছবি: Anindita Roy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AD%E0%A6%BE%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%A8_%E0%A6%AA%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%BE_%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0.jpg)"
 popular: false
 draft: false
 ---

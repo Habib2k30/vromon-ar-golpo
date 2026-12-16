@@ -1,12 +1,12 @@
 ---
-title: "চুয়াডাঙ্গার পার্ক ও বিনোদনকেন্দ্র — পুলিশ পার্ক, শিশু স্বর্গ, ডিসি ইকো পার্ক: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "চুয়াডাঙ্গার পার্ক ও বিনোদনকেন্দ্র — পুলিশ পার্কসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "চুয়াডাঙ্গা"
 date: 2026-12-16
 published: 2026-12-16T19:44
 description: "চুয়াডাঙ্গার পার্ক: মাথাভাঙ্গা নদীর পাড়ে পুলিশ পার্ক, ফেরিঘাট রোডের শিশু স্বর্গ ও দামুড়হুদার ডিসি ইকো পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mathabhanga_Bridge_(cropped).jpg?width=900"
-cover_credit: "চুয়াডাঙ্গা শহরে মাথাভাঙ্গা নদীর ওপরের সেতু — ছবি: Fardin Ahmed Shovon, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "চুয়াডাঙ্গা শহরে মাথাভাঙ্গা নদীর ওপরের সেতু — ছবি: Fardin Ahmed Shovon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mathabhanga_Bridge_(cropped).jpg)"
 popular: false
 draft: false
 ---

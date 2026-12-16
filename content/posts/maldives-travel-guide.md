@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে মালদ্বীপ ভ্রমণ: ফ্রি ভিসা-অন-অ্যারাইভাল, ঢাকা থেকে যাতায়াত, মালে, হুলহুমালে, মাফুশি, থোড্ডু, বাআ অ্যাটল ও রিসোর্ট দ্বীপ — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Maldives_resort_beach,_water_villas_and_lagoon,_Maldives_(Radisson_resort)_(DSC05418).jpg?width=900"
-cover_credit: "মালদ্বীপের রিসোর্ট সৈকত ও ওয়াটার ভিলা — ছবি: Tetiana Stepanets, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মালদ্বীপের রিসোর্ট সৈকত ও ওয়াটার ভিলা — ছবি: Tetiana Stepanets, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Maldives_resort_beach,_water_villas_and_lagoon,_Maldives_(Radisson_resort)_(DSC05418).jpg)"
 popular: true
 draft: false
 ---

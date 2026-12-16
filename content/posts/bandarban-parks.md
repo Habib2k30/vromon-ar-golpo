@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:06
 description: "বান্দরবানের পার্ক: মেঘলা পর্যটন কমপ্লেক্স, নীলাচল, প্রান্তিক লেক — কিভাবে যাবেন, আনুমানিক খরচ ও প্রশাসনিক সতর্কতা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Meghla%20Hanging%20Bridge%20I%2C%20Bandarban%20%289668%29.jpg?width=900"
-cover_credit: "মেঘলা পর্যটন কমপ্লেক্সের ঝুলন্ত সেতু — ছবি: মোহীন রিয়াদ, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মেঘলা পর্যটন কমপ্লেক্সের ঝুলন্ত সেতু — ছবি: মোহীন রিয়াদ, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Meghla_Hanging_Bridge_I,_Bandarban_(9668).jpg)"
 popular: false
 draft: false
 ---

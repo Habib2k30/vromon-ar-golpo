@@ -5,7 +5,7 @@ district: "জয়পুরহাট"
 date: 2026-11-21
 description: "জয়পুরহাট ঘুরে দেখা: বারো শিবালয়, নান্দাইল দীঘি, হিন্দা-কসবা মসজিদ, লকমা রাজবাড়ি, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Joypurhat_District_locator_map.svg"
-cover_credit: "বাংলাদেশের মানচিত্রে জয়পুরহাট জেলার অবস্থান — ছবি: Wikimedia Commons, CC0"
+cover_credit: "বাংলাদেশের মানচিত্রে জয়পুরহাট জেলার অবস্থান — ছবি: Nafsadh, Wikimedia Commons, CC0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Joypurhat_District_locator_map.svg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** বেশিরভাগ জায়গাই ধর্মীয় স্থান বা ধ্বংসাবশেষ — টিকিটের ব্যবস্থা প্রায় নেই বললেই চলে; জেলার ভেতরে সিএনজি/অটোর ভাড়া ওঠার আগেই ঠিক করে নিন
 
 ![পাঁচবিবির লকমা রাজবাড়ি (জমিদার বাড়ি)](https://commons.wikimedia.org/wiki/Special:FilePath/Lokma_Zamidar_Bari_1.jpg)
-*ছবি: Rangan Datta Wiki, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lokma_Zamidar_Bari_1.jpg)*
+*ছবি: Rangan Datta Wiki, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lokma_Zamidar_Bari_1.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -39,7 +39,7 @@ draft: false
 **জেলার ভেতরে যাতায়াত:** শহরের ভেতরে রিকশা ও ব্যাটারিচালিত অটো চলে। বারো শিবালয় শহর থেকে অটোতে ১৫–২০ মিনিটের পথ। হিন্দা-কসবা মসজিদে শেয়ার সিএনজিতে জনপ্রতি প্রায় ৳৫০, নান্দাইল দীঘিতে সিএনজিতে এক পথে প্রায় ৳৬০–৮০ লাগে বলে এক সূত্রে মেলে — এগুলো নির্দিষ্ট তালিকার ভাড়া নয়, ওঠার আগেই ভাড়া ঠিক করে নিন। একদিনে একাধিক জায়গা ঘুরতে চাইলে সিএনজি বা অটো দিনভিত্তিক রিজার্ভ করা সুবিধাজনক। ভ্রমণ আর গল্প-এর পাঠকদের জন্য একটা কথা: জায়গাগুলো পাঁচটি উপজেলায় ছড়ানো, তাই কোন দিন কোন দিক যাবেন তা আগেই ঠিক করে নিলে সময় ও ভাড়া দুটোই বাঁচে।
 
 ![বাংলাদেশের মানচিত্রে জয়পুরহাট জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Joypurhat_District_locator_map.svg)
-*ছবি: Wikimedia Commons, CC0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Joypurhat_District_locator_map.svg)*
+*ছবি: Nafsadh, Wikimedia Commons, CC0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Joypurhat_District_locator_map.svg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো
 
@@ -141,7 +141,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি কর্মরত অফিস এলাকা হতে পারে — ভেতরে ঢোকার আগে অনুমতি নিন, অফিসের কাজে ব্যাঘাত ঘটাবেন না।
 
 ![পাঁচবিবির বাগজানা কাছারি বাড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Bagzana_Kachari_Bari.jpg)
-*ছবি: ZHS28, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bagzana_Kachari_Bari.jpg)*
+*ছবি: ZHS28, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bagzana_Kachari_Bari.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

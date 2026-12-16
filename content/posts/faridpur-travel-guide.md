@@ -5,7 +5,7 @@ district: "ফরিদপুর"
 date: 2026-11-07
 description: "ফরিদপুর ঘুরে দেখা: পদ্মার পাড়, জসীমউদ্দীনের বাড়ি, মথুরাপুর দেউল, পাতরাইল মসজিদ, যাতায়াত ও খরচের সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jasimuddin_Museum_Faridpur.jpg"
-cover_credit: "ফরিদপুরে পল্লীকবি জসীমউদ্দীন জাদুঘর — ছবি: Faizul Latif Chowdhury, CC BY-SA 4.0, Wikimedia Commons"
+cover_credit: "ফরিদপুরে পল্লীকবি জসীমউদ্দীন জাদুঘর — ছবি: Faizul Latif Chowdhury, CC BY-SA 4.0, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jasimuddin_Museum_Faridpur.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - খেয়াল রাখুন: দেখার জায়গাগুলো তিন দিকে ছড়ানো — শহর ও পদ্মার পাড়, মধুখালী–বোয়ালমারীর দিক, আর ভাঙার দিক। সব জায়গা এক ভ্রমণে দেখতে চাইলে পরিকল্পনা করে বের হতে হবে।
 
 ![ফরিদপুরের ধলার মোড়ে পদ্মা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_in_Dhalar_Morr_of_Faridpur_Sadar_Upazila.jpg)
-*ছবি: Sakib8785, CC BY, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_River_in_Dhalar_Morr_of_Faridpur_Sadar_Upazila.jpg)*
+*ছবি: Sakib8785, CC BY 4.0, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_River_in_Dhalar_Morr_of_Faridpur_Sadar_Upazila.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -98,7 +98,7 @@ draft: false
 **টিপস/সতর্কতা:** সাম্প্রতিক বছরগুলোতে দেয়ালে ফাটল, গাছের শিকড় ও আংশিক ক্ষতির খবর এসেছে। নিরাপদ দূরত্ব থেকে দেখুন, ইটে হাত দেবেন না, ওপরে ওঠার চেষ্টা করবেন না। প্রবেশ ফি নিয়ে নিশ্চিত তথ্য নেই — গিয়ে জেনে নিন। যাতায়াত: মধুখালীগামী বাসে মধুখালী বাজার, সেখান থেকে রিকশা/ভ্যান।
 
 ![মধুখালীর মথুরাপুর দেউল](https://commons.wikimedia.org/wiki/Special:FilePath/Mothurar_Deol_Faridpur.jpg)
-*ছবি: Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mothurar_Deol_Faridpur.jpg)*
+*ছবি: Imranforestry, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mothurar_Deol_Faridpur.jpg)*
 
 ### ৬. পাতরাইল মসজিদ
 
@@ -124,7 +124,7 @@ draft: false
 **টিপস/সতর্কতা:** নির্মাতা ও সাল নিয়ে তথ্য অনুমাননির্ভর, নিশ্চিত বলে ধরে নেবেন না। শালীন পোশাক পরুন এবং ছবি তোলার আগে অনুমতি নিন।
 
 ![বোয়ালমারীর সাতৈর মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/সাতৈর_মসজিদ_7.jpg)
-*ছবি: Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:সাতৈর_মসজিদ_7.jpg)*
+*ছবি: Amdadul Hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A7%88%E0%A6%B0_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6_7.jpg)*
 
 ### ৮. বীরশ্রেষ্ঠ মুন্সি আব্দুর রউফ স্মৃতি জাদুঘর ও পাঠাগার
 

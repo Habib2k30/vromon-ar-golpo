@@ -5,7 +5,7 @@ district: "নীলফামারী"
 date: 2026-11-15
 description: "নীলফামারী ঘুরে দেখা: তিস্তা ব্যারাজ, নীলসাগর, সৈয়দপুর চিনি মসজিদ, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kangchenjunga_From_Teesta_Barrage.jpg"
-cover_credit: "তিস্তা ব্যারাজ থেকে দেখা কাঞ্চনজঙ্ঘা — ছবি: Nasif05, Wikimedia Commons, CC BY-SA 4.0"
+cover_credit: "তিস্তা ব্যারাজ থেকে দেখা কাঞ্চনজঙ্ঘা — ছবি: Nasif05, Wikimedia Commons, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kangchenjunga_From_Teesta_Barrage.jpg)"
 popular: false
 draft: false
 ---
@@ -119,7 +119,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি সক্রিয় উপাসনালয় — প্রার্থনার সময় ঢুকবেন না, ভেতরে ছবি তোলার আগে অনুমতি নিন, শান্ত পরিবেশ বজায় রাখুন।
 
 ![সৈয়দপুরের পুরনো গির্জা](https://commons.wikimedia.org/wiki/Special:FilePath/Cristian_Church_in_Saidpur.jpg)
-*ছবি: Borso712, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cristian_Church_in_Saidpur.jpg)*
+*ছবি: Borso712, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cristian_Church_in_Saidpur.jpg)*
 
 ### ৬. নীলকুঠি, নীলফামারী শহর
 

@@ -5,7 +5,7 @@ district: "নওগাঁ"
 date: 2026-12-16
 description: "পাহাড়পুর সোমপুর মহাবিহার নওগাঁ: ইউনেস্কো বিশ্ব ঐতিহ্য, ১৭৭টি ভিক্ষু কক্ষ, টেরাকোটা ফলক, কিভাবে যাবেন, খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Paharpur_Buddhist_Bihar.jpg?width=900"
-cover_credit: "পাহাড়পুর সোমপুর মহাবিহারের কেন্দ্রীয় মন্দির, নওগাঁ — ছবি: Abdulmominbd, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "পাহাড়পুর সোমপুর মহাবিহারের কেন্দ্রীয় মন্দির, নওগাঁ — ছবি: Abdulmominbd, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Paharpur_Buddhist_Bihar.jpg)"
 popular: true
 draft: false
 ---

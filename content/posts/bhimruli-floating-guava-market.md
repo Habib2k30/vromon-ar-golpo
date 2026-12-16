@@ -5,7 +5,7 @@ district: "ঝালকাঠি"
 date: 2026-12-16
 description: "ঝালকাঠির ভিমরুলি ভাসমান পেয়ারা বাজার: পেয়ারার মৌসুম, বাজারের সময়, কিভাবে যাবেন, নৌকা ভাড়া ও আনুমানিক খরচের সব তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bhimruli%20Floating%20Guava%20Market%2C%20Jhalokathi%2C%20Barisal%20(2).jpg?width=900"
-cover_credit: "ভিমরুলির ভাসমান পেয়ারা বাজার, ঝালকাঠি — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ভিমরুলির ভাসমান পেয়ারা বাজার, ঝালকাঠি — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bhimruli_Floating_Guava_Market,_Jhalokathi,_Barisal_(2).jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,৪০০–৫,১০০ (বিস্তারিত নিচে)
 
 ![ভিমরুলির ভাসমান পেয়ারা বাজার, ঝালকাঠি](https://commons.wikimedia.org/wiki/Special:FilePath/Bhimruli%20Floating%20Guava%20Market%2C%20Jhalokathi%2C%20Barisal%20(2).jpg?width=900)
-*ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bhimruli%20Floating%20Guava%20Market%2C%20Jhalokathi%2C%20Barisal%20(2).jpg)*
+*ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bhimruli_Floating_Guava_Market,_Jhalokathi,_Barisal_(2).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

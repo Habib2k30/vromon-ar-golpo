@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:00
 description: "মৌলভীবাজারের পার্ক: লাউয়াছড়া জাতীয় উদ্যান, মাধবকুণ্ড ইকো পার্ক, মাধবপুর লেক ও প্রবীণাঙ্গন — কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lawachara_National_Park_Srimongol_Sylhet_Bangladesh_12.JPG?width=900"
-cover_credit: "লাউয়াছড়া জাতীয় উদ্যান, মৌলভীবাজার — ছবি: Shmunmun, Wikimedia Commons (পাবলিক ডোমেইন)"
+cover_credit: "লাউয়াছড়া জাতীয় উদ্যান, মৌলভীবাজার — ছবি: Shmunmun, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lawachara_National_Park_Srimongol_Sylhet_Bangladesh_12.JPG)"
 popular: false
 draft: false
 ---
@@ -23,7 +23,7 @@ draft: false
 - **আনুমানিক খরচ:** শ্রীমঙ্গল থেকে লাউয়াছড়া ঘোরা জনপ্রতি প্রায় ৳৫০০–১,০০০ (বিস্তারিত নিচে)
 
 ![লাউয়াছড়া জাতীয় উদ্যান, মৌলভীবাজার](https://commons.wikimedia.org/wiki/Special:FilePath/Lawachara_National_Park_Srimongol_Sylhet_Bangladesh_12.JPG?width=900)
-*ছবি: Shmunmun, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lawachara_National_Park_Srimongol_Sylhet_Bangladesh_12.JPG)*
+*ছবি: Shmunmun, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lawachara_National_Park_Srimongol_Sylhet_Bangladesh_12.JPG)*
 
 ## কিভাবে যাবেন
 

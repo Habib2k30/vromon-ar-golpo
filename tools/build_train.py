@@ -500,7 +500,7 @@ def main():
         f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
         for q, a in FAQ)
 
-    title = "ট্রেনের তথ্য — বাংলাদেশের সব ট্রেনের সময়সূচী, ভাড়া ও টিকিট কাটার নিয়ম"
+    title = "ট্রেনের তথ্য — সময়সূচী, ভাড়া ও টিকিটের নিয়ম"
     desc = ("বাংলাদেশের বাংলাদেশের আন্তঃনগর, মেইল ও কমিউটার ট্রেনের সময়সূচী, স্টপেজ, সাপ্তাহিক বন্ধের দিন ও আনুমানিক ভাড়া — "
             "ঢাকা-চট্টগ্রাম, ঢাকা-কক্সবাজার, ঢাকা-সিলেট, ঢাকা-রাজশাহী, ঢাকা-খুলনা, ঢাকা-পঞ্চগড়সহ সব রুট, "
             "সঙ্গে স্টেশনের তথ্য ও অনলাইনে টিকিট কাটার নিয়ম।")
@@ -526,7 +526,7 @@ def main():
 <p class="breadcrumb"><a href="./">হোম</a> › ট্রেনের তথ্য</p>
 <p class="train-eyebrow">🚆 বাংলাদেশ রেলওয়ে · সব রুট এক পেজে</p>
 <h1>ট্রেনের <span class="accent">তথ্য</span></h1>
-<p class="train-hero-sub">বাংলাদেশের আন্তঃনগর, মেইল ও কমিউটার ট্রেনের সময়সূচী, স্টপেজ, সাপ্তাহিক বন্ধ আর আনুমানিক ভাড়া — রুট অনুযায়ী সাজানো। ট্রেনের নাম, নম্বর বা রুট লিখে খুঁজুন।</p>
+<p class="train-hero-sub">তথ্য সর্বশেষ যাচাই: ১৬ ডিসেম্বর ২০২৬ · ভাড়া ও সময় আনুমানিক, যাত্রার আগে অফিসিয়াল সাইটে যাচাই করুন।</p><p class="train-hero-sub">বাংলাদেশের আন্তঃনগর, মেইল ও কমিউটার ট্রেনের সময়সূচী, স্টপেজ, সাপ্তাহিক বন্ধ আর আনুমানিক ভাড়া — রুট অনুযায়ী সাজানো। ট্রেনের নাম, নম্বর বা রুট লিখে খুঁজুন।</p>
 <div class="train-hero-stats">
 <span><strong>{to_bn(total)}টি</strong>ট্রেন (আন্তঃনগর, মেইল ও কমিউটার)</span>
 <span><strong>{to_bn(len(ROUTES))}টি</strong>রুট</span>
@@ -644,12 +644,12 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bw"><link rel="stylesheet" href="css/district.min.css?v=20261216bm"><link rel="stylesheet" href="css/train.min.css?v=20261216bu">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bx"><link rel="stylesheet" href="css/district.min.css?v=20261216bx"><link rel="stylesheet" href="css/train.min.css?v=20261216bx">
 </head><body>
 {header("", "train")}
 <main>{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/train.js?v=20261216bu" defer></script>
+<script src="js/aliases.js?v=20261216bx" defer></script><script src="js/trilingual-search.js?v=20261216bx" defer></script><script src="js/train.js?v=20261216bx" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")

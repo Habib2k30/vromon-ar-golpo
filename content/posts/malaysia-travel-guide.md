@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে মালয়েশিয়া ভ্রমণ: ই-ভিসা, ঢাকা থেকে কুয়ালালামপুর, পেট্রোনাস টাওয়ার, বাতু কেভস, পুত্রাজায়া, মালাক্কা, পেনাং, ক্যামেরন হাইল্যান্ডস ও লাংকাউই — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/2016_Kuala_Lumpur,_Petronas_Towers_(01).jpg?width=900"
-cover_credit: "কুয়ালালামপুরের পেট্রোনাস টুইন টাওয়ার, মালয়েশিয়া — ছবি: Marcin Konsek, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "কুয়ালালামপুরের পেট্রোনাস টুইন টাওয়ার, মালয়েশিয়া — ছবি: Marcin Konsek, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(01).jpg)"
 popular: true
 draft: false
 ---
@@ -68,7 +68,7 @@ draft: false
 **ব্যবহারিক টিপস:** মন্দিরে শালীন পোশাক পরুন, হাঁটু ঢাকা থাকা ভালো; প্রয়োজনে সারং ভাড়া পাওয়া যেতে পারে। বানর খাবার ও চশমা ছিনিয়ে নিতে পারে — ব্যাগ বন্ধ রাখুন, খাবার দেখাবেন না।
 
 ![বাতু কেভসের প্রবেশপথ, মালয়েশিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Batu_caves.jpg?width=900)
-*ছবি: Redtygerxyz, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Batu_caves.jpg)*
+*ছবি: Redtygerxyz, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Batu_caves.jpg)*
 
 ### ৩. পুত্রাজায়া — পরিকল্পিত প্রশাসনিক রাজধানী
 

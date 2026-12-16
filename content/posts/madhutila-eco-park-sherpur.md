@@ -4,8 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "শেরপুর"
 date: 2026-12-16
 description: "মধুটিলা ইকোপার্ক শেরপুর: শাল বন, লেক, ওয়াচ টাওয়ার, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ ও বন্য হাতি-সীমান্ত সতর্কতা।"
-cover: ""
-cover_credit: ""
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Modhutila_Eco_Park_-_09.jpg?width=900"
+cover_credit: "মধুটিলা ইকো পার্ক, শেরপুর — ছবি: Redmin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Modhutila_Eco_Park_-_09.jpg)"
 popular: false
 draft: false
 ---

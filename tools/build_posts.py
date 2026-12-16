@@ -300,7 +300,7 @@ def search_box(prefix="../"):
             'placeholder="🔍 যেকোনো শব্দ লিখুন — জায়গা, হোটেল, Cox\'s Bazar, হাউসবোট…">'
             '<button type="submit">খুঁজুন</button>'
             '<div class="search-results" hidden></div></form>'
-            f'<script src="{prefix}js/search.js?v=20261216bu" defer></script>')
+            f'<script src="{prefix}js/search.js?v=20261216bx" defer></script>')
 
 def hotels_by_district():
     groups = {}
@@ -347,8 +347,7 @@ def hotel_itemlist_ld(post):
             item["hasMap"] = h["maps"]
         if h.get("price"):
             item["priceRange"] = h["price"]
-        if h.get("star"):
-            item["starRating"] = {"@type": "Rating", "ratingValue": h["star"]}
+        # তারকা-মান যাচাইকৃত উৎস ছাড়া structured data-তে দাবি করা হয় না
         items.append({"@type": "ListItem", "position": i, "item": item})
     district = hotels[0].get("district", "")
     return {"@context": "https://schema.org", "@type": "ItemList",
@@ -372,9 +371,9 @@ def parse_post(path):
     meta["body"] = text.strip()
     return meta
 
-def shell(title, desc, main_html, path="", prefix="../", current="posts", canonical=None, extra_css="", jsonld=None, og_type="article"):
+def shell(title, desc, main_html, path="", prefix="../", current="posts", canonical=None, extra_css="", jsonld=None, og_type="article", image=None, robots="index,follow"):
     url = canonical or f"{SITE}/posts/{path}"
-    seo = seo_tags(title, desc, url, og_type, jsonld)
+    seo = seo_tags(title, desc, url, og_type, jsonld, image=image, robots=robots)
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -386,12 +385,12 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bw"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bm">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bx"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bx">{extra_css}
 </head><body>
 {header(prefix, current)}
-<main>{main_html}</main>
+<main id="main" tabindex="-1">{main_html}</main>
 {footer(prefix)}
-<script src="{prefix}js/toc.js?v=20261216bm" defer></script>
+<script src="{prefix}js/toc.js?v=20261216bx" defer></script>
 </body></html>"""
 
 def hotel_info_box(p):
@@ -509,12 +508,8 @@ def post_card_image(p):
         if m: img = card_img_url(m.group(1))
     if not img and p.get("district") and DISTRICT_SLUG.get(p["district"]):
         img, _ = district_card_image(DISTRICT_SLUG[p["district"]])
-    fb_slug = DISTRICT_SLUG.get(re.sub(r"\s*\(.*?\)\s*$", "", p.get("district", "")).strip())
-    if not fb_slug:
-        fb_slug = next((v for v in DISTRICT_SLUG.values() if p["slug"].startswith(v)), "dhaka")
-    fb_img, _ = district_card_image(fb_slug)
-    if not img: img = fb_img
-    onerror = f"this.onerror=null;this.src='{fb_img}'" if fb_img and fb_img != img else "this.remove()"
+    # ভাঙা/নেই ছবিতে অন্য জায়গার ছবি নয় — কার্ডে জায়গার নামসহ নিরপেক্ষ প্লেসহোল্ডার
+    onerror = "this.onerror=null;this.remove()"
     return img, onerror
 
 def read_strip(pool, prefix, strip_no, per_strip=6):
@@ -578,7 +573,7 @@ def post_cards(items, prefix="", strip_pool=None):
             parts.append(read_strip(strip_pool, prefix, strip_no))
             strip_no += 1
     script_prefix = "../" if prefix == "" else ""
-    parts.append(f'<script src="{script_prefix}js/read-strip.js?v=20261216n" defer></script>')
+    parts.append(f'<script src="{script_prefix}js/read-strip.js?v=20261216bx" defer></script>')
     return "".join(parts)
 
 def _clean_district(name):
@@ -769,7 +764,7 @@ def famous_page(posts):
 <span class="famous-banner-btns"><a class="btn btn-primary" href="popular">⭐ জনপ্রিয় গাইড</a>
 <a class="btn btn-outline" href="posts/category-sightseeing-place">সব দর্শনীয় স্থান →</a></span></div>
 </div></section>
-<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/famous.js?v=20261216bu" defer></script>"""
+<script src="js/aliases.js?v=20261216bx" defer></script><script src="js/trilingual-search.js?v=20261216bx" defer></script><script src="js/famous.js?v=20261216bx" defer></script>"""
     desc = (f"বাংলাদেশের বিখ্যাত দর্শনীয় স্থান — {bn_num(len(famous))}টি জনপ্রিয় জায়গা "
             f"{bn_num(len(districts))} জেলা জুড়ে: কক্সবাজার, সুন্দরবন, সাজেক, শ্রীমঙ্গল, "
             "জাফলং, কুয়াকাটাসহ। বিভাগ ও জেলা অনুযায়ী খুঁজুন, বিস্তারিত গাইড পড়ুন।")
@@ -874,7 +869,7 @@ def explore_page(posts):
 <a class="btn btn-outline" href="train">🚆 ট্রেন</a>
 <a class="btn btn-outline" href="bus">🚌 বাস খুঁজুন</a></span></div>
 </div></section>
-<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/explore.js?v=20261216bu" defer></script>"""
+<script src="js/aliases.js?v=20261216bx" defer></script><script src="js/trilingual-search.js?v=20261216bx" defer></script><script src="js/explore.js?v=20261216bx" defer></script>"""
     desc = (f"বাংলাদেশ ভ্রমণের সব গাইড এক পেজে — {bn_num(len(posts))}টি পোস্ট: "
             f"{bn_num(cat_counts['দর্শনীয় স্থান'])}টি দর্শনীয় স্থান, ৬৪ জেলার গাইড ও হোটেল। "
             "নাম, বিভাগ ও ক্যাটাগরি অনুযায়ী খুঁজে নতুন জায়গা আবিষ্কার করুন।")
@@ -919,7 +914,7 @@ def submit_page():
 <form class="submit-card" id="submitForm" novalidate>
 <div class="submit-grid">
 <div class="submit-field"><label for="fName">আপনার নাম <span class="req">*</span></label>
-<input id="fName" name="name" type="text" autocomplete="name" placeholder="যেমন: মো. রাহিম উদ্দিন" required></div>
+<input id="fName" name="name" type="text" autocomplete="name" placeholder="যেমন: মো. রাহিম উদ্দিন" maxlength="100" required></div>
 <div class="submit-field"><label for="fCredit">প্রকাশে যে নামে কৃতিত্ব দেব</label>
 <input id="fCredit" name="credit" type="text" placeholder="খালি রাখলে আপনার নামই থাকবে">
 <span class="hint">ওয়েবসাইটে প্রকাশ হলে এই নামেই কৃতিত্ব দেওয়া হবে।</span></div>
@@ -933,9 +928,9 @@ def submit_page():
 <option>দর্শনীয় স্থান</option><option>বিখ্যাত খাবার</option>
 <option>হোটেল ও রিসোর্ট</option><option>অন্যান্য</option></select></div>
 <div class="submit-field"><label for="fTitle">শিরোনাম <span class="req">*</span></label>
-<input id="fTitle" name="title" type="text" placeholder="যেমন: আমাদের এলাকার বিখ্যাত দই / অমুক ঝরনা" required></div>
+<input id="fTitle" name="title" type="text" placeholder="যেমন: আমাদের এলাকার বিখ্যাত দই / অমুক ঝরনা" maxlength="200" required></div>
 <div class="submit-field full"><label for="fDetails">বিস্তারিত লেখা <span class="req">*</span></label>
-<textarea id="fDetails" name="details" placeholder="জায়গাটা/খাবারটা সম্পর্কে যা জানেন লিখুন — ইতিহাস, কী দেখবেন বা খাবেন, কেন বিখ্যাত…" required></textarea></div>
+<textarea id="fDetails" name="details" maxlength="5000" placeholder="জায়গাটা/খাবারটা সম্পর্কে যা জানেন লিখুন — ইতিহাস, কী দেখবেন বা খাবেন, কেন বিখ্যাত…" required></textarea></div>
 <div class="submit-field full"><label for="fWhere">কোথায় পাওয়া যাবে / কিভাবে যাবেন</label>
 <textarea id="fWhere" name="where" style="min-height:90px" placeholder="খাবার হলে কোন দোকান/বাজারে পাওয়া যায়, জায়গা হলে কোন রুটে কিভাবে যেতে হয়…"></textarea></div>
 <div class="submit-field"><label for="fTime">সেরা সময় / মৌসুম</label>
@@ -972,7 +967,7 @@ def submit_page():
 <li>প্রকাশ হলে কৃতিত্বে আপনার দেওয়া নাম থাকবে।</li>
 </ul></div>
 </div></section>
-<script src="js/submit.js?v=20261216ad" defer></script>"""
+<script src="js/submit.js?v=20261216bx" defer></script>"""
     desc = ("আপনার এলাকার দর্শনীয় স্থান, বিখ্যাত খাবার কোথায় পাওয়া যায়, হোটেল বা "
             "ভ্রমণ তথ্য ছবিসহ ভ্রমণ আর গল্পে পাঠান। যাচাইয়ের পর আপনার নামে "
             "কৃতিত্বসহ ওয়েবসাইটে প্রকাশ করা হবে।")
@@ -1168,7 +1163,7 @@ def profile_page():
 <div id="postEditor" class="post-editor" hidden>
 <h4 class="admin-sub" id="peHeading">✍️ নতুন পোস্ট লিখুন</h4>
 <details id="peTokenBox" class="pe-token-box">
-<summary>🔑 প্রথমবার: GitHub টোকেন বসান (একবারই লাগবে)</summary>
+<summary>🔑 প্রথমবার: GitHub টোকেন বসান (প্রতি ব্রাউজার সেশনে একবার লাগবে (ট্যাব বন্ধ করলে টোকেন মুছে যাবে))</summary>
 <ol class="pe-steps">
 <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">এই লিংকে ক্লিক করে GitHub-এ টোকেন বানানোর পেজ খুলুন</a> (আপনার GitHub অ্যাকাউন্টে লগইন থাকতে হবে)।</li>
 <li>Token name-এ লিখুন: <b>vromon-ar-golpo post</b> · Expiration: যতদিন চান (যেমন 1 year)।</li>
@@ -1250,7 +1245,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/profile.js?v=20261216bu" defer></script><script src="js/post-editor.js?v=20261216bn" defer></script>"""
+<script src="js/aliases.js?v=20261216bx" defer></script><script src="js/trilingual-search.js?v=20261216bx" defer></script><script src="js/profile.js?v=20261216bx" defer></script><script src="js/post-editor.js?v=20261216bx" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(
@@ -1431,7 +1426,7 @@ def monthly_home(posts):
     anchor = "<!-- ===== MAP ===== -->"
     if anchor in text:
         text = text.replace(anchor, section + "\n" + anchor, 1)
-    script = '<script src="js/monthly.js?v=20261216ag" defer></script>'
+    script = '<script src="js/monthly.js?v=20261216bx" defer></script>'
     text = re.sub(r'<script src="js/monthly\.js[^"]*" defer></script>', "", text)
     text = text.replace('<script src="js/main.js', script + '\n<script src="js/main.js', 1)
     idx.write_text(text, encoding="utf-8")
@@ -1574,9 +1569,9 @@ def place_map_home(posts):
                         modal + "<!-- ===== POPULAR GUIDES ===== -->", 1)
     # ম্যাপের lazy-load তালিকায় পিনের ডেটা + লজিক (ম্যাপের কাছাকাছি গেলেই লোড)
     text = re.sub(r'\["js/posts-index\.js[^]]*\]',
-                  '["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an",'
-                  '"js/map.js?v=20261216at","js/place-pins-data.js?v=20261216ao",'
-                  '"js/aliases.js?v=20261216bu","js/trilingual-search.js?v=20261216bu","js/place-map.js?v=20261216bu"]',
+                  '["js/posts-index.js?v=20261216bx","js/map-zoom.js?v=20261216bx",'
+                  '"js/map.js?v=20261216bx","js/place-pins-data.js?v=20261216bx",'
+                  '"js/aliases.js?v=20261216bx","js/trilingual-search.js?v=20261216bx","js/place-map.js?v=20261216bx"]',
                   text, count=1)
     idx.write_text(text, encoding="utf-8")
     print(f"place pins: {len(pins)} pins, " +
@@ -1592,9 +1587,9 @@ def main():
         article, toc, cover = md_to_html(p["body"].splitlines())
         cover_html = ""
         if p.get("cover"):
-            credit = html.escape(strip_md_links(p.get("cover_credit", "")))
-            cover_html = (f'<figure class="guide-cover"><img src="{html.escape(p["cover"])}" alt="{html.escape(p["title"])}" fetchpriority="high" decoding="async" '
-                          f'onerror="this.closest(\'figure\').remove()">'
+            credit = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', html.escape(p.get("cover_credit", "")))
+            cover_html = (f'<figure class="guide-cover"><img src="{html.escape(card_img_url(p["cover"], 1200))}" srcset="{html.escape(card_img_url(p["cover"], 640))} 640w, {html.escape(card_img_url(p["cover"], 1200))} 1200w" sizes="(max-width:640px) 100vw, 900px" width="1200" height="675" alt="{html.escape(p["title"])}" fetchpriority="high" decoding="async" '
+                          f'onerror="this.onerror=null;this.classList.add(\'img-broken\')">'
                           + (f"<figcaption><span>{credit}</span></figcaption>" if credit else "") + "</figure>")
         cat_slug = CATEGORY_SLUG.get(p["category"], "travel-tips")
         toc_html = toc_sidebar(toc, f"{SITE}/posts/{p['slug']}", p["title"])
@@ -1625,12 +1620,18 @@ def main():
 {train_widget(p)}
 {bus_widget(p)}
 </article></div>"""
+        _img, _ = post_card_image(p)
+        _pub = p.get("published") or p.get("date") or ""
+        _mod = p.get("updated") or _pub
         post_ld = [{"@context": "https://schema.org", "@type": "BlogPosting",
                     "headline": p["title"], "description": p.get("description", p["title"]),
                     "url": f"{SITE}/posts/{p['slug']}", "inLanguage": "bn",
+                    "mainEntityOfPage": f"{SITE}/posts/{p['slug']}",
                     "author": {"@type": "Person", "name": "আহসান হাবিব ইমন"},
                     "publisher": ORG,
-                    **({"datePublished": p["date"]} if p.get("date") else {})},
+                    **({"image": [card_img_url(_img, 1200)]} if _img and not _img.lower().split("?")[0].endswith(".svg") else {}),
+                    **({"datePublished": _pub} if re.match(r"^\d{4}-\d{2}-\d{2}", _pub or "") else {}),
+                    **({"dateModified": _mod} if re.match(r"^\d{4}-\d{2}-\d{2}", _mod or "") else {})},
                    breadcrumb_ld([("হোম", SITE + "/"), ("ভ্রমণ পোস্ট", SITE + "/posts/"),
                                   (p["category"], f"{SITE}/posts/category-{cat_slug}"),
                                   (p["title"], f"{SITE}/posts/{p['slug']}")])]
@@ -1638,7 +1639,7 @@ def main():
         if hotel_ld:
             post_ld.append(hotel_ld)
         (OUT / f"{p['slug']}.html").write_text(
-            shell(p["title"], p.get("description", p["title"]), main_html, p["slug"], jsonld=post_ld),
+            shell(p["title"], p.get("description", p["title"]), main_html, p["slug"], jsonld=post_ld, image=_img),
             encoding="utf-8")
 
     travel = [p for p in posts if p["category"] != HOTEL_CATEGORY]
@@ -1694,7 +1695,7 @@ def main():
 <select id="budgetSelect"><option value="">সব বাজেট</option><option value="0-1000">৳১,০০০-এর নিচে</option><option value="1000-2000">৳১,০০০–২,০০০</option><option value="2000-4000">৳২,০০০–৪,০০০</option><option value="4000-8000">৳৪,০০০–৮,০০০</option><option value="8000-">৳৮,০০০+</option></select></label>
 <label>ভাড়া অনুযায়ী সাজান
 <select id="sortSelect"><option value="">সাধারণ ক্রম</option><option value="low">ভাড়া কম → বেশি</option><option value="high">ভাড়া বেশি → কম</option></select></label></div>
-<p class="filter-note">ভাড়া আনুমানিক, যাচাই করে নিন। যেসব হোটেলের ভাড়া জানা নেই, বাজেট ফিল্টার বাছলে সেগুলো দেখানো হবে না — ভাড়া জানতে কল করুন। ★ চিহ্ন শুধু যাচাই করা তারকা-মানের হোটেলেই দেওয়া হয়েছে।</p></div>
+<p class="filter-note">ভাড়া আনুমানিক, যাচাই করে নিন। যেসব হোটেলের ভাড়া জানা নেই, বাজেট ফিল্টার বাছলে সেগুলো দেখানো হবে না — ভাড়া জানতে কল করুন। ★ চিহ্ন তালিকায় উল্লেখিত তারকা-মান বোঝায় — বুকিংয়ের আগে হোটেল থেকে যাচাই করে নিন। ⚠️ সাজেক পর্যটকদের জন্য বন্ধ (পরবর্তী নির্দেশ না দেওয়া পর্যন্ত) — সাজেকের হোটেলে বুকিং বা অগ্রিম টাকা দেবেন না।</p></div>
 <p class="hotel-count" id="hotelCount" aria-live="polite"></p>
 <div id="hotelResults"></div>
 <div id="hotelGrid">{post_cards(hotel_posts, prefix="posts/")}</div>
@@ -1707,15 +1708,14 @@ def main():
 <p>হোটেলের নাম, জেলা, এলাকা, ভাড়া আর ফোন নম্বর আমাদের ফেসবুক গ্রুপে পাঠান — যাচাই করে তালিকায় যোগ করা হবে।</p>
 <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
 </div></section>
-<script src="js/hotels-data.js?v=20261216w" defer></script>
-<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script>
-<script src="js/hotels.js?v=20261216bu" defer></script>"""
+<script src="js/aliases.js?v=20261216bx" defer></script><script src="js/trilingual-search.js?v=20261216bx" defer></script>
+<script src="js/hotels.js?v=20261216bx" defer></script>"""
     (ROOT / "hotels.html").write_text(
         shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
               "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",
               main_html, prefix="", current="hotels",
               canonical="https://habib2k30.github.io/vromon-ar-golpo/hotels",
-              extra_css='<link rel="stylesheet" href="css/hotels.min.css?v=20261216t">', og_type="website",
+              extra_css='<link rel="stylesheet" href="css/hotels.min.css?v=20261216bx">', og_type="website",
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
                        "name": "হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
                        "description": "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়া।",
@@ -1742,8 +1742,8 @@ def main():
 <p>বাংলাদেশের সবচেয়ে পরিচিত জায়গাগুলো বিভাগ ও জেলা অনুযায়ী সাজানো এক পেজে।</p></div>
 <a class="btn btn-primary" href="famous">বিখ্যাত স্থান দেখুন →</a></div>
 </div></section>
-<script src="js/guides-data.js?v=20261216t" defer></script>
-<script src="js/popular.js?v=20261216t" defer></script>"""
+<script src="js/guides-data.js?v=20261216bx" defer></script>
+<script src="js/popular.js?v=20261216bx" defer></script>"""
     (ROOT / "popular.html").write_text(
         shell("জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
               "ভ্রমণ আর গল্পের জনপ্রিয় ভ্রমণ গাইড — কক্সবাজার, শ্রীমঙ্গল, সুন্দরবন, কুয়াকাটা, বান্দরবান, সিলেটসহ পাঠকদের পছন্দের গাইড।",
@@ -1778,11 +1778,27 @@ def main():
 
     search_docs = build_search_index(posts)
 
+    # 404 পেজ — GitHub Pages গভীর URL-এও এটি দেখায়, তাই সব লিংক absolute
+    _nf = hero('<a href="/vromon-ar-golpo/">হোম</a> › 404', "পেজটি পাওয়া যায়নি (404)",
+               "দুঃখিত, এই ঠিকানায় কোনো পেজ নেই। নিচের লিংক থেকে ঘুরে দেখুন।") + """
+<section class="section"><div class="container">
+<p><a class="btn btn-primary" href="/vromon-ar-golpo/">🏠 হোমপেজ</a>
+<a class="btn" href="/vromon-ar-golpo/districts/">📍 ৬৪ জেলা</a>
+<a class="btn" href="/vromon-ar-golpo/popular">⭐ জনপ্রিয় গাইড</a>
+<a class="btn" href="/vromon-ar-golpo/hotels">🏨 হোটেল</a>
+<a class="btn" href="/vromon-ar-golpo/train">🚆 ট্রেনের তথ্য</a>
+<a class="btn" href="/vromon-ar-golpo/bus">🚌 বাস খুঁজুন</a></p>
+</div></section>"""
+    (ROOT / "404.html").write_text(
+        shell("পেজটি পাওয়া যায়নি (404)", "এই ঠিকানায় কোনো পেজ নেই — ভ্রমণ আর গল্পের হোমপেজ, জেলা গাইড ও জনপ্রিয় পোস্ট দেখুন।",
+              _nf, prefix="/vromon-ar-golpo/", current="", canonical=SITE + "/404",
+              og_type="website", robots="noindex,follow"), encoding="utf-8")
+
     # sitemap — সব পেজ, clean URL
     base = "https://habib2k30.github.io/vromon-ar-golpo"
     urls = [base + "/"]
     for f in sorted(ROOT.glob("*.html")):
-        if f.name not in ("index.html",) and not f.name.startswith("preview"):
+        if f.name not in ("index.html", "404.html") and not f.name.startswith("preview"):
             urls.append(f"{base}/{f.stem}")
     urls.append(f"{base}/districts/")
     urls += [f"{base}/districts/{f.stem}" for f in sorted((ROOT / "districts").glob("*.html")) if f.name != "index.html"]
@@ -1791,11 +1807,14 @@ def main():
         urls += [f"{base}/divisions/{f.stem}" for f in sorted((ROOT / "divisions").glob("*.html")) if f.name != "index.html"]
     urls.append(f"{base}/posts/")
     urls += [f"{base}/posts/{f.stem}" for f in sorted(OUT.glob("*.html")) if f.name != "index.html"]
-    import datetime
-    today = datetime.date.today().isoformat()
+    # lastmod: শুধু জানা আসল তারিখ (পোস্টের updated/published/date); অজানা পেজে বাদ
+    post_dates = {f"{base}/posts/{p['slug']}": (p.get("updated") or p.get("published") or p.get("date") or "")[:10] for p in posts}
+    page_dates = {f"{base}/train": "2026-12-16", f"{base}/bus": "2026-12-16"}
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls]
+    for u in urls:
+        d = post_dates.get(u) or page_dates.get(u) or ""
+        sm.append(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if re.match(r"^\d{4}-\d{2}-\d{2}$", d) else "") + "</url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 

@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:36
 description: "লালমনিরহাট জেলার পার্ক ও উদ্যান: শেখ রাসেল শিশু পার্ক, তিস্তা ব্যারাজ পাড়ের পার্ক, রেলওয়ে শিশু পার্কের বাস্তবতা ও বিকল্প — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tin_Bigha_Corridor,_Cooch_Behar,_West_Bengal,_India_02.jpg?width=900"
-cover_credit: "পাটগ্রামের তিন বিঘা করিডোরের পথ — ছবি: Kingshuk Mondal, Wikimedia Commons, CC BY 4.0"
+cover_credit: "পাটগ্রামের তিন বিঘা করিডোরের পথ — ছবি: Kingshuk Mondal, Wikimedia Commons, CC BY 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tin_Bigha_Corridor,_Cooch_Behar,_West_Bengal,_India_02.jpg)"
 popular: false
 draft: false
 ---
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** নিরাপত্তা নির্দেশনা মেনে চলুন; নৌকায় উঠলে লাইফ জ্যাকেট চেয়ে নিন।
 
 ![লালমনিরহাট সদরে তিস্তা নদীর ওপর তিস্তা রেলসেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Tista_Railway_Bridge.jpg?width=900)
-*ছবি: Dibbo Biswas, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Railway_Bridge.jpg)*
+*ছবি: Dibbo Biswas, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Railway_Bridge.jpg)*
 
 ### ৩. রেলওয়ে শিশু পার্কের বাস্তবতা ও বিকল্প
 
@@ -74,8 +74,8 @@ draft: false
 
 **ব্যবহারিক টিপস:** পুরোনো খবরের ওপর ভরসা করে যাবেন না, স্থানীয়ভাবে যাচাই করুন।
 
-![পঞ্চগ্রামের হারানো মসজিদের ধ্বংসাবশেষ](https://commons.wikimedia.org/wiki/Special:FilePath/Lost_Mosque_(10?width=900)
-*ছবি: Nahid Sultan, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lost_Mosque_(10).jpg)*
+![পঞ্চগ্রামের হারানো মসজিদের ধ্বংসাবশেষ](https://commons.wikimedia.org/wiki/Special:FilePath/Lost_Mosque_(10).jpg?width=900)
+*ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lost_Mosque_(10).jpg)*
 
 ## খরচের ধারণা
 

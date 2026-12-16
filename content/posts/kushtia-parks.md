@@ -1,12 +1,12 @@
 ---
-title: "কুষ্টিয়ার পার্ক ও বিনোদনকেন্দ্র — রেনউইক পার্ক, পৌর শিশু পার্ক, গড়াই নদীর পাড়: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "কুষ্টিয়ার পার্ক ও বিনোদনকেন্দ্র — রেনউইক পার্কসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "কুষ্টিয়া"
 date: 2026-12-16
 published: 2026-12-16T19:22
 description: "কুষ্টিয়ার পার্ক: গড়াই নদীর পাড়ে রেনউইক পার্ক অ্যান্ড রিসোর্ট, কামরুল ইসলাম সিদ্দিক পৌর শিশু পার্ক ও কাছের বিনোদন — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gorai_River,_Kushtia,_Bangladesh.jpg?width=900"
-cover_credit: "কুষ্টিয়ার গড়াই নদী — ছবি: Choudhury Nowrose Abdullah, Wikimedia Commons"
+cover_credit: "কুষ্টিয়ার গড়াই নদী — ছবি: Choudhury Nowrose Abdullah, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gorai_River,_Kushtia,_Bangladesh.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২৫০–৮৫০ (যাতায়াত, সম্ভাব্য নৌকা/রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![গড়াই নদী, কুষ্টিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Gorai_River,_Kushtia,_Bangladesh.jpg?width=900)
-*ছবি: Choudhury Nowrose Abdullah, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gorai_River,_Kushtia,_Bangladesh.jpg)*
+*ছবি: Choudhury Nowrose Abdullah, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gorai_River,_Kushtia,_Bangladesh.jpg)*
 
 ## কিভাবে যাবেন
 

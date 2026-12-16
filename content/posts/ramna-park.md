@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-12
 description: "রমনা পার্ক ঢাকা: ইতিহাস, লেক ও রমনা বটমূল, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Romna_Park4.JPG?width=900"
-cover_credit: "ঢাকার রমনা পার্কের লেক — ছবি: Hameem Shakhawat, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "ঢাকার রমনা পার্কের লেক — ছবি: Hameem Shakhawat, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Romna_Park4.JPG)"
 popular: false
 draft: false
 ---

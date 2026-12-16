@@ -1,11 +1,11 @@
 ---
-title: "বিরিশিরি ভ্রমণ গাইড: চীনামাটির পাহাড়, সোমেশ্বরী নদী, যাতায়াত ও খরচসহ পূর্ণাঙ্গ গাইড"
+title: "বিরিশিরি ভ্রমণ গাইড: চীনামাটির পাহাড়, সোমেশ্বরী নদী — যাতায়াত ও খরচ"
 category: "জেলা গাইড"
 district: "নেত্রকোণা"
 date: 2026-12-16
 description: "বিরিশিরি ভ্রমণ গাইড: ঢাকা থেকে সোমেশ্বরী নদী, বিজয়পুর চীনামাটির পাহাড়, রানীখং, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Birishiri_Durgapur_Netrokona.jpg"
-cover_credit: "ছবি: Habibullah Anan, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ছবি: Habibullah Anan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Birishiri_Durgapur_Netrokona.jpg)"
 popular: true
 draft: false
 ---

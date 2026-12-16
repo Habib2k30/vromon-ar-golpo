@@ -5,7 +5,7 @@ district: "টাঙ্গাইল"
 date: 2026-12-02
 description: "আতিয়া মসজিদ টাঙ্গাইল: ১৬০৯–১১ সালের মোগল আমলের মসজিদের ইতিহাস, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg?width=900"
-cover_credit: "টাঙ্গাইলের আতিয়া মসজিদ — ছবি: Babul abdul malek, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "টাঙ্গাইলের আতিয়া মসজিদ — ছবি: Babul abdul malek, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg)"
 popular: false
 draft: false
 ---

@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:42
 description: "জামালপুর জেলার পার্ক ও উদ্যান: লাউচাপড়া অবকাশ কেন্দ্র, লুইস ভিলেজ রিসোর্ট অ্যান্ড পার্ক, ব্রহ্মপুত্রের পাড় ও সাংস্কৃতিক পল্লী — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/লাউচাপড়া_অবকাশ_যাপন_কেন্দ্রের_লেক.jpg?width=900"
-cover_credit: "লাউচাপড়া অবকাশ কেন্দ্রের লেক, জামালপুর — ছবি: Sujitmukta, CC BY 4.0 — উইকিমিডিয়া কমন্স"
+cover_credit: "লাউচাপড়া অবকাশ কেন্দ্রের লেক, জামালপুর — ছবি: Sujitmukta, CC BY 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%9A%E0%A6%BE%E0%A6%AA%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%85%E0%A6%AC%E0%A6%95%E0%A6%BE%E0%A6%B6_%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%A8_%E0%A6%95%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%87%E0%A6%95.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৪৫০–১৭০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![লাউচাপড়া অবকাশ কেন্দ্রের লেক, জামালপুর](https://commons.wikimedia.org/wiki/Special:FilePath/লাউচাপড়া_অবকাশ_যাপন_কেন্দ্রের_লেক.jpg?width=900)
-*ছবি: Sujitmukta, CC BY 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:লাউচাপড়া_অবকাশ_যাপন_কেন্দ্রের_লেক.jpg)*
+*ছবি: Sujitmukta, CC BY 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%9A%E0%A6%BE%E0%A6%AA%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%85%E0%A6%AC%E0%A6%95%E0%A6%BE%E0%A6%B6_%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%A8_%E0%A6%95%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%87%E0%A6%95.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -49,7 +49,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ও পিকনিকের ফি বদলাতে পারে, গেটে যাচাই করুন; সীমান্তঘেঁষা এলাকা, পরিচয়পত্র সঙ্গে রাখুন।
 
 ![লাউচাপড়া অবকাশ কেন্দ্রের লেক, জামালপুর](https://commons.wikimedia.org/wiki/Special:FilePath/লাউচাপড়া_অবকাশ_যাপন_কেন্দ্রের_লেক.jpg?width=900)
-*ছবি: Sujitmukta, CC BY 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:লাউচাপড়া_অবকাশ_যাপন_কেন্দ্রের_লেক.jpg)*
+*ছবি: Sujitmukta, CC BY 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%9A%E0%A6%BE%E0%A6%AA%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%85%E0%A6%AC%E0%A6%95%E0%A6%BE%E0%A6%B6_%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%A8_%E0%A6%95%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%87%E0%A6%95.jpg)*
 
 ### ২. লুইস ভিলেজ রিসোর্ট অ্যান্ড পার্ক
 
@@ -74,8 +74,8 @@ draft: false
 
 **ব্যবহারিক টিপস:** নদীর চরে নামার আগে পানি ও কাদার অবস্থা দেখে নিন; ময়লা ফেলবেন না।
 
-![হযরত শাহ জামালের মাজার, জামালপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Hazrat_Shah_Jamal,_Jamalpur_(2?width=900)
-*ছবি: Nahian, CC BY-SA — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shrine_of_Hazrat_Shah_Jamal,_Jamalpur_(2).jpg)*
+![হযরত শাহ জামালের মাজার, জামালপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Hazrat_Shah_Jamal,_Jamalpur_(2).jpg?width=900)
+*ছবি: Nahian, CC BY-SA 4.0— উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shrine_of_Hazrat_Shah_Jamal,_Jamalpur_(2).jpg)*
 
 ## খরচের ধারণা
 

@@ -1,12 +1,12 @@
 ---
-title: "যশোরের পার্ক ও বিনোদনকেন্দ্র — পৌর পার্ক, কালেক্টরেট পার্ক, বিনোদিয়া ফ্যামিলি পার্ক: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "যশোরের পার্ক ও বিনোদনকেন্দ্র — পৌর পার্কসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "যশোর"
 date: 2026-12-16
 published: 2026-12-16T19:18
 description: "যশোরের পার্ক: পুলিশ লাইন রোডের পৌর পার্ক, ঐতিহাসিক কালেক্টরেট পার্ক ও সেনানিবাস এলাকার বিনোদিয়া ফ্যামিলি পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Binodiya_Family_Park_-_Jessore%2Cbangladesh.jpg?width=900"
-cover_credit: "যশোরের বিনোদিয়া ফ্যামিলি পার্ক — ছবি: Armilon07, Wikimedia Commons"
+cover_credit: "যশোরের বিনোদিয়া ফ্যামিলি পার্ক — ছবি: Armilon07, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Binodiya_Family_Park_-_Jessore,bangladesh.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২৫০–৯০০ (যাতায়াত, সম্ভাব্য টিকিট/রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![বিনোদিয়া ফ্যামিলি পার্ক, যশোর](https://commons.wikimedia.org/wiki/Special:FilePath/Binodiya_Family_Park_-_Jessore%2Cbangladesh.jpg?width=900)
-*ছবি: Armilon07, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Binodiya_Family_Park_-_Jessore,bangladesh.jpg)*
+*ছবি: Armilon07, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Binodiya_Family_Park_-_Jessore,bangladesh.jpg)*
 
 ## কিভাবে যাবেন
 

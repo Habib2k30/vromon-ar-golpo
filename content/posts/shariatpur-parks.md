@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T20:03
 description: "শরীয়তপুরের পার্ক: মডার্ন ফ্যান্টাসি কিংডম (নড়িয়া), মহিষারের দিগম্বরী দিঘি, আনন্দবাজার বাঁধ ও পদ্মা সেতুর দক্ষিণ প্রান্ত — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_Bangladesh_(4).JPG?width=900"
-cover_credit: "পদ্মা নদী — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0)"
+cover_credit: "পদ্মা নদী — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_River_Bangladesh_(4).JPG)"
 popular: false
 draft: false
 ---

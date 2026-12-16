@@ -5,7 +5,7 @@ district: "নওগাঁ"
 date: 2026-12-16
 description: "কুসুম্বা মসজিদ নওগাঁ: পাঁচ টাকার নোটের কালো পাথরের মসজিদ, ইতিহাস, কুসুম্বা দিঘি, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kusumba_Mosque%2C_Naogaon.jpg?width=900"
-cover_credit: "কুসুম্বা মসজিদ, মান্দা, নওগাঁ — ছবি: Asm sultan, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "কুসুম্বা মসজিদ, মান্দা, নওগাঁ — ছবি: Asm sultan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kusumba_Mosque,_Naogaon.jpg)"
 popular: false
 draft: false
 ---

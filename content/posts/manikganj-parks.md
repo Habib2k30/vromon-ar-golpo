@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:56
 description: "মানিকগঞ্জের পার্ক ও বিনোদন: নাহার গার্ডেন (সাটুরিয়া), বালিয়াটি জমিদার বাড়ির প্রাঙ্গণ ও আরিচা ঘাটের নদীপাড় — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Palace,_Saturia,_Manikganj_(32).jpg?width=900"
-cover_credit: "বালিয়াটি জমিদার বাড়ি, মানিকগঞ্জ — ছবি: Wikimedia Commons"
+cover_credit: "বালিয়াটি জমিদার বাড়ি, মানিকগঞ্জ — ছবি: Tanvir and Asraful Alam, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Palace,_Saturia,_Manikganj_(32).jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে ঘুরলে জনপ্রতি প্রায় ৳৫২০–১,১০০ (নাহার গার্ডেনের দলীয় বুকিং আলাদা; আনুমানিক, যাচাই করে নিন)
 
 ![বালিয়াটি জমিদার বাড়ি, মানিকগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Palace,_Saturia,_Manikganj_(32).jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Palace,_Saturia,_Manikganj_(32).jpg)*
+*ছবি: Tanvir and Asraful Alam, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Palace,_Saturia,_Manikganj_(32).jpg)*
 
 ## জায়গাগুলো একে একে
 

@@ -1,12 +1,12 @@
 ---
-title: "পটুয়াখালীর পার্ক ও বিনোদনকেন্দ্র — জেলা পরিষদ শিশু পার্ক, পৌর পার্ক ও কুয়াকাটা ইকোপার্ক: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "পটুয়াখালীর পার্ক ও বিনোদনকেন্দ্র — জেলা পরিষদ শিশু পার্কসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "পটুয়াখালী"
 date: 2026-12-16
 published: 2026-12-16T19:46
 description: "পটুয়াখালীর পার্ক: সার্কিট হাউস এলাকার জেলা পরিষদ শিশু পার্ক, গরুর বাঁধের পৌর পার্ক, শহীদ আলাউদ্দিন শিশু পার্কের বর্তমান অবস্থা ও কুয়াকাটা ইকোপার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Colors_of_Kuakata.jpg?width=900"
-cover_credit: "কুয়াকাটা ইকোপার্ক, পটুয়াখালী — ছবি: Rukaiya Jahan Ria, Wikimedia Commons"
+cover_credit: "কুয়াকাটা ইকোপার্ক, পটুয়াখালী — ছবি: Rukaiya Jahan Ria, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Colors_of_Kuakata.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** শহরের ভেতরে জনপ্রতি প্রায় ৳২৫০–৮৫০ (যাতায়াত, সম্ভাব্য রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![কুয়াকাটা ইকোপার্ক, পটুয়াখালী](https://commons.wikimedia.org/wiki/Special:FilePath/Colors_of_Kuakata.jpg?width=900)
-*ছবি: Rukaiya Jahan Ria, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Colors_of_Kuakata.jpg)*
+*ছবি: Rukaiya Jahan Ria, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Colors_of_Kuakata.jpg)*
 
 ## কিভাবে যাবেন
 

@@ -1,9 +1,11 @@
 ---
-title: "শেরপুরের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৯টি)"
+title: "শেরপুরের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৯টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "শেরপুর"
 date: 2026-12-16
 description: "শেরপুর জেলার ৯টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — আরাফাত গেস্ট হাউজ, কাকলী গেস্ট হাউজ, বনরাণী ফরেস্ট রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Modhutila_Eco_Park_-_07.jpg?width=900"
+cover_credit: "মধুটিলা ইকো পার্ক, শেরপুর — ছবি: Redmin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Modhutila_Eco_Park_-_07.jpg)"
 draft: false
 ---
 

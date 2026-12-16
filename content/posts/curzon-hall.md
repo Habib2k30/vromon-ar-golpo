@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-06
 description: "কার্জন হল ঢাকা: লাল ইটের ঐতিহাসিক ভবন, ভাষা আন্দোলনের স্মৃতি, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Curjon_Hall.jpg?width=900"
-cover_credit: "কার্জন হল, ঢাকা বিশ্ববিদ্যালয় — ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "কার্জন হল, ঢাকা বিশ্ববিদ্যালয় — ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Curjon_Hall.jpg)"
 popular: false
 draft: false
 ---

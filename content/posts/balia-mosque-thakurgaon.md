@@ -5,7 +5,7 @@ district: "ঠাকুরগাঁও"
 date: 2026-12-16
 description: "বালিয়া মসজিদ ঠাকুরগাঁও: জ্বীনের মসজিদের গল্প, ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার সব তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Main_Gate_Balia_Mosque.jpg?width=900"
-cover_credit: "ঠাকুরগাঁওয়ের বালিয়া মসজিদের প্রধান ফটক — ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
+cover_credit: "ঠাকুরগাঁওয়ের বালিয়া মসজিদের প্রধান ফটক — ছবি: Alif Arefur, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Main_Gate_Balia_Mosque.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঠাকুরগাঁও শহর থেকে ঘুরে এলে জনপ্রতি প্রায় ৳২৫০–৬০০ (বিস্তারিত নিচে)
 
 ![বালিয়া মসজিদের প্রধান ফটক, ঠাকুরগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/Main_Gate_Balia_Mosque.jpg?width=900)
-*ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Main_Gate_Balia_Mosque.jpg)*
+*ছবি: Alif Arefur, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Main_Gate_Balia_Mosque.jpg)*
 
 ## ঠাকুরগাঁও শহর থেকে যাওয়ার উপায়
 

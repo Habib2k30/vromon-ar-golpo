@@ -5,7 +5,7 @@ district: "বরগুনা"
 date: 2026-12-16
 description: "লালদিয়া বন ও সমুদ্র সৈকত, পাথরঘাটা বরগুনা: হরিণঘাটা হয়ে বা নৌকায় যাওয়ার উপায়, থাকা, খাবার, নিরাপত্তা ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Seabirds_in_Barguna_Coastal_area,_Bangladesh_(3).jpg?width=900"
-cover_credit: "বরগুনার উপকূলে সামুদ্রিক পাখি (লালদিয়া সৈকত এলাকা হিসেবে চিহ্নিত) — ছবি: Saad Faruque, Wikimedia Commons (CC BY-SA 2.0)"
+cover_credit: "বরগুনার উপকূলে সামুদ্রিক পাখি (লালদিয়া সৈকত এলাকা হিসেবে চিহ্নিত) — ছবি: Saad Faruque, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Seabirds_in_Barguna_Coastal_area,_Bangladesh_(3).jpg)"
 popular: false
 draft: false
 ---

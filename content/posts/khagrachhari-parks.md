@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:08
 description: "খাগড়াছড়ির পার্ক: হর্টিকালচার হেরিটেজ পার্ক, আলুটিলা পর্যটনকেন্দ্র, মায়াবিনী লেক — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cave%20painting.jpg?width=900"
-cover_credit: "আলুটিলা গুহার প্রবেশমুখ, খাগড়াছড়ি — ছবি: Swarup Biswas, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "আলুটিলা গুহার প্রবেশমুখ, খাগড়াছড়ি — ছবি: Swarup Biswas, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cave_painting.jpg)"
 popular: false
 draft: false
 ---

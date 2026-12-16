@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:10
 description: "ব্রাহ্মণবাড়িয়ার পার্ক: ফারুকী পার্ক (অবকাশ), তিতাস নদীর পাড়, ছোট বেসরকারি বিনোদনকেন্দ্র — সৎ তথ্য, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Titash_River.jpg?width=900"
-cover_credit: "তিতাস নদী, ব্রাহ্মণবাড়িয়া (প্রতীকী ছবি) — ছবি: Wikimedia Commons"
+cover_credit: "তিতাস নদী, ব্রাহ্মণবাড়িয়া (প্রতীকী ছবি) — ছবি: Avoidjahid, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Titash_River.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** খোলা পার্কে প্রায় বিনা খরচে; বেসরকারি কেন্দ্রে খাবার-রাইড অনুযায়ী (আনুমানিক, যাচাই করে নিন)
 
 ![তিতাস নদী, ব্রাহ্মণবাড়িয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Titash_River.jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Titash_River.jpg)*
+*ছবি: Avoidjahid, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Titash_River.jpg)*
 
 ## জায়গাগুলো একে একে
 

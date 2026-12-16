@@ -5,7 +5,7 @@ district: "মানিকগঞ্জ"
 date: 2026-12-02
 description: "বালিয়াটি জমিদার বাড়ি মানিকগঞ্জ: ইতিহাস, প্রাসাদ ও জাদুঘর, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Jamindar_Bari_(140699635).jpeg?width=900"
-cover_credit: "মানিকগঞ্জের সাটুরিয়ায় বালিয়াটি জমিদার বাড়ি — ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "মানিকগঞ্জের সাটুরিয়ায় বালিয়াটি জমিদার বাড়ি — ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Jamindar_Bari_(140699635).jpeg)"
 popular: false
 draft: false
 ---
@@ -58,7 +58,7 @@ draft: false
 **ব্যবহারিক টিপস:** পুরোনো ভবন — দেয়ালে লিখবেন না, নিষিদ্ধ অংশে উঠবেন না।
 
 ![বালিয়াটি প্রাসাদের সম্মুখভাগ](https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Palace_2.jpg?width=900)
-*ছবি: Nahid Sultan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Palace_2.jpg)*
+*ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Palace_2.jpg)*
 
 ### ২. রংমহল জাদুঘর
 

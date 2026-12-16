@@ -5,7 +5,7 @@ district: "লালমনিরহাট"
 date: 2026-11-16
 description: "লালমনিরহাট ঘুরে দেখা: তিন বিঘা করিডোর, তিস্তা ব্যারেজ, বুড়িমারী, কাকিনা রাজবাড়ি, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Lalmonirhat_District_locator_map.svg"
-cover_credit: "বাংলাদেশের মানচিত্রে লালমনিরহাট জেলার অবস্থান — ছবি: Wikimedia Commons"
+cover_credit: "বাংলাদেশের মানচিত্রে লালমনিরহাট জেলার অবস্থান — ছবি: BD Moulvibazar District locator map.svg: Nafsadh this file: Furfur, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Lalmonirhat_District_locator_map.svg)"
 popular: false
 draft: false
 ---
@@ -39,7 +39,7 @@ draft: false
 **জেলার ভেতরে যাতায়াত:** শহরের ভেতরে রিকশা ও ব্যাটারিচালিত অটো চলে, একবারের ভাড়া মোটামুটি ৳২০–৮০। জেলার ভেতরে দূরত্ব অনেক — লালমনিরহাট শহর থেকে কাকিনা প্রায় ২১–৩০ কিমি, তুষভান্ডার প্রায় ৩১ কিমি, তিস্তা ব্যারেজ প্রায় ৬০–৭০ কিমি, আর বুড়িমারী প্রায় ৯৫ কিমি উত্তরে। লালমনিরহাট থেকে হাতীবান্ধা-পাটগ্রাম হয়ে বুড়িমারী পর্যন্ত লোকাল বাস ও ট্রেন চলে, সময় লাগে আড়াই থেকে ৩ ঘণ্টা, ভাড়া জনপ্রতি মোটামুটি ৳৬০–২০০ বলে এক সূত্রে মেলে। পাটগ্রাম থেকে বুড়িমারী অটোতে ২০–৩০ মিনিট, ভাড়া জনপ্রতি প্রায় ৳৫০–৮০। এগুলো নির্দিষ্ট তালিকার ভাড়া নয় — ওঠার আগেই ভাড়া ঠিক করে নিন। ভ্রমণ আর গল্প-এর পাঠকদের জন্য একটা কথা: জায়গাগুলো পাঁচটি উপজেলায় ছড়ানো, তাই কোন দিন কোন দিক যাবেন তা আগেই ঠিক করে নিলে সময় ও ভাড়া দুটোই বাঁচে।
 
 ![বাংলাদেশের মানচিত্রে লালমনিরহাট জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Lalmonirhat_District_locator_map.svg)
-*ছবি: Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Lalmonirhat_District_locator_map.svg)*
+*ছবি: BD Moulvibazar District locator map.svg: Nafsadh this file: Furfur, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Lalmonirhat_District_locator_map.svg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো
 
@@ -89,7 +89,7 @@ draft: false
 **ব্যবহারিক টিপস:** ব্যারেজ সচল জল-অবকাঠামো — গেট ও নিষিদ্ধ এলাকায় ওঠা যাবে না, কর্তৃপক্ষের নির্দেশ মানুন। বর্ষায় নদীতীরে নামবেন না, পানি হঠাৎ বাড়তে পারে।
 
 ![হাতীবান্ধার দোয়ানীতে তিস্তা নদীর ওপর তিস্তা ব্যারেজ](https://commons.wikimedia.org/wiki/Special:FilePath/Tista_Barrage_Bangladesh_(5).jpg)
-*ছবি: Salim Khandoker, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Barrage_Bangladesh_(5).jpg)*
+*ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Barrage_Bangladesh_(5).jpg)*
 
 ### ৪. কাকিনা জমিদার বাড়ি, কালীগঞ্জ
 
@@ -122,7 +122,7 @@ draft: false
 **ব্যবহারিক টিপস:** সক্রিয় মসজিদ — শালীন পোশাক পরুন, জুতা খুলুন, নামাজের সময় দর্শনার্থী হিসেবে ঢুকবেন না, ছবি তোলার আগে অনুমতি নিন। প্রাচীনত্বের দাবি নিয়ে অতিরঞ্জন করবেন না — যা জানা যায়, তা-ই বলুন।
 
 ![পঞ্চগ্রামের হারানো মসজিদের ধ্বংসাবশেষ](https://commons.wikimedia.org/wiki/Special:FilePath/Lost_Mosque_(10).jpg)
-*ছবি: Nahid Sultan, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lost_Mosque_(10).jpg)*
+*ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lost_Mosque_(10).jpg)*
 
 ### ৭. নিদাড়িয়া মসজিদ, পঞ্চগ্রাম
 
@@ -176,7 +176,7 @@ draft: false
 - **ট্রেনের সময় মিলিয়ে নিন:** ট্রেনের সময় ও সাপ্তাহিক বন্ধের দিন বদলাতে পারে — রওনা হওয়ার আগে রেলওয়ের ই-টিকিট ওয়েবসাইটে মিলিয়ে নিন।
 
 ![লালমনিরহাট সদরে তিস্তা নদীর ওপর তিস্তা রেলসেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Tista_Railway_Bridge.jpg)
-*ছবি: Dibbo Biswas, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Railway_Bridge.jpg)*
+*ছবি: Dibbo Biswas, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Railway_Bridge.jpg)*
 
 ## বিদায়ের আগে
 

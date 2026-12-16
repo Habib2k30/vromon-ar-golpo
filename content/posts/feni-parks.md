@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:13
 description: "ফেনীর পার্ক: গোল্ডেন শিশু পার্ক, বিজয় সিংহ দীঘির পাড়, রাজাঝির দীঘি ও শিশু পার্ক — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=900"
-cover_credit: "বিজয় সিংহ দীঘি, ফেনী — ছবি: ওসমানগনী, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "বিজয় সিংহ দীঘি, ফেনী — ছবি: ওসমানগনী, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%E0%A6%B0_%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%AF%E0%A6%BC_%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9_%E0%A6%A6%E0%A7%80%E0%A6%98%E0%A6%BF_%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** গোল্ডেন শিশু পার্কে প্রবেশ প্রকাশিত তথ্যে প্রাপ্তবয়স্ক প্রায় ৳৫০, শিশু প্রায় ৳২০–৩০ বলে জানা যায় (আনুমানিক, যাচাই করে নিন)
 
 ![বিজয় সিংহ দীঘি, ফেনী](https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=900)
-*ছবি: ওসমানগনী, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg)*
+*ছবি: ওসমানগনী, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%E0%A6%B0_%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%AF%E0%A6%BC_%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9_%E0%A6%A6%E0%A7%80%E0%A6%98%E0%A6%BF_%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE.jpg)*
 
 ## পার্কগুলো একে একে
 

@@ -5,7 +5,7 @@ district: "পঞ্চগড়"
 date: 2026-12-16
 description: "বাংলাবান্ধা জিরো পয়েন্ট পঞ্চগড়: দেশের সবচেয়ে উত্তরের বিন্দু, স্থলবন্দর, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Banglabandha_zero_point.jpg?width=900"
-cover_credit: "বাংলাবান্ধা জিরো পয়েন্ট, পঞ্চগড় — ছবি: Rafsanahmed, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "বাংলাবান্ধা জিরো পয়েন্ট, পঞ্চগড় — ছবি: Rafsanahmed, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Banglabandha_zero_point.jpg)"
 popular: false
 draft: false
 ---

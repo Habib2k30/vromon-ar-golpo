@@ -5,7 +5,7 @@ district: "গাজীপুর"
 date: 2026-12-06
 description: "গাজীপুর সাফারি পার্ক: সাবেক বঙ্গবন্ধু সাফারি পার্কের বর্তমান নাম, কোর সাফারি, ঢাকা থেকে কিভাবে যাবেন, টিকিট, বন্ধের দিন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_in_Bangabandhu_Sheikh_Mujib_Safari_Park.jpg?width=900"
-cover_credit: "গাজীপুর সাফারি পার্কে বাঘ — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "গাজীপুর সাফারি পার্কে বাঘ — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tiger_in_Bangabandhu_Sheikh_Mujib_Safari_Park.jpg)"
 popular: true
 draft: false
 ---

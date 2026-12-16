@@ -1,11 +1,11 @@
 ---
-title: "চুয়াডাঙ্গার সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৭টি)"
+title: "চুয়াডাঙ্গার হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৭টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "চুয়াডাঙ্গা"
 date: 2026-12-16
 description: "চুয়াডাঙ্গা জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — খান আবাসিক হোটেল, মিজান আবাসিক হোটেল, হোটেল ভিআইপি রেসিডেন্সিয়ালসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chuadanga_Old_stadium.jpg?width=900"
-cover_credit: "চুয়াডাঙ্গা — ছবি: Faysal Bin Darul, Wikimedia Commons (CC BY 4.0)"
+cover_credit: "চুয়াডাঙ্গা — ছবি: Faysal Bin Darul, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chuadanga_Old_stadium.jpg)"
 draft: false
 ---
 

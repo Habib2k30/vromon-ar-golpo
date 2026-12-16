@@ -5,7 +5,7 @@ district: "লালমনিরহাট"
 date: 2026-12-16
 description: "হাতীবান্ধার দোয়ানিতে তিস্তা ব্যারেজ: ইতিহাস, ৪৪ গেট, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও সতর্কতা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tista_Barrage_Bangladesh_(5).jpg?width=900"
-cover_credit: "দোয়ানি-ডালিয়ায় তিস্তা নদীর ওপর তিস্তা ব্যারেজ — ছবি: Salim Khandoker, Wikimedia Commons"
+cover_credit: "দোয়ানি-ডালিয়ায় তিস্তা নদীর ওপর তিস্তা ব্যারেজ — ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Barrage_Bangladesh_(5).jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** লালমনিরহাট শহর থেকে জনপ্রতি প্রায় ৳৫৫০–১,০০০ (যাতায়াত ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![হাতীবান্ধার দোয়ানিতে তিস্তা নদীর ওপর তিস্তা ব্যারেজ](https://commons.wikimedia.org/wiki/Special:FilePath/Tista_Barrage_Bangladesh_(5).jpg?width=900)
-*ছবি: Salim Khandoker, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Barrage_Bangladesh_(5).jpg)*
+*ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Barrage_Bangladesh_(5).jpg)*
 
 ## লালমনিরহাট শহর থেকে যাওয়ার উপায়
 

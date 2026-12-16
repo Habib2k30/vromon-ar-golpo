@@ -1,9 +1,11 @@
 ---
-title: "গাজীপুরের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (১৪টি)"
+title: "গাজীপুরের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (১৪টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "গাজীপুর"
 date: 2026-12-16
 description: "গাজীপুর জেলার ১৪টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — গ্রিন ভিউ গলফ রিসোর্ট, গ্রিন হেভেন কটেজ অ্যান্ড রিসোর্ট, ছুটি রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BhawalRajbari.jpg?width=900"
+cover_credit: "জয়দেবপুরে ভাওয়াল রাজবাড়ি, গাজীপুর — ছবি: Jayantanth, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BhawalRajbari.jpg)"
 draft: false
 ---
 

@@ -5,7 +5,7 @@ district: "মানিকগঞ্জ"
 date: 2026-12-04
 description: "তেওতা জমিদার বাড়ি মানিকগঞ্জ: ইতিহাস, নবরত্ন মন্দির, নজরুল-প্রমীলা স্মৃতি, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Teota.jpg?width=900"
-cover_credit: "মানিকগঞ্জের শিবালয়ে তেওতা জমিদার বাড়ি — ছবি: Darkkingzin, Wikimedia Commons"
+cover_credit: "মানিকগঞ্জের শিবালয়ে তেওতা জমিদার বাড়ি — ছবি: Darkkingzin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_Teota.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে আরিচা হয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৭০০–১,৪০০ (বাস, স্থানীয় যাতায়াত ও খাবারসহ; বিস্তারিত নিচে)
 
 ![তেওতা জমিদার বাড়ি, মানিকগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/The_Teota.jpg?width=900)
-*ছবি: Darkkingzin, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_Teota.jpg)*
+*ছবি: Darkkingzin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_Teota.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -56,7 +56,7 @@ draft: false
 **ব্যবহারিক টিপস:** ছাদ ও দেয়াল দুর্বল — ভাঙা অংশের ভেতরে বা ওপরে উঠবেন না, বাইরে থেকে দেখুন।
 
 ![তেওতা জমিদার বাড়ির আরেক পাশ](https://commons.wikimedia.org/wiki/Special:FilePath/Other_side_of_teota.jpg?width=900)
-*ছবি: Darkkingzin, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Other_side_of_teota.jpg)*
+*ছবি: Darkkingzin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Other_side_of_teota.jpg)*
 
 ### ২. নবরত্ন মন্দির
 

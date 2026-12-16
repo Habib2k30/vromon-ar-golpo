@@ -5,7 +5,7 @@ district: "ঝিনাইদহ"
 date: 2026-12-16
 description: "ঝিনাইদহের কালীগঞ্জের বারোবাজার: পঞ্চদশ শতকের সুলতানি আমলের মসজিদ, দিঘি ও মাজারের প্রত্ন এলাকা — ইতিহাস, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jhenaidah_GolakataMosque_20Mar14_IMG_7001.jpg?width=900"
-cover_credit: "বারোবাজারের গলাকাটা মসজিদ, ঝিনাইদহ — ছবি: Kazi Rashed Abdallah, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "বারোবাজারের গলাকাটা মসজিদ, ঝিনাইদহ — ছবি: Kazi Rashed Abdallah, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jhenaidah_GolakataMosque_20Mar14_IMG_7001.jpg)"
 popular: true
 draft: false
 ---

@@ -5,8 +5,8 @@ district: "ময়মনসিংহ"
 date: 2026-12-16
 published: 2026-12-16T19:39
 description: "ময়মনসিংহ জেলার পার্ক ও উদ্যান: জয়নুল আবেদিন পার্ক, বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের বোটানিক্যাল গার্ডেন, বিপিন পার্ক ও সার্কিট হাউস মাঠ — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267?width=900"
-cover_credit: "জয়নুল আবেদিন পার্ক ও ব্রহ্মপুত্র নদ, ময়মনসিংহ — ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267).jpeg?width=900"
+cover_credit: "জয়নুল আবেদিন পার্ক ও ব্রহ্মপুত্র নদ, ময়মনসিংহ — ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Zainul_Abedin_Park_Mymensingh_(146352267).jpeg)"
 popular: false
 draft: false
 ---
@@ -19,7 +19,7 @@ draft: false
 - **বিপিন পার্ক ও সার্কিট হাউস মাঠ:** কতক্ষণ লাগবে ১ ঘণ্টা; সেরা সময় সকাল ও বিকেল
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৩০০–১১০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![জয়নুল আবেদিন পার্ক ও ব্রহ্মপুত্র নদ, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267?width=900)
+![জয়নুল আবেদিন পার্ক ও ব্রহ্মপুত্র নদ, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267).jpeg?width=900)
 *ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Zainul_Abedin_Park_Mymensingh_(146352267).jpeg)*
 
 ## কিভাবে যাবেন
@@ -48,7 +48,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নৌকায় উঠলে ভাড়া আগে ঠিক করুন ও লাইফ জ্যাকেট চেয়ে নিন।
 
-![জয়নুল আবেদিন পার্ক ও ব্রহ্মপুত্র নদ, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267?width=900)
+![জয়নুল আবেদিন পার্ক ও ব্রহ্মপুত্র নদ, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267).jpeg?width=900)
 *ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Zainul_Abedin_Park_Mymensingh_(146352267).jpeg)*
 
 ### ২. বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের বোটানিক্যাল গার্ডেন
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশে কোনো বিধিনিষেধ আছে কিনা গেটে জেনে নিন; গাছের ফল ছিঁড়বেন না।
 
 ![বাংলাদেশ কৃষি বিশ্ববিদ্যালয় ক্যাম্পাস, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/A_view_of_the_beautifully_landscaped_campus_grounds_at_the_Bangladesh_Agricultural_University.jpg?width=900)
-*ছবি: Photograper09, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_view_of_the_beautifully_landscaped_campus_grounds_at_the_Bangladesh_Agricultural_University.jpg)*
+*ছবি: Photograper09, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_view_of_the_beautifully_landscaped_campus_grounds_at_the_Bangladesh_Agricultural_University.jpg)*
 
 ### ৩. বিপিন পার্ক ও সার্কিট হাউস মাঠ
 
@@ -74,8 +74,8 @@ draft: false
 
 **ব্যবহারিক টিপস:** মাঠে অনুষ্ঠান থাকলে ভিড় হতে পারে।
 
-![শশী লজ, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Shoshi_Lodge_(শশী_লজ?width=900)
-*ছবি: Farruk Ahmed Bhuiyan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shoshi_Lodge_(শশী_লজ).jpg)*
+![শশী লজ, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Shoshi_Lodge_(%E0%A6%B6%E0%A6%B6%E0%A7%80_%E0%A6%B2%E0%A6%9C).jpg?width=900)
+*ছবি: Farruk Ahmed Bhuiyan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shoshi_Lodge_(%E0%A6%B6%E0%A6%B6%E0%A7%80_%E0%A6%B2%E0%A6%9C).jpg)*
 
 ## খরচের ধারণা
 

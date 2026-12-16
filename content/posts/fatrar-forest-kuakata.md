@@ -5,7 +5,7 @@ district: "পটুয়াখালী"
 date: 2026-12-16
 description: "ফাতরার বন (ফাতরার চর) কুয়াকাটা: টেংরাগিরি অভয়ারণ্যের ম্যানগ্রোভ, নৌকা ও বন বিভাগের অনুমতি, ঢাকা থেকে যাতায়াত, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Patarar_Chor(kuakata).jpg?width=900"
-cover_credit: "ফাতরার চর, কুয়াকাটা — ছবি: Mizan601, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ফাতরার চর, কুয়াকাটা — ছবি: Mizan601, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Patarar_Chor(kuakata).jpg)"
 popular: false
 draft: false
 ---

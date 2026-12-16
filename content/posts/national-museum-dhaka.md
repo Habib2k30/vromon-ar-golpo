@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-04
 description: "বাংলাদেশ জাতীয় জাদুঘর শাহবাগ: গ্যালারি, ইতিহাস, কিভাবে যাবেন, প্রবেশ ফি, বন্ধের দিন, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Museum_(01).jpg?width=900"
-cover_credit: "বাংলাদেশ জাতীয় জাদুঘর, শাহবাগ — ছবি: Motiur Rahman Oni, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "বাংলাদেশ জাতীয় জাদুঘর, শাহবাগ — ছবি: Motiur Rahman Oni, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_National_Museum_(01).jpg)"
 popular: true
 draft: false
 ---

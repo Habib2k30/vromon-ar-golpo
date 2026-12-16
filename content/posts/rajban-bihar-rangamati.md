@@ -5,7 +5,7 @@ district: "রাঙ্গামাটি"
 date: 2026-12-15
 description: "রাজবন বিহার রাঙ্গামাটি: কাপ্তাই লেকের ধারে বৌদ্ধ বিহার, দর্শনের সময়, পোশাকের নিয়ম, যাওয়ার উপায় ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rangamati_Rajban_Bihar_Buddhist_Temple.JPG?width=900"
-cover_credit: "রাজবন বিহার, রাঙ্গামাটি — ছবি: Hasib, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "রাজবন বিহার, রাঙ্গামাটি — ছবি: Hasib, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rangamati_Rajban_Bihar_Buddhist_Temple.JPG)"
 popular: false
 draft: false
 ---

@@ -5,7 +5,7 @@ district: "বরিশাল"
 date: 2026-12-16
 description: "বিবির পুকুর বরিশাল: শহরের প্রাণকেন্দ্রের ঐতিহাসিক পুকুরের ইতিহাস, সদর রোডের পাশে সন্ধ্যার আড্ডা, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bibir_Pukur_at_night_Barisal.jpg?width=900"
-cover_credit: "রাতে বিবির পুকুর, বরিশাল — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA)"
+cover_credit: "রাতে বিবির পুকুর, বরিশাল — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bibir_Pukur_at_night_Barisal.jpg)"
 popular: false
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **আনুমানিক খরচ:** শহরের ভেতর থেকে গিয়ে ঘুরে আসা জনপ্রতি প্রায় ৳১৫০–৪৫০ (বিস্তারিত নিচে)
 
 ![রাতে বিবির পুকুর, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Bibir_Pukur_at_night_Barisal.jpg?width=900)
-*ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bibir_Pukur_at_night_Barisal.jpg)*
+*ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bibir_Pukur_at_night_Barisal.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

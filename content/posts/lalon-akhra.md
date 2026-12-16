@@ -5,7 +5,7 @@ district: "কুষ্টিয়া"
 date: 2026-12-16
 description: "কুষ্টিয়ার ছেউড়িয়ায় লালন শাহের আখড়া ও মাজার: বাউল গান, দোল পূর্ণিমা ও মৃত্যুবার্ষিকীর উৎসব, যাওয়ার উপায় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalon_Mazar_by_Saef_9.jpg?width=900"
-cover_credit: "লালন শাহের মাজারের ফটক, ছেউড়িয়া, কুষ্টিয়া — ছবি: Saef Ullah, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "লালন শাহের মাজারের ফটক, ছেউড়িয়া, কুষ্টিয়া — ছবি: Saef Ullah, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalon_Mazar_by_Saef_9.jpg)"
 popular: true
 draft: false
 ---
@@ -58,7 +58,7 @@ draft: false
 **ব্যবহারিক টিপস:** মাজারে ঢোকার সময় জুতা খুলে নিন, শালীন পোশাক পরুন, শ্রদ্ধাশীল আচরণ করুন।
 
 ![লালন শাহের মাজার, ছেউড়িয়া, কুষ্টিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Lalon_Mazar,_Kushtia,_Bangladesh.JPG?width=900)
-*ছবি: Akash Islam, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalon_Mazar,_Kushtia,_Bangladesh.JPG)*
+*ছবি: Akash Islam, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalon_Mazar,_Kushtia,_Bangladesh.JPG)*
 
 ### ২. আখড়া প্রাঙ্গণ ও শিষ্যদের কবর
 

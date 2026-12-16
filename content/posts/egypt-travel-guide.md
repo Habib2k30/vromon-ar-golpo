@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে মিশর ভ্রমণ: আগাম ভিসা, ঢাকা থেকে যাতায়াত, গিজার পিরামিড, কায়রো, লুক্সর, কারনাক, আসওয়ান, আবু সিম্বেল ও আলেকজান্দ্রিয়া — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/SphinxGiza.jpg?width=900"
-cover_credit: "গিজার স্ফিংস, মিশর — ছবি: Ian Sewell, Wikimedia Commons (CC BY 1.0)"
+cover_credit: "গিজার স্ফিংস, মিশর — ছবি: Ian Sewell, Wikimedia Commons (CC BY 1.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:SphinxGiza.jpg)"
 popular: true
 draft: false
 ---
@@ -77,7 +77,7 @@ draft: false
 **ব্যবহারিক টিপস:** বাজারে দরদাম স্বাভাবিক — প্রথম দামে কিনবেন না, হাসিমুখে দাম কমান। মসজিদে ঢুকতে শালীন পোশাক পরুন, নামাজের সময় দর্শনার্থীদের প্রবেশ সীমিত থাকতে পারে।
 
 ![কায়রোর মিশরীয় জাদুঘর, মিশর](https://commons.wikimedia.org/wiki/Special:FilePath/CairoEgyptMueseum.jpg?width=900)
-*ছবি: Silke Sohler, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:CairoEgyptMueseum.jpg)*
+*ছবি: Silke Sohler, Wikimedia Commons (CC BY 2.5) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:CairoEgyptMueseum.jpg)*
 
 ### ৩. লুক্সর মন্দির — নীল নদের তীরে
 
@@ -92,7 +92,7 @@ draft: false
 **ব্যবহারিক টিপস:** লুক্সর মন্দির ও কারনাক একই দিনে দেখা যায়, তবে দুটোতেই হাঁটাহাঁটি অনেক — মাঝে বিশ্রাম নিন। টিকিট ও খোলার সময় আগে যাচাই করুন।
 
 ![লুক্সর মন্দির, মিশর](https://commons.wikimedia.org/wiki/Special:FilePath/LuxorTemple01.jpg?width=900)
-*ছবি: Asta, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:LuxorTemple01.jpg)*
+*ছবি: Asta, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:LuxorTemple01.jpg)*
 
 ### ৪. কারনাক মন্দির — স্তম্ভের বন
 
@@ -152,7 +152,7 @@ draft: false
 **ব্যবহারিক টিপস:** ট্রেনে কায়রো–আলেকজান্দ্রিয়া যাওয়া সুবিধাজনক বলে জানা যায় — সময়সূচি ও টিকিট আগে যাচাই করুন। সমুদ্রে নামার আগে সৈকতের নিয়ম ও নিরাপত্তা দেখে নিন।
 
 ![আলেকজান্দ্রিয়ার কাইতবেই দুর্গ, মিশর](https://commons.wikimedia.org/wiki/Special:FilePath/Kayetbaey.JPG?width=900)
-*ছবি: Tamer Maged, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kayetbaey.JPG)*
+*ছবি: Tamer Maged, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kayetbaey.JPG)*
 
 ## কী খাবেন
 

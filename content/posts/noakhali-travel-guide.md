@@ -5,7 +5,7 @@ district: "নোয়াখালী"
 date: 2026-12-02
 description: "নোয়াখালী ঘুরে দেখা: নিঝুম দ্বীপের হরিণ-বন-সৈকত, বজরা মসজিদ, গান্ধী আশ্রম, মুছাপুর ক্লোজার, যাতায়াত ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(03).jpg"
-cover_credit: "নিঝুম দ্বীপের বন ও প্রকৃতি — ছবি: সাইফুল আপু (Md Saiful Islam Khan), CC BY-SA 4.0 (Wikimedia Commons)"
+cover_credit: "নিঝুম দ্বীপের বন ও প্রকৃতি — ছবি: সাইফুল আপু (Md Saiful Islam Khan), CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nijhum_Dwip_(03).jpg)"
 popular: false
 draft: false
 ---
@@ -135,7 +135,7 @@ draft: false
 **ব্যবহারিক টিপস/সতর্কতা:** মাইজদী থেকে প্রায় ১৫–২০ কিমি; সিএনজিতে এক পথে প্রায় ৳১০০–১৫০। প্রবেশ ফ্রি। মসজিদের শিষ্টাচার মেনে চলুন — জুতা খুলে ঢুকুন, নামাজের সময় ছবি তোলা এড়িয়ে চলুন।
 
 ![বজরা শাহী মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Noakhali_BojraShahi_MG_3913.jpg)
-*ছবি: কাজী রাশেদ আবদাল্লাহ  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Noakhali_BojraShahi_MG_3913.jpg)*
+*ছবি: কাজী রাশেদ আবদাল্লাহ (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Noakhali_BojraShahi_MG_3913.jpg)*
 
 ### ৬. গান্ধী আশ্রম (জয়াগ)
 
@@ -150,7 +150,7 @@ draft: false
 **ব্যবহারিক টিপস/সতর্কতা:** জয়াগ সোনাইমুড়ী উপজেলায়, মাইজদী থেকে প্রায় ২৫–৩০ কিমি উত্তরে; সিএনজিতে যাওয়া যায়। এটি শান্তি ও সম্প্রীতির স্মৃতিবিজড়িত জায়গা — শান্তভাবে ঘুরুন, জাদুঘরে ছবি তোলার নিয়ম ভেতরে জেনে নিন।
 
 ![গান্ধী স্মৃতি জাদুঘর, জয়াগ](https://commons.wikimedia.org/wiki/Special:FilePath/Gandhi_Memorial_Museum,_Bangladesh_06.jpg)
-*ছবি: রাদমান সিদ্দিকী, CC BY-SA 4.0  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gandhi_Memorial_Museum,_Bangladesh_06.jpg)*
+*ছবি: রাদমান সিদ্দিকী, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gandhi_Memorial_Museum,_Bangladesh_06.jpg)*
 
 ### ৭. মাইজদী শহর
 

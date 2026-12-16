@@ -5,7 +5,7 @@ district: "কিশোরগঞ্জ"
 date: 2026-11-10
 description: "নিকলী হাওর, মিঠামইন, পাগলা মসজিদ ও শোলাকিয়া ঈদগাহসহ কিশোরগঞ্জ ভ্রমণের যাতায়াত, হোটেল, খাবার ও খরচের বিস্তারিত তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/বড়_হাওর,_কিশোরগঞ্জ_-_অষ্টগ্রাম,_ইটনা,_মিঠামইন_ও_নিকলী।.jpg"
-cover_credit: "কিশোরগঞ্জের বিস্তীর্ণ হাওর অঞ্চল — ছবি: Shanealiwalker, উইকিমিডিয়া কমন্স। ছবিতে অষ্টগ্রাম, ইটনা, মিঠামইন ও নিকলী অঞ্চলের বড় হাওর দেখা যাচ্ছে।"
+cover_credit: "কিশোরগঞ্জের বিস্তীর্ণ হাওর অঞ্চল — ছবি: Shanealiwalker, উইকিমিডিয়া কমন্স (CC BY-SA 4.0)। ছবিতে অষ্টগ্রাম, ইটনা, মিঠামইন ও নিকলী অঞ্চলের বড় হাওর দেখা যাচ্ছে। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0,_%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C_-_%E0%A6%85%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE,_%E0%A6%87%E0%A6%9F%E0%A6%A8%E0%A6%BE,_%E0%A6%AE%E0%A6%BF%E0%A6%A0%E0%A6%BE%E0%A6%AE%E0%A6%87%E0%A6%A8_%E0%A6%93_%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%B2%E0%A7%80%E0%A5%A4.jpg)"
 popular: false
 draft: false
 ---
@@ -62,7 +62,7 @@ draft: false
 
 ![নিকলী হাওরের বিস্তীর্ণ জলরাশি](https://commons.wikimedia.org/wiki/Special:FilePath/Nikli_Haor_Ayon_1.jpg)
 
-*ছবি: Nafis Fuad Ayon, উইকিমিডিয়া কমন্স। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nikli_Haor_Ayon_1.jpg)*
+*ছবি: Nafis Fuad Ayon, উইকিমিডিয়া কমন্স (CC BY-SA 4.0)। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nikli_Haor_Ayon_1.jpg)*
 
 **কী কী আছে দেখার/করবেন:** বেড়িবাঁধ থেকে দিগন্তজোড়া পানি, দূরের ভাসা গ্রাম, মাছ ধরার নৌকা আর সূর্যাস্ত দেখুন। নৌকা নিয়ে ছাতিরচরসহ আশপাশের গ্রাম, পানিতে দাঁড়িয়ে থাকা হিজল-করচ গাছ আর জেলেদের জীবন কাছ থেকে দেখা যায়। আলাদা প্রবেশ ফি সাধারণভাবে লাগে না; মূল খরচ নৌকা ভাড়া।
 
@@ -78,7 +78,7 @@ draft: false
 
 ![কিশোরগঞ্জের বিস্তীর্ণ হাওর অঞ্চল](https://commons.wikimedia.org/wiki/Special:FilePath/বড়_হাওর,_কিশোরগঞ্জ_-_অষ্টগ্রাম,_ইটনা,_মিঠামইন_ও_নিকলী।.jpg)
 
-*ছবি: Shanealiwalker, উইকিমিডিয়া কমন্স। ছবিতে অষ্টগ্রাম, ইটনা, মিঠামইন ও নিকলী অঞ্চলের বড় হাওর দেখা যাচ্ছে। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:বড়_হাওর,_কিশোরগঞ্জ_-_অষ্টগ্রাম,_ইটনা,_মিঠামইন_ও_নিকলী।.jpg)*
+*ছবি: Shanealiwalker, উইকিমিডিয়া কমন্স (CC BY-SA 4.0)। ছবিতে অষ্টগ্রাম, ইটনা, মিঠামইন ও নিকলী অঞ্চলের বড় হাওর দেখা যাচ্ছে। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0,_%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C_-_%E0%A6%85%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE,_%E0%A6%87%E0%A6%9F%E0%A6%A8%E0%A6%BE,_%E0%A6%AE%E0%A6%BF%E0%A6%A0%E0%A6%BE%E0%A6%AE%E0%A6%87%E0%A6%A8_%E0%A6%93_%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%B2%E0%A7%80%E0%A5%A4.jpg)*
 
 **কী কী আছে দেখার/করবেন:** বর্ষায় সড়কের দুই পাশে পানি থাকায় মনে হয় রাস্তাটি পানির বুক চিরে এগিয়ে গেছে। সেতু, ভাসা গ্রাম, নৌকা আর খোলা আকাশ এই পথের প্রধান আকর্ষণ। শীতে দুই পাশে সবুজ খেত ও চারণভূমি দেখা যায়।
 
@@ -110,7 +110,7 @@ draft: false
 
 ![শোলাকিয়া ঈদগাহে ঈদের নামাজের জমায়েত](https://commons.wikimedia.org/wiki/Special:FilePath/Sholakia_Eidgah_Maidan_03.jpg)
 
-*ছবি: Azimronnie, উইকিমিডিয়া কমন্স। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sholakia_Eidgah_Maidan_03.jpg)*
+*ছবি: Azimronnie, উইকিমিডিয়া কমন্স (CC BY-SA 4.0)। — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sholakia_Eidgah_Maidan_03.jpg)*
 
 **কী কী আছে দেখার/করবেন:** ঈদের বাইরে গেলে বিশাল খোলা মাঠ ও এর ঐতিহাসিক গুরুত্ব অনুভব করা যায়। ঈদের দিন গেলে দেশের অন্যতম বড় ধর্মীয় জমায়েতের অভিজ্ঞতা হবে, তবে ভিড় ও নিরাপত্তা ব্যবস্থা সম্পূর্ণ আলাদা থাকবে।
 

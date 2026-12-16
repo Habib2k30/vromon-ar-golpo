@@ -5,7 +5,7 @@ district: "কক্সবাজার"
 date: 2026-12-16
 description: "ইনানী সৈকত কক্সবাজার: প্রবাল পাথর, ভাটার সময়, মেরিন ড্রাইভ ধরে যাওয়া, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Inani_sea_beach_at_Cox's_Bazar.jpg?width=900"
-cover_credit: "ইনানী সমুদ্র সৈকত, কক্সবাজার — ছবি: Syed Sajidul Islam, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ইনানী সমুদ্র সৈকত, কক্সবাজার — ছবি: Syed Sajidul Islam, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Inani_sea_beach_at_Cox%27s_Bazar.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** শহর থেকে গিয়ে জনপ্রতি প্রায় ৳৮০০–২,১০০ (বিস্তারিত নিচে)
 
 ![ইনানী সমুদ্র সৈকত, কক্সবাজার](https://commons.wikimedia.org/wiki/Special:FilePath/Inani_sea_beach_at_Cox's_Bazar.jpg?width=900)
-*ছবি: Syed Sajidul Islam, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Inani_sea_beach_at_Cox's_Bazar.jpg)*
+*ছবি: Syed Sajidul Islam, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Inani_sea_beach_at_Cox%27s_Bazar.jpg)*
 
 ## কক্সবাজার থেকে যাওয়ার উপায়
 

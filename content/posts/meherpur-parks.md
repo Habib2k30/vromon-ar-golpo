@@ -1,12 +1,12 @@
 ---
-title: "মেহেরপুরের পার্ক ও বিনোদনকেন্দ্র — শিশু পার্ক, মুজিবনগর অনন্যা পার্ক ও স্মৃতিসৌধ এলাকা: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "মেহেরপুরের পার্ক ও বিনোদনকেন্দ্র — শিশু পার্কসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "মেহেরপুর"
 date: 2026-12-16
 published: 2026-12-16T19:45
 description: "মেহেরপুরের পার্ক: শহরের শিশু পার্ক, মুজিবনগর অনন্যা পার্ক ও আম্রকাননের স্মৃতিসৌধ এলাকা — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mujibnagar_Memorial_march_2023.jpg?width=900"
-cover_credit: "মুজিবনগর স্মৃতিসৌধ, মেহেরপুর — ছবি: Md. Rayan Alam Rifat, Wikimedia Commons"
+cover_credit: "মুজিবনগর স্মৃতিসৌধ, মেহেরপুর — ছবি: Md. Rayan Alam Rifat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mujibnagar_Memorial_march_2023.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২৫০–৮০০ (যাতায়াত, সম্ভাব্য টিকিট ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![মুজিবনগর স্মৃতিসৌধ, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Mujibnagar_Memorial_march_2023.jpg?width=900)
-*ছবি: Md. Rayan Alam Rifat, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mujibnagar_Memorial_march_2023.jpg)*
+*ছবি: Md. Rayan Alam Rifat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mujibnagar_Memorial_march_2023.jpg)*
 
 ## কিভাবে যাবেন
 

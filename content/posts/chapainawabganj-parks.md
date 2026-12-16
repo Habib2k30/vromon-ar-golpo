@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:30
 description: "চাঁপাইনবাবগঞ্জ জেলার পার্ক ও উদ্যান: কালেক্টরেট শিশু পার্ক, জোসনারা পার্ক, শিবগঞ্জের কিডস ল্যান্ড, রংধনু ও সোনামসজিদ পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda%20River.jpg?width=900"
-cover_credit: "চাঁপাইনবাবগঞ্জে মহানন্দা নদী — ছবি: Aual97 (Wikimedia Commons)"
+cover_credit: "চাঁপাইনবাবগঞ্জে মহানন্দা নদী — ছবি: Aual97 (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda_River.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৩৫০–১৩০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![চাঁপাইনবাবগঞ্জে মহানন্দা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda%20River.jpg?width=900)
-*ছবি: Aual97 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda%20River.jpg)*
+*ছবি: Aual97 (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda_River.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -49,7 +49,7 @@ draft: false
 **ব্যবহারিক টিপস:** খেলার সরঞ্জাম নিরাপদ কিনা দেখে শিশুদের খেলতে দিন।
 
 ![চাঁপাইনবাবগঞ্জে মহানন্দা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda%20River.jpg?width=900)
-*ছবি: Aual97 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda%20River.jpg)*
+*ছবি: Aual97 (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda_River.jpg)*
 
 ### ২. জোসনারা পার্ক
 
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ফি গেটে যাচাই করুন।
 
 ![শিবগঞ্জের ছোট সোনা মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Choto%20Sona%20Masjid.jpg?width=900)
-*ছবি: Photographer joy (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Choto%20Sona%20Masjid.jpg)*
+*ছবি: Photographer joy (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Choto_Sona_Masjid.jpg)*
 
 ### ৩. শিবগঞ্জের কিডস ল্যান্ড, রংধনু ও সোনামসজিদ পার্ক
 
@@ -75,7 +75,7 @@ draft: false
 **ব্যবহারিক টিপস:** কোন পার্ক চালু আছে ও ফি কত, যাওয়ার আগে স্থানীয়ভাবে জেনে নিন।
 
 ![খনিয়া দিঘির পাড়ে খনিয়া দিঘি মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Khania%20Dighi%20Mosque%2004.jpg?width=900)
-*ছবি: Nahid.rajbd (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Khania%20Dighi%20Mosque%2004.jpg)*
+*ছবি: Nahid.rajbd (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Khania_Dighi_Mosque_04.jpg)*
 
 ## খরচের ধারণা
 

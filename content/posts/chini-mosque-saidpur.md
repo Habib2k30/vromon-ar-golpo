@@ -5,7 +5,7 @@ district: "নীলফামারী"
 date: 2026-12-16
 description: "সৈয়দপুরের চিনি মসজিদ: চিনিটিকরি কাজের ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg?width=900"
-cover_credit: "সৈয়দপুরের চিনি মসজিদ — ছবি: Sunny Mahfuj, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "সৈয়দপুরের চিনি মসজিদ — ছবি: Sunny Mahfuj, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)"
 popular: true
 draft: false
 ---

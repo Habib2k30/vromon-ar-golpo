@@ -5,7 +5,7 @@ district: "চুয়াডাঙ্গা"
 date: 2026-12-16
 description: "কার্পাসডাঙ্গা নজরুল স্মৃতি চুয়াডাঙ্গা: আটচালা ঘরে নজরুলের ১৯২৬-২৭ সালের অবস্থান, ইতিহাস, কিভাবে যাবেন, খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nazrul.jpg?width=900"
-cover_credit: "১৯২৬ সালে কাজী নজরুল ইসলাম (চট্টগ্রামে তোলা) — অজ্ঞাত আলোকচিত্রী, নজরুল ইনস্টিটিউট, Wikimedia Commons (পাবলিক ডোমেইন)"
+cover_credit: "১৯২৬ সালে কাজী নজরুল ইসলাম (চট্টগ্রামে তোলা) — অজ্ঞাত আলোকচিত্রী, নজরুল ইনস্টিটিউট, Wikimedia Commons (Public domain) — ছবি: Unknown photographer, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nazrul.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳৩,৬০০–৬,৮০০ (বিস্তারিত নিচে)
 
 ![১৯২৬ সালে কাজী নজরুল ইসলাম](https://commons.wikimedia.org/wiki/Special:FilePath/Nazrul.jpg?width=900)
-*ছবি: অজ্ঞাত আলোকচিত্রী, নজরুল ইনস্টিটিউট, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nazrul.jpg)*
+*ছবি: অজ্ঞাত আলোকচিত্রী, নজরুল ইনস্টিটিউট, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nazrul.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

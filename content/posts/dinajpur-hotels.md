@@ -1,11 +1,11 @@
 ---
-title: "দিনাজপুরের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (১০টি)"
+title: "দিনাজপুরের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (১০টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "দিনাজপুর"
 date: 2026-12-16
 description: "দিনাজপুর জেলার ১০টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — চঞ্চল রিসোর্ট, নিউ হোটেল, পর্যটন মোটেল দিনাজপুরসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Paddy_fields_in_Dinajpur_District_01.jpg?width=900"
-cover_credit: "দিনাজপুর — ছবি: Kritzolina, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "দিনাজপুর — ছবি: Kritzolina, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Paddy_fields_in_Dinajpur_District_01.jpg)"
 draft: false
 ---
 

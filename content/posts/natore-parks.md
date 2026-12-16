@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:26
 description: "নাটোর জেলার পার্ক ও উদ্যান: গ্রিন ভ্যালি পার্ক, লালপুর, উত্তরা গণভবনের বাগান, নাটোর রাজবাড়ির প্রাঙ্গণ — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chalan_Beel_by_by_Farsad_4.JPG?width=900"
-cover_credit: "চলনবিল — ছবিটি আমাদের নিজের তোলা নয় — ছবি: Mahmudul Karim Farsad, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "চলনবিল — ছবিটি আমাদের নিজের তোলা নয় — ছবি: Mahmudul Karim Farsad, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chalan_Beel_by_by_Farsad_4.JPG)"
 popular: false
 draft: false
 ---
@@ -61,8 +61,8 @@ draft: false
 
 **ব্যবহারিক টিপস:** প্রবেশের নিয়ম ও সময় গেটে যাচাই করুন; বাগানের গাছ-ফুল ছিঁড়বেন না।
 
-![দিঘাপতিয়া রাজবাড়ি, বর্তমান উত্তরা গণভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Natore%20Uttara%20GanoBhaban1%20(Prime%20Minister%27s%20Residence?width=900)
-*ছবি: Shahnoor Habib Munmun, পাবলিক ডোমেইন (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore%20Uttara%20GanoBhaban1%20(Prime%20Minister%27s%20Residence).JPG)*
+![দিঘাপতিয়া রাজবাড়ি, বর্তমান উত্তরা গণভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Natore_Uttara_GanoBhaban1_(Prime_Minister's_Residence).JPG?width=900)
+*ছবি: Shahnoor Habib Munmun, Public domain (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore_Uttara_GanoBhaban1_(Prime_Minister%27s_Residence).JPG)*
 
 ### ৩. নাটোর রাজবাড়ির প্রাঙ্গণ
 
@@ -74,8 +74,8 @@ draft: false
 
 **ব্যবহারিক টিপস:** ঐতিহাসিক স্থাপনায় ওঠা বা দেয়ালে লেখা থেকে বিরত থাকুন।
 
-![নাটোর রাজবাড়ির রানী মহল](https://commons.wikimedia.org/wiki/Special:FilePath/Natore%20Rajbari-(Rani%20Mahal?width=900)
-*ছবি: Porag61 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore%20Rajbari-(Rani%20Mahal)%20Photo%20by%20porag.jpg)*
+![নাটোর রাজবাড়ির রানী মহল](https://commons.wikimedia.org/wiki/Special:FilePath/Natore_Rajbari-(Rani_Mahal)_Photo_by_porag.jpg?width=900)
+*ছবি: Porag61 (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore_Rajbari-(Rani_Mahal)_Photo_by_porag.jpg)*
 
 ## খরচের ধারণা
 

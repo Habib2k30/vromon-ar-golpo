@@ -5,7 +5,7 @@ district: "সিলেট"
 date: 2026-12-16
 description: "জাফলং সিলেট: পিয়াইন নদী, জিরো পয়েন্ট, মায়াবী ঝরনা, খাসিয়া পল্লি, কিভাবে যাবেন, নৌকা ভাড়া, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong_Sylhet_Bangladesh_(5).JPG?width=900"
-cover_credit: "জাফলং, সিলেট — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0)"
+cover_credit: "জাফলং, সিলেট — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jaflong_Sylhet_Bangladesh_(5).JPG)"
 popular: true
 draft: false
 ---

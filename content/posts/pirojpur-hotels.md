@@ -1,9 +1,11 @@
 ---
-title: "পিরোজপুরের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৬টি)"
+title: "পিরোজপুরের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৬টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "পিরোজপুর"
 date: 2026-12-16
 description: "পিরোজপুর জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — হোটেল আল গালিব, হোটেল আল মদীনা, হোটেল আল-আমিনসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rayerkathi_Jomidar_Bari_02.jpg?width=900"
+cover_credit: "রায়েরকাঠি জমিদার বাড়ি, পিরোজপুর — ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rayerkathi_Jomidar_Bari_02.jpg)"
 draft: false
 ---
 

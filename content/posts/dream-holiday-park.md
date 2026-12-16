@@ -5,7 +5,7 @@ district: "নরসিংদী"
 date: 2026-12-09
 description: "ড্রিম হলিডে পার্ক নরসিংদী: প্রবেশ টিকিট ও রাইডের আনুমানিক দাম, ওয়াটার পার্ক, ঢাকা থেকে যাওয়ার উপায়, খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_of_Narsingdi_District_(06).jpg?width=900"
-cover_credit: "নরসিংদী জেলার সবুজ ভূদৃশ্য — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "নরসিংদী জেলার সবুজ ভূদৃশ্য — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Landscape_of_Narsingdi_District_(06).jpg)"
 popular: false
 draft: false
 ---

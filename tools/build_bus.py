@@ -384,7 +384,7 @@ def main():
     faq_html = "".join(
         f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
         for q, a in FAQ)
-    title = "বাস খুঁজুন — বাংলাদেশের বাসের রুট, ভাড়া, কাউন্টার ও হেল্পলাইন নম্বর"
+    title = "বাস খুঁজুন — রুট, ভাড়া ও কাউন্টার নম্বর"
     desc = ("ঢাকা থেকে চট্টগ্রাম, কক্সবাজার, সিলেট, খুলনা, রাজশাহী, রংপুর, বরিশাল, "
             "কুয়াকাটা, বান্দরবানসহ সারা দেশের বাসের রুট, অপারেটর, আনুমানিক ভাড়া, "
             "ছাড়ার সময়, কাউন্টার ও হেল্পলাইন নম্বর এক পেজে।")
@@ -409,7 +409,7 @@ def main():
 <p class="breadcrumb"><a href="./">হোম</a> › বাস খুঁজুন</p>
 <p class="bus-eyebrow">🚌 সারা দেশের বাস · রুট, ভাড়া ও কাউন্টার নম্বর</p>
 <h1>বাস <span class="accent">খুঁজুন</span></h1>
-<p class="bus-hero-sub">কোথা থেকে কোথায় যাবেন বাছলেই ওই রুটের বাস অপারেটর, কাউন্টার এলাকা, আনুমানিক ভাড়া, ছাড়ার সময় আর কাউন্টার ও হেল্পলাইন নম্বর দেখতে পাবেন।</p>
+<p class="bus-hero-sub">তথ্য সর্বশেষ যাচাই: ১৬ ডিসেম্বর ২০২৬ · ভাড়া ও সময় আনুমানিক, যাত্রার আগে কাউন্টারে যাচাই করুন।</p><p class="bus-hero-sub">কোথা থেকে কোথায় যাবেন বাছলেই ওই রুটের বাস অপারেটর, কাউন্টার এলাকা, আনুমানিক ভাড়া, ছাড়ার সময় আর কাউন্টার ও হেল্পলাইন নম্বর দেখতে পাবেন।</p>
 <div class="bus-hero-stats">
 <span><strong>{bn(len(ROUTES))}টি</strong>রুট</span>
 <span><strong>{bn(len(OPERATORS))}টি</strong>অপারেটরের নম্বর</span>
@@ -509,12 +509,12 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bw"><link rel="stylesheet" href="css/district.min.css?v=20261216bm"><link rel="stylesheet" href="css/bus.min.css?v=20261216bw">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bx"><link rel="stylesheet" href="css/district.min.css?v=20261216bx"><link rel="stylesheet" href="css/bus.min.css?v=20261216bx">
 </head><body>
 {header("", "bus")}
 <main>{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/bus.js?v=20261216bw" defer></script>
+<script src="js/aliases.js?v=20261216bx" defer></script><script src="js/trilingual-search.js?v=20261216bx" defer></script><script src="js/bus.js?v=20261216bx" defer></script>
 </body></html>'''
     (ROOT / "bus.html").write_text(page, encoding="utf-8")
     print(f"bus.html built: {len(ROUTES)} routes, {len(OPERATORS)} operators")

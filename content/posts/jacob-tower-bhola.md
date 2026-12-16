@@ -5,7 +5,7 @@ district: "ভোলা"
 date: 2026-12-16
 description: "জ্যাকব টাওয়ার চরফ্যাশন ভোলা: ২২৫ ফুট ওয়াচ টাওয়ার, ইতিহাস, টিকিট, সদরঘাট থেকে লঞ্চে যাওয়ার উপায়, থাকা ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jakob_Watch_Tower.jpg?width=900"
-cover_credit: "জ্যাকব টাওয়ার, চরফ্যাশন, ভোলা — ছবি: Syfullah Nabil, Wikimedia Commons (CC BY 4.0)"
+cover_credit: "জ্যাকব টাওয়ার, চরফ্যাশন, ভোলা — ছবি: Syfullah Nabil, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jakob_Watch_Tower.jpg)"
 popular: false
 draft: false
 ---

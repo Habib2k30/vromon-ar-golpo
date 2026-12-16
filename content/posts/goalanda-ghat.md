@@ -5,7 +5,7 @@ district: "রাজবাড়ী"
 date: 2026-12-05
 description: "গোয়ালন্দ ঘাট রাজবাড়ী: পদ্মা-যমুনা মিলন, ১৮৭১ সালের রেল-স্টিমার ঘাটের ইতিহাস, দৌলতদিয়া ফেরিঘাট, কিভাবে যাবেন, খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Daulatdiya.jpg?width=900"
-cover_credit: "আকাশ থেকে দৌলতদিয়া ফেরিঘাট ও পদ্মা নদী, গোয়ালন্দ — ছবি: Nashimevan, Wikimedia Commons"
+cover_credit: "আকাশ থেকে দৌলতদিয়া ফেরিঘাট ও পদ্মা নদী, গোয়ালন্দ — ছবি: Nashimevan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Daulatdiya.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,১০০–২,৪০০ (বিস্তারিত নিচে)
 
 ![আকাশ থেকে দৌলতদিয়া ফেরিঘাট ও পদ্মা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Daulatdiya.jpg?width=900)
-*ছবি: Nashimevan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Daulatdiya.jpg)*
+*ছবি: Nashimevan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Daulatdiya.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -56,7 +56,7 @@ draft: false
 **ব্যবহারিক টিপস:** ঘাট এলাকায় ঢুকতে টিকিট লাগে না। ছায়া কম — পানি ও টুপি সঙ্গে রাখুন, ভেজা পাড়ের ধারে সাবধানে হাঁটুন।
 
 ![রাজবাড়ীর গোয়ালন্দ ঘাট এলাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Goalundo_-1_(1).jpg?width=900)
-*ছবি: Nashimevan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Goalundo_-1_(1).jpg)*
+*ছবি: Nashimevan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Goalundo_-1_(1).jpg)*
 
 ### ২. দৌলতদিয়া ফেরিঘাট
 
@@ -71,7 +71,7 @@ draft: false
 **ব্যবহারিক টিপস:** ফেরিঘাটে ভিড় বেশি থাকে — ব্যাগ-পত্র নিজের কাছে রাখুন, রিকশা/অটোর ভাড়া ওঠার আগে ঠিক করুন। ফেরি-নির্ভর বাসে ফিরলে কুয়াশা বা ফেরির জটের জন্য হাতে বাড়তি সময় রাখুন।
 
 ![দৌলতদিয়া ঘাটে পদ্মা নদীতে নৌকা](https://commons.wikimedia.org/wiki/Special:FilePath/Boats_in_Padma_River_Daulatdia_Ghat_Rajbari_Bangladesh.JPG?width=900)
-*ছবি: Shahnoor Habib Munmun, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boats_in_Padma_River_Daulatdia_Ghat_Rajbari_Bangladesh.JPG)*
+*ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boats_in_Padma_River_Daulatdia_Ghat_Rajbari_Bangladesh.JPG)*
 
 ### ৩. পদ্মা-যমুনা মিলন ও নদীভ্রমণ
 

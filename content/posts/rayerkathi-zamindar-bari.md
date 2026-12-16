@@ -5,7 +5,7 @@ district: "পিরোজপুর"
 date: 2026-12-16
 description: "রায়েরকাঠি জমিদার বাড়ি পিরোজপুর: সাড়ে তিনশ বছরের পুরনো জমিদারি কমপ্লেক্স, কালী মন্দির ও শিবলিঙ্গ, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rayerkathi_Jomidar_Bari_02.jpg?width=900"
-cover_credit: "পিরোজপুরের রায়েরকাঠি জমিদার বাড়ি — ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0)"
+cover_credit: "পিরোজপুরের রায়েরকাঠি জমিদার বাড়ি — ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rayerkathi_Jomidar_Bari_02.jpg)"
 popular: false
 draft: false
 ---

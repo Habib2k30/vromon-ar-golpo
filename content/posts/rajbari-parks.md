@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T20:01
 description: "রাজবাড়ীর বিনোদন: গোদার বাজার পদ্মা নদীর পাড়, বাহারপুর বিনোদন কেন্দ্র, গোয়ালন্দ ঘাট ও দৌলতদিয়া ফেরিঘাট — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_Daulatdia_Ghat_Rajbari_Bangladesh_(2).JPG?width=900"
-cover_credit: "দৌলতদিয়া ঘাট, রাজবাড়ী — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0)"
+cover_credit: "দৌলতদিয়া ঘাট, রাজবাড়ী — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_River_Daulatdia_Ghat_Rajbari_Bangladesh_(2).JPG)"
 popular: false
 draft: false
 ---

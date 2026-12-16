@@ -1,12 +1,12 @@
 ---
-title: "সাতক্ষীরার পার্ক ও বিনোদনকেন্দ্র — শহীদ আব্দুর রাজ্জাক পার্ক, মোজাফফর গার্ডেন: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "সাতক্ষীরার পার্ক ও বিনোদনকেন্দ্র — শহীদ আব্দুর রাজ্জাক পার্কসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "সাতক্ষীরা"
 date: 2026-12-16
 published: 2026-12-16T19:15
 description: "সাতক্ষীরার পার্ক: শহরের শহীদ আব্দুর রাজ্জাক পার্ক ও খড়িবিলার মোজাফফর গার্ডেন অ্যান্ড রিসোর্ট — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh,_Kholpetua_River,_boats_near_Nowabenki_Ferry_Ghat_2024.jpg?width=900"
-cover_credit: "শ্যামনগরের নওয়াবেঁকী ফেরিঘাটের কাছে খোলপেটুয়া নদীতে নৌকা, সাতক্ষীরা — ছবি: Claude Meisch, Wikimedia Commons"
+cover_credit: "শ্যামনগরের নওয়াবেঁকী ফেরিঘাটের কাছে খোলপেটুয়া নদীতে নৌকা, সাতক্ষীরা — ছবি: Claude Meisch, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh,_Kholpetua_River,_boats_near_Nowabenki_Ferry_Ghat_2024.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২৫০–৮৫০ (যাতায়াত, সম্ভাব্য টিকিট/রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![খোলপেটুয়া নদী, শ্যামনগর, সাতক্ষীরা](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh,_Kholpetua_River,_boats_near_Nowabenki_Ferry_Ghat_2024.jpg?width=900)
-*ছবি: Claude Meisch, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh,_Kholpetua_River,_boats_near_Nowabenki_Ferry_Ghat_2024.jpg)*
+*ছবি: Claude Meisch, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh,_Kholpetua_River,_boats_near_Nowabenki_Ferry_Ghat_2024.jpg)*
 
 ## কিভাবে যাবেন
 

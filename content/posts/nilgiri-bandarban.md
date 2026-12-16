@@ -5,7 +5,7 @@ district: "বান্দরবান"
 date: 2026-12-15
 description: "নীলগিরি বান্দরবান: মেঘ দেখার সেরা সময়, ঢাকা থেকে যাওয়ার উপায়, চান্দের গাড়ি ভাড়া, প্রবেশ ফি, খরচ ও প্রশাসনের সতর্কতা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Hill%20Resort%2C%20Nilgiri%2C%20Bandarban%20%289812%29.jpg?width=900"
-cover_credit: "নীলগিরি হিল রিসোর্ট, বান্দরবান — ছবি: মোহীন রিয়াদ, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "নীলগিরি হিল রিসোর্ট, বান্দরবান — ছবি: মোহীন রিয়াদ, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nilgiri_Hill_Resort,_Nilgiri,_Bandarban_(9812).jpg)"
 popular: true
 draft: false
 ---

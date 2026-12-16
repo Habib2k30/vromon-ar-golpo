@@ -5,7 +5,7 @@ district: "বাগেরহাট"
 date: 2026-12-15
 description: "মোংলা থেকে সুন্দরবন: করমজল ও হারবাড়িয়া দিনের ট্রিপ, বন বিভাগের অনুমতি, বন্ধের মৌসুম, আনুমানিক খরচ ও সতর্কতা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ship_in_Mongla_Port.jpg?width=900"
-cover_credit: "মোংলা বন্দরে জাহাজ — ছবি: Abdullah Al Noman, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মোংলা বন্দরে জাহাজ — ছবি: Abdullah Al Noman, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ship_in_Mongla_Port.jpg)"
 popular: true
 draft: false
 ---

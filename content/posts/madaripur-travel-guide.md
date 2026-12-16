@@ -5,7 +5,7 @@ district: "মাদারীপুর"
 date: 2026-11-05
 description: "মাদারীপুর ঘুরে দেখা: শকুনি লেক, আড়িয়াল খাঁ নদী, শাহ মাদার দরগাহ, রাজারাম মন্দির, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_in_Madaripur.jpg"
-cover_credit: "মাদারীপুরে মেঘলা আকাশে সূর্যাস্ত — ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons"
+cover_credit: "মাদারীপুরে মেঘলা আকাশে সূর্যাস্ত — ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunset_in_Madaripur.jpg)"
 popular: false
 draft: false
 ---
@@ -29,7 +29,7 @@ draft: false
 **জেলার ভেতরে যাতায়াত:** শহরের ভেতরে রিকশা ও ব্যাটারিচালিত অটো চলে — নতুন বাসস্ট্যান্ড থেকে শকুনি লেক পর্যন্ত অটোতে জনপ্রতি প্রায় ৳২০ লাগে বলে এক সূত্রে মেলে। চরমুগুরিয়া শহর থেকে প্রায় ৫–৬ কিমি, সিএনজি/অটোতে যাওয়া যায়। খালিয়ার রাজারাম মন্দির শহর থেকে প্রায় ১৬ কিমি — রাজৈরগামী বাস বা সিএনজিতে গিয়ে তারপর অটো ধরতে হবে। কালকিনি শহর থেকে প্রায় ১৩ কিমি দক্ষিণে। এগুলোর কোনো লিখিত ভাড়ার তালিকা নেই — ওঠার আগেই ভাড়া ঠিক করে নিন। ভ্রমণ আর গল্প-এর পাঠকদের জন্য একটা কথা: জায়গাগুলো সদর, রাজৈর ও কালকিনি — তিন উপজেলায় ছড়ানো, তাই কোন দিন কোন দিক যাবেন তা আগেই ঠিক করে নিলে সময় ও ভাড়া দুটোই বাঁচে।
 
 ![বাংলাদেশের মানচিত্রে মাদারীপুর জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Madaripur_District_locator_map.svg)
-*ছবি: Nafsadh, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Madaripur_District_locator_map.svg)*
+*ছবি: Nafsadh, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Madaripur_District_locator_map.svg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো
 
@@ -42,7 +42,7 @@ draft: false
 সাধারণভাবে নভেম্বর–ফেব্রুয়ারি সবচেয়ে ভারসাম্যপূর্ণ — আবহাওয়া ভালো, গুড়ের মৌসুমও পাবেন।
 
 ![মাদারীপুরে মেঘলা আকাশে সূর্যাস্ত](https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_in_Madaripur.jpg)
-*ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunset_in_Madaripur.jpg)*
+*ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunset_in_Madaripur.jpg)*
 
 ## থাকার ব্যবস্থা
 
@@ -66,7 +66,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশে টিকিট লাগে না বলে জানা যায়। লেকের পাশে ফুচকা-চটপটির দোকান আছে। নতুন বাসস্ট্যান্ড থেকে অটোতে সহজে আসা যায়।
 
 ![রাতে আলোকিত শকুনি লেক, মাদারীপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Madaripur_Lake_at_Night.jpg)
-*ছবি: NahidSultan, Wikimedia Commons, CC BY  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_Lake_at_Night.jpg)*
+*ছবি: NahidSultan, Wikimedia Commons, CC BY 2.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_Lake_at_Night.jpg)*
 
 ### ২. শাহ মাদার দরগাহ
 
@@ -89,7 +89,7 @@ draft: false
 **ব্যবহারিক টিপস:** নৌকায় উঠলে লাইফ জ্যাকেট চেয়ে নিন। বর্ষায় পাড়ে ভাঙন হয় — পাড়ের একদম ধারে দাঁড়াবেন না।
 
 ![মাদারীপুরে আড়িয়াল খাঁ নদীর পাড়ে গোধূলির আলো](https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg)
-*ছবি: Toufiqul Islam Rifat, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg)*
+*ছবি: Toufiqul Islam Rifat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg)*
 
 ### ৪. চরমুগুরিয়া
 
@@ -112,7 +112,7 @@ draft: false
 **ব্যবহারিক টিপস:** মন্দিরে এখনো পূজা হয় — জুতা খুলুন, ছবি তোলার আগে অনুমতি নিন, পোড়ামাটির ফলকে হাত দেবেন না। শহর থেকে রাজৈরগামী বাস/সিএনজিতে গিয়ে খালিয়ার অটো ধরতে হবে; ভাড়া আগেই ঠিক করুন।
 
 ![খালিয়ার রাজারাম মন্দির, রাজৈর, মাদারীপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Madaripur_RajaramMondir_19Feb16_MG_2664.jpg)
-*ছবি: Krabdallah, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_RajaramMondir_19Feb16_MG_2664.jpg)*
+*ছবি: Krabdallah, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_RajaramMondir_19Feb16_MG_2664.jpg)*
 
 ### ৬. আলগী কাজীবাড়ি মসজিদ
 

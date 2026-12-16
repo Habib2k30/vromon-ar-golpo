@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:41
 description: "শেরপুর জেলার পার্ক ও উদ্যান: গজনী অবকাশ কেন্দ্র, মধুটিলা ইকোপার্ক, শহরের অবস্থা ও পরিকল্পনা — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_polo_fishing.jpg?width=900"
-cover_credit: "শেরপুরে পলো বাওয়া উৎসব — ছবি: Ayman Nakib Badhan, Wikimedia Commons"
+cover_credit: "শেরপুরে পলো বাওয়া উৎসব — ছবি: Ayman Nakib Badhan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_polo_fishing.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৫৫০–১৮০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![শেরপুরে পলো বাওয়া উৎসব](https://commons.wikimedia.org/wiki/Special:FilePath/The_polo_fishing.jpg?width=900)
-*ছবি: Ayman Nakib Badhan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_polo_fishing.jpg)*
+*ছবি: Ayman Nakib Badhan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_polo_fishing.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -49,7 +49,7 @@ draft: false
 **ব্যবহারিক টিপস:** রাইড ও প্রবেশের ফি গেটে যাচাই করুন; ছবি তোলার নামে অতিরিক্ত টাকা চাইলে আগে দাম ঠিক করুন।
 
 ![শেরপুরে পলো বাওয়া উৎসব](https://commons.wikimedia.org/wiki/Special:FilePath/The_polo_fishing.jpg?width=900)
-*ছবি: Ayman Nakib Badhan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_polo_fishing.jpg)*
+*ছবি: Ayman Nakib Badhan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_polo_fishing.jpg)*
 
 ### ২. মধুটিলা ইকোপার্ক
 
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** বনে হাতির উপদ্রবের খবর থাকে — সন্ধ্যার আগেই ফিরুন, একা গভীর বনে যাবেন না।
 
 ![শেরপুরের রাংটিয়ায় কোচ সম্প্রদায়ের নারী](https://commons.wikimedia.org/wiki/Special:FilePath/A_Koch_woman.jpg?width=900)
-*ছবি: Nayeem01771031233, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_Koch_woman.jpg)*
+*ছবি: Nayeem01771031233, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_Koch_woman.jpg)*
 
 ### ৩. শহরের অবস্থা ও পরিকল্পনা
 
@@ -75,7 +75,7 @@ draft: false
 **ব্যবহারিক টিপস:** পার্কের ভেতরে রাত কাটানোর সাধারণ ব্যবস্থা নেই বলে জানা যায়, শহরে ফেরার পরিকল্পনা রাখুন।
 
 ![বাংলাদেশের মানচিত্রে শেরপুর জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Sherpur_District_locator_map.svg?width=900)
-*মানচিত্র: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Sherpur_District_locator_map.svg)*
+*মানচিত্র: Nafsadh, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Sherpur_District_locator_map.svg)*
 
 ## খরচের ধারণা
 

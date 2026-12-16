@@ -5,7 +5,7 @@ district: "চাঁপাইনবাবগঞ্জ"
 date: 2026-12-16
 description: "শিবগঞ্জের ছোট সোনা মসজিদ চাঁপাইনবাবগঞ্জ: সুলতানি আমলের ইতিহাস, ১৫ গম্বুজ, পাথরের কারুকাজ, বীরশ্রেষ্ঠের সমাধি, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Choto_Sona_Mosque_-_wide_view.jpg?width=900"
-cover_credit: "ছোট সোনা মসজিদ, শিবগঞ্জ — ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ছোট সোনা মসজিদ, শিবগঞ্জ — ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Choto_Sona_Mosque_-_wide_view.jpg)"
 popular: true
 draft: false
 ---

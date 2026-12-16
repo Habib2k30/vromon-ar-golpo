@@ -5,7 +5,7 @@ district: "সিলেট"
 date: 2026-12-16
 description: "হযরত শাহজালাল মাজার সিলেট: ইতিহাস, দরগা মসজিদ, জালালি কবুতর, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Hazrat_Shah_Jalal_Sylhet_Bangladesh_42.JPG?width=900"
-cover_credit: "হযরত শাহজালাল মাজার, সিলেট — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "হযরত শাহজালাল মাজার, সিলেট — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shrine_of_Hazrat_Shah_Jalal_Sylhet_Bangladesh_42.JPG)"
 popular: false
 draft: false
 ---

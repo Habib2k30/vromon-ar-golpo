@@ -5,7 +5,7 @@ district: "গাইবান্ধা"
 date: 2026-11-17
 description: "গাইবান্ধা ঘুরে দেখা: বালাসী ঘাট, যমুনার চর, ফ্রেন্ডশিপ সেন্টার, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gaibandha_District_locator_map.svg"
-cover_credit: "বাংলাদেশের মানচিত্রে গাইবান্ধা জেলার অবস্থান — মানচিত্র: Wikimedia Commons"
+cover_credit: "বাংলাদেশের মানচিত্রে গাইবান্ধা জেলার অবস্থান — মানচিত্র: BD Moulvibazar District locator map.svg: Nafsadh this file: Furfur, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gaibandha_District_locator_map.svg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** বালাসী ঘাট থেকে এখন আর রেল-ফেরি বা যানবাহন ফেরি চলে না; চরে যাওয়ার নৌকায় লাইফ জ্যাকেট পরুন, ভাড়া আগেই ঠিক করুন; বর্ষায় নদীভাঙন ও স্রোতের ঝুঁকি থাকে
 
 ![বালাসী ঘাটে নদী পারাপারের ঘোড়ার গাড়ি, গাইবান্ধা](https://commons.wikimedia.org/wiki/Special:FilePath/Balashighat.jpg)
-*ছবি: Emon Monzurul, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Balashighat.jpg)*
+*ছবি: Emon Monzurul, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Balashighat.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -32,7 +32,7 @@ draft: false
 **জেলার ভেতরে যাতায়াত:** শহরের ভেতরে রিকশা ও ব্যাটারিচালিত অটো চলে। বালাসী ঘাট শহর থেকে প্রায় ৬–১০ কিমি, শেয়ার অটোতে জনপ্রতি প্রায় ৳১০–২০, রিজার্ভ করলে প্রায় ৳২০০–৩০০ লাগতে পারে। ফ্রেন্ডশিপ সেন্টার শহর থেকে প্রায় ৩–৬ কিমি, অটোতে প্রায় ৳১০–৫০। সাদুল্লাপুরের জামালপুর শাহী মসজিদ শহর থেকে প্রায় ১৮ কিমি, সিএনজি/অটোতে এক পথে প্রায় ৳১৫০–২৫০ লাগতে পারে। গোবিন্দগঞ্জ যেতে শহর থেকে বাসে জনপ্রতি প্রায় ৳৬০–৮০। এগুলো নির্দিষ্ট তালিকার ভাড়া নয় — ওঠার আগেই ভাড়া দরদাম করে ঠিক করে নিন। ভ্রমণ আর গল্প-এর পাঠকদের জন্য একটা কথা: জায়গাগুলো পূর্বের নদীপাড় আর পশ্চিমের গোবিন্দগঞ্জ — দুই দিকে ছড়ানো, তাই কোন দিন কোন দিক যাবেন তা আগেই ঠিক করে নিলে সময় ও ভাড়া দুটোই বাঁচে।
 
 ![বাংলাদেশের মানচিত্রে গাইবান্ধা জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gaibandha_District_locator_map.svg)
-*মানচিত্র: Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gaibandha_District_locator_map.svg)*
+*মানচিত্র: BD Moulvibazar District locator map.svg: Nafsadh this file: Furfur, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gaibandha_District_locator_map.svg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো
 
@@ -90,7 +90,7 @@ draft: false
 **ব্যবহারিক টিপস:** ভেতরে ঢুকতে চাইলে আগে থেকে যোগাযোগ করে অনুমতি নিন; হঠাৎ গিয়ে ঢুকতে না-ও পারতে পারেন — সেটা মেনে নেওয়ার মানসিকতা রাখুন। কর্মীদের কাজে ব্যাঘাত ঘটাবেন না, ছবি তোলার আগে অনুমতি নিন। শহর থেকে প্রায় ৩–৬ কিমি, অটোতে প্রায় ৳১০–৫০।
 
 ![গাইবান্ধার ফ্রেন্ডশিপ সেন্টারের ইটের স্থাপত্য](https://commons.wikimedia.org/wiki/Special:FilePath/Friendship_Centre_Gaibandha%2C_December_2016_02.jpg)
-*ছবি: Afifa Afrin, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Friendship_Centre_Gaibandha%2C_December_2016_02.jpg)*
+*ছবি: Afifa Afrin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Friendship_Centre_Gaibandha,_December_2016_02.jpg)*
 
 ### ৪. শাহ সুলতান গাজী জামে মসজিদ, মীরের বাগান (সদর)
 
@@ -117,7 +117,7 @@ draft: false
 **ব্যবহারিক টিপস:** শহর থেকে প্রায় ১৮ কিমি, ৩০–৪০ মিনিটের পথ; সিএনজি/অটোতে এক পথে প্রায় ৳১৫০–২৫০ লাগতে পারে, ভাড়া আগেই ঠিক করুন। সক্রিয় মসজিদের শালীনতা বজায় রাখুন, পুরনো দেয়ালে উঠবেন না বা কিছু লিখবেন না। টিকিটের ব্যবস্থা নেই।
 
 ![সাদুল্লাপুরের বড় জামালপুর শাহী মসজিদ, গাইবান্ধা](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)
-*ছবি: Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)*
+*ছবি: Ishti2424, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)*
 
 ### ৬. বর্ধনকুঠি, গোবিন্দগঞ্জ
 

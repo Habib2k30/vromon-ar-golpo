@@ -1,9 +1,11 @@
 ---
-title: "গাইবান্ধার সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৬টি)"
+title: "গাইবান্ধার হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৬টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "গাইবান্ধা"
 date: 2026-12-16
 description: "গাইবান্ধা জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — এসকেএস ইন রিসোর্ট, হোটেল অভি ইন্টারন্যাশনাল, হোটেল আল-রহমানসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg?width=900"
+cover_credit: "সাদুল্লাপুরের বড় জামালপুর শাহী মসজিদ, গাইবান্ধা — ছবি: Ishti2424, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)"
 draft: false
 ---
 

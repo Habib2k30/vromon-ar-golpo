@@ -5,7 +5,7 @@ district: "সাতক্ষীরা"
 date: 2026-12-15
 description: "দেবহাটা টাউন শ্রীপুর জমিদার বাড়ি সাতক্ষীরা: ইছামতী তীরের পুরোনো জমিদার এলাকা, ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Debhata_in_Khulna_division_(Bangladesh).svg?width=900"
-cover_credit: "দেবহাটা উপজেলার অবস্থান মানচিত্র, সাতক্ষীরা — ছবি: C1MM, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "দেবহাটা উপজেলার অবস্থান মানচিত্র, সাতক্ষীরা — ছবি: C1MM, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Debhata_in_Khulna_division_(Bangladesh).svg)"
 popular: false
 draft: false
 ---
@@ -76,7 +76,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি সীমান্ত এলাকা — নিষিদ্ধ জায়গায় যাবেন না, সীমান্তরক্ষী বা কর্তৃপক্ষের নির্দেশ মেনে চলুন, সংবেদনশীল স্থাপনার ছবি তুলবেন না।
 
 ![সুন্দরবন পশ্চিম বন্যপ্রাণ অভয়ারণ্য, সাতক্ষীরা — জেলার প্রতীকী ছবি](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_west.jpg?width=900)
-*ছবি: Rawnak Jahan Khan Ranon, Wikimedia Commons — [ছবির উৎস ও লাইসেন্স](https://commons.wikimedia.org/wiki/File:Sundarbans_west.jpg)*
+*ছবি: Rawnak Jahan Khan Ranon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sundarbans_west.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

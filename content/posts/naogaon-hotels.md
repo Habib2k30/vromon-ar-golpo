@@ -1,9 +1,11 @@
 ---
-title: "নওগাঁের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৭টি)"
+title: "নওগাঁের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৭টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "নওগাঁ"
 date: 2026-12-16
 description: "নওগাঁ জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — পাহাড়পুর প্রত্নতত্ত্ব রেস্ট হাউস, পাহাড়পুর হোমস্টে, মল্লিকা ইনসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Altadighi_National_Park_Naogaon.jpg?width=900"
+cover_credit: "আলতাদীঘি জাতীয় উদ্যান, নওগাঁ — ছবি: Debashish95, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Altadighi_National_Park_Naogaon.jpg)"
 draft: false
 ---
 

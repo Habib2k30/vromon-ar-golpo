@@ -1,9 +1,11 @@
 ---
-title: "ব্রাহ্মণবাড়িয়ার সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (১০টি)"
+title: "ব্রাহ্মণবাড়িয়ার হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (১০টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "ব্রাহ্মণবাড়িয়া"
 date: 2026-12-16
 description: "ব্রাহ্মণবাড়িয়া জেলার ১০টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — আশিক আবাসিক হোটেল, উজান ভাটি রিসোর্ট, হোটেল অর্কিড আবাসিকসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%86%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AB%E0%A6%BE%E0%A6%87%E0%A6%B2_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6_03.jpg?width=900"
+cover_credit: "আরিফাইল মসজিদ, সরাইল, ব্রাহ্মণবাড়িয়া — ছবি: Mohammad Hedayet Sarker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%86%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AB%E0%A6%BE%E0%A6%87%E0%A6%B2_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6_03.jpg)"
 draft: false
 ---
 

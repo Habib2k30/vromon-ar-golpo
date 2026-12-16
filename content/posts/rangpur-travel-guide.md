@@ -5,7 +5,7 @@ district: "রংপুর"
 date: 2026-11-20
 description: "রংপুর ঘুরে দেখা: তাজহাট রাজবাড়ি, পায়রাবন্দ, কারমাইকেল কলেজ, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Begum_Rokeya_statue.jpg"
-cover_credit: "পায়রাবন্দে বেগম রোকেয়া স্মৃতিকেন্দ্রে বেগম রোকেয়ার ভাস্কর্য — ছবি: Auyon, Wikimedia Commons, CC BY-SA 3.0 (ভাস্কর্য: আইভি জামান)"
+cover_credit: "পায়রাবন্দে বেগম রোকেয়া স্মৃতিকেন্দ্রে বেগম রোকেয়ার ভাস্কর্য — ছবি: Auyon, Wikimedia Commons, CC BY 2.5 (ভাস্কর্য: আইভি জামান) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Begum_Rokeya_statue.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** তাজহাট জাদুঘর রবিবার বন্ধ ও সোমবার অর্ধদিবস — দিন ঠিক করার সময় এটা মাথায় রাখুন; জেলার ভেতরে অটো/সিএনজির ভাড়া ওঠার আগেই ঠিক করে নিন
 
 ![রংপুরের তাজহাট জমিদার বাড়ি (রাজবাড়ি)](https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg)
-*ছবি: Davidbstanley, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tajhat_Jamidar_Palace.jpg)*
+*ছবি: Davidbstanley, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tajhat_Jamidar_Palace.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -92,7 +92,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ সাধারণভাবে ফ্রি। শহর থেকে মিঠাপুকুরগামী বাসে জনপ্রতি প্রায় ৳৩০–৪০, ইজিবাইকে প্রায় ৳৫০–৮০। একই পথে মিঠাপুকুর বড় মসজিদও দেখে নেওয়া যায় (নিচে ৭ নম্বরে আছে)।
 
 ![পায়রাবন্দে বেগম রোকেয়া স্মৃতিকেন্দ্রে বেগম রোকেয়ার ভাস্কর্য](https://commons.wikimedia.org/wiki/Special:FilePath/Begum_Rokeya_statue.jpg)
-*ছবি: Auyon, Wikimedia Commons, CC BY-SA 3.0 (ভাস্কর্য: আইভি জামান) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Begum_Rokeya_statue.jpg)*
+*ছবি: Auyon, Wikimedia Commons, CC BY 2.5 (ভাস্কর্য: আইভি জামান) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Begum_Rokeya_statue.jpg)*
 
 ### ৩. কারমাইকেল কলেজ
 
@@ -107,7 +107,7 @@ draft: false
 **ব্যবহারিক টিপস:** ক্যাম্পাসে ঢুকতে সাধারণভাবে টিকিট লাগে না। তবে খেয়াল রাখুন, এটা একটা চলমান শিক্ষাপ্রতিষ্ঠান — ক্লাসের সময় শব্দ করবেন না, কলেজের নিয়ম মেনে ঘুরুন।
 
 ![রংপুরের কারমাইকেল কলেজের প্রশাসনিক ভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Carmichael_College_Administrative_and_Bengali_Department_Building.jpg)
-*ছবি: Masnad, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Carmichael_College_Administrative_and_Bengali_Department_Building.jpg)*
+*ছবি: Masnad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Carmichael_College_Administrative_and_Bengali_Department_Building.jpg)*
 
 ### ৪. কেরামতিয়া মসজিদ ও মাজার
 

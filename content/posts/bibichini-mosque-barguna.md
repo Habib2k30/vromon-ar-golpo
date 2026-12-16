@@ -5,7 +5,7 @@ district: "বরগুনা"
 date: 2026-12-16
 description: "বিবিচিনি শাহী মসজিদ, বেতাগী বরগুনা: মুঘল আমলের ইতিহাস ও কিংবদন্তি, ঢাকা থেকে যাওয়ার উপায়, থাকা, খাবার ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/বিবি_চিনি_ঐতিহাসিক_শাহী_মসজিদ.jpg?width=900"
-cover_credit: "বিবিচিনি শাহী মসজিদ, বেতাগী — ছবি: ফারহান আল মোস্তাকিম, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "বিবিচিনি শাহী মসজিদ, বেতাগী — ছবি: ফারহান আল মোস্তাকিম, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%BF%E0%A6%AC%E0%A6%BF_%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%90%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,৮৮০–৫,৩০০ (নিচে হিসাব দেওয়া আছে)
 
 ![বিবিচিনি শাহী মসজিদ, বেতাগী](https://commons.wikimedia.org/wiki/Special:FilePath/বিবি_চিনি_ঐতিহাসিক_শাহী_মসজিদ.jpg?width=900)
-*বিবিচিনি শাহী মসজিদ, বেতাগী — ছবি: ফারহান আল মোস্তাকিম, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:বিবি_চিনি_ঐতিহাসিক_শাহী_মসজিদ.jpg)*
+*বিবিচিনি শাহী মসজিদ, বেতাগী — ছবি: ফারহান আল মোস্তাকিম, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%BF%E0%A6%AC%E0%A6%BF_%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%90%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

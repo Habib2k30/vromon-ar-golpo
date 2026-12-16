@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে থাইল্যান্ড ভ্রমণ: ই-ভিসা, ঢাকা থেকে ব্যাংকক, গ্র্যান্ড প্যালেস, ওয়াট অরুণ, আয়ুথায়া, চিয়াং মাই, ফুকেট, ফি ফি ও ক্রাবি — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gran_Palacio,_Bangkok,_Tailandia,_2013-08-22,_DD_34.jpg?width=900"
-cover_credit: "ব্যাংককের গ্র্যান্ড প্যালেস, থাইল্যান্ড — ছবি: Diego Delso, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "ব্যাংককের গ্র্যান্ড প্যালেস, থাইল্যান্ড — ছবি: Diego Delso, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gran_Palacio,_Bangkok,_Tailandia,_2013-08-22,_DD_34.jpg)"
 popular: true
 draft: false
 ---
@@ -83,7 +83,7 @@ draft: false
 **ব্যবহারিক টিপস:** দোই সুথেপে সিঁড়ি বেয়ে উঠতে হয়, আরামদায়ক জুতা পরুন; বিকল্পে কেবল কার থাকতে পারে। রাতে পাহাড়ি এলাকায় ঠান্ডা পড়ে, হালকা জ্যাকেট নিন।
 
 ![চিয়াং মাইয়ের ওয়াট ফ্রা থাত দোই সুথেপ মন্দির](https://commons.wikimedia.org/wiki/Special:FilePath/Chiang-Mai_Thailand_Wat-Phra-That-Doi-Suthep-03.jpg?width=900)
-*ছবি: CEphoto, Uwe Aranas, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chiang-Mai_Thailand_Wat-Phra-That-Doi-Suthep-03.jpg)*
+*ছবি: CEphoto, Uwe Aranas, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chiang-Mai_Thailand_Wat-Phra-That-Doi-Suthep-03.jpg)*
 
 ### ৪. ফুকেট — আন্দামানের বড় দ্বীপ
 

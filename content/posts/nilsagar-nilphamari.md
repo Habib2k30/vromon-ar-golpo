@@ -5,7 +5,7 @@ district: "নীলফামারী"
 date: 2026-12-16
 description: "নীলফামারীর নীলসাগর দিঘি: ইতিহাস, পরিযায়ী পাখি, বারুণী মেলা, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilsagor_dighi.jpg?width=900"
-cover_credit: "নীলফামারীর নীলসাগর দিঘি — ছবি: N M Shariful Islam Sohel, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "নীলফামারীর নীলসাগর দিঘি — ছবি: N M Shariful Islam Sohel, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nilsagor_dighi.jpg)"
 popular: false
 draft: false
 ---

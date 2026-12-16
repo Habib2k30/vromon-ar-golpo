@@ -5,7 +5,7 @@ district: "জয়পুরহাট"
 date: 2026-12-16
 description: "জয়পুরহাটের কালাইয়ের নান্দাইল দিঘি: প্রায় ৫৯ একরের ঐতিহাসিক দিঘি, লোককথা, অতিথি পাখি, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Joypurhat_District_locator_map.svg?width=900"
-cover_credit: "বাংলাদেশের মানচিত্রে জয়পুরহাট জেলার অবস্থান (নান্দাইল দিঘির নিজস্ব ছবি নয়) — ছবি: Wikimedia Commons (CC0)"
+cover_credit: "বাংলাদেশের মানচিত্রে জয়পুরহাট জেলার অবস্থান (নান্দাইল দিঘির নিজস্ব ছবি নয়) — ছবি: Nafsadh, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Joypurhat_District_locator_map.svg)"
 popular: false
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **আনুমানিক খরচ:** জয়পুরহাট শহর থেকে দিনে ঘুরে এলে জনপ্রতি প্রায় ৳৫০০–১,১০০ (বিস্তারিত নিচে)
 
 ![বাংলাদেশের মানচিত্রে জয়পুরহাট জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Joypurhat_District_locator_map.svg?width=900)
-*ছবি: Wikimedia Commons (CC0) — এটি জেলার অবস্থান-মানচিত্র, নান্দাইল দিঘির নিজস্ব ছবি নয় — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Joypurhat_District_locator_map.svg)*
+*ছবি: Nafsadh, Wikimedia Commons (CC0) — এটি জেলার অবস্থান-মানচিত্র, নান্দাইল দিঘির নিজস্ব ছবি নয় — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Joypurhat_District_locator_map.svg)*
 
 ## জয়পুরহাট থেকে যাওয়ার উপায়
 

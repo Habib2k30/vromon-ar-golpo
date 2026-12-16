@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-04
 description: "হাতিরঝিল ঢাকা: নামের ইতিহাস, লেক ও সেতু, নৌকা-ওয়াটার ট্যাক্সি, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hatirjheel_(07).jpg?width=900"
-cover_credit: "ঢাকার হাতিরঝিল — ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "ঢাকার হাতিরঝিল — ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hatirjheel_(07).jpg)"
 popular: true
 draft: false
 ---

@@ -5,7 +5,7 @@ district: "মাদারীপুর"
 date: 2026-12-11
 description: "মাদারীপুর শহরের মাঝখানে শকুনী লেক: ইতিহাস, হাঁটার পথ ও ওয়াচ টাওয়ার, বিকেলের আড্ডা, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Madaripur_Lake_at_Night.jpg?width=900"
-cover_credit: "রাতে আলোকিত শকুনী লেক, মাদারীপুর — ছবি: NahidSultan, Wikimedia Commons (CC BY)"
+cover_credit: "রাতে আলোকিত শকুনী লেক, মাদারীপুর — ছবি: NahidSultan, Wikimedia Commons (CC BY 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_Lake_at_Night.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,০৪০–১,৬০০ (বাস, স্থানীয় যাতায়াত ও খাবারসহ; প্রবেশে টিকিট লাগে না বলে জানা যায়)
 
 ![রাতে আলোকিত শকুনী লেক, মাদারীপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Madaripur_Lake_at_Night.jpg?width=900)
-*ছবি: NahidSultan, Wikimedia Commons (CC BY) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_Lake_at_Night.jpg)*
+*ছবি: NahidSultan, Wikimedia Commons (CC BY 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_Lake_at_Night.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -82,7 +82,7 @@ draft: false
 **ব্যবহারিক টিপস:** সরকারি ভবনের ভেতরে অনুমতি ছাড়া ঢুকবেন না; বাইরে থেকে দেখুন।
 
 ![মাদারীপুরে আড়িয়াল খাঁ নদীর পাড়ে গোধূলির আলো — লেক থেকে কাছেই নদীর পাড়](https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg?width=900)
-*ছবি: Toufiqul Islam Rifat, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg)*
+*ছবি: Toufiqul Islam Rifat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

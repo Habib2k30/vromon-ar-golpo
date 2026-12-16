@@ -5,7 +5,7 @@ district: "সিলেট"
 date: 2026-12-16
 description: "ভোলাগঞ্জ সাদা পাথর সিলেট: ধলাই নদীর সাদা পাথর, ১০ নম্বর ঘাট থেকে নৌকা, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bholaganj_Sada_Pathor_Sylhet.jpg?width=900"
-cover_credit: "ভোলাগঞ্জ সাদা পাথর, সিলেট — ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
+cover_credit: "ভোলাগঞ্জ সাদা পাথর, সিলেট — ছবি: S.H. Tanim, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bholaganj_Sada_Pathor_Sylhet.jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** সিলেট থেকে দলবেঁধে গেলে জনপ্রতি প্রায় ৳৬০০–১,১৫০ (বিস্তারিত নিচে)
 
 ![ভোলাগঞ্জ সাদা পাথর, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Bholaganj_Sada_Pathor_Sylhet.jpg?width=900)
-*ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bholaganj_Sada_Pathor_Sylhet.jpg)*
+*ছবি: S.H. Tanim, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bholaganj_Sada_Pathor_Sylhet.jpg)*
 
 ## সিলেট থেকে যাওয়ার উপায়
 

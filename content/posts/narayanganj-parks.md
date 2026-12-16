@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:49
 description: "নারায়ণগঞ্জের পার্ক: জিন্দা পার্ক (রূপগঞ্জ), নারায়ণগঞ্জ সিটি পার্ক, জল্লারপাড় লেক, সোনারগাঁও লোকশিল্প জাদুঘর প্রাঙ্গণ ও বাংলার তাজমহল — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Zinda_Park_(17).jpg?width=900"
-cover_credit: "জিন্দা পার্ক, নারায়ণগঞ্জ — ছবি: Tasmin Tripty, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "জিন্দা পার্ক, নারায়ণগঞ্জ — ছবি: Tasmin Tripty, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Zinda_Park_(17).jpg)"
 popular: false
 draft: false
 ---

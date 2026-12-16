@@ -18,11 +18,32 @@
   };
   var norm = function (s) { return bnDigits(String(s || "")).toLowerCase().trim(); };
   var toBn = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[+d]; }); };
-  cards.forEach(function (el) { el._prep = window.TriSearch ? TriSearch.prepare("train ট্রেন " + (el.getAttribute("data-train") || "") + " " + (el.getAttribute("data-stations") || "").replace(/\|/g, " ") + " " + (el.getAttribute("data-route") || "")) : null; });
+  // prep শুধু প্রথম খোঁজার সময়; DOM তালিকা একবারই ধরা
+  var prepDone = false;
+  function ensurePrep() {
+    if (prepDone || !window.TriSearch) return;
+    prepDone = true;
+    cards.forEach(function (el) { el._prep = TriSearch.prepare("train ট্রেন " + (el.getAttribute("data-train") || "") + " " + (el.getAttribute("data-stations") || "").replace(/\|/g, " ") + " " + (el.getAttribute("data-route") || "")); });
+  }
+  var extras = Array.prototype.slice.call(document.querySelectorAll(".train-extra"));
+  var promptEl = document.getElementById("trainPrompt");
+  var stopChips = Array.prototype.slice.call(document.querySelectorAll(".stop-chip"));
+  // progressive reveal: একবারে প্রথম ২৪টি কার্ড, বাকি "আরও দেখুন"-এ
+  var PAGE = 24, shownLimit = PAGE, moreBtn = null;
+  if (sections.length && sections[0].parentNode) {
+    moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "train-more-btn";
+    moreBtn.textContent = "আরও ট্রেন দেখুন ↓";
+    moreBtn.hidden = true;
+    sections[0].parentNode.appendChild(moreBtn);
+    moreBtn.addEventListener("click", function () { shownLimit += PAGE; apply(false, true); });
+  }
   var activeRoute = "";
 
   function stationList(el) {
-    return (el.getAttribute("data-stations") || "").split("|").map(norm);
+    if (!el._stations) el._stations = (el.getAttribute("data-stations") || "").split("|").map(norm);
+    return el._stations;
   }
   function serves(el, station) {
     if (!station) return true;
@@ -39,33 +60,43 @@
     return i !== -1 && j !== -1 && i !== j;
   }
 
-  function apply(scroll) {
+  function apply(scroll, keepLimit) {
+    if (!keepLimit) shownLimit = PAGE;
     var q = norm(search.value), from = norm(fromSel.value), to = norm(toSel.value);
+    if (q) ensurePrep();
     var hasQuery = !!(q || from || to || activeRoute);
     // শুরুতে শুধু সার্চ সেকশন — রুট/সার্চ বাছলেই কেবল ওই রুটের ট্রেন
-    document.querySelectorAll(".train-extra").forEach(function (el) {
-      el.style.display = hasQuery ? "" : "none";
+    extras.forEach(function (el) {
+      var disp = hasQuery ? "" : "none";
+      if (el.style.display !== disp) el.style.display = disp;
     });
-    var prompt = document.getElementById("trainPrompt");
-    if (prompt) prompt.style.display = hasQuery ? "none" : "";
+    if (promptEl) promptEl.style.display = hasQuery ? "none" : "";
     if (!hasQuery) {
       cards.forEach(function (el) { el.style.display = "none"; });
       sections.forEach(function (sec) { sec.style.display = "none"; });
+      if (moreBtn) moreBtn.hidden = true;
       countEl.textContent = "রুট বাছুন বা ট্রেনের নাম লিখুন — শুধু ওই রুটের ট্রেন দেখাবে।";
       countEl.classList.remove("none");
       return;
     }
     if (from && from === to) to = ""; // একই স্টেশন দুইবার দিলে একবারই ধরুন
-    var seen = {}, visible = 0;
+    var seen = {}, visible = 0, matched = 0;
     cards.forEach(function (el) {
-      var hay = norm(el.getAttribute("data-train"));
       var route = el.getAttribute("data-route") || "";
-      var ok = (!q || (window.TriSearch ? TriSearch.matches(search.value, el._prep) : hay.indexOf(q) !== -1)) &&
+      var ok = (!q || (window.TriSearch ? TriSearch.matches(search.value, el._prep)
+                        : norm(el.getAttribute("data-train")).indexOf(q) !== -1)) &&
                servesRoute(el, from, to) &&
                (!activeRoute || route === activeRoute);
-      el.style.display = ok ? "" : "none";
-      if (ok) { visible++; seen[route] = true; }
+      if (ok) matched++;
+      var show = ok && visible < shownLimit;
+      var disp2 = show ? "" : "none";
+      if (el.style.display !== disp2) el.style.display = disp2;
+      if (show) { visible++; seen[route] = true; }
     });
+    if (moreBtn) {
+      moreBtn.hidden = matched <= visible;
+      moreBtn.textContent = "আরও ট্রেন দেখুন ↓ (আরও " + toBn(matched - visible) + "টি)";
+    }
     sections.forEach(function (sec) {
       sec.style.display = seen[sec.getAttribute("data-route-section")] ? "" : "none";
     });
@@ -75,14 +106,15 @@
     else if (fromSel.value || toSel.value)
       label = " — " + (fromSel.value || toSel.value) + " স্টেশনের ট্রেন";
     // বাছাই করা স্টেশন কার্ডের স্টপেজ চিপে হাইলাইট করুন
-    document.querySelectorAll(".stop-chip").forEach(function (chip) {
+    stopChips.forEach(function (chip) {
       var s = norm(chip.getAttribute("data-stop"));
       chip.classList.toggle("match", !!((from && s === from) || (to && s === to)));
     });
-    countEl.textContent = visible
-      ? "🚆 " + toBn(visible) + "টি ট্রেন পাওয়া গেছে" + label
+    countEl.textContent = matched
+      ? "🚆 " + toBn(matched) + "টি ট্রেন পাওয়া গেছে" + label +
+        (matched > visible ? " (দেখাচ্ছে " + toBn(visible) + "টি)" : "")
       : "কোনো ট্রেন পাওয়া যায়নি — স্টেশন বদলে দেখুন, অথবা অফিসিয়াল ই-টিকিট সাইটে যাচাই করুন।";
-    countEl.classList.toggle("none", !visible);
+    countEl.classList.toggle("none", !matched);
     if (scroll && countEl.scrollIntoView) {
       var filters = document.getElementById("trainFilters");
       if (filters) filters.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -104,7 +136,9 @@
   }
 
   // সার্চ/স্টেশন বদলালে রুট চিপ ছেড়ে দিন — নইলে দুই ফিল্টার মিলে ০ ফল আসতে পারে
-  search.addEventListener("input", function () { clearRoute(); apply(false); });
+  var onSearchInput = function () { clearRoute(); apply(false); };
+  search.addEventListener("input", (window.TriSearch && TriSearch.debounce)
+    ? TriSearch.debounce(onSearchInput, 250) : onSearchInput);
   search.addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); apply(true); }
   });

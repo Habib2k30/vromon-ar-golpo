@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-12
 description: "ঢাকেশ্বরী মন্দির ঢাকা: জাতীয় মন্দিরের ইতিহাস ও কিংবদন্তি, কিভাবে যাবেন, খোলার সময়, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dhakeshwari_Mandir_-_South-western_View_-_Dhakeshwari_National_Temple_Complex_-_Dhaka_2015-05-31_2683.JPG?width=900"
-cover_credit: "ঢাকেশ্বরী জাতীয় মন্দির — ছবি: Biswarup Ganguly, Wikimedia Commons (CC BY 3.0)"
+cover_credit: "ঢাকেশ্বরী জাতীয় মন্দির — ছবি: Biswarup Ganguly, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dhakeshwari_Mandir_-_South-western_View_-_Dhakeshwari_National_Temple_Complex_-_Dhaka_2015-05-31_2683.JPG)"
 popular: false
 draft: false
 ---

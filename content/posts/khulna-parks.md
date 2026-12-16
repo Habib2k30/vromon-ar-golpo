@@ -1,12 +1,12 @@
 ---
-title: "খুলনার পার্ক ও বিনোদনকেন্দ্র — হাদিস পার্ক, জাতিসংঘ শিশু পার্ক, রিভারভিউ পার্ক: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "খুলনার পার্ক ও বিনোদনকেন্দ্র — হাদিস পার্কসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "খুলনা"
 date: 2026-12-16
 published: 2026-12-16T19:17
 description: "খুলনা শহরের পার্ক: শহীদ হাদিস পার্ক, জাতিসংঘ শিশু পার্ক, খুলনা রিভারভিউ পার্ক ও রানা রিসোর্ট — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Khulna_Sky_View.jpg?width=900"
-cover_credit: "আকাশ থেকে খুলনা শহর — ছবিতে হাদিস পার্ক এলাকাও আছে — ছবি: Asm sultan, Wikimedia Commons"
+cover_credit: "আকাশ থেকে খুলনা শহর — ছবিতে হাদিস পার্ক এলাকাও আছে — ছবি: Asm sultan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Khulna_Sky_View.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** শহরের ভেতরে ঘোরা জনপ্রতি প্রায় ৳২৫০–৯০০ (যাতায়াত, সম্ভাব্য রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![আকাশ থেকে খুলনা শহর](https://commons.wikimedia.org/wiki/Special:FilePath/Khulna_Sky_View.jpg?width=900)
-*ছবি: Asm sultan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Khulna_Sky_View.jpg)*
+*ছবি: Asm sultan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Khulna_Sky_View.jpg)*
 
 ## কিভাবে যাবেন
 

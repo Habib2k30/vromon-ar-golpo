@@ -5,7 +5,7 @@ district: "ময়মনসিংহ"
 date: 2026-12-10
 description: "ময়মনসিংহ একদিনের ঘুরে দেখা: ঢাকা থেকে শশী লজ, মুক্তাগাছা, জয়নুল সংগ্রহশালা যাতায়াত, ট্রেন-বাস ভাড়া, খরচ ও সেরা সময়সহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Alexander_castle.jpg"
-cover_credit: "আলেকজান্ডার ক্যাসল, ময়মনসিংহ — ছবি: Sazid311, Wikimedia Commons"
+cover_credit: "আলেকজান্ডার ক্যাসল, ময়মনসিংহ — ছবি: Sazid311, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Alexander_castle.jpg)"
 popular: true
 draft: false
 ---
@@ -37,7 +37,7 @@ draft: false
 মুক্তাগাছা আর বাকৃবি বাগান — দুটোই একদিনে করতে গেলে তাড়াহুড়ো হবে, তাই বিকেলে একটা বেছে নিন। দুটোই দেখতে চাইলে ১ রাত থেকে যান — হোটেলের তথ্য নিচে দেওয়া আছে। আর সূর্যাস্ত নদীর পাড়ে বসে দেখতে চাইলে ফেরার ট্রেন হিসেবে অগ্নিবীণা এক্সপ্রেস (সন্ধ্যা ৭:৪৮) নিন — তবে ঢাকা পৌঁছাতে রাত প্রায় ১১টা বাজবে।
 
 ![শশী লজ, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Shoshi_Lodge_(শশী_লজ).jpg)
-*ছবি: Farruk Ahmed Bhuiyan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shoshi_Lodge_(শশী_লজ).jpg)*
+*ছবি: Farruk Ahmed Bhuiyan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shoshi_Lodge_(%E0%A6%B6%E0%A6%B6%E0%A7%80_%E0%A6%B2%E0%A6%9C).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -122,7 +122,7 @@ draft: false
 **ব্যবহারিক নোট:** ভেতরে প্রবেশ নিষেধ — গেটের বাইরে থেকে দেখুন, ভেতরে ঢোকার চেষ্টা করবেন না। ২০২৬ সালের ডিসেম্বরে ভবনের লোহার রেলিং চুরির খবর এসেছে — সংস্কারের আগে অবস্থা আরও খারাপ হতে পারে, তাই রওনা হওয়ার আগে স্থানীয়ভাবে খোঁজ নিন।
 
 ![আলেকজান্ডার ক্যাসল, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Alexander_castle.jpg)
-*ছবি: Sazid311, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Alexander_castle.jpg)*
+*ছবি: Sazid311, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Alexander_castle.jpg)*
 
 ### ৩. মুক্তাগাছা জমিদার বাড়ি
 
@@ -137,7 +137,7 @@ draft: false
 **ব্যবহারিক নোট:** শহর থেকে বাসে একমুখী ভাড়া ৳৪০–৫০, সময় লাগে ৪০–৫০ মিনিট। কিছু ভবন জরাজীর্ণ — অনুমতি ছাড়া ভেতরে ঢুকবেন না, ভাঙা সিঁড়ি বা ছাদে উঠবেন না। মণ্ডা কিনতে গোপাল পালের আসল দোকান খুঁজে নিন — মুক্তাগাছায় অনেক দোকানে মণ্ডা বিক্রি হয়, তবে গোপাল পালের দোকানই ঐতিহ্যবাহী।
 
 ![মুক্তাগাছা জমিদার বাড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/মুক্তাগাছা_জমিদার_বাড়ির_সামনের_দৃশ্য.jpg)
-*ছবি: Najmul Huda, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:মুক্তাগাছা_জমিদার_বাড়ির_সামনের_দৃশ্য.jpg)*
+*ছবি: Najmul Huda, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AE%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%9B%E0%A6%BE_%E0%A6%9C%E0%A6%AE%E0%A6%BF%E0%A6%A6%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%A6%E0%A7%83%E0%A6%B6%E0%A7%8D%E0%A6%AF.jpg)*
 
 ### ৪. শিল্পাচার্য জয়নুল আবেদিন সংগ্রহশালা ও পার্ক
 
@@ -152,7 +152,7 @@ draft: false
 **ব্যবহারিক নোট:** প্রবেশ টিকিট: বাংলাদেশি ৳২০, শিশু ৳১০, সার্কভুক্ত দেশের নাগরিক ৳৩০০, বিদেশি ৳৫০০ (কিছু সূত্রে বিদেশি টিকিট ৳১০০ বলা হয়ে থাকেেছে — রওনা হওয়ার আগে মিলিয়ে নিন)। বৃহস্পতিবার বন্ধ থাকে; শনি–বুধবার খোলা থাকে সকাল ১০:৩০–বিকেল ৪:৩০ (সূত্রভেদে সময় কিছুটা ভিন্ন); শুক্রবার বিকেল ৩:০০–সন্ধ্যা ৬:৩০/৮:০০। পার্কে প্রবেশ ফ্রি। ছবি তোলার নিয়ম ভেতরে জিজ্ঞেস করে নিন।
 
 ![শিল্পাচার্য জয়নুল আবেদিন সংগ্রহশালা, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Jainul_Abedin_Museum.jpg)
-*ছবি: Hermitage17, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jainul_Abedin_Museum.jpg)*
+*ছবি: Hermitage17, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jainul_Abedin_Museum.jpg)*
 
 ### ৫. বাকৃবি ক্যাম্পাস ও বোটানিক্যাল গার্ডেন
 
@@ -167,7 +167,7 @@ draft: false
 **ব্যবহারিক নোট:** বোটানিক্যাল গার্ডেনের প্রবেশ টিকিট ৳১০ (নভেম্বর ২০২৬-এর তথ্য) — একটি সূত্রে ৳২০ বলা হয়ে থাকেেছে, গেটে মিলিয়ে নিন। ক্যাম্পাস শিক্ষাপ্রতিষ্ঠান — ক্লাস চলাকালীন শান্তভাবে ঘুরুন, শিক্ষার্থীদের বিরক্ত করবেন না। মুক্তাগাছা যাওয়ার দিন বাকৃবি বাগান একসাথে করা কঠিন — বিকেলে দুটোর একটা বেছে নিন।
 
 ![বাংলাদেশ কৃষি বিশ্ববিদ্যালয় ক্যাম্পাস, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/A_view_of_the_beautifully_landscaped_campus_grounds_at_the_Bangladesh_Agricultural_University.jpg)
-*ছবি: Photograper09, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_view_of_the_beautifully_landscaped_campus_grounds_at_the_Bangladesh_Agricultural_University.jpg)*
+*ছবি: Photograper09, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_view_of_the_beautifully_landscaped_campus_grounds_at_the_Bangladesh_Agricultural_University.jpg)*
 
 ### ৬. ব্রহ্মপুত্র নদীর পাড় ও বিপিন পার্ক
 

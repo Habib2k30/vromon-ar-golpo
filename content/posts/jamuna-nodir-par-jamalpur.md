@@ -5,7 +5,7 @@ district: "জামালপুর"
 date: 2026-12-16
 description: "জামালপুরে যমুনা নদের পাড়: সরিষাবাড়ী-তারাকান্দি ঘাট, চর, সূর্যাস্ত, কিভাবে যাবেন, আনুমানিক খরচ ও নদীভাঙন সতর্কতা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Char_in_Jamuna_River_22.jpg?width=900"
-cover_credit: "যমুনা নদীর চর, বাংলাদেশ (জামালপুরের নির্দিষ্ট ঘাটের ছবি নয়) — ছবি: Ibrahim Husain Meraj, Wikimedia Commons"
+cover_credit: "যমুনা নদীর চর, বাংলাদেশ (জামালপুরের নির্দিষ্ট ঘাটের ছবি নয়) — ছবি: Ibrahim Husain Meraj, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Char_in_Jamuna_River_22.jpg)"
 popular: false
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **সতর্কতা:** নদীভাঙনপ্রবণ এলাকা — ভাঙা পাড়ের কিনারায় যাবেন না, স্রোতের পানিতে নামবেন না, অচেনা চরে একা যাবেন না
 
 ![যমুনা নদীর চর, বাংলাদেশ](https://commons.wikimedia.org/wiki/Special:FilePath/Char_in_Jamuna_River_22.jpg?width=900)
-*যমুনা নদীর চর, বাংলাদেশ — এটি জামালপুরের নির্দিষ্ট কোনো ঘাটের ছবি নয়। ছবি: Ibrahim Husain Meraj, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Char_in_Jamuna_River_22.jpg)*
+*যমুনা নদীর চর, বাংলাদেশ — এটি জামালপুরের নির্দিষ্ট কোনো ঘাটের ছবি নয়। ছবি: Ibrahim Husain Meraj, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Char_in_Jamuna_River_22.jpg)*
 
 ## জামালপুর থেকে যাওয়ার উপায়
 

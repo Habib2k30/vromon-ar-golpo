@@ -1,12 +1,12 @@
 ---
-title: "নড়াইলের পার্ক ও বিনোদনকেন্দ্র — চিত্রা রিসোর্ট, নিরিবিলি পিকনিক স্পট, অরুণিমা ইকো পার্ক: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "নড়াইলের পার্ক ও বিনোদনকেন্দ্র — চিত্রা রিসোর্টসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "নড়াইল"
 date: 2026-12-16
 published: 2026-12-16T19:20
 description: "নড়াইলের পার্ক ও রিসোর্ট: চিত্রা নদীর পাড়ে চিত্রা রিসোর্ট, লোহাগড়ার নিরিবিলি পিকনিক স্পট ও কালিয়ার অরুণিমা ইকো পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Flora_and_landscape_within_Arunima_Eco_Park,_Kalia,_Narail.jpg?width=900"
-cover_credit: "কালিয়ার অরুণিমা ইকো পার্কের সবুজ, নড়াইল — ছবি: Alphaa Noman, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "কালিয়ার অরুণিমা ইকো পার্কের সবুজ, নড়াইল — ছবি: Alphaa Noman, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Flora_and_landscape_within_Arunima_Eco_Park,_Kalia,_Narail.jpg)"
 popular: false
 draft: false
 ---

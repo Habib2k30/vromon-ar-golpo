@@ -5,7 +5,7 @@ district: "নোয়াখালী"
 date: 2026-12-15
 description: "হাতিয়া দ্বীপ নোয়াখালী: সদরঘাট থেকে লঞ্চে তমরদ্দি, ওছখালী, নদীভাঙন ও চরের জীবন, আনুমানিক খরচ, সেরা সময় ও নিরাপত্তা টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hatiya_Island_1.jpg?width=900"
-cover_credit: "হাতিয়া দ্বীপে নদীভাঙনের দৃশ্য, নোয়াখালী — ছবি: Aftab Hossain, Wikimedia Commons"
+cover_credit: "হাতিয়া দ্বীপে নদীভাঙনের দৃশ্য, নোয়াখালী — ছবি: Aftab Hossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hatiya_Island_1.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে লঞ্চের ডেকে জনপ্রতি প্রায় ৳৩,০০০–৫,০০০ (২ দিন, যাতায়াত-থাকা-খাওয়াসহ)
 
 ![হাতিয়া দ্বীপে নদীভাঙন](https://commons.wikimedia.org/wiki/Special:FilePath/Hatiya_Island_1.jpg?width=900)
-*ছবি: Aftab Hossain, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hatiya_Island_1.jpg)*
+*ছবি: Aftab Hossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hatiya_Island_1.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

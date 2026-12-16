@@ -5,7 +5,7 @@ district: "নাটোর"
 date: 2026-11-24
 description: "নাটোর ঘুরে দেখা: উত্তরা গণভবন, রানী ভবানীর রাজবাড়ি, চলন বিল, হালতি বিল, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Natore%20Rajbari-(Rani%20Mahal)%20Photo%20by%20porag.jpg"
-cover_credit: "নাটোর রাজবাড়ির রানী মহল — ছবি: Porag61 (Wikimedia Commons)%20Photo%20by%20porag"
+cover_credit: "নাটোর রাজবাড়ির রানী মহল — ছবি: Porag61 (Wikimedia Commons (CC BY-SA 4.0))%20Photo%20by%20porag — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore_Rajbari-(Rani_Mahal)_Photo_by_porag.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** উত্তরা গণভবন রবিবার বন্ধ থাকে বলে একাধিক সূত্রে আছে; দয়ারামপুর রাজবাড়ি সেনানিবাসের ভেতরে — ঢোকার অনুমতি নিশ্চিত নয়, আগে খোঁজ নিন
 
 ![দিঘাপতিয়া রাজবাড়ি, বর্তমান উত্তরা গণভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Natore%20Uttara%20GanoBhaban1%20(Prime%20Minister%27s%20Residence).JPG)
-*ছবি: Shahnoor Habib Munmun, পাবলিক ডোমেইন (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore%20Uttara%20GanoBhaban1%20(Prime%20Minister%27s%20Residence).JPG)*
+*ছবি: Shahnoor Habib Munmun, Public domain (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore_Uttara_GanoBhaban1_(Prime_Minister%27s_Residence).JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -81,7 +81,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** অক্টোবর–মার্চ, বিকেলে আলো সবচেয়ে সুন্দর। **কতক্ষণ:** ২–৩ ঘণ্টা। **টিপস:** টিকিট সাম্প্রতিক গাইডে ৳২০, অন্য সূত্রে ৳২০–৫০; খোলার সময় সকাল ৯টা–বিকেল ৫টা বা সন্ধ্যা ৬টা — দুই রকমই লেখা আছে, গিয়ে মিলিয়ে নিন। পুরনো ভবনগুলো ভঙ্গুর — দেয়ালে উঠবেন না, গায়ে কিছু লিখবেন না।
 
 ![নাটোর রাজবাড়ির রানী মহল](https://commons.wikimedia.org/wiki/Special:FilePath/Natore%20Rajbari-(Rani%20Mahal)%20Photo%20by%20porag.jpg)
-*ছবি: Porag61 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore%20Rajbari-(Rani%20Mahal)%20Photo%20by%20porag.jpg)*
+*ছবি: Porag61 (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore_Rajbari-(Rani_Mahal)_Photo_by_porag.jpg)*
 
 ### ৩. হালতি বিল ও পাটুল ("মিনি কক্সবাজার")
 
@@ -100,7 +100,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** নৌকা ভ্রমণে জুলাই–সেপ্টেম্বর (বৃষ্টিভেদে অক্টোবর পর্যন্ত)। **কতক্ষণ:** আধা দিন থেকে পুরো দিন। **টিপস:** চলন বিলের কোনো একক টিকিট কাউন্টার বা নির্দিষ্ট নৌকা ভাড়া নেই — ঘাট, নৌকার ধরন, রুট আর সময়ভেদে ভাড়া বদলায়। ওঠার আগে মাঝির সঙ্গে মোট ভাড়া, সময় আর নামার জায়গা ঠিক করে নিন। আবহাওয়া দেখে বের হোন, অতিরিক্ত বোঝাই নৌকা এড়িয়ে চলুন, সন্ধ্যার আগেই ঘাটে ফিরুন।
 
 ![বর্ষায় চলন বিল, নাটোর](https://commons.wikimedia.org/wiki/Special:FilePath/Chalan%20Beel%20Natore%20Bangladesh%20(10).JPG)
-*ছবি: Shahnoor Habib Munmun, CC BY 3.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chalan%20Beel%20Natore%20Bangladesh%20(10).JPG)*
+*ছবি: Shahnoor Habib Munmun, CC BY 3.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chalan_Beel_Natore_Bangladesh_(10).JPG)*
 
 ### ৫. দয়ারামপুর রাজবাড়ি
 
@@ -141,7 +141,7 @@ draft: false
 এ ছাড়া শহরের হোটেল-রেস্তোরাঁয় ভাত, ডাল, মাছ-মাংসের সাধারণ খাবার পাবেন। বিল এলাকায় গেলে স্থানীয় মাছের পদ খেয়ে দেখতে পারেন — তবে দাম আগেই জেনে নিন।
 
 ![নাটোরের বিখ্যাত কাঁচাগোল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/Natore%20er%20KachaGolla1%20(One%20Kind%20of%20Sweet).JPG)
-*ছবি: Shahnoor Habib Munmun (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore%20er%20KachaGolla1%20(One%20Kind%20of%20Sweet).JPG)*
+*ছবি: Shahnoor Habib Munmun (Wikimedia Commons (Public domain)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore_er_KachaGolla1_(One_Kind_of_Sweet).JPG)*
 
 ## খরচের ধারণা
 

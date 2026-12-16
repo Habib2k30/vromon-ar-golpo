@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-10
 description: "তারা মসজিদ ঢাকা: চিনি টিকরির তারা নকশা, ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার সব তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tara_Masjid.jpg?width=900"
-cover_credit: "ঢাকার তারা মসজিদ — ছবি: Mehnaz Ahmed, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ঢাকার তারা মসজিদ — ছবি: Mehnaz Ahmed, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tara_Masjid.jpg)"
 popular: false
 draft: false
 ---

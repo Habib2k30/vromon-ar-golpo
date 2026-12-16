@@ -5,7 +5,7 @@ district: "রাজশাহী"
 date: 2026-11-26
 description: "রাজশাহী ঘুরে দেখা: পুঠিয়া মন্দির, বাঘা মসজিদ, বরেন্দ্র জাদুঘর, পদ্মার পাড়, যাতায়াত, খরচ ও হোটেল।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Terracotta%20Puthia%20Temple.jpg"
-cover_credit: "পুঠিয়ার মন্দিরে পোড়ামাটির কাজ — ছবি: Tahmid Reza (Wikimedia Commons)"
+cover_credit: "পুঠিয়ার মন্দিরে পোড়ামাটির কাজ — ছবি: Tahmid Reza (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Terracotta_Puthia_Temple.jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** বরেন্দ্র জাদুঘরের বন্ধের দিন নিয়ে সূত্রভেদে মতভেদ আছে — বৃহস্পতিবার ও শুক্রবার রওনা হওয়ার আগে অবশ্যই মিলিয়ে নিন
 
 ![রাজশাহীতে পদ্মা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Padma%20River%2C%20Rajshahi%20%2803%29.JPG)
-*ছবি: Nahid Sultan, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma%20River%2C%20Rajshahi%20%2803%29.JPG)*
+*ছবি: Nahid Sultan, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_River,_Rajshahi_(03).JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -80,7 +80,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশে সাধারণভাবে বড় কোনো টিকিট লাগে না বলে জানা যায়, তবে রাজবাড়ি বা কোনো অংশে প্রবেশের নিয়ম বদলাতে পারে — গেটে জিজ্ঞেস করে নিন। এটি ধর্মীয় ও ঐতিহ্যবাহী স্থান — পুরনো দেয়ালে উঠবেন না, খোদাইয়ে হাত দেবেন না, কোথাও লিখবেন না।
 
 ![পুঠিয়ার মন্দিরে পোড়ামাটির কাজ](https://commons.wikimedia.org/wiki/Special:FilePath/Terracotta%20Puthia%20Temple.jpg)
-*ছবি: Tahmid Reza (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Terracotta%20Puthia%20Temple.jpg)*
+*ছবি: Tahmid Reza (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Terracotta_Puthia_Temple.jpg)*
 
 ### ২. বাঘা মসজিদ
 
@@ -93,7 +93,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি সক্রিয় মসজিদ — নামাজের সময় ভেতরে ঘোরাঘুরি না করে বাইরে অপেক্ষা করুন, পোশাক ও আচরণে শালীনতা বজায় রাখুন। প্রবেশ সাধারণভাবে বিনামূল্যে। ফেরার বাস কোথা থেকে ছাড়ে আর শেষ বাস কখন, যাওয়ার সময়ই জেনে নিন।
 
 ![বাঘা মসজিদ, রাজশাহী](https://commons.wikimedia.org/wiki/Special:FilePath/Bagha%20Mosque%2C%20Rajshahi%2C%20Bangladesh%2001.jpg)
-*ছবি: Afifa Afrin (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bagha%20Mosque%2C%20Rajshahi%2C%20Bangladesh%2001.jpg)*
+*ছবি: Afifa Afrin (Wikimedia Commons (CC BY-SA 3.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bagha_Mosque,_Rajshahi,_Bangladesh_01.jpg)*
 
 ### ৩. বরেন্দ্র গবেষণা জাদুঘর
 
@@ -106,7 +106,7 @@ draft: false
 **ব্যবহারিক টিপস:** টিকিট দেশি দর্শনার্থীর জন্য আনুমানিক ৳২০–৩০, শিক্ষার্থীদের জন্য কম — সূত্রভেদে ভিন্ন তথ্য মেলে। খোলার সময় ও বন্ধের দিন নিয়েও মতভেদ আছে: অনেক সূত্রে বৃহস্পতিবার ও শুক্রবার বন্ধ বলা হয়ে থাকেেছে, আবার কোথাও শুক্রবার বিকেলে খোলা বলা আছে। তাই বৃহস্পতিবার-শুক্রবার যাওয়ার পরিকল্পনা থাকলে আগে ফোনে বা স্থানীয়ভাবে মিলিয়ে নিন। ভেতরে ছবি তোলার নিয়ম গেটে জিজ্ঞেস করে নেবেন।
 
 ![বরেন্দ্র গবেষণা জাদুঘর, রাজশাহী](https://commons.wikimedia.org/wiki/Special:FilePath/Varendra%20Research%20Museum%2C%20Rajshahi%2003.jpg)
-*ছবি: Nahid.rajbd (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Varendra%20Research%20Museum%2C%20Rajshahi%2003.jpg)*
+*ছবি: Nahid.rajbd (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Varendra_Research_Museum,_Rajshahi_03.jpg)*
 
 ### ৪. পদ্মার পাড় ও টি-বাঁধ
 
@@ -129,7 +129,7 @@ draft: false
 **ব্যবহারিক টিপস:** ভেতরে সাধারণ দর্শনার্থীর প্রবেশ এখন খোলা আছে কিনা, তা নিশ্চিতভাবে জানা যায়নি — বেশিরভাগ দর্শনার্থী বাইরে থেকেই দেখেন। গেটে নিয়ম জিজ্ঞেস করে নিন, অনুমতি ছাড়া ভেতরে ঢুকবেন না।
 
 ![পদ্মার পাড়ে বড়কুঠি, রাজশাহী](https://commons.wikimedia.org/wiki/Special:FilePath/Dutch%20settlement%20in%20Rajshahi%202.jpg)
-*ছবি: Nur Asad (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dutch%20settlement%20in%20Rajshahi%202.jpg)*
+*ছবি: Nur Asad (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dutch_settlement_in_Rajshahi_2.jpg)*
 
 ### ৬. রাজশাহী বিশ্ববিদ্যালয়
 
@@ -142,7 +142,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি চলমান শিক্ষাপ্রতিষ্ঠান — ক্লাস ও হলের পরিবেশে বিঘ্ন ঘটাবেন না, ক্যাম্পাসের নিয়ম মেনে চলুন। বিশেষ দিনে প্রবেশে বিধিনিষেধ থাকতে পারে।
 
 ![রাজশাহী বিশ্ববিদ্যালয় ক্যাম্পাস](https://commons.wikimedia.org/wiki/Special:FilePath/Rajshahi%20University%20Campus%20%2C%20Bangladesh%202.jpg)
-*ছবি: Tanvir Rahat (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rajshahi%20University%20Campus%20%2C%20Bangladesh%202.jpg)*
+*ছবি: Tanvir Rahat (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rajshahi_University_Campus_,_Bangladesh_2.jpg)*
 
 ### ৭. শহীদ এ.এইচ.এম কামারুজ্জামান কেন্দ্রীয় উদ্যান ও চিড়িয়াখানা
 
@@ -155,7 +155,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ টিকিট জনপ্রতি প্রায় ৳২৫, রাইডের টিকিট আলাদা — গেটের নোটিশ দেখে নিন। শহরের জিরো পয়েন্ট থেকে রিকশা বা অটোতে ১০–১৫ মিনিট লাগে, ভাড়া আগেই ঠিক করে নিন।
 
 ![কেন্দ্রীয় উদ্যানের লেক ও নৌকা, রাজশাহী](https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20and%20boat%20at%20Shaheed%20A.H.M%20Qamaruzzaman%20Central%20Park%2C%20Rajshahi.jpg)
-*ছবি: Kazi Faysal (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lake%20and%20boat%20at%20Shaheed%20A.H.M%20Qamaruzzaman%20Central%20Park%2C%20Rajshahi.jpg)*
+*ছবি: Kazi Faysal (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lake_and_boat_at_Shaheed_A.H.M_Qamaruzzaman_Central_Park,_Rajshahi.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

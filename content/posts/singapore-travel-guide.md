@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে সিঙ্গাপুর ভ্রমণ: এজেন্টের মাধ্যমে ভিসা, ঢাকা থেকে সিঙ্গাপুর, মেরিনা বে, মারলায়ন, গার্ডেন্স বাই দ্য বে, সেন্টোসা, বোটানিক গার্ডেন ও জুয়েল চাঙ্গি — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Museo_ArtScience_y_hotel_Marina_Bay_Sands,_Marina_Bay,_Singapur,_2023-08-17,_DD_61-63_HDR.jpg?width=900"
-cover_credit: "মেরিনা বে স্যান্ডস ও আর্টসায়েন্স মিউজিয়াম, সিঙ্গাপুর — ছবি: Diego Delso, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মেরিনা বে স্যান্ডস ও আর্টসায়েন্স মিউজিয়াম, সিঙ্গাপুর — ছবি: Diego Delso, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Museo_ArtScience_y_hotel_Marina_Bay_Sands,_Marina_Bay,_Singapur,_2023-08-17,_DD_61-63_HDR.jpg)"
 popular: true
 draft: false
 ---

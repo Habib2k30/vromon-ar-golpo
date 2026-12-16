@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে সংযুক্ত আরব আমিরাতের দুবাই ভ্রমণ: আগাম পর্যটন ভিসা, ঢাকা থেকে যাতায়াত, বুর্জ খলিফা, পাম জুমেইরাহ, মেরিনা, পুরোনো দুবাই, মরুভূমি সাফারি ও আবুধাবি — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Burj_Khalifa_Dubai,_UAE_at_Sunset_001_by_Eric_Chamchoum.jpg?width=900"
-cover_credit: "দুবাইয়ের বুর্জ খলিফা, সংযুক্ত আরব আমিরাত — ছবি: ECWiki1, Wikimedia Commons (CC BY 4.0)"
+cover_credit: "দুবাইয়ের বুর্জ খলিফা, সংযুক্ত আরব আমিরাত — ছবি: ECWiki1, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Dubai,_UAE_at_Sunset_001_by_Eric_Chamchoum.jpg)"
 popular: true
 draft: false
 ---

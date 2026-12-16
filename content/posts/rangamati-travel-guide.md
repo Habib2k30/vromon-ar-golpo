@@ -1,11 +1,11 @@
 ---
-title: "রাঙ্গামাটি ভ্রমণ গাইড: কাপ্তাই লেক, ঝুলন্ত সেতু, যাতায়াত ও খরচসহ পূর্ণাঙ্গ গাইড"
+title: "রাঙ্গামাটি ভ্রমণ গাইড: কাপ্তাই লেক, ঝুলন্ত সেতু — যাতায়াত ও খরচ"
 category: "জেলা গাইড"
 district: "রাঙ্গামাটি"
 date: 2026-12-16
 description: "রাঙ্গামাটি ভ্রমণ গাইড: কাপ্তাই লেক, ঝুলন্ত সেতু, রাজবন বিহার, শুভলং ঝরনা, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hanging_bridge_in_Rangamati%2C_Chittagong.jpg?width=900"
-cover_credit: "রাঙ্গামাটির ঝুলন্ত সেতু — ছবি: Md. Ismail, Wikimedia Commons (CC BY 2.0)"
+cover_credit: "রাঙ্গামাটির ঝুলন্ত সেতু — ছবি: Md. Ismail, Wikimedia Commons (CC BY 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hanging_bridge_in_Rangamati,_Chittagong.jpg)"
 popular: true
 draft: false
 ---

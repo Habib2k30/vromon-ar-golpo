@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:01
 description: "হবিগঞ্জের পার্ক: সাতছড়ি জাতীয় উদ্যান, রেমা-কালেঙ্গা অভয়ারণ্য, ফ্রিডম ওয়ার্ল্ড ও গ্রিনল্যান্ড পার্ক — কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Satchari_National_Park,_Habiganj,_Sylhet.jpg?width=900"
-cover_credit: "সাতছড়ি জাতীয় উদ্যান, হবিগঞ্জ — ছবি: Abdul Momin, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "সাতছড়ি জাতীয় উদ্যান, হবিগঞ্জ — ছবি: Abdul Momin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Satchari_National_Park,_Habiganj,_Sylhet.jpg)"
 popular: false
 draft: false
 ---

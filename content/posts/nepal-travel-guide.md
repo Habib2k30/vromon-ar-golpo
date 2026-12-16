@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে নেপাল ভ্রমণ: অন-অ্যারাইভাল ভিসা, ঢাকা থেকে কাঠমান্ডু, কাঠমান্ডু, ভক্তপুর, নাগরকোট, পোখারা, চিতওয়ান ও লুম্বিনী — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Boudhanath_Panorama_2016.jpg?width=900"
-cover_credit: "কাঠমান্ডুর বৌদ্ধনাথ স্তূপ, নেপাল — ছবি: Bijay Chaurasia, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "কাঠমান্ডুর বৌদ্ধনাথ স্তূপ, নেপাল — ছবি: Bijay Chaurasia, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boudhanath_Panorama_2016.jpg)"
 popular: true
 draft: false
 ---

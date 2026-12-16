@@ -5,7 +5,7 @@ district: "মানিকগঞ্জ"
 date: 2026-12-03
 description: "আরিচা ঘাট মানিকগঞ্জ: যমুনা নদী ও ফেরিঘাট, ঢাকা থেকে যাওয়ার উপায়, নৌকা ভ্রমণ, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Aricha_Ghat_Manikganj_Bangladesh.JPG?width=900"
-cover_credit: "মানিকগঞ্জের আরিচা ঘাটে ফেরি ও যমুনা নদী — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0)"
+cover_credit: "মানিকগঞ্জের আরিচা ঘাটে ফেরি ও যমুনা নদী — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Aricha_Ghat_Manikganj_Bangladesh.JPG)"
 popular: false
 draft: false
 ---

@@ -5,7 +5,7 @@ district: "চাঁপাইনবাবগঞ্জ"
 date: 2026-11-24
 description: "চাঁপাইনবাবগঞ্জ ঘুরে দেখা: ছোট সোনা মসজিদ, দারসবাড়ি, তাহখানা, কানসাট আম বাজার, যাতায়াত, খরচ ও হোটেল।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Darasbari%20Mosque.jpg"
-cover_credit: "দারসবাড়ি মসজিদের ধ্বংসাবশেষ — ছবি: Sumon Reja (Wikimedia Commons)"
+cover_credit: "দারসবাড়ি মসজিদের ধ্বংসাবশেষ — ছবি: Sumon Reja (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Darasbari_Mosque.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** মূল ঐতিহাসিক জায়গাগুলো শহর থেকে প্রায় ৩৫–৩৭ কিমি দূরে শিবগঞ্জের সোনামসজিদ এলাকায় — সেদিন সকাল সকাল রওনা দিন; বনলতা এক্সপ্রেস ট্রেন শুক্রবার বন্ধ থাকে
 
 ![শিবগঞ্জের ছোট সোনা মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Choto%20Sona%20Masjid.jpg)
-*ছবি: Photographer joy (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Choto%20Sona%20Masjid.jpg)*
+*ছবি: Photographer joy (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Choto_Sona_Masjid.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -87,7 +87,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** শীতকালের সকাল। **কতক্ষণ:** ৩০–৪৫ মিনিট। **টিপস:** মাটি অসমতল, রোদে ছায়া কম — টুপি, পানি আর আরামদায়ক জুতা নিন। ভাঙা দেয়ালে উঠবেন না, কোনো ফলক/ইট সরাবেন না।
 
 ![দারসবাড়ি মসজিদের ধ্বংসাবশেষ](https://commons.wikimedia.org/wiki/Special:FilePath/Darasbari%20Mosque.jpg)
-*ছবি: Sumon Reja (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Darasbari%20Mosque.jpg)*
+*ছবি: Sumon Reja (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Darasbari_Mosque.jpg)*
 
 ### ৩. খনিয়া দিঘি মসজিদ (রাজবিবি মসজিদ / চামচিকা মসজিদ)
 
@@ -98,7 +98,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** শীতকালের সকাল বা বিকেল। **কতক্ষণ:** ৩০ মিনিট। **টিপস:** নামাজ চললে ভেতরে ঢুকবেন না; দিঘির পাড়ে সাবধানে হাঁটুন, পানিতে নামবেন না।
 
 ![খনিয়া দিঘির পাড়ে খনিয়া দিঘি মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Khania%20Dighi%20Mosque%2004.jpg)
-*ছবি: Nahid.rajbd (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Khania%20Dighi%20Mosque%2004.jpg)*
+*ছবি: Nahid.rajbd (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Khania_Dighi_Mosque_04.jpg)*
 
 ### ৪. তাহখানা কমপ্লেক্স
 
@@ -133,7 +133,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** বিকেল থেকে সন্ধ্যা; শীতকালে সবচেয়ে আরামদায়ক। **কতক্ষণ:** ১ ঘণ্টা। **টিপস:** নদীতে নামবেন না, বর্ষায় পাড় পিচ্ছিল হতে পারে — বাচ্চাদের দিকে খেয়াল রাখুন।
 
 ![চাঁপাইনবাবগঞ্জে মহানন্দা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda%20River.jpg)
-*ছবি: Aual97 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda%20River.jpg)*
+*ছবি: Aual97 (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda_River.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

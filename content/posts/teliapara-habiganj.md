@@ -5,7 +5,7 @@ district: "হবিগঞ্জ"
 date: 2026-12-16
 description: "তেলিয়াপাড়া চা বাগান হবিগঞ্জ: ১৯৭১ সালের ৪ এপ্রিলের ঐতিহাসিক বৈঠক, ম্যানেজার বাংলো, বুলেট-আকৃতির স্মৃতিসৌধ, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/2026-04-04_Mirza_Fakhrul_Islam_Alamgir,_Minister_of_Local_Government,_Rural_Development_and_Cooperatives,_lays_wreaths_at_Teliapara_Memorial,_Madhabpur,_Habiganj,_on_Teliapara_Day.jpg?width=900"
-cover_credit: "তেলিয়াপাড়া দিবসে তেলিয়াপাড়া স্মৃতিসৌধে পুষ্পস্তবক অর্পণ, মাধবপুর, হবিগঞ্জ — ছবি: Press Information Department, Wikimedia Commons (পাবলিক ডোমেইন)"
+cover_credit: "তেলিয়াপাড়া দিবসে তেলিয়াপাড়া স্মৃতিসৌধে পুষ্পস্তবক অর্পণ, মাধবপুর, হবিগঞ্জ — ছবি: Press Information Department, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:2026-04-04_Mirza_Fakhrul_Islam_Alamgir,_Minister_of_Local_Government,_Rural_Development_and_Cooperatives,_lays_wreaths_at_Teliapara_Memorial,_Madhabpur,_Habiganj,_on_Teliapara_Day.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,১০০–১,৯০০ (যাতায়াত ও খাবারসহ; বিস্তারিত নিচে)
 
 ![তেলিয়াপাড়া দিবসে তেলিয়াপাড়া স্মৃতিসৌধে পুষ্পস্তবক অর্পণ, মাধবপুর, হবিগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/2026-04-04_Mirza_Fakhrul_Islam_Alamgir,_Minister_of_Local_Government,_Rural_Development_and_Cooperatives,_lays_wreaths_at_Teliapara_Memorial,_Madhabpur,_Habiganj,_on_Teliapara_Day.jpg?width=900)
-*ছবি: Press Information Department, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:2026-04-04_Mirza_Fakhrul_Islam_Alamgir,_Minister_of_Local_Government,_Rural_Development_and_Cooperatives,_lays_wreaths_at_Teliapara_Memorial,_Madhabpur,_Habiganj,_on_Teliapara_Day.jpg)*
+*ছবি: Press Information Department, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:2026-04-04_Mirza_Fakhrul_Islam_Alamgir,_Minister_of_Local_Government,_Rural_Development_and_Cooperatives,_lays_wreaths_at_Teliapara_Memorial,_Madhabpur,_Habiganj,_on_Teliapara_Day.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

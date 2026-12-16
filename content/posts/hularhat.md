@@ -5,7 +5,7 @@ district: "পিরোজপুর"
 date: 2026-12-16
 description: "হুলারহাট পিরোজপুর: শত বছরের লঞ্চ টার্মিনাল, কালীগঙ্গা নদীর ঘাট, ঢাকা থেকে লঞ্চ ও বাসে যাওয়ার উপায়, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sadarghat_river_port_Bangladesh.jpg?width=900"
-cover_credit: "ঢাকার সদরঘাট লঞ্চ টার্মিনাল — এখান থেকেই হুলারহাটের লঞ্চ ছাড়ে (হুলারহাটের নিজস্ব ছবি নয়) — ছবি: Shafiul Islam Shaikot, Wikimedia Commons (CC BY 4.0)"
+cover_credit: "ঢাকার সদরঘাট লঞ্চ টার্মিনাল — এখান থেকেই হুলারহাটের লঞ্চ ছাড়ে (হুলারহাটের নিজস্ব ছবি নয়) — ছবি: Shafiul Islam Shaikot, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sadarghat_river_port_Bangladesh.jpg)"
 popular: false
 draft: false
 ---

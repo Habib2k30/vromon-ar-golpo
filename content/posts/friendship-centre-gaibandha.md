@@ -5,7 +5,7 @@ district: "গাইবান্ধা"
 date: 2026-12-16
 description: "কঞ্চিপাড়ার ফ্রেন্ডশিপ সেন্টার: আগা খান পুরস্কারজয়ী স্থাপত্যের ইতিহাস, কিভাবে যাবেন, খরচ ও অনুমতির তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Friendship_Centre_Gaibandha%2C_December_2016_02.jpg?width=900"
-cover_credit: "গাইবান্ধার ফ্রেন্ডশিপ সেন্টারের ইটের স্থাপত্য — ছবি: Afifa Afrin, Wikimedia Commons"
+cover_credit: "গাইবান্ধার ফ্রেন্ডশিপ সেন্টারের ইটের স্থাপত্য — ছবি: Afifa Afrin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Friendship_Centre_Gaibandha,_December_2016_02.jpg)"
 popular: false
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **খেয়াল রাখুন:** এটি চলমান এনজিও কার্যালয় ও প্রশিক্ষণ কেন্দ্র, সাধারণ পর্যটনকেন্দ্র নয় — ভেতরে ঢুকতে আগে থেকে অনুমতি লাগতে পারে
 
 ![গাইবান্ধার ফ্রেন্ডশিপ সেন্টারের ইটের স্থাপত্য](https://commons.wikimedia.org/wiki/Special:FilePath/Friendship_Centre_Gaibandha%2C_December_2016_02.jpg?width=900)
-*ছবি: Afifa Afrin, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Friendship_Centre_Gaibandha%2C_December_2016_02.jpg)*
+*ছবি: Afifa Afrin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Friendship_Centre_Gaibandha,_December_2016_02.jpg)*
 
 ## গাইবান্ধা শহর থেকে যাওয়ার উপায়
 

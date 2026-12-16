@@ -1,9 +1,11 @@
 ---
-title: "মাগুরার সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৫টি)"
+title: "মাগুরার হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৫টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "মাগুরা"
 date: 2026-12-16
 description: "মাগুরা জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — গ্রিন প্যালেস গেস্ট হাউস, ছায়াবীথি, হোটেল ঈগলসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gorai_Bridge_34.jpg?width=900"
+cover_credit: "গড়াই সেতু, কামারখালী, মাগুরা — ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gorai_Bridge_34.jpg)"
 draft: false
 ---
 

@@ -5,7 +5,7 @@ district: "চট্টগ্রাম"
 date: 2026-12-16
 description: "পতেঙ্গা সমুদ্র সৈকত চট্টগ্রাম: কর্ণফুলীর মোহনা, সূর্যাস্ত, জাহাজ, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Patenga_sea_beach_(29).jpg?width=900"
-cover_credit: "চট্টগ্রামের পতেঙ্গা সমুদ্র সৈকত — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "চট্টগ্রামের পতেঙ্গা সমুদ্র সৈকত — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Patenga_sea_beach_(29).jpg)"
 popular: true
 draft: false
 ---

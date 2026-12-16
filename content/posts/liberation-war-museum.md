@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-06
 description: "মুক্তিযুদ্ধ জাদুঘর আগারগাঁও ঢাকা: ইতিহাস, গ্যালারি, কিভাবে যাবেন, টিকিটের দাম, বন্ধের দিন, খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Liberation_War_Museum_photo_2.jpg?width=900"
-cover_credit: "মুক্তিযুদ্ধ জাদুঘরের ভেতরের প্রদর্শনী, ঢাকা — ছবি: Faizmomen, Wikimedia Commons (CC BY-SA)"
+cover_credit: "মুক্তিযুদ্ধ জাদুঘরের ভেতরের প্রদর্শনী, ঢাকা — ছবি: Faizmomen, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Liberation_War_Museum_photo_2.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২৫০–৫৫০ (ঢাকার ভেতর থেকে যাতায়াত, টিকিট ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![মুক্তিযুদ্ধ জাদুঘরের প্রদর্শনী, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Liberation_War_Museum_photo_2.jpg?width=900)
-*ছবি: Faizmomen, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Liberation_War_Museum_photo_2.jpg)*
+*ছবি: Faizmomen, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Liberation_War_Museum_photo_2.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -68,7 +68,7 @@ draft: false
 **ব্যবহারিক টিপস:** এখানকার অনেক ছবি ও তথ্য ভারী ও বেদনাদায়ক — শিশুদের সঙ্গে থাকলে আগে থেকে মানসিকভাবে প্রস্তুত রাখুন।
 
 ![মুক্তিযুদ্ধ জাদুঘরের নিদর্শন, আগারগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/Artifact_in_liberation_war_museum,_Agargaon_61.jpg?width=900)
-*ছবি: Wasiul Bahar, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Artifact_in_liberation_war_museum,_Agargaon_61.jpg)*
+*ছবি: Wasiul Bahar, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Artifact_in_liberation_war_museum,_Agargaon_61.jpg)*
 
 ### ৩. গ্যালারি ৩: আমাদের যুদ্ধ, আমাদের বন্ধুরা
 

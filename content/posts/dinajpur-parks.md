@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:32
 description: "দিনাজপুর জেলার পার্ক ও উদ্যান: রামসাগর জাতীয় উদ্যান, স্বপ্নপুরী বিনোদন উদ্যান, সিংড়া জাতীয় উদ্যান — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Fishing_in_Ramsagor.jpg?width=900"
-cover_credit: "রামসাগর দিঘি, দিনাজপুর — ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
+cover_credit: "রামসাগর দিঘি, দিনাজপুর — ছবি: Jubair1985, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Fishing_in_Ramsagor.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৪৫০–১৭০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![রামসাগর দিঘি, দিনাজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Fishing_in_Ramsagor.jpg?width=900)
-*ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Fishing_in_Ramsagor.jpg)*
+*ছবি: Jubair1985, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Fishing_in_Ramsagor.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -50,7 +50,7 @@ draft: false
 **ব্যবহারিক টিপস:** দিঘির পানিতে নামার আগে স্থানীয় নিয়ম জেনে নিন; ময়লা ফেলবেন না।
 
 ![রামসাগর দিঘি, দিনাজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Fishing_in_Ramsagor.jpg?width=900)
-*ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Fishing_in_Ramsagor.jpg)*
+*ছবি: Jubair1985, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Fishing_in_Ramsagor.jpg)*
 
 ### ২. স্বপ্নপুরী বিনোদন উদ্যান
 
@@ -63,7 +63,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ও রাইডের ফি আগে জেনে নিন; দূরত্ব বেশি বলে সকালে রওনা দিন।
 
 ![কান্তজিউ মন্দির, দিনাজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Kantanagar_Temple_%286%29.jpg?width=900)
-*ছবি: Nasir Khan Saikat, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kantanagar_Temple_%286%29.jpg)*
+*ছবি: Nasir Khan Saikat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kantanagar_Temple_(6).jpg)*
 
 ### ৩. সিংড়া জাতীয় উদ্যান
 
@@ -76,7 +76,7 @@ draft: false
 **ব্যবহারিক টিপস:** বনের গভীরে একা যাবেন না; বন বিভাগের নির্দেশনা মেনে চলুন।
 
 ![নয়াবাদ মসজিদ, দিনাজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Nayabad_Mosque_Font_views.jpg?width=900)
-*ছবি: Jahangir Alam Onuchcha, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nayabad_Mosque_Font_views.jpg)*
+*ছবি: Jahangir Alam Onuchcha, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nayabad_Mosque_Font_views.jpg)*
 
 ### ৪. নবাবগঞ্জ জাতীয় উদ্যান ও আশুরার বিল
 

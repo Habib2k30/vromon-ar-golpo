@@ -5,7 +5,7 @@ district: "কিশোরগঞ্জ"
 date: 2026-12-06
 description: "নিকলী হাওর কিশোরগঞ্জ: বর্ষায় নৌকা ভ্রমণ, ছাতিরচর, ঢাকা থেকে যাওয়ার উপায়, নৌকার আনুমানিক খরচ ও নিরাপত্তা টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nikli_Haor_Ayon_1.jpg?width=900"
-cover_credit: "নিকলী হাওরের বিকেলের দৃশ্য — ছবি: Nafis Fuad Ayon, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "নিকলী হাওরের বিকেলের দৃশ্য — ছবি: Nafis Fuad Ayon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nikli_Haor_Ayon_1.jpg)"
 popular: true
 draft: false
 ---

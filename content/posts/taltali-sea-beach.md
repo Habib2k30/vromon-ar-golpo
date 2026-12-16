@@ -5,7 +5,7 @@ district: "বরগুনা"
 date: 2026-12-16
 description: "শুভ সন্ধ্যা সমুদ্র সৈকত, তালতলী বরগুনা: ঢাকা থেকে যাওয়ার উপায়, ঝাউবন ও সূর্যাস্ত, ভাঙনের বর্তমান অবস্থা, থাকা, খাবার ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dusk_beach_silhouettes_in_Taltali_coastal_estuary_Barguna_20261211_173640.jpg?width=900"
-cover_credit: "তালতলী সৈকত, বরগুনা — ছবি: TanvirSdq, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "তালতলী সৈকত, বরগুনা — ছবি: TanvirSdq, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dusk_beach_silhouettes_in_Taltali_coastal_estuary_Barguna_20261211_173640.jpg)"
 popular: true
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,৮২০–৫,০০০ (নিচে হিসাব দেওয়া আছে)
 
 ![নিদ্রার চর, তালতলী](https://commons.wikimedia.org/wiki/Special:FilePath/নিদ্রার_চর_২.webp?width=900)
-*কাছের নিদ্রার চর, তালতলী (শুভ সন্ধ্যা সৈকতের ছবি নয়) — ছবি: রিফাত আর, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:নিদ্রার_চর_২.webp)*
+*কাছের নিদ্রার চর, তালতলী (শুভ সন্ধ্যা সৈকতের ছবি নয়) — ছবি: রিফাত আর, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A8%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B0_%E0%A6%9A%E0%A6%B0_%E0%A7%A8.webp)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

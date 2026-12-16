@@ -94,7 +94,8 @@ const districtUrl = name => `districts/${slugMap[name]}`;
 // গাইডের তালিকা js/guides-data.js-এ আছে
 
 // --- Division cards ---
-document.getElementById("divisionGrid").innerHTML = divisions.map(d => `
+const divisionGridEl = document.getElementById("divisionGrid");
+if (divisionGridEl) divisionGridEl.innerHTML = divisions.map(d => `
   <a class="division-card" style="background:${d.color}" href="divisions/${d.slug}">
     ${d.img ? `<img class="division-photo" src="${d.img}" alt="${d.name} বিভাগ" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
     <span class="emoji">${d.emoji}</span>
@@ -104,8 +105,34 @@ document.getElementById("divisionGrid").innerHTML = divisions.map(d => `
   </a>`).join("");
 
 // --- Guide cards (guideCardHTML: js/guides-data.js) ---
-document.getElementById("popularGrid").innerHTML = shuffleGuides(popularGuides).map(guideCardHTML).join("");
-document.getElementById("latestGrid").innerHTML = latestGuides.map(guideCardHTML).join("");
+// নিচের গ্রিডগুলো viewport-এর কাছে এলে (বা idle সময়ে) render —
+// প্রথম paint-এর কাজ কমে; search index/map এখানে লোড হয় না
+// (search.js focus-এই index আনে, map আলাদা পেজে)।
+(function () {
+  const renderGuides = () => {
+    const pop = document.getElementById("popularGrid");
+    const lat = document.getElementById("latestGrid");
+    if (pop && !pop.children.length && typeof popularGuides !== "undefined")
+      pop.innerHTML = shuffleGuides(popularGuides).map(guideCardHTML).join("");
+    if (lat && !lat.children.length && typeof latestGuides !== "undefined")
+      lat.innerHTML = latestGuides.map(guideCardHTML).join("");
+    // দেরিতে render হওয়া কার্ড reveal-এর অপেক্ষায় আটকে থাকবে না
+    [pop, lat].forEach(g => { if (g) [...g.children].forEach(c => c.classList.add("reveal", "in")); });
+  };
+  const anchor = document.getElementById("popularGrid") || document.getElementById("latestGrid");
+  if (!anchor) return;
+  let done = false;
+  const once = () => { if (!done) { done = true; renderGuides(); } };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { io.disconnect(); once(); }
+    }, { rootMargin: "600px 0px" });
+    io.observe(anchor);
+  }
+  // স্ক্রল না করলেও idle সময়ে DOM-এ থাকবে (find/SEO/anchor-এর জন্য)
+  if (window.requestIdleCallback) requestIdleCallback(once, { timeout: 2500 });
+  else setTimeout(once, 1500);
+})();
 
 // জেলা গ্রিড হোমপেজে নেই (ব্যবহারকারীর নির্দেশ); বিভাগ কার্ড -> divisions/<slug>
 
@@ -130,7 +157,12 @@ document.getElementById("latestGrid").innerHTML = latestGuides.map(guideCardHTML
     const show=(i,layer)=>{layer.src=photos[i][0];layer.alt=photos[i][1].split(" — ")[0];};
     show(cur,layers[0]); layers[0].classList.add("on");
     if(credit) credit.textContent=photos[cur][1].split(" — ")[0];
+    let heroVisible = true;
+    if("IntersectionObserver" in window && layers[0].parentElement){
+      new IntersectionObserver(es=>{ heroVisible = es[0].isIntersecting; }).observe(layers[0].parentElement);
+    }
     if(!reduced && layers[1]) setInterval(()=>{
+      if(!heroVisible || document.hidden) return; // অফস্ক্রিনে ছবি লোড নয়
       let next; do{next=Math.floor(Math.random()*photos.length);}while(next===cur);
       cur=next; const back=layers[1-front];
       back.onload=()=>{back.classList.add("on");layers[front].classList.remove("on");front=1-front;

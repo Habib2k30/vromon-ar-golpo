@@ -5,7 +5,7 @@ district: "লক্ষ্মীপুর"
 date: 2026-12-15
 description: "দালাল বাজার জমিদার বাড়ি লক্ষ্মীপুর: আঠারো শতকের জমিদারবাড়ি, নামের পেছনের গল্প, রাজগেট ও প্রাসাদের ধ্বংসাবশেষ, কিভাবে যাবেন ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dalal%20Bazar%20Jomidar%20Bari%2002.jpg?width=900"
-cover_credit: "দালাল বাজার জমিদার বাড়ির ধ্বংসাবশেষ, লক্ষ্মীপুর — ছবি: Redmin, Wikimedia Commons (CC BY 4.0)"
+cover_credit: "দালাল বাজার জমিদার বাড়ির ধ্বংসাবশেষ, লক্ষ্মীপুর — ছবি: Redmin, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dalal_Bazar_Jomidar_Bari_02.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** লক্ষ্মীপুর শহর থেকে গেলে জনপ্রতি প্রায় ৳২০০–৫০০ (যাতায়াত ও হালকা খাবারসহ)
 
 ![দালাল বাজার জমিদার বাড়ির ধ্বংসাবশেষ](https://commons.wikimedia.org/wiki/Special:FilePath/Dalal%20Bazar%20Jomidar%20Bari%2002.jpg?width=900)
-*ছবি: Redmin, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dalal%20Bazar%20Jomidar%20Bari%2002.jpg)*
+*ছবি: Redmin, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dalal_Bazar_Jomidar_Bari_02.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

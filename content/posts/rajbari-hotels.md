@@ -1,9 +1,11 @@
 ---
-title: "রাজবাড়ীর সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৫টি)"
+title: "রাজবাড়ীর হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৫টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "রাজবাড়ী"
 date: 2026-12-16
 description: "রাজবাড়ী জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — পদ্মা রিভারভিউ হোটেল অ্যান্ড রিসোর্ট, হোটেল গোল্ডেন, হোটেল নাজমাসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Goalundo_-1_(1).jpg?width=900"
+cover_credit: "রাজবাড়ীর গোয়ালন্দ ঘাট এলাকা — ছবি: Nashimevan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Goalundo_-1_(1).jpg)"
 draft: false
 ---
 

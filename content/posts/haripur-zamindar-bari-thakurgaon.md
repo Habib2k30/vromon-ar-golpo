@@ -4,8 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "ঠাকুরগাঁও"
 date: 2026-12-16
 description: "হরিপুর জমিদার বাড়ি ঠাকুরগাঁও: বড় তরফ ও ছোট তরফ প্রাসাদ, ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: ""
-cover_credit: ""
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Haripur_Rajbari_3.JPG?width=900"
+cover_credit: "হরিপুর রাজবাড়ি, হরিপুর, ঠাকুরগাঁও — ছবি: Anup Sadi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Haripur_Rajbari_3.JPG)"
 popular: false
 draft: false
 ---

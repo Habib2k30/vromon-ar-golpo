@@ -5,7 +5,7 @@ district: "নারায়ণগঞ্জ"
 date: 2026-12-08
 description: "সোনারগাঁও ও পানাম নগর নারায়ণগঞ্জ: বাংলার পুরোনো রাজধানীর ইতিহাস, বণিক বাড়ির রাস্তা, ঢাকা থেকে কিভাবে যাবেন, প্রবেশ ফি ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Panam_Nagar_street,_Bangladesh.jpg?width=900"
-cover_credit: "পানাম নগরের বণিক বাড়ির সারি, সোনারগাঁও — ছবি: Tanvir Rahat, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "পানাম নগরের বণিক বাড়ির সারি, সোনারগাঁও — ছবি: Tanvir Rahat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Panam_Nagar_street,_Bangladesh.jpg)"
 popular: true
 draft: false
 ---
@@ -58,7 +58,7 @@ draft: false
 **ব্যবহারিক টিপস:** বাড়িগুলো পুরোনো ও ভঙ্গুর — অনুমতি ছাড়া ভেতরে ঢুকবেন না, দেয়ালে হেলান দেবেন না, ইট-পাথরে নাম লিখবেন না।
 
 ![পানাম নগরের কারুকাজ করা বারান্দা](https://commons.wikimedia.org/wiki/Special:FilePath/Elegance_of_Panam_City.jpg?width=900)
-*ছবি: Kmmontasir, Wikimedia Commons (CC লাইসেন্স) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Elegance_of_Panam_City.jpg)*
+*ছবি: Kmmontasir, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Elegance_of_Panam_City.jpg)*
 
 ### ২. পুরোনো সোনারগাঁওয়ের গল্প
 
@@ -85,7 +85,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি চালু মসজিদ হতে পারে — শালীন পোশাক পরে যান, জুতা খুলে ঢুকুন, নামাজের সময় বিরক্ত করবেন না।
 
 ![গোয়ালদী মসজিদ, সোনারগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/Goaldi_mosque,_Sonargaon,_Narayanganj.jpg?width=900)
-*ছবি: Ferdous, Wikimedia Commons (CC লাইসেন্স) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Goaldi_mosque,_Sonargaon,_Narayanganj.jpg)*
+*ছবি: Ferdous, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Goaldi_mosque,_Sonargaon,_Narayanganj.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

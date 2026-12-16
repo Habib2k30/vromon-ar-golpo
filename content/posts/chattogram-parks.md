@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:04
 description: "চট্টগ্রামের পার্ক: ফয়'স লেক, বাটারফ্লাই পার্ক, ডিসি পার্ক, জাম্বুরি পার্ক, চিড়িয়াখানা — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Foy's_Lake_(11).JPG?width=900"
-cover_credit: "চট্টগ্রামের ফয়'স লেক — ছবি: Azim Al Jabber, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "চট্টগ্রামের ফয়'স লেক — ছবি: Azim Al Jabber, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Foy%27s_Lake_(11).JPG)"
 popular: false
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **আনুমানিক খরচ:** শহরের খোলা পার্কে প্রায় বিনা খরচে, থিম পার্কে জনপ্রতি প্রায় ৳৫০০–১,৫০০ (আনুমানিক, যাচাই করে নিন)
 
 ![ফয়'স লেক, চট্টগ্রাম](https://commons.wikimedia.org/wiki/Special:FilePath/Foy's_Lake_(11).JPG?width=900)
-*ছবি: Azim Al Jabber, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Foy's_Lake_(11).JPG)*
+*ছবি: Azim Al Jabber, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Foy%27s_Lake_(11).JPG)*
 
 ## পার্কগুলো একে একে
 
@@ -47,7 +47,7 @@ draft: false
 **ব্যবহারিক টিপস:** পতেঙ্গা সৈকতের সঙ্গে একই দিনে ঘোরা যায়; প্রজাপতি ধরবেন না, ফুলের বাগানে হাঁটার পথেই থাকুন।
 
 ![বাটারফ্লাই পার্ক বাংলাদেশ, পতেঙ্গা](https://commons.wikimedia.org/wiki/Special:FilePath/Inside_view_of_Butterfly_Park_Bangladesh_06.jpg?width=900)
-*ছবি: Owais Al Qarni, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Inside_view_of_Butterfly_Park_Bangladesh_06.jpg)*
+*ছবি: Owais Al Qarni, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Inside_view_of_Butterfly_Park_Bangladesh_06.jpg)*
 
 ### 3. ডিসি পার্ক, ফৌজদারহাট (সীতাকুণ্ড)
 
@@ -100,7 +100,7 @@ draft: false
 **ব্যবহারিক টিপস:** সৈকতে নামার আগে জোয়ার-ভাটা ও স্থানীয় সতর্কতা জেনে নিন; সন্ধ্যার আগেই ফেরার ব্যবস্থা রাখুন।
 
 ![বাঁশখালী সমুদ্র সৈকত, চট্টগ্রাম](https://commons.wikimedia.org/wiki/Special:FilePath/Banshkhali_Sea_Beach_01.jpg?width=900)
-*ছবি: Al Riaz Uddin, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Banshkhali_Sea_Beach_01.jpg)*
+*ছবি: Al Riaz Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Banshkhali_Sea_Beach_01.jpg)*
 
 ## কিভাবে যাবেন
 

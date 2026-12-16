@@ -5,7 +5,7 @@ district: "শরীয়তপুর"
 date: 2026-12-14
 description: "ধানুকা মনসা বাড়ি শরীয়তপুর সদর: ময়ূর ভট্টের বাড়ি, কালী-দুর্গা-মনসা মন্দির, নহবতখানা, সংস্কৃত টোল, কিভাবে যাবেন ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Manasha_Temple%2C_Shariatpur_%28back_view%29.jpg?width=900"
-cover_credit: "শরীয়তপুর — ছবি: Shuvajit BD, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "শরীয়তপুর — ছবি: Shuvajit BD, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Manasha_Temple,_Shariatpur_(back_view).jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳৯০০–২,১০০ (বিস্তারিত নিচে)
 
 ![বাংলাদেশের মানচিত্রে শরীয়তপুর জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Shariatpur_District_locator_map.svg?width=800)
-*মানচিত্র: Nafsadh, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Shariatpur_District_locator_map.svg)*
+*মানচিত্র: Nafsadh, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Shariatpur_District_locator_map.svg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -78,7 +78,7 @@ draft: false
 **ব্যবহারিক টিপস:** বাড়িটি এখনো পারিবারিক সম্পত্তি — ভেতরে ঢোকার আগে উপস্থিত কারো অনুমতি নিন, ছবি তোলার আগেও জিজ্ঞেস করুন।
 
 ![কাছাকাছি রুদ্রকর মঠ, শরীয়তপুর সদর](https://commons.wikimedia.org/wiki/Special:FilePath/Rudrakar_Moth_45.jpg?width=900)
-*ছবি: Radman Siddiki, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rudrakar_Moth_45.jpg)*
+*ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rudrakar_Moth_45.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

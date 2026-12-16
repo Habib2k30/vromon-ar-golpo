@@ -5,7 +5,7 @@ district: "ব্রাহ্মণবাড়িয়া"
 date: 2026-12-15
 description: "আখাউড়া স্থলবন্দর ব্রাহ্মণবাড়িয়া: সীমান্ত বন্দর, রেলজংশন, গঙ্গাসাগর দীঘি, নিয়ম-কানুন, কিভাবে যাবেন ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Akhaura_in_Chattogram_division_(Bangladesh).svg?width=900"
-cover_credit: "মানচিত্রে আখাউড়া উপজেলার অবস্থান — ছবি: Wikimedia Commons"
+cover_credit: "মানচিত্রে আখাউড়া উপজেলার অবস্থান — ছবি: C1MM, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Akhaura_in_Chattogram_division_(Bangladesh).svg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳৮০০–১,৯০০
 
 ![মানচিত্রে আখাউড়া উপজেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/Akhaura_in_Chattogram_division_(Bangladesh).svg?width=900)
-*মানচিত্রে আখাউড়া উপজেলার অবস্থান — ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Akhaura_in_Chattogram_division_(Bangladesh).svg)*
+*মানচিত্রে আখাউড়া উপজেলার অবস্থান — ছবি: C1MM, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Akhaura_in_Chattogram_division_(Bangladesh).svg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

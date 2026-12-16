@@ -5,7 +5,7 @@ district: "বাগেরহাট"
 date: 2026-12-16
 description: "ষাট গম্বুজ মসজিদ বাগেরহাট: খান জাহান আলীর ইতিহাস, ৮১ গম্বুজ ও ৬০ স্তম্ভ, ইউনেস্কো বিশ্ব ঐতিহ্য, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sixty_Dome_Mosque_(10).jpg?width=900"
-cover_credit: "বাগেরহাটের ষাট গম্বুজ মসজিদ — ছবি: Maun Sarwar, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "বাগেরহাটের ষাট গম্বুজ মসজিদ — ছবি: Maun Sarwar, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sixty_Dome_Mosque_(10).jpg)"
 popular: true
 draft: false
 ---

@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T20:02
 description: "মাদারীপুরের পার্ক: শকুনি লেক ও ইকো পার্ক, শিশু পার্ক, পর্বত বাগান পিকনিক স্পট ও চরমুগুরিয়ার বানর — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shokuni_Lake_01.jpg?width=900"
-cover_credit: "শকুনি লেক, মাদারীপুর — ছবি: Wikimedia Commons"
+cover_credit: "শকুনি লেক, মাদারীপুর — ছবি: ShazidSharif2001, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shokuni_Lake_01.jpg)"
 popular: false
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **আনুমানিক খরচ:** শহরভিত্তিক ঘুরলে জনপ্রতি প্রায় ৳৩০০–৮০০ (আনুমানিক, যাচাই করে নিন)
 
 ![শকুনি লেক, মাদারীপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Shokuni_Lake_01.jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shokuni_Lake_01.jpg)*
+*ছবি: ShazidSharif2001, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shokuni_Lake_01.jpg)*
 
 ## পার্কগুলো একে একে
 

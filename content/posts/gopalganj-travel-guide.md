@@ -5,7 +5,7 @@ district: "গোপালগঞ্জ"
 date: 2026-11-06
 description: "গোপালগঞ্জ ঘুরে দেখা: টুঙ্গিপাড়া, ওড়াকান্দি, মধুমতী নদী, যাতায়াত, হোটেল ও ২ দিনের খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg"
-cover_credit: "টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ — ছবি: Shek Hasan, Wikimedia Commons"
+cover_credit: "টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ — ছবি: Shek Hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tomb_of_Sheikh_Mujibur_Rahman,_Tungipara.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** জায়গাগুলো জেলার নানা দিকে ছড়ানো — টুঙ্গিপাড়া দক্ষিণে, ওড়াকান্দি উত্তরে; ২ দিনে সব জায়গা একসাথে করা কঠিন। প্রথম দিন সদর ও টুঙ্গিপাড়া, দ্বিতীয় দিন ওড়াকান্দি অথবা কোটালীপাড়া–মুকসুদপুর — যেকোনো একদিক বেছে নিন। সিএনজি/অটোর ভাড়া ওঠার আগেই ঠিক করে নিন
 
 ![বাংলাদেশের মানচিত্রে গোপালগঞ্জ জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gopalganj_District_locator_map.svg)
-*ছবি: Nafsadh, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gopalganj_District_locator_map.svg)*
+*ছবি: Nafsadh, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gopalganj_District_locator_map.svg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -57,7 +57,7 @@ draft: false
 **কী কী আছে দেখার:** লাল সিরামিক ও কালো-সাদা মার্বেলে তৈরি সমাধিসৌধ, যেখানে শেখ মুজিবুর রহমান ও তাঁর বাবা শেখ লুৎফর রহমান ও মা সায়েরা খাতুনের কবর রয়েছে; প্রায় ৬,০০০ বইয়ের পাঠাগার ও জাদুঘর, যেখানে মুক্তিযুদ্ধ ও বিভিন্ন সময়ের ছবি এবং পুরোনো সংবাদপত্র সংরক্ষিত আছে; গবেষণা কেন্দ্র, প্রদর্শনী কেন্দ্র, উন্মুক্ত মঞ্চ ও বকুলতলা চত্বর; পাশেই পৈতৃক বাড়ি এবং ১৮৫৪ সালে প্রতিষ্ঠিত বলে পরিচিত শেখ পরিবারের মসজিদ। প্রবেশে টিকিট লাগে না বলে জানা যায়। খোলার সময় নিয়ে সূত্রভেদে ভিন্নতা আছে — সকাল ৮টা/৯টা থেকে বিকেল ৫টা/৬টা পর্যন্ত বলা হয়ে থাকে; রওনা হওয়ার আগে মিলিয়ে নিন। **সবচেয়ে উপযুক্ত সময়:** সকালের দিকে, ভিড় কম থাকতে; ১৭ মার্চ ও ১৫ আগস্টসহ জাতীয় দিবসগুলোতে এখানে বিশেষ অনুষ্ঠান ও প্রচুর ভিড় হয়। **কতক্ষণ:** প্রায় ২ ঘণ্টা। **টিপস:** এটি একটি সমাধিস্থল — শালীন পোশাক পরুন, শান্তভাবে চলাফেরা করুন এবং ছবি তোলার ক্ষেত্রে কর্তৃপক্ষের নির্দেশনা মেনে চলুন।
 
 ![টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ](https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg)
-*ছবি: Shek Hasan, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg)*
+*ছবি: Shek Hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tomb_of_Sheikh_Mujibur_Rahman,_Tungipara.jpg)*
 
 ### ২. ওড়াকান্দি ঠাকুরবাড়ি (কাশিয়ানী)
 

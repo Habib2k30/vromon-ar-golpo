@@ -5,7 +5,7 @@ district: "বরিশাল"
 date: 2026-12-16
 description: "গুঠিয়া মসজিদ বাইতুল আমান বরিশাল: ইতিহাস, ২০ গম্বুজ ও উঁচু মিনার, লেক ও ঈদগাহ, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Guthia_Mosque_02.jpg?width=900"
-cover_credit: "গুঠিয়া মসজিদ (বাইতুল আমান জামে মসজিদ), বরিশাল — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "গুঠিয়া মসজিদ (বাইতুল আমান জামে মসজিদ), বরিশাল — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Guthia_Mosque_02.jpg)"
 popular: true
 draft: false
 ---
@@ -56,7 +56,7 @@ draft: false
 **ব্যবহারিক টিপস:** চালু মসজিদ — শালীন পোশাক পরে যান, জুতা খুলে ঢুকুন, নামাজের সময় বিরক্ত করবেন না।
 
 ![বাইতুল আমান জামে মসজিদ, গুঠিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Guthia_Mosque_20.jpg?width=900)
-*ছবি: Shahriar Amin Fahim247, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Guthia_Mosque_20.jpg)*
+*ছবি: Shahriar Amin Fahim247, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Guthia_Mosque_20.jpg)*
 
 ### ২. মিনার
 

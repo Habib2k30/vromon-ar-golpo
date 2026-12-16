@@ -4,8 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "পঞ্চগড়"
 date: 2026-12-16
 description: "কাজী অ্যান্ড কাজী টি এস্টেট পঞ্চগড়: সমতলের অর্গানিক চা বাগানের ইতিহাস, কিভাবে যাবেন, অনুমতি, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: ""
-cover_credit: ""
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/This_image_take_from_Bangladesh_bari_of_Kazi_and_Kazi_Tee_State.jpg?width=900"
+cover_credit: "কাজী অ্যান্ড কাজী চা বাগান, পঞ্চগড় — ছবি: Rejuankfg, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:This_image_take_from_Bangladesh_bari_of_Kazi_and_Kazi_Tee_State.jpg)"
 popular: false
 draft: false
 ---

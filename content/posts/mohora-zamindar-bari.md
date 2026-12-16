@@ -5,7 +5,7 @@ district: "টাঙ্গাইল"
 date: 2026-12-03
 description: "মহেরা জমিদার বাড়ি টাঙ্গাইল: চারটি লজ, ইতিহাস, প্রবেশ ফি, ঢাকা থেকে যাওয়ার উপায় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_Of_Ananda_Lodge_At_Mohera_Jamidar_Bari.jpg?width=900"
-cover_credit: "মহেরা জমিদার বাড়ির আনন্দ লজ — ছবি: Anik Sarker, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মহেরা জমিদার বাড়ির আনন্দ লজ — ছবি: Anik Sarker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Front_View_Of_Ananda_Lodge_At_Mohera_Jamidar_Bari.jpg)"
 popular: false
 draft: false
 ---

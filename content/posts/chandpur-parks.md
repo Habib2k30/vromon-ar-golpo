@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:11
 description: "চাঁদপুরের পার্ক: বঙ্গবন্ধু পার্ক (বড় স্টেশন মোলহেড), মেঘনার চর মিনি কক্সবাজার — কিভাবে যাবেন, আনুমানিক খরচ ও সতর্কতা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mini_Cox%27s_Bazar_Chandpur.jpg?width=900"
-cover_credit: "চাঁদপুরের মেঘনা চর (মিনি কক্সবাজার), ২০১৯ — ছবি: Wikimedia Commons"
+cover_credit: "চাঁদপুরের মেঘনা চর (মিনি কক্সবাজার), ২০১৯ — ছবি: ArifHossainFC, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mini_Cox%27s_Bazar_Chandpur.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** পার্কে হালকা খরচে; চরে ট্রলার ভাড়া মৌসুমভেদে বদলায় (আনুমানিক, যাচাই করে নিন)
 
 ![মেঘনা চর (মিনি কক্সবাজার), চাঁদপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Mini_Cox%27s_Bazar_Chandpur.jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mini_Cox's_Bazar_Chandpur.jpg)*
+*ছবি: ArifHossainFC, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mini_Cox%27s_Bazar_Chandpur.jpg)*
 
 ## জায়গাগুলো একে একে
 

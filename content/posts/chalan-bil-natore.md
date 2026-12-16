@@ -5,7 +5,7 @@ district: "নাটোর"
 date: 2026-12-16
 description: "চলনবিল: বাংলাদেশের সবচেয়ে বড় বিল, নাটোরের সিংড়া-গুরুদাসপুর থেকে যাওয়ার উপায়, নৌকা, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chalan_Beel_by_by_Farsad_4.JPG?width=900"
-cover_credit: "চলনবিল — ছবি: Mahmudul Karim Farsad, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "চলনবিল — ছবি: Mahmudul Karim Farsad, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chalan_Beel_by_by_Farsad_4.JPG)"
 popular: false
 draft: false
 ---

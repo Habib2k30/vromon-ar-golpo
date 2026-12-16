@@ -5,7 +5,7 @@ district: "মুন্সীগঞ্জ"
 date: 2026-11-08
 description: "মুন্সীগঞ্জ ঘুরে দেখা: ইদ্রাকপুর কেল্লা, মাওয়া ও পদ্মা সেতু, বিক্রমপুর, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Leftover_of_Idrakpur_Fort.jpg"
-cover_credit: "মুন্সীগঞ্জ শহরে মোঘল আমলের ইদ্রাকপুর কেল্লা — ছবি: Navid Mehedi Al Arefin, Wikimedia Commons"
+cover_credit: "মুন্সীগঞ্জ শহরে মোঘল আমলের ইদ্রাকপুর কেল্লা — ছবি: Navid Mehedi Al Arefin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_Leftover_of_Idrakpur_Fort.jpg)"
 popular: false
 draft: false
 ---
@@ -38,7 +38,7 @@ draft: false
 **জেলার ভেতরে যাতায়াত:** জায়গাগুলো মুন্সীগঞ্জ সদর, টঙ্গীবাড়ী, শ্রীনগর ও লৌহজং — কয়েকটি উপজেলায় ছড়ানো। শহর ও আশপাশে অটো-ইজিবাইকই ভরসা; ছোট দূরত্বে ভাড়া সাধারণভাবে ৳৪০–১০০-এর মধ্যে থাকে, তবে এগুলো নির্দিষ্ট তালিকার ভাড়া নয় — ওঠার আগেই ভাড়া ঠিক করে নিন। একদিনে কয়েকটি জায়গা ঘুরতে চাইলে অটো বা সিএনজি কয়েক ঘণ্টার জন্য রিজার্ভ করা সুবিধাজনক। ভ্রমণ আর গল্প-এর পাঠকদের জন্য একটা কথা: কোন দিন কোন দিক যাবেন তা আগেই ঠিক করে নিলে — যেমন একদিন শহর-টঙ্গীবাড়ী, আরেকদিন শ্রীনগর-মাওয়া — সময় ও ভাড়া দুটোই বাঁচে।
 
 ![বাংলাদেশের মানচিত্রে মুন্সীগঞ্জ জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Munshiganj_District_locator_map.svg)
-*ছবি: Nafsadh, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Munshiganj_District_locator_map.svg)*
+*ছবি: Nafsadh, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Munshiganj_District_locator_map.svg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো
 
@@ -73,7 +73,7 @@ draft: false
 **ব্যবহারিক টিপস:** টিকিট বাংলাদেশি প্রাপ্তবয়স্কদের জন্য প্রায় ৳২০, স্কুলের শিক্ষার্থীদের (ইউনিফর্ম/পরিচয়পত্রসহ) প্রায় ৳১০, ১–৫ বছরের শিশু ফ্রি, সার্কভুক্ত দেশের দর্শনার্থী প্রায় ৳১০০ ও অন্যান্য বিদেশি প্রায় ৳৩০০ বলে জানা যায় — গেটে মিলিয়ে নিন। কেল্লা রবিবার বন্ধ থাকে, সোমবার দুপুরের পর খোলে; বাকি দিনগুলোতে সকাল থেকে বিকেল পর্যন্ত খোলা থাকে, তবে সঠিক খোলার সময় সূত্রভেদে আলাদা — রওনা হওয়ার আগে জেনে নিন, আর রবিবার গেলে কেল্লা দেখা হবে না।
 
 ![মুন্সীগঞ্জ শহরে মোঘল আমলের ইদ্রাকপুর কেল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/The_Leftover_of_Idrakpur_Fort.jpg)
-*ছবি: Navid Mehedi Al Arefin, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_Leftover_of_Idrakpur_Fort.jpg)*
+*ছবি: Navid Mehedi Al Arefin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_Leftover_of_Idrakpur_Fort.jpg)*
 
 ### ২. বাবা আদম মসজিদ, রামপাল
 
@@ -86,7 +86,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি সক্রিয় মসজিদ — নামাজের সময় ভিড় করবেন না, শালীন পোশাকে যান, ভেতরে ঢুকলে জুতা খুলে ও অনুমতি নিয়ে ঢুকুন। শহর থেকে অটোতে যাওয়া যায়, ওঠার আগে ভাড়া ঠিক করে নিন।
 
 ![রামপালে ১৪৮৩ সালের বাবা আদম মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Adam%27s_Mosque-07.jpg)
-*ছবি: SabbirAbeir (md sabbir), Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baba_Adam%27s_Mosque-07.jpg)*
+*ছবি: SabbirAbeir (md sabbir), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baba_Adam%27s_Mosque-07.jpg)*
 
 ### ৩. সোনারং জোড়া মঠ, টঙ্গীবাড়ী
 
@@ -99,7 +99,7 @@ draft: false
 **ব্যবহারিক টিপস:** শিলালিপি ও মূল্যবান জিনিস চুরি, পলেস্তারা খসে পড়াসহ দীর্ঘ অবহেলার খবর আছে; নিয়মিত পূজাও এখন হয় না বলে জানা যায়। এটি প্রত্নতত্ত্ব অধিদপ্তরের আওতায় থাকলেও সংস্কার বাকি — মন্দিরে ওঠার চেষ্টা করবেন না, ধর্মীয় স্থান হিসেবে সম্মান রাখুন। টঙ্গীবাড়ী বাসস্ট্যান্ড থেকে রিকশা/অটোতে কয়েক মিনিটের পথ।
 
 ![টঙ্গীবাড়ীর সোনারং জোড়া মঠ](https://commons.wikimedia.org/wiki/Special:FilePath/Sonarong_Jora_Moth_full_view.jpg)
-*ছবি: SabbirAbeir (md sabbir), Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sonarong_Jora_Moth_full_view.jpg)*
+*ছবি: SabbirAbeir (md sabbir), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sonarong_Jora_Moth_full_view.jpg)*
 
 ### ৪. নাটেশ্বর ও প্রাচীন বিক্রমপুর, টঙ্গীবাড়ী–রামপাল
 
@@ -142,7 +142,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি কোনো টিকিট-কাউন্টারওয়ালা পর্যটনকেন্দ্র নয় — সুযোগ-সুবিধা খুবই সীমিত, পানি ও খাবার সঙ্গে নিন। শ্রীনগর বাজার হয়ে গাদিঘাট বা ষোলঘর দিক দিয়ে ঢোকা যায়, অটোতে ২০–৪০ মিনিট লাগতে পারে। ইঞ্জিন নৌকা ভাড়া ৮–১৫ জনের জন্য ২–৪ ঘণ্টায় প্রায় ৳৮০০–২,৫০০ বলে জানা যায় — রুট ও ভাড়া আগেই ঠিক করুন, লাইফ জ্যাকেট পরে নিন, খারাপ আবহাওয়ায় নৌকায় উঠবেন না।
 
 ![শ্রীনগরে আড়িয়াল বিলের জলাভূমি](https://commons.wikimedia.org/wiki/Special:FilePath/আড়িয়াল_বিল.jpg)
-*ছবি: MD.SHADDAM HOSSAIN, Wikimedia Commons, CC BY-SA 4.0  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:আড়িয়াল_বিল.jpg)*
+*ছবি: MD.SHADDAM HOSSAIN, Wikimedia Commons, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%86%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2_%E0%A6%AC%E0%A6%BF%E0%A6%B2.jpg)*
 
 ### ৮. মাওয়া ঘাট ও পদ্মা সেতু, লৌহজং
 
@@ -155,7 +155,7 @@ draft: false
 **ব্যবহারিক টিপস:** সেতুর সড়কে দাঁড়ানো বা চলন্ত যানবাহনের মাঝে সেলফি তোলা বিপজ্জনক ও নিষিদ্ধ — নিরাপদ জায়গা ও নদীর পাড় থেকেই দেখুন। নিজের গাড়িতে সেতু পার হলে টোল লাগে, পরিমাণ রওনা হওয়ার আগে জেনে নিন। বৃহস্পতি-শুক্রবার রাতে ঘাটের হোটেলগুলোতে ভিড় বেশি থাকে।
 
 ![মাওয়া প্রান্ত থেকে পদ্মা সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Multipurpose_Bridge.jpg)
-*ছবি: Jubair Bin Iqbal, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_Multipurpose_Bridge.jpg)*
+*ছবি: Jubair Bin Iqbal, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_Multipurpose_Bridge.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

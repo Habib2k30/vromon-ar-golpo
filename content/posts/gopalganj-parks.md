@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T20:00
 description: "গোপালগঞ্জের পার্ক: মধুমতি লেক পার্ক, শেখ রাসেল শিশু পার্ক, পৌর পার্ক, টুঙ্গিপাড়া সমাধি প্রাঙ্গণ ও ভাসমান বাগান — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/গোপালগঞ্জ.jpg?width=900"
-cover_credit: "গোপালগঞ্জ — ছবি: Maharun Nesa Bristy, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "গোপালগঞ্জ — ছবি: Maharun Nesa Bristy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C.jpg)"
 popular: false
 draft: false
 ---
@@ -23,7 +23,7 @@ draft: false
 - **আনুমানিক খরচ:** শহরভিত্তিক দিনে ঘুরলে জনপ্রতি প্রায় ৳৪০০–১,০০০ (আনুমানিক, যাচাই করে নিন)
 
 ![গোপালগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/গোপালগঞ্জ.jpg?width=900)
-*ছবি: Maharun Nesa Bristy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:গোপালগঞ্জ.jpg)*
+*ছবি: Maharun Nesa Bristy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C.jpg)*
 
 ## পার্কগুলো একে একে
 

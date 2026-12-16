@@ -5,7 +5,7 @@ district: "শরীয়তপুর"
 date: 2026-12-13
 description: "রুদ্রকর মঠ শরীয়তপুর সদর: বাবুবাড়ি মঠের ইতিহাস, জমিদার বাড়ি, পুকুরপাড়, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rudrakar_Moth_45.jpg?width=900"
-cover_credit: "রুদ্রকর মঠ, শরীয়তপুর সদর — ছবি: Radman Siddiki, Wikimedia Commons"
+cover_credit: "রুদ্রকর মঠ, শরীয়তপুর সদর — ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rudrakar_Moth_45.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳৯০০–২,১০০ (বিস্তারিত নিচে)
 
 ![রুদ্রকর মঠ, শরীয়তপুর সদর](https://commons.wikimedia.org/wiki/Special:FilePath/Rudrakar_Moth_45.jpg?width=900)
-*ছবি: Radman Siddiki, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rudrakar_Moth_45.jpg)*
+*ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rudrakar_Moth_45.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -30,7 +30,7 @@ draft: false
 শরীয়তপুর সদরে নেমে অটোরিকশা/সিএনজিতে রুদ্রকর যাওয়া যায় — রুদ্রকর ইউনিয়ন পরিষদ কার্যালয়ের উত্তর দিকে, জমিদার বাড়ির পাশেই মঠ। যাওয়ার রাস্তা সব জায়গায় ভালো নয়, স্থানীয়দের কাছে পথ জিজ্ঞেস করে নিন; ভাড়া ওঠার আগেই ঠিক করুন। ভ্রমণ আর গল্প-এর পরামর্শ: রুদ্রকর মঠের সঙ্গে একই দিনে কাছের বুড়িরহাট জামে মসজিদ আর শহরের ধানুকা মনসা বাড়ি দেখে নিন — তিনটিই সদরের কাছাকাছি। জেলার পূর্ণ পরিকল্পনা পাবেন আমাদের [শরীয়তপুর জেলা গাইডে](../districts/shariatpur)।
 
 ![বাংলাদেশের মানচিত্রে শরীয়তপুর জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Shariatpur_District_locator_map.svg?width=800)
-*মানচিত্র: Nafsadh, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Shariatpur_District_locator_map.svg)*
+*মানচিত্র: Nafsadh, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Shariatpur_District_locator_map.svg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো
 

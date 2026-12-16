@@ -5,7 +5,7 @@ district: "বরিশাল"
 date: 2026-12-07
 description: "বরিশাল ঘুরে দেখা: দুর্গাসাগর, গুঠিয়া মসজিদ, অক্সফোর্ড মিশন গির্জা, লঞ্চ-বাস ভাড়া, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/দুর্গাসাগর.JPG"
-cover_credit: "দুর্গাসাগর, বরিশাল — ছবি: Gmmasum91, CC BY-SA 4.0 — উইকিমিডিয়া কমন্স"
+cover_credit: "দুর্গাসাগর, বরিশাল — ছবি: Gmmasum91, CC BY-SA 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A6%B0.JPG)"
 popular: true
 draft: false
 ---
@@ -23,7 +23,7 @@ draft: false
 
 ![বরিশাল লঞ্চ টার্মিনাল, কীর্তনখোলা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Barisal_Launch_Terninal.jpg)
 
-*ছবি: NiamulMulk — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Barisal_Launch_Terninal.jpg)*
+*ছবি: NiamulMulk — উইকিমিডিয়া কমন্স (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Barisal_Launch_Terninal.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -92,7 +92,7 @@ draft: false
 
 ![দুর্গাসাগর, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/দুর্গাসাগর.JPG)
 
-*ছবি: Gmmasum91, CC BY-SA 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:দুর্গাসাগর.JPG)*
+*ছবি: Gmmasum91, CC BY-SA 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A6%B0.JPG)*
 
 ### ২. গুঠিয়া বাইতুল আমান জামে মসজিদ
 
@@ -108,7 +108,7 @@ draft: false
 
 ![গুঠিয়া বাইতুল আমান জামে মসজিদ, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Baitul_Aman_Mosque.JPG)
 
-*ছবি: Tahsin R Hossain — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baitul_Aman_Mosque.JPG)*
+*ছবি: Tahsin R Hossain — উইকিমিডিয়া কমন্স (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baitul_Aman_Mosque.JPG)*
 
 ### ৩. অক্সফোর্ড মিশন গির্জা (এপিফানি গির্জা)
 
@@ -140,7 +140,7 @@ draft: false
 
 ![মাহিলাড়া সরকার মঠ, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/সরকার_মঠ_15.jpg)
 
-*ছবি: Jafar Cyclist, CC BY-SA 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:সরকার_মঠ_15.jpg)*
+*ছবি: Jafar Cyclist, CC BY-SA 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B8%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0_%E0%A6%AE%E0%A6%A0_15.jpg)*
 
 ### ৫. লাকুটিয়া জমিদার বাড়ি
 
@@ -156,7 +156,7 @@ draft: false
 
 ![লাকুটিয়া জমিদার বাড়ি, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Lakhutia_Zamindar_Bari.png)
 
-*ছবি: Lakhutia — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lakhutia_Zamindar_Bari.png)*
+*ছবি: Lakhutia — উইকিমিডিয়া কমন্স (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lakhutia_Zamindar_Bari.png)*
 
 ### ৬. শেরে বাংলা স্মৃতি জাদুঘর, চাখার
 
@@ -184,7 +184,7 @@ draft: false
 
 ![সরকারি ব্রজমোহন কলেজ, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/BM_College,_Barisal.jpg)
 
-*ছবি: Lonely Explorer — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BM_College,_Barisal.jpg)*
+*ছবি: Lonely Explorer — উইকিমিডিয়া কমন্স (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BM_College,_Barisal.jpg)*
 
 ### ৮. বিবির পুকুর
 
@@ -200,7 +200,7 @@ draft: false
 
 ![বিবির পুকুর, রাতে, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Bibir_Pukur_at_night_Barisal.jpg)
 
-*ছবি: Lonely Explorer — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bibir_Pukur_at_night_Barisal.jpg)*
+*ছবি: Lonely Explorer — উইকিমিডিয়া কমন্স (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bibir_Pukur_at_night_Barisal.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

@@ -5,7 +5,7 @@ district: "সিলেট"
 date: 2026-12-16
 description: "রাতারগুল সোয়াম্প ফরেস্ট সিলেট: বাংলাদেশের একমাত্র জলাবন, নৌকা ভ্রমণ, প্রবেশ ফি, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ratargul_Swamp_Forest,_Sylhet..jpg?width=900"
-cover_credit: "রাতারগুল সোয়াম্প ফরেস্ট, সিলেট — ছবি: Sumon Mallick, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "রাতারগুল সোয়াম্প ফরেস্ট, সিলেট — ছবি: Sumon Mallick, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ratargul_Swamp_Forest,_Sylhet..jpg)"
 popular: true
 draft: false
 ---

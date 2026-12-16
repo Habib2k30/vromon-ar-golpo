@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:29
 description: "জয়পুরহাট জেলার পার্ক ও উদ্যান: শিশু উদ্যান ও রিসোর্ট, দ্য ফ্রেন্ডস আইল্যান্ড, হারাবতী ইকো রিসোর্ট — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lokma_Zamidar_Bari_1.jpg?width=900"
-cover_credit: "পাঁচবিবির লকমা রাজবাড়ি (জমিদার বাড়ি) — ছবি: Rangan Datta Wiki, Wikimedia Commons "
+cover_credit: "পাঁচবিবির লকমা রাজবাড়ি (জমিদার বাড়ি) — ছবি: Rangan Datta Wiki, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lokma_Zamidar_Bari_1.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৩৫০–১২০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![পাঁচবিবির লকমা রাজবাড়ি (জমিদার বাড়ি)](https://commons.wikimedia.org/wiki/Special:FilePath/Lokma_Zamidar_Bari_1.jpg?width=900)
-*ছবি: Rangan Datta Wiki, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lokma_Zamidar_Bari_1.jpg)*
+*ছবি: Rangan Datta Wiki, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lokma_Zamidar_Bari_1.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -49,7 +49,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ও রাইডের ফি গেটে যাচাই করুন; ঈদে প্রচণ্ড ভিড় হয়।
 
 ![পাঁচবিবির লকমা রাজবাড়ি (জমিদার বাড়ি)](https://commons.wikimedia.org/wiki/Special:FilePath/Lokma_Zamidar_Bari_1.jpg?width=900)
-*ছবি: Rangan Datta Wiki, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lokma_Zamidar_Bari_1.jpg)*
+*ছবি: Rangan Datta Wiki, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lokma_Zamidar_Bari_1.jpg)*
 
 ### ২. দ্য ফ্রেন্ডস আইল্যান্ড
 
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** পুল ও রাইডের আলাদা ফি আগে জেনে নিন; শিশুদের পুলে একা ছাড়বেন না।
 
 ![পাঁচবিবির বাগজানা কাছারি বাড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Bagzana_Kachari_Bari.jpg?width=900)
-*ছবি: ZHS28, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bagzana_Kachari_Bari.jpg)*
+*ছবি: ZHS28, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bagzana_Kachari_Bari.jpg)*
 
 ### ৩. হারাবতী ইকো রিসোর্ট
 
@@ -75,7 +75,7 @@ draft: false
 **ব্যবহারিক টিপস:** দূরত্ব বেশি বলে ফেরার যান আগে ঠিক করে যান।
 
 ![তুলসীগঙ্গা নদীর পূর্ব পাড়ে ঢিবির পাশের মাজার এলাকা, পাথরঘাটা](https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_besides_Small_mound_on_the_Eastern_bank_of_River_Tulshiganga_2.jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shrine_besides_Small_mound_on_the_Eastern_bank_of_River_Tulshiganga_2.jpg)*
+*ছবি: Kaabir, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shrine_besides_Small_mound_on_the_Eastern_bank_of_River_Tulshiganga_2.jpg)*
 
 ## খরচের ধারণা
 

@@ -5,7 +5,7 @@ district: "কুমিল্লা"
 date: 2026-12-15
 description: "শালবন বিহার কুমিল্লা: ময়নামতির ১১৫ ভিক্ষুকক্ষের বৌদ্ধ বিহারের ইতিহাস, টিকিট, বন্ধের দিন, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shalbon_budha_bihar2.jpg?width=900"
-cover_credit: "ময়নামতিতে শালবন বিহারের ধ্বংসাবশেষ — ছবি: Muntasir du, Wikimedia Commons (পাবলিক ডোমেইন)"
+cover_credit: "ময়নামতিতে শালবন বিহারের ধ্বংসাবশেষ — ছবি: Muntasir du, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shalbon_budha_bihar2.jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳৯০০–১,৮০০ (বিস্তারিত নিচে)
 
 ![ময়নামতিতে শালবন বিহারের ধ্বংসাবশেষ](https://commons.wikimedia.org/wiki/Special:FilePath/Shalbon_budha_bihar2.jpg?width=900)
-*ময়নামতিতে শালবন বিহারের ধ্বংসাবশেষ — ছবি: Muntasir du, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shalbon_budha_bihar2.jpg)*
+*ময়নামতিতে শালবন বিহারের ধ্বংসাবশেষ — ছবি: Muntasir du, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shalbon_budha_bihar2.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

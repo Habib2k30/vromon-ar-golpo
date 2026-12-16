@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে ভারত ভ্রমণ: ভিসা, ঢাকা থেকে কিভাবে যাবেন, কলকাতা, দিল্লি, আগ্রার তাজমহল, জয়পুর, দার্জিলিং, শিলং, কাশ্মীর, গোয়া ও কেরালা — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/TajMahal20080211-2.jpg?width=900"
-cover_credit: "আগ্রার তাজমহল, ভারত — ছবি: Hans A. Rosbach, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "আগ্রার তাজমহল, ভারত — ছবি: Hans A. Rosbach, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:TajMahal20080211-2.jpg)"
 popular: true
 draft: false
 ---
@@ -94,7 +94,7 @@ draft: false
 **ব্যবহারিক টিপস:** দিল্লি মেট্রো দ্রুত ও সাশ্রয়ী। পুরোনো দিল্লির ভিড়ে মানিব্যাগ-মোবাইল সাবধানে রাখুন, আর অচেনা কারো দেওয়া খাবার বা সাহায্যের প্রস্তাবে সতর্ক থাকুন।
 
 ![নতুন দিল্লির ইন্ডিয়া গেট](https://commons.wikimedia.org/wiki/Special:FilePath/India_Gate-6.jpg?width=900)
-*ছবি: David Castor, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:India_Gate-6.jpg)*
+*ছবি: David Castor, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:India_Gate-6.jpg)*
 
 ### ৪. আগ্রা — তাজমহল
 
@@ -109,7 +109,7 @@ draft: false
 **ব্যবহারিক টিপস:** বিদেশি দর্শনার্থীদের টিকিটের দাম তুলনামূলক বেশি; অফিসিয়াল অনলাইন টিকিটে সর্বশেষ মূল্য যাচাই করুন। গাইড নিলে আগে দাম ঠিক করুন, আর ভেতরে নিষিদ্ধ জিনিস (খাবার, ট্রাইপড ইত্যাদি) নেওয়া থেকে বিরত থাকুন।
 
 ![আগ্রার তাজমহল](https://commons.wikimedia.org/wiki/Special:FilePath/El_Taj_Mahal-Agra_India0011.JPG?width=900)
-*ছবি: Diego Delso, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:El_Taj_Mahal-Agra_India0011.JPG)*
+*ছবি: Diego Delso, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India,_2009-12-03,_DD_0011.jpg)*
 
 ### ৫. জয়পুর — গোলাপি শহর
 
@@ -154,7 +154,7 @@ draft: false
 **ব্যবহারিক টিপস ও সতর্কতা:** কাশ্মীর সংবেদনশীল অঞ্চল — যাওয়ার আগে সর্বশেষ পরিস্থিতি ও সরকারি নির্দেশনা অবশ্যই যাচাই করুন, স্থানীয় প্রশাসনের নির্দেশ মেনে চলুন, আর অচেনা জায়গায় একা ঘোরাঘুরি থেকে বিরত থাকুন। হাউসবোট, শিকারা ও গাড়ির ভাড়া আগে থেকে স্পষ্ট করে ঠিক করুন; প্রিপেইড মোবাইল সংযোগে সীমাবদ্ধতা থাকতে পারে বলে জানা যায়, তাই পরিবারের সঙ্গে যোগাযোগের বিকল্প ব্যবস্থা ভেবে রাখুন।
 
 ![শ্রীনগরের ডাল লেকে চার চিনার দ্বীপ, কাশ্মীর](https://commons.wikimedia.org/wiki/Special:FilePath/Char_Chinar.jpg?width=900)
-*ছবি: Gangadhar Tambe, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Char_Chinar.jpg)*
+*ছবি: Gangadhar Tambe, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Char_Chinar.jpg)*
 
 ### ৮. গোয়া — সমুদ্রসৈকতের রাজ্য
 
@@ -184,7 +184,7 @@ draft: false
 **ব্যবহারিক টিপস:** হাউসবোট বুকিংয়ে রুট, খাবার ও সময় আগে থেকে স্পষ্ট করুন; লাইফ জ্যাকেট আছে কিনা দেখে নিন। মুন্নারের পাহাড়ি রাস্তায় গাড়িতে সময় হাতে রাখুন।
 
 ![কেরালার ব্যাকওয়াটার](https://commons.wikimedia.org/wiki/Special:FilePath/C1common_%2816%29.jpg?width=900)
-*ছবি: Soman, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:C1common_%2816%29.jpg)*
+*ছবি: Soman, Wikimedia Commons (CC BY 2.5) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:C1common_(16).jpg)*
 
 ## কী খাবেন
 

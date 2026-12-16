@@ -1,12 +1,12 @@
 ---
-title: "বাগেরহাটের পার্ক ও বিনোদনকেন্দ্র — চন্দ্রমহল ইকো পার্ক, পৌর পার্ক, শিশু পার্ক: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "বাগেরহাটের পার্ক ও বিনোদনকেন্দ্র — চন্দ্রমহল ইকো পার্কসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "বাগেরহাট"
 date: 2026-12-16
 published: 2026-12-16T19:16
 description: "বাগেরহাটের পার্ক: চন্দ্রমহল ইকো পার্কের তাজমহল প্রতিরূপ, দড়াটানা নদীর পাড়ে পৌর পার্ক ও দশানীর শিশু পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandra_Mahal_Eco_Park_Taj_Mahal_replica_and_gardens_20240208_160224.jpg?width=900"
-cover_credit: "বাগেরহাটের চন্দ্রমহল ইকো পার্কের তাজমহল প্রতিরূপ, লেক ও বাগান — ছবি: TanvirSdq, Wikimedia Commons"
+cover_credit: "বাগেরহাটের চন্দ্রমহল ইকো পার্কের তাজমহল প্রতিরূপ, লেক ও বাগান — ছবি: TanvirSdq, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandra_Mahal_Eco_Park_Taj_Mahal_replica_and_gardens_20240208_160224.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** শহরের ভেতরে ঘোরা জনপ্রতি প্রায় ৳২৫০–৮০০ (যাতায়াত, সম্ভাব্য টিকিট ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![চন্দ্রমহল ইকো পার্ক, বাগেরহাট](https://commons.wikimedia.org/wiki/Special:FilePath/Chandra_Mahal_Eco_Park_Taj_Mahal_replica_and_gardens_20240208_160224.jpg?width=900)
-*ছবি: TanvirSdq, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandra_Mahal_Eco_Park_Taj_Mahal_replica_and_gardens_20240208_160224.jpg)*
+*ছবি: TanvirSdq, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandra_Mahal_Eco_Park_Taj_Mahal_replica_and_gardens_20240208_160224.jpg)*
 
 ## কিভাবে যাবেন
 

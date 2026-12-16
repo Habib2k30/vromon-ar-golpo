@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-14
 description: "আহসান মঞ্জিল ঢাকা: গোলাপি প্রাসাদের ইতিহাস, নবাব পরিবার, কিভাবে যাবেন, প্রবেশ ফি, বন্ধের দিন, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan_Manzil_01.jpg?width=900"
-cover_credit: "ঢাকার আহসান মঞ্জিল — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ঢাকার আহসান মঞ্জিল — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ahsan_Manzil_01.jpg)"
 popular: true
 draft: false
 ---

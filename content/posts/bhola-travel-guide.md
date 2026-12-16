@@ -5,7 +5,7 @@ district: "ভোলা"
 date: 2026-12-06
 description: "ভোলা ঘুরে দেখা: চর কুকরি-মুকরি, মনপুরা, তারুয়া সৈকত, জ্যাকব টাওয়ার, লঞ্চ ভাড়া, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sadarghat_Launch_Terminal,_Dhaka,_Bangladesh.jpg"
-cover_credit: "সদরঘাট লঞ্চ টার্মিনাল, ঢাকা — ছবি: Tanvir Rahat"
+cover_credit: "সদরঘাট লঞ্চ টার্মিনাল, ঢাকা — ছবি: Tanvir Rahat (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sadarghat_Launch_Terminal,_Dhaka,_Bangladesh.jpg)"
 popular: false
 draft: false
 ---
@@ -14,7 +14,7 @@ draft: false
 ## সংক্ষেপে জেনে নিন
 
 ![চর কুকরি-মুকরির সৈকত](https://commons.wikimedia.org/wiki/Special:FilePath/Beach_at_Char_Kukri-Mukri_Wildlife_Sanctuary5.jpg)
-*চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্যের সৈকত — ছবি: HAHoque, CC BY-SA 4.0  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beach_at_Char_Kukri-Mukri_Wildlife_Sanctuary5.jpg)*
+*চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্যের সৈকত — ছবি: HAHoque, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beach_at_Char_Kukri-Mukri_Wildlife_Sanctuary5.jpg)*
 
 - **জেলা:** ভোলা, বরিশাল বিভাগ — দেশের সবচেয়ে বড় দ্বীপ জেলা, ডাকনাম "বাংলাদেশের রানি দ্বীপ"
 - **উপজেলা:** ৭টি — ভোলা সদর, বোরহানউদ্দিন, দৌলতখান, তজুমদ্দিন, লালমোহন, চরফ্যাশন, মনপুরা
@@ -27,7 +27,7 @@ draft: false
 ## ঢাকা থেকে যাওয়ার উপায়
 
 ![সদরঘাট লঞ্চ টার্মিনাল, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Sadarghat_Launch_Terminal,_Dhaka,_Bangladesh.jpg)
-*সদরঘাট লঞ্চ টার্মিনাল, ঢাকা — ছবি: Tanvir Rahat  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sadarghat_Launch_Terminal,_Dhaka,_Bangladesh.jpg)*
+*সদরঘাট লঞ্চ টার্মিনাল, ঢাকা — ছবি: Tanvir Rahat (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sadarghat_Launch_Terminal,_Dhaka,_Bangladesh.jpg)*
 
 ভোলা একটি দ্বীপ জেলা — মূল ভূখণ্ডের সাথে কোনো সেতু নেই। তাই ঢাকা থেকে ভোলা যাওয়ার প্রধান পথ নদীপথ, সদরঘাট থেকে লঞ্চ। সদরঘাট থেকে তিনটি গন্তব্যে লঞ্চ ছাড়ে — ভোলা সদরের ইলিশা ঘাট, চরফ্যাশনের বেতুয়া ঘাট আর সরাসরি মনপুরা। কোনো লঞ্চেরই একক জাতীয় সময়সূচি নেই — কোম্পানিভেদে সময় বদলায়, তাই রওনা হওয়ার আগের দিন ঘাটে বা কাউন্টারে ফোনে নিশ্চিত হয়ে নিন।
 
@@ -73,7 +73,7 @@ draft: false
 ### ১. চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্য
 
 ![চর কুকরি-মুকরির ম্যানগ্রোভ বন](https://commons.wikimedia.org/wiki/Special:FilePath/Char_Kukri-Mukri_Wildlife_Sanctuary.jpg)
-*চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্য — ছবি: HAHoque, CC BY-SA 4.0  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Char_Kukri-Mukri_Wildlife_Sanctuary.jpg)*
+*চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্য — ছবি: HAHoque, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Char_Kukri-Mukri_Wildlife_Sanctuary.jpg)*
 
 **ইতিহাস ও পটভূমি:** ভোলা সদর থেকে প্রায় ১২০ কিলোমিটার দক্ষিণে, মেঘনা ও তেঁতুলিয়া নদীর মোহনায় বঙ্গোপসাগরের কোলে জেগে ওঠা চর কুকরি-মুকরি। দ্বীপটা প্রায় ১০ কিলোমিটার লম্বা, আয়তন প্রায় ২৫ বর্গকিলোমিটার (একটি সূত্রে ৪০ বর্গকিলোমিটার লেখা)। ১৯৮১ সালের ১৯ ডিসেম্বর এখানকার ৪০ হেক্টর এলাকাকে বন্যপ্রাণী অভয়ারণ্য ঘোষণা করা হয়। স্থানীয়রা একে ডাকে "দ্বীপকন্যা", আর ম্যানগ্রোভ বন আর বন্যপ্রাণীর কারণে অনেকেই বলেন "দ্বিতীয় সুন্দরবন"।
 
@@ -112,7 +112,7 @@ draft: false
 ### ৪. জ্যাকব টাওয়ার, চরফ্যাশন
 
 ![জ্যাকব টাওয়ার, চরফ্যাশন](https://commons.wikimedia.org/wiki/Special:FilePath/Jakob_Watch_Tower.jpg)
-*জ্যাকব টাওয়ার, চরফ্যাশন — ছবি: Syfullah Nabil, CC BY 4.0  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jakob_Watch_Tower.jpg)*
+*জ্যাকব টাওয়ার, চরফ্যাশন — ছবি: Syfullah Nabil, CC BY 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jakob_Watch_Tower.jpg)*
 
 **ইতিহাস ও পটভূমি:** চরফ্যাশন শহরের কলেজ রোডে দাঁড়িয়ে আছে জ্যাকব টাওয়ার — ২২৫ ফুট উঁচু, ১৬ তলার ওয়াচ টাওয়ার। কাজ শুরু ২০১৩ সালের ফেব্রুয়ারিতে, উদ্বোধন হয় ২০১৮ সালের জানুয়ারিতে — উদ্বোধন করেন তৎকালীন রাষ্ট্রপতি আবদুল হামিদ। স্থপতি কামরুজ্জামান লিটন আইফেল টাওয়ারের আদলে এটির নকশা করেন। নির্মাণ ব্যয় প্রায় ৳২০ কোটি বলে জানা যায়। একে দক্ষিণ এশিয়ার সবচেয়ে উঁচু ওয়াচ টাওয়ার বলে দাবি করা হয় — এই দাবির স্বাধীন যাচাই মেলেনি, তাই "বলা হয়ে থাকে" হিসেবেই নিন।
 
@@ -127,7 +127,7 @@ draft: false
 ### ৫. নিজাম-হাসিনা ফাউন্ডেশন মসজিদ, ভোলা সদর
 
 ![নিজাম-হাসিনা ফাউন্ডেশন মসজিদ, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Nizam_hasina_foundation_mosqe.jpg)
-*নিজাম-হাসিনা ফাউন্ডেশন মসজিদ, ভোলা — ছবি: Md Arif bd  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nizam_hasina_foundation_mosqe.jpg)*
+*নিজাম-হাসিনা ফাউন্ডেশন মসজিদ, ভোলা — ছবি: Md Arif bd (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nizam_hasina_foundation_mosqe.jpg)*
 
 **ইতিহাস ও পটভূমি:** ভোলা শহরের প্রাণকেন্দ্র উকিলপাড়ায় প্রায় দেড় একর জায়গায় দাঁড়িয়ে আছে এই আধুনিক নকশার মসজিদ। ব্যবসায়ী নিজাম উদ্দিন আহমদ ও তাঁর পরিবারের নিজাম-হাসিনা ফাউন্ডেশনের অর্থায়নে এটি বানানো হয়। ২০১০ সালের ১ জুন কাজ শুরু হয়ে প্রায় সাত বছর লাগে; ২০১৬ সালের ৩০ ডিসেম্বর জুমার নামাজের মাধ্যমে উদ্বোধন করা হয়। নির্মাণ ব্যয় প্রায় ৳৩০ কোটি বলে একটি সূত্রে লেখা — তবে আরেক সূত্রে বলা হয়ে থাকেেছে, খরচের কোনো হিসাব রাখা হয়নি।
 

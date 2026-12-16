@@ -5,7 +5,7 @@ district: "মাদারীপুর"
 date: 2026-12-14
 description: "মাদারীপুরে আড়িয়াল খাঁ নদীর পাড়, শাহ মাদার দরগাহ ও চরমুগুরিয়ার মুক্ত বানর: ইতিহাস, সতর্কতা, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg?width=900"
-cover_credit: "মাদারীপুরে আড়িয়াল খাঁ নদীর পাড়ে গোধূলির আলো — ছবি: Toufiqul Islam Rifat, Wikimedia Commons"
+cover_credit: "মাদারীপুরে আড়িয়াল খাঁ নদীর পাড়ে গোধূলির আলো — ছবি: Toufiqul Islam Rifat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,৩০০–২,২০০ (বাস, স্থানীয় যাতায়াত, নৌকা ও খাবারসহ; বিস্তারিত নিচে)
 
 ![মাদারীপুরে আড়িয়াল খাঁ নদীর পাড়ে গোধূলির আলো](https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg?width=900)
-*ছবি: Toufiqul Islam Rifat, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg)*
+*ছবি: Toufiqul Islam Rifat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beautiful_Crepuscular_rays_near_the_bank_of_Arial_Khan_river_of_Madaripur.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -82,7 +82,7 @@ draft: false
 **ব্যবহারিক টিপস:** বানর থেকে দূরত্ব বজায় রাখুন — খাবার হাতে নিয়ে কাছে যাবেন না, খাওয়াতে বা খ্যাপাতে যাবেন না, ব্যাগ-মোবাইল-চশমা সাবধানে রাখুন। বানর কামড়ালে বা আঁচড় দিলে দ্রুত চিকিৎসকের পরামর্শ নিন।
 
 ![রাতে আলোকিত শকুনী লেক, মাদারীপুর — সন্ধ্যায় শহরে ফিরে দেখে নেওয়ার মতো জায়গা](https://commons.wikimedia.org/wiki/Special:FilePath/Madaripur_Lake_at_Night.jpg?width=900)
-*ছবি: NahidSultan, Wikimedia Commons (CC BY) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_Lake_at_Night.jpg)*
+*ছবি: NahidSultan, Wikimedia Commons (CC BY 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_Lake_at_Night.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

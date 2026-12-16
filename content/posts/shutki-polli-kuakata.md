@@ -5,7 +5,7 @@ district: "পটুয়াখালী"
 date: 2026-12-16
 description: "কুয়াকাটার শুঁটকি পল্লী পটুয়াখালী: শীতের মৌসুমে মাছ শুকানোর কর্মযজ্ঞ, আলীপুর-মহিপুর মৎস্য বন্দর, ঢাকা থেকে যাতায়াত, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dried_fish_at_Cox%27s_Bazar.jpg?width=900"
-cover_credit: "শুঁটকি মাছের দোকান (প্রতীকী ছবি, কক্সবাজার) — ছবি: RockyMasum, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "শুঁটকি মাছের দোকান (প্রতীকী ছবি, কক্সবাজার) — ছবি: RockyMasum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dried_fish_at_Cox%27s_Bazar.jpg)"
 popular: false
 draft: false
 ---

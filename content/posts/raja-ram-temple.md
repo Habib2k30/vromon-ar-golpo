@@ -5,7 +5,7 @@ district: "মাদারীপুর"
 date: 2026-12-13
 description: "মাদারীপুরের রাজৈরের খালিয়ায় রাজারাম মন্দির: পোড়ামাটির কারুকাজে রামায়ণ-মহাভারত, জোড়া বাংলা মন্দিরের ইতিহাস, কিভাবে যাবেন ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Madaripur_RajaramMondir_19Feb16_MG_2664.jpg?width=900"
-cover_credit: "খালিয়ার রাজারাম মন্দির, রাজৈর, মাদারীপুর — ছবি: Kazi Rashed Abdallah, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "খালিয়ার রাজারাম মন্দির, রাজৈর, মাদারীপুর — ছবি: Kazi Rashed Abdallah, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_RajaramMondir_19Feb16_MG_2664.jpg)"
 popular: false
 draft: false
 ---
@@ -82,7 +82,7 @@ draft: false
 **ব্যবহারিক টিপস:** গ্রামে খাবারের দোকান কম — শহর থেকে খেয়ে বেরোন, সঙ্গে পানি রাখুন। মানুষের ছবি তোলার আগে অনুমতি নিন।
 
 ![মাদারীপুরে মেঘলা আকাশে সূর্যাস্ত](https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_in_Madaripur.jpg?width=900)
-*ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunset_in_Madaripur.jpg)*
+*ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunset_in_Madaripur.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

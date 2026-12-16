@@ -5,7 +5,7 @@ district: "খাগড়াছড়ি"
 date: 2026-12-15
 description: "আলুটিলা গুহা খাগড়াছড়ি: মাতাই হাকর গুহার দৈর্ঘ্য, টর্চ ভাড়া, প্রবেশ ফি, যাওয়ার উপায়, সেরা সময় ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cave%20painting.jpg?width=900"
-cover_credit: "আলুটিলা গুহার প্রবেশমুখ — ছবি: Swarup Biswas, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "আলুটিলা গুহার প্রবেশমুখ — ছবি: Swarup Biswas, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cave_painting.jpg)"
 popular: true
 draft: false
 ---

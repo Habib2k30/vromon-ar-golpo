@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:38
 description: "গাইবান্ধা জেলার পার্ক ও উদ্যান: গাইবান্ধা পৌর পার্ক ও ঘাঘট লেক, ড্রিমল্যান্ড এডুকেশনাল পার্ক, পলাশবাড়ী, বালাসী ঘাটের যমুনা পাড় — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Balashighat.jpg?width=900"
-cover_credit: "বালাসী ঘাটে নদী পারাপারের ঘোড়ার গাড়ি, গাইবান্ধা — ছবি: Emon Monzurul, Wikimedia Commons"
+cover_credit: "বালাসী ঘাটে নদী পারাপারের ঘোড়ার গাড়ি, গাইবান্ধা — ছবি: Emon Monzurul, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Balashighat.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৩৫০–১৪০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![বালাসী ঘাটে নদী পারাপারের ঘোড়ার গাড়ি, গাইবান্ধা](https://commons.wikimedia.org/wiki/Special:FilePath/Balashighat.jpg?width=900)
-*ছবি: Emon Monzurul, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Balashighat.jpg)*
+*ছবি: Emon Monzurul, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Balashighat.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -49,7 +49,7 @@ draft: false
 **ব্যবহারিক টিপস:** নৌকায় শিশুদের নজরে রাখুন; প্রবেশ ফি থাকলে গেটে যাচাই করুন।
 
 ![বালাসী ঘাটে নদী পারাপারের ঘোড়ার গাড়ি, গাইবান্ধা](https://commons.wikimedia.org/wiki/Special:FilePath/Balashighat.jpg?width=900)
-*ছবি: Emon Monzurul, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Balashighat.jpg)*
+*ছবি: Emon Monzurul, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Balashighat.jpg)*
 
 ### ২. ড্রিমল্যান্ড এডুকেশনাল পার্ক, পলাশবাড়ী
 
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** চালু আছে কিনা ও ফি আগে জেনে নিন।
 
 ![গাইবান্ধার ফ্রেন্ডশিপ সেন্টারের ইটের স্থাপত্য](https://commons.wikimedia.org/wiki/Special:FilePath/Friendship_Centre_Gaibandha%2C_December_2016_02.jpg?width=900)
-*ছবি: Afifa Afrin, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Friendship_Centre_Gaibandha%2C_December_2016_02.jpg)*
+*ছবি: Afifa Afrin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Friendship_Centre_Gaibandha,_December_2016_02.jpg)*
 
 ### ৩. বালাসী ঘাটের যমুনা পাড়
 
@@ -75,7 +75,7 @@ draft: false
 **ব্যবহারিক টিপস:** নদীর ধারে শিশুদের হাত ধরে রাখুন; ফেরার যান আগে ঠিক করুন।
 
 ![সাদুল্লাপুরের বড় জামালপুর শাহী মসজিদ, গাইবান্ধা](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg?width=900)
-*ছবি: Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)*
+*ছবি: Ishti2424, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)*
 
 ## খরচের ধারণা
 

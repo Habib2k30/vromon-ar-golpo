@@ -5,7 +5,7 @@ district: "রংপুর"
 date: 2026-12-16
 description: "কারমাইকেল কলেজ রংপুর: ইতিহাস, ঐতিহাসিক মূল ভবন ও ক্যাম্পাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Administrative_Building_of_Carmichael_College.jpg?width=900"
-cover_credit: "রংপুরের কারমাইকেল কলেজের ঐতিহাসিক প্রশাসনিক ভবন — ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
+cover_credit: "রংপুরের কারমাইকেল কলেজের ঐতিহাসিক প্রশাসনিক ভবন — ছবি: Carmichael College, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Administrative_Building_of_Carmichael_College.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** রংপুর শহর থেকে ঘুরে এলে জনপ্রতি প্রায় ৳১৫০–৪০০ (বিস্তারিত নিচে)
 
 ![কারমাইকেল কলেজের প্রশাসনিক ভবন, রংপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Administrative_Building_of_Carmichael_College.jpg?width=900)
-*ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Administrative_Building_of_Carmichael_College.jpg)*
+*ছবি: Carmichael College, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Administrative_Building_of_Carmichael_College.jpg)*
 
 ## রংপুর শহর থেকে যাওয়ার উপায়
 

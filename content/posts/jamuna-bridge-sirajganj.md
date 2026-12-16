@@ -5,7 +5,7 @@ district: "সিরাজগঞ্জ"
 date: 2026-12-16
 description: "সিরাজগঞ্জের দিক থেকে যমুনা সেতু: ইতিহাস, ইকো পার্ক ও নদীর পাড় থেকে দেখার উপায়, পথচারী নিষেধাজ্ঞা, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg?width=900"
-cover_credit: "সিরাজগঞ্জের দিক থেকে সকালে যমুনা সেতু — ছবি: George achik, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "সিরাজগঞ্জের দিক থেকে সকালে যমুনা সেতু — ছবি: George achik, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jomuna_Brige_Morning_time,_In_Shirajgonj,_Bangladesh.jpg)"
 popular: true
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **আনুমানিক খরচ:** সিরাজগঞ্জ শহর থেকে দিনে ঘুরে এলে জনপ্রতি প্রায় ৳৫০০–১,১০০ (বিস্তারিত নিচে)
 
 ![সিরাজগঞ্জের দিক থেকে সকালে যমুনা সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg?width=900)
-*ছবি: George achik, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg)*
+*ছবি: George achik, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jomuna_Brige_Morning_time,_In_Shirajgonj,_Bangladesh.jpg)*
 
 ## সিরাজগঞ্জ থেকে যাওয়ার উপায়
 

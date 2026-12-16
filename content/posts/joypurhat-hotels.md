@@ -1,9 +1,11 @@
 ---
-title: "জয়পুরহাটের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৫টি)"
+title: "জয়পুরহাটের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৫টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "জয়পুরহাট"
 date: 2026-12-16
 description: "জয়পুরহাট জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — জাকস রিসোর্স সেন্টার, হোটেল জাহানারা ইন্টারন্যাশনাল, হোটেল প্যারাডাইস ইন্টারন্যাশনালসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bagzana_Kachari_Bari.jpg?width=900"
+cover_credit: "পাঁচবিবির বাগজানা কাছারি বাড়ি, জয়পুরহাট — ছবি: ZHS28, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bagzana_Kachari_Bari.jpg)"
 draft: false
 ---
 

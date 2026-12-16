@@ -5,7 +5,7 @@ district: "চট্টগ্রাম"
 date: 2026-12-16
 description: "বাঁশখালী সমুদ্র সৈকত ও ইকো পার্ক: নিরিবিলি উপকূল, ঝাউবন, ঝুলন্ত সেতু, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Banshkhali_Sea_Beach_01.jpg?width=900"
-cover_credit: "বাঁশখালী সমুদ্র সৈকত, চট্টগ্রাম — ছবি: Al Riaz Uddin, Wikimedia Commons"
+cover_credit: "বাঁশখালী সমুদ্র সৈকত, চট্টগ্রাম — ছবি: Al Riaz Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Banshkhali_Sea_Beach_01.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** শহর থেকে গিয়ে জনপ্রতি প্রায় ৳৮০০–১,৮০০ (বিস্তারিত নিচে)
 
 ![বাঁশখালী সমুদ্র সৈকত, চট্টগ্রাম](https://commons.wikimedia.org/wiki/Special:FilePath/Banshkhali_Sea_Beach_01.jpg?width=900)
-*ছবি: Al Riaz Uddin, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Banshkhali_Sea_Beach_01.jpg)*
+*ছবি: Al Riaz Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Banshkhali_Sea_Beach_01.jpg)*
 
 ## চট্টগ্রাম থেকে যাওয়ার উপায়
 

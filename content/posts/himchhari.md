@@ -5,7 +5,7 @@ district: "কক্সবাজার"
 date: 2026-12-16
 description: "হিমছড়ি কক্সবাজার: হিমছড়ি জাতীয় উদ্যান, পাহাড়ি বন, ঝরনা, পাহাড়চূড়া থেকে সৈকতের দৃশ্য, যাওয়ার উপায় ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Himchari_Hill_Top_View.jpg?width=900"
-cover_credit: "হিমছড়ি পাহাড়চূড়া থেকে সৈকতের দৃশ্য, কক্সবাজার — ছবি: Faizmomen, Wikimedia Commons"
+cover_credit: "হিমছড়ি পাহাড়চূড়া থেকে সৈকতের দৃশ্য, কক্সবাজার — ছবি: Faizmomen, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Himchari_Hill_Top_View.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** শহর থেকে গিয়ে জনপ্রতি প্রায় ৳৫৫০–১,৫০০ (বিস্তারিত নিচে)
 
 ![হিমছড়ি পাহাড়চূড়া থেকে কক্সবাজার সৈকত](https://commons.wikimedia.org/wiki/Special:FilePath/Himchari_Hill_Top_View.jpg?width=900)
-*ছবি: Faizmomen, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Himchari_Hill_Top_View.jpg)*
+*ছবি: Faizmomen, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Himchari_Hill_Top_View.jpg)*
 
 ## কক্সবাজার থেকে যাওয়ার উপায়
 

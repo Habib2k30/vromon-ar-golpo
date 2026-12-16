@@ -5,7 +5,7 @@ district: "হবিগঞ্জ"
 date: 2026-12-16
 description: "রেমা-কালেঙ্গা বন্যপ্রাণী অভয়ারণ্য হবিগঞ্জ: বড় প্রাকৃতিক বন, ট্রেইল, পাখি ও উল্লুক, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rema-Kalenga_Wildlife_Sanctuary.jpg?width=900"
-cover_credit: "রেমা-কালেঙ্গা বন্যপ্রাণী অভয়ারণ্যের বন বিভাগের রেস্ট হাউস — ছবি: Sanjida Showmi Shithi, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "রেমা-কালেঙ্গা বন্যপ্রাণী অভয়ারণ্যের বন বিভাগের রেস্ট হাউস — ছবি: Sanjida Showmi Shithi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rema-Kalenga_Wildlife_Sanctuary.jpg)"
 popular: false
 draft: false
 ---

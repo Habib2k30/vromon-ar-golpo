@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-15
 description: "লালবাগ কেল্লা ঢাকা: ইতিহাস, পরী বিবির সমাধি, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalbagh_Fort_01.JPG?width=900"
-cover_credit: "ঢাকার লালবাগ কেল্লা — ছবি: Md. Shafiqul Islam (Kobi), Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "ঢাকার লালবাগ কেল্লা — ছবি: Md. Shafiqul Islam (Kobi), Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalbagh_Fort_01.JPG)"
 popular: true
 draft: false
 ---

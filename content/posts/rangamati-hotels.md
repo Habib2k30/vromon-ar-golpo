@@ -1,9 +1,11 @@
 ---
-title: "রাঙ্গামাটির সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (২২টি)"
+title: "রাঙ্গামাটির হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (২২টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "রাঙ্গামাটি"
 date: 2026-12-16
 description: "রাঙ্গামাটি জেলার ২২টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অরণ্যক হলিডে রিসোর্ট, আলো রিসোর্ট, ওয়াইল্ডউড আইল্যান্ড রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kaptai_lake_view.jpg?width=900"
+cover_credit: "কাপ্তাই লেক, রাঙ্গামাটি — ছবি: Nasif jamil, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kaptai_lake_view.jpg)"
 draft: false
 ---
 

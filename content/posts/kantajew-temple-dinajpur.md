@@ -5,7 +5,7 @@ district: "দিনাজপুর"
 date: 2026-12-16
 description: "কান্তজিউ মন্দির দিনাজপুর: টেরাকোটা শিল্পের ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও দেখার সব তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kantanagar_Temple_%286%29.jpg?width=900"
-cover_credit: "দিনাজপুরের কান্তজিউ (কান্তনগর) মন্দির — ছবি: Nasir Khan Saikat, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
+cover_credit: "দিনাজপুরের কান্তজিউ (কান্তনগর) মন্দির — ছবি: Nasir Khan Saikat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kantanagar_Temple_(6).jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** দিনাজপুর শহর থেকে ঘুরে এলে জনপ্রতি প্রায় ৳৩০০–৭০০ (বিস্তারিত নিচে)
 
 ![কান্তজিউ মন্দির, দিনাজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Kantanagar_Temple_%286%29.jpg?width=900)
-*ছবি: Nasir Khan Saikat, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kantanagar_Temple_%286%29.jpg)*
+*ছবি: Nasir Khan Saikat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kantanagar_Temple_(6).jpg)*
 
 ## দিনাজপুর শহর থেকে যাওয়ার উপায়
 

@@ -5,7 +5,7 @@ district: "খুলনা"
 date: 2026-12-15
 description: "রূপসা সেতু খুলনা: খান জাহান আলী সেতুর ইতিহাস, দৈর্ঘ্য, সূর্যাস্তের দৃশ্য, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Khan_Jahan_Ali_Bridge(Rupsha_Bridge).jpg?width=900"
-cover_credit: "খুলনার রূপসা সেতু (খান জাহান আলী সেতু) — ছবি: Leonkazi007, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "খুলনার রূপসা সেতু (খান জাহান আলী সেতু) — ছবি: Leonkazi007, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Khan_Jahan_Ali_Bridge(Rupsha_Bridge).jpg)"
 draft: false
 ---
 খুলনা শহরের দক্ষিণ প্রান্তে রূপসা নদীর ওপর দাঁড়িয়ে থাকা লম্বা সেতুটি শহরের অন্যতম পরিচিত দৃশ্য। সরকারি নাম খান জাহান আলী সেতু হলেও সবাই একে রূপসা সেতু নামেই চেনে। বিকেলের পড়ন্ত আলোয় নদীর পাড় থেকে সেতু আর সূর্যাস্তের দৃশ্য দেখতে অনেকেই এখানে আসেন। এই লেখায় সেতুটির ইতিহাস, কী দেখবেন, কিভাবে যাবেন ও আনুমানিক খরচ সাজিয়ে দিলাম।

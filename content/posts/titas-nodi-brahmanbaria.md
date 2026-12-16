@@ -5,7 +5,7 @@ district: "ব্রাহ্মণবাড়িয়া"
 date: 2026-12-15
 description: "তিতাস নদী ব্রাহ্মণবাড়িয়া: অদ্বৈত মল্লবর্মণের তিতাস, ঘাটে সূর্যাস্ত, নৌকা, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Titash_River.jpg?width=900"
-cover_credit: "তিতাস নদী — ছবি: Wikimedia Commons"
+cover_credit: "তিতাস নদী — ছবি: Avoidjahid, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Titash_River.jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳৭০০–১,৮০০
 
 ![তিতাস নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Titash_River.jpg?width=900)
-*তিতাস নদী — ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Titash_River.jpg)*
+*তিতাস নদী — ছবি: Avoidjahid, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Titash_River.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

@@ -5,7 +5,7 @@ district: "বগুড়া"
 date: 2026-12-16
 description: "বেহুলার বাসর ঘর গোকুল মেধ বগুড়া: লোককাহিনি বনাম প্রত্নতত্ত্ব, ১৭২টি কক্ষের ঢিবি, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gokul_Medh_06.jpg?width=900"
-cover_credit: "গোকুল মেধ, বেহুলার বাসর ঘর হিসেবে পরিচিত প্রাচীন ঢিবি, বগুড়া — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "গোকুল মেধ, বেহুলার বাসর ঘর হিসেবে পরিচিত প্রাচীন ঢিবি, বগুড়া — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gokul_Medh_06.jpg)"
 popular: false
 draft: false
 ---

@@ -5,7 +5,7 @@ district: "গাজীপুর"
 date: 2026-12-02
 description: "ভাওয়াল জাতীয় উদ্যান গাজীপুর: শালবন, ইতিহাস, ঢাকা থেকে কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_Road_of_Bhawal_Nationa_Park,_Gazipur.jpg?width=900"
-cover_credit: "ভাওয়াল জাতীয় উদ্যানের শালবনের ভেতর দিয়ে রাস্তা — ছবি: Shimul Mohammad, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ভাওয়াল জাতীয় উদ্যানের শালবনের ভেতর দিয়ে রাস্তা — ছবি: Shimul Mohammad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_Road_of_Bhawal_Nationa_Park,_Gazipur.jpg)"
 popular: false
 draft: false
 ---

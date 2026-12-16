@@ -97,7 +97,7 @@ def describe(h, district, detail):
     else:
         sentences.append(f"{name} {area + ' এলাকার ' if area else ''}একটি আবাসিক হোটেল, {district} শহরে কাজে বা ঘুরতে এসে থাকার জন্য সুবিধাজনক।")
     if h.get("star"):
-        sentences.append(f"এটি {bn(h['star'])} তারকা মানের {typ} হিসেবে তালিকাভুক্ত।")
+        sentences.append(f"তালিকায় এটি {bn(h['star'])} তারকা মানের {typ} হিসেবে উল্লেখ আছে — বুকিংয়ের আগে হোটেল থেকে যাচাই করে নিন।")
     note = clean_note(h.get("note"))
     if note and name not in note:
         sentences.append(note)
@@ -171,7 +171,7 @@ def main():
         area_txt = f" বেশিরভাগ হোটেল {', '.join(areas)} এলাকায়।" if areas else ""
         lines = [
             "---",
-            f'title: "{possessive(district)} সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া ({bn(len(hotels))}টি)"',
+            f'title: "{possessive(district)} হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া ({bn(len(hotels))}টি)"',
             'category: "হোটেল ও রিসোর্ট"',
             f'district: "{district}"',
             "date: 2026-12-16",
@@ -221,6 +221,8 @@ def main():
                 tel = normalize_tel(h.get("tel") or h["phone"])
                 intl = f" ({tel})" if tel.startswith("+880") and tel not in h["phone"] else ""
                 lines.append(f'- **মোবাইল:** <a href="tel:{tel}">{h["phone"]}</a>{intl}')
+            if not h.get("phone"):
+                lines.append("- **মোবাইল:** নম্বর যাচাই করা যায়নি — লিংক থেকে যোগাযোগ করুন।")
             if detail.get("email"):
                 lines.append(f'- **ইমেইল:** <a href="mailto:{detail["email"]}">{detail["email"]}</a>')
             links = []

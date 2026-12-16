@@ -5,7 +5,7 @@ district: "ঝিনাইদহ"
 date: 2026-12-16
 description: "ঝিনাইদহের কালীগঞ্জের নলডাঙ্গা: বেগবতী নদীর তীরে ১৬৫৬ সাল থেকে গড়ে ওঠা প্রাচীন মন্দির কমপ্লেক্স — ইতিহাস, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/নলডাঙ্গ_মন্দির.jpg?width=900"
-cover_credit: "নলডাঙ্গা মন্দির, ঝিনাইদহ — ছবি: Sagor Bosu, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "নলডাঙ্গা মন্দির, ঝিনাইদহ — ছবি: Sagor Bosu, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A8%E0%A6%B2%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg)"
 popular: false
 draft: false
 ---

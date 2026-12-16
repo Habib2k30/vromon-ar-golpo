@@ -5,7 +5,7 @@ district: "হবিগঞ্জ"
 date: 2026-12-16
 description: "সাতছড়ি জাতীয় উদ্যান হবিগঞ্জ: উল্লুক ও পাখির বন, ট্রেইল, টিপরাপাড়া, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chestnut-headed_Bee-eater_after_splashing_on_water_surface.jpg?width=900"
-cover_credit: "সাতছড়ি জাতীয় উদ্যানে খয়রামাথা সুইচোরা পাখি — ছবি: Princepauljoy, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "সাতছড়ি জাতীয় উদ্যানে খয়রামাথা সুইচোরা পাখি — ছবি: Princepauljoy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chestnut-headed_Bee-eater_after_splashing_on_water_surface.jpg)"
 popular: true
 draft: false
 ---

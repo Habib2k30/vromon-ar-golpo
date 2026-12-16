@@ -5,7 +5,7 @@ district: "পাবনা"
 date: 2026-11-23
 description: "পাবনা ঘুরে দেখা: হার্ডিঞ্জ ব্রিজ, পাকশী, তারাশ ভবন, জোড় বাংলা মন্দির, চাটমোহর শাহী মসজিদ, যাতায়াত ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tarash%20Bhaban%20Pabna.jpg"
-cover_credit: "পাবনা শহরের তারাশ ভবন — ছবি: Nafiur Rahman, CC BY-SA 3.0 (Wikimedia Commons)"
+cover_credit: "পাবনা শহরের তারাশ ভবন — ছবি: Nafiur Rahman, CC BY-SA 3.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tarash_Bhaban_Pabna.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** হার্ডিঞ্জ ব্রিজ রেলসেতু — সেতুর ওপর হাঁটা বা ওঠা যায় না, পাকশীর পাড় থেকে দেখতে হয়। হেমায়েতপুরে দেশের প্রথম বিশেষায়িত মানসিক হাসপাতাল (প্রতিষ্ঠা ১৯৫৭) আছে — এটি একটি চিকিৎসা প্রতিষ্ঠান, পর্যটন স্থান নয়; সেদিকে গেলে রোগীদের গোপনীয়তা ও মর্যাদা সম্মান করুন
 
 ![পাকশীতে পদ্মার ওপর হার্ডিঞ্জ ব্রিজ](https://commons.wikimedia.org/wiki/Special:FilePath/Hardinge%20Bridge%2C%20Pakshi.jpg)
-*ছবি: Abdullahnoman1981, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hardinge%20Bridge%2C%20Pakshi.jpg)*
+*ছবি: Abdullahnoman1981, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hardinge_Bridge,_Pakshi.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -89,7 +89,7 @@ draft: false
 **ব্যবহারিক টিপস:** শহরের মাঝখানে, রিকশায় সহজে যাওয়া যায়। সংরক্ষিত পুরাকীর্তি — দেয়ালে কিছু লিখবেন না, ভাঙা অংশে উঠবেন না।
 
 ![পাবনা শহরের তারাশ ভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Tarash%20Bhaban%20Pabna.jpg)
-*ছবি: Nafiur Rahman, CC BY-SA 3.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tarash%20Bhaban%20Pabna.jpg)*
+*ছবি: Nafiur Rahman, CC BY-SA 3.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tarash_Bhaban_Pabna.jpg)*
 
 ### ৩. জোড় বাংলা মন্দির (গোপীনাথ মন্দির)
 
@@ -104,7 +104,7 @@ draft: false
 **ব্যবহারিক টিপস:** শহর থেকে রিকশা/অটোতে যাওয়া যায়। টেরাকোটা ভঙ্গুর — হাত দিয়ে ঘষবেন না বা ভর দেবেন না।
 
 ![পাবনার জোড় বাংলা মন্দির](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg)
-*ছবি: Md. Sarwar Ul Islam Fakir, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg)*
+*ছবি: Md. Sarwar Ul Islam Fakir, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A7%8B%E0%A6%A1%E0%A6%BC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg)*
 
 ### ৪. সুচিত্রা সেন স্মৃতি সংগ্রহশালা
 
@@ -131,7 +131,7 @@ draft: false
 **ব্যবহারিক টিপস:** পাবনা শহর থেকে বাস/সিএনজিতে ১–১.৫ ঘণ্টা, শেয়ার ভাড়া আনুমানিক ৳৭০–১৫০। এটি চালু মসজিদ — পোশাক ও আচরণে শালীনতা বজায় রাখুন, নামাজের সময় ছবি তুলবেন না।
 
 ![চাটমোহর শাহী মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BE%E0%A6%9F%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%B0%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%20%28%E0%A7%A7%29.jpg)
-*ছবি: Shariful Islam (Masum), CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9A%E0%A6%BE%E0%A6%9F%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%B0%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%20%28%E0%A7%A7%29.jpg)*
+*ছবি: Shariful Islam (Masum), CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9A%E0%A6%BE%E0%A6%9F%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%B0_%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6_(%E0%A7%A7).jpg)*
 
 ### ৬. হান্ডিয়াল জগন্নাথ মন্দির
 

@@ -1,9 +1,11 @@
 ---
-title: "নীলফামারীর সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৭টি)"
+title: "নীলফামারীর হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৭টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "নীলফামারী"
 date: 2026-12-16
 description: "নীলফামারী জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — ইকু হেরিটেজ হোটেল অ্যান্ড রিসোর্ট, এস আই বি এল হোটেল, ডিয়াজ হোটেল অ্যান্ড রিসোর্টসসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cristian_Church_in_Saidpur.jpg?width=900"
+cover_credit: "সৈয়দপুরের পুরনো গির্জা, নীলফামারী — ছবি: Borso712, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cristian_Church_in_Saidpur.jpg)"
 draft: false
 ---
 

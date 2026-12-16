@@ -1,12 +1,12 @@
 ---
-title: "কক্সবাজার ভ্রমণ গাইড: সমুদ্র সৈকত, হিমছড়ি, ইনানী, মেরিন ড্রাইভ, যাতায়াত ও খরচসহ পূর্ণাঙ্গ গাইড"
+title: "কক্সবাজার ভ্রমণ গাইড: সমুদ্র সৈকত, হিমছড়ি, ইনানী, মেরিন ড্রাইভ — যাতায়াত ও খরচ"
 category: "জেলা গাইড"
 district: "কক্সবাজার"
 date: 2026-12-16
 published: 2026-12-16T16:00
 description: "কক্সবাজার ভ্রমণ গাইড: লাবণী-সুগন্ধা-কলাতলী সৈকত, হিমছড়ি, ইনানী, মেরিন ড্রাইভ, মহেশখালী, রামু, সেন্ট মার্টিন সতর্কতা, যাতায়াত, হোটেল ও ৩ দিন ২ রাতের আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s_Bazar_sea_Beach_%28evening_sunset%29.jpg?width=900"
-cover_credit: "কক্সবাজার সমুদ্র সৈকত — ছবি: Thomas Faraday, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "কক্সবাজার সমুদ্র সৈকত — ছবি: Thomas Faraday, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cox%27s_Bazar_sea_Beach_(evening_sunset).jpg)"
 popular: true
 draft: false
 ---
@@ -68,7 +68,7 @@ draft: false
 **ব্যবহারিক টিপস:** পাহাড়ে ওঠার সিঁড়ি খাড়া হতে পারে, আরামদায়ক জুতা পরুন। প্রবেশ ফি থাকতে পারে — গেটে জেনে নিন।
 
 ![হিমছড়ি পাহাড়চূড়া থেকে সৈকতের দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Himchari_Hill_Top_View.jpg?width=900)
-*ছবি: Faizmomen, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Himchari_Hill_Top_View.jpg)*
+*ছবি: Faizmomen, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Himchari_Hill_Top_View.jpg)*
 
 বিস্তারিত: [হিমছড়ির পোস্ট](himchhari)।
 
@@ -85,7 +85,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবাল পাথরে হাঁটতে গিয়ে পা কাটতে পারে — স্যান্ডেল পরে সাবধানে হাঁটুন। পাথর ভেঙে বা তুলে আনবেন না, এতে সৈকতের ক্ষতি হয়।
 
 ![ইনানী সমুদ্র সৈকত](https://commons.wikimedia.org/wiki/Special:FilePath/Inani_sea_beach_at_Cox's_Bazar.jpg?width=900)
-*ছবি: Syed Sajidul Islam, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Inani_sea_beach_at_Cox's_Bazar.jpg)*
+*ছবি: Syed Sajidul Islam, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Inani_sea_beach_at_Cox%27s_Bazar.jpg)*
 
 বিস্তারিত: [ইনানী সৈকতের পোস্ট](inani-beach)।
 
@@ -102,7 +102,7 @@ draft: false
 **ব্যবহারিক টিপস:** গাড়ি ভাড়ার সময় কোথায় কোথায় থামবে আর মোট কতক্ষণ, আগে ঠিক করে নিন। রাস্তায় ছবি তুলতে গাড়ি থামালে নিরাপদ জায়গা বেছে নিন।
 
 ![কক্সবাজারের মেরিন ড্রাইভ](https://commons.wikimedia.org/wiki/Special:FilePath/Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox's_Bazar.jpg?width=900)
-*ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox's_Bazar.jpg)*
+*ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox%27s_Bazar.jpg)*
 
 বিস্তারিত: [মেরিন ড্রাইভের পোস্ট](marine-drive-coxs-bazar)।
 
@@ -119,7 +119,7 @@ draft: false
 **ব্যবহারিক টিপস:** নৌকা/স্পিডবোটের ভাড়া ওঠার আগে ঠিক করে নিন, লাইফ জ্যাকেট আছে কিনা দেখে নিন। আবহাওয়া খারাপ থাকলে নৌভ্রমণ এড়িয়ে চলুন।
 
 ![মহেশখালীর আদিনাথ মন্দির](https://commons.wikimedia.org/wiki/Special:FilePath/Adinath_temple_2.JPG?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Adinath_temple_2.JPG)*
+*ছবি: Tanweer Morshed, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Adinath_temple_2.JPG)*
 
 বিস্তারিত: [মহেশখালী দ্বীপের পোস্ট](maheshkhali-island)।
 
@@ -136,7 +136,7 @@ draft: false
 **ব্যবহারিক টিপস:** ধর্মীয় স্থান — শালীন পোশাক পরুন, ছবি তোলার আগে অনুমতি নিন, জুতা খুলে ঢুকুন যেখানে নির্দেশ আছে।
 
 ![রামুর বৌদ্ধ বিহার](https://commons.wikimedia.org/wiki/Special:FilePath/Rangkut_Banasram_Pilgrimage_Monastery,_Ramu_(11).jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rangkut_Banasram_Pilgrimage_Monastery,_Ramu_(11).jpg)*
+*ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rangkut_Banasram_Pilgrimage_Monastery,_Ramu_(11).jpg)*
 
 বিস্তারিত: [রামু বৌদ্ধ বিহারের পোস্ট](ramu-buddhist-temple)।
 
@@ -153,7 +153,7 @@ draft: false
 **ব্যবহারিক টিপস:** সেন্ট মার্টিনের টিকিট বা প্যাকেজের জন্য অগ্রিম টাকা পাঠানোর আগে অনুমোদিত জাহাজ ও ট্রাভেল পাসের সর্বশেষ নিয়ম যাচাই করুন। নিয়ম না মিললে টেকনাফ পর্যন্ত ঘুরেই ফিরে আসুন — ঝুঁকি নেবেন না।
 
 ![সেন্ট মার্টিন দ্বীপের জেটি](https://commons.wikimedia.org/wiki/Special:FilePath/Jetty_at_St._Martin_island.JPG?width=900)
-*ছবি: Rafio aumi, Wikimedia Commons (CC0 1.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jetty_at_St._Martin_island.JPG)*
+*ছবি: Rafio aumi, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jetty_at_St._Martin_island.JPG)*
 
 বিস্তারিত: [সেন্ট মার্টিন দ্বীপের পোস্ট](saint-martin-island)।
 

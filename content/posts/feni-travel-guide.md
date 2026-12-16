@@ -5,7 +5,7 @@ district: "ফেনী"
 date: 2026-11-28
 description: "ফেনী ঘুরে দেখা: মুহুরী প্রজেক্ট, বিজয় সিংহ দিঘি, শমসের গাজীর ইতিহাস, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg"
-cover_credit: "বিজয় সিংহ দিঘি, ফেনী — ছবি: ওসমানগনী, CC BY-SA 4.0"
+cover_credit: "বিজয় সিংহ দিঘি, ফেনী — ছবি: ওসমানগনী, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%E0%A6%B0_%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%AF%E0%A6%BC_%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9_%E0%A6%A6%E0%A7%80%E0%A6%98%E0%A6%BF_%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **প্রধান আকর্ষণ:** মুহুরী প্রজেক্ট, বিজয় সিংহ দিঘি, রাজাঝির দিঘি, শমসের গাজীর দিঘি, চাঁদগাজী ভূঁইয়া মসজিদ, প্রতাপপুর জমিদার বাড়ি, শর্শাদী শাহী মসজিদ, পরশুরামের রাবার বাগান
 
 ![মুহুরী প্রজেক্টের পাশে বায়ু বিদ্যুৎ কেন্দ্র, সোনাগাজী, ফেনী](https://commons.wikimedia.org/wiki/Special:FilePath/DinggiNaiaka.jpg)
-*মুহুরী প্রজেক্টের পাশে বায়ু বিদ্যুৎ কেন্দ্র, সোনাগাজী — ছবি: Nibid Anowar, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:DinggiNaiaka.jpg)*
+*মুহুরী প্রজেক্টের পাশে বায়ু বিদ্যুৎ কেন্দ্র, সোনাগাজী — ছবি: Nibid Anowar, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:DinggiNaiaka.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -107,7 +107,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ফি নেই। দিঘির জল অনেক গভীর — সাঁতার না জানলে পানিতে নামবেন না, শিশুদের পাড়ে একা ছাড়বেন না। দিঘির পাড়ে সন্ধ্যায় চটপটির দোকান বসে, স্থানীয়রা পরিবার নিয়ে আসে।
 
 ![বিজয় সিংহ দিঘি, ফেনী](https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg)
-*বিজয় সিংহ দিঘি, ফেনী — ছবি: ওসমানগনী, CC BY-SA 4.0  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg)*
+*বিজয় সিংহ দিঘি, ফেনী — ছবি: ওসমানগনী, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%E0%A6%B0_%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%AF%E0%A6%BC_%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9_%E0%A6%A6%E0%A7%80%E0%A6%98%E0%A6%BF_%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE.jpg)*
 
 ### ৩. রাজাঝির দিঘি
 
@@ -146,7 +146,7 @@ draft: false
 **ব্যবহারিক টিপস:** মসজিদটি এখনো নামাজের জন্য ব্যবহৃত হয় — ভেতরে ঢোকার আগে অনুমতি নিয়ে নিন, আর নামাজের সময় ছবি তোলা থেকে বিরত থাকুন।
 
 ![চাঁদগাজী ভূঁইয়া মসজিদ, ছাগলনাইয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Chandgaji_Bhuiyan_Mosque_1.jpg)
-*চাঁদগাজী ভূঁইয়া মসজিদ, ছাগলনাইয়া — ছবি: Amdadhossain, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandgaji_Bhuiyan_Mosque_1.jpg)*
+*চাঁদগাজী ভূঁইয়া মসজিদ, ছাগলনাইয়া — ছবি: Amdadhossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandgaji_Bhuiyan_Mosque_1.jpg)*
 
 ### ৬. প্রতাপপুর জমিদার বাড়ি (দাগনভূঞা)
 

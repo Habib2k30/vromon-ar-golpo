@@ -5,7 +5,7 @@ district: "ঠাকুরগাঁও"
 date: 2026-11-14
 description: "ঠাকুরগাঁও ঘুরে দেখা: বালিয়া মসজিদ, টাঙ্গন নদী, সূর্যপুরী আমগাছ, রাজবাড়ি, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Front_Elevation_Of_Jamalpur_Zamindar_Bari_Jame_Mosque.jpg"
-cover_credit: "জামালপুর জমিদার বাড়ি জামে মসজিদের সামনের অংশ — ছবি: Rezaul Alam Rafid, Wikimedia Commons"
+cover_credit: "জামালপুর জমিদার বাড়ি জামে মসজিদের সামনের অংশ — ছবি: Rezaul Alam Rafid, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Front_Elevation_Of_Jamalpur_Zamindar_Bari_Jame_Mosque.jpg)"
 popular: false
 draft: false
 ---
@@ -58,7 +58,7 @@ draft: false
 **কী কী আছে দেখার:** প্রায় ৫ ফুট ৩ ইঞ্চি উঁচু মঞ্চের ওপর তিন গম্বুজ ও আট মিনারবিশিষ্ট মসজিদ, চুন-সুরকি আর হাতে পোড়ানো ইটের গাঁথুনি, আর দেয়ালে ইট খোদাই করে বানানো কলস, ঘণ্টা, বাটি, আমলকী ও পদ্মের নকশা। **সবচেয়ে উপযুক্ত সময়:** সকাল বা বিকেলের নরম আলোয়। **কতক্ষণ:** ৪৫ মিনিট–১ ঘণ্টা। **টিপস:** এটি চালু মসজিদ — নামাজের সময় ভেতরে ঢুকতে চাইলে অনুমতি নিন ও পোশাকে শালীনতা রাখুন। প্রবেশে টিকিট লাগে না বলে জানা যায়।
 
 ![ঠাকুরগাঁওয়ের বালিয়া মসজিদের প্রধান ফটক ও সামনের অংশ](https://commons.wikimedia.org/wiki/Special:FilePath/Main_Gate_Balia_Mosque.jpg)
-*ছবি: Alif Arefur, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Main_Gate_Balia_Mosque.jpg)*
+*ছবি: Alif Arefur, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Main_Gate_Balia_Mosque.jpg)*
 
 ### ২. জামালপুর জমিদার বাড়ি জামে মসজিদ
 
@@ -67,7 +67,7 @@ draft: false
 **কী কী আছে দেখার:** তিনটি বড় গম্বুজ, ছাদের ওপর সারি সারি সরু মিনার (বেশিরভাগ সূত্রে ২৮টি, প্রতিটি প্রায় ৩৫ ফুট উঁচু বলে উল্লেখ আছে), লতাপাতা-ফুলের নকশা আর বড় খিলানওয়ালা প্রবেশপথ। **সবচেয়ে উপযুক্ত সময়:** সকাল–বিকেল, দিনের আলোয়। **কতক্ষণ:** ৩০–৪৫ মিনিট। **টিপস:** চালু মসজিদ, টিকিট লাগে না বলে জানা যায়; নামাজের সময় বিরক্ত না করে বাইরে থেকে দেখুন। বালিয়া মসজিদের সঙ্গে একই দিনে দুই দিকে যেতে হলে সময় হাতে রাখুন — দুটি মসজিদ শহরের দুই বিপরীত দিকে।
 
 ![জামালপুর জমিদার বাড়ি জামে মসজিদের সামনের অংশ](https://commons.wikimedia.org/wiki/Special:FilePath/Front_Elevation_Of_Jamalpur_Zamindar_Bari_Jame_Mosque.jpg)
-*ছবি: Rezaul Alam Rafid, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Front_Elevation_Of_Jamalpur_Zamindar_Bari_Jame_Mosque.jpg)*
+*ছবি: Rezaul Alam Rafid, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Front_Elevation_Of_Jamalpur_Zamindar_Bari_Jame_Mosque.jpg)*
 
 ### ৩. লোকায়ন জীবন বৈচিত্র্য জাদুঘর
 
@@ -88,7 +88,7 @@ draft: false
 **কী কী আছে দেখার:** দূর থেকে দেখলে বটগাছ মনে হওয়া বিশাল ছাউনি, মোটা গুঁড়ি আর ছড়ানো ডালপালা; আমের মৌসুমে ছোট আঁটির সুগন্ধি সূর্যপুরী আম। **সবচেয়ে উপযুক্ত সময়:** আম খেতে জুনের শেষ–জুলাই; গাছ দেখতে শীতকালও ভালো। **কতক্ষণ:** ৪৫ মিনিট–১ ঘণ্টা। **টিপস:** প্রবেশ টিকিট ৳২০ ও সকাল ৮টা–সন্ধ্যা ৬টা খোলা থাকে বলে একটি সূত্রে উল্লেখ আছে — গিয়ে মিলিয়ে নিন। সীমান্তঘেঁষা এলাকা, সন্ধ্যার আগেই ফিরে আসুন, কারণ অন্ধকারের পর স্থানীয় অটো কম মেলে। গাছে ওঠা বা ডাল ভাঙা থেকে বিরত থাকুন।
 
 ![হরিণমারীর ঐতিহ্যবাহী সূর্যপুরী আমগাছ](https://commons.wikimedia.org/wiki/Special:FilePath/The_traditional_mango_tree_of_Harinmari,_Baliadangi,_Thakurgaon.jpg)
-*ছবি: অজ্ঞাত আলোকচিত্রী (বালিয়াডাঙ্গী উপজেলা সরকারি ওয়েবসাইট থেকে সংগৃহীত), Wikimedia Commons (CC0 ১.০) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_traditional_mango_tree_of_Harinmari,_Baliadangi,_Thakurgaon.jpg)*
+*ছবি: অজ্ঞাত আলোকচিত্রী (বালিয়াডাঙ্গী উপজেলা সরকারি ওয়েবসাইট থেকে সংগৃহীত), Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_traditional_mango_tree_of_Harinmari,_Baliadangi,_Thakurgaon.jpg)*
 
 ### ৬. বালিয়াডাঙ্গীর সমতলের চা বাগান
 
@@ -97,7 +97,7 @@ draft: false
 **কী কী আছে দেখার:** সবুজ চা বাগানের সারি, ছায়া গাছ আর গ্রাম্য পরিবেশ; সকালের নরম আলোয় ছবি তোলার জন্য দারুণ। **সবচেয়ে উপযুক্ত সময়:** সকাল, অক্টোবর–মার্চ অথবা বর্ষার সবুজ মৌসুম। **কতক্ষণ:** ৩০ মিনিট–১ ঘণ্টা। **টিপস:** এগুলো ব্যক্তিগত বাগান — ভেতরে ঢোকার আগে অনুমতি নিন, চা পাতা ছিঁড়বেন না। আমগাছ দেখার পথেই বাগানগুলো পড়ে, তাই দুটি একসাথে পরিকল্পনা করুন।
 
 ![বালিয়াডাঙ্গী উপজেলার সমতলের চা বাগান](https://commons.wikimedia.org/wiki/Special:FilePath/Tea_garden_in_Baliadangi_Upazila,_Thakurgaon_District.jpg)
-*ছবি: ArafatAtik, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tea_garden_in_Baliadangi_Upazila,_Thakurgaon_District.jpg)*
+*ছবি: ArafatAtik, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tea_garden_in_Baliadangi_Upazila,_Thakurgaon_District.jpg)*
 
 ### ৭. রাজা টংকনাথের রাজবাড়ি, রানীশংকৈল
 
@@ -106,7 +106,7 @@ draft: false
 **কী কী আছে দেখার:** বিশাল সিংহদরজা, লাল রঙের দালানে ভিক্টোরিয়ান ধাঁচের অলংকরণ, কাছারি বাড়ি, দুটি পুকুর, কাছের রামচন্দ্র (জয়কালী) মন্দির আর কুলিক নদীর পাড়। **সবচেয়ে উপযুক্ত সময়:** শীতকালের বিকেলের নরম আলোয়। **কতক্ষণ:** ১–১.৫ ঘণ্টা। **টিপস:** টিকিটের ব্যবস্থা নেই বলে জানা যায়। ভবন জীর্ণ — ভাঙা দেয়াল ও ছাদের নিচে সাবধানে চলুন, ঝুঁকিপূর্ণ অংশে উঠবেন না।
 
 ![রানীশংকৈলে কুলিক নদী, রাজা টংকনাথের রাজবাড়ির পাশ দিয়ে বয়ে গেছে](https://commons.wikimedia.org/wiki/Special:FilePath/Kulik_River_(1)_02.jpg)
-*ছবি: Anup Sadi, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kulik_River_(1)_02.jpg)*
+*ছবি: Anup Sadi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kulik_River_(1)_02.jpg)*
 
 ### ৮. হরিপুর রাজবাড়ি
 
@@ -115,7 +115,7 @@ draft: false
 **কী কী আছে দেখার:** দোতলা প্রাসাদ ভবন, ফুল-লতাপাতার অলংকরণ, পূর্ব দেয়ালে জগেন্দ্র নারায়ণের আবক্ষ মূর্তির সারি, শিব মন্দির ও নাটমন্দির। **সবচেয়ে উপযুক্ত সময়:** অক্টোবর–মার্চ, সকাল বা বিকেল। **কতক্ষণ:** ১–১.৫ ঘণ্টা। **টিপস:** ভবনের অবস্থা জীর্ণ — ভাঙা ইট ও সিঁড়ির কাছে সাবধান থাকুন। টিকিটের ব্যবস্থা নেই বলে জানা যায়, গিয়ে মিলিয়ে নিন। রানীশংকৈল থেকে হরিপুর আলাদা পথ, তাই দুটি একদিনে করতে হলে সকাল সকাল বের হতে হবে।
 
 ![হরিপুর উপজেলায় হরিপুর রাজবাড়ির একটি ভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Haripur_Rajbari_3.JPG)
-*ছবি: Anup Sadi, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Haripur_Rajbari_3.JPG)*
+*ছবি: Anup Sadi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Haripur_Rajbari_3.JPG)*
 
 ## কী খাবেন, কোথায় খাবেন
 

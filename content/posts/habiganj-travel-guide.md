@@ -5,7 +5,7 @@ district: "হবিগঞ্জ"
 date: 2026-12-09
 description: "হবিগঞ্জ ঘুরে দেখা: সাতছড়ি বন, রেমা-কালেঙ্গা, তেলিয়াপাড়া, শংকরপাশা মসজিদ, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Capped%20langur%2C%20Satchari%20National%20Park%2001.jpg"
-cover_credit: "সাতছড়ি জাতীয় উদ্যানে গাছের ডালে চশমাপরা হনুমান — ছবি: Md shahanshah bappy, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "সাতছড়ি জাতীয় উদ্যানে গাছের ডালে চশমাপরা হনুমান — ছবি: Md shahanshah bappy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Capped_langur,_Satchari_National_Park_01.jpg)"
 popular: true
 draft: false
 ---
@@ -33,7 +33,7 @@ draft: false
 - **বিকল্প ২য় দিন:** রেমা-কালেঙ্গার বদলে বানিয়াচং গ্রাম ও বিথঙ্গল আখড়া (২–৩ ঘণ্টা) — হাওরের দৃশ্যসহ
 
 ![সাতছড়ি জাতীয় উদ্যানের ঘন বন, হবিগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Satchari%20National%20Park%2C%20Habiganj%2C%20Sylhet.jpg)
-*ছবি: Abdul Momin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Satchari%20National%20Park%2C%20Habiganj%2C%20Sylhet.jpg)*
+*ছবি: Abdul Momin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Satchari_National_Park,_Habiganj,_Sylhet.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -86,7 +86,7 @@ draft: false
 **প্রায়োগিক নোট:** প্রবেশ ফি প্রাপ্তবয়স্ক ৳১১৫ (ভ্যাটসহ; ২০২৪ সালের প্রজ্ঞাপনে ৳১০০ নির্ধারণ করা হয়েছিল), ছাত্র ও ১২ বছরের কম বয়সী ৳৫৭, বিদেশি ~১০ মার্কিন ডলার। পুরোনো কোনো কোনো গাইডে ৳২০–৫০ লেখা আছে — গেটে গিয়ে মিলিয়ে নিন। গাইডের ফি ট্রেইল অনুযায়ী ৳১৫০–৫০০; চিহ্নিত পথের বাইরে গাইড ছাড়া যাওয়া নিষেধ। বনের ভেতরে মোবাইল নেটওয়ার্ক দুর্বল — গভীরে গাইড ছাড়া যাবেন না।
 
 ![সাতছড়ি জাতীয় উদ্যানে গাছের ডালে চশমাপরা হনুমান](https://commons.wikimedia.org/wiki/Special:FilePath/Capped%20langur%2C%20Satchari%20National%20Park%2001.jpg)
-*ছবি: Md shahanshah bappy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Capped%20langur%2C%20Satchari%20National%20Park%2001.jpg)*
+*ছবি: Md shahanshah bappy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Capped_langur,_Satchari_National_Park_01.jpg)*
 
 ### ২. রেমা-কালেঙ্গা বন্যপ্রাণী অভয়ারণ্য
 
@@ -101,7 +101,7 @@ draft: false
 **প্রায়োগিক নোট:** প্রবেশ ~৳৩০; ইকো-গাইড ~৳৫০০। সাতছড়ির তুলনায় এখানে পথ কিছুটা কাঁচা আর দূরে — স্থানীয় গাইড নেওয়া ভালো, আর দিনের আলো থাকতে ফিরে আসুন। চুনারুঘাট থেকে অটোরিকশায় যাওয়া-আসা ~৳৬০০–৮০০।
 
 ![রেমা-কালেঙ্গা বন্যপ্রাণী অভয়ারণ্যের বন বিভাগের রেস্ট হাউস](https://commons.wikimedia.org/wiki/Special:FilePath/Rema-Kalenga%20Wildlife%20Sanctuary.jpg)
-*ছবি: Sanjida Showmi Shithi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rema-Kalenga%20Wildlife%20Sanctuary.jpg)*
+*ছবি: Sanjida Showmi Shithi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rema-Kalenga_Wildlife_Sanctuary.jpg)*
 
 ### ৩. তেলিয়াপাড়া চা বাগান ও মুক্তিযুদ্ধ স্মৃতি কমপ্লেক্স
 
@@ -128,7 +128,7 @@ draft: false
 **প্রায়োগিক নোট:** প্রবেশ ফ্রি। নামাজের সময় ও ধর্মীয় পরিবেশের প্রতি সম্মান দেখান; ছবি তোলার আগে অনুমতি নিন। শহর থেকে অটোরিকশায় যাওয়া-আসা ~৳৮০–১২০।
 
 ![শংকরপাশা শাহী মসজিদ (উচাইল মসজিদ), হবিগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Uchail%20mosque%201.jpg)
-*ছবি: Nurunnabi Tareq, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Uchail%20mosque%201.jpg)*
+*ছবি: Nurunnabi Tareq, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Uchail_mosque_1.jpg)*
 
 ### ৫. বানিয়াচং গ্রাম ও সাগর দিঘি
 
@@ -155,7 +155,7 @@ draft: false
 **প্রায়োগিক নোট:** প্রবেশ ফ্রি; ছোট অনুদান দেওয়ার রীতি আছে। হবিগঞ্জ শহর থেকে সিএনজিতে বানিয়াচং বাজার পর্যন্ত ~৪০ মিনিট, তারপর স্থানীয় অটোতে ~২০ মিনিট। বর্ষায় (জুলাই–সেপ্টেম্বর) রাস্তা ডুবে গেলে বানিয়াচং থেকে নৌকায় যেতে হবে — আগেই স্থানীয়ভাবে খোঁজ নিন। ধর্মীয় স্থান হিসেবে শালীন পোশাক ও আচরণ মেনে চলুন।
 
 ![বিথঙ্গল আখড়া, বানিয়াচং, হবিগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Bithangol%20Abbas%202.jpg)
-*ছবি: Abbas Tarafder, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bithangol%20Abbas%202.jpg)*
+*ছবি: Abbas Tarafder, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bithangol_Abbas_2.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

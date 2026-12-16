@@ -5,7 +5,7 @@ district: "পটুয়াখালী"
 date: 2026-12-16
 description: "কুয়াকাটা সমুদ্র সৈকত পটুয়াখালী: একই সৈকতে সূর্যোদয় ও সূর্যাস্ত, ঢাকা থেকে বাস-লঞ্চ, থাকা, খাবার, আনুমানিক খরচ ও সেরা সময়ের তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_at_Kuakata_beach.JPG?width=900"
-cover_credit: "কুয়াকাটা সৈকতে সূর্যোদয়, পটুয়াখালী — ছবি: Happiest persoN, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "কুয়াকাটা সৈকতে সূর্যোদয়, পটুয়াখালী — ছবি: Happiest persoN, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunrise_at_Kuakata_beach.JPG)"
 popular: true
 draft: false
 ---

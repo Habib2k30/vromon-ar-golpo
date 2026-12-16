@@ -2,7 +2,7 @@
    সহজ, পরিষ্কার, সাদা ব্যাকগ্রাউন্ড। রঙ শুধু হেডার/বাটন/কার্ডের ছোট অ্যাকসেন্টে। */
 :root{
   --green-900:#201106; --green-800:#141414; --green-700:#1c1c1c; --green-600:#d35400; --green-500:#f07020;
-  --accent:#e85d04; --accent-dark:#242424; --gold:#e85d04;
+  --accent:#c2410c; --accent-bright:#e85d04; --accent-dark:#242424; --gold:#e85d04;
   --sand:#ffffff; --paper:#ffffff; --ink:#1a1a1a; --muted:#5c5c5c;
   --line:#e8e8e8; --radius:12px;
   --shadow-sm:0 1px 2px rgba(20,12,4,.05),0 4px 14px rgba(20,12,4,.05);
@@ -1780,3 +1780,23 @@ body{top:0!important}
 @media(max-width:1180px){.brand-logo{height:50px}}
 @media(max-width:1024px){.brand-logo{height:48px}}
 @media(max-width:640px){.brand-logo{height:44px;max-width:62vw}.footer-logo img{height:52px;max-width:260px}}
+
+/* audit fixes 2026-12-16 */
+.skip-link{position:absolute;left:-9999px;top:0;background:#141414;color:#fff;padding:10px 16px;z-index:999;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}
+textarea:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar-social a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.lang-toggle button{min-height:44px;min-width:44px}
+.menu-btn{min-width:44px;min-height:44px}
+.img-broken{display:flex;align-items:center;justify-content:center;min-height:180px;background:linear-gradient(135deg,#fff4ea,#ffd9bd);color:#7c2d12;font-weight:700}
+.guide-thumb{position:relative;background:linear-gradient(135deg,#fff4ea,#ffd9bd)}
+.guide-cover img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.search-hit.search-active,.search-hit[aria-selected="true"]{background:#fff4ea;outline:2px solid var(--accent)}
+.search-retry,.hotel-more,.hotel-retry,.train-more-btn,.bus-more-btn{display:block;margin:14px auto;padding:10px 22px;border:2px solid var(--accent);border-radius:999px;background:#fff;color:var(--accent);font-weight:700;cursor:pointer;min-height:44px}
+label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.calc-error{color:#b91c1c;font-weight:700;margin-top:8px}
+@media(max-width:640px){.site-header,.site-footer{background-size:cover}}
+
+.header-search{max-width:760px;margin:10px auto;padding:0 12px;position:relative}
+.header-search[hidden]{display:none}
+.sajek-warn{display:block;color:#b91c1c;font-weight:700}

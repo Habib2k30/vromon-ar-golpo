@@ -5,7 +5,7 @@ district: "বরিশাল"
 date: 2026-12-16
 description: "দুর্গাসাগর দীঘি বরিশাল: মাধবপাশার ইতিহাস, মাঝখানের দ্বীপ, অতিথি পাখি, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Durga_Sagor_Dighi_at_Madhabpasha,_Barisal.jpg?width=900"
-cover_credit: "মাধবপাশায় দুর্গাসাগর দীঘি, বরিশাল — ছবি: Mamunurrashidkazi, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মাধবপাশায় দুর্গাসাগর দীঘি, বরিশাল — ছবি: Mamunurrashidkazi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Durga_Sagor_Dighi_at_Madhabpasha,_Barisal.jpg)"
 popular: true
 draft: false
 ---
@@ -57,7 +57,7 @@ draft: false
 **ব্যবহারিক টিপস:** দীঘিতে নামা বা সাঁতার কাটা থেকে বিরত থাকুন; পাড়ের কিনারায় সাবধানে চলুন, শিশুদের চোখে চোখে রাখুন।
 
 ![দুর্গাসাগর, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/দুর্গাসাগর.JPG?width=900)
-*ছবি: Gmmasum91, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:দুর্গাসাগর.JPG)*
+*ছবি: Gmmasum91, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A6%B0.JPG)*
 
 ### ২. পাড়, ঘাট ও গাছের সারি
 

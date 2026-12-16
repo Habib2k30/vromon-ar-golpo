@@ -5,14 +5,14 @@ district: "মানিকগঞ্জ"
 date: 2026-11-09
 description: "মানিকগঞ্জ ঘুরে দেখা: বালিয়াটি জমিদার বাড়ি, তেওতা, আরিচা-পাটুরিয়া ঘাট, হাজারী গুড়, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Manikganj_district_locator_map.svg"
-cover_credit: "বাংলাদেশের মানচিত্রে মানিকগঞ্জ জেলার অবস্থান — মানচিত্র: C1MM (NordNordWest-এর কাজের ভিত্তিতে), Wikimedia Commons (CC BY-SA ৩.০)"
+cover_credit: "বাংলাদেশের মানচিত্রে মানিকগঞ্জ জেলার অবস্থান — মানচিত্র: C1MM (NordNordWest-এর কাজের ভিত্তিতে), Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_Manikganj_district_locator_map.svg)"
 popular: false
 draft: false
 ---
 এই লেখায় যাতায়াত, থাকা, খাওয়া আর খরচের ধারণাসহ সব দরকারি তথ্য এক জায়গায় সাজিয়ে দিলাম। ঢাকার খুব কাছের জেলা হলেও মানিকগঞ্জে দেখার মতো জায়গা কম নয়। একদিকে সাটুরিয়ার বালিয়াটি জমিদার বাড়ির বিশাল প্রাসাদ, অন্যদিকে শিবালয়ের তেওতা জমিদার বাড়ি আর নবরত্ন মঠ ঘিরে নজরুল-প্রমীলা দেবীর স্মৃতি। তার সঙ্গে আছে পদ্মা-যমুনার পাড়, আরিচা ও পাটুরিয়া ফেরিঘাট, হরিরামপুরের বিস্তীর্ণ চর আর বিখ্যাত হাজারী গুড়। ঢাকা থেকে মাত্র দেড়-দুই ঘণ্টার পথ বলে চাইলে একদিনেও ঘোরা যায়, তবে ধীরে-সুস্থে সব দেখতে ২ দিন ১ রাতের পরিকল্পনাই ভালো।
 
 ![মানিকগঞ্জের বালিয়াটি জমিদার বাড়ির প্রাসাদ ভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Palace_2.jpg)
-*ছবি: Nahid Sultan, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Palace_2.jpg)*
+*ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Palace_2.jpg)*
 
 ## সংক্ষেপে জেনে নিন
 
@@ -24,7 +24,7 @@ draft: false
 - **খেয়াল রাখুন:** বালিয়াটি জমিদার বাড়ি রবিবার বন্ধ ও সোমবার অর্ধদিবস থাকে বলে জানা যায় — সপ্তাহের দিন মিলিয়ে পরিকল্পনা করুন। শীতের কুয়াশায় ফেরি চলাচল বন্ধ থাকতে পারে, তাই ফেরির ওপর নির্ভর করে টাইট পরিকল্পনা করবেন না
 
 ![বাংলাদেশের মানচিত্রে মানিকগঞ্জ জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Manikganj_district_locator_map.svg)
-*মানচিত্র: C1MM (NordNordWest-এর কাজের ভিত্তিতে), Wikimedia Commons (CC BY-SA ৩.০) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_Manikganj_district_locator_map.svg)*
+*মানচিত্র: C1MM (NordNordWest-এর কাজের ভিত্তিতে), Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_Manikganj_district_locator_map.svg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -61,7 +61,7 @@ draft: false
 **কী কী আছে দেখার:** সারি সারি স্তম্ভওয়ালা প্রাসাদ ভবন, জাদুঘরের সংগ্রহ, পুকুরঘাট আর সবুজ প্রাঙ্গণ। **সবচেয়ে উপযুক্ত সময়:** সকাল বা বিকেলের নরম আলোয়; গ্রীষ্মে (এপ্রিল–সেপ্টেম্বর) সকাল ১০টা–সন্ধ্যা ৬টা ও শীতে (অক্টোবর–মার্চ) সকাল ৯টা–বিকেল ৫টা খোলা থাকে বলে জানা যায়। **কতক্ষণ:** ১.৫–২ ঘণ্টা। **টিপস:** রবিবার পুরো দিন বন্ধ ও সোমবার অর্ধদিবস (দুপুরের পর খোলে) থাকে বলে একাধিক সূত্রে উল্লেখ আছে, সরকারি ছুটির দিনেও বন্ধ থাকে — দিন মিলিয়ে যান। দেশি দর্শনার্থীর টিকিট প্রায় ৳২০–৩০ বলে জানা যায়, গেটের বোর্ডে দেখে নিন। দুপুরে নামাজ/খাবারের বিরতি থাকতে পারে।
 
 ![সাটুরিয়ার বালিয়াটি জমিদার বাড়ির প্রাসাদ](https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Jamindar_Bari_(140699635).jpeg)
-*ছবি: Topu Saha, Wikimedia Commons (CC BY-SA ৩.০) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Jamindar_Bari_(140699635).jpeg)*
+*ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Jamindar_Bari_(140699635).jpeg)*
 
 ### ২. তেওতা জমিদার বাড়ি ও নবরত্ন মঠ, শিবালয়
 
@@ -96,7 +96,7 @@ draft: false
 **কী কী আছে দেখার/করবেন:** ঘাট থেকে ফেরি ও নদীর দৃশ্য, বিকেলে সূর্যাস্ত। **সবচেয়ে উপযুক্ত সময়:** বিকেল। **কতক্ষণ:** ৪৫ মিনিট–১ ঘণ্টা। **টিপস:** তেওতা জমিদার বাড়ি দেখার সঙ্গে একই বেলায় ঘাটে সময় কাটান। জনসমাগমের জায়গাতেই থাকুন, নৌকায় উঠলে লাইফ জ্যাকেট চেয়ে নিন। শীতের কুয়াশায় ফেরি বন্ধ থাকতে পারে — পারাপারের পরিকল্পনা থাকলে আগেই খোঁজ নিন, ফেরির সময়ের নিশ্চয়তা ধরে নেবেন না।
 
 ![মানিকগঞ্জের আরিচা ঘাটে ফেরি ও যমুনা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Aricha_Ghat_Manikganj_Bangladesh.JPG)
-*ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY ৩.০) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Aricha_Ghat_Manikganj_Bangladesh.JPG)*
+*ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Aricha_Ghat_Manikganj_Bangladesh.JPG)*
 
 ### ৭. পাটুরিয়া ঘাট, শিবালয়
 
@@ -105,7 +105,7 @@ draft: false
 **কী কী আছে দেখার/করবেন:** ফেরিঘাটের কর্মব্যস্ততা, পদ্মা নদীর দৃশ্য আর সূর্যাস্ত। **সবচেয়ে উপযুক্ত সময়:** বিকেল। **কতক্ষণ:** ৪৫ মিনিট–১ ঘণ্টা। **টিপস:** ঘাট এলাকায় যানবাহনের ভিড় থাকে — সাবধানে চলুন, শিশুদের হাত ধরে রাখুন। কুয়াশা ও নদীর স্রোতে ফেরি চলাচল ব্যাহত হতে পারে; ২০২৬ সালের নভেম্বরে কুয়াশায় ফেরি বন্ধের খবর এসেছে, তাই পারাপারের দরকার হলে আগেই খোঁজ নিন। ঘাটের কাছের হোটেল-রেস্তোরাঁয় খাওয়া-দাওয়ার ব্যবস্থা আছে।
 
 ![শিবালয়ের পাটুরিয়া ফেরিঘাট](https://commons.wikimedia.org/wiki/Special:FilePath/Paturia_Fari_Ghat.jpg)
-*ছবি: Gour.roy, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Paturia_Fari_Ghat.jpg)*
+*ছবি: Gour.roy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Paturia_Fari_Ghat.jpg)*
 
 ### ৮. হরিরামপুরের পদ্মার চর ও ঝিটকার হাজারী গুড়
 
@@ -114,7 +114,7 @@ draft: false
 **কী কী আছে দেখার/করবেন:** চরের খোলা প্রান্তর, শীতে সরিষা ক্ষেত, আর মৌসুমে (নভেম্বর–জানুয়ারি) গুড় তৈরির প্রক্রিয়া। **সবচেয়ে উপযুক্ত সময়:** শীতের সকাল — গুড় তৈরি দেখতে ও কিনতে ভোরে যাওয়াই ভালো। **কতক্ষণ:** ১.৫–২ ঘণ্টা (যাতায়াতসহ আরও বেশি)। **টিপস:** ১ কেজি হাজারী গুড় বানাতে প্রায় ১০–১৫ কেজি/লিটার খেজুরের রস লাগে বলে জানা যায়, তাই দামও বেশি — খুচরা দাম কেজিতে প্রায় ৳১,৮০০–২,০০০ পর্যন্ত হতে পারে। নকল গুড়ের অভিযোগও আছে, তাই সরাসরি প্রস্তুতকারক বা বিশ্বস্ত প্যাকেট থেকে কিনুন। চরে নামলে নরম বালি ও পানির ধার থেকে সাবধান থাকুন, সন্ধ্যার আগেই ফিরুন।
 
 ![মানিকগঞ্জের আকাশে বিকেলের সূর্যাস্ত](https://commons.wikimedia.org/wiki/Special:FilePath/Afternoon_view_of_Manikganj_01.jpg)
-*ছবি: Asivechowdhury, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Afternoon_view_of_Manikganj_01.jpg)*
+*ছবি: Asivechowdhury, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Afternoon_view_of_Manikganj_01.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

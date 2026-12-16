@@ -5,7 +5,7 @@ district: "নোয়াখালী"
 date: 2026-12-16
 description: "নিঝুম দ্বীপ নোয়াখালী: হাতিয়া হয়ে লঞ্চ-ট্রলারে যাওয়ার উপায়, চিত্রা হরিণ, কেওড়া বন, থাকা, আনুমানিক খরচ, সেরা সময় ও নিরাপত্তা টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(03).jpg?width=900"
-cover_credit: "নিঝুম দ্বীপের বন ও প্রকৃতি, নোয়াখালী — ছবি: সাইফুল আপু (Md Saiful Islam Khan), Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "নিঝুম দ্বীপের বন ও প্রকৃতি, নোয়াখালী — ছবি: সাইফুল আপু (Md Saiful Islam Khan), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nijhum_Dwip_(03).jpg)"
 popular: true
 draft: false
 ---

@@ -5,7 +5,7 @@ district: "ভোলা"
 date: 2026-12-16
 description: "মনপুরা দ্বীপ ভোলা: দখিনা হাওয়া সৈকত, ম্যানগ্রোভ বন, হরিণ, সদরঘাট থেকে সরাসরি লঞ্চে যাওয়ার উপায়, থাকা ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/River_Erosion_Padma_River_Bangladesh_Monpura_Dec_2009.jpg?width=900"
-cover_credit: "মনপুরায় মেঘনার ভাঙন (২০০৯ সালের ছবি), ভোলা — ছবি: Afzal Hossain Noman, Wikimedia Commons (কপিরাইটধারীর অনুমতিতে কৃতিত্বসহ ব্যবহারযোগ্য)"
+cover_credit: "মনপুরায় মেঘনার ভাঙন (২০০৯ সালের ছবি), ভোলা — ছবি: Afzal Hossain Noman, Wikimedia Commons (Attribution only licence) (কপিরাইটধারীর অনুমতিতে কৃতিত্বসহ ব্যবহারযোগ্য) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:River_Erosion_Padma_River_Bangladesh_Monpura_Dec_2009.jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,২০০–৩,৯০০ (ডেকের লঞ্চে; বিস্তারিত নিচে)
 
 ![মনপুরায় মেঘনার ভাঙন, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/River_Erosion_Padma_River_Bangladesh_Monpura_Dec_2009.jpg?width=900)
-*মনপুরায় মেঘনার ভাঙন (২০০৯ সালের ছবি) — ছবি: Afzal Hossain Noman, Wikimedia Commons (কপিরাইটধারীর অনুমতিতে কৃতিত্বসহ ব্যবহারযোগ্য) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:River_Erosion_Padma_River_Bangladesh_Monpura_Dec_2009.jpg)*
+*মনপুরায় মেঘনার ভাঙন (২০০৯ সালের ছবি) — ছবি: Afzal Hossain Noman, Wikimedia Commons (Attribution only licence) (কপিরাইটধারীর অনুমতিতে কৃতিত্বসহ ব্যবহারযোগ্য) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:River_Erosion_Padma_River_Bangladesh_Monpura_Dec_2009.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

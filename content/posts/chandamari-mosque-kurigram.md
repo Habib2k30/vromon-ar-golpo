@@ -5,7 +5,7 @@ district: "কুড়িগ্রাম"
 date: 2026-12-16
 description: "রাজারহাটের চান্দামারী মণ্ডলপাড়া জামে মসজিদ: শতাব্দীপ্রাচীন তিন গম্বুজের ইতিহাস, কিভাবে যাবেন, খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandamari_mosqu1.jpg?width=900"
-cover_credit: "রাজারহাটের চান্দামারী মণ্ডলপাড়া জামে মসজিদ — ছবি: Antor Habib, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "রাজারহাটের চান্দামারী মণ্ডলপাড়া জামে মসজিদ — ছবি: Antor Habib, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandamari_mosqu1.jpg)"
 popular: false
 draft: false
 ---

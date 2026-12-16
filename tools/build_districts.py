@@ -24,9 +24,9 @@ DISTRICTS = [
     ("chandpur","চাঁদপুর","চট্টগ্রাম","chandpur"),("brahmanbaria","ব্রাহ্মণবাড়িয়া","চট্টগ্রাম","brahmanbaria"),
     ("feni","ফেনী","চট্টগ্রাম","feni"),("noakhali","নোয়াখালী","চট্টগ্রাম","noakhali"),
     ("lakshmipur","লক্ষ্মীপুর","চট্টগ্রাম","lakshmipur"),
-    ("khulna","খুলনা","খুলনা","khulna"),("jashore","যশোর","খুলনা",None),
+    ("khulna","খুলনা","খুলনা","khulna"),("jashore","যশোর","খুলনা","jashore"),
     ("kushtia","কুষ্টিয়া","খুলনা","kushtia"),("satkhira","সাতক্ষীরা","খুলনা","satkhira"),
-    ("bagerhat","বাগেরহাট","খুলনা",None),("jhenaidah","ঝিনাইদহ","খুলনা","jhenaidah"),
+    ("bagerhat","বাগেরহাট","খুলনা","bagerhat"),("jhenaidah","ঝিনাইদহ","খুলনা","jhenaidah"),
     ("magura","মাগুরা","খুলনা","magura"),("narail","নড়াইল","খুলনা","narail"),
     ("chuadanga","চুয়াডাঙ্গা","খুলনা","chuadanga"),("meherpur","মেহেরপুর","খুলনা","meherpur"),
     ("rajshahi","রাজশাহী","রাজশাহী","rajshahi"),("bogura","বগুড়া","রাজশাহী","bogura"),
@@ -36,12 +36,12 @@ DISTRICTS = [
     ("barishal","বরিশাল","বরিশাল","barishal"),("patuakhali","পটুয়াখালী","বরিশাল","kuakata"),
     ("bhola","ভোলা","বরিশাল","bhola"),("barguna","বরগুনা","বরিশাল","barguna"),
     ("pirojpur","পিরোজপুর","বরিশাল","pirojpur"),("jhalokathi","ঝালকাঠি","বরিশাল","jhalokathi"),
-    ("sylhet","সিলেট","সিলেট",None),("moulvibazar","মৌলভীবাজার","সিলেট",None),
-    ("habiganj","হবিগঞ্জ","সিলেট","habiganj"),("sunamganj","সুনামগঞ্জ","সিলেট",None),
+    ("sylhet","সিলেট","সিলেট","sylhet"),("moulvibazar","মৌলভীবাজার","সিলেট","moulvibazar"),
+    ("habiganj","হবিগঞ্জ","সিলেট","habiganj"),("sunamganj","সুনামগঞ্জ","সিলেট","sunamganj"),
     ("rangpur","রংপুর","রংপুর","rangpur"),("dinajpur","দিনাজপুর","রংপুর","dinajpur"),
     ("kurigram","কুড়িগ্রাম","রংপুর","kurigram"),("gaibandha","গাইবান্ধা","রংপুর","gaibandha"),
     ("lalmonirhat","লালমনিরহাট","রংপুর","lalmonirhat"),("nilphamari","নীলফামারী","রংপুর","nilphamari"),
-    ("panchagarh","পঞ্চগড়","রংপুর",None),("thakurgaon","ঠাকুরগাঁও","রংপুর","thakurgaon"),
+    ("panchagarh","পঞ্চগড়","রংপুর","panchagarh"),("thakurgaon","ঠাকুরগাঁও","রংপুর","thakurgaon"),
     ("mymensingh","ময়মনসিংহ","ময়মনসিংহ","mymensingh"),("jamalpur","জামালপুর","ময়মনসিংহ","jamalpur"),
     ("netrokona","নেত্রকোণা","ময়মনসিংহ","birishiri"),("sherpur","শেরপুর","ময়মনসিংহ","sherpur"),
 ]
@@ -292,7 +292,7 @@ def figure(url, alt, credit):
     src_link = f' <a href="https://commons.wikimedia.org/wiki/File:{fname}" target="_blank" rel="noopener">উৎস ও লাইসেন্স</a>' if "Special:FilePath" in url else ""
     cap = f"<figcaption>{html.escape(alt)}" + (f"<span>{html.escape(strip_md_links(credit))}{src_link}</span>" if credit or src_link else "") + "</figcaption>"
     return (f'<figure class="guide-figure"><img src="{html.escape(src)}" alt="{html.escape(alt)}" '
-            f'loading="lazy" decoding="async" onerror="this.closest(\'figure\').remove()">{cap}</figure>')
+            f'loading="lazy" decoding="async" onerror="this.onerror=null;this.classList.add(\'img-broken\')">{cap}</figure>')
 
 def parse_draft(path):
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -470,23 +470,33 @@ GA4_SNIPPET = """<!-- Google tag (gtag.js) — কুকি সম্মতি�
   } catch (e) {}
 </script>"""
 
-def seo_tags(title, desc, url, og_type="website", jsonld=None):
+OG_FALLBACK = "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s_Bazar_beach_(3991311).jpg?width=1200"
+
+def og_image_url(image):
+    """OG ছবি: আসল কভার (SVG হলে নয়), না থাকলে ক্রেডিটসহ হিরো ছবি।"""
+    if image and not str(image).lower().split("?")[0].endswith(".svg"):
+        return card_img_url(str(image), 1200)
+    return OG_FALLBACK
+
+def seo_tags(title, desc, url, og_type="website", jsonld=None, image=None, robots="index,follow"):
     """OG + Twitter + robots + JSON-LD ট্যাগ (সব পেজে একই নিয়মে)।"""
     import json as _json
     full = f"{title} | ভ্রমণ আর গল্প"
+    img = html.escape(og_image_url(image), quote=True)
     tags = [
-        '<meta name="robots" content="index,follow">',
+        f'<meta name="robots" content="{robots}">',
         f'<meta property="og:title" content="{html.escape(full)}">',
         f'<meta property="og:description" content="{html.escape(desc)}">',
         f'<meta property="og:type" content="{og_type}">',
         f'<meta property="og:url" content="{url}">',
         '<meta property="og:site_name" content="ভ্রমণ আর গল্প">',
         '<meta property="og:locale" content="bn_BD">',
-        f'<meta property="og:image" content="{SITE}/images/logo.png">',
-        '<meta name="twitter:card" content="summary">',
+        f'<meta property="og:image" content="{img}">',
+        f'<meta property="og:image:alt" content="{html.escape(title)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{html.escape(full)}">',
         f'<meta name="twitter:description" content="{html.escape(desc)}">',
-        f'<meta name="twitter:image" content="{SITE}/images/logo.png">',
+        f'<meta name="twitter:image" content="{img}">',
     ]
     if jsonld:
         tags.append('<script type="application/ld+json">'
@@ -547,7 +557,7 @@ def header(p="", current=""):
     more=(f'<span class="nav-item has-more" data-more-menu>'
           f'<button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="আরও মেনু"><span aria-hidden="true">⋮</span></button>'
           f'<span class="more-panel" role="menu">'
-          f'<a role="menuitem" href="{home}#heroSearch">🔍 সার্চ</a>'
+          f'<button type="button" role="menuitem" data-header-search-btn>🔍 সার্চ</button>'
           f'<a role="menuitem" href="{p}explore">🧭 এক্সপ্লোর</a>'
           f'<a role="menuitem" href="{p}world">🌍 বিশ্বভ্রমণ — বিশ্ব দেখুন</a>'
           f'<a role="menuitem" href="{p}famous">⭐ বিখ্যাত দর্শনীয় স্থান</a>'
@@ -563,7 +573,7 @@ def header(p="", current=""):
           f'<a role="menuitem" href="{p}privacy-policy">গোপনীয়তা নীতি</a>'
           f'<a role="menuitem" href="{p}terms">শর্তাবলী</a>'
           f'</span></span>')
-    return f'''<div class="topbar"><div class="container topbar-inner">
+    return f'''<a class="skip-link" href="#main">মূল লেখায় যান</a><div class="topbar"><div class="container topbar-inner">
 <span class="topbar-text" id="topbarTip">🌿 ভ্রমণ আর গল্প — ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span>
 <span class="topbar-social">
 <a href="{FB}" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
@@ -574,9 +584,9 @@ def header(p="", current=""):
 <header class="site-header"><div class="container header-inner">
 <a class="brand notranslate" translate="no" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo-transparent.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
 {bell_mobile}
-<button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
+<button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
 <nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-mobile-only" href="{p}contact">যোগাযোগ</a>{more}</nav>
-</div></header>'''
+</div><form class="header-search post-search" data-site-search data-base="{p}" role="search" hidden><label class="sr-only" for="headerSearchInput">সাইটে খুঁজুন</label><input id="headerSearchInput" type="search" autocomplete="off" placeholder="🔍 জায়গা, হোটেল, ট্রেন, বাস — বাংলা/English/Banglish"><button type="submit">খুঁজুন</button><div class="search-results" hidden></div></form></header>'''
 
 def footer(p=""):
     home = p if p else "./"
@@ -610,7 +620,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261216bb" defer></script><script src="{p}js/tips.js?v=20261216au" defer></script><script src="{p}js/footer-bus.js?v=20261216y" defer></script><script src="{p}js/lang.js?v=20261216ab" defer></script><script src="{p}js/auth.js?v=20261216bf" defer></script><script src="{p}js/notifications.js?v=20261216bf" defer></script><script src="{p}js/cookie-consent.js?v=20261216bv" defer></script>'''
+<script src="{p}js/menu.js?v=20261216bx" defer></script><script src="{p}js/tips.js?v=20261216bx" defer></script><script src="{p}js/footer-bus.js?v=20261216bx" defer></script><script src="{p}js/lang.js?v=20261216bx" defer></script><script src="{p}js/auth.js?v=20261216bx" defer></script><script src="{p}js/notifications.js?v=20261216bx" defer></script><script src="{p}js/cookie-consent.js?v=20261216bx" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -630,6 +640,9 @@ def toc_sidebar(toc, url, title):
             "</div></div></aside>")
 
 def page(slug, name, division, title, desc, article, toc, cover, related):
+    # জেলা হাব পেজের title/desc গাইড পোস্ট থেকে আলাদা (duplicate এড়াতে)
+    title = f"{name} জেলা গাইড — সব পোস্ট, হোটেল ও যাতায়াত"
+    desc = f"{name} জেলার সব ভ্রমণ পোস্ট এক পেজে — দর্শনীয় স্থান, হোটেলের ফোন নম্বর, যাতায়াত ও খরচের গাইড। {division} বিভাগ।"
     cover_html = ""
     if cover:
         url, alt, credit = cover
@@ -637,7 +650,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
         fname = url.rstrip("/").split("/")[-1]
         src_link = f' <a href="https://commons.wikimedia.org/wiki/File:{fname}" target="_blank" rel="noopener">উৎস ও লাইসেন্স</a>' if "Special:FilePath" in url else ""
         cover_html = (f'<figure class="guide-cover"><img src="{html.escape(src)}" alt="{html.escape(alt)}" fetchpriority="high" decoding="async" '
-                      f'onerror="this.closest(\'figure\').remove()">'
+                      f'onerror="this.onerror=null;this.classList.add(\'img-broken\')">'
                       f'<figcaption>{html.escape(alt)}<span>{html.escape(strip_md_links(credit))}{src_link}</span></figcaption></figure>')
     toc_html = toc_sidebar(toc, f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}",
                            title)
@@ -660,13 +673,13 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "description": desc or title, "url": f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}",
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
-                  (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bw"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
+                  (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])], image=(cover[0] if cover else None))}
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bx"><link rel="stylesheet" href="../css/district.min.css?v=20261216bx">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
 {HEADER}
-<main>
+<main id="main" tabindex="-1">
 <section class="district-hero" style="background:{DIV_COLOR[division]}">
 <div class="container">
 <p class="breadcrumb"><a href="../">হোম</a> › <a href="./">জেলা গাইড</a> › {division} বিভাগ › {name}</p>
@@ -696,7 +709,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></section>
 </main>
 {FOOTER}
-<script src="../js/toc.js?v=20261216bm" defer></script>
+<script src="../js/toc.js?v=20261216bx" defer></script>
 </body></html>"""
 
 def summary_article(slug, name):
@@ -779,10 +792,10 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bw"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bx"><link rel="stylesheet" href="../css/district.min.css?v=20261216bx">
 </head><body>
 {HEADER}
-<main>
+<main id="main" tabindex="-1">
 <section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
 <div class="container">
 <p class="breadcrumb"><a href="../">হোম</a> › জেলা গাইড</p>

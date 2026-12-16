@@ -5,10 +5,19 @@
   var btn = document.getElementById("menuBtn");
   var nav = document.getElementById("mainNav");
   if (btn && nav) {
-    btn.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var setOpen = function (open) {
+      nav.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", open);
+      btn.setAttribute("aria-label", open ? "মেনু বন্ধ করুন" : "মেনু খুলুন");
+    };
+    btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+    document.addEventListener("click", function (e) {
+      if (nav.classList.contains("open") && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
+    });
+    window.addEventListener("resize", function () { if (window.innerWidth > 1024) setOpen(false); });
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a") && !e.target.closest("[data-district-menu]")) nav.classList.remove("open");
     });
@@ -155,5 +164,31 @@
     }
     // জেলার লিংকে ক্লিক হলে মোবাইল মেনু বন্ধ
     if (e.target.closest("a") && !link && nav) nav.classList.remove("open");
+  });
+})();
+
+// হেডার সার্চ — সব পেজে; search.js প্রথম খোলায় লোড হয়
+(function () {
+  var btn = document.querySelector("[data-header-search-btn]");
+  var form = document.querySelector(".header-search");
+  if (!btn || !form) return;
+  var loaded = false;
+  btn.addEventListener("click", function () {
+    form.hidden = !form.hidden;
+    if (!form.hidden) {
+      if (!loaded) {
+        loaded = true;
+        var base = form.getAttribute("data-base") || "";
+        var s = document.createElement("script");
+        s.src = base + "js/search.js?v=20261216bx";
+        s.defer = true;
+        document.body.appendChild(s);
+      }
+      var input = form.querySelector("input");
+      if (input) setTimeout(function () { input.focus(); }, 50);
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !form.hidden) { form.hidden = true; btn.focus(); }
   });
 })();

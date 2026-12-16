@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে ভুটান ভ্রমণ: অন-অ্যারাইভাল ভিসা ও SDF ফি, ঢাকা থেকে পারো, টাইগার্স নেস্ট, থিম্পু, দোচুলা, পুনাখা ও ফোবজিকা — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Paro_Taktsang,_Bhutan_(edited).jpg?width=900"
-cover_credit: "পারোর তাক্তসাং মঠ (টাইগার্স নেস্ট), ভুটান — ছবি: Nina R from Africa, সম্পাদনা: UnpetitproleX, Wikimedia Commons (CC BY 2.0)"
+cover_credit: "পারোর তাক্তসাং মঠ (টাইগার্স নেস্ট), ভুটান — ছবি: Nina R from Africa, সম্পাদনা: UnpetitproleX, Wikimedia Commons (CC BY 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Paro_Taktsang,_Bhutan_(edited).jpg)"
 popular: true
 draft: false
 ---

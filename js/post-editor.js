@@ -1,7 +1,8 @@
 // ভ্রমণ আর গল্প — নিজের পোস্ট এডিটর (Sveltia/Netlify ছাড়া)
 // অ্যাডমিন ট্যাব থেকে সরাসরি GitHub Contents API দিয়ে content/posts/<slug>.md
-// তৈরি/এডিট/মুছা হয়। Fine-grained PAT শুধু এই ব্রাউজারের localStorage-এ
-// থাকে, GitHub ছাড়া আর কোথাও পাঠানো হয় না।
+// তৈরি/এডিট/মুছা হয়। Fine-grained PAT শুধু এই ট্যাবের sessionStorage-এ
+// থাকে (ট্যাব বন্ধ করলেই মুছে যায়; সাইন আউট/অ্যাকাউন্ট মুছলেও মুছে যায়),
+// GitHub ছাড়া আর কোথাও পাঠানো হয় না।
 (function () {
   "use strict";
   var OWNER = "Habib2k30", REPO = "vromon-ar-golpo", BRANCH = "main";
@@ -15,7 +16,29 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function token() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+  // টোকেন শুধু sessionStorage-এ। পুরনো localStorage কপি থাকলে একবার
+  // sessionStorage-এ সরিয়ে localStorage থেকে মুছে দেওয়া হয়।
+  function migrateToken() {
+    try {
+      var legacy = localStorage.getItem(TOKEN_KEY);
+      if (legacy) {
+        if (!sessionStorage.getItem(TOKEN_KEY)) sessionStorage.setItem(TOKEN_KEY, legacy);
+        localStorage.removeItem(TOKEN_KEY);
+      }
+    } catch (e) {}
+  }
+  function token() {
+    migrateToken();
+    try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; }
+  }
+  function saveToken(v) {
+    try { sessionStorage.setItem(TOKEN_KEY, v); } catch (e) {}
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  }
+  function clearToken() {
+    try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  }
   function say(msg, ok) {
     var el = $("peStatus");
     if (el) { el.textContent = msg; el.className = "admin-note pe-status" + (ok ? " pe-ok" : ""); }
@@ -90,13 +113,38 @@
       return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
     } catch (e) { return new Date().toISOString().slice(0, 10); }
   }
+  // লিংক/ছবির ঠিকানা যাচাই: শুধু http/https/mailto, #অ্যাংকর ও আপেক্ষিক পথ।
+  // javascript:/data:/vbscript:/প্রোটোকল-ছাড়া //অন্য-সাইট — সব বাদ।
+  // ইনপুট HTML-escaped থাকতে পারে (&amp; ইত্যাদি) — যাচাইয়ের আগে খুলে নেওয়া হয়।
+  function safeUrl(raw, isImage) {
+    var u = String(raw == null ? "" : raw).trim()
+      .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    if (!u || /[\s<>"'\\]/.test(u) || /^\/\//.test(u)) return "";
+    if (/^https?:\/\//i.test(u)) return u;
+    if (!isImage && /^mailto:[^\s@]+@[^\s@]+$/i.test(u)) return u;
+    if (/^#[^\s]*$/.test(u)) return u;
+    if (/^(\/|\.\/|\.\.\/)/.test(u) && !/^\/\//.test(u)) return u;
+    // আপেক্ষিক পথ: স্কিমের কোলন থাকা যাবে না (javascript: ইত্যাদি বাদ পড়ে)
+    if (/^[A-Za-z0-9._~%/-]+([?#][^\s]*)?$/.test(u) && u.indexOf(":") === -1) return u;
+    return "";
+  }
   // নিরাপদ ছোট Markdown প্রিভিউ (HTML escape করে তারপর ফরম্যাট)
   function mdPreview(md) {
     var lines = esc(md).split(/\r?\n/), out = [], inList = false;
     function inline(s) {
       return s
-        .replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g, '<img alt="$1" src="$2" loading="lazy">')
-        .replace(/\[([^\]]+)\]\((https?:[^)\s]+|[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+        .replace(/!\[([^\]]*)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, function (m, alt, url) {
+          var ok = safeUrl(url, true);
+          return ok ? '<img alt="' + alt + '" src="' + esc(ok) + '" loading="lazy" referrerpolicy="no-referrer">'
+                    : alt;
+        })
+        .replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, function (m, text, url) {
+          var ok = safeUrl(url, false);
+          if (!ok) return text;
+          var ext = /^https?:\/\//i.test(ok);
+          return '<a href="' + esc(ok) + '"' +
+            (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + text + "</a>";
+        })
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
         .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
     }
@@ -160,7 +208,7 @@
 
   var api = { slugify: slugify, buildMarkdown: buildMarkdown, parseMarkdown: parseMarkdown,
     apiPayload: apiPayload, mdPreview: mdPreview, CHECKLIST: CHECKLIST,
-    checklistState: checklistState, checklistHints: checklistHints, STARTER_BODY: STARTER_BODY, b64encodeUtf8: b64encodeUtf8, b64decodeUtf8: b64decodeUtf8 };
+    checklistState: checklistState, checklistHints: checklistHints, STARTER_BODY: STARTER_BODY, b64encodeUtf8: b64encodeUtf8, b64decodeUtf8: b64decodeUtf8, safeUrl: safeUrl };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.VRGPostEditor = api;
   if (typeof document === "undefined") return;
@@ -242,7 +290,9 @@
     var f = fields(), pv = $("pePreview");
     if (!pv) return;
     pv.innerHTML =
-      (f.cover ? '<img class="pe-pv-cover" src="' + esc(f.cover) + '" alt="">' : "") +
+      (f.cover && safeUrl(f.cover, true)
+        ? '<img class="pe-pv-cover" src="' + esc(safeUrl(f.cover, true)) + '" alt="" referrerpolicy="no-referrer">'
+        : (f.cover ? '<p class="pe-pv-credit">⚠️ কভার ছবির ঠিকানা ঠিক নয় — http/https বা আপেক্ষিক পথ দিন।</p>' : "")) +
       "<h2>" + esc(f.title || "শিরোনাম এখানে আসবে") + "</h2>" +
       '<p class="pe-pv-meta">' + esc(f.category) + (f.district ? " · 📍 " + esc(f.district) : "") +
       " · " + esc(f.date) + (f.popular ? " · ⭐ জনপ্রিয়" : "") + (f.draft ? " · ড্রাফট" : "") + "</p>" +
@@ -292,6 +342,10 @@
     if (!f.title) { say("শিরোনাম লিখুন।"); $("peTitle").focus(); return; }
     if (!f.slug) { say("ইংরেজি ঠিকানা (slug) লিখুন — যেমন: coxs-bazar-new-post"); $("peSlug").focus(); return; }
     if (!f.body.trim()) { say("মূল লেখা লিখুন।"); $("peBody").focus(); return; }
+    if (f.cover && !safeUrl(f.cover, true)) {
+      say("কভার ছবির ঠিকানা ঠিক নয় — http/https লিংক বা সাইটের আপেক্ষিক পথ দিন (javascript:/data: চলবে না)।");
+      $("peCover").focus(); return;
+    }
     var check = updateChecklistUI();
     if (check && !check.ok) {
       say("প্রকাশের আগে ক্রস-চেক চেকলিস্টের সবগুলোতে টিক দিন — এখনো " + check.missing.length + "টি বাকি। Gemini/ChatGPT/Google বা অন্য সোর্স দিয়ে মিলিয়ে তারপর টিক দিন।");
@@ -360,21 +414,21 @@
     var tInp = $("peToken"), tState = $("peTokenState");
     function tokenState() {
       if (tState) tState.textContent = token()
-        ? "✅ টোকেন এই ব্রাউজারে সেভ আছে।"
-        : "এখনো টোকেন বসানো হয়নি — প্রথমবার একবার বসালেই হবে।";
+        ? "✅ টোকেন এই ট্যাবের সেশনে সেভ আছে (ট্যাব বন্ধ করলেই মুছে যাবে)।"
+        : "এখনো টোকেন বসানো হয়নি — নিরাপত্তার জন্য টোকেন শুধু এই ট্যাবের সেশনেই থাকে, ট্যাব বন্ধ করলে আবার বসাতে হবে।";
       var box = $("peTokenBox"); if (box && !token()) box.open = true;
     }
     tokenState();
     $("peTokenSave").addEventListener("click", function () {
       var v = (tInp.value || "").trim();
       if (!v) { say("টোকেনটা বসান (github_pat_ দিয়ে শুরু হয়)।"); return; }
-      try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {}
+      saveToken(v);
       tInp.value = ""; tokenState();
-      say("✅ টোকেন সেভ হয়েছে — এখন পোস্ট প্রকাশ করা যাবে।", true);
+      say("✅ টোকেন এই ট্যাবের সেশনে সেভ হয়েছে — এখন পোস্ট প্রকাশ করা যাবে। ট্যাব বন্ধ করলে টোকেন মুছে যাবে।", true);
     });
     $("peTokenRemove").addEventListener("click", function () {
-      try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
-      tokenState(); say("টোকেন এই ব্রাউজার থেকে মুছে ফেলা হয়েছে।");
+      clearToken();
+      tokenState(); say("টোকেন মুছে ফেলা হয়েছে।");
     });
     // নতুন পোস্ট বাটন → এডিটর (Sveltia নয়)
     var newBtn = $("adminNewPostBtn");

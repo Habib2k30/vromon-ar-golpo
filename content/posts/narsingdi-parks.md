@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:57
 description: "নরসিংদীর পার্ক: ড্রিম হলিডে পার্ক (পাঁচদোনা), ওয়ান্ডার পার্ক অ্যান্ড ইকো রিসোর্ট (রায়পুরা) ও মেঘনা নদীপাড় — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Meghna_River,_Narsingdi.jpg?width=900"
-cover_credit: "মেঘনা নদী, নরসিংদী — ছবি: Ifteebd10, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মেঘনা নদী, নরসিংদী — ছবি: Ifteebd10, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Meghna_River,_Narsingdi.jpg)"
 popular: false
 draft: false
 ---

@@ -5,7 +5,7 @@ district: "ফরিদপুর"
 date: 2026-12-02
 description: "ফরিদপুরের অম্বিকাপুরে পল্লীকবি জসীমউদ্দীনের বাড়ি ও জাদুঘর: ইতিহাস, কবর ও ডালিম গাছ, জসীম মেলা, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jasimuddin_Museum_Faridpur.jpg?width=900"
-cover_credit: "ফরিদপুরে পল্লীকবি জসীমউদ্দীন জাদুঘর — ছবি: Faizul Latif Chowdhury, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ফরিদপুরে পল্লীকবি জসীমউদ্দীন জাদুঘর — ছবি: Faizul Latif Chowdhury, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jasimuddin_Museum_Faridpur.jpg)"
 popular: false
 draft: false
 ---
@@ -60,7 +60,7 @@ draft: false
 **ব্যবহারিক টিপস:** ঘরের ভেতরের জিনিসে হাত দেবেন না; ছবি তোলার নিয়ম গেটে বা দায়িত্বপ্রাপ্তদের কাছে জেনে নিন।
 
 ![কবি জসীমউদ্দীন জাদুঘর, ফরিদপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Kabi_Jasimuddin_Museum.jpg?width=900)
-*ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kabi_Jasimuddin_Museum.jpg)*
+*ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kabi_Jasimuddin_Museum.jpg)*
 
 ### ২. কবির কবর ও ডালিম গাছ
 

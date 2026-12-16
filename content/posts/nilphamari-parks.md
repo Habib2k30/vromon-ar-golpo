@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:35
 description: "নীলফামারী জেলার পার্ক ও উদ্যান: নীলসাগর দিঘি ও পাড়ের পার্ক, তিস্তা ব্যারাজের পাশের পার্ক, সৈয়দপুর ও কাছের বিকল্প — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilsagor_dighi.jpg?width=900"
-cover_credit: "নীলফামারীর নীলসাগর দিঘি — ছবি: N M Shariful Islam Sohel, Wikimedia Commons, CC BY-SA 4.0"
+cover_credit: "নীলফামারীর নীলসাগর দিঘি — ছবি: N M Shariful Islam Sohel, Wikimedia Commons, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nilsagor_dighi.jpg)"
 popular: false
 draft: false
 ---
@@ -61,8 +61,8 @@ draft: false
 
 **ব্যবহারিক টিপস:** ব্যারাজের নিয়ন্ত্রিত এলাকায় নিরাপত্তা নির্দেশনা মেনে চলুন, অনুমতি ছাড়া সীমাবদ্ধ অংশে ঢুকবেন না।
 
-![হাতীবান্ধার দোয়ানীতে তিস্তা নদীর ওপর তিস্তা ব্যারেজ](https://commons.wikimedia.org/wiki/Special:FilePath/Tista_Barrage_Bangladesh_(5?width=900)
-*ছবি: Salim Khandoker, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Barrage_Bangladesh_(5).jpg)*
+![হাতীবান্ধার দোয়ানীতে তিস্তা নদীর ওপর তিস্তা ব্যারেজ](https://commons.wikimedia.org/wiki/Special:FilePath/Tista_Barrage_Bangladesh_(5).jpg?width=900)
+*ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Barrage_Bangladesh_(5).jpg)*
 
 ### ৩. সৈয়দপুর ও কাছের বিকল্প
 
@@ -75,7 +75,7 @@ draft: false
 **ব্যবহারিক টিপস:** রংপুর যাওয়ার পরিকল্পনা থাকলে একই দিনে দুই জেলা মেলাবেন না, সময় লাগবে।
 
 ![সৈয়দপুরের পুরনো গির্জা](https://commons.wikimedia.org/wiki/Special:FilePath/Cristian_Church_in_Saidpur.jpg?width=900)
-*ছবি: Borso712, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cristian_Church_in_Saidpur.jpg)*
+*ছবি: Borso712, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cristian_Church_in_Saidpur.jpg)*
 
 ## খরচের ধারণা
 

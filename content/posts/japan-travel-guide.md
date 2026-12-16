@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে জাপান ভ্রমণ: আগাম ভিসা, ঢাকা থেকে যাতায়াত, টোকিও, ফুজি, কিয়োটো, ওসাকা, নারা ও হিরোশিমা — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/038_Mount_Fuji_and_Aokigahara_forest_%28Japan%29_at_sunrise_Photo_by_Giles_Laurent.jpg?width=900"
-cover_credit: "সূর্যোদয়ে মাউন্ট ফুজি, জাপান — ছবি: © Giles Laurent, gileslaurent.com, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "সূর্যোদয়ে মাউন্ট ফুজি, জাপান — ছবি: © Giles Laurent, gileslaurent.com, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:038_Mount_Fuji_and_Aokigahara_forest_(Japan)_at_sunrise_Photo_by_Giles_Laurent.jpg)"
 popular: true
 draft: false
 ---
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** ট্রেনে ফোনে কথা বলা ও জোরে শব্দ করা অভদ্রতা ধরা হয় — নীরব থাকুন। ভিড়ের সময় (সকাল-সন্ধ্যা) ট্রেন এড়াতে পারলে আরাম পাবেন।
 
 ![টোকিওর শিবুয়া স্ক্র্যাম্বল ক্রসিং, জাপান](https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg?width=900)
-*ছবি: Benh LIEU SONG, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg)*
+*ছবি: Benh LIEU SONG, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg)*
 
 ### ২. আসাকুসা — সেনসো-জি মন্দির
 
@@ -92,7 +92,7 @@ draft: false
 **ব্যবহারিক টিপস:** ফুজি আরোহণ শুধু নির্দিষ্ট মৌসুমে ও নিয়ম মেনে করা যায় — আরোহণের পরিকল্পনা থাকলে সর্বশেষ নিয়ম, আবহাওয়া ও প্রস্তুতি আলাদাভাবে যাচাই করুন; দেখার ট্রিপ আর আরোহণ এক নয়।
 
 ![ওওয়াকুদানি থেকে মাউন্ট ফুজি, জাপান](https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg?width=900)
-*ছবি: Suicasmo, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_Ōwakudani_20211202.jpg)*
+*ছবি: Suicasmo, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg)*
 
 ### ৪. কিয়োটো — ফুশিমি ইনারি মন্দির
 
@@ -122,7 +122,7 @@ draft: false
 **ব্যবহারিক টিপস:** একমুখী পথে ভিড় এগিয়ে যায় — ছবির জন্য জায়গা ছেড়ে দাঁড়াবেন না, ধীরে হাঁটুন। প্রবেশ ফি ও সময় যাচাই করে যান।
 
 ![কিয়োটোর কিনকাকু-জি সোনালি মন্দির, জাপান](https://commons.wikimedia.org/wiki/Special:FilePath/Kinkaku3402CBcropped.jpg?width=900)
-*ছবি: Fg2, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kinkaku3402CBcropped.jpg)*
+*ছবি: Fg2, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kinkaku3402CBcropped.jpg)*
 
 ### ৬. ওসাকা — দুর্গ ও খাবারের শহর
 
@@ -137,7 +137,7 @@ draft: false
 **ব্যবহারিক টিপস:** দুর্গের ভেতরে লিফট ও সিঁড়ির ব্যবস্থা যাচাই করুন, উপর থেকে শহরের দৃশ্য সুন্দর। দোতোনবোরিতে ভিড়ে মানিব্যাগ সাবধানে রাখুন।
 
 ![ওসাকা দুর্গ, জাপান](https://commons.wikimedia.org/wiki/Special:FilePath/Osaka_Castle_01bs3200.jpg?width=900)
-*ছবি: 663highland, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Osaka_Castle_01bs3200.jpg)*
+*ছবি: 663highland, Wikimedia Commons (CC BY 2.5) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Osaka_Castle_01bs3200.jpg)*
 
 ### ৭. নারা — তোদাই-জি ও হরিণ
 
@@ -152,7 +152,7 @@ draft: false
 **ব্যবহারিক টিপস:** হরিণকে শুধু অনুমোদিত হরিণ-বিস্কুট (শিকা সেনবেই) খাওয়ান, নিজের খাবার দেবেন না; কাগজ-ব্যাগ সামলে রাখুন, হরিণ কামড়াতে পারে।
 
 ![নারার তোদাই-জি মন্দির, জাপান](https://commons.wikimedia.org/wiki/Special:FilePath/Todaiji07s3200.jpg?width=900)
-*ছবি: 663highland, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Todaiji07s3200.jpg)*
+*ছবি: 663highland, Wikimedia Commons (CC BY 2.5) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Todaiji07s3200.jpg)*
 
 ### ৮. হিরোশিমা — শান্তির স্মৃতি
 

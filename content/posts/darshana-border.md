@@ -5,7 +5,7 @@ district: "চুয়াডাঙ্গা"
 date: 2026-12-16
 description: "দর্শনা সীমান্ত চুয়াডাঙ্গা: কেরু অ্যান্ড কোং, দর্শনা রেলস্টেশন, ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Darsana_Distillery_at_Carew_%26_Co.jpg?width=900"
-cover_credit: "দর্শনায় কেরু অ্যান্ড কোং-র ডিস্টিলারি, চুয়াডাঙ্গা — ছবি: Masum-al-hasan, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "দর্শনায় কেরু অ্যান্ড কোং-র ডিস্টিলারি, চুয়াডাঙ্গা — ছবি: Masum-al-hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Darsana_Distillery_at_Carew_%26_Co.jpg)"
 popular: false
 draft: false
 ---

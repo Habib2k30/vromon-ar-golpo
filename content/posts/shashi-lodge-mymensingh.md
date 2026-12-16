@@ -5,7 +5,7 @@ district: "ময়মনসিংহ"
 date: 2026-12-16
 description: "শশী লজ ময়মনসিংহ: রাজবাড়ির ইতিহাস, ময়মনসিংহ জাদুঘর, কিভাবে যাবেন, প্রবেশ ফি, বন্ধের দিন, আনুমানিক খরচ ও দেখার তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shashi_Lodge_(Present_Teachers'_Training_College),_Mymensingh,_Bangladesh_07.JPG?width=900"
-cover_credit: "শশী লজ, ময়মনসিংহ — ছবি: Ibrahim Husain Meraj, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "শশী লজ, ময়মনসিংহ — ছবি: Ibrahim Husain Meraj, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shashi_Lodge_(Present_Teachers%27_Training_College),_Mymensingh,_Bangladesh_07.JPG)"
 popular: true
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳১,০৩০–২,০৩০ (বিস্তারিত নিচে)
 
 ![শশী লজ, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Shashi_Lodge_(Present_Teachers'_Training_College),_Mymensingh,_Bangladesh_07.JPG?width=900)
-*ছবি: Ibrahim Husain Meraj, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shashi_Lodge_(Present_Teachers'_Training_College),_Mymensingh,_Bangladesh_07.JPG)*
+*ছবি: Ibrahim Husain Meraj, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shashi_Lodge_(Present_Teachers%27_Training_College),_Mymensingh,_Bangladesh_07.JPG)*
 
 ## ময়মনসিংহ শহর থেকে যাওয়ার উপায়
 

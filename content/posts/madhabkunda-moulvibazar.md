@@ -5,7 +5,7 @@ district: "মৌলভীবাজার"
 date: 2026-12-16
 description: "মাধবকুণ্ড জলপ্রপাত: পাথারিয়া পাহাড় থেকে ঝরা জলপ্রপাত, ইকোপার্ক, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Madhabkunda_waterfall_(12).JPG?width=900"
-cover_credit: "মাধবকুণ্ড জলপ্রপাত, বড়লেখা — ছবি: Nhasive, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মাধবকুণ্ড জলপ্রপাত, বড়লেখা — ছবি: Nhasive, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madhabkunda_waterfall_(12).JPG)"
 popular: true
 draft: false
 ---

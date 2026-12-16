@@ -1,9 +1,11 @@
 ---
-title: "মুন্সীগঞ্জের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৭টি)"
+title: "মুন্সীগঞ্জের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৭টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "মুন্সীগঞ্জ"
 date: 2026-12-16
 description: "মুন্সীগঞ্জ জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — এম জে হলিডে রিসোর্ট, ঢালীস আম্বার নিবাস রিসোর্ট, পদ্মা রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sonarong_Jora_Moth_full_view.jpg?width=900"
+cover_credit: "টঙ্গীবাড়ীর সোনারং জোড়া মঠ, মুন্সীগঞ্জ — ছবি: SabbirAbeir (md sabbir), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sonarong_Jora_Moth_full_view.jpg)"
 draft: false
 ---
 

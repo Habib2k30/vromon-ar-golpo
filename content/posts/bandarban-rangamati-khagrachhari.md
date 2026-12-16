@@ -4,7 +4,7 @@ category: "ভ্রমণ টিপস"
 date: 2026-11-01
 description: "বান্দরবান, রাঙ্গামাটি নাকি খাগড়াছড়ি: খরচ ও তুলনা"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dajiling_Para-_Among_Bangladesh%E2%80%99s_Highest_Villages.jpg?width=900"
-cover_credit: "দাজিলিং পাড়া, বান্দরবান — ছবি: S.H. Tanim, Wikimedia Commons (CC BY 4.0)"
+cover_credit: "দাজিলিং পাড়া, বান্দরবান — ছবি: S.H. Tanim, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dajiling_Para-_Among_Bangladesh%E2%80%99s_Highest_Villages.jpg)"
 popular: true
 draft: false
 ---
@@ -74,7 +74,7 @@ draft: false
 বিস্তারিত গাইডটি এখানে পড়ুন — <a href="rangamati-travel-guide" style="color: blue; text-decoration: underline; font-weight: bold;">রাঙ্গামাটি ভ্রমণ গাইড</a>
 
 ![শুভলং ঝরনা, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Shuvolong_Waterfall_05.jpg?width=900)
-*ছবি: Riaz, Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shuvolong_Waterfall_05.jpg)*
+*ছবি: Riaz, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shuvolong_Waterfall_05.jpg)*
 
 ### ৩. খাগড়াছড়ি — গুহা, ঝর্ণা আর শহরকেন্দ্রিক ঘোরাঘুরি
 
@@ -93,7 +93,7 @@ draft: false
 বিস্তারিত গাইডটি এখানে পড়ুন — <a href="khagrachhari-travel-guide" style="color: blue; text-decoration: underline; font-weight: bold;">খাগড়াছড়ি ভ্রমণ গাইড</a>
 
 ![আলুটিলা গুহা (মাতাই হাকর), খাগড়াছড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Matai_Hakor_cave_of_Alutila.jpg?width=900)
-*ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC BY লাইসেন্স) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Matai_Hakor_cave_of_Alutila.jpg)*
+*ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Matai_Hakor_cave_of_Alutila.jpg)*
 
 ## এক নজরে তুলনা
 
@@ -109,7 +109,7 @@ draft: false
 সহজ করে বললে — ভ্রমণ আর গল্প-র পাঠকদের জন্য আমাদের পরামর্শ: প্রথমবার পাহাড়ে গেলে বা পরিবার নিয়ে গেলে রাঙ্গামাটি; মেঘ আর উঁচু পাহাড়ই মূল লক্ষ্য হলে এবং প্রশাসনের নির্দেশনা অনুকূলে থাকলে বান্দরবান; আর গুহা-ঝর্ণাসহ একটু ভিন্ন অভিজ্ঞতা চাইলে খাগড়াছড়ি।
 
 ![হার্টিকালচার হেরিটেজ পার্কের ঝুলন্ত ব্রিজ, খাগড়াছড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Hanging_Bridge,_Khagrachhari.jpg?width=900)
-*ছবি: ANKAN GHOSH DASTIDER, Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hanging_Bridge,_Khagrachhari.jpg)*
+*ছবি: ANKAN GHOSH DASTIDER, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hanging_Bridge,_Khagrachhari.jpg)*
 
 ## খরচের ধারণা
 

@@ -1,9 +1,11 @@
 ---
-title: "মেহেরপুরের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৫টি)"
+title: "মেহেরপুরের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৫টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "মেহেরপুর"
 date: 2026-12-16
 description: "মেহেরপুর জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — পর্যটন মোটেল মুজিবনগর, ফিন টাওয়ার অ্যান্ড রেসিডেন্সিয়াল হোটেল, রনি আবাসিক হোটেলসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mango_Garden_in_Amjhupi_Neelkuthi_.jpg?width=900"
+cover_credit: "আমঝুপি নীলকুঠির আমবাগান, মেহেরপুর — ছবি: Salim_Khandoker, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mango_Garden_in_Amjhupi_Neelkuthi_.jpg)"
 draft: false
 ---
 

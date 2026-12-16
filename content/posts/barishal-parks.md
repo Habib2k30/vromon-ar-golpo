@@ -1,12 +1,12 @@
 ---
-title: "বরিশালের পার্ক ও বিনোদনকেন্দ্র — বেলস পার্ক, মুক্তিযোদ্ধা পার্ক, প্ল্যানেট পার্ক, শিশু পার্ক: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "বরিশালের পার্ক ও বিনোদনকেন্দ্র — বেলস পার্কসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "বরিশাল"
 date: 2026-12-16
 published: 2026-12-16T19:43
 description: "বরিশালের পার্ক: বাঁধ রোডের বেলস পার্ক, কীর্তনখোলার পাড়ে মুক্তিযোদ্ধা পার্ক, প্ল্যানেট পার্ক ও আমানতগঞ্জের শহীদ সুকান্ত বাবু শিশু পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Uddyan_Aerial_view.jpg?width=900"
-cover_credit: "আকাশ থেকে বরিশালের বেলস পার্ক (বঙ্গবন্ধু উদ্যান) ও আশপাশের এলাকা — ছবি: Syed Saiful Alam, Wikimedia Commons"
+cover_credit: "আকাশ থেকে বরিশালের বেলস পার্ক (বঙ্গবন্ধু উদ্যান) ও আশপাশের এলাকা — ছবি: Syed Saiful Alam, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangabandhu_Uddyan_Aerial_view.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২৫০–৯০০ (যাতায়াত, সম্ভাব্য টিকিট/রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![বেলস পার্ক, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Uddyan_Aerial_view.jpg?width=900)
-*ছবি: Syed Saiful Alam, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangabandhu_Uddyan_Aerial_view.jpg)*
+*ছবি: Syed Saiful Alam, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangabandhu_Uddyan_Aerial_view.jpg)*
 
 ## কিভাবে যাবেন
 

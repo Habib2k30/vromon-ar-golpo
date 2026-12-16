@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:07
 description: "রাঙ্গামাটির পার্ক: পলওয়েল পার্ক, ঝুলন্ত সেতু পার্ক, ডিসি বাংলো পার্ক, কাপ্তাই জাতীয় উদ্যান — খরচ, টিপস ও সাজেক বন্ধের সতর্কতা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Love_Point,_Rangamati_03.jpg?width=900"
-cover_credit: "পলওয়েল পার্কের লাভ পয়েন্ট, রাঙ্গামাটি — ছবি: Al Riaz Uddin, Wikimedia Commons"
+cover_credit: "পলওয়েল পার্কের লাভ পয়েন্ট, রাঙ্গামাটি — ছবি: Al Riaz Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Love_Point,_Rangamati_03.jpg)"
 popular: false
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 - **আনুমানিক খরচ:** প্রকাশিত তথ্যে শহরের পার্কগুলোতে প্রবেশ প্রায় ৳২০–৫০ করে বলে জানা যায় (আনুমানিক, যাচাই করে নিন)
 
 ![পলওয়েল পার্কের লাভ পয়েন্ট, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Love_Point,_Rangamati_03.jpg?width=900)
-*ছবি: Al Riaz Uddin, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Love_Point,_Rangamati_03.jpg)*
+*ছবি: Al Riaz Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Love_Point,_Rangamati_03.jpg)*
 
 ## পার্কগুলো একে একে
 

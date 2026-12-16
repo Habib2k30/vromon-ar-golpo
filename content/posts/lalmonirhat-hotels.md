@@ -1,9 +1,11 @@
 ---
-title: "লালমনিরহাটের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৫টি)"
+title: "লালমনিরহাটের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৫টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "লালমনিরহাট"
 date: 2026-12-16
 description: "লালমনিরহাট জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — খান হোটেল অ্যান্ড রেস্টুরেন্ট, নর্থ বেঙ্গল গেস্ট হাউস, হোটেল আলসাদসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tista_Railway_Bridge.jpg?width=900"
+cover_credit: "লালমনিরহাটে তিস্তা রেলসেতু — ছবি: Dibbo Biswas, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tista_Railway_Bridge.jpg)"
 draft: false
 ---
 

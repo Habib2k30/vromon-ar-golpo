@@ -5,7 +5,7 @@ district: "কুষ্টিয়া"
 date: 2026-12-16
 description: "কুষ্টিয়ার ভেড়ামারায় পদ্মার ওপর শত বছরের পুরোনো হার্ডিঞ্জ ব্রিজ ও লালন শাহ সেতু: ইতিহাস, যাওয়ার উপায়, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalon_Shah_Bridge_and_Hardinge_Bridge,_Pakshi,_Pabna.jpg?width=900"
-cover_credit: "হার্ডিঞ্জ ব্রিজ ও লালন শাহ সেতু, পদ্মা নদী — ছবি: 9182hasib, Wikimedia Commons (CC0)"
+cover_credit: "হার্ডিঞ্জ ব্রিজ ও লালন শাহ সেতু, পদ্মা নদী — ছবি: 9182hasib, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalon_Shah_Bridge_and_Hardinge_Bridge,_Pakshi,_Pabna.jpg)"
 popular: false
 draft: false
 ---
@@ -58,7 +58,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি চালু রেলসেতু — সেতুর ওপর দিয়ে হাঁটা যাবে না, রেললাইনের কাছে যাবেন না। পাড় থেকেই দেখুন ও ছবি তুলুন।
 
 ![হার্ডিঞ্জ ব্রিজ, পাকশী-ভেড়ামারা](https://commons.wikimedia.org/wiki/Special:FilePath/Hardinge_Bridge,_Pakshi.jpg?width=900)
-*ছবি: Abdullahnoman1981, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hardinge_Bridge,_Pakshi.jpg)*
+*ছবি: Abdullahnoman1981, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hardinge_Bridge,_Pakshi.jpg)*
 
 ### ২. লালন শাহ সেতু
 

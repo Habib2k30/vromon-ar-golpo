@@ -5,7 +5,7 @@ district: "লালমনিরহাট"
 date: 2026-12-16
 description: "কালীগঞ্জের কাকিনা জমিদার বাড়ি: ইতিহাস, প্রাসাদের ধ্বংসাবশেষ, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kakina_Zamindar_Bari_3.jpg?width=900"
-cover_credit: "কাকিনা জমিদার বাড়ি, লালমনিরহাট — ছবি: Sufe, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "কাকিনা জমিদার বাড়ি, লালমনিরহাট — ছবি: Sufe, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kakina_Zamindar_Bari_3.jpg)"
 popular: false
 draft: false
 ---

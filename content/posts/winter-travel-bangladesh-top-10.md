@@ -5,7 +5,7 @@ date: 2026-12-16
 published: 2026-12-16T17:00
 description: "শীতে কোথায় ঘুরবেন — কক্সবাজার, সেন্ট মার্টিন, কুয়াকাটা, সুন্দরবন, তেঁতুলিয়া, শ্রীমঙ্গল, জাফলং, নীলগিরি, গদখালী ও সোনারগাঁওসহ বাংলাদেশের সেরা ১০টি জায়গা, যাতায়াত, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_Winter_Morning_in_Bangladesh.jpg?width=900"
-cover_credit: "শীতের সকাল, বাংলাদেশ — ছবি: Ashef Emran, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "শীতের সকাল, বাংলাদেশ — ছবি: Ashef Emran, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_Winter_Morning_in_Bangladesh.jpg)"
 popular: true
 draft: false
 ---
@@ -58,7 +58,7 @@ draft: false
 **আনুমানিক খরচ:** ৩–৪ দিনে জনপ্রতি প্রায় ৳৮,০০০–১৬,০০০ (জাহাজের টিকিট ও হোটেল অনুযায়ী বদলায়)।
 
 ![সেন্ট মার্টিন দ্বীপের জেটি](https://commons.wikimedia.org/wiki/Special:FilePath/Jetty_at_St._Martin_island.JPG?width=900)
-*ছবি: Rafio aumi, Wikimedia Commons (CC0 1.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jetty_at_St._Martin_island.JPG)*
+*ছবি: Rafio aumi, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jetty_at_St._Martin_island.JPG)*
 
 বিস্তারিত পড়ুন: [সেন্ট মার্টিন দ্বীপের পোস্ট](saint-martin-island)।
 
@@ -103,7 +103,7 @@ draft: false
 **আনুমানিক খরচ:** ২–৩ দিনে জনপ্রতি প্রায় ৳৩,৫০০–৭,০০০।
 
 ![তেঁতুলিয়ায় মহানন্দা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda_from_Tetulia.jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda_from_Tetulia.jpg)*
+*ছবি: Nasif05, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda_from_Tetulia.jpg)*
 
 বিস্তারিত পড়ুন: [তেঁতুলিয়া, পঞ্চগড়](tetulia-panchagarh)।
 
@@ -150,7 +150,7 @@ draft: false
 **আনুমানিক খরচ:** ২–৩ দিনে জনপ্রতি প্রায় ৳৫,০০০–১০,০০০।
 
 ![নীলগিরি হিল রিসোর্ট, বান্দরবান](https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Hill%20Resort%2C%20Nilgiri%2C%20Bandarban%20%289812%29.jpg?width=900)
-*ছবি: মোহীন রিয়াদ, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nilgiri%20Hill%20Resort%2C%20Nilgiri%2C%20Bandarban%20%289812%29.jpg)*
+*ছবি: মোহীন রিয়াদ, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nilgiri_Hill_Resort,_Nilgiri,_Bandarban_(9812).jpg)*
 
 বিস্তারিত পড়ুন: [নীলগিরি, বান্দরবান](nilgiri-bandarban) ও [বান্দরবান ভ্রমণ গাইড](bandarban-travel-guide)।
 
@@ -165,7 +165,7 @@ draft: false
 **আনুমানিক খরচ:** ১–২ দিনে জনপ্রতি প্রায় ৳১,৫০০–৩,৫০০।
 
 ![গদখালীতে গাঁদা ফুল তোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Harvesting_Marigold_Flowers.jpg?width=900)
-*ছবি: Muhammad Amdad Hossain, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Harvesting_Marigold_Flowers.jpg)*
+*ছবি: Muhammad Amdad Hossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Harvesting_Marigold_Flowers.jpg)*
 
 বিস্তারিত পড়ুন: [গদখালী ফুলের বাগান ও বাজার](godkhali-flower-garden)।
 

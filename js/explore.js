@@ -21,9 +21,16 @@
       .replace(/['’]/g, "").replace(/[^\w\u0980-\u09fe\s]/g, " ")
       .replace(/\s+/g, " ").trim();
   }
-  cards.forEach(function (c) { c._prep = window.TriSearch ? TriSearch.prepare((c.dataset.search || "") + " " + (c.dataset.title || "") + " " + (c.dataset.category || "") + " " + (c.dataset.division || "")) : null; });
+  // prep (trilingual haystack) শুধু প্রথম খোঁজার সময় — পেজ খোলায় ৪০০+ কার্ডের হিসাব নয়
+  var prepDone = false;
+  function ensurePrep() {
+    if (prepDone || !window.TriSearch) return;
+    prepDone = true;
+    cards.forEach(function (c) { c._prep = TriSearch.prepare((c.dataset.search || "") + " " + (c.dataset.title || "") + " " + (c.dataset.category || "") + " " + (c.dataset.division || "")); });
+  }
   function apply() {
     var q = norm(search.value), words = q ? q.split(" ") : [];
+    if (q) ensurePrep();
     var matched = 0, visible = 0;
     cards.forEach(function (c) {
       var ok = (!divSel.value || c.dataset.division === divSel.value) &&
@@ -32,7 +39,7 @@
       if (ok) matched++;
       var show = ok && visible < shownLimit;
       if (show) visible++;
-      c.hidden = !show;
+      if (c.hidden === show) c.hidden = !show; // বদল হলেই DOM ছোঁয়া
     });
     count.textContent = "🧭 " + bnNum(matched) + "টি পোস্ট" +
       (divSel.value ? " — " + divSel.value + " বিভাগ" : "") +
@@ -56,10 +63,13 @@
     } else if (mode === "new") {
       arr.sort(function (a, b) { return (b.dataset.date || "").localeCompare(a.dataset.date || ""); });
     }
-    arr.forEach(function (c) { grid.appendChild(c); });
+    var frag = document.createDocumentFragment();
+    arr.forEach(function (c) { frag.appendChild(c); });
+    grid.appendChild(frag); // একবারে reflow
     cards = arr;
   }
-  search.addEventListener("input", resetAndApply);
+  search.addEventListener("input", (window.TriSearch && TriSearch.debounce)
+    ? TriSearch.debounce(resetAndApply, 250) : resetAndApply);
   divSel.addEventListener("change", resetAndApply);
   catSel.addEventListener("change", resetAndApply);
   sortSel.addEventListener("change", function () { sortCards(); resetAndApply(); });

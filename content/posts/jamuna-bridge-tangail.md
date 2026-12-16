@@ -5,7 +5,7 @@ district: "টাঙ্গাইল"
 date: 2026-12-05
 description: "যমুনা সেতু টাঙ্গাইল: পূর্ব পাড়ের যমুনা রিসোর্ট এলাকা, নদীর পাড়ে সূর্যাস্ত, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge).jpg?width=900"
-cover_credit: "যমুনা নদীর ওপর যমুনা বহুমুখী সেতু — ছবি: Mahbub Shaheed, Wikimedia Commons (CC BY-SA 2.0)"
+cover_credit: "যমুনা নদীর ওপর যমুনা বহুমুখী সেতু — ছবি: Mahbub Shaheed, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge).jpg)"
 popular: false
 draft: false
 ---

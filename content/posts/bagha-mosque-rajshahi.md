@@ -5,7 +5,7 @@ district: "রাজশাহী"
 date: 2026-12-16
 description: "বাঘা মসজিদ রাজশাহী: ১৫২৩ সালের দশ গম্বুজের পোড়ামাটির মসজিদ, ইতিহাস, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bagha_Mosque%2C_Rajshahi%2C_Bangladesh_03.jpg?width=900"
-cover_credit: "রাজশাহীর বাঘা মসজিদ — ছবি: Afifa Afrin, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "রাজশাহীর বাঘা মসজিদ — ছবি: Afifa Afrin, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bagha_Mosque,_Rajshahi,_Bangladesh_03.jpg)"
 popular: false
 draft: false
 ---

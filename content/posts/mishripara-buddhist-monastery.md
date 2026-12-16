@@ -5,7 +5,7 @@ district: "পটুয়াখালী"
 date: 2026-12-16
 description: "মিশ্রিপাড়া সীমা বৌদ্ধ বিহার কুয়াকাটা পটুয়াখালী: বর্তমানে দর্শনার্থীদের জন্য বন্ধ থাকার খবর, ইতিহাস, বিকল্প কেরানিপাড়া মন্দির, যাতায়াত ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baudha_Temple.jpg?width=900"
-cover_credit: "মিশ্রিপাড়া সীমা বৌদ্ধ বিহারের বুদ্ধমূর্তি, কুয়াকাটা (আগের তোলা ছবি) — ছবি: Koushik Roy, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মিশ্রিপাড়া সীমা বৌদ্ধ বিহারের বুদ্ধমূর্তি, কুয়াকাটা (আগের তোলা ছবি) — ছবি: Koushik Roy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baudha_Temple.jpg)"
 popular: false
 draft: false
 ---

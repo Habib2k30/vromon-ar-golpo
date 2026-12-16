@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:48
 description: "গাজীপুরের পার্ক: গাজীপুর সাফারি পার্ক (শ্রীপুর), ভাওয়াল জাতীয় উদ্যান, নুহাশ পল্লী — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lilabiti_Dighi_at_Nuhash_Polli.jpg?width=900"
-cover_credit: "নুহাশ পল্লী, গাজীপুর — ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "নুহাশ পল্লী, গাজীপুর — ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lilabiti_Dighi_at_Nuhash_Polli.jpg)"
 popular: false
 draft: false
 ---

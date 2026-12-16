@@ -15,10 +15,26 @@
       return c >= "0" && c <= "9" ? BN[+c] : c;
     }).join("");
   }
-  var prep = cards.map(function (c) {
-    return window.TriSearch ? TriSearch.prepare(c.getAttribute("data-search") || "")
-                            : null;
-  });
+  // prep শুধু প্রথম খোঁজার সময়; DOM তালিকা একবারই ধরা
+  var prep = null;
+  function ensurePrep() {
+    if (prep || !window.TriSearch) return;
+    prep = cards.map(function (c) { return TriSearch.prepare(c.getAttribute("data-search") || ""); });
+  }
+  var extras = Array.prototype.slice.call(document.querySelectorAll(".bus-extra"));
+  var promptEl = document.getElementById("busPrompt");
+  // progressive reveal: একবারে প্রথম ২৪টি কার্ড, বাকি "আরও দেখুন"-এ
+  var PAGE = 24, shownLimit = PAGE, moreBtn = null;
+  var grid = document.getElementById("busGrid") || (cards[0] && cards[0].parentNode);
+  if (grid && grid.parentNode) {
+    moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "bus-more-btn";
+    moreBtn.textContent = "আরও বাসের রুট দেখুন ↓";
+    moreBtn.hidden = true;
+    grid.parentNode.insertBefore(moreBtn, grid.nextSibling);
+    moreBtn.addEventListener("click", function () { shownLimit += PAGE; apply(false, true); });
+  }
   function resolvePlace(v) {
     if (!v) return "";
     var opts = Array.prototype.map.call(fromSel.options, function (o) { return o.value; });
@@ -46,13 +62,16 @@
     "শেরপুর":"জামালপুর","সাজেক":"খাগড়াছড়ি"
   };
   var suggestBox = document.getElementById("busSuggest");
+  var _graph = null;
   function routeGraph() {
+    if (_graph) return _graph;
     var g = {};
     cards.forEach(function (c) {
       var a = c.getAttribute("data-from"), b = c.getAttribute("data-to");
       (g[a] = g[a] || []).push(b);
       (g[b] = g[b] || []).push(a);
     });
+    _graph = g;
     return g;
   }
   function findPath(from, to) {
@@ -110,26 +129,28 @@
       });
     });
   }
-  function apply(scroll) {
+  function apply(scroll, keepLimit) {
+    if (!keepLimit) shownLimit = PAGE;
     var from = fromSel.value, to = toSel.value;
     var q = search ? search.value.trim() : "";
+    if (q) ensurePrep();
     var hasQuery = !!(from || to || q);
     // সার্চ-ফার্স্ট (ট্রেন পেজের মতো): শুরুতে শুধু হিরো + খোঁজার অংশ +
     // জনপ্রিয় রুট + প্রম্পট; রুট/নাম বাছলেই কেবল ওই রুটের বাস ও বাকি সেকশন
-    document.querySelectorAll(".bus-extra").forEach(function (el) {
-      el.style.display = hasQuery ? "" : "none";
+    extras.forEach(function (el) {
+      var disp = hasQuery ? "" : "none";
+      if (el.style.display !== disp) el.style.display = disp;
     });
-    var prompt = document.getElementById("busPrompt");
-    if (prompt) prompt.style.display = hasQuery ? "none" : "";
+    if (promptEl) promptEl.style.display = hasQuery ? "none" : "";
     if (!hasQuery) {
       chips.forEach(function (chip) { chip.classList.remove("active"); });
       if (count) count.textContent = "রুট বাছুন বা বাসের নাম লিখুন — শুধু ওই রুটের বাস দেখাবে।";
       if (empty) empty.hidden = true;
+      if (moreBtn) moreBtn.hidden = true;
       if (suggestBox) { suggestBox.hidden = true; suggestBox.innerHTML = ""; }
       return;
     }
-    var shown = 0;
-    cards.forEach(function (card, i) {
+    var flags = cards.map(function (card, i) {
       var cf = card.getAttribute("data-from"), ct = card.getAttribute("data-to");
       var ok = true;
       if (from && to) {
@@ -140,13 +161,13 @@
         ok = cf === to || ct === to;
       }
       if (ok && q) {
-        ok = window.TriSearch
+        ok = (window.TriSearch && prep)
           ? TriSearch.matches(q, prep[i])
           : (card.getAttribute("data-search") || "").indexOf(q) !== -1;
       }
-      card.style.display = ok ? "" : "none";
-      if (ok) shown++;
+      return ok;
     });
+    var shown = flags.filter(Boolean).length;
     chips.forEach(function (chip) {
       chip.classList.toggle("active",
         chip.getAttribute("data-bus-from") === from &&
@@ -181,9 +202,9 @@
         legs.forEach(function (l) {
           if (!l.local) { legKeys[l.a + "|" + l.b] = true; legKeys[l.b + "|" + l.a] = true; }
         });
-        cards.forEach(function (card) {
+        cards.forEach(function (card, i) {
           var k = card.getAttribute("data-from") + "|" + card.getAttribute("data-to");
-          if (legKeys[k]) { card.style.display = ""; shown++; }
+          if (legKeys[k]) { flags[i] = true; shown++; }
         });
         if (shown && count) count.textContent =
           fromSel.value + " → " + toSel.value + ": সরাসরি রুট নেই, নিচে অংশভিত্তিক " +
@@ -193,6 +214,21 @@
       showSuggestion(fromSel.value, toSel.value);
     }
     else if (suggestBox) { suggestBox.hidden = true; suggestBox.innerHTML = ""; }
+    // progressive reveal: মিলেছে যত, দেখাবে প্রথম shownLimitটি
+    var displayed = 0;
+    cards.forEach(function (card, i) {
+      var show = flags[i] && displayed < shownLimit;
+      if (show) displayed++;
+      var disp = show ? "" : "none";
+      if (card.style.display !== disp) card.style.display = disp;
+    });
+    if (moreBtn) {
+      moreBtn.hidden = shown <= displayed;
+      moreBtn.textContent = "আরও বাসের রুট দেখুন ↓ (আরও " + bnNum(shown - displayed) + "টি)";
+    }
+    if (count && shown > displayed && count.textContent.indexOf("দেখাচ্ছে") === -1) {
+      count.textContent += " (দেখাচ্ছে " + bnNum(displayed) + "টি)";
+    }
     if (scroll) {
       var filters = document.getElementById("busFilters");
       if (filters) filters.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -200,7 +236,11 @@
   }
   fromSel.addEventListener("change", function () { apply(false); });
   toSel.addEventListener("change", function () { apply(false); });
-  if (search) search.addEventListener("input", function () { apply(false); });
+  if (search) {
+    var onBusInput = function () { apply(false); };
+    search.addEventListener("input", (window.TriSearch && TriSearch.debounce)
+      ? TriSearch.debounce(onBusInput, 250) : onBusInput);
+  }
   var swap = document.getElementById("busSwap");
   if (swap) swap.addEventListener("click", function () {
     var t = fromSel.value; fromSel.value = toSel.value; toSel.value = t;

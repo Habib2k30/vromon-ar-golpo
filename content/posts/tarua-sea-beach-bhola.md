@@ -5,7 +5,7 @@ district: "ভোলা"
 date: 2026-12-16
 description: "তারুয়া সমুদ্র সৈকত ভোলা: ঢালচরের নির্জন সৈকত, লাল কাঁকড়া, ম্যানগ্রোভ বন, সদরঘাট থেকে লঞ্চে যাওয়ার উপায়, থাকা ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Taruaseabeachare_by_abdul_mannan.jpg?width=900"
-cover_credit: "তারুয়া সমুদ্র সৈকত, ঢালচর, ভোলা — ছবি: ABDULLAH MANNAN, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "তারুয়া সমুদ্র সৈকত, ঢালচর, ভোলা — ছবি: ABDULLAH MANNAN, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Taruaseabeachare_by_abdul_mannan.jpg)"
 popular: false
 draft: false
 ---

@@ -5,7 +5,7 @@ district: "ফরিদপুর"
 date: 2026-12-06
 description: "ফরিদপুরের মধুখালীতে মথুরাপুর দেউল: বারো কোণবিশিষ্ট পোড়ামাটির রহস্যময় মঠের ইতিহাস, টেরাকোটা, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mothurapur_1.jpg?width=900"
-cover_credit: "মধুখালীর মথুরাপুর দেউল — ছবি: Rakibul Islam Biswas, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মধুখালীর মথুরাপুর দেউল — ছবি: Rakibul Islam Biswas, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mothurapur_1.jpg)"
 popular: false
 draft: false
 ---

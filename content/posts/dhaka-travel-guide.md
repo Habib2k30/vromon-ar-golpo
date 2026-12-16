@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-11-13
 description: "ঢাকা ঘুরে দেখা: লালবাগ কেল্লা, আহসান মঞ্জিল, তারা মসজিদ, হাতিরঝিল, যাতায়াত, হোটেল, খাবার ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dhaka_City_Kuril_Flyover_1.jpg?width=900"
-cover_credit: "ঢাকা শহর — ছবি: IbnSina20, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ঢাকা শহর — ছবি: IbnSina20, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dhaka_City_Kuril_Flyover_1.jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** লালবাগ কেল্লা রবিবার বন্ধ; আহসান মঞ্জিল ও জাতীয় জাদুঘর বৃহস্পতিবার বন্ধ — দিন ঠিক করার সময় এটা মাথায় রাখুন। ঢাকার যানজটে সময় হাতে রেখে বের হোন
 
 ![ঢাকার লালবাগ কেল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/Lalbagh_Fort_01.JPG)
-*ছবি: Md. Shafiqul Islam (Kobi), Wikimedia Commons, CC BY-SA ৩.০ — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalbagh_Fort_01.JPG)*
+*ছবি: Md. Shafiqul Islam (Kobi), Wikimedia Commons, CC BY-SA 3.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalbagh_Fort_01.JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -87,7 +87,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ফি বাংলাদেশি প্রাপ্তবয়স্ক প্রায় ৳৪০, শিশু (৩–১২ বছর) প্রায় ৳২০, সার্কভুক্ত দেশের দর্শনার্থী প্রায় ৳৩০০, অন্য বিদেশি প্রায় ৳৫০০ বলে জানা যায়। অনলাইনে টিকিট কাটলে অতিরিক্ত সার্ভিস চার্জ লাগতে পারে। কিছু পুরোনো সূত্রে ৳২০ ভাড়া ও ভিন্ন সময় দেখা যায় — রওনা হওয়ার আগে সর্বশেষ তথ্য মিলিয়ে নিন। জাদুঘরের ভেতরে ছবি তোলার নিয়ম গেটে জেনে নিন।
 
 ![ঢাকার আহসান মঞ্জিল](https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan_Manzil_01.jpg)
-*ছবি: Azim Khan Ronnie, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ahsan_Manzil_01.jpg)*
+*ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ahsan_Manzil_01.jpg)*
 
 ### ৩. তারা মসজিদ
 
@@ -102,7 +102,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি চালু মসজিদ — নামাজের সময় ভেতরে ঢোকা যাবে না, শালীন পোশাক পরে যান, জুতা খুলে ঢুকুন। ছবি তোলার আগে অনুমতি নেওয়া ভালো। আর্মেনিয়ান চার্চ এখান থেকে হাঁটা দূরত্বে — দুটো একসাথে দেখে নিন।
 
 ![ঢাকার তারা মসজিদের তারার নকশা](https://commons.wikimedia.org/wiki/Special:FilePath/Tara_moshjid_33.jpg)
-*ছবি: Tawhid Tasin, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tara_moshjid_33.jpg)*
+*ছবি: Tawhid Tasin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tara_moshjid_33.jpg)*
 
 ### ৪. আর্মেনিয়ান চার্চ
 
@@ -117,7 +117,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি ধর্মীয় ও ঐতিহাসিক স্থান — সবসময় ভেতরে ঢোকার সুযোগ নাও থাকতে পারে, গেটে অনুমতি নিয়ে ঢুকুন। কবরস্থানে শ্রদ্ধাশীল আচরণ করুন, জোরে কথা বলবেন না।
 
 ![ঢাকার আর্মেনিয়ান চার্চ](https://commons.wikimedia.org/wiki/Special:FilePath/Armenian_Church_Dhaka.jpg)
-*ছবি: David Stanley, Wikimedia Commons, CC BY — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Armenian_Church_Dhaka.jpg)*
+*ছবি: David Stanley, Wikimedia Commons, CC BY 2.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Armenian_Church_Dhaka.jpg)*
 
 ### ৫. ঢাকেশ্বরী মন্দির
 
@@ -144,7 +144,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি বিশ্ববিদ্যালয়ের চালু ভবন — ভেতরে ঢোকার সুযোগ সাধারণভাবে থাকে না, বাইরে থেকে দেখাই নিয়ম। ক্লাস চলাকালে শিক্ষার্থীদের বিরক্ত না করে ছবি তুলুন। মেট্রোরেলের ঢাকা বিশ্ববিদ্যালয় স্টেশন থেকে হেঁটে যাওয়া যায়।
 
 ![ঢাকা বিশ্ববিদ্যালয়ের কার্জন হল](https://commons.wikimedia.org/wiki/Special:FilePath/Curzon_Hall,_Dhaka_University_06.jpg)
-*ছবি: Tarunsamanta, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Curzon_Hall,_Dhaka_University_06.jpg)*
+*ছবি: Tarunsamanta, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Curzon_Hall,_Dhaka_University_06.jpg)*
 
 ### ৭. বাংলাদেশ জাতীয় জাদুঘর
 
@@ -159,7 +159,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ফি বাংলাদেশি প্রাপ্তবয়স্ক প্রায় ৳৪০, শিশু প্রায় ৳২০, সার্কভুক্ত দেশের দর্শনার্থী প্রায় ৳৩০০, অন্য বিদেশি প্রায় ৳৫০০ বলে জানা যায়। কোনো কোনো অনলাইন তালিকায় বন্ধের দিন নিয়ে ভিন্ন তথ্য দেখা যায় — রওনা হওয়ার আগে জাদুঘরের সর্বশেষ সময়সূচি মিলিয়ে নিন। মেট্রোরেলের শাহবাগ স্টেশন থেকে হেঁটেই যাওয়া যায়। ব্যাগ জমা রাখার নিয়ম গেটে জেনে নিন।
 
 ![শাহবাগে বাংলাদেশ জাতীয় জাদুঘর](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Museum_(01).jpg)
-*ছবি: Motiur Rahman Oni, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_National_Museum_(01).jpg)*
+*ছবি: Motiur Rahman Oni, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_National_Museum_(01).jpg)*
 
 ### ৮. হাতিরঝিল
 
@@ -174,7 +174,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ফ্রি। ওয়াটার ট্যাক্সির ভাড়া রুট অনুযায়ী প্রায় ৳২০–৪০ বলে জানা যায় — ওঠার আগে ভাড়া জেনে নিন। ছুটির দিনের সন্ধ্যায় ভিড় বেশি থাকে। পানির ধারে সাবধানে চলুন, শিশুদের চোখে চোখে রাখুন।
 
 ![ঢাকার হাতিরঝিল](https://commons.wikimedia.org/wiki/Special:FilePath/Hatirjheel_(07).jpg)
-*ছবি: Nahid Sultan, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hatirjheel_(07).jpg)*
+*ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hatirjheel_(07).jpg)*
 
 ### ৯. সদরঘাট ও বুড়িগঙ্গা
 
@@ -189,7 +189,7 @@ draft: false
 **ব্যবহারিক টিপস:** ছোট নৌকা প্রায় ৩০ মিনিটের জন্য ৳৩০০–৫০০-এর মধ্যে ভাড়া মেলে বলে জানা যায় — ওঠার আগেই ভাড়া, রুট ও ফেরার ঘাট ঠিক করে নিন, লাইফ জ্যাকেট আছে কিনা দেখে নিন। ঘাট এলাকায় ভিড় ও পিচ্ছিল জায়গা থাকে, সাবধানে চলুন। বুড়িগঙ্গার পানি দূষিত — পানিতে নামবেন না। আহসান মঞ্জিল এখান থেকে হাঁটা দূরত্বে।
 
 ![সদরঘাট লঞ্চ টার্মিনাল ও বুড়িগঙ্গা](https://commons.wikimedia.org/wiki/Special:FilePath/Morning_Visit_to_Sadarghat_Launch_Terminal_(49583419552).jpg)
-*ছবি: Wikimedia Commons, CC BY  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Morning_Visit_to_Sadarghat_Launch_Terminal_(49583419552).jpg)*
+*ছবি: Dennis Sylvester Hurd from Minuwangoda, WP, Sri Lanka, Canada, Wikimedia Commons, CC BY 2.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Morning_Visit_to_Sadarghat_Launch_Terminal_(49583419552).jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

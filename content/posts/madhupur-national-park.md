@@ -5,7 +5,7 @@ district: "টাঙ্গাইল"
 date: 2026-12-04
 description: "মধুপুর জাতীয় উদ্যান টাঙ্গাইল: শালবন, বন্যপ্রাণী, ঢাকা থেকে যাওয়ার উপায়, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_The_Wayfarer.jpg?width=900"
-cover_credit: "মধুপুর জাতীয় উদ্যানের শালবন — ছবি: Omar Faruk 1158, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মধুপুর জাতীয় উদ্যানের শালবন — ছবি: Omar Faruk 1158, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_The_Wayfarer.jpg)"
 popular: false
 draft: false
 ---
@@ -52,7 +52,7 @@ draft: false
 **ব্যবহারিক টিপস:** চুপচাপ হাঁটুন, বন্যপ্রাণীকে খাবার দেবেন না বা তাড়া করবেন না, জোরে গান বাজাবেন না। লম্বা পথে স্থানীয় গাইড নেওয়া ভালো।
 
 ![মধুপুর জাতীয় উদ্যানের বনপথ](https://commons.wikimedia.org/wiki/Special:FilePath/Madhupur_National_Park,_20190521_135619.jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madhupur_National_Park,_20190521_135619.jpg)*
+*ছবি: Md Shskkasbb sbndndm, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madhupur_National_Park,_20190521_135619.jpg)*
 
 ### ২. হরিণ প্রজনন কেন্দ্র
 

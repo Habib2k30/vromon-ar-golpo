@@ -5,7 +5,7 @@ district: "নরসিংদী"
 date: 2026-12-08
 description: "উয়ারী-বটেশ্বর নরসিংদী: প্রাচীন দুর্গনগরীর ইতিহাস ও খনন, খোলা আকাশের জাদুঘর, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Wari-Bateswar_Open_Air_Museum_01.jpg?width=900"
-cover_credit: "উয়ারী-বটেশ্বর খোলা আকাশের জাদুঘর — ছবি: Tasmin Tripty, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "উয়ারী-বটেশ্বর খোলা আকাশের জাদুঘর — ছবি: Tasmin Tripty, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Wari-Bateswar_Open_Air_Museum_01.jpg)"
 popular: false
 draft: false
 ---

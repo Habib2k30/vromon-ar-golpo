@@ -5,7 +5,7 @@ district: "ভোলা"
 date: 2026-12-16
 description: "চর কুকরি-মুকরি ভোলা: বন্যপ্রাণী অভয়ারণ্য, ম্যানগ্রোভ বন, হরিণ, সদরঘাট থেকে লঞ্চে যাওয়ার উপায়, থাকা ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Beach_at_Char_Kukri-Mukri_Wildlife_Sanctuary5.jpg?width=900"
-cover_credit: "চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্যের সৈকত, ভোলা — ছবি: HAHoque, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্যের সৈকত, ভোলা — ছবি: HAHoque, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beach_at_Char_Kukri-Mukri_Wildlife_Sanctuary5.jpg)"
 popular: true
 draft: false
 ---

@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে ইন্দোনেশিয়ার বালি ভ্রমণ: আগাম ভিসা, ঢাকা থেকে যাতায়াত, উবুদ, তানাহ লট, উলুওয়াতু, নুসা পেনিদা, কুটা ও লেমপুয়াং — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_terraces_on_Bali_-_Tegalalang_Rice_Terrace_-_Indonesia_04.jpg?width=900"
-cover_credit: "বালির তেগালালাং ধানক্ষেতের ধাপ, ইন্দোনেশিয়া — ছবি: Thomas Fuhrmann, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "বালির তেগালালাং ধানক্ষেতের ধাপ, ইন্দোনেশিয়া — ছবি: Thomas Fuhrmann, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rice_terraces_on_Bali_-_Tegalalang_Rice_Terrace_-_Indonesia_04.jpg)"
 popular: true
 draft: false
 ---

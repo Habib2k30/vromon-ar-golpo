@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে চীন ভ্রমণ: আগাম ভিসা, ঢাকা থেকে যাতায়াত, বেইজিং, মহাপ্রাচীর, সাংহাই, শিআন, ঝাংজিয়াজিয়ে ও গুইলিন — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Detail_of_the_Great_Wall_of_China_at_Mutianyu.jpg?width=900"
-cover_credit: "মুতিয়ানইউতে চীনের মহাপ্রাচীর — ছবি: ProtoplasmaKid, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মুতিয়ানইউতে চীনের মহাপ্রাচীর — ছবি: ProtoplasmaKid, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Detail_of_the_Great_Wall_of_China_at_Mutianyu.jpg)"
 popular: true
 draft: false
 ---
@@ -79,7 +79,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রাচীরের সিঁড়ি খাড়া ও অসমান — ভালো গ্রিপের জুতা পরুন, পানি নিন। বাদালিং অংশ শহরের কাছে হলেও ভিড় অনেক বেশি; কোন অংশে যাবেন, যাতায়াত ও টিকিটের ব্যবস্থা আগে ঠিক করুন।
 
 ![মুতিয়ানইউতে মহাপ্রাচীর, চীন](https://commons.wikimedia.org/wiki/Special:FilePath/Great_wall_of_china-mutianyu_4.JPG?width=900)
-*ছবি: Ahazan, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Great_wall_of_china-mutianyu_4.JPG)*
+*ছবি: Ahazan, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Great_wall_of_china-mutianyu_4.JPG)*
 
 ### ৩. শিআন — টেরাকোটা সৈন্যদল
 
@@ -94,7 +94,7 @@ draft: false
 **ব্যবহারিক টিপস:** টেরাকোটা জাদুঘর শহর থেকে দূরে — যাতায়াত ও টিকিটের ব্যবস্থা আগে ঠিক করুন। মুসলিম কোয়ার্টারে হালাল খাবারের ভালো সংগ্রহ পাওয়া যায় বলে জানা যায়, তবু অর্ডারের আগে যাচাই করুন।
 
 ![শিআনের টেরাকোটা সৈন্যদল, চীন](https://commons.wikimedia.org/wiki/Special:FilePath/Xian_guerreros_terracota_detalle.JPG?width=900)
-*ছবি: airunp, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Xian_guerreros_terracota_detalle.JPG)*
+*ছবি: airunp, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Xian_guerreros_terracota_detalle.JPG)*
 
 ### ৪. সাংহাই — বান্ড ও আকাশচুম্বী শহর
 
@@ -109,7 +109,7 @@ draft: false
 **ব্যবহারিক টিপস:** মেট্রো ব্যবহার করলে শহর ঘোরা সহজ ও সস্তা। বান্ডে সন্ধ্যায় ভিড় বেশি থাকে — মানিব্যাগ-মোবাইল সাবধানে রাখুন।
 
 ![সাংহাইয়ের বান্ড, চীন](https://commons.wikimedia.org/wiki/Special:FilePath/Shanghai_Bund-20150516-RM-173803.jpg?width=900)
-*ছবি: Reinhold Möller, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shanghai_Bund-20150516-RM-173803.jpg)*
+*ছবি: Reinhold Möller, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shanghai_Bund-20150516-RM-173803.jpg)*
 
 ### ৫. ঝাংজিয়াজিয়ে — মেঘে ভাসা পাথরের স্তম্ভ
 
@@ -124,7 +124,7 @@ draft: false
 **ব্যবহারিক টিপস:** পার্কের টিকিট ও কেবল কারে লম্বা লাইন হতে পারে — আগাম বুকিংয়ের নিয়ম যাচাই করুন। হাঁটাহাঁটি অনেক, আরামদায়ক জুতা ও বৃষ্টির প্রস্তুতি রাখুন; বানর থাকলে খাবার হাতে খোলা রাখবেন না।
 
 ![ঝাংজিয়াজিয়ের পাথরের স্তম্ভ, চীন](https://commons.wikimedia.org/wiki/Special:FilePath/Sandstone_spire_forest_Zhangjiajie_Hunan.jpg?width=900)
-*ছবি: Lianguanlun, Wikimedia Commons (CC BY) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sandstone_spire_forest_Zhangjiajie_Hunan.jpg)*
+*ছবি: Lianguanlun, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sandstone_spire_forest_Zhangjiajie_Hunan.jpg)*
 
 ### ৬. গুইলিন ও ইয়াংশুও — লি নদীর ছবি
 

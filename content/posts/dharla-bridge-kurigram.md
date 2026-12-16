@@ -4,8 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "কুড়িগ্রাম"
 date: 2026-12-16
 description: "কুড়িগ্রামের ধরলা সেতু ও ধরলার চর: ইতিহাস, সূর্যাস্ত, নৌকা, কিভাবে যাবেন, আনুমানিক খরচ ও সতর্কতা।"
-cover: ""
-cover_credit: ""
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dharla_bridge_kurigram.jpg?width=900"
+cover_credit: "ধরলা সেতু, কুড়িগ্রাম — ছবি: Nasif05, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dharla_bridge_kurigram.jpg)"
 popular: false
 draft: false
 ---

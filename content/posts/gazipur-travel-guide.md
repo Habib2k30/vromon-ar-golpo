@@ -5,7 +5,7 @@ district: "গাজীপুর"
 date: 2026-11-12
 description: "গাজীপুর ঘুরে দেখা: ভাওয়াল জাতীয় উদ্যান, সাফারি পার্ক, নুহাশ পল্লী, ভাওয়াল রাজবাড়ি, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Asian_Openbill_Stork_%28_Anastomus_oscitans%29_in_Gazipur%2C_Bangladesh.jpg?width=900"
-cover_credit: "ভাওয়াল বন, গাজীপুর — ছবি: MamunSheikh121, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ভাওয়াল বন, গাজীপুর — ছবি: MamunSheikh121, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Asian_Openbill_Stork_(_Anastomus_oscitans)_in_Gazipur,_Bangladesh.jpg)"
 popular: false
 draft: false
 ---
@@ -29,7 +29,7 @@ draft: false
 **জেলার ভেতরে যাতায়াত:** জায়গাগুলো ছড়ানো — রাজবাড়ি জয়দেবপুর শহরে, জাতীয় উদ্যান রাজেন্দ্রপুরে, নুহাশ পল্লী হোতাপাড়া থেকে প্রায় ৮ কিমি ভেতরে, সাফারি পার্ক বাঘের বাজার থেকে রিকশা/সিএনজিতে প্রায় ২০ মিনিট। শেয়ার সিএনজি, অটো ও লেগুনায় খরচ কম পড়ে; রিজার্ভ নিলে ভাড়া অনেক বেশি। যেমন চৌরাস্তা থেকে রাজবাড়ি সিএনজিতে প্রায় ৳৫০–৮০, রাজেন্দ্রপুর বাসস্ট্যান্ড থেকে জাতীয় উদ্যানের গেট রিকশায় প্রায় ৳৫০–১০০ বলে জানা যায়। এগুলো নির্দিষ্ট তালিকার ভাড়া নয় — ওঠার আগেই ভাড়া ঠিক করে নিন। ভ্রমণ আর গল্প-এর পাঠকদের জন্য একটা কথা: কোন দিন কোন দিক যাবেন তা আগেই ঠিক করে নিলে সময় ও ভাড়া দুটোই বাঁচে — যেমন একদিন রাজেন্দ্রপুর-শ্রীপুর দিক (জাতীয় উদ্যান, সাফারি পার্ক, নুহাশ পল্লী), আরেকদিন জয়দেবপুর-পুবাইল-কাপাসিয়া দিক।
 
 ![বাংলাদেশের মানচিত্রে গাজীপুর জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gazipur_District_locator_map.svg)
-*ছবি: Furfur, Wikimedia Commons, CC0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gazipur_District_locator_map.svg)*
+*ছবি: Furfur, Wikimedia Commons, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gazipur_District_locator_map.svg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো
 
@@ -96,7 +96,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ফি ১২ বছরের ওপরে জনপ্রতি প্রায় ৳২০০, ১২ বছরের নিচে বিনামূল্যে বলে জানা যায়। সাধারণভাবে প্রতিদিন সকাল ৮টা–বিকেল ৫টা খোলা থাকে বলে বেশিরভাগ সূত্রে মেলে, তবে সময় নিয়ে মতভেদ আছে। নভেম্বর–মার্চ পিকনিকের মৌসুমে পুরো জায়গা বুকিং থাকলে সাধারণ দর্শনার্থীর প্রবেশ সীমিত বা বন্ধ থাকতে পারে — রওনা হওয়ার আগে ফোনে জেনে নেওয়া ভালো। এখানে নিয়মিত রাত্রিযাপনের ব্যবস্থা নেই; দিনের জন্য বাংলো ভাড়ার কথা শোনা যায়, তবে তা আগেই নিশ্চিত করতে হবে। হোতাপাড়ায় নেমে সিএনজি/অটোতে প্রায় ৮ কিমি পথ।
 
 ![নুহাশ পল্লীতে হুমায়ূন আহমেদের আবক্ষ মূর্তি](https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Humayun_Ahmed_at_Nuhash_Polli_.jpg)
-*ছবি: Salim Khandoker, Wikimedia Commons, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bust_of_Humayun_Ahmed_at_Nuhash_Polli_.jpg)*
+*ছবি: Salim Khandoker, Wikimedia Commons, CC BY-SA 3.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bust_of_Humayun_Ahmed_at_Nuhash_Polli_.jpg)*
 
 ### ৪. ভাওয়াল রাজবাড়ি, জয়দেবপুর
 

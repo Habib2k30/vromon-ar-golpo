@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "নওগাঁ"
 date: 2026-11-25
 description: "নওগাঁ ঘুরে দেখা: পাহাড়পুর সোমপুর মহাবিহার, কুসুম্বা মসজিদ, আলতাদীঘি, পতিসর, যাতায়াত, হোটেল ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%95%E0%A7%81%E0%A6%B8%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%BE_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A8%A8%E0%A7%87_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2_%E0%A6%AA%E0%A7%81%E0%A6%95%E0%A7%81%E0%A6%B0%2C%E0%A6%AE%E0%A6%BE%E0%A8%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%2C%E0%A8%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81.jpg"
-cover_credit: "কুসুম্বা দিঘির পাড়ে কুসুম্বা মসজিদ — ছবি: Meftaul Hasan, CC BY-SA (Wikimedia Commons)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kusumba_Mosque,_Naogaon.jpg?width=900"
+cover_credit: "কুসুম্বা দিঘির পাড়ে কুসুম্বা মসজিদ — ছবি: Asm sultan, CC BY-SA 4.0(Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kusumba_Mosque,_Naogaon.jpg)"
 popular: true
 draft: false
 ---
@@ -76,8 +76,8 @@ draft: false
 
 **সবচেয়ে উপযুক্ত সময়:** অক্টোবর–মার্চ, বিকেলের আলোয় পাথরের রং সবচেয়ে সুন্দর ফোটে। **কতক্ষণ:** ৪৫ মিনিট–১ ঘণ্টা। **টিপস:** এটি এখনো সচল মসজিদ — নামাজের সময় ভেতরে ঘোরাঘুরি বা ছবি তোলা থেকে বিরত থাকুন, শালীন পোশাক পরুন, ভেতরে ঢোকার আগে অনুমতি নিন। প্রবেশে টিকিট লাগে না বলে সূত্রে পাওয়া গেছে, তবু স্থানীয়ভাবে যাচাই করে নেবেন।
 
-![কুসুম্বা দিঘির পাড়ে কুসুম্বা মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%95%E0%A7%81%E0%A6%B8%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%BE_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A8%A8%E0%A7%87_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2_%E0%A6%AA%E0%A7%81%E0%A6%95%E0%A7%81%E0%A6%B0%2C%E0%A6%AE%E0%A6%BE%E0%A8%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%2C%E0%A8%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81.jpg)
-*ছবি: Meftaul Hasan, CC BY-SA (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%95%E0%A7%81%E0%A6%B8%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%BE_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A8%A8%E0%A7%87_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2_%E0%A6%AA%E0%A7%81%E0%A6%95%E0%A7%81%E0%A6%B0%2C%E0%A6%AE%E0%A6%BE%E0%A8%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%2C%E0%A8%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81.jpg)*
+![কুসুম্বা দিঘির পাড়ে কুসুম্বা মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Kusumba_Mosque,_Naogaon.jpg?width=900)
+*ছবি: Asm sultan, CC BY-SA 4.0(Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kusumba_Mosque,_Naogaon.jpg)*
 
 ### ৩. বলিহার রাজবাড়ি
 

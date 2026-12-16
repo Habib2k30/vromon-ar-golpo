@@ -5,7 +5,7 @@ district: "শরীয়তপুর"
 date: 2026-12-11
 description: "পদ্মা সেতু জাজিরা প্রান্ত শরীয়তপুর: নাওডোবা নদীপাড়, সূর্যাস্ত, ইলিশ, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়ের তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Bridge_03.jpg?width=900"
-cover_credit: "পদ্মা সেতু — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "পদ্মা সেতু — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_Bridge_03.jpg)"
 popular: true
 draft: false
 ---
@@ -54,7 +54,7 @@ draft: false
 **ব্যবহারিক টিপস:** সেতুর অ্যাপ্রোচ সড়ক ও মহাসড়কে যানবাহনের গতি বেশি — রাস্তা পারাপারে সতর্ক থাকুন, নিষিদ্ধ জায়গায় গাড়ি থামাবেন না। নদীপাড়ের ভাঙনপ্রবণ ধারে নামবেন না।
 
 ![আকাশ থেকে পদ্মা সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/The_padma_bridge_04.jpg?width=900)
-*ছবি: Azim Khan Ronnie, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_padma_bridge_04.jpg)*
+*ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_padma_bridge_04.jpg)*
 
 ### ২. পদ্মার চরে নৌকা ভ্রমণ
 

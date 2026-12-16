@@ -5,7 +5,7 @@ district: "নোয়াখালী"
 date: 2026-12-16
 description: "গান্ধী আশ্রম জয়াগ নোয়াখালী: ১৯৪৬-৪৭ সালে মহাত্মা গান্ধীর শান্তি মিশনের ইতিহাস, গান্ধী স্মৃতি জাদুঘর, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gandhi_Memorial_Museum,_Bangladesh_06.jpg?width=900"
-cover_credit: "গান্ধী স্মৃতি জাদুঘর, জয়াগ, নোয়াখালী — ছবি: রাদমান সিদ্দিকী, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "গান্ধী স্মৃতি জাদুঘর, জয়াগ, নোয়াখালী — ছবি: রাদমান সিদ্দিকী, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gandhi_Memorial_Museum,_Bangladesh_06.jpg)"
 popular: false
 draft: false
 ---

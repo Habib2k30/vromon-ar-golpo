@@ -5,7 +5,7 @@ district: "কুষ্টিয়া"
 date: 2026-12-16
 description: "কুষ্টিয়ার শিলাইদহ রবীন্দ্র কুঠিবাড়ি: রবীন্দ্রনাথের জমিদারি জীবন, জাদুঘর, খোলার সময়, প্রবেশ ফি, যাওয়ার উপায় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shilaidaha_Kuthibari_Bangladesh_(7).JPG?width=900"
-cover_credit: "শিলাইদহ রবীন্দ্র কুঠিবাড়ি, কুমারখালী, কুষ্টিয়া — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0)"
+cover_credit: "শিলাইদহ রবীন্দ্র কুঠিবাড়ি, কুমারখালী, কুষ্টিয়া — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shilaidaha_Kuthibari_Bangladesh_(7).JPG)"
 popular: true
 draft: false
 ---

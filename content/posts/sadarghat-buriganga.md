@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-08
 description: "সদরঘাট ও বুড়িগঙ্গা ঢাকা: লঞ্চ টার্মিনাল, নদীর ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার সব তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Eid_homecoming_at_Sadarghat.jpg?width=900"
-cover_credit: "সদরঘাট লঞ্চ টার্মিনাল, ঢাকা — ছবি: LensWithSharif, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "সদরঘাট লঞ্চ টার্মিনাল, ঢাকা — ছবি: LensWithSharif, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Eid_homecoming_at_Sadarghat.jpg)"
 popular: false
 draft: false
 ---

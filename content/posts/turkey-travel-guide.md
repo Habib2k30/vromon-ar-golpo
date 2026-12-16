@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে তুরস্ক ভ্রমণ: শর্তসাপেক্ষ ই-ভিসা ও স্টিকার ভিসা, ঢাকা থেকে ইস্তানবুল, হাগিয়া সোফিয়া, ব্লু মসজিদ, কাপ্পাডোসিয়া, পামুক্কালে, এফেসাস ও আন্তালিয়া — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul.Hagia_Sophia007.jpg?width=900"
-cover_credit: "ইস্তানবুলের হাগিয়া সোফিয়া, তুরস্ক — ছবি: Georges Jansoone JoJan, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "ইস্তানবুলের হাগিয়া সোফিয়া, তুরস্ক — ছবি: Georges Jansoone JoJan, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Istanbul.Hagia_Sophia007.jpg)"
 popular: true
 draft: false
 ---
@@ -92,7 +92,7 @@ draft: false
 **ব্যবহারিক টিপস:** বেলুনের দাম মৌসুমভেদে অনেক বদলায়, লাইসেন্সধারী কোম্পানি থেকে বুক করুন ও বাতিল হলে টাকা ফেরতের নিয়ম আগে জেনে নিন। গুহা-হোটেলে (কেভ হোটেল) থাকা মজার অভিজ্ঞতা, তবে সিঁড়ি ও ঠান্ডার কথা মাথায় রাখুন।
 
 ![কাপ্পাডোসিয়ার উচহিসার, তুরস্ক](https://commons.wikimedia.org/wiki/Special:FilePath/U%C3%A7hisar.jpg?width=900)
-*ছবি: katpatuka, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:U%C3%A7hisar.jpg)*
+*ছবি: katpatuka, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:U%C3%A7hisar.jpg)*
 
 ### ৪. পামুক্কালে — তুলোর দুর্গ
 
@@ -107,7 +107,7 @@ draft: false
 **ব্যবহারিক টিপস:** ট্র্যাভারটিনে জুতা পরে হাঁটা নিষেধ বলে জানা যায় — খালি পায়ে হাঁটতে হয়, পাথর পিচ্ছিল হতে পারে, সাবধানে পা ফেলুন। সানগ্লাস ও সানস্ক্রিন সঙ্গে রাখুন।
 
 ![পামুক্কালের সাদা ট্র্যাভারটিন ধাপ, তুরস্ক](https://commons.wikimedia.org/wiki/Special:FilePath/Pamukale_Turkey_2013_14.jpg?width=900)
-*ছবি: Karelj, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Pamukale_Turkey_2013_14.jpg)*
+*ছবি: Karelj, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Pamukale_Turkey_2013_14.jpg)*
 
 ### ৫. এফেসাস — প্রাচীন রোমান শহর
 

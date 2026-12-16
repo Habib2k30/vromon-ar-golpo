@@ -1,12 +1,12 @@
 ---
-title: "ঝালকাঠির পার্ক ও বিনোদনকেন্দ্র — পৌর মিনি পার্ক, ডিসি পার্ক ও ভিমরুলির ভাসমান পেয়ারা বাজার: কিভাবে যাবেন, খরচ ও তথ্য"
+title: "ঝালকাঠির পার্ক ও বিনোদনকেন্দ্র — পৌর মিনি পার্কসহ: যাতায়াত ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "ঝালকাঠি"
 date: 2026-12-16
 published: 2026-12-16T19:54
 description: "ঝালকাঠির পার্ক: সুগন্ধা নদীর পাড়ে পৌর মিনি পার্ক ও ডিসি পার্ক, শিশু পার্ক মাঠের বর্তমান অবস্থা এবং ভিমরুলির ভাসমান পেয়ারা বাজার — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bhimruli%20Floating%20Guava%20Market%2C%20Jhalokathi%2C%20Barisal%20(2).jpg?width=900"
-cover_credit: "ভিমরুলির ভাসমান পেয়ারা বাজার, ঝালকাঠি — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ভিমরুলির ভাসমান পেয়ারা বাজার, ঝালকাঠি — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bhimruli_Floating_Guava_Market,_Jhalokathi,_Barisal_(2).jpg)"
 popular: false
 draft: false
 ---

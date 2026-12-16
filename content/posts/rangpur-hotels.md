@@ -1,9 +1,11 @@
 ---
-title: "রংপুরের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (১৩টি)"
+title: "রংপুরের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (১৩টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "রংপুর"
 date: 2026-12-16
 description: "রংপুর জেলার ১৩টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — আরডিআরএস গেস্ট হাউস, গ্র্যান্ড প্যালেস হোটেল, ড্রিম প্যালেসসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Carmichael_College_Administrative_and_Bengali_Department_Building.jpg?width=900"
+cover_credit: "রংপুরের কারমাইকেল কলেজের প্রশাসনিক ভবন — ছবি: Masnad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Carmichael_College_Administrative_and_Bengali_Department_Building.jpg)"
 draft: false
 ---
 

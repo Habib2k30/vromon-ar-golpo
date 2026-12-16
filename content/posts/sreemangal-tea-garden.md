@@ -5,7 +5,7 @@ district: "মৌলভীবাজার"
 date: 2026-12-16
 description: "শ্রীমঙ্গলের চা বাগান: চায়ের রাজধানী, ভানুগাছ রোড, চা গবেষণা ইনস্টিটিউট, সাত রং চা, কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tea_Gardens_of_Sreemangal_02.jpg?width=900"
-cover_credit: "শ্রীমঙ্গলের চা বাগান — ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0)"
+cover_credit: "শ্রীমঙ্গলের চা বাগান — ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tea_Gardens_of_Sreemangal_02.jpg)"
 popular: true
 draft: false
 ---

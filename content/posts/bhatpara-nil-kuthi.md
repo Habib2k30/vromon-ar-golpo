@@ -5,7 +5,7 @@ district: "মেহেরপুর"
 date: 2026-12-16
 description: "ভাটপাড়া নীলকুঠি গাংনী মেহেরপুর: কাজলা নদীর পাড়ে ব্রিটিশ নীলকুঠির ধ্বংসাবশেষ ও ডিসি ইকো পার্ক, কিভাবে যাবেন, খরচ ও তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/ভাটপাড়া_নীলকুঠি.jpg?width=900"
-cover_credit: "ভাটপাড়া নীলকুঠি, গাংনী, মেহেরপুর — ছবি: Jamirul071, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ভাটপাড়া নীলকুঠি, গাংনী, মেহেরপুর — ছবি: Jamirul071, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AD%E0%A6%BE%E0%A6%9F%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%95%E0%A7%81%E0%A6%A0%E0%A6%BF.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳৩,২০০–৫,৫০০ (বিস্তারিত নিচে)
 
 ![ভাটপাড়া নীলকুঠি, গাংনী, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/ভাটপাড়া_নীলকুঠি.jpg?width=900)
-*ছবি: Jamirul071, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:ভাটপাড়া_নীলকুঠি.jpg)*
+*ছবি: Jamirul071, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AD%E0%A6%BE%E0%A6%9F%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%95%E0%A7%81%E0%A6%A0%E0%A6%BF.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -80,7 +80,7 @@ draft: false
 **ব্যবহারিক টিপস:** পার্কের নিয়ম মেনে চলুন, ময়লা নির্দিষ্ট জায়গায় ফেলুন; টিকিট ও খোলার সময় আগে মিলিয়ে নিন।
 
 ![আমঝুপি নীলকুঠি, মেহেরপুর — একই জেলার আরেকটি নীলকুঠি](https://commons.wikimedia.org/wiki/Special:FilePath/Amjhupi_Kuthi.jpg?width=900)
-*ছবি: Masum-al-hasan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Amjhupi_Kuthi.jpg)*
+*ছবি: Masum-al-hasan, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Amjhupi_Kuthi.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

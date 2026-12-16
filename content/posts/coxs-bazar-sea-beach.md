@@ -5,7 +5,7 @@ district: "কক্সবাজার"
 date: 2026-12-16
 description: "কক্সবাজার সমুদ্র সৈকত: লাবণী, সুগন্ধা ও কলাতলী পয়েন্ট, সূর্যাস্ত, সাঁতারের সতর্কতা, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%E2%80%99s_Bazar_banner.jpg?width=900"
-cover_credit: "কক্সবাজার সমুদ্র সৈকত — ছবি: Imran Ahmed, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "কক্সবাজার সমুদ্র সৈকত — ছবি: Imran Ahmed, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cox%E2%80%99s_Bazar_banner.jpg)"
 popular: true
 draft: false
 ---

@@ -5,7 +5,7 @@ district: "বাগেরহাট"
 date: 2026-12-16
 description: "কোদলা মঠ বাগেরহাট: সপ্তদশ শতকের শিখর আকৃতির মঠ, ইতিহাস ও কিংবদন্তি, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kodla_Moth_Front_View.jpg?width=900"
-cover_credit: "বাগেরহাটের কোদলা মঠ — ছবি: Iftesam, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "বাগেরহাটের কোদলা মঠ — ছবি: Iftesam, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kodla_Moth_Front_View.jpg)"
 draft: false
 ---
 বাগেরহাটের গ্রামের ভেতর হঠাৎ চোখে পড়ে আকাশছোঁয়া এক ইটের মিনার — এটাই কোদলা মঠ, যাকে অযোধ্যা মঠ নামেও ডাকা হয়। মসজিদ নগরীর জন্য বিখ্যাত বাগেরহাটে এই হিন্দু মঠটি সম্পূর্ণ আলাদা ধাঁচের স্থাপত্যের নিদর্শন। শিখর আকৃতির এই উঁচু মঠের গায়ে এখনো টেরাকোটার কারুকাজের ছাপ দেখা যায়। এই লেখায় মঠটির ইতিহাস, কিভাবে যাবেন ও আনুমানিক খরচ সাজিয়ে দিলাম।

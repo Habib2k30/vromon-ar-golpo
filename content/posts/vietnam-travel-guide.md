@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে ভিয়েতনাম ভ্রমণ: ভিসা অনুমোদনের সতর্কতা, ঢাকা থেকে যাতায়াত, হ্যানয়, হা লং বে, নিন বিন, হুয়ে, দা নাং, হোই আন ও হো চি মিন সিটি — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Halong_Bay_in_Vietnam.jpg?width=900"
-cover_credit: "হা লং বে, ভিয়েতনাম — ছবি: Thomas Hirsch, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "হা লং বে, ভিয়েতনাম — ছবি: Thomas Hirsch, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg)"
 popular: true
 draft: false
 ---
@@ -92,7 +92,7 @@ draft: false
 **ব্যবহারিক টিপস:** নৌকায় রোদ থেকে বাঁচতে টুপি ও পানি নিন। মুয়া গুহার সিঁড়ি খাড়া — হাঁটু বা শ্বাসের সমস্যা থাকলে ধীরে উঠুন।
 
 ![নিন বিনের ত্রাং আন, ভিয়েতনাম](https://commons.wikimedia.org/wiki/Special:FilePath/Trang_An_-_03.jpg?width=900)
-*ছবি: Benjamin Smith, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Trang_An_-_03.jpg)*
+*ছবি: Benjamin Smith, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Trang_An_-_03.jpg)*
 
 ### ৪. হুয়ে — প্রাচীন সাম্রাজ্যের রাজধানী
 
@@ -122,7 +122,7 @@ draft: false
 **ব্যবহারিক টিপস:** বা না হিলসের টিকিটে কেবল কার ও কোন কোন জায়গা অন্তর্ভুক্ত, আগে যাচাই করুন। সৈকতে সাঁতারে লাইফগার্ডের নির্দেশ মানুন।
 
 ![দা নাংয়ের বা না হিলসে গোল্ডেন ব্রিজ, ভিয়েতনাম](https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Bridge%2C_Da_Nang_%28I%29.jpg?width=900)
-*ছবি: Supanut Arunoprayote, Wikimedia Commons (CC BY) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Golden_Bridge,_Da_Nang_(I).jpg)*
+*ছবি: Supanut Arunoprayote, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Golden_Bridge,_Da_Nang_(I).jpg)*
 
 ### ৬. হোই আন — লণ্ঠনের শহর
 

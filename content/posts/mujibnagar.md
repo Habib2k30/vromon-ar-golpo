@@ -5,7 +5,7 @@ district: "মেহেরপুর"
 date: 2026-12-16
 description: "মুজিবনগর স্মৃতিসৌধ মেহেরপুর: ১৯৭১ সালের ১৭ এপ্রিলের শপথ, ২৩টি স্তম্ভ, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও সব তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Historic_Mujibnagar_Memorial,_Meherpur.ঐতিহাসিক_মেহেরপুর,_মুজিবনগর_স্মৃতিসৌধ।.jpg?width=900"
-cover_credit: "মুজিবনগর স্মৃতিসৌধ, মেহেরপুর — ছবি: Ashikul Islam Anik, Wikimedia Commons"
+cover_credit: "মুজিবনগর স্মৃতিসৌধ, মেহেরপুর — ছবি: Ashikul Islam Anik, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Historic_Mujibnagar_Memorial,_Meherpur.%E0%A6%90%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95_%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0,_%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A6%97%E0%A6%B0_%E0%A6%B8%E0%A7%8D%E0%A6%AE%E0%A7%83%E0%A6%A4%E0%A6%BF%E0%A6%B8%E0%A7%8C%E0%A6%A7%E0%A5%A4.jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳৩,২০০–৫,৫০০ (বিস্তারিত নিচে)
 
 ![মুজিবনগর স্মৃতিসৌধ, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Historic_Mujibnagar_Memorial,_Meherpur.ঐতিহাসিক_মেহেরপুর,_মুজিবনগর_স্মৃতিসৌধ।.jpg?width=900)
-*ছবি: Ashikul Islam Anik, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Historic_Mujibnagar_Memorial,_Meherpur.ঐতিহাসিক_মেহেরপুর,_মুজিবনগর_স্মৃতিসৌধ।.jpg)*
+*ছবি: Ashikul Islam Anik, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Historic_Mujibnagar_Memorial,_Meherpur.%E0%A6%90%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95_%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0,_%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A6%97%E0%A6%B0_%E0%A6%B8%E0%A7%8D%E0%A6%AE%E0%A7%83%E0%A6%A4%E0%A6%BF%E0%A6%B8%E0%A7%8C%E0%A6%A7%E0%A5%A4.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -68,7 +68,7 @@ draft: false
 **ব্যবহারিক টিপস:** খোলা মাঠে রোদ বেশি থাকে — টুপি ও পানি সঙ্গে রাখুন, ময়লা নির্দিষ্ট জায়গায় ফেলুন।
 
 ![মুজিবনগর স্মৃতিসৌধের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Mujibnagar_Memorial_march_2023.jpg?width=900)
-*ছবি: Md. Rayan Alam Rifat, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mujibnagar_Memorial_march_2023.jpg)*
+*ছবি: Md. Rayan Alam Rifat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mujibnagar_Memorial_march_2023.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

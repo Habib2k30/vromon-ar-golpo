@@ -5,7 +5,7 @@ district: "নড়াইল"
 date: 2026-12-16
 description: "নড়াইলের এস এম সুলতান কমপ্লেক্স: স্মৃতি গ্যালারি, শিশু স্বর্গ, সমাধি, ঢাকা থেকে যাওয়ার উপায়, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/House_of_SM_Sultan.jpg?width=900"
-cover_credit: "এস এম সুলতানের একাডেমিতে শিশুরা আঁকা শিখছে, নড়াইল — ছবি: Jubair1985, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "এস এম সুলতানের একাডেমিতে শিশুরা আঁকা শিখছে, নড়াইল — ছবি: Jubair1985, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:House_of_SM_Sultan.jpg)"
 popular: true
 draft: false
 ---
@@ -58,7 +58,7 @@ draft: false
 **ব্যবহারিক টিপস:** গ্যালারির ভেতরে ছবি তোলার নিয়ম গেটে জেনে নিন; ছবি বা নিদর্শনে হাত দেবেন না। প্রবেশ ফি সামান্য বলে জানা যায়, তবে পরিমাণ বদলাতে পারে — গেটে মিলিয়ে নিন।
 
 ![এস এম সুলতানের বাসভবন, মসিমদিয়া, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/এস.এম_সুলতানের_বাসভবন.jpg?width=900)
-*ছবি: Reaid Hossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:এস.এম_সুলতানের_বাসভবন.jpg)*
+*ছবি: Reaid Hossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%8F%E0%A6%B8.%E0%A6%8F%E0%A6%AE_%E0%A6%B8%E0%A7%81%E0%A6%B2%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%AD%E0%A6%AC%E0%A6%A8.jpg)*
 
 ### ২. সমাধি প্রাঙ্গণ ও বাড়ির অংশ
 

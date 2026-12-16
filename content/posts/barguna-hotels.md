@@ -1,11 +1,11 @@
 ---
-title: "বরগুনার সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৭টি)"
+title: "বরগুনার হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৭টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "বরগুনা"
 date: 2026-12-16
 description: "বরগুনা জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — জেলা পরিষদের ডাক বাংলো পাথরঘাটা, বরগুনা রেস্ট হাউস, হোটেল আলম আবাসিকসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Barguna_Coastal_area%2C_Bangladesh_%282%29.jpg?width=900"
-cover_credit: "বরগুনা — ছবি: Saad Faruque from Bangalore, India, Wikimedia Commons (CC BY-SA 2.0)"
+cover_credit: "বরগুনা — ছবি: Saad Faruque from Bangalore, India, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Barguna_Coastal_area,_Bangladesh_(2).jpg)"
 draft: false
 ---
 

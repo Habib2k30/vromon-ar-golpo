@@ -5,7 +5,7 @@ district: "লক্ষ্মীপুর"
 date: 2026-11-27
 description: "লক্ষ্মীপুর ঘুরে দেখা: দালাল বাজার জমিদার বাড়ি, জ্বীনের মসজিদ, আলেকজান্ডার মেঘনা বীচ, যাতায়াত, খরচ ও হোটেল।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mosque%20of%20the%20Jinn%2001.jpg"
-cover_credit: "জ্বীনের মসজিদ — ছবি: Sadrettin, CC BY-SA 4.0 (Wikimedia Commons)"
+cover_credit: "জ্বীনের মসজিদ — ছবি: Sadrettin, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mosque_of_the_Jinn_01.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** জেলায় কোনো রেলপথ নেই — বাসই মূল ভরসা; সন্ধ্যার পর চর এলাকা থেকে যানবাহন কমে যায়, তাই ফেরার গাড়ির ব্যবস্থা আগেই নিশ্চিত করুন
 
 ![দালাল বাজার জমিদার বাড়ির ধ্বংসাবশেষ](https://commons.wikimedia.org/wiki/Special:FilePath/Dalal%20Bazar%20Jomidar%20Bari%2002.jpg)
-*ছবি: Redmin, CC BY 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dalal%20Bazar%20Jomidar%20Bari%2002.jpg)*
+*ছবি: Redmin, CC BY 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dalal_Bazar_Jomidar_Bari_02.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -98,7 +98,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** নভেম্বর–মার্চ। **কতক্ষণ:** ১–১.৫ ঘণ্টা। **টিপস:** শহর থেকে সিএনজিতে আসা-যাওয়া প্রায় ৳১০০–১৫০ (এক পথ), রিকশায় ৳২০-এর মতো। মসজিদে নামাজের সময় ছবি তোলার আগে অনুমতি নিন, ভেতরে শান্তভাবে ঘুরুন।
 
 ![জ্বীনের মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Mosque%20of%20the%20Jinn%2001.jpg)
-*ছবি: Sadrettin, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mosque%20of%20the%20Jinn%2001.jpg)*
+*ছবি: Sadrettin, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mosque_of_the_Jinn_01.jpg)*
 
 ### ৪. আলেকজান্ডার মেঘনা বীচ (চর আলেকজান্ডার, রামগতি)
 
@@ -109,7 +109,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** নভেম্বর–ফেব্রুয়ারি, বিকেল ৩টার পর — সূর্যাস্ত দেখার জন্য। **কতক্ষণ:** ১.৫–২ ঘণ্টা। **টিপস:** শহর থেকে রামগতি প্রায় ৪০ কিমি, রামগতি থেকে বীচ প্রায় ১৫ কিমি। সন্ধ্যার পর চর এলাকা থেকে যানবাহন কমে যায় — ফেরার গাড়ি আগেই ঠিক করে রাখুন। নৌকা ভ্রমণে প্রায় ৳১০০ লাগে বলে একটি সূত্রে লেখা আছে।
 
 ![আলেকজান্ডার মেঘনা বীচ](https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Meghna%20Beach%2036.jpg)
-*ছবি: Redmin, CC BY 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Alexander%20Meghna%20Beach%2036.jpg)*
+*ছবি: Redmin, CC BY 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Alexander_Meghna_Beach_36.jpg)*
 
 ### ৫. মজু চৌধুরীর হাট
 
@@ -120,7 +120,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** অক্টোবর–মার্চ, ভোরে মাছঘাট আর বিকেলে সূর্যাস্ত। **কতক্ষণ:** ১–২ ঘণ্টা। **টিপস:** মাছ কিনতে চাইলে ভোরে আসুন; দরদাম করে কিনুন। নৌকায় ওঠার আগে ভাড়া ঠিক করে নিন, লাইফ জ্যাকেট থাকলে পরে নিন।
 
 ![মজু চৌধুরীর হাটে সূর্যাস্ত](https://commons.wikimedia.org/wiki/Special:FilePath/Moju%20chowdhury%20hat.jpg)
-*ছবি: Nijamahmed, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Moju%20chowdhury%20hat.jpg)*
+*ছবি: Nijamahmed, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Moju_chowdhury_hat.jpg)*
 
 ### ৬. তিতা খাঁ জামে মসজিদ
 
@@ -131,7 +131,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** সারা বছর, নামাজের সময়ের বাইরে ঘোরা ভালো। **কতক্ষণ:** ৩০–৪৫ মিনিট। **টিপস:** মসজিদের ভেতরে ছবি তোলার আগে অনুমতি নিন।
 
 ![তিতা খাঁ জামে মসজিদের সম্মুখভাগ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%A4%E0%A6%BF%E0%A6%A4%E0%A6%BE%20%E0%A6%96%E0%A6%BE%E0%A6%81%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%87%20%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A7%81%E0%A6%96%E0%A6%AD%E0%A6%BE%E0%A6%97.jpg)
-*ছবি: Mahmuddulbd, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A4%E0%A6%BF%E0%A6%A4%E0%A6%BE%20%E0%A6%96%E0%A6%BE%E0%A6%81%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%87%20%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A7%81%E0%A6%96%E0%A6%AD%E0%A6%BE%E0%A6%97.jpg)*
+*ছবি: Mahmuddulbd, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A4%E0%A6%BF%E0%A6%A4%E0%A6%BE_%E0%A6%96%E0%A6%BE%E0%A6%81_%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%87_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0_%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A7%81%E0%A6%96%E0%A6%AD%E0%A6%BE%E0%A6%97.jpg)*
 
 ### ৭. কমলা সুন্দরীর দিঘি
 

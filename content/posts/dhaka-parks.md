@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:47
 description: "ঢাকার পার্ক: রমনা পার্ক, হাতিরঝিল, সোহরাওয়ার্দী উদ্যান, ধানমন্ডি লেক, জাতীয় উদ্ভিদ উদ্যান, বলধা গার্ডেন, ফ্যান্টাসি কিংডম ও নন্দন পার্ক — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Night_view_of_Hatirjheel.jpg?width=900"
-cover_credit: "হাতিরঝিল, ঢাকা — ছবি: Mir Rabbi Hossain, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "হাতিরঝিল, ঢাকা — ছবি: Mir Rabbi Hossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Night_view_of_Hatirjheel.jpg)"
 popular: false
 draft: false
 ---

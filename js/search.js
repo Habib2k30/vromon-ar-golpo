@@ -2,9 +2,25 @@
 // পোস্টের যেকোনো জায়গায় শব্দটা থাকলেই ফলাফলে আসবে (বাংলা ও ইংরেজি নাম দুটোই)।
 // ইনডেক্স (js/search-index.js) সার্চ বাক্সে প্রথম ক্লিক/লেখার সময়ই লোড হয় —
 // পেজ খোলার সময় বাড়তি ওজন নেই।
+// গতি: ইনডেক্স লোডের সময়ই সব normalized haystack, alias map আর head-word
+// map তৈরি হয়ে যায়; প্রতি keystroke-এ শুধু সস্তা indexOf/score হয়,
+// আগের query-র ফল cache-এ থাকে, লেখা থামলে ২৫০ms পর খোঁজে (debounce)।
 (function () {
   "use strict";
-  var VERSION = "20261216bu";
+  // সংস্করণ: এই script-এর নিজের URL-এর ?v= থেকে — HTML-এ ?v= বদলালেই
+  // aliases/search-index-ও নতুন করে লোড হবে, এখানে আলাদা করে বদলাতে হবে না।
+  var VERSION = (function () {
+    try {
+      var src = (document.currentScript && document.currentScript.src) || "";
+      if (!src) {
+        var tags = document.querySelectorAll('script[src*="search.js"]');
+        if (tags.length) src = tags[tags.length - 1].src || "";
+      }
+      var m = /[?&]v=([^&]+)/.exec(src);
+      if (m) return decodeURIComponent(m[1]);
+    } catch (e) { /* নিচের fallback */ }
+    return "20261216bu";
+  })();
   var BN_DIGITS = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4",
                     "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
 
@@ -25,7 +41,6 @@
     });
   }
   function bnNum(n) { return n.toLocaleString("bn-BD"); }
-
 
   // বাংলিশ শব্দ -> বাংলা শব্দ (narsindhi hotel / sylhet cha bagan লিখলেও ফল আসবে)
   var BANGLISH_WORDS = {
@@ -61,6 +76,11 @@
     biriyani: ["বিরিয়ানি"], biryani: ["বিরিয়ানি"], mejban: ["মেজবান"],
     chuijhal: ["চুইঝাল"], satkora: ["সাতকরা"], shutki: ["শুঁটকি"], pitha: ["পিঠা"]
   };
+  // বাংলিশ বিকল্পগুলো আগেই normalized (প্রতি query/doc-এ norm নয়)
+  var BANGLISH_NORM = {};
+  Object.keys(BANGLISH_WORDS).forEach(function (k) {
+    BANGLISH_NORM[k] = BANGLISH_WORDS[k].map(norm);
+  });
   // কাছাকাছি বানান মেলানো: ph=f, bh=v, dh=d, th=t, sh=s, ch=c, j=z, দ্বিগুণ অক্ষর একটা
   function canonLatin(t) {
     if (!/^[a-z0-9]+$/.test(t)) return t;
@@ -70,153 +90,309 @@
       .replace(/j/g, "z").replace(/y/g, "i").replace(/ee/g, "i").replace(/oo/g, "u")
       .replace(/(.)\1+/g, "$1");
   }
-  function editDist(a, b) {
-    if (Math.abs(a.length - b.length) > 2) return 99;
+  function editDist(a, b, maxD) {
+    if (Math.abs(a.length - b.length) > maxD) return 99;
     var prev = [], cur = [], i, j;
     for (j = 0; j <= b.length; j++) prev[j] = j;
     for (i = 1; i <= a.length; i++) {
       cur[0] = i;
+      var rowMin = cur[0];
       for (j = 1; j <= b.length; j++) {
         cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
           prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        if (cur[j] < rowMin) rowMin = cur[j];
       }
+      if (rowMin > maxD) return 99; // early exit
       var tmp = prev; prev = cur; cur = tmp;
     }
     return prev[b.length];
   }
-  function tokenAlternatives(t) {
-    var alts = [t];
-    (BANGLISH_WORDS[t] || []).forEach(function (w) { alts.push(norm(w)); });
-    return alts;
+
+  var docs = null, loadPromise = null, loadAttempt = 0;
+  var resultCache = new Map(), relatedCache = new Map();
+  // alias map (একবার তৈরি): ইংরেজি নাম -> বাংলা নাম (normalized)
+  var engPhraseToBn = null, engTokenToBn = null, engCanonToBn = null;
+  // fuzzy map: canon alias শব্দ -> doc index তালিকা; head শব্দ -> doc index তালিকা
+  var canonWordDocs = null, headWordDocs = null, headWords = null;
+
+  function buildAliasMaps() {
+    engPhraseToBn = new Map(); engTokenToBn = new Map(); engCanonToBn = new Map();
+    var aliases = window.PLACE_ALIASES || {};
+    Object.keys(aliases).forEach(function (bnName) {
+      var bnN = norm(bnName);
+      (aliases[bnName] || []).forEach(function (eng) {
+        var engN = norm(eng);
+        if (!engN) return;
+        if (!engPhraseToBn.has(engN)) engPhraseToBn.set(engN, []);
+        if (engPhraseToBn.get(engN).indexOf(bnN) === -1) engPhraseToBn.get(engN).push(bnN);
+        if (engN.indexOf(" ") === -1) {
+          if (!engTokenToBn.has(engN)) engTokenToBn.set(engN, []);
+          if (engTokenToBn.get(engN).indexOf(bnN) === -1) engTokenToBn.get(engN).push(bnN);
+          var c = canonLatin(engN);
+          if (!engCanonToBn.has(c)) engCanonToBn.set(c, []);
+          if (engCanonToBn.get(c).indexOf(bnN) === -1) engCanonToBn.get(c).push(bnN);
+        }
+      });
+    });
   }
 
-  var loadPromise = null, docs = null;
+  var CAT_RANK = { "জেলা গাইড": 0, "হোটেল ও রিসোর্ট": 1, "ট্রেনের তথ্য": 2,
+                   "বাসের তথ্য": 2, "দর্শনীয় স্থান": 3, "ভ্রমণ টিপস": 4, "বিশ্বভ্রমণ": 5 };
+
+  function prepareDoc(d, i) {
+    if (d._ready) return d;
+    d._i = i;
+    d.nTitle = d.nTitle != null ? d.nTitle : norm(d.title);
+    d.nDistrict = d.nDistrict != null ? d.nDistrict : norm(d.district);
+    d.nCategory = d.nCategory != null ? d.nCategory : norm(d.category);
+    d.nDesc = d.nDesc != null ? d.nDesc : norm(d.desc);
+    d.nAliases = d.nAliases != null ? d.nAliases : norm(d.aliases || "");
+    d.body = d.body || "";
+    d.titleWords = d.nTitle ? d.nTitle.split(" ") : [];
+    d.aliasWords = d.nAliases ? d.nAliases.split(" ") : [];
+    d.aliasCanon = d.aliasCanon || d.aliasWords.map(canonLatin);
+    d.catRank = CAT_RANK[d.category] != null ? CAT_RANK[d.category] : 6;
+    // হোটেল পোস্টের শিরোনামে "(৭৫টি)" — সাধারণ হোটেল খোঁজে বেশি হোটেলের পোস্ট আগে
+    var hm = /\(([০-৯0-9]+)টি\)/.exec(d.title || "");
+    d.hotelCount = hm ? parseInt(norm(hm[1]), 10) || 0 : 0;
+    if (d.url === "train" && d.extra) {
+      d.stations = d.extra.split("|");
+      d.stationNorms = d.stations.map(norm);
+      d.stationSet = {};
+      d.stations.forEach(function (s) { d.stationSet[s] = true; });
+    }
+    d._ready = true;
+    return d;
+  }
+
+  function prepareAll(list) {
+    docs = list;
+    resultCache.clear(); relatedCache.clear();
+    buildAliasMaps();
+    canonWordDocs = new Map(); headWordDocs = new Map();
+    list.forEach(function (d, i) {
+      prepareDoc(d, i);
+      var seenC = {};
+      d.aliasCanon.forEach(function (w) {
+        if (!w || seenC[w]) return; seenC[w] = true;
+        if (!canonWordDocs.has(w)) canonWordDocs.set(w, []);
+        canonWordDocs.get(w).push(i);
+      });
+      // শিরোনাম/জেলা/ক্যাটাগরি/বর্ণনার শব্দ — বাংলা বানানভেদ (বিছানাকান্দি) ধরতে
+      var seenH = {};
+      [[d.nTitle, 115], [d.nDistrict, 95], [d.nDesc, 60], [d.nCategory, 55]]
+        .forEach(function (field) {
+          field[0].split(" ").forEach(function (w) {
+            if (w.length < 4 || /^[a-z0-9]+$/.test(w)) return;
+            if (seenH[w] != null && seenH[w] >= field[1]) return;
+            seenH[w] = field[1];
+          });
+        });
+      Object.keys(seenH).forEach(function (w) {
+        if (!headWordDocs.has(w)) headWordDocs.set(w, []);
+        headWordDocs.get(w).push([i, seenH[w]]);
+      });
+    });
+    headWords = Array.from(headWordDocs.keys());
+    return docs;
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = function () { resolve(); };
+      s.onerror = function () {
+        if (s.parentNode) s.parentNode.removeChild(s);
+        reject(new Error("load failed: " + src));
+      };
+      document.body.appendChild(s);
+    });
+  }
+
   function loadIndex(base) {
     if (docs) return Promise.resolve(docs);
     if (loadPromise) return loadPromise;
-    loadPromise = new Promise(function (resolve, reject) {
-      var start = function () {
-      var s = document.createElement("script");
-      s.src = base + "js/search-index.js?v=" + VERSION;
-      s.onload = function () {
-        try {
-          var idx = window.SEARCH_INDEX;
-          var vocab = idx.v.split(" ");
-          docs = idx.d.map(function (d, i) {
-            var body = idx.b[i] ? idx.b[i].split(" ").map(function (id) {
-              return vocab[parseInt(id, 36)] || "";
-            }).join(" ") : "";
-            return {
-              title: d[0], url: d[1], district: d[2], category: d[3], desc: d[4],
-              aliases: d[5] || "", extra: d[6] || "", body: body,
-              nTitle: norm(d[0]), nDistrict: norm(d[2]), nCategory: norm(d[3]),
-              nDesc: norm(d[4]), nAliases: norm(d[5] || ""),
-              aliasCanon: norm(d[5] || "").split(" ").filter(Boolean).map(canonLatin)
-            };
-          });
-          resolve(docs);
-        } catch (e) { reject(e); }
+    loadAttempt++;
+    var bust = loadAttempt > 1 ? "&r=" + Date.now() : ""; // retry-তে cache এড়ানো
+    var chain = window.PLACE_ALIASES
+      ? Promise.resolve()
+      : loadScript(base + "js/aliases.js?v=" + VERSION + bust).catch(function () { /* alias ছাড়াও চলবে */ });
+    loadPromise = chain.then(function () {
+      return loadScript(base + "js/search-index.js?v=" + VERSION + bust);
+    }).then(function () {
+      var idx = window.SEARCH_INDEX;
+      if (!idx || !idx.d) throw new Error("search index missing");
+      var vocab = idx.v.split(" ");
+      var idCache = new Map(); // base36 id -> শব্দ (parseInt বারবার নয়)
+      var wordOf = function (id) {
+        var w = idCache.get(id);
+        if (w === undefined) { w = vocab[parseInt(id, 36)] || ""; idCache.set(id, w); }
+        return w;
       };
-      s.onerror = reject;
-      document.body.appendChild(s);
-      };
-      if (window.PLACE_ALIASES) start();
-      else {
-        var a = document.createElement("script");
-        a.src = base + "js/aliases.js?v=" + VERSION;
-        a.onload = start; a.onerror = start;
-        document.body.appendChild(a);
-      }
+      var list = idx.d.map(function (d, i) {
+        return {
+          title: d[0], url: d[1], district: d[2], category: d[3], desc: d[4],
+          aliases: d[5] || "", extra: d[6] || "",
+          body: idx.b[i] ? idx.b[i].split(" ").map(wordOf).join(" ") : ""
+        };
+      });
+      return prepareAll(list);
+    }).catch(function (e) {
+      loadPromise = null; // ব্যর্থ হলে আবার চেষ্টা করা যাবে — reload লাগবে না
+      throw e;
     });
     return loadPromise;
   }
 
-  function countOcc(hay, needle) {
-    var n = 0, i = hay.indexOf(needle);
+  function countOccFrom(hay, needle, from) {
+    var n = 0, i = from;
     while (i !== -1 && n < 5) { n++; i = hay.indexOf(needle, i + needle.length); }
     return n;
+  }
+
+  // Latin কাছাকাছি বানান: কোন doc-এ কত score (query প্রতি একবার হিসাব)
+  function fuzzyLatinDocs(t) {
+    var out = new Map();
+    if (!canonWordDocs || t.length < 4) return out;
+    var ct = canonLatin(t), maxD = t.length >= 9 ? 2 : 1;
+    var exact = canonWordDocs.get(ct);
+    if (exact) exact.forEach(function (i) { out.set(i, 45); });
+    if (t.length >= 5) {
+      canonWordDocs.forEach(function (docIdxs, aw) {
+        if (aw === ct || Math.abs(aw.length - ct.length) > maxD) return;
+        if (ct.length >= 5 && aw.indexOf(ct) !== -1) {
+          docIdxs.forEach(function (i) { if (!out.has(i)) out.set(i, 45); });
+        } else if (editDist(ct, aw, maxD) <= maxD) {
+          docIdxs.forEach(function (i) { if (!out.has(i)) out.set(i, 40); });
+        }
+      });
+    }
+    return out;
+  }
+  // বাংলা বানানভেদ: বিছানাকান্দি -> বিছনাকান্দি (১-২ অক্ষরের তফাত, head শব্দে)
+  function fuzzyBnDocs(t) {
+    var out = new Map();
+    if (!headWords || t.length < 5 || /^[a-z0-9]+$/.test(t)) return out;
+    var maxD = t.length >= 9 ? 2 : 1;
+    for (var k = 0; k < headWords.length; k++) {
+      var w = headWords[k];
+      if (Math.abs(w.length - t.length) > maxD) continue;
+      if (w.slice(0, 2) !== t.slice(0, 2)) continue; // শুরুর অংশ মিলতে হবে
+      if (editDist(t, w, maxD) <= maxD) {
+        headWordDocs.get(w).forEach(function (pair) {
+          if (!out.has(pair[0]) || out.get(pair[0]) < pair[1]) out.set(pair[0], pair[1]);
+        });
+      }
+    }
+    return out;
   }
 
   function search(query) {
     var q = norm(query);
     if (!q || !docs) return [];
+    var cached = resultCache.get(q);
+    if (cached) return cached;
     var tokens = q.split(" ").filter(Boolean);
+    // query-স্তরের হিসাব একবারই (doc প্রতি নয়)
+    var tokenInfos = tokens.map(function (t) {
+      var alts = [t].concat(BANGLISH_NORM[t] || []);
+      var latin = /^[a-z0-9]+$/.test(t);
+      return {
+        t: t, alts: alts, latin: latin,
+        fuzzy: latin && alts.length === 1 ? fuzzyLatinDocs(t)
+             : !latin ? fuzzyBnDocs(t) : null
+      };
+    });
+    var altSet = {};
+    tokenInfos.forEach(function (info) { info.alts.forEach(function (a) { altSet[a] = true; }); });
+    var phraseBn = ((engPhraseToBn && engPhraseToBn.get(q)) || [])
+      .filter(function (bnN) { return !altSet[bnN]; });
+    var tokenBn = {}; // token-এর ইংরেজি নাম যেই জেলার, সেই বাংলা নামগুলো
+    tokens.forEach(function (t) {
+      var list = (engTokenToBn && engTokenToBn.get(t)) ||
+                 (engCanonToBn && engCanonToBn.get(canonLatin(t))) || [];
+      list.forEach(function (bnN) { if (!altSet[bnN]) tokenBn[bnN] = true; });
+    });
+    var hasTokenBn = Object.keys(tokenBn).length > 0;
+    var hasTrainWord = tokens.indexOf("train") !== -1 || tokens.indexOf("ট্রেন") !== -1;
     var out = [];
-    docs.forEach(function (d) {
-      var score = 0;
-      for (var i = 0; i < tokens.length; i++) {
-        var t = tokens[i], s = 0;
-        var alts = tokenAlternatives(t);
-        for (var a = 0; a < alts.length; a++) {
-          var at = alts[a], as = 0;
-          if (d.nTitle.indexOf(at) !== -1) as += 100;
-          if (d.nDistrict && d.nDistrict.indexOf(at) !== -1) as += 60;
-          if (d.nAliases.indexOf(at) !== -1) as += 55;
-          if (d.nCategory.indexOf(at) !== -1) as += 40;
-          if (d.nDesc.indexOf(at) !== -1) as += 30;
-          var occ = countOcc(d.body, at);
-          if (occ) as += 10 + occ * 2;
-          if (as > s) s = as;
-        }
-        if (!s && /^[a-z0-9]+$/.test(t) && t.length >= 4) {
-          // কাছাকাছি বানান: canon মিল বা ১-২ অক্ষরের ভুল হলেও আসবে
-          var ct = canonLatin(t), maxD = t.length >= 9 ? 2 : 1;
-          for (var w = 0; w < d.aliasCanon.length; w++) {
-            var aw = d.aliasCanon[w];
-            if (aw === ct || (aw.indexOf(ct) !== -1 && ct.length >= 5)) { s = 45; break; }
-            if (t.length >= 5 && editDist(ct, aw) <= maxD) { s = 40; break; }
+
+    for (var di = 0; di < docs.length; di++) {
+      var d = docs[di], score = 0, ok = true;
+      for (var ti = 0; ti < tokenInfos.length; ti++) {
+        var info = tokenInfos[ti], s = 0;
+        for (var a = 0; a < info.alts.length; a++) {
+          var at = info.alts[a], as = 0;
+          // শিরোনাম: হুবহু শব্দ > শুরুতে > মাঝখানে অংশ (কক্সবাজার > কক্সবাজারের)
+          if (d.titleWords.indexOf(at) !== -1) {
+            as += 120;
+            if (d.titleWords[0] === at) as += 40;
+          } else if (d.nTitle.indexOf(at) !== -1) as += 85;
+          if (d.nDistrict) {
+            if (d.nDistrict === at) as += 110;
+            else if (d.nDistrict.indexOf(at) !== -1) as += 65;
           }
+          if (d.aliasWords.indexOf(at) !== -1) as += 70;
+          else if (d.nAliases.indexOf(at) !== -1) as += 50;
+          if (d.nCategory.indexOf(at) !== -1) as += 55; // হোটেল -> হোটেল পোস্ট আগে
+          if (d.nDesc.indexOf(at) !== -1) as += 25;
+          if (as === 0) {
+            var pos = d.body.indexOf(at);
+            if (pos !== -1) as += 8 + countOccFrom(d.body, at, pos) * 2;
+          } else if (as < 70) {
+            var pos2 = d.body.indexOf(at);
+            if (pos2 !== -1) as += 6 + countOccFrom(d.body, at, pos2) * 2;
+          } // শক্ত field মিল থাকলে body গোনা বাদ — গতি ও প্রাসঙ্গিকতা দুটোই
+          if (as > s) s = as;
+          if (s >= 200) break; // এর বেশি দরকার নেই
         }
-        if (!s) return; // সব শব্দ মিলতে হবে
+        if (!s && info.fuzzy && info.fuzzy.has(di)) s = info.fuzzy.get(di);
+        if (!s) { ok = false; break; } // সব শব্দ মিলতে হবে
         score += s;
       }
+      if (!ok) continue;
       if (tokens.length > 1) {
-        if (d.nTitle.indexOf(q) !== -1) score += 80;
-        if (d.nAliases.indexOf(q) !== -1) score += 70;
-        if (d.body.indexOf(q) !== -1) score += 40;
+        if (d.nTitle.indexOf(q) !== -1) score += 100;
+        else if (d.nAliases.indexOf(q) !== -1) score += 80;
+        else if (d.body.indexOf(q) !== -1) score += 35;
       }
-      if (q === d.nDistrict) score += 80;
+      if (q === d.nDistrict) {
+        score += 130;
+        if (d.category === "জেলা গাইড") score += 90; // জেলার মূল গাইড সবার আগে
+      }
       // ইংরেজি নামটা যেই জেলা/জায়গার, সেই পোস্ট সবার আগে
-      var aliases = window.PLACE_ALIASES || {};
-      for (var bnName in aliases) {
-        var engs = aliases[bnName];
-        for (var k = 0; k < engs.length; k++) {
-          if (norm(engs[k]) === q) {
-            if (d.nDistrict === norm(bnName)) score += 160;
-            if (d.nTitle.indexOf(norm(bnName)) !== -1) score += 120;
-          }
-        }
+      for (var p = 0; p < phraseBn.length; p++) {
+        if (d.nDistrict === phraseBn[p]) score += 160;
+        if (d.nTitle.indexOf(phraseBn[p]) !== -1) score += 120;
       }
-      // জেলার নাম (বাংলিশ বানানভেদসহ) লিখলে সেই জেলার পোস্ট আগে
-      for (var bnName2 in aliases) {
-        for (var k2 = 0; k2 < aliases[bnName2].length; k2++) {
-          var engN = norm(aliases[bnName2][k2]);
-          for (var ti = 0; ti < tokens.length; ti++) {
-            if (engN === tokens[ti] || canonLatin(engN) === canonLatin(tokens[ti])) {
-              if (d.nDistrict === norm(bnName2)) score += 90;
-              else if (d.nTitle.indexOf(norm(bnName2)) !== -1) score += 40;
-            }
-          }
+      if (d.nDistrict && tokenBn[d.nDistrict]) score += 90;
+      else if (hasTokenBn) {
+        for (var bnN in tokenBn) {
+          if (d.nTitle.indexOf(bnN) !== -1) { score += 40; break; }
         }
       }
       // স্টেশনের নাম লিখলে ট্রেন পেজ আগে
-      if (d.url === "train" && d.extra) {
-        var stations = d.extra.split("|");
-        for (var m = 0; m < stations.length; m++) {
-          if (q === norm(stations[m])) score += 110;
-        }
-        for (var bn2 in aliases) {
-          if (stations.indexOf(bn2) === -1) continue;
-          for (var n = 0; n < aliases[bn2].length; n++) {
-            if (norm(aliases[bn2][n]) === q) score += 110;
-          }
-        }
+      if (d.url === "train" && d.stationNorms) {
+        if (d.stationNorms.indexOf(q) !== -1) score += 110;
+        else if (phraseBn.some(function (bnN) {
+          return d.stations.some(function (st) { return norm(st) === bnN; });
+        })) score += 110;
         if (q === "কমলাপুর" || q === "kamalapur") score += 220;
-        if (tokens.indexOf("train") !== -1 || tokens.indexOf("ট্রেন") !== -1) score += 150;
+        if (hasTrainWord) score += 150;
       }
       out.push({ doc: d, score: score });
+    }
+    out.sort(function (x, y) {
+      if (y.score !== x.score) return y.score - x.score;
+      if (x.doc.catRank !== y.doc.catRank) return x.doc.catRank - y.doc.catRank;
+      if (y.doc.hotelCount !== x.doc.hotelCount) return y.doc.hotelCount - x.doc.hotelCount;
+      if (x.doc.nTitle.length !== y.doc.nTitle.length)
+        return x.doc.nTitle.length - y.doc.nTitle.length;
+      return x.doc._i - y.doc._i;
     });
-    out.sort(function (a, b) { return b.score - a.score; });
+    if (resultCache.size >= 60) resultCache.clear();
+    resultCache.set(q, out);
     return out;
   }
 
@@ -244,19 +420,18 @@
   // ট্রেন পেজের ফলাফলে স্টেশন আগে থেকে বেছে দেওয়া
   function resultUrl(d, base, query) {
     var url = base + d.url;
-    if (d.url === "train" && d.extra) {
-      var q = norm(query), stations = d.extra.split("|");
-      for (var i = 0; i < stations.length; i++) {
-        if (q.indexOf(norm(stations[i])) !== -1) {
-          return url + "?station=" + encodeURIComponent(stations[i]);
+    if (d.url === "train" && d.stations) {
+      var q = norm(query);
+      for (var i = 0; i < d.stations.length; i++) {
+        if (q.indexOf(d.stationNorms[i]) !== -1) {
+          return url + "?station=" + encodeURIComponent(d.stations[i]);
         }
       }
-      var aliases = window.PLACE_ALIASES || {};
-      for (var bn in aliases) {
-        if (stations.indexOf(bn) === -1) continue;
-        for (var j = 0; j < aliases[bn].length; j++) {
-          if (q.indexOf(norm(aliases[bn][j])) !== -1) {
-            return url + "?station=" + encodeURIComponent(bn);
+      var bnList = (engPhraseToBn && engPhraseToBn.get(q)) || [];
+      for (var j = 0; j < bnList.length; j++) {
+        for (var k = 0; k < d.stations.length; k++) {
+          if (d.stationNorms[k] === bnList[j]) {
+            return url + "?station=" + encodeURIComponent(d.stations[k]);
           }
         }
       }
@@ -273,18 +448,23 @@
     if (digits.charAt(0) === "0") vars.push("88" + digits);
     return vars;
   }
+  var phoneCache = new Map();
   function matchedPhones(d, query) {
     var vars = phoneVariants(query);
     if (!vars.length) return [];
+    var key = d.url + "|" + vars[0];
+    if (phoneCache.has(key)) return phoneCache.get(key);
     var found = [], seen = {};
     var tokens = d.body.match(/\d{6,}/g) || [];
     tokens.forEach(function (tok) {
-      var key = tok.slice(-9); // 017... আর +88017... একই নম্বর
-      if (found.length >= 3 || seen[key]) return;
+      var k = tok.slice(-9); // 017... আর +88017... একই নম্বর
+      if (found.length >= 3 || seen[k]) return;
       for (var i = 0; i < vars.length; i++) {
-        if (tok.indexOf(vars[i]) !== -1) { found.push(tok); seen[key] = true; break; }
+        if (tok.indexOf(vars[i]) !== -1) { found.push(tok); seen[k] = true; break; }
       }
     });
+    if (phoneCache.size >= 200) phoneCache.clear();
+    phoneCache.set(key, found);
     return found;
   }
   function phoneLink(tok) {
@@ -298,6 +478,9 @@
   function relatedDocs(found, shownCount) {
     var cleanDistrict = function (s) { return String(s || "").replace(/\s*\(.*?\)\s*$/, "").trim(); };
     var primary = found.length ? cleanDistrict(found[0].doc.district) : "";
+    var cacheKey = primary + "|" + (found.length ? found[0].doc.url : "") + "|" + shownCount;
+    if (relatedCache.has(cacheKey)) return relatedCache.get(cacheKey);
+    var result = null;
     if (primary) {
       var rank = {};
       found.forEach(function (r, i) { if (!(r.doc.url in rank)) rank[r.doc.url] = i; });
@@ -316,57 +499,99 @@
           rel.push({ doc: d, score: 100 - rel.length });
         }
       });
-      if (rel.length) return rel;
+      if (rel.length) result = rel;
     }
-    var shown = {};
-    found.slice(0, shownCount).forEach(function (r) { shown[r.doc.url] = true; });
-    var categories = {};
-    found.slice(0, 5).forEach(function (r) {
-      if (r.doc.category) categories[r.doc.category] = (categories[r.doc.category] || 0) + 1;
-    });
-    return docs.filter(function (d) { return !shown[d.url] && categories[d.category]; })
-      .map(function (d) { return { doc: d, score: categories[d.category] }; })
-      .sort(function (a, b) { return b.score - a.score; })
-      .slice(0, 6);
+    if (!result) {
+      var shown = {};
+      found.slice(0, shownCount).forEach(function (r) { shown[r.doc.url] = true; });
+      var categories = {};
+      found.slice(0, 5).forEach(function (r) {
+        if (r.doc.category) categories[r.doc.category] = (categories[r.doc.category] || 0) + 1;
+      });
+      result = docs.filter(function (d) { return !shown[d.url] && categories[d.category]; })
+        .map(function (d) { return { doc: d, score: categories[d.category] }; })
+        .sort(function (a, b) { return b.score - a.score; })
+        .slice(0, 6);
+    }
+    if (relatedCache.size >= 60) relatedCache.clear();
+    relatedCache.set(cacheKey, result);
+    return result;
   }
 
+  var formSeq = 0;
   function attach(form) {
     var input = form.querySelector('input[type="search"]');
     var box = form.querySelector(".search-results");
     if (!input || !box) return;
     var base = form.getAttribute("data-base") || "";
-    var timer = null, lastQuery = "";
+    var timer = null, lastQuery = "", activeIdx = -1;
+    var listId = (box.id || "siteSearch") + "-listbox-" + (++formSeq);
+
+    // Accessibility: combobox + listbox (arrow key / Enter / Escape চলবে)
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-expanded", "false");
+    input.setAttribute("aria-controls", listId);
+    if (!input.getAttribute("aria-label") && !input.id) input.setAttribute("aria-label", "সাইটে খুঁজুন");
+
+    function options() { return box.querySelectorAll('[role="option"]'); }
+    function setActive(idx) {
+      var opts = options();
+      activeIdx = idx;
+      opts.forEach(function (el, i) {
+        var on = i === idx;
+        el.setAttribute("aria-selected", on ? "true" : "false");
+        el.classList.toggle("search-active", on);
+      });
+      if (idx >= 0 && opts[idx]) {
+        input.setAttribute("aria-activedescendant", opts[idx].id);
+        if (opts[idx].scrollIntoView) opts[idx].scrollIntoView({ block: "nearest" });
+      } else input.removeAttribute("aria-activedescendant");
+    }
+    function openBox() { box.hidden = false; input.setAttribute("aria-expanded", "true"); }
+    function closeBox() {
+      box.hidden = true; activeIdx = -1;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    }
+
+    function renderError() {
+      box.innerHTML = '<p class="none">সার্চ লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। ' +
+        '<button type="button" class="search-retry">আবার চেষ্টা করুন</button></p>';
+      openBox();
+    }
 
     function render() {
       var query = input.value.trim();
       lastQuery = query;
-      if (!query) { box.hidden = true; box.innerHTML = ""; return; }
+      activeIdx = -1;
+      input.removeAttribute("aria-activedescendant");
+      if (!query) { closeBox(); box.innerHTML = ""; return; }
       if (!docs) {
         box.innerHTML = '<p class="none">খুঁজছি… এক মুহূর্ত</p>';
-        box.hidden = false;
+        openBox();
         loadIndex(base).then(function () {
           if (input.value.trim() === lastQuery) render();
-        }).catch(function () {
-          box.innerHTML = '<p class="none">সার্চ লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>';
-          box.hidden = false;
-        });
+        }).catch(renderError);
         return;
       }
       var tokens = norm(query).split(" ").filter(Boolean);
       var found = search(query);
       if (!found.length) {
         box.innerHTML = '<p class="none">“' + esc(query) + '” দিয়ে কিছু পাওয়া যায়নি। অন্য শব্দ বা জায়গার নাম দিয়ে খুঁজে দেখুন।</p>';
-        box.hidden = false;
+        openBox();
         return;
       }
       var show = found.slice(0, 20);
       box.innerHTML =
-        '<p class="search-count">' + bnNum(found.length) + 'টি ফলাফল পাওয়া গেছে</p>' +
-        show.map(function (r) {
+        '<p class="search-count" aria-live="polite">' + bnNum(found.length) + 'টি ফলাফল পাওয়া গেছে</p>' +
+        '<div role="listbox" id="' + listId + '" aria-label="সার্চের ফলাফল">' +
+        show.map(function (r, i) {
           var d = r.doc;
           var meta = [d.district ? "📍 " + d.district : "", d.category].filter(Boolean).join(" · ");
           var phones = matchedPhones(d, query);
-          return '<div class="search-hit"><a class="search-hit-main" href="' + esc(resultUrl(d, base, query)) + '">' +
+          return '<div class="search-hit" role="option" id="' + listId + "-opt-" + i +
+            '" aria-selected="false"><a class="search-hit-main" href="' + esc(resultUrl(d, base, query)) + '">' +
             '<span class="search-hit-title">' + highlight(d.title, tokens) + '</span>' +
             (meta ? '<small class="search-hit-meta">' + esc(meta) + '</small>' : '') +
             '<span class="search-hit-snippet">' + highlight(snippet(d, tokens), tokens) + '</span></a>' +
@@ -374,7 +599,7 @@
               ? '<span class="search-hit-phones">' + phones.map(phoneLink).join("") +
                 '<a class="search-hit-post" href="' + esc(resultUrl(d, base, query)) + '">পোস্টে দেখুন →</a></span>'
               : '') + '</div>';
-        }).join("") +
+        }).join("") + "</div>" +
         (found.length > show.length
           ? '<p class="none">আরও ' + bnNum(found.length - show.length) + 'টি আছে — আরও শব্দ যোগ করে খোঁজ ছোট করুন।</p>'
           : "") +
@@ -389,25 +614,59 @@
                 '<span>' + esc(d.title) + '</span><small>' + esc(meta) + '</small></a>';
             }).join("");
         })();
-      box.hidden = false;
+      openBox();
     }
 
-    input.addEventListener("focus", function () { loadIndex(base).catch(function () {}); if (input.value.trim()) render(); });
+    input.addEventListener("focus", function () {
+      loadIndex(base).catch(function () { /* লিখলে error + retry দেখাবে */ });
+      if (input.value.trim()) render();
+    });
     input.addEventListener("input", function () {
+      // লেখা শুরুর সঙ্গে সঙ্গেই ইনডেক্স লোড শুরু, ফল দেখানো ২৫০ms debounce-এ
+      if (!docs) loadIndex(base).catch(function () {});
       clearTimeout(timer);
-      timer = setTimeout(render, 120);
+      timer = setTimeout(render, 250);
     });
     input.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { box.hidden = true; }
+      var opts = options();
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (box.hidden || !opts.length) return;
+        e.preventDefault();
+        var next = e.key === "ArrowDown"
+          ? (activeIdx + 1) % opts.length
+          : (activeIdx - 1 + opts.length) % opts.length;
+        setActive(next);
+      } else if (e.key === "Enter" && activeIdx >= 0 && opts[activeIdx]) {
+        var link = opts[activeIdx].querySelector("a.search-hit-main");
+        if (link) { e.preventDefault(); window.location.href = link.href; }
+      } else if (e.key === "Escape") {
+        closeBox();
+      }
+    });
+    box.addEventListener("click", function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains("search-retry")) {
+        box.innerHTML = '<p class="none">খুঁজছি… এক মুহূর্ত</p>';
+        openBox();
+        loadIndex(base).then(render).catch(renderError);
+      }
+    });
+    box.addEventListener("mouseover", function (e) {
+      var opt = e.target && e.target.closest ? e.target.closest('[role="option"]') : null;
+      if (!opt) return;
+      var opts = options();
+      for (var i = 0; i < opts.length; i++) if (opts[i] === opt) { setActive(i); break; }
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var first = box.querySelector("a.search-hit-main");
-      if (first) { window.location.href = first.href; return; }
+      var opts = options();
+      var target = (activeIdx >= 0 && opts[activeIdx])
+        ? opts[activeIdx].querySelector("a.search-hit-main")
+        : box.querySelector("a.search-hit-main");
+      if (target) { window.location.href = target.href; return; }
       render();
     });
     document.addEventListener("click", function (e) {
-      if (!form.contains(e.target)) box.hidden = true;
+      if (!form.contains(e.target)) closeBox();
     });
     // জনপ্রিয় খোঁজের বাটন (হোমপেজ)
     document.querySelectorAll("[data-search]").forEach(function (btn) {
@@ -426,6 +685,9 @@
   else init();
 
   // পরীক্ষার জন্য
-  window.SiteSearch = { norm: norm, canonLatin: canonLatin, load: loadIndex, search: search, matchedPhones: matchedPhones, relatedDocs: relatedDocs,
-                        setDocs: function (d) { docs = d; } };
+  window.SiteSearch = { norm: norm, canonLatin: canonLatin, load: loadIndex, search: search,
+                        matchedPhones: matchedPhones, relatedDocs: relatedDocs,
+                        version: VERSION,
+                        setDocs: function (d) { prepareAll(d); } };
 })();
+

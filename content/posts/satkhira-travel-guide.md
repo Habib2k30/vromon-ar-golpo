@@ -5,7 +5,7 @@ district: "সাতক্ষীরা"
 date: 2026-12-14
 description: "সাতক্ষীরা ঘুরে দেখা: ঢাকা থেকে সুন্দরবন, যশোরেশ্বরী মন্দির, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_west.jpg"
-cover_credit: "সুন্দরবন পশ্চিম বন্যপ্রাণ অভয়ারণ্য, সাতক্ষীরা — ছবি: Rawnak Jahan Khan Ranon, Wikimedia Commons"
+cover_credit: "সুন্দরবন পশ্চিম বন্যপ্রাণ অভয়ারণ্য, সাতক্ষীরা — ছবি: Rawnak Jahan Khan Ranon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sundarbans_west.jpg)"
 popular: true
 draft: false
 ---
@@ -35,7 +35,7 @@ draft: false
 - **সন্ধ্যা ৭:০০** — সাতক্ষীরা শহরে ফিরে রাতের বাসে ঢাকা; ভোরে ঢাকা
 
 ![যশোরেশ্বরী কালী মন্দির, ঈশ্বরীপুর, শ্যামনগর, সাতক্ষীরা](https://commons.wikimedia.org/wiki/Special:FilePath/যশোরেশ্বরী_কালী_মন্দির,_ঈশ্বরীপুর,_শ্যামনগর,_সাতক্ষীরা,_বাংলাদেশ।.jpg)
-*ছবি: নিওফাইট, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:যশোরেশ্বরী_কালী_মন্দির,_ঈশ্বরীপুর,_শ্যামনগর,_সাতক্ষীরা,_বাংলাদেশ।.jpg)*
+*ছবি: নিওফাইট, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%88%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0,_%E0%A6%B6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0,_%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE,_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A5%A4.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -89,7 +89,7 @@ draft: false
 
 আরও পড়ুন: [সুন্দরবন ভ্রমণ গাইড](khulna-travel-guide)
 ![সুন্দরবন পশ্চিম বন্যপ্রাণ অভয়ারণ্য, সাতক্ষীরা](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_west.jpg)
-*ছবি: Rawnak Jahan Khan Ranon, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sundarbans_west.jpg)*
+*ছবি: Rawnak Jahan Khan Ranon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sundarbans_west.jpg)*
 
 ### ২. যশোরেশ্বরী কালী মন্দির, ঈশ্বরীপুর
 
@@ -124,7 +124,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** নভেম্বর–মার্চ, সকাল বা বিকেল। **কতক্ষণ:** ১–২ ঘণ্টা। **প্রবেশ:** বিনামূল্যে; সাতক্ষীরা শহর থেকে তালা প্রায় ২৪ কিমি পূর্বে — ফেরার অটো ভাড়া আনুমানিক ৳২৫০–৩৫০। **ব্যবহারিক নোট:** এখানে এখনো নিয়মিত নামাজ হয় — নামাজের সময়ের বাইরে যান, শালীন পোশাক পরুন। মসজিদের দেয়ালে কিছু লিখবেন না।
 
 ![তেঁতুলিয়া জামে মসজিদ, তালা, সাতক্ষীরা](https://commons.wikimedia.org/wiki/Special:FilePath/Tetulia_Jame_Mosque.jpg)
-*ছবি: Emmy Chakma, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tetulia_Jame_Mosque.jpg)*
+*ছবি: Emmy Chakma, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tetulia_Jame_Mosque.jpg)*
 
 ### ৬. সোনাবাড়িয়া নবরত্ন মন্দির (শ্যামসুন্দর মন্দির), কলারোয়া
 
@@ -143,7 +143,7 @@ draft: false
 **সবচেয়ে উপযুক্ত সময়:** সকাল বা বিকেল, নভেম্বর–মার্চ। **কতক্ষণ:** ১–১.৫ ঘণ্টা। **প্রবেশ:** বিনামূল্যে। **ব্যবহারিক নোট:** এটা ধর্মীয় জায়গা — শালীন পোশাক পরুন, নামাজের সময় আওয়াজ কম রাখুন, মানুষের ছবি তোলার আগে অনুমতি নিন। মাজারের ভেতরে ছবি তোলার নিয়ম জেনে নিন।
 
 ![নলতা শরীফ, কালীগঞ্জ, সাতক্ষীরা](https://commons.wikimedia.org/wiki/Special:FilePath/Nalta_Sharif_1.jpg)
-*ছবি: Asadsatkhira, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nalta_Sharif_1.jpg)*
+*ছবি: Asadsatkhira, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nalta_Sharif_1.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

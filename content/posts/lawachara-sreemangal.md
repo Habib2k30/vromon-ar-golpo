@@ -5,7 +5,7 @@ district: "মৌলভীবাজার"
 date: 2026-12-16
 description: "লাউয়াছড়া জাতীয় উদ্যান: উল্লুক, বনের ট্রেইল, শ্রীমঙ্গল থেকে যাওয়ার উপায়, প্রবেশ ফি, গাইড, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lawachara_Forest.jpg?width=900"
-cover_credit: "কুয়াশাচ্ছন্ন লাউয়াছড়া জাতীয় উদ্যান — ছবি: Abdulmominbd, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "কুয়াশাচ্ছন্ন লাউয়াছড়া জাতীয় উদ্যান — ছবি: Abdulmominbd, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lawachara_Forest.jpg)"
 popular: true
 draft: false
 ---

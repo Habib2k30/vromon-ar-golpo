@@ -5,7 +5,7 @@ district: "চট্টগ্রাম"
 date: 2026-12-16
 description: "চন্দ্রনাথ পাহাড় সীতাকুণ্ড: চন্দ্রনাথ মন্দির, শক্তিপীঠ, সিঁড়ি বেয়ে ওঠা, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sitakunda06.jpg?width=900"
-cover_credit: "সীতাকুণ্ডের চন্দ্রনাথ মন্দির — ছবি: Muhammad Noman, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "সীতাকুণ্ডের চন্দ্রনাথ মন্দির — ছবি: Muhammad Noman, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sitakunda06.jpg)"
 popular: false
 draft: false
 ---

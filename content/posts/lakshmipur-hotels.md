@@ -1,9 +1,11 @@
 ---
-title: "লক্ষ্মীপুরের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৮টি)"
+title: "লক্ষ্মীপুরের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৮টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "লক্ষ্মীপুর"
 date: 2026-12-16
 description: "লক্ষ্মীপুর জেলার ৮টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — আলারদান হোটেল অ্যান্ড স্যুইটস, এন আর গেস্ট হাউজ, সোনার বাংলা গেস্ট হাউজসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Moju_chowdhury_hat.jpg?width=900"
+cover_credit: "মজু চৌধুরীর হাটে সূর্যাস্ত, লক্ষ্মীপুর — ছবি: Moju Chowdhury hat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Moju_chowdhury_hat.jpg)"
 draft: false
 ---
 

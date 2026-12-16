@@ -5,7 +5,7 @@ district: "নরসিংদী"
 date: 2026-11-08
 description: "নরসিংদী ঘুরে দেখা: উয়ারী-বটেশ্বর, ড্রিম হলিডে পার্ক, মেঘনা নদী, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Wari-Bateswar_Open_Air_Museum_01.jpg"
-cover_credit: "উয়ারী-বটেশ্বর খোলা আকাশের জাদুঘর — ছবি: Tasmin Tripty, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "উয়ারী-বটেশ্বর খোলা আকাশের জাদুঘর — ছবি: Tasmin Tripty, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Wari-Bateswar_Open_Air_Museum_01.jpg)"
 popular: false
 draft: false
 ---

@@ -1,9 +1,11 @@
 ---
-title: "নোয়াখালীর সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৯টি)"
+title: "নোয়াখালীর হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৯টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "নোয়াখালী"
 date: 2026-12-16
 description: "নোয়াখালী জেলার ৯টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — কেওড়া রিসোর্ট, কোকো বিচ ক্যাম্পসাইট অ্যান্ড কটেজ, নিউ হোটেল ইয়ামেনী ইন্টারন্যাশনালসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(05).jpg?width=900"
+cover_credit: "নিঝুম দ্বীপের কেওড়া বন ও সৈকত, নোয়াখালী — ছবি: Md Saiful Islam Khan (Aopu), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nijhum_Dwip_(05).jpg)"
 draft: false
 ---
 

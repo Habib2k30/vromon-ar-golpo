@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:09
 description: "কুমিল্লার পার্ক: ম্যাজিক প্যারাডাইস, ধর্মসাগর পার্ক ও শিশু পার্ক, নগর উদ্যান, রাজেশপুর ইকো পার্ক — কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dharmasagar_(2).jpg?width=900"
-cover_credit: "কুমিল্লা শহরের ধর্মসাগর দীঘি — ছবি: Ferdous, Wikimedia Commons"
+cover_credit: "কুমিল্লা শহরের ধর্মসাগর দীঘি — ছবি: Ferdous, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dharmasagar_(2).jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ম্যাজিক প্যারাডাইসে প্রবেশ প্রকাশিত তথ্যে প্রায় ৳৩০০ থেকে শুরু বলে জানা যায় (আনুমানিক, যাচাই করে নিন)
 
 ![ধর্মসাগর দীঘি, কুমিল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/Dharmasagar_(2).jpg?width=900)
-*ছবি: Ferdous, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dharmasagar_(2).jpg)*
+*ছবি: Ferdous, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dharmasagar_(2).jpg)*
 
 ## পার্কগুলো একে একে
 

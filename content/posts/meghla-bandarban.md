@@ -5,7 +5,7 @@ district: "বান্দরবান"
 date: 2026-12-16
 description: "মেঘলা পর্যটন কেন্দ্র বান্দরবান: লেক, ঝুলন্ত সেতু, নৌকা, প্রবেশ ফি, যাওয়ার উপায় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Meghla%20Hanging%20Bridge%20I%2C%20Bandarban%20%289668%29.jpg?width=900"
-cover_credit: "মেঘলা পর্যটন কমপ্লেক্সের ঝুলন্ত সেতু — ছবি: মোহীন রিয়াদ, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মেঘলা পর্যটন কমপ্লেক্সের ঝুলন্ত সেতু — ছবি: মোহীন রিয়াদ, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Meghla_Hanging_Bridge_I,_Bandarban_(9668).jpg)"
 popular: false
 draft: false
 ---

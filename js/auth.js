@@ -17,8 +17,67 @@
   var configured = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.authDomain &&
                       FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.appId);
   var ADMIN_EMAILS = ["habibexpress4@gmail.com"];
-  function isAdmin(u) {
+  function isAdminEmail(u) {
     return !!(u && u.email && ADMIN_EMAILS.indexOf(String(u.email).trim().toLowerCase()) !== -1);
+  }
+  // অ্যাডমিন হতে ইমেইল মিললেই হবে না — ইমেইল যাচাই (verified) থাকতে হবে
+  // (Firestore Rules-এও একই শর্ত আছে)।
+  function isAdmin(u) {
+    return isAdminEmail(u) && u.emailVerified === true;
+  }
+  // প্রোফাইল ছবির ঠিকানা: শুধু https বা আপেক্ষিক পথ (javascript:/data: নয়)
+  function safePhotoUrl(raw) {
+    var u = String(raw == null ? "" : raw).trim();
+    if (!u || /[\s<>"']/.test(u) || /^\/\//.test(u)) return "";
+    if (/^https:\/\//i.test(u)) return u;
+    if (/^(\/|\.\/|\.\.\/)/.test(u)) return u;
+    if (/^[A-Za-z0-9._~%/-]+([?#][^\s]*)?$/.test(u) && u.indexOf(":") === -1) return u;
+    return "";
+  }
+  // ----- লোকাল ইউজার ডেটা: সাইন আউট/অ্যাকাউন্ট মুছলে মুছে যায় -----
+  // কুকি সম্মতি (vrg-cookie-consent) ও ভাষার পছন্দ (vag-lang) রাখা হয়।
+  var DATA_UID_KEY = "vrg-data-uid";
+  var LOCAL_USER_KEYS = ["vrg-profile", "vrg-history", "vrg-trip-plan",
+    "vrg-visited-districts", "vrg-visited-countries", "vrg-visited-photos",
+    DATA_UID_KEY];
+  function clearLocalUserData() {
+    LOCAL_USER_KEYS.forEach(function (k) {
+      try { localStorage.removeItem(k); } catch (e) {}
+    });
+    // GitHub টোকেন (sessionStorage + পুরনো localStorage কপি দুটোই)
+    try { sessionStorage.removeItem("vrg-github-token"); } catch (e) {}
+    try { localStorage.removeItem("vrg-github-token"); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent("vrg-plan-synced", { detail: [] })); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent("vrg-profile-updated")); } catch (e) {}
+  }
+  // পুরনো localStorage টোকেন থাকলে sessionStorage-এ সরিয়ে মুছে দেওয়া
+  (function migrateLegacyToken() {
+    try {
+      var legacy = localStorage.getItem("vrg-github-token");
+      if (legacy) {
+        if (!sessionStorage.getItem("vrg-github-token")) {
+          sessionStorage.setItem("vrg-github-token", legacy);
+        }
+        localStorage.removeItem("vrg-github-token");
+      }
+    } catch (e) {}
+  })();
+  function localUidTag() {
+    try { return localStorage.getItem(DATA_UID_KEY) || ""; } catch (e) { return ""; }
+  }
+  // লগইনের সময়: লোকাল ডেটা অন্য uid-এর হলে মুছে ফেলা হয় (আগের ইউজারের
+  // ডেটা নতুন অ্যাকাউন্টে মিশবে না)। ট্যাগ না থাকলে সেটা লগইন-ছাড়া
+  // (anonymous) ডেটা — প্রথম লগইনে অ্যাকাউন্টে তোলা যায়।
+  // ফেরত: লোকাল ডেটা দিয়ে ক্লাউড seed করা যাবে কিনা।
+  function prepareLocalForUser(uid) {
+    var tag = localUidTag();
+    if (tag && tag !== uid) {
+      clearLocalUserData();
+      try { localStorage.setItem(DATA_UID_KEY, uid); } catch (e) {}
+      return false;
+    }
+    try { localStorage.setItem(DATA_UID_KEY, uid); } catch (e) {}
+    return true;
   }
   // আনুমানিক দেশ: ব্রাউজারের টাইমজোন থেকে (সঠিক অবস্থান নয়)
   var TZ_COUNTRY = {"Asia/Dhaka":"বাংলাদেশ","Asia/Kolkata":"ভারত","Asia/Karachi":"পাকিস্তান",
@@ -36,18 +95,47 @@
   }
   var PLAN_KEY = "vrg-trip-plan";
   var HISTORY_KEY = "vrg-history";
+  // ইতিহাসের আইটেম যাচাই: slug নিরাপদ হলেই রাখা হয়, লিংক slug থেকেই
+  // নতুন করে বানানো হয় (সংরক্ষিত url বিশ্বাস করা হয় না — javascript: ইত্যাদি বাদ)।
+  function sanitizeHistory(list) {
+    var out = [], seen = {};
+    (Array.isArray(list) ? list : []).forEach(function (x) {
+      if (!x || typeof x.slug !== "string") return;
+      var slug = x.slug.trim();
+      if (!/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(slug) || seen[slug]) return;
+      seen[slug] = 1;
+      out.push({ slug: slug,
+        title: String(x.title || slug).slice(0, 200),
+        url: "posts/" + slug,
+        time: (typeof x.time === "number" && isFinite(x.time) && x.time > 0)
+          ? Math.min(x.time, Date.now() + 86400000) : 0 });
+    });
+    return out.sort(function (a, b) { return b.time - a.time; }).slice(0, 30);
+  }
+  function sanitizePlan(list) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (x) {
+      if (typeof x !== "string") return;
+      var slug = x.trim();
+      if (/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(slug) && out.indexOf(slug) === -1) out.push(slug);
+    });
+    return out.slice(0, 200);
+  }
+  // এই সেশনে দেখা পোস্ট (ক্লাউড ইতিহাসের ওপর শুধু এগুলোই যোগ হয়,
+  // পুরনো লোকাল ইতিহাস নয় — মুছে ফেলা ইতিহাস ফিরে আসবে না)
+  var recordedThisSession = {};
   function localHistory() {
     try {
-      var v = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-      return Array.isArray(v) ? v.filter(function (x) { return x && x.slug; }) : [];
+      return sanitizeHistory(JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"));
     } catch (e) { return []; }
   }
   function saveLocalHistory(list) {
-    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 30))); } catch (e) {}
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(sanitizeHistory(list))); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent("vrg-history-synced")); } catch (e) {}
   }
   function mergeHistory(a, b) {
     var by = {};
-    (a || []).concat(b || []).forEach(function (x) {
+    sanitizeHistory(a).concat(sanitizeHistory(b)).forEach(function (x) {
       if (!x || !x.slug) return;
       if (!by[x.slug] || (x.time || 0) > (by[x.slug].time || 0)) by[x.slug] = x;
     });
@@ -61,27 +149,48 @@
     var title = (document.querySelector("h1") || {}).textContent || document.title;
     title = String(title).replace(/\s*\|\s*ভ্রমণ আর গল্প\s*$/, "").trim();
     var item = { slug: m[1], title: title, url: "posts/" + m[1], time: Date.now() };
+    recordedThisSession[m[1]] = 1;
     saveLocalHistory(mergeHistory([item], localHistory()));
-    if (configured && user && db) pushHistory();
+    if (configured && user) pushHistory();
   }
-  function pushHistory() {
-    if (!configured || !user || !db) return;
+  function pushHistory(forceEmpty) {
+    if (!configured || !user) return;
+    var uid = user.uid;
     loadSdk().then(function (m) {
-      return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
-        { history: localHistory(), updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+      var ref = m.fsMod.doc(db, "users", uid);
+      if (forceEmpty) {
+        recordedThisSession = {};
+        return m.fsMod.setDoc(ref,
+          { history: [], updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+      }
+      // ক্লাউডে ইতিহাস থাকলে সেটাই মূল — এই সেশনে দেখা পোস্ট শুধু যোগ হয়
+      return m.fsMod.getDoc(ref).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var hist;
+        if (snap.exists() && Array.isArray(d.history)) {
+          var sessionItems = localHistory().filter(function (x) {
+            return recordedThisSession[x.slug];
+          });
+          hist = mergeHistory(sanitizeHistory(d.history), sessionItems);
+          saveLocalHistory(hist);
+        } else {
+          hist = localHistory();
+        }
+        return m.fsMod.setDoc(ref,
+          { history: hist, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+      });
     }).catch(function () {});
   }
   var SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
-  var app = null, auth = null, db = null, user = null, loading = null;
+  var app = null, auth = null, db = null, user = null;
   var listeners = [];
 
   function localPlan() {
-    try {
-      var v = JSON.parse(localStorage.getItem(PLAN_KEY) || "[]");
-      return Array.isArray(v) ? v.filter(function (s) { return typeof s === "string"; }) : [];
-    } catch (e) { return []; }
+    try { return sanitizePlan(JSON.parse(localStorage.getItem(PLAN_KEY) || "[]")); }
+    catch (e) { return []; }
   }
   function saveLocalPlan(list) {
+    list = sanitizePlan(list);
     try { localStorage.setItem(PLAN_KEY, JSON.stringify(list)); } catch (e) {}
     // হোমপেজের পিন-ম্যাপ প্যানেলকে জানানো (কাউন্ট/তালিকা রিফ্রেশ)
     try { window.dispatchEvent(new CustomEvent("vrg-plan-synced", { detail: list })); } catch (e) {}
@@ -98,7 +207,12 @@
   function updateNavProfile(u) {
     if (!document.querySelectorAll) return;
     var savedName = "";
-    try { savedName = (JSON.parse(localStorage.getItem("vrg-profile") || "{}").displayName) || ""; } catch (e) {}
+    try {
+      var tag = localUidTag();
+      if (u && (!tag || tag === u.uid)) {
+        savedName = (JSON.parse(localStorage.getItem("vrg-profile") || "{}").displayName) || "";
+      }
+    } catch (e) {}
     var name = u ? (savedName || u.displayName || "") : "";
     document.querySelectorAll(".nav-profile").forEach(function (a) {
       var avatar = a.querySelector(".nav-profile-avatar");
@@ -124,8 +238,9 @@
       a.title = tip;
       a.setAttribute("aria-label", tip);
       var img = avatar.querySelector("img");
-      if (u && u.photoURL) {
-        if (!img || img.getAttribute("src") !== u.photoURL) {
+      var photoUrl = u ? safePhotoUrl(u.photoURL) : "";
+      if (u && photoUrl) {
+        if (!img || img.getAttribute("src") !== photoUrl) {
           avatar.textContent = "";
           img = document.createElement("img");
           img.alt = "";
@@ -138,7 +253,7 @@
             ico.textContent = "👤";
             avatar.appendChild(ico);
           };
-          img.src = u.photoURL;
+          img.src = photoUrl;
           avatar.appendChild(img);
         }
       } else if (!avatar.querySelector(".nav-profile-ico")) {
@@ -153,49 +268,81 @@
   // প্রোফাইল পেজে নাম বদলালে পিলের title-ও সাথে সাথে বদলায়
   window.addEventListener("vrg-profile-updated", function () { updateNavProfile(user); });
 
-  function loadSdk() {
-    if (loading) return loading;
-    loading = Promise.all([
+  // Firebase লোড দুই ধাপে: প্রতি পেজে শুধু app+auth (প্রোফাইল পিল ও
+  // লগইন অবস্থার জন্য)। Firestore মডিউল লোড হয় শুধু দরকার হলে —
+  // লগইন থাকলে সিঙ্কে, বেল খুললে নোটিফিকেশনে, প্রোফাইল/অ্যাডমিন কাজে।
+  // লগইন-ছাড়া ভিজিটরে Firestore SDK বা নোটিফিকেশন query চলেই না।
+  var authLoading = null, fsLoading = null, authModRef = null, fsModRef = null;
+  function loadAuthSdk() {
+    if (authLoading) return authLoading;
+    authLoading = Promise.all([
       import(SDK + "firebase-app.js"),
-      import(SDK + "firebase-auth.js"),
-      import(SDK + "firebase-firestore.js")
+      import(SDK + "firebase-auth.js")
     ]).then(function (mods) {
-      var appMod = mods[0], authMod = mods[1], fsMod = mods[2];
+      var appMod = mods[0], authMod = mods[1];
+      authModRef = authMod;
       app = appMod.initializeApp(FIREBASE_CONFIG);
       auth = authMod.getAuth(app);
-      db = fsMod.getFirestore(app);
       authMod.onAuthStateChanged(auth, function (u) {
+        var wasUser = user;
         user = u || null;
+        // সাইন আউট হলেই (যেভাবেই হোক) লোকাল ইউজার ডেটা ও টোকেন মুছে যায়
+        if (wasUser && !user) clearLocalUserData();
         emit();
         if (user) syncPlan();
       });
-      return { authMod: authMod, fsMod: fsMod };
-    });
-    return loading;
+      return { authMod: authMod, fsMod: fsModRef };
+    }).catch(function (e) { authLoading = null; throw e; });
+    return authLoading;
+  }
+  function loadSdk() {
+    if (fsLoading) return fsLoading;
+    fsLoading = loadAuthSdk().then(function () {
+      return import(SDK + "firebase-firestore.js");
+    }).then(function (fsMod) {
+      fsModRef = fsMod;
+      db = fsMod.getFirestore(app);
+      return { authMod: authModRef, fsMod: fsMod };
+    }).catch(function (e) { fsLoading = null; throw e; });
+    return fsLoading;
   }
 
-  // লগইনের পর: ক্লাউডের প্ল্যান + এই ব্রাউজারের প্ল্যান মিলিয়ে (union)
-  // দুই জায়গাতেই সেভ — কোনো জায়গা হারাবে না।
+  // লগইনের পর সিঙ্ক: ক্লাউড ডকে plan/history ফিল্ড থাকলে সেটাই মূল
+  // (replace — অন্য ডিভাইসে মুছে ফেলা জিনিস লোকাল থেকে ফিরে আসবে না)।
+  // ফিল্ড না থাকলে (নতুন অ্যাকাউন্ট) এই ব্রাউজারের লগইন-ছাড়া ডেটা দিয়ে
+  // seed হয় — তবে লোকাল ডেটা অন্য uid-এর হলে আগেই মুছে ফেলা হয়।
+  // ব্যতিক্রম: এই সেশনে দেখা পোস্ট ক্লাউড ইতিহাসে যোগ হয়।
   function syncPlan() {
-    if (!user || !db) return Promise.resolve();
+    if (!user) return Promise.resolve();
+    var uid = user.uid;
+    var maySeed = prepareLocalForUser(uid);
     return loadSdk().then(function (m) {
-      var ref = m.fsMod.doc(db, "users", user.uid);
+      var ref = m.fsMod.doc(db, "users", uid);
       return m.fsMod.getDoc(ref).then(function (snap) {
-        var cloud = (snap.exists() && Array.isArray(snap.data().plan)) ? snap.data().plan : [];
-        var cloudHist = (snap.exists() && Array.isArray(snap.data().history)) ? snap.data().history : [];
-        saveLocalHistory(mergeHistory(cloudHist, localHistory()));
-        var merged = cloud.slice();
-        localPlan().forEach(function (s) { if (merged.indexOf(s) === -1) merged.push(s); });
-        saveLocalPlan(merged);
+        var d = snap.exists() ? snap.data() : {};
+        var hist;
+        if (snap.exists() && Array.isArray(d.history)) {
+          var sessionItems = localHistory().filter(function (x) {
+            return recordedThisSession[x.slug];
+          });
+          hist = mergeHistory(sanitizeHistory(d.history), sessionItems);
+        } else {
+          hist = maySeed ? localHistory() : [];
+        }
+        saveLocalHistory(hist);
+        var plan = (snap.exists() && Array.isArray(d.plan))
+          ? sanitizePlan(d.plan)
+          : (maySeed ? localPlan() : []);
+        saveLocalPlan(plan);
         var loc = approxCountry();
-        var syncData={
-          plan: merged,
+        var syncData = {
+          plan: plan,
           email: user.email || "",
           country: loc.country, timezone: loc.timezone, language: loc.language,
-          history: localHistory(),
+          history: hist,
           updatedAt: m.fsMod.serverTimestamp()
         };
-        if(user.displayName) syncData.name=user.displayName;
+        if (user.displayName) syncData.name = String(user.displayName).slice(0, 100);
         return m.fsMod.setDoc(ref, syncData, { merge: true });
       });
     }).catch(function () { /* অফলাইন হলে লোকাল প্ল্যানই থাকবে */ });
@@ -203,7 +350,7 @@
 
   // প্ল্যান বদলালে (পিন-ম্যাপ থেকে) ক্লাউডেও পাঠানো
   function pushPlan() {
-    if (!configured || !user || !db) return;
+    if (!configured || !user) return;
     loadSdk().then(function (m) {
       return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
         { plan: localPlan(), updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
@@ -211,16 +358,33 @@
   }
   window.addEventListener("vrg-plan-changed", pushPlan);
 
+  // নোটিফিকেশনের লিংক: খালি, #অ্যাংকর, আপেক্ষিক পথ, অথবা এই সাইটেরই
+  // https ঠিকানা (firestore.rules-এও একই নিয়ম)। অন্য কিছু বাদ।
+  function validNotifLink(link) {
+    if (!link) return true;
+    if (link.length > 500 || /[\s<>"']/.test(link) || /^\/\//.test(link)) return false;
+    if (/^#[^\s]*$/.test(link)) return true;
+    if (/^\/[^/\s][^\s]*$/.test(link)) return true;
+    if (/^[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~%/-]*)?([?#][^\s]*)?$/.test(link)) return true;
+    return /^https:\/\/habib2k30\.github\.io\/vromon-ar-golpo(\/[^\s]*)?$/.test(link);
+  }
+
   window.VRGAuth = {
     configured: configured,
     ADMIN_EMAILS: ADMIN_EMAILS,
     isAdmin: isAdmin,
+    isAdminEmail: isAdminEmail,
+    clearLocalUserData: clearLocalUserData,
+    prepareLocalForUser: prepareLocalForUser,
     approxCountry: approxCountry,
     // শুধু অ্যাডমিন: সব ইউজারের তালিকা (Firestore rules-এ অ্যাডমিন read অনুমতি লাগবে)
     loadAllUsers: function () {
       if (!configured || !user || !isAdmin(user)) return Promise.reject(new Error("not-admin"));
       return loadSdk().then(function (m) {
-        return m.fsMod.getDocs(m.fsMod.collection(db, "users"));
+        // পুরো কালেকশন নয় — সর্বোচ্চ ২০০ জন। orderBy("updatedAt") দেওয়া
+        // হয়নি, কারণ ওই ফিল্ড-ছাড়া পুরনো ডক তাহলে তালিকা থেকে বাদ পড়ত।
+        var q = m.fsMod.query(m.fsMod.collection(db, "users"), m.fsMod.limit(200));
+        return m.fsMod.getDocs(q);
       }).then(function (snap) {
         var out = [];
         snap.forEach(function (d) { var v = d.data() || {}; v.uid = d.id; out.push(v); });
@@ -242,8 +406,12 @@
           var t = 0;
           if (v.createdAt && v.createdAt.toMillis) t = v.createdAt.toMillis();
           else if (v.createdAt && v.createdAt.seconds) t = v.createdAt.seconds * 1000;
-          if (v.title) out.push({ id: "db-" + d.id, docId: d.id, title: String(v.title),
-            body: String(v.body || ""), link: String(v.link || ""), time: t });
+          if (v.title) out.push({ id: "db-" + d.id, docId: d.id,
+            title: String(v.title).slice(0, 200),
+            body: String(v.body || "").slice(0, 500),
+            link: validNotifLink(String(v.link || "").trim())
+              ? String(v.link || "").trim().slice(0, 500) : "",
+            time: t });
         });
         return out;
       });
@@ -254,11 +422,13 @@
       data = data || {};
       var title = String(data.title || "").trim().slice(0, 200);
       if (!title) return Promise.reject(new Error("no-title"));
+      var link = String(data.link || "").trim().slice(0, 500);
+      if (!validNotifLink(link)) return Promise.reject(new Error("bad-link"));
       return loadSdk().then(function (m) {
         return m.fsMod.addDoc(m.fsMod.collection(db, "notifications"), {
           title: title,
           body: String(data.body || "").trim().slice(0, 500),
-          link: String(data.link || "").trim().slice(0, 500),
+          link: link,
           createdBy: user.email || "",
           createdAt: m.fsMod.serverTimestamp()
         });
@@ -275,7 +445,7 @@
     onUser: function (fn) { listeners.push(fn); fn(user); },
     signIn: function () {
       if (!configured) return Promise.reject(new Error("not-configured"));
-      return loadSdk().then(function (m) {
+      return loadAuthSdk().then(function (m) {
         var provider = new m.authMod.GoogleAuthProvider();
         return m.authMod.signInWithPopup(auth, provider);
       });
@@ -288,23 +458,29 @@
         return m.authMod.createUserWithEmailAndPassword(auth, em, password)
           .then(function (cred) {
             var u = cred.user;
+            cred.verificationSent = false;
+            // ইমেইল যাচাইকরণ লিংক পাঠানো (ব্যর্থ হলেও অ্যাকাউন্ট খোলা থাকবে)
+            var verify = m.authMod.sendEmailVerification
+              ? m.authMod.sendEmailVerification(u)
+                  .then(function () { cred.verificationSent = true; })
+                  .catch(function () {})
+              : Promise.resolve();
+            var cleanName = String(name || "").slice(0, 100);
             var saveDoc = m.fsMod.setDoc(m.fsMod.doc(db, "users", u.uid), {
-              displayName: name || "", name: name || "", email: em,
+              displayName: cleanName, name: cleanName, email: em,
               updatedAt: m.fsMod.serverTimestamp()
             }, { merge: true }).catch(function () {});
-            if (name && m.authMod.updateProfile) {
-              return m.authMod.updateProfile(u, { displayName: name })
-                .catch(function () {}).then(function () { return saveDoc; })
-                .then(function () { return cred; });
-            }
-            return saveDoc.then(function () { return cred; });
+            var profile = (cleanName && m.authMod.updateProfile)
+              ? m.authMod.updateProfile(u, { displayName: cleanName }).catch(function () {})
+              : Promise.resolve();
+            return Promise.all([verify, saveDoc, profile]).then(function () { return cred; });
           });
       });
     },
     // ইমেইল + পাসওয়ার্ডে লগইন
     signInEmail: function (email, password) {
       if (!configured) return Promise.reject(new Error("not-configured"));
-      return loadSdk().then(function (m) {
+      return loadAuthSdk().then(function (m) {
         return m.authMod.signInWithEmailAndPassword(
           auth, String(email || "").trim().toLowerCase(), password);
       });
@@ -314,19 +490,21 @@
       if (!configured) return Promise.reject(new Error("not-configured"));
       var em = String(email || "").trim().toLowerCase();
       if (!em) return Promise.reject(new Error("bad-email"));
-      return loadSdk().then(function (m) {
+      return loadAuthSdk().then(function (m) {
         return m.authMod.sendPasswordResetEmail(auth, em);
       });
     },
     signOut: function () {
-      if (!configured) return Promise.resolve();
-      return loadSdk().then(function (m) { return m.authMod.signOut(auth); });
+      if (!configured) { clearLocalUserData(); return Promise.resolve(); }
+      return loadAuthSdk().then(function (m) { return m.authMod.signOut(auth); })
+        .then(function () { clearLocalUserData(); });
     },
     syncPlan: syncPlan,
     history: localHistory,
     clearHistory: function () {
       saveLocalHistory([]);
-      if (configured && user && db) pushHistory();
+      recordedThisSession = {};
+      if (configured && user) pushHistory(true);
     },
     // প্রোফাইল তথ্য (নাম/জেলা/অবদান-পরিসংখ্যান) Firestore users/{uid} থেকে
     loadProfile: function () {
@@ -335,12 +513,40 @@
         return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
       }).then(function (snap) {
         var d = snap.exists() ? snap.data() : {};
-        var out = { _exists: snap.exists(), displayName: d.displayName || d.name || "", district: d.district || "",
-                    history: Array.isArray(d.history) ? d.history : [],
-                    visited: Array.isArray(d.visited) ? d.visited : [],
-                    visitedCountries: Array.isArray(d.visitedCountries) ? d.visitedCountries : [],
-                    visitedPhotos: (d.visitedPhotos && typeof d.visitedPhotos === "object") ? d.visitedPhotos : {},
-                    stats: d.stats || null };
+        // ছবি: নতুন JSON স্ট্রিং ফরম্যাট, না থাকলে পুরনো map ফরম্যাট
+        var photos = {};
+        if (typeof d.visitedPhotosJson === "string" && d.visitedPhotosJson) {
+          try {
+            var parsed = JSON.parse(d.visitedPhotosJson);
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) photos = parsed;
+          } catch (e) {}
+        } else if (d.visitedPhotos && typeof d.visitedPhotos === "object" &&
+                   !Array.isArray(d.visitedPhotos)) {
+          photos = d.visitedPhotos;
+        }
+        function strList(v, max) {
+          var out = [];
+          (Array.isArray(v) ? v : []).forEach(function (x) {
+            if (typeof x === "string" && x && out.indexOf(x) === -1) out.push(x.slice(0, 60));
+          });
+          return out.slice(0, max);
+        }
+        // _has* পতাকা: ক্লাউডে ফিল্ড থাকলে সেটাই মূল (খালি হলেও),
+        // না থাকলে লোকাল ডেটা দিয়ে seed হবে — মুছে ফেলা জিনিস ফিরবে না।
+        var out = { _exists: snap.exists(),
+                    _hasName: ("displayName" in d) || ("name" in d),
+                    _hasDistrict: "district" in d,
+                    _hasVisited: Array.isArray(d.visited),
+                    _hasVisitedCountries: Array.isArray(d.visitedCountries),
+                    _hasVisitedPhotos: ("visitedPhotosJson" in d) || ("visitedPhotos" in d),
+                    _hasHistory: Array.isArray(d.history),
+                    displayName: String(d.displayName || d.name || "").slice(0, 100),
+                    district: String(d.district || "").slice(0, 60),
+                    history: sanitizeHistory(d.history),
+                    visited: strList(d.visited, 64),
+                    visitedCountries: strList(d.visitedCountries, 16),
+                    visitedPhotos: photos,
+                    stats: (d.stats && typeof d.stats === "object") ? d.stats : null };
         try { window.dispatchEvent(new CustomEvent("vrg-profile-data", { detail: out })); } catch (e) {}
         return out;
       }).catch(function () { return null; });
@@ -352,35 +558,57 @@
       return loadSdk().then(function (m) {
         if(!auth.currentUser) throw {code:"auth/requires-recent-login"};
         return m.fsMod.deleteDoc(m.fsMod.doc(db, "users", uid)).catch(function () {})
-          .then(function () { return m.authMod.deleteUser(auth.currentUser); });
+          .then(function () { return m.authMod.deleteUser(auth.currentUser); })
+          .then(function () { clearLocalUserData(); });
       });
     },
     saveProfile: function (data) {
       if (!configured || !user) return Promise.resolve(false);
       data = data || {};
-      function strList(v) {
-        return Array.isArray(v) ? v.filter(function (x) { return typeof x === "string" && x; }) : [];
+      function strList(v, max) {
+        var out = [];
+        (Array.isArray(v) ? v : []).forEach(function (x) {
+          if (typeof x === "string" && x && out.indexOf(x) === -1) out.push(x.slice(0, 60));
+        });
+        return out.slice(0, max);
       }
-      var photos = {};
+      // ছবি: শুধু data:image (jpeg/png/webp), প্রতি ছবি ও মোট আকারের সীমা
+      var photos = {}, photosTotal = 0;
       if (data.visitedPhotos && typeof data.visitedPhotos === "object") {
-        Object.keys(data.visitedPhotos).forEach(function (k) {
+        Object.keys(data.visitedPhotos).slice(0, 64).forEach(function (k) {
           var v = data.visitedPhotos[k];
-          if (typeof v === "string" && v.indexOf("data:image/") === 0) photos[k] = v;
+          if (!/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(k)) return;
+          if (typeof v !== "string" ||
+              !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) return;
+          if (v.length > 200000 || photosTotal + v.length > 700000) return;
+          photos[k] = v; photosTotal += v.length;
         });
       }
       var payload = {
         email: user.email || "",
-        visited: strList(data.visited),
-        visitedCountries: strList(data.visitedCountries),
-        visitedPhotos: photos
+        visited: strList(data.visited, 64),
+        visitedCountries: strList(data.visitedCountries, 16),
+        // মোট আকারের সীমা Rules-এ যাচাইযোগ্য রাখতে ছবি JSON স্ট্রিং হিসেবে যায়
+        visitedPhotosJson: (function () {
+          var json = JSON.stringify(photos);
+          while (json.length > 700000) {
+            var keys = Object.keys(photos);
+            if (!keys.length) break;
+            delete photos[keys[keys.length - 1]];
+            json = JSON.stringify(photos);
+          }
+          return json;
+        })()
       };
       if(Object.prototype.hasOwnProperty.call(data,"displayName") && typeof data.displayName==="string"){
-        payload.displayName=data.displayName; payload.name=data.displayName;
+        payload.displayName=data.displayName.slice(0,100); payload.name=payload.displayName;
       }
       if(Object.prototype.hasOwnProperty.call(data,"district") && typeof data.district==="string"){
-        payload.district=data.district;
+        payload.district=data.district.slice(0,60);
       }
       return loadSdk().then(function (m) {
+        // পুরনো map ফরম্যাটের ছবি মুছে JSON ফরম্যাটে মাইগ্রেশন
+        if (m.fsMod.deleteField) payload.visitedPhotos = m.fsMod.deleteField();
         payload.updatedAt = m.fsMod.serverTimestamp();
         return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid), payload, { merge: true });
       }).then(function () { return true; }).catch(function () { return false; });
@@ -459,7 +687,7 @@
       if (rb0) rb0.addEventListener("click", notReady);
       return;
     }
-    loadSdk().catch(function () {
+    loadAuthSdk().catch(function () {
       say("লগইন সার্ভিস লোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।");
     });
     btn.addEventListener("click", function () {
@@ -500,8 +728,14 @@
       var work = emailMode === "register"
         ? window.VRGAuth.registerEmail(name.trim(), email, password)
         : window.VRGAuth.signInEmail(email, password);
-      work.then(function () {
-        say(emailMode === "register" ? "অ্যাকাউন্ট খোলা হয়েছে — স্বাগতম!" : "লগইন হয়েছে — স্বাগতম!");
+      work.then(function (cred) {
+        if (emailMode === "register") {
+          say(cred && cred.verificationSent
+            ? "অ্যাকাউন্ট খোলা হয়েছে — স্বাগতম! আপনার ইমেইলে যাচাইকরণ (verification) লিংক পাঠানো হয়েছে, ইনবক্স (ও স্প্যাম ফোল্ডার) দেখে লিংকে ক্লিক করে ইমেইল যাচাই করুন।"
+            : "অ্যাকাউন্ট খোলা হয়েছে — স্বাগতম! ইমেইল যাচাইকরণ লিংক পাঠানো যায়নি, পরে আবার চেষ্টা করুন।");
+        } else {
+          say("লগইন হয়েছে — স্বাগতম!");
+        }
       }).catch(function (e) {
         say(authError(e, emailMode));
         if (emailMode === "login" && forgotBox) forgotBox.hidden = false;
@@ -520,7 +754,10 @@
     var outBtn = document.getElementById("googleSignOutBtn");
     if (outBtn) outBtn.addEventListener("click", function () {
       outBtn.disabled=true;
-      window.VRGAuth.signOut().then(function(){say("সাইন আউট হয়েছে।");})
+      window.VRGAuth.signOut().then(function(){
+        var tok=document.getElementById("peToken"); if(tok) tok.value="";
+        say("সাইন আউট হয়েছে। এই ব্রাউজারের প্রোফাইল, প্ল্যান, ইতিহাস, ঘোরা জেলা ও ছবি মুছে দেওয়া হয়েছে।");
+      })
         .catch(function(){say("সাইন আউট হয়নি — আবার চেষ্টা করুন।");})
         .then(function(){outBtn.disabled=false;});
     });
@@ -532,8 +769,12 @@
       var name = document.getElementById("profileName");
       var email = document.getElementById("profileEmail");
       if (img) { img.referrerPolicy="no-referrer"; img.onerror=function(){img.hidden=true;};
-        if (u.photoURL) { img.src = u.photoURL; img.hidden = false; } else img.hidden = true; }
-      var savedName=""; try{savedName=(JSON.parse(localStorage.getItem("vrg-profile")||"{}").displayName)||"";}catch(e){}
+        var pUrl = safePhotoUrl(u.photoURL);
+        if (pUrl) { img.src = pUrl; img.hidden = false; } else img.hidden = true; }
+      if (isAdminEmail(u) && !u.emailVerified) {
+        say("⚠️ অ্যাডমিন সুবিধা ব্যবহার করতে ইমেইল যাচাই (verification) সম্পূর্ণ করতে হবে — ইমেইলে পাঠানো যাচাইকরণ লিংকে ক্লিক করে আবার সাইন ইন করুন।");
+      }
+      var savedName=""; try{var tg=localUidTag(); if(!tg||tg===u.uid) savedName=(JSON.parse(localStorage.getItem("vrg-profile")||"{}").displayName)||"";}catch(e){}
       if (name) name.textContent = savedName || u.displayName || (u.email?u.email.split("@")[0]:"ভ্রমণকারী");
       if (email) email.textContent = u.email || "";
       var planEl = document.getElementById("profilePlanCount");
@@ -546,6 +787,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { updateNavProfile(user); initProfile(); recordHistory(); });
   else { updateNavProfile(user); initProfile(); recordHistory(); }
 
-  // কনফিগ থাকলে আগের লগইন অবস্থা ফিরিয়ে আনা (সব পেজে সিঙ্কের জন্য)
-  if (configured) loadSdk().catch(function () {});
+  // কনফিগ থাকলে আগের লগইন অবস্থা ফিরিয়ে আনা (শুধু Auth — Firestore
+  // লোড হবে লগইন থাকলে সিঙ্কে, নয়তো বেল/প্রোফাইল খুললে)
+  if (configured) loadAuthSdk().catch(function () {});
 })();

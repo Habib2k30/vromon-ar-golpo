@@ -5,7 +5,7 @@ district: "ব্রাহ্মণবাড়িয়া"
 date: 2026-11-29
 description: "ব্রাহ্মণবাড়িয়া ঘুরে দেখা: কালভৈরব মন্দির, তিতাস নদী, হরিপুর জমিদার বাড়ি, আখাউড়া, যাতায়াত ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/হরিপুর বড়বাড়ি 02.jpg"
-cover_credit: "হরিপুর বড়বাড়ির সামনের দৃশ্য — ছবি: Mohammad Hedayet Sarker (Wikimedia Commons)"
+cover_credit: "হরিপুর বড়বাড়ির সামনের দৃশ্য — ছবি: Mohammad Hedayet Sarker (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%AC%E0%A6%A1%E0%A6%BC%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_02.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** আখাউড়া সীমান্ত এলাকা — বন্দর ও চেকপোস্ট এলাকায় ছবি তোলা ও ঘোরাঘুরিতে কর্তৃপক্ষের নিয়ম মেনে চলুন; তিতাস নদীর পানি অনেক জায়গায় কমে গেছে, বড় নৌকাভ্রমণের আশা করে যাবেন না
 
 ![কালভৈরব মন্দিরের প্রধান ফটক, ব্রাহ্মণবাড়িয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Kal Bhairab in Brahmanbaria, Bangladesh-2.jpg)
-*ছবি: Subrata Roy, CC BY-SA 3.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kal Bhairab in Brahmanbaria, Bangladesh-2.jpg)*
+*ছবি: Subrata Roy, CC BY-SA 3.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kal_Bhairab_in_Brahmanbaria,_Bangladesh-2.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -117,7 +117,7 @@ draft: false
 **ব্যবহারিক টিপস ও সতর্কতা:** বাড়িটি সকাল ১০টা থেকে সন্ধ্যা পর্যন্ত খোলা থাকে বলে জানা যায়। ভবনটি পুরোনো ও জরাজীর্ণ — ভেতরে ঢুকে সাবধানে চলুন, ভাঙা সিঁড়ি ও ছাদ এড়িয়ে চলুন। নাসিরনগর শহর থেকে বেশ দূরে — সিএনজি/অটো রিজার্ভ করে যান, ফেরার গাড়ির ব্যবস্থা আগে থেকেই করে রাখুন।
 
 ![হরিপুর বড়বাড়ির সামনের দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/হরিপুর বড়বাড়ি 02.jpg)
-*ছবি: Mohammad Hedayet Sarker (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:হরিপুর বড়বাড়ি 02.jpg)*
+*ছবি: Mohammad Hedayet Sarker (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%AC%E0%A6%A1%E0%A6%BC%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_02.jpg)*
 
 ### ৪. আরিফাইল মসজিদ (সরাইল)
 
@@ -132,7 +132,7 @@ draft: false
 **ব্যবহারিক টিপস ও সতর্কতা:** প্রবেশ ফি নেই। নামাজের সময় ছবি তোলা ও ঘোরাঘুরি থেকে বিরত থাকুন; মসজিদে শালীন পোশাক পরুন। সরাইল থানা সদর থেকে প্রায় আধা কিমি দক্ষিণ-পশ্চিমে — স্থানীয়দের কাছে পথ জেনে নিন।
 
 ![আরিফাইল মসজিদ, সরাইল](https://commons.wikimedia.org/wiki/Special:FilePath/আড়িফাইল মসজিদ 03.jpg)
-*ছবি: Mohammad Hedayet Sarker, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:আড়িফাইল মসজিদ 03.jpg)*
+*ছবি: Mohammad Hedayet Sarker, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%86%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AB%E0%A6%BE%E0%A6%87%E0%A6%B2_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6_03.jpg)*
 
 ### ৫. গঙ্গাসাগর দীঘি (আখাউড়া)
 

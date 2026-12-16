@@ -5,7 +5,7 @@ district: "বান্দরবান"
 date: 2026-12-15
 description: "বগালেক বান্দরবান: রুমা হয়ে যাওয়ার উপায়, নিবন্ধিত গাইড ও অনুমতির নিয়ম, খরচ, সেরা সময় ও প্রশাসনের সতর্কতা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Boga%20Lake%20at%20Bandarban%2C%20Bangladesh.JPG?width=900"
-cover_credit: "বগালেক, বান্দরবান — ছবি: মাসুম ইবনে মুসা, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "বগালেক, বান্দরবান — ছবি: মাসুম ইবনে মুসা, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boga_Lake_at_Bandarban,_Bangladesh.JPG)"
 popular: true
 draft: false
 ---

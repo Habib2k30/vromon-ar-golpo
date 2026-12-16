@@ -5,7 +5,7 @@ district: "বরিশাল"
 date: 2026-12-16
 description: "কীর্তনখোলা নদী বরিশাল: লঞ্চঘাট ও নদীবন্দর, বরিশাল বিশ্ববিদ্যালয় এলাকা, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kirtonkhola_River_Barisal_9.jpg?width=900"
-cover_credit: "কীর্তনখোলা নদী, বরিশাল — ছবি: শাহাদাত সায়েম, Wikimedia Commons (CC BY-SA)"
+cover_credit: "কীর্তনখোলা নদী, বরিশাল — ছবি: শাহাদাত সায়েম, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kirtonkhola_River_Barisal_9.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** শহরের ভেতর থেকে ঘুরে আসা জনপ্রতি প্রায় ৳৪০০–১,০০০ (বিস্তারিত নিচে)
 
 ![কীর্তনখোলা নদী, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Kirtonkhola_River_Barisal_9.jpg?width=900)
-*ছবি: শাহাদাত সায়েম, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kirtonkhola_River_Barisal_9.jpg)*
+*ছবি: শাহাদাত সায়েম, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kirtonkhola_River_Barisal_9.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -83,7 +83,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি শিক্ষাপ্রতিষ্ঠান — গেটে অনুমতি ও নিয়ম জেনে ঢুকুন, ক্লাস চলাকালে শব্দ করবেন না, ছবি তোলার ক্ষেত্রে শিক্ষার্থীদের গোপনীয়তাকে সম্মান করুন।
 
 ![বরিশাল বিশ্ববিদ্যালয় ক্যাম্পাস](https://commons.wikimedia.org/wiki/Special:FilePath/Barishal_University_Campus_Front.jpg?width=900)
-*ছবি: Rihan Raihan, Wikimedia Commons (CC BY) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Barishal_University_Campus_Front.jpg)*
+*ছবি: Rihan Raihan, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Barishal_University_Campus_Front.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

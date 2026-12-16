@@ -5,7 +5,7 @@ district: "কুমিল্লা"
 date: 2026-12-01
 description: "কুমিল্লা ঘুরে দেখা: শালবন বিহার, ময়নামতি জাদুঘর, ওয়ার সিমেট্রি, ধর্মসাগর, যাতায়াত, খরচ ও হোটেল।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Maynamaiti_museum.jpg"
-cover_credit: "ময়নামতি জাদুঘর, কোটবাড়ি — ছবি: Bhfaisal427, CC BY-SA 4.0 — Wikimedia Commons"
+cover_credit: "ময়নামতি জাদুঘর, কোটবাড়ি — ছবি: Bhfaisal427, CC BY-SA 4.0 — Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Maynamaiti_museum.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** শালবন বিহার ও ময়নামতি জাদুঘর রবিবার বন্ধ থাকে, সোমবার অর্ধদিবস — রবিবার এড়িয়ে পরিকল্পনা করুন
 
 ![শালবন বিহারের ধ্বংসাবশেষ, ময়নামতি](https://commons.wikimedia.org/wiki/Special:FilePath/Shalbon_budha_bihar2.jpg)
-*ছবি: Muntasir du, পাবলিক ডোমেইন — Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shalbon_budha_bihar2.jpg)*
+*ছবি: Muntasir du, Public domain — Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shalbon_budha_bihar2.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -78,7 +78,7 @@ draft: false
 **ব্যবহারিক টিপস:** জাদুঘরের ভেতরে ছবি তোলার নিয়ম গেটে জেনে নিন; অনেক জাদুঘরে ফ্ল্যাশ নিষেধ থাকে। শিশুদের সাথে গেলে মূর্তি ও ফলকের গল্পটা সহজ করে বুঝিয়ে দিন — ওদের কাছে এটাই সবচেয়ে মজার অংশ।
 
 ![ময়নামতি জাদুঘর, কোটবাড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Maynamaiti_museum.jpg)
-*ছবি: Bhfaisal427, CC BY-SA 4.0 — Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Maynamaiti_museum.jpg)*
+*ছবি: Bhfaisal427, CC BY-SA 4.0 — Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Maynamaiti_museum.jpg)*
 
 ### ৩. রূপবান মুড়া
 
@@ -117,7 +117,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি একটি সমাধিস্থল — জোরে কথা বলা, হাসি-ঠাট্টা বা সমাধিফলকের ওপর বসা একদম ঠিক নয়। ছবি তুলতে চাইলে শালীনতা বজায় রাখুন, অন্য দর্শনার্থীদের বিরক্ত করবেন না।
 
 ![ময়নামতি ওয়ার সিমেট্রি](https://commons.wikimedia.org/wiki/Special:FilePath/WW2_Cemetery_Moinamoti_002.jpg)
-*ছবি: জারির, CC BY-SA 3.0 — Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:WW2_Cemetery_Moinamoti_002.jpg)*
+*ছবি: জারির, CC BY 2.5 — Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:WW2_Cemetery_Moinamoti_002.jpg)*
 
 ### ৬. ধর্মসাগর
 
@@ -132,7 +132,7 @@ draft: false
 **ব্যবহারিক টিপস:** সন্ধ্যার পর দিঘির পাড়ে ভিড় বাড়ে; মূল্যবান জিনিসপত্র সাবধানে রাখুন। দিঘিতে মাছ ধরা বা গোসল করা যায় না — নিয়ম মেনে চলুন।
 
 ![ধর্মসাগর দিঘি, কুমিল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/Dharmasagar_(2).jpg)
-*ছবি: Ferdous, নিজের কাজ — Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dharmasagar_(2).jpg)*
+*ছবি: Ferdous, নিজের কাজ — Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dharmasagar_(2).jpg)*
 
 ### ৭. বার্ড (কোটবাড়ি)
 

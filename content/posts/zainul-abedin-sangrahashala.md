@@ -5,7 +5,7 @@ district: "ময়মনসিংহ"
 date: 2026-12-16
 description: "শিল্পাচার্য জয়নুল আবেদিন সংগ্রহশালা ময়মনসিংহ: দুর্ভিক্ষের স্কেচসহ চিত্রকর্ম, কিভাবে যাবেন, টিকিট, বন্ধের দিন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jainul_Abedin_Museum.jpg?width=900"
-cover_credit: "শিল্পাচার্য জয়নুল আবেদিন সংগ্রহশালা, ময়মনসিংহ — ছবি: Hermitage17, Wikimedia Commons (পাবলিক ডোমেইন)"
+cover_credit: "শিল্পাচার্য জয়নুল আবেদিন সংগ্রহশালা, ময়মনসিংহ — ছবি: Hermitage17, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jainul_Abedin_Museum.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳১,০২০–২,০২০ (বিস্তারিত নিচে)
 
 ![শিল্পাচার্য জয়নুল আবেদিন সংগ্রহশালা, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Jainul_Abedin_Museum.jpg?width=900)
-*ছবি: Hermitage17, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jainul_Abedin_Museum.jpg)*
+*ছবি: Hermitage17, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jainul_Abedin_Museum.jpg)*
 
 ## ময়মনসিংহ শহর থেকে যাওয়ার উপায়
 

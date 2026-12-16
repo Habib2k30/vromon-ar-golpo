@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে শ্রীলঙ্কা ভ্রমণ: অনলাইন ETA ভিসা, ঢাকা থেকে যাতায়াত, সিগিরিয়া, ক্যান্ডি, নুওয়ারা এলিয়া, এলা, গল, মিরিসা ও ইয়ালা — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya.jpg?width=900"
-cover_credit: "শ্রীলঙ্কার সিগিরিয়া শিলা দুর্গ — ছবি: Bernard Gagnon, Wikimedia Commons (CC BY-SA 3.0)"
+cover_credit: "শ্রীলঙ্কার সিগিরিয়া শিলা দুর্গ — ছবি: Bernard Gagnon, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sigiriya.jpg)"
 popular: true
 draft: false
 ---

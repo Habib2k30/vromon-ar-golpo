@@ -5,7 +5,7 @@ district: "সিরাজগঞ্জ"
 date: 2026-12-16
 description: "শাহজাদপুর রবীন্দ্র কাছারি বাড়ি সিরাজগঞ্জ: ঠাকুর পরিবারের জমিদারি, রবীন্দ্রনাথের সাহিত্যচর্চা, জাদুঘর, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rabindra%20Kachari%20Bari%20%28Shahzadpur%29%2002.jpg?width=900"
-cover_credit: "শাহজাদপুর রবীন্দ্র কাছারি বাড়ি — ছবি: Khalidrahman, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "শাহজাদপুর রবীন্দ্র কাছারি বাড়ি — ছবি: Khalidrahman, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rabindra_Kachari_Bari_(Shahzadpur)_02.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** সিরাজগঞ্জ শহর থেকে দিনে ঘুরে এলে জনপ্রতি প্রায় ৳৫২০–১,০৩০ (বিস্তারিত নিচে)
 
 ![শাহজাদপুর রবীন্দ্র কাছারি বাড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Rabindra%20Kachari%20Bari%20%28Shahzadpur%29%2002.jpg?width=900)
-*ছবি: Khalidrahman, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rabindra%20Kachari%20Bari%20%28Shahzadpur%29%2002.jpg)*
+*ছবি: Khalidrahman, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rabindra_Kachari_Bari_(Shahzadpur)_02.jpg)*
 
 ## সিরাজগঞ্জ থেকে যাওয়ার উপায়
 

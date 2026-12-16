@@ -1,11 +1,11 @@
 ---
-title: "খাগড়াছড়ি ভ্রমণ গাইড: আলুটিলা, রিসাং, যাতায়াত ও খরচসহ পূর্ণাঙ্গ গাইড"
+title: "খাগড়াছড়ি ভ্রমণ গাইড: আলুটিলা, রিসাং — যাতায়াত ও খরচ"
 category: "জেলা গাইড"
 district: "খাগড়াছড়ি"
 date: 2026-12-16
 description: "খাগড়াছড়ি ভ্রমণ গাইড: আলুটিলা গুহা, রিসাং ঝর্ণা, ঝুলন্ত ব্রিজ, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cave painting.jpg"
-cover_credit: "ছবি: Swarup Biswas, CC BY-SA 4.0 (Wikimedia Commons)"
+cover_credit: "ছবি: Swarup Biswas, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cave_painting.jpg)"
 popular: true
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **মনে রাখবেন:** সাজেক রাঙামাটি জেলায় — খাগড়াছড়ি দিয়ে সাজেকের রাস্তা গেলেও ২২ অক্টোবর ২০২৬ থেকে সাজেক পর্যটকদের জন্য বন্ধ আছে; তৈদুছড়া যেতে প্রশাসনের অনুমতি ও স্থানীয় গাইড লাগে
 
 ![আলুটিলা গুহার প্রবেশমুখ](https://commons.wikimedia.org/wiki/Special:FilePath/Cave painting.jpg)
-*ছবি: Swarup Biswas, CC BY-SA 4.0 (Wikimedia Commons)*
+*ছবি: Swarup Biswas, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cave_painting.jpg)*
 
 ## কখন যাবেন
 
@@ -109,7 +109,7 @@ draft: false
 **ব্যবহারিক টিপস ও সতর্কতা:** ধাপগুলো খাড়া ও পিছল — ভালো গ্রিপের জুতা পরুন, ধীরে নামুন। ঝর্ণার নিচের পাথরে পা পিছলায়, সাঁতার কাটা নিরাপদ নয়। প্রবেশ ফি ৳৫০ (জেলা প্রশাসনের নির্ধারিত)। বর্ষায় হঠাৎ পানি বাড়তে পারে — আবহাওয়া খারাপ থাকলে ঝর্ণার খুব কাছে যাবেন না।
 
 ![রিসাং ঝর্ণা, খাগড়াছড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Risang Waterfall, Khagrachhari.jpg)
-*ছবি: ANKAN GHOSH DASTIDER, CC BY-SA 4.0 (Wikimedia Commons)*
+*ছবি: ANKAN GHOSH DASTIDER, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Risang_Waterfall,_Khagrachhari.jpg)*
 
 ### ৪. ঝুলন্ত ব্রিজ — হর্টিকালচার হেরিটেজ পার্ক
 
@@ -124,7 +124,7 @@ draft: false
 **ব্যবহারিক টিপস ও সতর্কতা:** প্রবেশ ফি সূত্রভেদে ৳২০–৪০ বলে ভিন্ন — যাওয়ার আগে যাচাই করে নিন। খোলার সময় একটি সূত্র অনুযায়ী সকাল ১০টা থেকে সন্ধ্যা ৬টা। সদর বাজার থেকে অটোতে জনপ্রতি ৳১০–২০ লাগে। পরিবার ও শিশুদের নিয়ে ঘোরার জন্য এটাই খাগড়াছড়ি শহরের সবচেয়ে সুবিধাজনক জায়গা।
 
 ![হার্টিকালচার হেরিটেজ পার্কের ঝুলন্ত ব্রিজ](https://commons.wikimedia.org/wiki/Special:FilePath/Hanging bridge of HDCH Park, Khagrachari.jpg)
-*ছবি: Mahjuja Islam (Wikimedia Commons)*
+*ছবি: Mahjuja Islam (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hanging_bridge_of_HDCH_Park,_Khagrachari.jpg)*
 
 ### ৫. মায়াবিনী লেক
 

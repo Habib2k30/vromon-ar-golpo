@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:34
 description: "ঠাকুরগাঁও জেলার পার্ক ও উদ্যান: ফানসিটি শিশু পার্ক, পীরগঞ্জ, বলাকা উদ্যান (ডিসি পার্ক), শহরের অবস্থা ও কাছের বিকল্প — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Main_Gate_Balia_Mosque.jpg?width=900"
-cover_credit: "বালিয়া মসজিদের প্রধান ফটক, ঠাকুরগাঁও — ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
+cover_credit: "বালিয়া মসজিদের প্রধান ফটক, ঠাকুরগাঁও — ছবি: Alif Arefur, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Main_Gate_Balia_Mosque.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৪০০–১৪০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![বালিয়া মসজিদের প্রধান ফটক, ঠাকুরগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/Main_Gate_Balia_Mosque.jpg?width=900)
-*ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Main_Gate_Balia_Mosque.jpg)*
+*ছবি: Alif Arefur, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Main_Gate_Balia_Mosque.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -49,7 +49,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ও রাইডের ফি গেটে যাচাই করুন।
 
 ![বালিয়া মসজিদের প্রধান ফটক, ঠাকুরগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/Main_Gate_Balia_Mosque.jpg?width=900)
-*ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Main_Gate_Balia_Mosque.jpg)*
+*ছবি: Alif Arefur, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Main_Gate_Balia_Mosque.jpg)*
 
 ### ২. বলাকা উদ্যান (ডিসি পার্ক)
 
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** বর্তমানে কোন রাইড চালু আছে জেনে যান।
 
 ![বালিয়াডাঙ্গী উপজেলার সমতলের চা বাগান](https://commons.wikimedia.org/wiki/Special:FilePath/Tea_garden_in_Baliadangi_Upazila,_Thakurgaon_District.jpg?width=900)
-*ছবি: ArafatAtik, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tea_garden_in_Baliadangi_Upazila,_Thakurgaon_District.jpg)*
+*ছবি: ArafatAtik, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tea_garden_in_Baliadangi_Upazila,_Thakurgaon_District.jpg)*
 
 ### ৩. শহরের অবস্থা ও কাছের বিকল্প
 
@@ -75,7 +75,7 @@ draft: false
 **ব্যবহারিক টিপস:** টাঙ্গন পাড়ে সন্ধ্যার পর নিরিবিলি জায়গায় একা যাবেন না।
 
 ![হরিপুর উপজেলায় হরিপুর রাজবাড়ির একটি ভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Haripur_Rajbari_3.JPG?width=900)
-*ছবি: Anup Sadi, Wikimedia Commons  — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Haripur_Rajbari_3.JPG)*
+*ছবি: Anup Sadi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Haripur_Rajbari_3.JPG)*
 
 ## খরচের ধারণা
 

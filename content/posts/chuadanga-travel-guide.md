@@ -5,7 +5,7 @@ district: "চুয়াডাঙ্গা"
 date: 2026-12-11
 description: "চুয়াডাঙ্গা ঘুরে দেখা: কেরু অ্যান্ড কোং, দর্শনা, আট কবর, ঘোলদাড়ি মসজিদ, যাতায়াত, হোটেল ও খরচসহ বিস্তারিত তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Darsana_Distillery_at_Carew_%26_Co.jpg"
-cover_credit: "দর্শনায় কেরু অ্যান্ড কোং-র ডিস্টিলারি, চুয়াডাঙ্গা — ছবি: Masum-al-hasan, Wikimedia Commons"
+cover_credit: "দর্শনায় কেরু অ্যান্ড কোং-র ডিস্টিলারি, চুয়াডাঙ্গা — ছবি: Masum-al-hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Darsana_Distillery_at_Carew_%26_Co.jpg)"
 popular: false
 draft: false
 ---
@@ -36,7 +36,7 @@ draft: false
 - **বিকেল ৩:০০** — ফেরার বাস/ট্রেন; রাত ৮–৯টার দিকে ঢাকা
 
 ![চুয়াডাঙ্গা রেলওয়ে স্টেশন](https://commons.wikimedia.org/wiki/Special:FilePath/Chuadanga_Railway_Station_01.jpg)
-*ছবি: Fardin Ahmed Shovon, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chuadanga_Railway_Station_01.jpg)*
+*ছবি: Fardin Ahmed Shovon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chuadanga_Railway_Station_01.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 
@@ -93,7 +93,7 @@ draft: false
 সবচেয়ে উপযুক্ত সময় **নভেম্বর–মার্চ**, আখ মাড়াইয়ের মৌসুমে; সকাল ৯টা থেকে বিকেল ৫টার মধ্যে যান (একটি সূত্রে শুক্র ও শনিবার বন্ধ বলে দেওয়া আছে — রওনা হওয়ার আগে মিলিয়ে নিন)। ঘুরতে সময় লাগবে ১–২ ঘণ্টা। প্রায়োগিক নোট: ফটক, নিরাপত্তা স্থাপনা বা কারখানার ভেতরের ছবি অনুমতি ছাড়া তুলবেন না; ভেতরে যাওয়ার ইচ্ছা থাকলে আগেই কর্তৃপক্ষের সাথে যোগাযোগ করুন।
 
 ![দর্শনায় কেরু অ্যান্ড কোং-র ডিস্টিলারি, চুয়াডাঙ্গা](https://commons.wikimedia.org/wiki/Special:FilePath/Darsana_Distillery_at_Carew_%26_Co.jpg)
-*ছবি: Masum-al-hasan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Darsana_Distillery_at_Carew_%26_Co.jpg)*
+*ছবি: Masum-al-hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Darsana_Distillery_at_Carew_%26_Co.jpg)*
 
 ### ২. দর্শনা রেলওয়ে স্টেশন ও সীমান্ত
 
@@ -134,7 +134,7 @@ draft: false
 সবচেয়ে উপযুক্ত সময় সকাল বা বিকেল। দেখতে সময় লাগবে ৪৫ মিনিট–১ ঘণ্টা। প্রায়োগিক নোট: নামাজের সময়ের বাইরে যান, শালীন পোশাক পরুন; ওরসের সময় গেলে ভিড়ের কথা মাথায় রাখুন।
 
 ![ঠাকুরপুর জামে মসজিদ, চুয়াডাঙ্গা](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%87_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)
-*ছবি: Prince Jihad, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%87_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)*
+*ছবি: Prince Jihad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%87_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)*
 
 ### ৭. চুয়াডাঙ্গা বড় মসজিদ
 
@@ -149,7 +149,7 @@ draft: false
 সবচেয়ে উপযুক্ত সময় বিকেলের দিকে, সূর্যাস্তের সময় — সেতু থেকে নদীর ওপর সূর্য ডোবা দেখতে ভালো লাগে। দেখতে সময় লাগবে ৩০–৪৫ মিনিট। প্রায়োগিক নোট: সেতুর ওপর দিয়ে যানবাহন চলে — হাঁটার সময় সাবধানে থাকুন, পাশের ফুটপাত ব্যবহার করুন।
 
 ![মাথাভাঙ্গা নদীর ওপর সেতু, চুয়াডাঙ্গা](https://commons.wikimedia.org/wiki/Special:FilePath/Mathabhanga_Bridge.jpg)
-*ছবি: Fardin Ahmed Shovon, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mathabhanga_Bridge.jpg)*
+*ছবি: Fardin Ahmed Shovon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mathabhanga_Bridge.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন
 

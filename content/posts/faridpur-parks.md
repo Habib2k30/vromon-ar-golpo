@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:59
 description: "ফরিদপুরের পার্ক: পৌর শেখ রাসেল শিশু পার্ক, ফান প্যারাডাইস পার্ক অ্যান্ড রিসোর্ট, পদ্মার চর ও কুমার নদীর পাড় — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kumar_River_(Faridpur–Gopalganj)_in_Bakhunda.jpg?width=900"
-cover_credit: "কুমার নদ, ফরিদপুর — ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC BY 4.0)"
+cover_credit: "কুমার নদ, ফরিদপুর — ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kumar_River_(Faridpur%E2%80%93Gopalganj)_in_Bakhunda.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** শহরভিত্তিক দিনে ঘুরলে জনপ্রতি প্রায় ৳৫০০–১,২০০ (আনুমানিক, যাচাই করে নিন)
 
 ![কুমার নদ, ফরিদপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Kumar_River_(Faridpur–Gopalganj)_in_Bakhunda.jpg?width=900)
-*ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kumar_River_(Faridpur–Gopalganj)_in_Bakhunda.jpg)*
+*ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kumar_River_(Faridpur%E2%80%93Gopalganj)_in_Bakhunda.jpg)*
 
 ## পার্কগুলো একে একে
 

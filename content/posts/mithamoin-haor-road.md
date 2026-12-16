@@ -5,7 +5,7 @@ district: "কিশোরগঞ্জ"
 date: 2026-12-09
 description: "ইটনা-মিঠামইন-অষ্টগ্রাম হাওর সড়ক: দুই পাশে পানি নিয়ে ২৯.৭৩ কিলোমিটার সড়ক, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nikli_Haor_Ayon_1.jpg?width=900"
-cover_credit: "কিশোরগঞ্জের হাওরের জলরাশি — ছবি: Nafis Fuad Ayon, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "নিকলী হাওর, কিশোরগঞ্জ (প্রতীকী ছবি; মিঠামইন হাওর সড়কের যাচাই করা Wikimedia Commons ছবি পাওয়া যায়নি) — ছবি: Nafis Fuad Ayon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nikli_Haor_Ayon_1.jpg)"
 popular: false
 draft: false
 ---
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,৮০০–৩,৫০০, দলগতভাবে যানবাহন ভাগ করে নিলে (বিস্তারিত নিচে)
 
 ![কিশোরগঞ্জের হাওরের জলরাশি](https://commons.wikimedia.org/wiki/Special:FilePath/Nikli_Haor_Ayon_1.jpg?width=900)
-*ছবি: Nafis Fuad Ayon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nikli_Haor_Ayon_1.jpg)*
+*নিকলী হাওর, কিশোরগঞ্জ (প্রতীকী ছবি; মিঠামইন হাওর সড়কের নিজস্ব ছবি নয়) — ছবি: Nafis Fuad Ayon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nikli_Haor_Ayon_1.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
 

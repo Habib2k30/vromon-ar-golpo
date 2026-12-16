@@ -5,7 +5,7 @@ district: "খাগড়াছড়ি"
 date: 2026-12-16
 description: "রিসাং ঝর্ণা খাগড়াছড়ি: আলুটিলার কাছে অবস্থান, সিঁড়ি বেয়ে নামা, পানি বেশি থাকার সময়, প্রবেশ ফি ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Risang%20Waterfall%2C%20Khagrachhari.jpg?width=900"
-cover_credit: "রিসাং ঝর্ণা, খাগড়াছড়ি — ছবি: ANKAN GHOSH DASTIDER, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "রিসাং ঝর্ণা, খাগড়াছড়ি — ছবি: ANKAN GHOSH DASTIDER, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Risang_Waterfall,_Khagrachhari.jpg)"
 popular: false
 draft: false
 ---

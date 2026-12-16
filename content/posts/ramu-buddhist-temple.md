@@ -5,7 +5,7 @@ district: "কক্সবাজার"
 date: 2026-12-16
 description: "রামু বৌদ্ধ বিহার কক্সবাজার: প্রাচীন বৌদ্ধ জনপদ, ব্রোঞ্জের বুদ্ধমূর্তি, শায়িত বুদ্ধ, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rangkut_Banasram_Pilgrimage_Monastery,_Ramu_(11).jpg?width=900"
-cover_credit: "রামুর বৌদ্ধ বিহার, কক্সবাজার — ছবি: Wikimedia Commons"
+cover_credit: "রামুর বৌদ্ধ বিহার, কক্সবাজার — ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rangkut_Banasram_Pilgrimage_Monastery,_Ramu_(11).jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** শহর থেকে গিয়ে জনপ্রতি প্রায় ৳৫০০–১,৩০০ (বিস্তারিত নিচে)
 
 ![রামুর বৌদ্ধ বিহার, কক্সবাজার](https://commons.wikimedia.org/wiki/Special:FilePath/Rangkut_Banasram_Pilgrimage_Monastery,_Ramu_(11).jpg?width=900)
-*ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rangkut_Banasram_Pilgrimage_Monastery,_Ramu_(11).jpg)*
+*ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rangkut_Banasram_Pilgrimage_Monastery,_Ramu_(11).jpg)*
 
 ## কক্সবাজার থেকে যাওয়ার উপায়
 

@@ -5,7 +5,7 @@ district: "মুন্সীগঞ্জ"
 date: 2026-12-06
 description: "মাওয়া ও পদ্মা সেতু মুন্সীগঞ্জ: ৬.১৫ কিমি সেতুর তথ্য, ঢাকা থেকে যাওয়ার উপায়, ইলিশ খাওয়া, আনুমানিক খরচ, সেরা সময় ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Multipurpose_Bridge.jpg?width=900"
-cover_credit: "মাওয়া প্রান্ত থেকে পদ্মা সেতু — ছবি: Jubair Bin Iqbal, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মাওয়া প্রান্ত থেকে পদ্মা সেতু — ছবি: Jubair Bin Iqbal, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_Multipurpose_Bridge.jpg)"
 popular: true
 draft: false
 ---

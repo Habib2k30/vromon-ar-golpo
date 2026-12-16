@@ -5,7 +5,7 @@ district: "ঢাকা"
 date: 2026-12-10
 description: "বাংলাদেশ জাতীয় চিড়িয়াখানা মিরপুর ঢাকা: ইতিহাস, বাঘ-সিংহসহ প্রাণী, কিভাবে যাবেন, টিকিট, বন্ধের দিন ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Zoo_in_2014.09.jpg?width=900"
-cover_credit: "মিরপুরের বাংলাদেশ জাতীয় চিড়িয়াখানা, ঢাকা — ছবি: CAPTAIN RAJU, Wikimedia Commons (CC0)"
+cover_credit: "মিরপুরের বাংলাদেশ জাতীয় চিড়িয়াখানা, ঢাকা — ছবি: CAPTAIN RAJU, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_National_Zoo_in_2014.09.jpg)"
 popular: false
 draft: false
 ---

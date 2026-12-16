@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:27
 description: "পাবনা জেলার পার্ক ও উদ্যান: স্বপ্নদ্বীপ রিসোর্টের পার্ক, ঈশ্বরদী, কাশিনাথপুরের ছাদের শিশুপার্ক ও জাদুঘর, পাবনা শহর ও কাছের বিকল্প — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hardinge%20Bridge%2C%20Pakshi.jpg?width=900"
-cover_credit: "পাকশীতে পদ্মার ওপর হার্ডিঞ্জ ব্রিজ — ছবি: Abdullahnoman1981, CC BY-SA 4.0 (Wikimedia Commons)"
+cover_credit: "পাকশীতে পদ্মার ওপর হার্ডিঞ্জ ব্রিজ — ছবি: Abdullahnoman1981, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hardinge_Bridge,_Pakshi.jpg)"
 popular: false
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **আনুমানিক খরচ:** জেলা শহর থেকে ঘুরলে জনপ্রতি প্রায় ৳৫০০–১৬০০ (যাতায়াত, প্রবেশ-রাইড ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
 ![পাকশীতে পদ্মার ওপর হার্ডিঞ্জ ব্রিজ](https://commons.wikimedia.org/wiki/Special:FilePath/Hardinge%20Bridge%2C%20Pakshi.jpg?width=900)
-*ছবি: Abdullahnoman1981, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hardinge%20Bridge%2C%20Pakshi.jpg)*
+*ছবি: Abdullahnoman1981, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hardinge_Bridge,_Pakshi.jpg)*
 
 ## কিভাবে যাবেন
 
@@ -49,7 +49,7 @@ draft: false
 **ব্যবহারিক টিপস:** প্রবেশ ও প্যাকেজের দাম আগে ফোনে যাচাই করুন; পুল ব্যবহারে আলাদা খরচ থাকতে পারে।
 
 ![পাকশীতে পদ্মার ওপর হার্ডিঞ্জ ব্রিজ](https://commons.wikimedia.org/wiki/Special:FilePath/Hardinge%20Bridge%2C%20Pakshi.jpg?width=900)
-*ছবি: Abdullahnoman1981, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hardinge%20Bridge%2C%20Pakshi.jpg)*
+*ছবি: Abdullahnoman1981, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hardinge_Bridge,_Pakshi.jpg)*
 
 ### ২. কাশিনাথপুরের ছাদের শিশুপার্ক ও জাদুঘর
 
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** এটি কারো ব্যক্তিগত উদ্যোগের জায়গা — ভদ্রভাবে ঘুরুন, সংগ্রহের জিনিসে হাত দেবেন না।
 
 ![পাবনা শহরের তারাশ ভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Tarash%20Bhaban%20Pabna.jpg?width=900)
-*ছবি: Nafiur Rahman, CC BY-SA 3.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tarash%20Bhaban%20Pabna.jpg)*
+*ছবি: Nafiur Rahman, CC BY-SA 3.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tarash_Bhaban_Pabna.jpg)*
 
 ### ৩. পাবনা শহর ও কাছের বিকল্প
 

@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:02
 description: "সুনামগঞ্জের পার্ক: সুরমা ভ্যালি ডিসি পার্ক, রিভার ভিউ, শিমুল বাগান ও টাঙ্গুয়ার হাওর — কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tanguar_Haor.jpg?width=900"
-cover_credit: "টাঙ্গুয়ার হাওর, সুনামগঞ্জ — ছবি: Rafiqul Islam Tushar, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "টাঙ্গুয়ার হাওর, সুনামগঞ্জ — ছবি: Rafiqul Islam Tushar, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tanguar_Haor.jpg)"
 popular: false
 draft: false
 ---
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** ভিড়ের সময় বসার জায়গা নাও মিলতে পারে। নদীর ধারে সাবধানে চলুন, বর্ষায় পাড় পিচ্ছিল হতে পারে।
 
 ![সুরমা নদী, সুনামগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Surma_1.jpg?width=900)
-*ছবি: P.K.Niyogi, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Surma_1.jpg)*
+*ছবি: P.K.Niyogi, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Surma_1.jpg)*
 
 ### ৩. শিমুল বাগান, তাহিরপুর
 

@@ -5,7 +5,7 @@ district: "রাজশাহী"
 date: 2026-12-16
 description: "রাজশাহী পদ্মা পাড়: টি-বাঁধ, আই-বাঁধ, পদ্মা গার্ডেন, বড় কুঠি, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River%2C_Rajshahi_(03).JPG?width=900"
-cover_credit: "রাজশাহীতে পদ্মা নদী — ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "রাজশাহীতে পদ্মা নদী — ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_River,_Rajshahi_(03).JPG)"
 popular: true
 draft: false
 ---

@@ -1,11 +1,11 @@
 ---
-title: "ঝিনাইদহের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৫টি)"
+title: "ঝিনাইদহের হোটেল ও রিসোর্টের ফোন নম্বর ও ভাড়া (৫টি)"
 category: "হোটেল ও রিসোর্ট"
 district: "ঝিনাইদহ"
 date: 2026-12-16
 description: "ঝিনাইদহ জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — কুটুম আবাসিক হোটেল, তাজ আবাসিক হোটেল, হোটেল আজিজ ইন্টারন্যাশনালসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_pond_in_Jhenaidah_district.jpg?width=900"
-cover_credit: "ঝিনাইদহ — ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "ঝিনাইদহ — ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_pond_in_Jhenaidah_district.jpg)"
 draft: false
 ---
 

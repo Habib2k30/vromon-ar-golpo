@@ -5,7 +5,7 @@ district: "মৌলভীবাজার"
 date: 2026-12-16
 description: "হামহাম জলপ্রপাত: রাজকান্দি সংরক্ষিত বনে ট্রেকিং, কলাবনপাড়া থেকে পথ, গাইড, আনুমানিক খরচ, সেরা সময় ও নিরাপত্তা টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/HamHam_falls_sylhet.jpg?width=900"
-cover_credit: "হামহাম জলপ্রপাত, রাজকান্দি বন — ছবি: Asikul Islam Himel, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "হামহাম জলপ্রপাত, রাজকান্দি বন — ছবি: Asikul Islam Himel, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:HamHam_falls_sylhet.jpg)"
 popular: false
 draft: false
 ---

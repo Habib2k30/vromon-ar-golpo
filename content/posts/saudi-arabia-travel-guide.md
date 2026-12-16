@@ -4,7 +4,7 @@ category: "বিশ্বভ্রমণ"
 date: 2026-12-16
 description: "বাংলাদেশ থেকে সৌদি আরব ভ্রমণ: ওমরাহ ভিসা ও নুসুক, ঢাকা থেকে যাতায়াত, মক্কা, মদিনা, তায়েফ, জেদ্দা, আলউলা ও রিয়াদ — ছবি, খাবার ও আনুমানিক খরচসহ পূর্ণ গাইড।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Kaaba_during_Hajj_-_edited.jpg?width=900"
-cover_credit: "মক্কার মসজিদে হারামে পবিত্র কাবা শরিফ, সৌদি আরব — ছবি: Adli Wahid, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "মক্কার মসজিদে হারামে পবিত্র কাবা শরিফ, সৌদি আরব — ছবি: Adli Wahid, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_Kaaba_during_Hajj_-_edited.jpg)"
 popular: true
 draft: false
 ---

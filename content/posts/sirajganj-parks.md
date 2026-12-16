@@ -6,7 +6,7 @@ date: 2026-12-16
 published: 2026-12-16T19:28
 description: "সিরাজগঞ্জ জেলার পার্ক ও উদ্যান: যমুনা সেতু পশ্চিম পাড় ইকোপার্ক, পৌর শিশু পার্ক ও পুরাতন জেলখানা ঘাট, চায়না বাঁধ ও হার্ডপয়েন্ট — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg?width=900"
-cover_credit: "যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা — ছবি: Ashraful Islam Shimul, Wikimedia Commons (CC BY-SA 4.0)"
+cover_credit: "যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা — ছবি: Ashraful Islam Shimul, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg)"
 popular: false
 draft: false
 ---
@@ -62,7 +62,7 @@ draft: false
 **ব্যবহারিক টিপস:** নদীর ধারে শিশুদের নজরে রাখুন; ভিড়ের দিনে জিনিসপত্র সাবধানে রাখুন।
 
 ![সিরাজগঞ্জের দিক থেকে সকালে যমুনা সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg?width=900)
-*ছবি: George achik, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg)*
+*ছবি: George achik, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jomuna_Brige_Morning_time,_In_Shirajgonj,_Bangladesh.jpg)*
 
 ### ৩. চায়না বাঁধ ও হার্ডপয়েন্ট
 
@@ -74,7 +74,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নৌকায় উঠলে লাইফ জ্যাকেট চেয়ে নিন; স্রোত থাকলে পানিতে নামবেন না।
 
-![যমুনা নদীর ওপর যমুনা বহুমুখী সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge?width=900)
+![যমুনা নদীর ওপর যমুনা বহুমুখী সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge).jpg?width=900)
 *ছবি: Mahbub Shaheed, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge).jpg)*
 
 ## খরচের ধারণা
