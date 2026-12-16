@@ -18,7 +18,7 @@ DISTRICTS = [
     ("faridpur","ফরিদপুর","ঢাকা","faridpur"),("gopalganj","গোপালগঞ্জ","ঢাকা","gopalganj"),
     ("madaripur","মাদারীপুর","ঢাকা","madaripur"),("rajbari","রাজবাড়ী","ঢাকা","rajbari"),
     ("shariatpur","শরীয়তপুর","ঢাকা","shariatpur"),
-    ("chattogram","চট্টগ্রাম","চট্টগ্রাম","chattogram"),("coxs-bazar","কক্সবাজার","চট্টগ্রাম",None),
+    ("chattogram","চট্টগ্রাম","চট্টগ্রাম","chattogram"),("coxs-bazar","কক্সবাজার","চট্টগ্রাম","coxs-bazar"),
     ("bandarban","বান্দরবান","চট্টগ্রাম","bandarban"),("rangamati","রাঙ্গামাটি","চট্টগ্রাম","rangamati"),
     ("khagrachhari","খাগড়াছড়ি","চট্টগ্রাম","khagrachhari"),("cumilla","কুমিল্লা","চট্টগ্রাম","cumilla"),
     ("chandpur","চাঁদপুর","চট্টগ্রাম","chandpur"),("brahmanbaria","ব্রাহ্মণবাড়িয়া","চট্টগ্রাম","brahmanbaria"),
@@ -678,9 +678,27 @@ def main():
         related = [(s, n) for s, n in by_div[div] if s != slug][:8]
         if draft:
             path = WS / f"{draft}-travel-guide-draft.md"
-            if not path.exists():
-                print("MISSING DRAFT", path); sys.exit(1)
-            title, desc, body = parse_draft(path)
+            if path.exists():
+                title, desc, body = parse_draft(path)
+            else:
+                # ড্রাফট না থাকলে সাইটের নিজের পোস্ট (content/posts/<slug>-travel-guide.md)
+                post = ROOT / "content" / "posts" / f"{draft}-travel-guide.md"
+                if not post.exists():
+                    print("MISSING DRAFT", path, post); sys.exit(1)
+                text = post.read_text(encoding="utf-8")
+                title = desc = ""
+                body = text.splitlines()
+                if body and body[0].strip() == "---":
+                    end = next(i for i in range(1, len(body)) if body[i].strip() == "---")
+                    for ln in body[1:end]:
+                        m = re.match(r'(title|description):\s*"?(.+?)"?\s*$', ln)
+                        if m:
+                            if m.group(1) == "title": title = m.group(2)
+                            else: desc = m.group(2)
+                    body = body[end + 1:]
+                # পোস্টের আপেক্ষিক লিংক জেলা পেজ থেকে ../posts/ হবে
+                body = [re.sub(r'\]\((?!https?://|\.\.|#|/)([a-z0-9-]+)\)', r'](../posts/\1)', ln)
+                        for ln in body]
             article, toc, cover = md_to_html(body)
             if not title: title = f"{name} ভ্রমণ গাইড"
             full += 1

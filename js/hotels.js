@@ -33,9 +33,29 @@
     Object.keys(aliases).forEach(function (bnName) {
       if (base.indexOf(bnName) !== -1) extra.push(aliases[bnName].join(" "));
     });
-    return normQ(base + " " + extra.join(" "));
+    return normQ(base + " hotel resort hostel হোটেল রিসোর্ট " + extra.join(" "));
   }
-  hotels.forEach(function (h) { h._hay = haystack(h); });
+
+  function canonLatin(t) {
+    if (!/^[a-z0-9]+$/.test(t)) return t;
+    return t.replace(/ph/g, "f").replace(/bh/g, "v").replace(/dh/g, "d")
+      .replace(/th/g, "t").replace(/kh/g, "k").replace(/gh/g, "g")
+      .replace(/sh/g, "s").replace(/ch/g, "c").replace(/jh/g, "j")
+      .replace(/j/g, "z").replace(/y/g, "i").replace(/ee/g, "i").replace(/oo/g, "u")
+      .replace(/(.)\1+/g, "$1");
+  }
+  var WORD_BN = { hotel: "হোটেল", hostel: "হোটেল", resort: "রিসোর্ট",
+                  khabar: "খাবার", bus: "বাস", train: "ট্রেন", vromon: "ভ্রমণ" };
+  function tokMatch(hay, hayCanon, tok) {
+    if (hay.indexOf(tok) !== -1) return true;
+    if (WORD_BN[tok] && hay.indexOf(WORD_BN[tok]) !== -1) return true;
+    if (/^[a-z0-9]+$/.test(tok) && tok.length >= 4) {
+      var ct = canonLatin(tok);
+      return hayCanon.some(function (w) { return w === ct || w.indexOf(ct) !== -1; });
+    }
+    return false;
+  }
+  hotels.forEach(function (h) { h._hay = haystack(h); h._hayCanon = h._hay.split(' ').filter(Boolean).map(canonLatin); });
   var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var byDivision = {};
@@ -94,7 +114,7 @@
         if (dist && h.district !== dist) return false;
         if (!inBudget(h, range)) return false;
         if (!term) return true;
-        return termTokens.every(function (tok) { return h._hay.indexOf(tok) !== -1; });
+        return termTokens.every(function (tok) { return tokMatch(h._hay, h._hayCanon, tok); });
       });
       if (sortBy) {
         matches.sort(function (a, b) {

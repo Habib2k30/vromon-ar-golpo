@@ -79,6 +79,77 @@ PLACE_ALIASES = {
     "টিকিট": ["ticket"], "ভাড়া": ["fare"],
 }
 
+
+# বাংলিশ বানানভেদ — মানুষ যেভাবে লেখে (narsindhi, coxbazar, silet...) সেভাবেও ফল আসবে
+BANGLISH_VARIANTS = {
+    "ঢাকা": ["Dacca", "Daka"], "গাজীপুর": ["Gajipur", "Gazipor"],
+    "নারায়ণগঞ্জ": ["Narayangonj", "Narayanganj"], "টাঙ্গাইল": ["Tangile"],
+    "কিশোরগঞ্জ": ["Kishorgonj", "Kishorganj"], "মানিকগঞ্জ": ["Manikgonj"],
+    "মুন্সীগঞ্জ": ["Munshigonj", "Munsiganj"],
+    "নরসিংদী": ["Narsindhi", "Narsindi", "Narsingdhi", "Norsingdi", "Norshindhi"],
+    "ফরিদপুর": ["Foridpur"], "গোপালগঞ্জ": ["Gopalgonj"],
+    "মাদারীপুর": ["Madharipur"], "রাজবাড়ী": ["Rajbary"],
+    "শরীয়তপুর": ["Shariyatpur", "Sariatpur", "Shoriyotpur"],
+    "চট্টগ্রাম": ["Chattagram", "Chottogram", "Chittagong", "CTG"],
+    "কক্সবাজার": ["Coxbazar", "Koksbazar", "Coxsbazar"],
+    "বান্দরবান": ["Bandorban"],
+    "রাঙ্গামাটি": ["Ranggamati", "Rangamati"],
+    "খাগড়াছড়ি": ["Khagrachari", "Khagrasori", "Khagrachhori"],
+    "কুমিল্লা": ["Kumilla"], "চাঁদপুর": ["Chadpur"],
+    "ব্রাহ্মণবাড়িয়া": ["Brammanbaria", "B Baria", "Bbaria"],
+    "ফেনী": ["Pheni"], "নোয়াখালী": ["Noyakhali"],
+    "লক্ষ্মীপুর": ["Lokkhipur", "Lakshmipur"],
+    "খুলনা": ["Khulana"], "যশোর": ["Joshor"], "কুষ্টিয়া": ["Kustia"],
+    "সাতক্ষীরা": ["Shatkhira"], "বাগেরহাট": ["Bagherhat"],
+    "ঝিনাইদহ": ["Jinaidah", "Jhenaida", "Jinaida"], "নড়াইল": ["Norail"],
+    "চুয়াডাঙ্গা": ["Chuyadanga"], "মেহেরপুর": ["Meharpur"],
+    "রাজশাহী": ["Rajshai"], "পাবনা": ["Pabana"], "সিরাজগঞ্জ": ["Sirajgonj"],
+    "নওগাঁ": ["Nawgaon"], "নাটোর": ["Nator"],
+    "চাঁপাইনবাবগঞ্জ": ["Chapai Nawabganj", "Nawabganj", "Chapainobabgonj"],
+    "জয়পুরহাট": ["Jaipurhat"], "বরিশাল": ["Borishal"],
+    "পটুয়াখালী": ["Potuakhali"], "ভোলা": ["Vola"], "বরগুনা": ["Borguna"],
+    "পিরোজপুর": ["Pirozpur"], "ঝালকাঠি": ["Jhalakathi"],
+    "সিলেট": ["Silet", "Shylet"],
+    "মৌলভীবাজার": ["Moulavibazar", "Molvibazar", "Moulovibazar"],
+    "হবিগঞ্জ": ["Hobiganj"], "সুনামগঞ্জ": ["Sunamgonj"],
+    "রংপুর": ["Rongpur"], "দিনাজপুর": ["Dinajpor"],
+    "কুড়িগ্রাম": ["Kuriggam"], "গাইবান্ধা": ["Gaibanda"],
+    "লালমনিরহাট": ["Lalmonirhaat"], "নীলফামারী": ["Nilfamari"],
+    "পঞ্চগড়": ["Panchagor", "Panchagar"], "ঠাকুরগাঁও": ["Thakurgan"],
+    "ময়মনসিংহ": ["Moymonsingho", "Mymensing"],
+    "জামালপুর": ["Jamalpor"], "নেত্রকোণা": ["Netrakona"],
+    "শেরপুর": ["Serpur"],
+    # পরিচিত জায়গা
+    "কুয়াকাটা": ["Kuyakata", "Kuakata"], "সাজেক": ["Shajek", "Sajek"],
+    "সেন্ট মার্টিন": ["Sentmartin", "Saintmartin"],
+    "শ্রীমঙ্গল": ["Srimongol", "Sreemongol"],
+    "সুন্দরবন": ["Shundorbon", "Sundarbon"],
+    "বিরিশিরি": ["Birishiri", "Birisiri"], "নীলগিরি": ["Nilgiri"],
+    "জাফলং": ["Jaflong", "Jafflong"], "রাতারগুল": ["Ratargul"],
+    "টাঙ্গুয়ার হাওর": ["Tanguar Haor", "Tangua"],
+    "পতেঙ্গা": ["Patenga", "Potenga"], "সীতাকুণ্ড": ["Sitakunda", "Shitakundo"],
+    "সোনারগাঁও": ["Sonargaon", "Shonargaon"], "লালবাগ": ["Lalbag"],
+    "হাতিরঝিল": ["Hatirjil"], "ইনানী": ["Inani", "Enani"],
+    # সাধারণ শব্দ (বাংলিশে খুঁজলেও আসবে)
+    "বাস": ["bus"], "খাবার": ["khabar", "food"], "হোস্টেল": ["hostel"],
+    "ভ্রমণ": ["vromon", "bhromon", "travel", "tour"],
+    "গাইড": ["guide"], "নদী": ["nodi", "river"], "পাহাড়": ["pahar", "hill"],
+    "হাওর": ["haor"], "বাজার": ["bazar", "market"], "ঘাট": ["ghat"],
+    "সেতু": ["setu", "bridge"], "লঞ্চ": ["launch", "lonch"],
+    "নৌকা": ["nouka", "boat"], "বন": ["bon", "forest"],
+    "গ্রাম": ["gram", "village"], "শহর": ["shohor", "city"],
+    "জেলা": ["jela", "zila", "district"], "বিভাগ": ["bivag", "division"],
+    "ভিসা": ["visa"], "বাজেট": ["budget"], "খরচ": ["khoroch", "cost"],
+    "থাকা": ["thaka", "stay"], "দর্শনীয়": ["dorshonio", "sightseeing"],
+    "সমুদ্র": ["somudro", "sea"], "সৈকত": ["soikot"],
+    "চা বাগান": ["cha bagan", "cha baghan"],
+}
+for _bn, _vars in BANGLISH_VARIANTS.items():
+    PLACE_ALIASES.setdefault(_bn, [])
+    for _v in _vars:
+        if _v not in PLACE_ALIASES[_bn]:
+            PLACE_ALIASES[_bn].append(_v)
+
 _BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
 def norm_text(s):
@@ -184,7 +255,7 @@ def search_box(prefix="../"):
             'placeholder="🔍 যেকোনো শব্দ লিখুন — জায়গা, হোটেল, Cox\'s Bazar, হাউসবোট…">'
             '<button type="submit">খুঁজুন</button>'
             '<div class="search-results" hidden></div></form>'
-            f'<script src="{prefix}js/search.js?v=20261216z" defer></script>')
+            f'<script src="{prefix}js/search.js?v=20261216bc" defer></script>')
 
 def hotels_by_district():
     groups = {}
@@ -1418,8 +1489,8 @@ def main():
 <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
 </div></section>
 <script src="js/hotels-data.js?v=20261216w" defer></script>
-<script src="js/aliases.js?v=20261216v" defer></script>
-<script src="js/hotels.js?v=20261216v" defer></script>"""
+<script src="js/aliases.js?v=20261216bc" defer></script>
+<script src="js/hotels.js?v=20261216bc" defer></script>"""
     (ROOT / "hotels.html").write_text(
         shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
               "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",

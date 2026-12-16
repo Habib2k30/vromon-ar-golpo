@@ -4,7 +4,7 @@
 // পেজ খোলার সময় বাড়তি ওজন নেই।
 (function () {
   "use strict";
-  var VERSION = "20261216z";
+  var VERSION = "20261216bc";
   var BN_DIGITS = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4",
                     "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
 
@@ -26,6 +26,70 @@
   }
   function bnNum(n) { return n.toLocaleString("bn-BD"); }
 
+
+  // বাংলিশ শব্দ -> বাংলা শব্দ (narsindhi hotel / sylhet cha bagan লিখলেও ফল আসবে)
+  var BANGLISH_WORDS = {
+    hotel: ["হোটেল"], hostel: ["হোস্টেল"], resort: ["রিসোর্ট"], cottage: ["কটেজ"],
+    bus: ["বাস"], train: ["ট্রেন"], launch: ["লঞ্চ"], lonch: ["লঞ্চ"],
+    nouka: ["নৌকা"], boat: ["নৌকা"], houseboat: ["হাউসবোট"],
+    khabar: ["খাবার"], food: ["খাবার"], khawa: ["খাওয়া"], restaurant: ["রেস্তোরাঁ", "খাবার"],
+    cha: ["চা"], tea: ["চা"], bagan: ["বাগান"], baghan: ["বাগান"], garden: ["বাগান"],
+    nodi: ["নদী"], river: ["নদী"], pahar: ["পাহাড়"], hill: ["পাহাড়"], mountain: ["পাহাড়"],
+    somudro: ["সমুদ্র"], sea: ["সমুদ্র"], soikot: ["সৈকত"], beach: ["সৈকত"],
+    dweep: ["দ্বীপ"], dip: ["দ্বীপ"], island: ["দ্বীপ"],
+    jhorna: ["ঝরনা", "ঝর্ণা"], jharna: ["ঝরনা", "ঝর্ণা"], waterfall: ["ঝরনা", "ঝর্ণা"],
+    mosjid: ["মসজিদ"], mosque: ["মসজিদ"], mondir: ["মন্দির"], temple: ["মন্দির"],
+    bazar: ["বাজার"], market: ["বাজার"], ghat: ["ঘাট"], setu: ["সেতু"], bridge: ["সেতু"],
+    vromon: ["ভ্রমণ"], bhromon: ["ভ্রমণ"], travel: ["ভ্রমণ"], tour: ["ভ্রমণ"],
+    guide: ["গাইড"], ticket: ["টিকিট"], vara: ["ভাড়া"], bhara: ["ভাড়া"], fare: ["ভাড়া"],
+    phone: ["নম্বর", "ফোন"], number: ["নম্বর"], namber: ["নম্বর"],
+    thaka: ["থাকা"], stay: ["থাকা"], thakbo: ["থাকা"], dekhar: ["দেখার"],
+    jayga: ["জায়গা"], jaiga: ["জায়গা"], place: ["জায়গা"],
+    station: ["স্টেশন"], haor: ["হাওর"], bon: ["বন"], forest: ["বন"],
+    gram: ["গ্রাম"], village: ["গ্রাম"], shohor: ["শহর"], city: ["শহর"],
+    jela: ["জেলা"], zila: ["জেলা"], district: ["জেলা"],
+    bivag: ["বিভাগ"], division: ["বিভাগ"], desh: ["দেশ"], bidesh: ["বিদেশ"],
+    visa: ["ভিসা"], passport: ["পাসপোর্ট"], budget: ["বাজেট"],
+    khoroch: ["খরচ"], cost: ["খরচ"], dam: ["দাম"], price: ["দাম"],
+    sokal: ["সকাল"], morning: ["সকাল"], rat: ["রাত"], night: ["রাত"],
+    dupur: ["দুপুর"], bikal: ["বিকেল"], somoy: ["সময়"], time: ["সময়"],
+    jabo: ["যাব"], jawa: ["যাওয়া"], kivabe: ["কিভাবে", "কীভাবে"],
+    dorshonio: ["দর্শনীয়"], sightseeing: ["দর্শনীয়"], famous: ["বিখ্যাত"],
+    bikhato: ["বিখ্যাত"], popular: ["জনপ্রিয়"], jonoprio: ["জনপ্রিয়"],
+    doi: ["দই"], rosmalai: ["রসমালাই"], misti: ["মিষ্টি"], ilish: ["ইলিশ"],
+    gur: ["গুড়"], aam: ["আম"], lichu: ["লিচু"], kacchi: ["কাচ্চি"],
+    biriyani: ["বিরিয়ানি"], biryani: ["বিরিয়ানি"], mejban: ["মেজবান"],
+    chuijhal: ["চুইঝাল"], satkora: ["সাতকরা"], shutki: ["শুঁটকি"], pitha: ["পিঠা"]
+  };
+  // কাছাকাছি বানান মেলানো: ph=f, bh=v, dh=d, th=t, sh=s, ch=c, j=z, দ্বিগুণ অক্ষর একটা
+  function canonLatin(t) {
+    if (!/^[a-z0-9]+$/.test(t)) return t;
+    return t.replace(/ph/g, "f").replace(/bh/g, "v").replace(/dh/g, "d")
+      .replace(/th/g, "t").replace(/kh/g, "k").replace(/gh/g, "g")
+      .replace(/sh/g, "s").replace(/ch/g, "c").replace(/jh/g, "j")
+      .replace(/j/g, "z").replace(/y/g, "i").replace(/ee/g, "i").replace(/oo/g, "u")
+      .replace(/(.)\1+/g, "$1");
+  }
+  function editDist(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 99;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+          prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[b.length];
+  }
+  function tokenAlternatives(t) {
+    var alts = [t];
+    (BANGLISH_WORDS[t] || []).forEach(function (w) { alts.push(norm(w)); });
+    return alts;
+  }
+
   var loadPromise = null, docs = null;
   function loadIndex(base) {
     if (docs) return Promise.resolve(docs);
@@ -46,7 +110,8 @@
               title: d[0], url: d[1], district: d[2], category: d[3], desc: d[4],
               aliases: d[5] || "", extra: d[6] || "", body: body,
               nTitle: norm(d[0]), nDistrict: norm(d[2]), nCategory: norm(d[3]),
-              nDesc: norm(d[4]), nAliases: norm(d[5] || "")
+              nDesc: norm(d[4]), nAliases: norm(d[5] || ""),
+              aliasCanon: norm(d[5] || "").split(" ").filter(Boolean).map(canonLatin)
             };
           });
           resolve(docs);
@@ -81,13 +146,27 @@
       var score = 0;
       for (var i = 0; i < tokens.length; i++) {
         var t = tokens[i], s = 0;
-        if (d.nTitle.indexOf(t) !== -1) s += 100;
-        if (d.nDistrict && d.nDistrict.indexOf(t) !== -1) s += 60;
-        if (d.nAliases.indexOf(t) !== -1) s += 55;
-        if (d.nCategory.indexOf(t) !== -1) s += 40;
-        if (d.nDesc.indexOf(t) !== -1) s += 30;
-        var occ = countOcc(d.body, t);
-        if (occ) s += 10 + occ * 2;
+        var alts = tokenAlternatives(t);
+        for (var a = 0; a < alts.length; a++) {
+          var at = alts[a], as = 0;
+          if (d.nTitle.indexOf(at) !== -1) as += 100;
+          if (d.nDistrict && d.nDistrict.indexOf(at) !== -1) as += 60;
+          if (d.nAliases.indexOf(at) !== -1) as += 55;
+          if (d.nCategory.indexOf(at) !== -1) as += 40;
+          if (d.nDesc.indexOf(at) !== -1) as += 30;
+          var occ = countOcc(d.body, at);
+          if (occ) as += 10 + occ * 2;
+          if (as > s) s = as;
+        }
+        if (!s && /^[a-z0-9]+$/.test(t) && t.length >= 4) {
+          // কাছাকাছি বানান: canon মিল বা ১-২ অক্ষরের ভুল হলেও আসবে
+          var ct = canonLatin(t), maxD = t.length >= 9 ? 2 : 1;
+          for (var w = 0; w < d.aliasCanon.length; w++) {
+            var aw = d.aliasCanon[w];
+            if (aw === ct || (aw.indexOf(ct) !== -1 && ct.length >= 5)) { s = 45; break; }
+            if (t.length >= 5 && editDist(ct, aw) <= maxD) { s = 40; break; }
+          }
+        }
         if (!s) return; // সব শব্দ মিলতে হবে
         score += s;
       }
@@ -108,6 +187,18 @@
           }
         }
       }
+      // জেলার নাম (বাংলিশ বানানভেদসহ) লিখলে সেই জেলার পোস্ট আগে
+      for (var bnName2 in aliases) {
+        for (var k2 = 0; k2 < aliases[bnName2].length; k2++) {
+          var engN = norm(aliases[bnName2][k2]);
+          for (var ti = 0; ti < tokens.length; ti++) {
+            if (engN === tokens[ti] || canonLatin(engN) === canonLatin(tokens[ti])) {
+              if (d.nDistrict === norm(bnName2)) score += 90;
+              else if (d.nTitle.indexOf(norm(bnName2)) !== -1) score += 40;
+            }
+          }
+        }
+      }
       // স্টেশনের নাম লিখলে ট্রেন পেজ আগে
       if (d.url === "train" && d.extra) {
         var stations = d.extra.split("|");
@@ -121,6 +212,7 @@
           }
         }
         if (q === "কমলাপুর" || q === "kamalapur") score += 220;
+        if (tokens.indexOf("train") !== -1 || tokens.indexOf("ট্রেন") !== -1) score += 150;
       }
       out.push({ doc: d, score: score });
     });
@@ -334,6 +426,6 @@
   else init();
 
   // পরীক্ষার জন্য
-  window.SiteSearch = { norm: norm, load: loadIndex, search: search, matchedPhones: matchedPhones, relatedDocs: relatedDocs,
+  window.SiteSearch = { norm: norm, canonLatin: canonLatin, load: loadIndex, search: search, matchedPhones: matchedPhones, relatedDocs: relatedDocs,
                         setDocs: function (d) { docs = d; } };
 })();
