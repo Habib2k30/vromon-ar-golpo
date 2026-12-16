@@ -40,13 +40,11 @@
   var route = ROUTES[((dhakaDayNumber() % ROUTES.length) + ROUTES.length) % ROUTES.length];
 
   document.querySelectorAll(".footer-route").forEach(function (strip) {
-    var name = strip.querySelector(".footer-route-name");
-    if (name) name.textContent = route[0] + " → " + route[3];
     strip.querySelectorAll(".route-stop-name").forEach(function (el, i) {
       if (route[i]) el.textContent = route[i];
     });
     strip.setAttribute("aria-label",
-      "আজকের রুট: " + route[0] + " থেকে " + route[3] +
+      "বাসের রুট: " + route[0] + " থেকে " + route[3] +
       ", মাঝে " + route[1] + " ও " + route[2]);
   });
 })();

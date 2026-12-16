@@ -211,7 +211,7 @@ def division_page(div, posts_by_district):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="stylesheet" href="../css/style.css?v=20261216i"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216j"><link rel="stylesheet" href="../css/district.css">
 <link rel="icon" href="../images/logo.png">
 </head><body>
 {header("../", "districts")}
@@ -264,7 +264,7 @@ def divisions_index(posts_by_district):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="stylesheet" href="../css/style.css?v=20261216i"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216j"><link rel="stylesheet" href="../css/district.css">
 <link rel="icon" href="../images/logo.png">
 </head><body>
 {header("../", "districts")}
@@ -296,8 +296,40 @@ def build_division_pages():
           f"| total {sum(counts.values())} posts, 8 pages + index")
     return counts
 
+def _refresh_hero_counts(text, div_name, total):
+    """Hero stat + meta description-এর পোস্ট সংখ্যা ডেটা থেকে হালনাগাদ করে।
+    এগুলো marker-এর বাইরে থাকে, তাই section refresh-এ আগে পুরনো সংখ্যা
+    থেকে যেত (যেমন রংপুর hero-তে ১৫, আসলে ৩৩)।"""
+    districts = DISTRICTS_BY_DIV[div_name]
+    text = re.sub(
+        r'(<p class="division-hero-stats"><span>)[^<]*(</span><span>)[^<]*(</span>)',
+        lambda m: f"{m.group(1)}{_bn(len(districts))}টি জেলা{m.group(2)}{_bn(total)}টি পোস্ট{m.group(3)}",
+        text, count=1)
+    text = re.sub(r'(ফোন নম্বরসহ )[০-৯]+(টি পোস্ট)',
+                  lambda m: f"{m.group(1)}{_bn(total)}{m.group(2)}", text)
+    return text
+
+def _refresh_index_counts(posts_by_district):
+    """divisions/index কার্ডের জেলা/পোস্ট সংখ্যা হালনাগাদ করে।"""
+    index_path = OUT / "index.html"
+    if not index_path.exists():
+        return 0
+    text = index_path.read_text(encoding="utf-8")
+    orig = text
+    for slug, name, *_rest in DIVISIONS:
+        districts = DISTRICTS_BY_DIV[name]
+        total = sum(len(posts_by_district.get(dn, [])) for _ds, dn in districts)
+        text = re.sub(
+            r'(<h3>' + re.escape(name) + r' বিভাগ</h3>.*?<p class="count">)[^<]*(</p>)',
+            lambda m, d=len(districts), t=total: f"{m.group(1)}{_bn(d)}টি জেলা · {_bn(t)}টি পোস্ট →{m.group(2)}",
+            text, count=1, flags=re.S)
+    if text != orig:
+        index_path.write_text(text, encoding="utf-8")
+        return 1
+    return 0
+
 def refresh_division_pages():
-    """কমিট করা বিভাগ HTML-এ জেলা/পোস্ট সেকশন হালনাগাদ করে (CI/build_posts থেকে)।
+    """কমিট করা বিভাগ HTML-এ জেলা/পোস্ট সেকশন + hero/meta/index পোস্ট সংখ্যা হালনাগাদ করে (CI/build_posts থেকে)।
     পেজ না থাকলে পুরো পেজ তৈরি করে।"""
     if not OUT.exists() or any(not (OUT / f"{d[0]}.html").exists() for d in DIVISIONS):
         return build_division_pages()
@@ -315,9 +347,11 @@ def refresh_division_pages():
                          lambda m: section, text, count=1, flags=re.S)
         else:
             new = text.replace("</main>", section + "\n</main>", 1)
+        new = _refresh_hero_counts(new, name, counts[name])
         if new != text:
             page_path.write_text(new, encoding="utf-8")
             updated += 1
+    updated += _refresh_index_counts(posts_by_district)
     print(f"division post sections: {sum(counts.values())} cards across 8 divisions ({updated} pages updated)")
     return counts
 

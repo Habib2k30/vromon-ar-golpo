@@ -524,8 +524,7 @@ def header(p="", current=""):
 
 def footer(p=""):
     home = p if p else "./"
-    return f'''<footer class="site-footer"><div class="container footer-route" aria-label="আজকের রুট: ঢাকা থেকে কক্সবাজার, মাঝে কুমিল্লা ও ফেনী">
-<p class="footer-route-label">🚌 আজকের রুট: <strong class="footer-route-name">ঢাকা → কক্সবাজার</strong></p>
+    return f'''<footer class="site-footer"><div class="container footer-route" aria-label="বাসের রুট: ঢাকা থেকে কক্সবাজার, মাঝে কুমিল্লা ও ফেনী">
 <div class="footer-route-track" aria-hidden="true"><div class="footer-route-line"></div>
 <span class="route-stop" style="--x:0%"><span class="route-stop-name">ঢাকা</span><span class="route-stop-sign">🚏</span></span>
 <span class="route-stop" style="--x:33.333%"><span class="route-stop-name">কুমিল্লা</span><span class="route-stop-sign">🚏</span></span>
@@ -555,7 +554,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a href="{p}calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
-<script src="{p}js/menu.js"></script><script src="{p}js/tips.js?v=20261216e" defer></script><script src="{p}js/footer-bus.js?v=20261216h" defer></script>'''
+<script src="{p}js/menu.js"></script><script src="{p}js/tips.js?v=20261216e" defer></script><script src="{p}js/footer-bus.js?v=20261216j" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -593,7 +592,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.css?v=20261216i"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216j"><link rel="stylesheet" href="../css/district.css">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -692,7 +691,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.css?v=20261216i"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216j"><link rel="stylesheet" href="../css/district.css">
 </head><body>
 {HEADER}
 <main>

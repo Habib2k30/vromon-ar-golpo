@@ -537,12 +537,12 @@ body.map-popup-open{overflow:hidden}
 }
 
 /* ===== ফুটার বাস অ্যানিমেশন =====
-   ফুটারের ওপরের orange লাইন বরাবর বাস ধীরে এক প্রান্ত থেকে অন্য
-   প্রান্তে যায়, ৪টি স্ট্যান্ডে থামে। রুট প্রতিদিন বদলায়
-   (js/footer-bus.js, Asia/Dhaka তারিখ অনুযায়ী)। */
-.footer-route{padding:2px 0 26px}
-.footer-route-label{margin:0 0 4px;text-align:center;font-weight:800;color:#141414;font-size:.98rem}
-.footer-route-name{color:#c2410c}
+   ফুটারের একদম ওপরে (আগের orange লাইনের জায়গায়) রোডের স্ট্রিপ;
+   বাস ধীরে এক প্রান্ত থেকে অন্য প্রান্তে যায়, ৪টি স্ট্যান্ডে থামে।
+   রুট প্রতিদিন বদলায় (js/footer-bus.js, Asia/Dhaka তারিখ অনুযায়ী)।
+   কোনো রুট-লেবেল লেখা নেই — শুধু স্ট্যান্ডের নাম। */
+.site-footer::before{display:none}
+.footer-route{padding:16px 0 24px}
 .footer-route-track{position:relative;height:88px;margin:0 36px}
 .footer-route-line{position:absolute;left:-14px;right:-14px;top:56px;height:28px;border-radius:6px;background:linear-gradient(180deg,#3a3a3a,#232323 55%,#171717);box-shadow:0 3px 10px rgba(20,12,4,.35),inset 0 1px 0 rgba(255,255,255,.18)}
 .footer-route-line::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:3px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#ffffff 0 22px,transparent 22px 40px);border-radius:2px;opacity:.92}
@@ -551,25 +551,24 @@ body.map-popup-open{overflow:hidden}
 .route-stop-name{font-size:.82rem;font-weight:800;color:#141414;background:rgba(255,255,255,.78);border:1px solid rgba(194,65,12,.4);border-radius:999px;padding:1px 10px;white-space:nowrap;line-height:1.5}
 .route-stop-sign{font-size:19px;line-height:1.25;margin-top:3px}
 .route-stop::after{content:"";width:2px;height:14px;background:#e85d04;border-radius:2px}
-.route-bus{position:absolute;top:28px;left:0;z-index:2;font-size:34px;line-height:1;transform:translateX(-50%) scaleX(-1);filter:drop-shadow(0 3px 3px rgba(20,12,4,.3));animation:footerBus 48s linear infinite;pointer-events:none}
-.footer-route:hover .route-bus{animation-play-state:paused}
+.route-bus{position:absolute;top:28px;left:0;z-index:2;font-size:34px;line-height:1;transform:translateX(-50%) scaleX(-1);filter:drop-shadow(0 3px 3px rgba(20,12,4,.3));animation:footerBus 40s linear infinite;animation-play-state:running;will-change:left,opacity;pointer-events:none}
+/* hover-এ থামানো হয় না — মাউস/ট্যাপ ফুটারের ওপরে থাকলেও বাস চলতেই থাকে */
 @keyframes footerBus{
   0%{left:0;opacity:0}
-  3%{left:0;opacity:1}
-  9%{left:0;opacity:1}
-  28%{left:33.333%;opacity:1}
+  2%{left:0;opacity:1}
+  6%{left:0;opacity:1}
+  30%{left:33.333%;opacity:1}
   35%{left:33.333%;opacity:1}
-  54%{left:66.666%;opacity:1}
-  61%{left:66.666%;opacity:1}
-  80%{left:100%;opacity:1}
+  59%{left:66.666%;opacity:1}
+  64%{left:66.666%;opacity:1}
   88%{left:100%;opacity:1}
-  94%{left:100%;opacity:0}
-  95%{left:0;opacity:0}
+  93%{left:100%;opacity:1}
+  96%{left:100%;opacity:0}
+  97%{left:0;opacity:0}
   100%{left:0;opacity:0}
 }
 @media(max-width:640px){
   .footer-route{padding-bottom:20px}
-  .footer-route-label{font-size:.9rem}
   .footer-route-track{margin:0 26px;height:82px}
   .route-stop{width:70px}
   .route-stop-name{font-size:.7rem;padding:0 7px}
@@ -580,5 +579,5 @@ body.map-popup-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .route-bus{animation:none;left:0;opacity:1}
 }
-/* বাসের রুট স্ট্রিপ ফুটারের একদম ওপরে (orange লাইনের কাছে) থাকবে */
-.site-footer{padding-top:20px}
+/* বাসের রোড স্ট্রিপ ফুটারের একদম ওপরে — orange লাইন নেই */
+.site-footer{padding-top:0}
