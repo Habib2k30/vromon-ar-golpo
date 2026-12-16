@@ -59,17 +59,34 @@
   function plan() { var p = lsGet("vrg-trip-plan", []); return Array.isArray(p) ? p : []; }
 
   // ---------- ট্যাব ----------
+  // অ্যাডমিন নিজের আলাদা ট্যাবে (🛠️ অ্যাডমিন) — শুধু অ্যাডমিন ইমেইলে ট্যাবটা দেখায়,
+  // আর অ্যাডমিনের সবকিছু লুকানো থাকে যতক্ষণ না ওই ট্যাবে ক্লিক করা হয়।
+  // ডিফল্ট ট্যাব সবসময় 🧳 আমার ভ্রমণ।
+  var adminUser = null;
+  function isAdminUser(u) {
+    return !!(window.VRGAuth && window.VRGAuth.isAdmin && window.VRGAuth.isAdmin(u));
+  }
+  function activeTabName() {
+    var t = document.querySelector("[data-profile-tab].active");
+    return t ? t.getAttribute("data-profile-tab") : "travel";
+  }
+  function selectTab(name) {
+    document.querySelectorAll("[data-profile-tab]").forEach(function (x) {
+      var on = x.getAttribute("data-profile-tab") === name;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll("[data-profile-panel]").forEach(function (pn) {
+      pn.hidden = pn.getAttribute("data-profile-panel") !== name;
+    });
+    if (name === "admin") activateAdmin();
+  }
   function initTabs() {
-    var tabs = document.querySelectorAll("[data-profile-tab]");
-    tabs.forEach(function (t) {
+    document.querySelectorAll("[data-profile-tab]").forEach(function (t) {
       t.addEventListener("click", function () {
-        tabs.forEach(function (x) {
-          x.classList.toggle("active", x === t);
-          x.setAttribute("aria-selected", x === t ? "true" : "false");
-        });
-        document.querySelectorAll("[data-profile-panel]").forEach(function (pn) {
-          pn.hidden = pn.getAttribute("data-profile-panel") !== t.getAttribute("data-profile-tab");
-        });
+        var name = t.getAttribute("data-profile-tab");
+        if (name === "admin" && !isAdminUser(adminUser)) return; // সাধারণ ইউজার ঢুকতে পারবে না
+        selectTab(name);
       });
     });
   }
@@ -601,13 +618,30 @@
   }
 
 
-  // ---------- অ্যাডমিন প্যানেল (শুধু অ্যাডমিন ইমেইলে লগইন থাকলে) ----------
+  // ---------- অ্যাডমিন ট্যাব (শুধু অ্যাডমিন ইমেইলে লগইন থাকলে ট্যাবটা আসে) ----------
   function initAdmin(u) {
     var panel = document.getElementById("adminPanel");
+    var tab = document.getElementById("adminTab");
     if (!panel) return;
-    var admin = !!(window.VRGAuth && window.VRGAuth.isAdmin && window.VRGAuth.isAdmin(u));
-    panel.hidden = !admin;
-    if (!admin) { panel.dataset.done=""; return; }
+    var admin = isAdminUser(u);
+    adminUser = admin ? u : null;
+    if (tab) tab.hidden = !admin;
+    if (!admin) {
+      panel.hidden = true;
+      panel.dataset.done = "";
+      if (activeTabName() === "admin") selectTab("travel");
+      return;
+    }
+    // অ্যাডমিন হলেও কনটেন্ট লুকানো থাকবে — শুধু 🛠️ অ্যাডমিন ট্যাবে ক্লিক করলেই খুলবে
+    panel.hidden = activeTabName() !== "admin";
+    if (activeTabName() === "admin") activateAdmin();
+  }
+  // অ্যাডমিন ট্যাব খুললেই প্রথমবার ডেটা লোড হয় (আগে নয়)
+  function activateAdmin() {
+    var panel = document.getElementById("adminPanel");
+    if (!panel || !adminUser) return;
+    panel.hidden = false;
+    var u = adminUser;
     if (panel.dataset.done === (u && u.uid)) return;
     panel.dataset.done = (u && u.uid) || "1";
     // ইউজার সংখ্যা + দেশ অনুযায়ী

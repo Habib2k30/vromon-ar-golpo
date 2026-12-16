@@ -948,6 +948,7 @@ def profile_page():
 <div class="profile-tabs" role="tablist" aria-label="প্রোফাইল ট্যাব">
 <button type="button" role="tab" aria-selected="true" class="active" data-profile-tab="travel">🧳 আমার ভ্রমণ</button>
 <button type="button" role="tab" aria-selected="false" data-profile-tab="contrib">⭐ অবদান প্রোফাইল</button>
+<button type="button" role="tab" aria-selected="false" data-profile-tab="admin" id="adminTab" hidden>🛠️ অ্যাডমিন</button>
 </div>
 <div data-profile-panel="travel">
 <h3 class="profile-sec-title">🕘 সম্প্রতি দেখেছেন</h3>
@@ -1010,7 +1011,7 @@ def profile_page():
 <button type="button" class="btn btn-outline" id="cardShareBtn">↗ শেয়ার করুন</button>
 </div>
 </div>
-<section class="admin-panel" id="adminPanel" hidden aria-label="অ্যাডমিন প্যানেল">
+<section class="admin-panel" id="adminPanel" data-profile-panel="admin" hidden aria-label="অ্যাডমিন প্যানেল">
 <h3 class="profile-sec-title">🛠️ অ্যাডমিন প্যানেল</h3>
 <p class="admin-note">আপনি অ্যাডমিন হিসেবে লগইন করেছেন। এখান থেকে পোস্ট করা, এডিট ও মুছা এবং ইউজারের তথ্য দেখা যাবে।</p>
 <div class="stats-row admin-stats">
@@ -1054,7 +1055,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/profile.js?v=20261216bf" defer></script>"""
+<script src="js/profile.js?v=20261216bi" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(
