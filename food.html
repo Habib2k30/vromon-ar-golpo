@@ -29,7 +29,7 @@
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216aj"><link rel="stylesheet" href="css/food.min.css?v=20261216ad">
+<link rel="stylesheet" href="css/style.min.css?v=20261216ak"><link rel="stylesheet" href="css/food.min.css?v=20261216ad">
 </head><body>
 <div class="topbar"><div class="container topbar-inner">
 <span class="topbar-text" id="topbarTip">🌿 ভ্রমণ আর গল্প — ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span>
@@ -53,6 +53,24 @@
 <p class="food-count" id="foodCount" aria-live="polite"></p>
 <p class="food-hint">👆 যেকোনো কার্ডে ক্লিক করলে বিস্তারিত তথ্য পপআপে খুলবে</p>
 </div></div></section>
+<div class="food-view-toggle" role="tablist" aria-label="খাবার দেখার ধরন">
+<button type="button" id="foodViewCards" class="active" role="tab" aria-selected="true">🃏 কার্ডে দেখুন</button>
+<button type="button" id="foodViewMap" role="tab" aria-selected="false">🗺️ ম্যাপে দেখুন</button>
+</div>
+<section class="container food-map-page" id="foodMapSection" hidden>
+<div class="food-map-wrap" data-food-map data-food-link="food">
+      <div class="food-map-tools">
+        <div class="food-map-search">
+          <input type="search" placeholder="🔍 জেলা বা খাবারের নাম লিখুন — যেমন: বগুড়া, রসমালাই, ইলিশ" aria-label="জেলা বা খাবার খুঁজুন">
+        </div>
+        <div class="food-map-results" hidden></div>
+      </div>
+      <div class="food-map-chips" role="group" aria-label="বিভাগ বাছুন"><button type="button" class="food-map-chip active" data-div="">সব বিভাগ</button><button type="button" class="food-map-chip" data-div="ঢাকা"><i style="background:#ffd9bd"></i>ঢাকা</button><button type="button" class="food-map-chip" data-div="চট্টগ্রাম"><i style="background:#ffb703"></i>চট্টগ্রাম</button><button type="button" class="food-map-chip" data-div="খুলনা"><i style="background:#ffc49b"></i>খুলনা</button><button type="button" class="food-map-chip" data-div="বরিশাল"><i style="background:#ffe8d6"></i>বরিশাল</button><button type="button" class="food-map-chip" data-div="সিলেট"><i style="background:#ffab73"></i>সিলেট</button><button type="button" class="food-map-chip" data-div="রাজশাহী"><i style="background:#f4c95d"></i>রাজশাহী</button><button type="button" class="food-map-chip" data-div="রংপুর"><i style="background:#f1e3d3"></i>রংপুর</button><button type="button" class="food-map-chip" data-div="ময়মনসিংহ"><i style="background:#e9d8c3"></i>ময়মনসিংহ</button></div>
+      <p class="food-map-count" aria-live="polite"></p>
+      <div class="food-map-box"><div class="food-map-svgbox"></div></div>
+      <p class="food-map-note">👆 যেকোনো জেলায় চাপ দিলে সেই জেলার বিখ্যাত খাবার, কেন বিখ্যাত আর কোথায় পাবেন — পপআপে খুলবে। ★ চিহ্ন মানে জিআই (ভৌগোলিক নির্দেশক) স্বীকৃত পণ্য। দাম ও মৌসুম জায়গাভেদে বদলাতে পারে — কেনার আগে যাচাই করে নিন।</p>
+    </div>
+</section>
 <section class="container food-grid" id="foodGrid">
 <article class="food-card" data-div="ঢাকা" data-search="কাচ্চি বিরিয়ানি ও বাকরখানি ঢাকা ঢাকা পুরান ঢাকার শত বছরের স্বাদ — দমে রান্না কাচ্চি আর তন্দুরে সেঁকা মচমচে বাকরখানি রাজধানীর পরিচয়।" tabindex="0" role="button" aria-haspopup="dialog" aria-label="কাচ্চি বিরিয়ানি ও বাকরখানি — বিস্তারিত দেখুন"
  data-food="কাচ্চি বিরিয়ানি ও বাকরখানি" data-emoji="🍛" data-district="ঢাকা" data-division="ঢাকা"
@@ -825,6 +843,20 @@ cards.forEach(function(c){
 document.getElementById('foodModalClose').addEventListener('click',closeModal);
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeModal();});
+})();
+</script>
+<script>
+(function(){
+var bc=document.getElementById('foodViewCards'),bm=document.getElementById('foodViewMap'),
+grid=document.getElementById('foodGrid'),sec=document.getElementById('foodMapSection'),loaded=false;
+function loadMap(){if(loaded)return;loaded=true;["js/food-data.js?v=20261216ak","js/food-map.js?v=20261216ak"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
+function show(map){grid.hidden=map;sec.hidden=!map;
+bc.classList.toggle('active',!map);bm.classList.toggle('active',map);
+bc.setAttribute('aria-selected',String(!map));bm.setAttribute('aria-selected',String(map));
+if(map)loadMap();}
+bc.addEventListener('click',function(){show(false);});
+bm.addEventListener('click',function(){show(true);});
+if(location.hash==='#map')show(true);
 })();
 </script></main>
 <footer class="site-footer"><div class="container footer-route" aria-label="বাসের রুট: ঢাকা থেকে কক্সবাজার, মাঝে কুমিল্লা ও ফেনী">

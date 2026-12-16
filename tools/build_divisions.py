@@ -211,7 +211,7 @@ def division_page(div, posts_by_district):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216aj"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216ak"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 <link rel="icon" href="../images/logo.png">
 </head><body>
 {header("../", "districts")}
@@ -264,7 +264,7 @@ def divisions_index(posts_by_district):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216aj"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216ak"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 <link rel="icon" href="../images/logo.png">
 </head><body>
 {header("../", "districts")}

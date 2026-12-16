@@ -2,7 +2,7 @@
 # বিখ্যাত খাবার পেজ (food.html) — ৬৪ জেলার পরিচিত খাবার, কোথায় পাওয়া যায়।
 # তথ্য: জিআই তালিকা (ডিপিডিটি/সংবাদ) ও একাধিক সূত্রে মিলিয়ে নেওয়া; লেখা নিজস্ব।
 # দাম বানানো হয়নি — সব কার্ডে "দাম জায়গাভেদে বদলায়" নোট।
-import html, pathlib, sys
+import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_districts import ROOT, SITE, ORG, header, footer, seo_tags, breadcrumb_ld
 
@@ -86,6 +86,106 @@ DIVISIONS = ["ঢাকা","চট্টগ্রাম","খুলনা","ব
 BN = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 def bn(n): return str(n).translate(BN)
 
+# বিভাগ অনুযায়ী কমলা শেড (js/food-map.js-এর DIV_COLORS-এর সঙ্গে মিলিয়ে)
+DIV_COLORS = {"ঢাকা":"#ffd9bd","চট্টগ্রাম":"#ffb703","খুলনা":"#ffc49b",
+              "বরিশাল":"#ffe8d6","সিলেট":"#ffab73","রাজশাহী":"#f4c95d",
+              "রংপুর":"#f1e3d3","ময়মনসিংহ":"#e9d8c3"}
+CACHE_V = "20261216ak"
+
+def _map_geometry():
+    """js/map.js থেকে জেলার সীমানা (DISTRICT_PATHS) ও কেন্দ্র (DISTRICTS lat/lng) —
+    একই ডেটা, খাবারের ম্যাপে আবার বানানো নয়। map.js বদলালে এই স্ক্রিপ্ট আবার চালান।"""
+    text = (ROOT / "js" / "map.js").read_text(encoding="utf-8")
+    paths = {}
+    for slug, path in re.findall(r'^\s+"?([a-z-]+)"?:"(M[^"]+)"', text, flags=re.M):
+        paths[slug] = path
+    centers = {}
+    for slug, lat, lng in re.findall(
+            r'\{name:"[^"]+",slug:"([^"]+)",div:"[^"]+",lat:([\d.]+),lng:([\d.]+)\}', text):
+        # map.js-এর একই প্রজেকশন (viewBox 460x652)
+        centers[slug] = (round((float(lng) - 87.95) * 0.9157 * 105.76, 1),
+                         round((26.72 - float(lat)) * 105.76, 1))
+    return paths, centers
+
+def export_food_data():
+    paths, centers = _map_geometry()
+    foods, missing = [], []
+    for district, slug, div, food, emoji, why, where, season, gi in FOODS:
+        if slug not in paths or slug not in centers:
+            missing.append(slug); continue
+        x, y = centers[slug]
+        foods.append({"district": district, "slug": slug, "div": div, "food": food,
+                      "emoji": emoji, "why": why, "where": where, "season": season,
+                      "gi": bool(gi), "x": x, "y": y, "path": paths[slug]})
+    if missing:
+        print("food-data: map geometry missing for", ", ".join(missing))
+    (ROOT / "js" / "food-data.js").write_text(
+        "// জেলাভিত্তিক বিখ্যাত খাবারের ম্যাপের ডেটা — tools/build_food.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
+        "// জেলার সীমানা: geoBoundaries BGD ADM2 (CC BY 3.0 IGO), js/map.js থেকে নেওয়া।\n"
+        "window.FOOD_MAP_DATA = " + json.dumps(
+            {"divisions": DIVISIONS, "foods": foods}, ensure_ascii=False) + ";\n",
+        encoding="utf-8")
+    print(f"food-data.js built: {len(foods)} districts with map paths")
+    return foods
+
+def food_map_shell(food_link="food"):
+    chips = ['<button type="button" class="food-map-chip active" data-div="">সব বিভাগ</button>']
+    for d in DIVISIONS:
+        chips.append(f'<button type="button" class="food-map-chip" data-div="{d}">'
+                     f'<i style="background:{DIV_COLORS[d]}"></i>{d}</button>')
+    return f'''<div class="food-map-wrap" data-food-map data-food-link="{food_link}">
+      <div class="food-map-tools">
+        <div class="food-map-search">
+          <input type="search" placeholder="🔍 জেলা বা খাবারের নাম লিখুন — যেমন: বগুড়া, রসমালাই, ইলিশ" aria-label="জেলা বা খাবার খুঁজুন">
+        </div>
+        <div class="food-map-results" hidden></div>
+      </div>
+      <div class="food-map-chips" role="group" aria-label="বিভাগ বাছুন">{''.join(chips)}</div>
+      <p class="food-map-count" aria-live="polite"></p>
+      <div class="food-map-box"><div class="food-map-svgbox"></div></div>
+      <p class="food-map-note">👆 যেকোনো জেলায় চাপ দিলে সেই জেলার বিখ্যাত খাবার, কেন বিখ্যাত আর কোথায় পাবেন — পপআপে খুলবে। ★ চিহ্ন মানে জিআই (ভৌগোলিক নির্দেশক) স্বীকৃত পণ্য। দাম ও মৌসুম জায়গাভেদে বদলাতে পারে — কেনার আগে যাচাই করে নিন।</p>
+    </div>'''
+
+def inject_home_food_map():
+    """হোমপেজে খাবারের ম্যাপ সেকশন (মার্কারসহ, বারবার চালালেও ডুপ্লিকেট হয় না)।
+    ডেটা+লজিক lazy-load হয় সেকশনের কাছাকাছি স্ক্রল করলেই।"""
+    idx = ROOT / "index.html"
+    if not idx.exists():
+        return
+    section = f'''<!-- ===== FOOD MAP ===== -->
+  <section class="section" id="food-map">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">৬৪ জেলার স্বাদ</p>
+          <h2>🍽️ জেলাভিত্তিক বিখ্যাত খাবার — ম্যাপে দেখুন</h2>
+        </div>
+        <a class="text-link" href="food">সব খাবারের তালিকা →</a>
+      </div>
+    {food_map_shell("food")}
+      <noscript><p class="food-map-note">ম্যাপ দেখতে JavaScript চালু করুন, অথবা <a class="text-link" href="food">৬৪ জেলার বিখ্যাত খাবারের তালিকা</a> দেখুন।</p></noscript>
+    </div>
+  </section>
+<!-- /FOOD MAP -->
+  '''
+    loader = f'''<!-- FOOD MAP LOADER --><script>
+(function(){{var done=false;function load(){{if(done)return;done=true;["js/food-data.js?v={CACHE_V}","js/food-map.js?v={CACHE_V}"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
+var sec=document.getElementById("food-map");
+if(sec){{sec.addEventListener("focusin",load);sec.addEventListener("pointerdown",load);}}
+if("IntersectionObserver" in window&&sec){{var io=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{io.disconnect();load();}}}},{{rootMargin:"700px"}});io.observe(sec);}}else{{load();}}}})();
+</script><!-- /FOOD MAP LOADER -->
+'''
+    text = idx.read_text(encoding="utf-8")
+    text = re.sub(r"<!-- ===== FOOD MAP ===== -->.*?<!-- /FOOD MAP -->\n\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- FOOD MAP LOADER -->.*?<!-- /FOOD MAP LOADER -->\n", "", text, flags=re.S)
+    anchor = "<!-- ===== POPULAR GUIDES ===== -->"
+    if anchor in text:
+        text = text.replace(anchor, section + anchor, 1)
+    text = text.replace("</body>", loader + "</body>", 1)
+    idx.write_text(text, encoding="utf-8")
+    print("homepage food map section injected")
+
+
 def main():
     gi_count = sum(1 for f in FOODS if f[8])
     chips = '<button type="button" class="food-chip active" data-div="সব">সব বিভাগ</button>' + "".join(
@@ -114,6 +214,13 @@ def main():
 <p class="food-count" id="foodCount" aria-live="polite"></p>
 <p class="food-hint">👆 যেকোনো কার্ডে ক্লিক করলে বিস্তারিত তথ্য পপআপে খুলবে</p>
 </div></div></section>
+<div class="food-view-toggle" role="tablist" aria-label="খাবার দেখার ধরন">
+<button type="button" id="foodViewCards" class="active" role="tab" aria-selected="true">🃏 কার্ডে দেখুন</button>
+<button type="button" id="foodViewMap" role="tab" aria-selected="false">🗺️ ম্যাপে দেখুন</button>
+</div>
+<section class="container food-map-page" id="foodMapSection" hidden>
+{food_map_shell("food")}
+</section>
 <section class="container food-grid" id="foodGrid">
 {chr(10).join(cards)}
 </section>
@@ -184,6 +291,20 @@ document.getElementById('foodModalClose').addEventListener('click',closeModal);
 modal.addEventListener('click',function(e){{if(e.target===modal)closeModal();}});
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hidden)closeModal();}});
 }})();
+</script>
+<script>
+(function(){{
+var bc=document.getElementById('foodViewCards'),bm=document.getElementById('foodViewMap'),
+grid=document.getElementById('foodGrid'),sec=document.getElementById('foodMapSection'),loaded=false;
+function loadMap(){{if(loaded)return;loaded=true;["js/food-data.js?v=20261216ak","js/food-map.js?v=20261216ak"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
+function show(map){{grid.hidden=map;sec.hidden=!map;
+bc.classList.toggle('active',!map);bm.classList.toggle('active',map);
+bc.setAttribute('aria-selected',String(!map));bm.setAttribute('aria-selected',String(map));
+if(map)loadMap();}}
+bc.addEventListener('click',function(){{show(false);}});
+bm.addEventListener('click',function(){{show(true);}});
+if(location.hash==='#map')show(true);
+}})();
 </script>'''
     title = "বিখ্যাত খাবার — ৬৪ জেলার কোন খাবার কোথায় পাবেন"
     desc = "বগুড়ার দই, কুমিল্লার রসমালাই, টাঙ্গাইলের চমচম, খুলনার চুইঝাল, চট্টগ্রামের মেজবানসহ বাংলাদেশের ৬৪ জেলার বিখ্যাত খাবার, কোথায় পাওয়া যায় ও কোন মৌসুমে ভালো।"
@@ -207,7 +328,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216aj"><link rel="stylesheet" href="css/food.min.css?v=20261216ad">
+<link rel="stylesheet" href="css/style.min.css?v=20261216ak"><link rel="stylesheet" href="css/food.min.css?v=20261216ad">
 </head><body>
 {header("", "food")}
 <main>{main_html}</main>
@@ -215,6 +336,8 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 </body></html>'''
     (ROOT / "food.html").write_text(page, encoding="utf-8")
     print(f"food.html built: {len(FOODS)} foods, {gi_count} GI")
+    export_food_data()
+    inject_home_food_map()
 
 if __name__ == "__main__":
     main()
