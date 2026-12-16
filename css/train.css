@@ -385,3 +385,12 @@
   .reveal{opacity:1;transform:none;transition:none}
   .route-card:hover,.train-card:hover,.station-card:hover,.tip-card:hover,.ticket-steps li:hover{transform:none}
 }
+
+/* শুরুতে শুধু সার্চ — রুট বাছলে ট্রেন আসবে */
+.train-prompt{display:flex;gap:16px;align-items:center;background:linear-gradient(145deg,#fff7ed,#fff);
+  border:1.5px dashed #f0b98a;border-radius:20px;padding:26px 24px;margin:8px 0 30px;
+  box-shadow:0 12px 28px rgba(124,45,18,.08)}
+.train-prompt span{font-size:2.2rem}
+.train-prompt p{margin:0;line-height:1.8;color:#5b4a3a;font-size:1.05rem}
+.train-prompt strong{color:#141414}
+@media(max-width:640px){.train-prompt{padding:20px 16px}.train-prompt span{font-size:1.8rem}}

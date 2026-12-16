@@ -3,6 +3,7 @@ title: "বাগেরহাটের পার্ক ও বিনোদনক
 category: "দর্শনীয় স্থান"
 district: "বাগেরহাট"
 date: 2026-12-16
+published: 2026-12-16T19:16
 description: "বাগেরহাটের পার্ক: চন্দ্রমহল ইকো পার্কের তাজমহল প্রতিরূপ, দড়াটানা নদীর পাড়ে পৌর পার্ক ও দশানীর শিশু পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandra_Mahal_Eco_Park_Taj_Mahal_replica_and_gardens_20240208_160224.jpg?width=900"
 cover_credit: "বাগেরহাটের চন্দ্রমহল ইকো পার্কের তাজমহল প্রতিরূপ, লেক ও বাগান — ছবি: TanvirSdq, Wikimedia Commons"

@@ -3,6 +3,7 @@ title: "মাদারীপুর জেলার পার্ক ও বি�
 category: "দর্শনীয় স্থান"
 district: "মাদারীপুর"
 date: 2026-12-16
+published: 2026-12-16T20:02
 description: "মাদারীপুরের পার্ক: শকুনি লেক ও ইকো পার্ক, শিশু পার্ক, পর্বত বাগান পিকনিক স্পট ও চরমুগুরিয়ার বানর — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shokuni_Lake_01.jpg?width=900"
 cover_credit: "শকুনি লেক, মাদারীপুর — ছবি: Wikimedia Commons"

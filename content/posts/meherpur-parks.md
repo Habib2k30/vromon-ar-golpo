@@ -3,6 +3,7 @@ title: "মেহেরপুরের পার্ক ও বিনোদনক
 category: "দর্শনীয় স্থান"
 district: "মেহেরপুর"
 date: 2026-12-16
+published: 2026-12-16T19:45
 description: "মেহেরপুরের পার্ক: শহরের শিশু পার্ক, মুজিবনগর অনন্যা পার্ক ও আম্রকাননের স্মৃতিসৌধ এলাকা — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mujibnagar_Memorial_march_2023.jpg?width=900"
 cover_credit: "মুজিবনগর স্মৃতিসৌধ, মেহেরপুর — ছবি: Md. Rayan Alam Rifat, Wikimedia Commons"

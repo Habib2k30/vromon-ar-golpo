@@ -1780,3 +1780,7 @@ body{top:0!important}
 @media(max-width:1180px){.brand-logo{height:50px}}
 @media(max-width:1024px){.brand-logo{height:48px}}
 @media(max-width:640px){.brand-logo{height:44px;max-width:62vw}.footer-logo img{height:52px;max-width:260px}}
+
+/* বাস খুঁজুন মেনু: সরু ডেস্কটপে ⋮-তে, মোবাইল হ্যামবার্গারে দেখাবে */
+@media(max-width:1180px){.main-nav .nav-bus{display:none}}
+@media(max-width:1024px){.main-nav .nav-bus{display:flex}}

@@ -3,6 +3,7 @@ title: "পাবনা জেলার পার্ক ও উদ্যান �
 category: "দর্শনীয় স্থান"
 district: "পাবনা"
 date: 2026-12-16
+published: 2026-12-16T19:27
 description: "পাবনা জেলার পার্ক ও উদ্যান: স্বপ্নদ্বীপ রিসোর্টের পার্ক, ঈশ্বরদী, কাশিনাথপুরের ছাদের শিশুপার্ক ও জাদুঘর, পাবনা শহর ও কাছের বিকল্প — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hardinge%20Bridge%2C%20Pakshi.jpg?width=900"
 cover_credit: "পাকশীতে পদ্মার ওপর হার্ডিঞ্জ ব্রিজ — ছবি: Abdullahnoman1981, CC BY-SA 4.0 (Wikimedia Commons)"

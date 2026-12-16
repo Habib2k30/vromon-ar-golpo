@@ -3,6 +3,7 @@ title: "কুষ্টিয়ার পার্ক ও বিনোদনক
 category: "দর্শনীয় স্থান"
 district: "কুষ্টিয়া"
 date: 2026-12-16
+published: 2026-12-16T19:22
 description: "কুষ্টিয়ার পার্ক: গড়াই নদীর পাড়ে রেনউইক পার্ক অ্যান্ড রিসোর্ট, কামরুল ইসলাম সিদ্দিক পৌর শিশু পার্ক ও কাছের বিনোদন — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gorai_River,_Kushtia,_Bangladesh.jpg?width=900"
 cover_credit: "কুষ্টিয়ার গড়াই নদী — ছবি: Choudhury Nowrose Abdullah, Wikimedia Commons"

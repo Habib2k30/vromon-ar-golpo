@@ -3,6 +3,7 @@ title: "সাতক্ষীরার পার্ক ও বিনোদনক
 category: "দর্শনীয় স্থান"
 district: "সাতক্ষীরা"
 date: 2026-12-16
+published: 2026-12-16T19:15
 description: "সাতক্ষীরার পার্ক: শহরের শহীদ আব্দুর রাজ্জাক পার্ক ও খড়িবিলার মোজাফফর গার্ডেন অ্যান্ড রিসোর্ট — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh,_Kholpetua_River,_boats_near_Nowabenki_Ferry_Ghat_2024.jpg?width=900"
 cover_credit: "শ্যামনগরের নওয়াবেঁকী ফেরিঘাটের কাছে খোলপেটুয়া নদীতে নৌকা, সাতক্ষীরা — ছবি: Claude Meisch, Wikimedia Commons"

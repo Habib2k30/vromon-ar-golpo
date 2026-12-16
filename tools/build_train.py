@@ -561,17 +561,18 @@ def main():
 <div><h2 class="train-h2">জনপ্রিয় রুট</h2>
 <p class="train-sec-sub">সবচেয়ে বেশি খোঁজা রুটগুলো — কার্ডে ক্লিক করলেই ওই রুটের ট্রেন আসবে।</p></div></div>
 <div class="route-cards">{popular_cards}</div>
-<p class="note train-note">⚠️ নিচের সময় ও ভাড়া বাংলাদেশ রেলওয়ের টাইম টেবিল-৫৪ (১০ মার্চ ২০২৫ থেকে কার্যকর) ও পরবর্তী অফিসিয়াল পরিবর্তন অনুযায়ী সাজানো, তবে <strong>সবই আনুমানিক</strong> — রেলওয়ে যেকোনো সময় সময়সূচী ও ভাড়া বদলাতে পারে। টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><strong>eticket.railway.gov.bd</strong></a> ওয়েবসাইট বা Rail Sheba অ্যাপে আপনার যাত্রার তারিখ দিয়ে সর্বশেষ সময়, বন্ধের দিন ও ভাড়া যাচাই করে নিন।</p>
+<div class="train-prompt" id="trainPrompt"><span aria-hidden="true">🚆</span><p><strong>কোথায় যাবেন?</strong> ওপরে কোথা থেকে–কোথায় বাছুন, জনপ্রিয় রুটে ক্লিক করুন, অথবা ট্রেনের নাম লিখুন — শুধু ওই রুটের ট্রেনই দেখাবে।</p></div>
+<p class="note train-note train-extra">⚠️ নিচের সময় ও ভাড়া বাংলাদেশ রেলওয়ের টাইম টেবিল-৫৪ (১০ মার্চ ২০২৫ থেকে কার্যকর) ও পরবর্তী অফিসিয়াল পরিবর্তন অনুযায়ী সাজানো, তবে <strong>সবই আনুমানিক</strong> — রেলওয়ে যেকোনো সময় সময়সূচী ও ভাড়া বদলাতে পারে। টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><strong>eticket.railway.gov.bd</strong></a> ওয়েবসাইট বা Rail Sheba অ্যাপে আপনার যাত্রার তারিখ দিয়ে সর্বশেষ সময়, বন্ধের দিন ও ভাড়া যাচাই করে নিন।</p>
 {chr(10).join(sections)}
 
-<section class="train-route" id="stations">
+<section class="train-route train-extra" id="stations">
 <div class="route-head"><span class="route-head-ico" aria-hidden="true">🚉</span>
 <div class="route-head-main"><h2>প্রধান স্টেশনের তথ্য</h2>
 <p class="route-note">স্টেশনের সুবিধা বদলাতে পারে — পৌঁছে তথ্য ডেস্ক/ডিসপ্লে বোর্ডে মিলিয়ে নিন।</p></div></div>
 <div class="station-cards">{station_cards}</div>
 </section>
 
-<section class="train-route" id="ticket-guide">
+<section class="train-route train-extra" id="ticket-guide">
 <div class="route-head"><span class="route-head-ico" aria-hidden="true">🎫</span>
 <div class="route-head-main"><h2>অনলাইনে ট্রেনের টিকিট কাটার নিয়ম</h2>
 <p class="route-note">অফিসিয়াল ওয়েবসাইট <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener">eticket.railway.gov.bd</a>, Rail Sheba অ্যাপ অথবা স্টেশনের কাউন্টার থেকে টিকিট কাটা যায়।</p></div></div>
@@ -604,14 +605,14 @@ def main():
 <p>অনলাইন সার্ভিস চার্জ ফেরতযোগ্য নয়। রিফান্ড মূল পেমেন্ট মাধ্যমেই সাধারণত ৮ কর্মদিবসের মধ্যে পাঠানো হয়।</p></div>
 </div></section>
 
-<section class="train-route" id="train-faq">
+<section class="train-route train-extra" id="train-faq">
 <div class="route-head"><span class="route-head-ico" aria-hidden="true">❓</span>
 <div class="route-head-main"><h2>সাধারণ প্রশ্ন</h2>
 <p class="route-note">টিকিট, রিফান্ড, শিশু ও মালপত্র নিয়ে সবচেয়ে বেশি করা প্রশ্নের উত্তর।</p></div></div>
 <div class="faq-list">{faq_html}</div>
 </section>
 
-<section class="train-route" id="train-tips">
+<section class="train-route train-extra" id="train-tips">
 <div class="route-head"><span class="route-head-ico" aria-hidden="true">💡</span>
 <div class="route-head-main"><h2>ভ্রমণের টিপস</h2>
 <p class="route-note">ঝামেলাহীন ট্রেনযাত্রার জন্য ছোট ছোট কাজের পরামর্শ।</p></div></div>
@@ -624,12 +625,12 @@ def main():
 <div class="tip-card"><span class="tip-ico" aria-hidden="true">🏨</span><p>গন্তব্যের জেলা গাইড ও হোটেলের ফোন নম্বর আমাদের <a href="districts/">জেলা গাইড</a> ও <a href="hotels">হোটেল পোস্টে</a> পাবেন।</p></div>
 </div></section>
 
-<div class="train-cta">
+<div class="train-cta train-extra">
 <h2>অফিসিয়াল সাইটে টিকিট কাটুন</h2>
 <p>সঠিক সময়, খালি আসন আর চূড়ান্ত ভাড়া দেখতে বাংলাদেশ রেলওয়ের অফিসিয়াল ই-টিকিট ওয়েবসাইটে যান।</p>
 <a class="btn btn-primary" href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener">eticket.railway.gov.bd →</a>
 </div>
-<p class="note train-note">বিঃদ্রঃ ট্রেনের সময়, সাপ্তাহিক বন্ধ ও ভাড়া বাংলাদেশ রেলওয়ে যেকোনো সময় পরিবর্তন করতে পারে। এখানে দেওয়া তথ্য শুধু প্রাথমিক ধারণা — টিকিট কাটার আগে অফিসিয়াল ই-টিকিট সাইটে যাত্রার তারিখ দিয়ে সর্বশেষ তথ্য যাচাই করে নিন।</p>
+<p class="note train-note train-extra">বিঃদ্রঃ ট্রেনের সময়, সাপ্তাহিক বন্ধ ও ভাড়া বাংলাদেশ রেলওয়ে যেকোনো সময় পরিবর্তন করতে পারে। এখানে দেওয়া তথ্য শুধু প্রাথমিক ধারণা — টিকিট কাটার আগে অফিসিয়াল ই-টিকিট সাইটে যাত্রার তারিখ দিয়ে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 </div></section>'''
 
     page = f'''<!DOCTYPE html>
@@ -643,12 +644,12 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bs"><link rel="stylesheet" href="css/district.min.css?v=20261216bm"><link rel="stylesheet" href="css/train.min.css?v=20261216bt">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bu"><link rel="stylesheet" href="css/district.min.css?v=20261216bm"><link rel="stylesheet" href="css/train.min.css?v=20261216bu">
 </head><body>
 {header("", "train")}
 <main>{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script><script src="js/train.js?v=20261216bt" defer></script>
+<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/train.js?v=20261216bu" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")

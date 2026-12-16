@@ -3,6 +3,7 @@ title: "ভোলার পার্ক ও বিনোদনকেন্দ্
 category: "দর্শনীয় স্থান"
 district: "ভোলা"
 date: 2026-12-16
+published: 2026-12-16T19:53
 description: "ভোলার পার্ক: জ্যাকব টাওয়ারের পাশে চরফ্যাশন শিশু ও বিনোদন পার্ক, মেঘনার পাড়ে বেতুয়া প্রশান্তি পার্ক ও চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্য — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Char_Kukri-Mukri_Wildlife_Sanctuary.jpg?width=900"
 cover_credit: "চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্য, ভোলা — ছবি: HAHoque, Wikimedia Commons (CC BY-SA 4.0)"

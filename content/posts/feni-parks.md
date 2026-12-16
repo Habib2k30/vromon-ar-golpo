@@ -3,6 +3,7 @@ title: "ফেনীর পার্কসমূহ — গোল্ডেন �
 category: "দর্শনীয় স্থান"
 district: "ফেনী"
 date: 2026-12-16
+published: 2026-12-16T19:13
 description: "ফেনীর পার্ক: গোল্ডেন শিশু পার্ক, বিজয় সিংহ দীঘির পাড়, রাজাঝির দীঘি ও শিশু পার্ক — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=900"
 cover_credit: "বিজয় সিংহ দীঘি, ফেনী — ছবি: ওসমানগনী, Wikimedia Commons (CC BY-SA 4.0)"

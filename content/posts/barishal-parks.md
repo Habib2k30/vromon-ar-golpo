@@ -3,6 +3,7 @@ title: "বরিশালের পার্ক ও বিনোদনকেন
 category: "দর্শনীয় স্থান"
 district: "বরিশাল"
 date: 2026-12-16
+published: 2026-12-16T19:43
 description: "বরিশালের পার্ক: বাঁধ রোডের বেলস পার্ক, কীর্তনখোলার পাড়ে মুক্তিযোদ্ধা পার্ক, প্ল্যানেট পার্ক ও আমানতগঞ্জের শহীদ সুকান্ত বাবু শিশু পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Uddyan_Aerial_view.jpg?width=900"
 cover_credit: "আকাশ থেকে বরিশালের বেলস পার্ক (বঙ্গবন্ধু উদ্যান) ও আশপাশের এলাকা — ছবি: Syed Saiful Alam, Wikimedia Commons"

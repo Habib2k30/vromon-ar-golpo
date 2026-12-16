@@ -3,6 +3,7 @@ title: "লক্ষ্মীপুরের পার্কসমূহ — প
 category: "দর্শনীয় স্থান"
 district: "লক্ষ্মীপুর"
 date: 2026-12-16
+published: 2026-12-16T19:14
 description: "লক্ষ্মীপুরের পার্ক: পৌর শিশু পার্ক, স্টার পার্ক, আলেকজান্ডার মেঘনা বীচ — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Meghna%20Beach%2036.jpg?width=900"
 cover_credit: "আলেকজান্ডার মেঘনা বীচ, রামগতি, লক্ষ্মীপুর (জেলার প্রধান খোলা বিনোদন এলাকা) — ছবি: Redmin, Wikimedia Commons (CC BY 4.0)"

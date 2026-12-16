@@ -3,6 +3,7 @@ title: "পটুয়াখালীর পার্ক ও বিনোদন
 category: "দর্শনীয় স্থান"
 district: "পটুয়াখালী"
 date: 2026-12-16
+published: 2026-12-16T19:46
 description: "পটুয়াখালীর পার্ক: সার্কিট হাউস এলাকার জেলা পরিষদ শিশু পার্ক, গরুর বাঁধের পৌর পার্ক, শহীদ আলাউদ্দিন শিশু পার্কের বর্তমান অবস্থা ও কুয়াকাটা ইকোপার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Colors_of_Kuakata.jpg?width=900"
 cover_credit: "কুয়াকাটা ইকোপার্ক, পটুয়াখালী — ছবি: Rukaiya Jahan Ria, Wikimedia Commons"

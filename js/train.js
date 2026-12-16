@@ -41,6 +41,20 @@
 
   function apply(scroll) {
     var q = norm(search.value), from = norm(fromSel.value), to = norm(toSel.value);
+    var hasQuery = !!(q || from || to || activeRoute);
+    // শুরুতে শুধু সার্চ সেকশন — রুট/সার্চ বাছলেই কেবল ওই রুটের ট্রেন
+    document.querySelectorAll(".train-extra").forEach(function (el) {
+      el.style.display = hasQuery ? "" : "none";
+    });
+    var prompt = document.getElementById("trainPrompt");
+    if (prompt) prompt.style.display = hasQuery ? "none" : "";
+    if (!hasQuery) {
+      cards.forEach(function (el) { el.style.display = "none"; });
+      sections.forEach(function (sec) { sec.style.display = "none"; });
+      countEl.textContent = "রুট বাছুন বা ট্রেনের নাম লিখুন — শুধু ওই রুটের ট্রেন দেখাবে।";
+      countEl.classList.remove("none");
+      return;
+    }
     if (from && from === to) to = ""; // একই স্টেশন দুইবার দিলে একবারই ধরুন
     var seen = {}, visible = 0;
     cards.forEach(function (el) {

@@ -1,0 +1,219 @@
+// বাস খুঁজুন — রুট ফিল্টার + বাংলা/English/Banglish সার্চ
+(function () {
+  "use strict";
+  var fromSel = document.getElementById("busFrom");
+  var toSel = document.getElementById("busTo");
+  var search = document.getElementById("busSearch");
+  var count = document.getElementById("busCount");
+  var empty = document.getElementById("busEmpty");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".bus-card"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".bus-chip"));
+  if (!fromSel || !toSel || !cards.length) return;
+  var BN = "০১২৩৪৫৬৭৮৯";
+  function bnNum(n) {
+    return String(n).split("").map(function (c) {
+      return c >= "0" && c <= "9" ? BN[+c] : c;
+    }).join("");
+  }
+  var prep = cards.map(function (c) {
+    return window.TriSearch ? TriSearch.prepare(c.getAttribute("data-search") || "")
+                            : null;
+  });
+  function resolvePlace(v) {
+    if (!v) return "";
+    var opts = Array.prototype.map.call(fromSel.options, function (o) { return o.value; });
+    if (opts.indexOf(v) !== -1) return v;
+    if (window.TriSearch) {
+      var bn = TriSearch.resolveBn(v);
+      if (bn && opts.indexOf(bn) !== -1) return bn;
+      // কাছাকাছি বানান: প্রতিটি জায়গার সঙ্গে মিলিয়ে দেখা
+      for (var i = 0; i < opts.length; i++) {
+        if (opts[i] && TriSearch.matches(v, opts[i])) return opts[i];
+      }
+    }
+    return "";
+  }
+
+  // সরাসরি রুট না থাকলে কাছের বড় শহর (হাব) হয়ে যাওয়ার সাজেশন —
+  // সব জেলার জোড়ার জন্যই পথ বের করা যায় (গ্রাফে BFS)।
+  var HUB = {
+    "গাজীপুর":"ঢাকা","নারায়ণগঞ্জ":"ঢাকা","মানিকগঞ্জ":"ঢাকা","মুন্সীগঞ্জ":"ঢাকা",
+    "নরসিংদী":"ঢাকা","ফরিদপুর":"ঢাকা","গোপালগঞ্জ":"ঢাকা","মাদারীপুর":"ঢাকা",
+    "রাজবাড়ী":"ঢাকা","শরীয়তপুর":"ঢাকা","লক্ষ্মীপুর":"নোয়াখালী",
+    "ঝিনাইদহ":"কুষ্টিয়া","মাগুরা":"যশোর","নড়াইল":"যশোর","চুয়াডাঙ্গা":"কুষ্টিয়া",
+    "মেহেরপুর":"কুষ্টিয়া","নাটোর":"রাজশাহী","জয়পুরহাট":"বগুড়া",
+    "ভোলা":"বরিশাল","বরগুনা":"পটুয়াখালী","ঝালকাঠি":"বরিশাল",
+    "শেরপুর":"জামালপুর","সাজেক":"খাগড়াছড়ি"
+  };
+  var suggestBox = document.getElementById("busSuggest");
+  function routeGraph() {
+    var g = {};
+    cards.forEach(function (c) {
+      var a = c.getAttribute("data-from"), b = c.getAttribute("data-to");
+      (g[a] = g[a] || []).push(b);
+      (g[b] = g[b] || []).push(a);
+    });
+    return g;
+  }
+  function findPath(from, to) {
+    var g = routeGraph();
+    var start = HUB[from] || from, goal = HUB[to] || to;
+    if (!g[start] || !g[goal]) return null;
+    var prev = {}; prev[start] = null;
+    var queue = [start];
+    while (queue.length) {
+      var cur = queue.shift();
+      if (cur === goal) break;
+      (g[cur] || []).forEach(function (n) {
+        if (!(n in prev)) { prev[n] = cur; queue.push(n); }
+      });
+    }
+    if (!(goal in prev)) return null;
+    var path = [], node = goal;
+    while (node) { path.unshift(node); node = prev[node]; }
+    var legs = [];
+    if (HUB[from] && HUB[from] !== from)
+      legs.push({ a: from, b: HUB[from], local: true });
+    for (var i = 0; i + 1 < path.length; i++)
+      legs.push({ a: path[i], b: path[i + 1], local: false });
+    if (HUB[to] && HUB[to] !== to)
+      legs.push({ a: HUB[to], b: to, local: true });
+    return legs;
+  }
+  function showSuggestion(from, to) {
+    if (!suggestBox) return;
+    var legs = (from && to && from !== to) ? findPath(from, to) : null;
+    if (!legs || !legs.length) { suggestBox.hidden = true; suggestBox.innerHTML = ""; return; }
+    var html = "<h3>🧭 " + from + " → " + to + " যাওয়ার সাজেশন</h3>" +
+      "<p>সরাসরি বাস না থাকলে এভাবে ভেঙে যাওয়া যায়। প্রতিটি অংশের অপারেটর, " +
+      "ভাড়া ও কাউন্টার নম্বর দেখতে \u201Cরুট দেখুন\u201D চাপুন। " +
+      "স্থানীয় অংশে জেলা শহরের বাসস্ট্যান্ড থেকে লোকাল/আন্তঃজেলা বাস মিলতে পারে — " +
+      "ভাড়া ও সময় কাউন্টারে যাচাই করুন।</p><div class=\"bus-legs\">";
+    legs.forEach(function (leg, i) {
+      html += "<div class=\"bus-leg\"><strong>" + bnNum(i + 1) + ". " +
+        leg.a + " → " + leg.b + "</strong>" +
+        (leg.local
+          ? "<small>স্থানীয় বাস — বাসস্ট্যান্ডে যাচাই করুন</small>"
+          : "<button type=\"button\" data-leg-from=\"" + leg.a +
+            "\" data-leg-to=\"" + leg.b + "\">রুট দেখুন →</button>") +
+        "</div>";
+    });
+    html += "</div>";
+    suggestBox.innerHTML = html;
+    suggestBox.hidden = false;
+    suggestBox.querySelectorAll("[data-leg-from]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        fromSel.value = btn.getAttribute("data-leg-from");
+        toSel.value = btn.getAttribute("data-leg-to");
+        if (search) search.value = "";
+        apply(true);
+      });
+    });
+  }
+  function apply(scroll) {
+    var from = fromSel.value, to = toSel.value;
+    var q = search ? search.value.trim() : "";
+    var shown = 0;
+    cards.forEach(function (card, i) {
+      var cf = card.getAttribute("data-from"), ct = card.getAttribute("data-to");
+      var ok = true;
+      if (from && to) {
+        ok = (cf === from && ct === to) || (cf === to && ct === from);
+      } else if (from) {
+        ok = cf === from || ct === from;
+      } else if (to) {
+        ok = cf === to || ct === to;
+      }
+      if (ok && q) {
+        ok = window.TriSearch
+          ? TriSearch.matches(q, prep[i])
+          : (card.getAttribute("data-search") || "").indexOf(q) !== -1;
+      }
+      card.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    chips.forEach(function (chip) {
+      chip.classList.toggle("active",
+        chip.getAttribute("data-bus-from") === from &&
+        chip.getAttribute("data-bus-to") === to && !q);
+    });
+    if (count) {
+      count.textContent = (from || to || q)
+        ? bnNum(shown) + "টি রুট পাওয়া গেছে"
+        : "মোট " + bnNum(cards.length) + "টি রুট";
+    }
+    if (empty) {
+      if (!shown) {
+        var msg = "এই পথে সরাসরি বাসের রুট আমাদের তালিকায় নেই।";
+        if (from && to) {
+          msg += " " + from + " থেকে ঢাকা বা কাছের বড় শহর হয়ে " + to +
+                 " যাওয়ার রুট দেখুন — ওপরে শুধু একদিক বেছে খুঁজুন, " +
+                 "অথবা কাউন্টারে কল করে জেনে নিন।";
+        } else {
+          msg += " অন্য নাম, জেলা বা বাসের নাম দিয়ে খুঁজুন " +
+                 "(বাংলা, English বা Banglish — যেকোনোভাবে)।";
+        }
+        empty.textContent = msg;
+        empty.hidden = false;
+      } else {
+        empty.hidden = true;
+      }
+    }
+    if (!shown && fromSel.value && toSel.value && !q) {
+      var legs = findPath(fromSel.value, toSel.value);
+      if (legs && legs.length) {
+        var legKeys = {};
+        legs.forEach(function (l) {
+          if (!l.local) { legKeys[l.a + "|" + l.b] = true; legKeys[l.b + "|" + l.a] = true; }
+        });
+        cards.forEach(function (card) {
+          var k = card.getAttribute("data-from") + "|" + card.getAttribute("data-to");
+          if (legKeys[k]) { card.style.display = ""; shown++; }
+        });
+        if (shown && count) count.textContent =
+          fromSel.value + " → " + toSel.value + ": সরাসরি রুট নেই, নিচে অংশভিত্তিক " +
+          bnNum(shown) + "টি রুটের বাস দেখানো হলো";
+        if (empty) empty.hidden = true;
+      }
+      showSuggestion(fromSel.value, toSel.value);
+    }
+    else if (suggestBox) { suggestBox.hidden = true; suggestBox.innerHTML = ""; }
+    if (scroll) {
+      var grid = document.getElementById("busGrid");
+      if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  fromSel.addEventListener("change", function () { apply(false); });
+  toSel.addEventListener("change", function () { apply(false); });
+  if (search) search.addEventListener("input", function () { apply(false); });
+  var swap = document.getElementById("busSwap");
+  if (swap) swap.addEventListener("click", function () {
+    var t = fromSel.value; fromSel.value = toSel.value; toSel.value = t;
+    apply(false);
+  });
+  var reset = document.getElementById("busReset");
+  if (reset) reset.addEventListener("click", function () {
+    fromSel.value = ""; toSel.value = "";
+    if (search) search.value = "";
+    apply(false);
+  });
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      fromSel.value = chip.getAttribute("data-bus-from");
+      toSel.value = chip.getAttribute("data-bus-to");
+      if (search) search.value = "";
+      apply(true);
+    });
+  });
+  // URL প্যারামিটার: /bus?from=ঢাকা&to=কক্সবাজার (English/Banglish-ও চলবে)
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var f = resolvePlace(params.get("from") || "");
+    var t = resolvePlace(params.get("to") || "");
+    var qq = params.get("q") || params.get("station") || "";
+    if (f) fromSel.value = f;
+    if (t) toSel.value = t;
+    if (qq && search && !f && !t) search.value = qq;
+  } catch (e) { /* পুরোনো ব্রাউজার */ }
+  apply(false);
+})();

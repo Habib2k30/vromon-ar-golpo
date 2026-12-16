@@ -3,6 +3,7 @@ title: "নেত্রকোনা জেলার পার্ক ও উদ�
 category: "দর্শনীয় স্থান"
 district: "নেত্রকোনা"
 date: 2026-12-16
+published: 2026-12-16T19:40
 description: "নেত্রকোনা জেলার পার্ক ও উদ্যান: বিরিশিরি ও সোমেশ্বরী নদীর পাড়, মোহনগঞ্জ পৌর শিশু পার্ক, শহরের বাস্তবতা ও কাছের বিকল্প — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Someshwari_River,_Durgapur,_Netrokona_1.jpg?width=900"
 cover_credit: "সোমেশ্বরী নদী, দুর্গাপুর, নেত্রকোণা — ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 3.0)"

@@ -3,6 +3,7 @@ title: "কুড়িগ্রাম জেলার পার্ক ও উ�
 category: "দর্শনীয় স্থান"
 district: "কুড়িগ্রাম"
 date: 2026-12-16
+published: 2026-12-16T19:37
 description: "কুড়িগ্রাম জেলার পার্ক ও উদ্যান: জেলা পরিষদ শিশু পার্ক, ধরলা পার্ক ও ধরলা সেতুর পাড়, কুড়িগ্রাম ইকো পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chilmari_river_port,_Kurigram,_Bangladesh.jpg?width=900"
 cover_credit: "চিলমারী নদীবন্দর, ব্রহ্মপুত্র নদীর পাড়ে নৌকা ও ঘাট — ছবি: Tanvir Rahat, Wikimedia Commons (CC BY-SA 4.0)"

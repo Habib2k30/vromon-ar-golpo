@@ -3,6 +3,7 @@ title: "কক্সবাজারের পার্কসমূহ — ডু
 category: "দর্শনীয় স্থান"
 district: "কক্সবাজার"
 date: 2026-12-16
+published: 2026-12-16T19:05
 description: "কক্সবাজারের পার্ক: ডুলাহাজারা সাফারি পার্ক, হিমছড়ি ও মেধাকচ্ছপিয়া জাতীয় উদ্যান, রেডিয়েন্ট ফিশ ওয়ার্ল্ড, সি পার্ল ওয়াটার পার্ক — খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Himchari_National_Park_(2).jpg?width=900"
 cover_credit: "হিমছড়ি জাতীয় উদ্যান, কক্সবাজার — ছবি: Rocky Masum, Wikimedia Commons"

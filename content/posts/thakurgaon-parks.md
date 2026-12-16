@@ -3,6 +3,7 @@ title: "ঠাকুরগাঁও জেলার পার্ক ও উদ�
 category: "দর্শনীয় স্থান"
 district: "ঠাকুরগাঁও"
 date: 2026-12-16
+published: 2026-12-16T19:34
 description: "ঠাকুরগাঁও জেলার পার্ক ও উদ্যান: ফানসিটি শিশু পার্ক, পীরগঞ্জ, বলাকা উদ্যান (ডিসি পার্ক), শহরের অবস্থা ও কাছের বিকল্প — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Main_Gate_Balia_Mosque.jpg?width=900"
 cover_credit: "বালিয়া মসজিদের প্রধান ফটক, ঠাকুরগাঁও — ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"

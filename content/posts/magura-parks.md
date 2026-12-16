@@ -3,6 +3,7 @@ title: "মাগুরার পার্ক ও বিনোদনকেন্
 category: "দর্শনীয় স্থান"
 district: "মাগুরা"
 date: 2026-12-16
+published: 2026-12-16T19:19
 description: "মাগুরার পার্ক: পারনান্দুয়ালীর পৌর শিশু পার্ক, রংধনু শিশু পার্ক ও নবগঙ্গা নদীর পাড়ের বসার জায়গা — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nabaganga_River.jpg?width=900"
 cover_credit: "নবগঙ্গা নদী — ছবি: Yahya, Wikimedia Commons (CC BY-SA 4.0)"

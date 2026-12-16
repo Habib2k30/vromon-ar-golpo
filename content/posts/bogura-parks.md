@@ -3,6 +3,7 @@ title: "বগুড়া জেলার পার্ক ও উদ্যা�
 category: "দর্শনীয় স্থান"
 district: "বগুড়া"
 date: 2026-12-16
+published: 2026-12-16T19:24
 description: "বগুড়া জেলার পার্ক ও উদ্যান: মম ইন ইকো পার্ক অ্যান্ড রিসোর্ট, শহীদ খোকন পার্ক ও পৌর এডওয়ার্ড পার্ক, শিববাটি শিশু পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Walls_of_Mahasthangarh.jpg?width=900"
 cover_credit: "মহাস্থানগড়ের প্রাচীন প্রাচীর, বগুড়া — ছবিটি আমাদের নিজের তোলা নয় — ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC BY 4.0)"

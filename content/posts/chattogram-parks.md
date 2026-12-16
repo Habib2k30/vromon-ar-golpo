@@ -3,6 +3,7 @@ title: "চট্টগ্রামের পার্কসমূহ — ফয
 category: "দর্শনীয় স্থান"
 district: "চট্টগ্রাম"
 date: 2026-12-16
+published: 2026-12-16T19:04
 description: "চট্টগ্রামের পার্ক: ফয়'স লেক, বাটারফ্লাই পার্ক, ডিসি পার্ক, জাম্বুরি পার্ক, চিড়িয়াখানা — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Foy's_Lake_(11).JPG?width=900"
 cover_credit: "চট্টগ্রামের ফয়'স লেক — ছবি: Azim Al Jabber, Wikimedia Commons (CC BY-SA 3.0)"

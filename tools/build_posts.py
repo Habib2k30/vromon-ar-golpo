@@ -57,7 +57,7 @@ PLACE_ALIASES = {
     # পরিচিত জায়গা ও সাধারণ শব্দ
     "কুয়াকাটা": ["Kuakata"], "সেন্ট মার্টিন": ["Saint Martin", "St Martin", "St. Martin"],
     "সেন্টমার্টিন": ["Saint Martin", "St Martin"], "সাজেক": ["Sajek"],
-    "শ্রীমঙ্গল": ["Sreemangal", "Srimangal"], "সুন্দরবন": ["Sundarbans", "Sundarban"],
+    "শ্রীমঙ্গল": ["Sreemangal", "Srimangal", "Sylhet Tea Garden", "Silet Cha Bagan"], "সুন্দরবন": ["Sundarbans", "Sundarban"],
     "লালবাগ": ["Lalbagh"], "আহসান মঞ্জিল": ["Ahsan Manzil"], "হাতিরঝিল": ["Hatirjheel"],
     "সোনারগাঁও": ["Sonargaon"], "বিরিশিরি": ["Birishiri"], "নীলগিরি": ["Nilgiri"],
     "বগালেক": ["Boga Lake", "Bogalake"], "দেবতাখুম": ["Debotakhum"], "জাফলং": ["Jaflong"],
@@ -77,6 +77,20 @@ PLACE_ALIASES = {
     "আখাউড়া": ["Akhaura"], "ঈশ্বরদী": ["Ishwardi"], "বুড়িমারী": ["Burimari"],
     "স্টেশন": ["station"], "রেলওয়ে": ["railway"], "এক্সপ্রেস": ["express"],
     "টিকিট": ["ticket"], "ভাড়া": ["fare"],
+    # বাসের জায়গা, কাউন্টার ও অপারেটর
+    "টেকনাফ": ["Teknaf"], "সায়েদাবাদ": ["Sayedabad", "Saydabad"],
+    "গাবতলী": ["Gabtoli", "Gabtali"], "আরামবাগ": ["Arambagh", "Arambag"],
+    "মহাখালী": ["Mohakhali", "Mohakali"], "কল্যাণপুর": ["Kalyanpur", "Kallyanpur"],
+    "আব্দুল্লাহপুর": ["Abdullahpur", "Abdullapur"], "ফকিরাপুল": ["Fakirapool", "Fakirapul"],
+    "কাউন্টার": ["counter"], "হেল্পলাইন": ["helpline", "hotline"],
+    "গ্রিন লাইন": ["Green Line"], "হানিফ": ["Hanif"], "শ্যামলী": ["Shyamoli", "Shyamali"],
+    "সোহাগ": ["Shohagh", "Sohag"], "সেন্টমার্টিন পরিবহন": ["Saintmartin Paribahan"],
+    "দেশ ট্রাভেলস": ["Desh Travels"], "এনা": ["Ena"], "এস আলম": ["S Alam"],
+    "সৌদিয়া": ["Soudia", "Saudia"], "ইউনিক": ["Unique"], "তিশা": ["Tisha"],
+    "নাবিল": ["Nabil"], "এসআর ট্রাভেলস": ["SR Travels"],
+    "রয়েল কোচ": ["Royal Coach"], "লন্ডন এক্সপ্রেস": ["London Express"],
+    "সাকুরা": ["Sakura"], "ঈগল": ["Eagle"], "ইকোনো": ["Econo"],
+    "স্টার লাইন": ["Star Line"], "বাস খুঁজুন": ["Bus Search", "bus"],
 }
 
 
@@ -241,6 +255,18 @@ def build_search_index(posts):
                      "আন্তঃনগর ট্রেনের সময়সূচী, স্টেশন, ভাড়া ও অনলাইন টিকিট — কমলাপুর, বিমানবন্দর, চট্টগ্রাম, কক্সবাজার, সিলেট, পঞ্চগড়সহ সব রুট।",
                      norm_text(text + " " + trains + " " + " ".join(stations)),
                      "|".join(stations)])
+    # বাস পেজ — রুট, অপারেটর ও কাউন্টার নম্বর লিখে খুঁজলেও যেন আসে
+    bus_page = ROOT / "bus.html"
+    if bus_page.exists():
+        page = bus_page.read_text(encoding="utf-8", errors="ignore")
+        main_m = re.search(r"<main>(.*?)</main>", page, re.S)
+        text = html.unescape(re.sub(r"<[^>]+>", " ", main_m.group(1))) if main_m else ""
+        places = sorted({x for x in re.findall(r'<option value="([^"]+)"', page)})
+        docs.append(["বাস খুঁজুন — বাসের রুট, ভাড়া, কাউন্টার ও হেল্পলাইন নম্বর", "bus", "",
+                     "বাসের তথ্য",
+                     "ঢাকা থেকে কক্সবাজার, চট্টগ্রাম, সিলেট, খুলনা, কুয়াকাটা, বান্দরবানসহ সারা দেশের বাসের রুট, অপারেটর, আনুমানিক ভাড়া, ছাড়ার সময় ও কাউন্টার নম্বর।",
+                     norm_text(text + " " + " ".join(places)),
+                     "|".join(places)])
     for d in docs:
         extra = d[6] if len(d) > 6 else ""
         d[6:] = [doc_aliases(norm_text(d[0] + " " + d[2] + " " + d[4]) + " " + d[5]), extra]
@@ -274,7 +300,7 @@ def search_box(prefix="../"):
             'placeholder="🔍 যেকোনো শব্দ লিখুন — জায়গা, হোটেল, Cox\'s Bazar, হাউসবোট…">'
             '<button type="submit">খুঁজুন</button>'
             '<div class="search-results" hidden></div></form>'
-            f'<script src="{prefix}js/search.js?v=20261216bc" defer></script>')
+            f'<script src="{prefix}js/search.js?v=20261216bu" defer></script>')
 
 def hotels_by_district():
     groups = {}
@@ -360,7 +386,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bs"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bm">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bu"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bm">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -433,6 +459,46 @@ def train_widget(p):
 <button type="submit" class="btn btn-primary train-widget-btn">ট্রেন খুঁজুন →</button>
 </form>
 <p class="train-widget-note">সময়সূচি আনুমানিক — টিকিট কাটার আগে অফিসিয়াল ই-টিকিট সাইটে যাচাই করে নিন।</p>
+</div>"""
+
+BUS_PLACES = ["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","মানিকগঞ্জ","মুন্সীগঞ্জ",
+ "নরসিংদী","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর","চট্টগ্রাম",
+ "কক্সবাজার","বান্দরবান","রাঙ্গামাটি","খাগড়াছড়ি","কুমিল্লা","চাঁদপুর","ব্রাহ্মণবাড়িয়া",
+ "ফেনী","নোয়াখালী","লক্ষ্মীপুর","খুলনা","যশোর","কুষ্টিয়া","সাতক্ষীরা","বাগেরহাট",
+ "ঝিনাইদহ","মাগুরা","নড়াইল","চুয়াডাঙ্গা","মেহেরপুর","রাজশাহী","বগুড়া","পাবনা",
+ "সিরাজগঞ্জ","নওগাঁ","নাটোর","চাঁপাইনবাবগঞ্জ","জয়পুরহাট","বরিশাল","পটুয়াখালী",
+ "ভোলা","বরগুনা","পিরোজপুর","ঝালকাঠি","সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ",
+ "রংপুর","দিনাজপুর","কুড়িগ্রাম","গাইবান্ধা","লালমনিরহাট","নীলফামারী","পঞ্চগড়",
+ "ঠাকুরগাঁও","ময়মনসিংহ","জামালপুর","নেত্রকোণা","শেরপুর",
+ "কুয়াকাটা","শ্রীমঙ্গল","টেকনাফ","বেনাপোল","সাজেক"]
+
+def bus_widget(p):
+    """ট্রেন উইজেটের নিচে বাস বাছাই — সার্চে সরাসরি বাস পেজে
+    ওই রুটের অপারেটর, ভাড়া, কাউন্টার ও হেল্পলাইন নম্বর (?from=&to=)।"""
+    if p.get("category") == "বিশ্বভ্রমণ":
+        return ""
+    district = re.sub(r"\s*\(.*?\)\s*$", "", p.get("district", "")).strip()
+    to_place = district if district in BUS_PLACES else "কক্সবাজার"
+    if to_place == "ঢাকা":
+        to_place = "কক্সবাজার"
+    def options(selected):
+        return "".join(
+            f'<option value="{html.escape(s)}"{" selected" if s == selected else ""}>{html.escape(s)}</option>'
+            for s in BUS_PLACES)
+    return f"""
+<div class="train-widget bus-widget">
+<h2>🚌 বাসে যেতে চান?</h2>
+<p>কোথা থেকে কোথায় যাবেন বেছে নিন — ওই রুটের বাস অপারেটর, কাউন্টার এলাকা, আনুমানিক ভাড়া, ছাড়ার সময় আর কাউন্টার ও হেল্পলাইন নম্বর বাসের পেজে দেখতে পাবেন।</p>
+<form class="train-widget-form" action="../bus" method="get">
+<label class="train-widget-field"><span>কোথা থেকে</span>
+<select name="from" id="postBusFrom" aria-label="কোথা থেকে যাবেন">{options("ঢাকা")}</select></label>
+<button type="button" class="train-widget-swap" aria-label="জায়গা অদল-বদল করুন"
+ onclick="var a=document.getElementById('postBusFrom'),b=document.getElementById('postBusTo'),t=a.value;a.value=b.value;b.value=t;">⇄</button>
+<label class="train-widget-field"><span>কোথায়</span>
+<select name="to" id="postBusTo" aria-label="কোথায় যাবেন">{options(to_place)}</select></label>
+<button type="submit" class="btn btn-primary train-widget-btn">বাস খুঁজুন →</button>
+</form>
+<p class="train-widget-note">ভাড়া ও সময় আনুমানিক — টিকিট কাটার আগে কাউন্টারে কল করে বা অনলাইনে যাচাই করে নিন।</p>
 </div>"""
 
 def post_card_image(p):
@@ -616,7 +682,7 @@ def latest_strip_home(posts):
     idx = ROOT / "index.html"
     if not idx.exists(): return
     # একই তারিখের অনেক পোস্ট থাকলে ফাইলের সর্বশেষ বদলের সময় অনুযায়ী আগে
-    latest = sorted(posts, key=lambda p: (p.get("date",""),
+    latest = sorted(posts, key=lambda p: (p.get("published") or (p.get("date","") + "T00:00"),
                     (CONTENT / f"{p['slug']}.md").stat().st_mtime
                     if (CONTENT / f"{p['slug']}.md").exists() else 0), reverse=True)
     cards = []
@@ -703,7 +769,7 @@ def famous_page(posts):
 <span class="famous-banner-btns"><a class="btn btn-primary" href="popular">⭐ জনপ্রিয় গাইড</a>
 <a class="btn btn-outline" href="posts/category-sightseeing-place">সব দর্শনীয় স্থান →</a></span></div>
 </div></section>
-<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script><script src="js/famous.js?v=20261216bq" defer></script>"""
+<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/famous.js?v=20261216bu" defer></script>"""
     desc = (f"বাংলাদেশের বিখ্যাত দর্শনীয় স্থান — {bn_num(len(famous))}টি জনপ্রিয় জায়গা "
             f"{bn_num(len(districts))} জেলা জুড়ে: কক্সবাজার, সুন্দরবন, সাজেক, শ্রীমঙ্গল, "
             "জাফলং, কুয়াকাটাসহ। বিভাগ ও জেলা অনুযায়ী খুঁজুন, বিস্তারিত গাইড পড়ুন।")
@@ -771,6 +837,7 @@ def explore_page(posts):
         f'<a class="explore-tile" href="hotels"><span class="explore-ico">🏨</span><strong>হোটেল ও রিসোর্ট</strong><small>ফোন নম্বর ও ভাড়াসহ</small></a>',
         f'<a class="explore-tile" href="food"><span class="explore-ico">🍽️</span><strong>বিখ্যাত খাবার</strong><small>কোন এলাকার কোন খাবার</small></a>',
         f'<a class="explore-tile" href="train"><span class="explore-ico">🚆</span><strong>ট্রেনের তথ্য</strong><small>সময়সূচি, স্টপেজ ও ভাড়া</small></a>',
+        f'<a class="explore-tile" href="bus"><span class="explore-ico">🚌</span><strong>বাস খুঁজুন</strong><small>রুট, ভাড়া ও কাউন্টার নম্বর</small></a>',
         f'<a class="explore-tile" href="popular"><span class="explore-ico">🔥</span><strong>জনপ্রিয় গাইড</strong><small>{bn_num(popular_n)}টি পাঠক-পছন্দের গাইড</small></a>',
     ])
     main_html = f"""
@@ -804,9 +871,10 @@ def explore_page(posts):
 <span class="famous-banner-btns"><a class="btn btn-primary" href="famous">⭐ বিখ্যাত স্থান</a>
 <a class="btn btn-outline" href="food">🍽️ বিখ্যাত খাবার</a>
 <a class="btn btn-outline" href="hotels">🏨 হোটেল</a>
-<a class="btn btn-outline" href="train">🚆 ট্রেন</a></span></div>
+<a class="btn btn-outline" href="train">🚆 ট্রেন</a>
+<a class="btn btn-outline" href="bus">🚌 বাস খুঁজুন</a></span></div>
 </div></section>
-<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script><script src="js/explore.js?v=20261216bq" defer></script>"""
+<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/explore.js?v=20261216bu" defer></script>"""
     desc = (f"বাংলাদেশ ভ্রমণের সব গাইড এক পেজে — {bn_num(len(posts))}টি পোস্ট: "
             f"{bn_num(cat_counts['দর্শনীয় স্থান'])}টি দর্শনীয় স্থান, ৬৪ জেলার গাইড ও হোটেল। "
             "নাম, বিভাগ ও ক্যাটাগরি অনুযায়ী খুঁজে নতুন জায়গা আবিষ্কার করুন।")
@@ -1182,7 +1250,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script><script src="js/profile.js?v=20261216bq" defer></script><script src="js/post-editor.js?v=20261216bn" defer></script>"""
+<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script><script src="js/profile.js?v=20261216bu" defer></script><script src="js/post-editor.js?v=20261216bn" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(
@@ -1508,7 +1576,7 @@ def place_map_home(posts):
     text = re.sub(r'\["js/posts-index\.js[^]]*\]',
                   '["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an",'
                   '"js/map.js?v=20261216at","js/place-pins-data.js?v=20261216ao",'
-                  '"js/aliases.js?v=20261216bq","js/trilingual-search.js?v=20261216bq","js/place-map.js?v=20261216bq"]',
+                  '"js/aliases.js?v=20261216bu","js/trilingual-search.js?v=20261216bu","js/place-map.js?v=20261216bu"]',
                   text, count=1)
     idx.write_text(text, encoding="utf-8")
     print(f"place pins: {len(pins)} pins, " +
@@ -1518,7 +1586,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     posts = [parse_post(p) for p in sorted(CONTENT.glob("*.md"))]
     posts = [p for p in posts if p.get("draft", "false").lower() != "true"]
-    posts.sort(key=lambda p: p.get("date", ""), reverse=True)
+    posts.sort(key=lambda p: (p.get("published") or (p.get("date","") + "T00:00")), reverse=True)
 
     for p in posts:
         article, toc, cover = md_to_html(p["body"].splitlines())
@@ -1555,6 +1623,7 @@ def main():
 <a class="btn btn-yt" href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">ইউটিউব — <u><b>Habib - The Bangladeshi Traveler</b></u></a>
 </div></div>
 {train_widget(p)}
+{bus_widget(p)}
 </article></div>"""
         post_ld = [{"@context": "https://schema.org", "@type": "BlogPosting",
                     "headline": p["title"], "description": p.get("description", p["title"]),
@@ -1639,8 +1708,8 @@ def main():
 <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
 </div></section>
 <script src="js/hotels-data.js?v=20261216w" defer></script>
-<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script>
-<script src="js/hotels.js?v=20261216bq" defer></script>"""
+<script src="js/aliases.js?v=20261216bu" defer></script><script src="js/trilingual-search.js?v=20261216bu" defer></script>
+<script src="js/hotels.js?v=20261216bu" defer></script>"""
     (ROOT / "hotels.html").write_text(
         shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
               "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",

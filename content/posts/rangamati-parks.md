@@ -3,6 +3,7 @@ title: "রাঙ্গামাটির পার্কসমূহ — পল
 category: "দর্শনীয় স্থান"
 district: "রাঙ্গামাটি"
 date: 2026-12-16
+published: 2026-12-16T19:07
 description: "রাঙ্গামাটির পার্ক: পলওয়েল পার্ক, ঝুলন্ত সেতু পার্ক, ডিসি বাংলো পার্ক, কাপ্তাই জাতীয় উদ্যান — খরচ, টিপস ও সাজেক বন্ধের সতর্কতা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Love_Point,_Rangamati_03.jpg?width=900"
 cover_credit: "পলওয়েল পার্কের লাভ পয়েন্ট, রাঙ্গামাটি — ছবি: Al Riaz Uddin, Wikimedia Commons"

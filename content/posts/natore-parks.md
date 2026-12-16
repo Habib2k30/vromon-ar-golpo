@@ -3,6 +3,7 @@ title: "নাটোর জেলার পার্ক ও উদ্যান �
 category: "দর্শনীয় স্থান"
 district: "নাটোর"
 date: 2026-12-16
+published: 2026-12-16T19:26
 description: "নাটোর জেলার পার্ক ও উদ্যান: গ্রিন ভ্যালি পার্ক, লালপুর, উত্তরা গণভবনের বাগান, নাটোর রাজবাড়ির প্রাঙ্গণ — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chalan_Beel_by_by_Farsad_4.JPG?width=900"
 cover_credit: "চলনবিল — ছবিটি আমাদের নিজের তোলা নয় — ছবি: Mahmudul Karim Farsad, Wikimedia Commons (CC BY-SA 3.0)"

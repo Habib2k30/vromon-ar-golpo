@@ -3,6 +3,7 @@ title: "পঞ্চগড় জেলার পার্ক ও উদ্য�
 category: "দর্শনীয় স্থান"
 district: "পঞ্চগড়"
 date: 2026-12-16
+published: 2026-12-16T19:33
 description: "পঞ্চগড় জেলার পার্ক ও উদ্যান: জেলা প্রশাসন ইকো পার্ক, তেঁতুলিয়া ডাকবাংলো পিকনিক কর্নার, সমতলের চা বাগান ও বোদার হিমালিকা শিশু পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sher-e-Bangla_park_panchagarh.jpg?width=900"
 cover_credit: "পঞ্চগড়ের শেরে বাংলা পার্ক — ছবি: Nisad.nhn (Nazmul Hossain Nisad), Wikimedia Commons"

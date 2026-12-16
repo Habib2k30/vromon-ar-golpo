@@ -3,6 +3,7 @@ title: "নওগাঁ জেলার পার্ক ও উদ্যান �
 category: "দর্শনীয় স্থান"
 district: "নওগাঁ"
 date: 2026-12-16
+published: 2026-12-16T19:25
 description: "নওগাঁ জেলার পার্ক ও উদ্যান: ডানা পার্ক, আলতাদীঘি জাতীয় উদ্যান, আব্দুল জলিল শিশু পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kusumba_Mosque%2C_Naogaon.jpg?width=900"
 cover_credit: "কুসুম্বা মসজিদ, মান্দা, নওগাঁ — ছবিটি আমাদের নিজের তোলা নয় — ছবি: Asm sultan, Wikimedia Commons (CC BY-SA 4.0)"

@@ -3,6 +3,7 @@ title: "চাঁপাইনবাবগঞ্জ জেলার পার্�
 category: "দর্শনীয় স্থান"
 district: "চাঁপাইনবাবগঞ্জ"
 date: 2026-12-16
+published: 2026-12-16T19:30
 description: "চাঁপাইনবাবগঞ্জ জেলার পার্ক ও উদ্যান: কালেক্টরেট শিশু পার্ক, জোসনারা পার্ক, শিবগঞ্জের কিডস ল্যান্ড, রংধনু ও সোনামসজিদ পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda%20River.jpg?width=900"
 cover_credit: "চাঁপাইনবাবগঞ্জে মহানন্দা নদী — ছবি: Aual97 (Wikimedia Commons)"

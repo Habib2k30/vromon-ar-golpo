@@ -3,6 +3,7 @@ title: "গোপালগঞ্জ জেলার পার্ক ও বি�
 category: "দর্শনীয় স্থান"
 district: "গোপালগঞ্জ"
 date: 2026-12-16
+published: 2026-12-16T20:00
 description: "গোপালগঞ্জের পার্ক: মধুমতি লেক পার্ক, শেখ রাসেল শিশু পার্ক, পৌর পার্ক, টুঙ্গিপাড়া সমাধি প্রাঙ্গণ ও ভাসমান বাগান — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/গোপালগঞ্জ.jpg?width=900"
 cover_credit: "গোপালগঞ্জ — ছবি: Maharun Nesa Bristy, Wikimedia Commons (CC BY-SA 4.0)"

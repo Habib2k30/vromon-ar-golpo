@@ -3,6 +3,7 @@ title: "ব্রাহ্মণবাড়িয়ার পার্কস�
 category: "দর্শনীয় স্থান"
 district: "ব্রাহ্মণবাড়িয়া"
 date: 2026-12-16
+published: 2026-12-16T19:10
 description: "ব্রাহ্মণবাড়িয়ার পার্ক: ফারুকী পার্ক (অবকাশ), তিতাস নদীর পাড়, ছোট বেসরকারি বিনোদনকেন্দ্র — সৎ তথ্য, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Titash_River.jpg?width=900"
 cover_credit: "তিতাস নদী, ব্রাহ্মণবাড়িয়া (প্রতীকী ছবি) — ছবি: Wikimedia Commons"

@@ -3,6 +3,7 @@ title: "সিরাজগঞ্জ জেলার পার্ক ও উদ�
 category: "দর্শনীয় স্থান"
 district: "সিরাজগঞ্জ"
 date: 2026-12-16
+published: 2026-12-16T19:28
 description: "সিরাজগঞ্জ জেলার পার্ক ও উদ্যান: যমুনা সেতু পশ্চিম পাড় ইকোপার্ক, পৌর শিশু পার্ক ও পুরাতন জেলখানা ঘাট, চায়না বাঁধ ও হার্ডপয়েন্ট — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg?width=900"
 cover_credit: "যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা — ছবি: Ashraful Islam Shimul, Wikimedia Commons (CC BY-SA 4.0)"

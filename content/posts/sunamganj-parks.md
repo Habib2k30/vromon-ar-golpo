@@ -3,6 +3,7 @@ title: "সুনামগঞ্জের পার্ক ও বিনোদন
 category: "দর্শনীয় স্থান"
 district: "সুনামগঞ্জ"
 date: 2026-12-16
+published: 2026-12-16T19:02
 description: "সুনামগঞ্জের পার্ক: সুরমা ভ্যালি ডিসি পার্ক, রিভার ভিউ, শিমুল বাগান ও টাঙ্গুয়ার হাওর — কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tanguar_Haor.jpg?width=900"
 cover_credit: "টাঙ্গুয়ার হাওর, সুনামগঞ্জ — ছবি: Rafiqul Islam Tushar, Wikimedia Commons (CC BY-SA 4.0)"

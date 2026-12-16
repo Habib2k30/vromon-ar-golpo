@@ -3,6 +3,7 @@ title: "গাইবান্ধা জেলার পার্ক ও উদ�
 category: "দর্শনীয় স্থান"
 district: "গাইবান্ধা"
 date: 2026-12-16
+published: 2026-12-16T19:38
 description: "গাইবান্ধা জেলার পার্ক ও উদ্যান: গাইবান্ধা পৌর পার্ক ও ঘাঘট লেক, ড্রিমল্যান্ড এডুকেশনাল পার্ক, পলাশবাড়ী, বালাসী ঘাটের যমুনা পাড় — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Balashighat.jpg?width=900"
 cover_credit: "বালাসী ঘাটে নদী পারাপারের ঘোড়ার গাড়ি, গাইবান্ধা — ছবি: Emon Monzurul, Wikimedia Commons"

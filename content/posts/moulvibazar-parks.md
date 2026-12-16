@@ -3,6 +3,7 @@ title: "মৌলভীবাজারের পার্ক ও প্রকৃ
 category: "দর্শনীয় স্থান"
 district: "মৌলভীবাজার"
 date: 2026-12-16
+published: 2026-12-16T19:00
 description: "মৌলভীবাজারের পার্ক: লাউয়াছড়া জাতীয় উদ্যান, মাধবকুণ্ড ইকো পার্ক, মাধবপুর লেক ও প্রবীণাঙ্গন — কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lawachara_National_Park_Srimongol_Sylhet_Bangladesh_12.JPG?width=900"
 cover_credit: "লাউয়াছড়া জাতীয় উদ্যান, মৌলভীবাজার — ছবি: Shmunmun, Wikimedia Commons (পাবলিক ডোমেইন)"

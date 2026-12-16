@@ -3,6 +3,7 @@ title: "জয়পুরহাট জেলার পার্ক ও উদ�
 category: "দর্শনীয় স্থান"
 district: "জয়পুরহাট"
 date: 2026-12-16
+published: 2026-12-16T19:29
 description: "জয়পুরহাট জেলার পার্ক ও উদ্যান: শিশু উদ্যান ও রিসোর্ট, দ্য ফ্রেন্ডস আইল্যান্ড, হারাবতী ইকো রিসোর্ট — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lokma_Zamidar_Bari_1.jpg?width=900"
 cover_credit: "পাঁচবিবির লকমা রাজবাড়ি (জমিদার বাড়ি) — ছবি: Rangan Datta Wiki, Wikimedia Commons "

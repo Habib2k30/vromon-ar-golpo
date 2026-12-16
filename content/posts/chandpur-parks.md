@@ -3,6 +3,7 @@ title: "চাঁদপুরের পার্কসমূহ — বঙ্গ
 category: "দর্শনীয় স্থান"
 district: "চাঁদপুর"
 date: 2026-12-16
+published: 2026-12-16T19:11
 description: "চাঁদপুরের পার্ক: বঙ্গবন্ধু পার্ক (বড় স্টেশন মোলহেড), মেঘনার চর মিনি কক্সবাজার — কিভাবে যাবেন, আনুমানিক খরচ ও সতর্কতা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mini_Cox%27s_Bazar_Chandpur.jpg?width=900"
 cover_credit: "চাঁদপুরের মেঘনা চর (মিনি কক্সবাজার), ২০১৯ — ছবি: Wikimedia Commons"

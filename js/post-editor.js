@@ -37,6 +37,7 @@
       "category: " + yamlStr(f.category || "ভ্রমণ টিপস")];
     if (f.district) lines.push("district: " + yamlStr(f.district));
     lines.push("date: " + (f.date || todayDhaka()));
+    lines.push("published: " + new Date().toISOString().slice(0, 16));
     if (f.description) lines.push("description: " + yamlStr(f.description));
     if (f.cover) lines.push("cover: " + yamlStr(f.cover));
     if (f.cover_credit) lines.push("cover_credit: " + yamlStr(f.cover_credit));

@@ -3,6 +3,7 @@ title: "নীলফামারী জেলার পার্ক ও উদ�
 category: "দর্শনীয় স্থান"
 district: "নীলফামারী"
 date: 2026-12-16
+published: 2026-12-16T19:35
 description: "নীলফামারী জেলার পার্ক ও উদ্যান: নীলসাগর দিঘি ও পাড়ের পার্ক, তিস্তা ব্যারাজের পাশের পার্ক, সৈয়দপুর ও কাছের বিকল্প — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilsagor_dighi.jpg?width=900"
 cover_credit: "নীলফামারীর নীলসাগর দিঘি — ছবি: N M Shariful Islam Sohel, Wikimedia Commons, CC BY-SA 4.0"

@@ -3,6 +3,7 @@ title: "যশোরের পার্ক ও বিনোদনকেন্দ
 category: "দর্শনীয় স্থান"
 district: "যশোর"
 date: 2026-12-16
+published: 2026-12-16T19:18
 description: "যশোরের পার্ক: পুলিশ লাইন রোডের পৌর পার্ক, ঐতিহাসিক কালেক্টরেট পার্ক ও সেনানিবাস এলাকার বিনোদিয়া ফ্যামিলি পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Binodiya_Family_Park_-_Jessore%2Cbangladesh.jpg?width=900"
 cover_credit: "যশোরের বিনোদিয়া ফ্যামিলি পার্ক — ছবি: Armilon07, Wikimedia Commons"

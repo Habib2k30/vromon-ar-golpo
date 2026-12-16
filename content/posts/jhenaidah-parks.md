@@ -3,6 +3,7 @@ title: "ঝিনাইদহের পার্ক ও বিনোদনকে
 category: "দর্শনীয় স্থান"
 district: "ঝিনাইদহ"
 date: 2026-12-16
+published: 2026-12-16T19:21
 description: "ঝিনাইদহের পার্ক: শহরের পৌর শিশু পার্ক ও ঝিনাইদহ–চুয়াডাঙ্গা সড়কের জোহান ড্রিম ভ্যালি পার্ক অ্যান্ড রিসোর্ট — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9_%E0%A6%AA%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%B0%E0%A6%BE_%E0%A6%9A%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%AC%E0%A6%B0.jpg?width=900"
 cover_credit: "ঝিনাইদহ শহরের পায়রা চত্বর — ছবি: Tushar Hossain, Wikimedia Commons (CC0)"

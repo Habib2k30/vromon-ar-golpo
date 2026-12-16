@@ -3,6 +3,7 @@ title: "মানিকগঞ্জ জেলার পার্ক ও বি�
 category: "দর্শনীয় স্থান"
 district: "মানিকগঞ্জ"
 date: 2026-12-16
+published: 2026-12-16T19:56
 description: "মানিকগঞ্জের পার্ক ও বিনোদন: নাহার গার্ডেন (সাটুরিয়া), বালিয়াটি জমিদার বাড়ির প্রাঙ্গণ ও আরিচা ঘাটের নদীপাড় — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Palace,_Saturia,_Manikganj_(32).jpg?width=900"
 cover_credit: "বালিয়াটি জমিদার বাড়ি, মানিকগঞ্জ — ছবি: Wikimedia Commons"

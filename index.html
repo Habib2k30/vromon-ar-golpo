@@ -3,13 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DL2311BN92"></script>
+<!-- Google tag (gtag.js) — কুকি সম্মতির পরেই লোড হয় -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-DL2311BN92');
+  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied',
+    ad_personalization:'denied', analytics_storage:'denied', wait_for_update:500});
+  window.__vrgLoadGA = function(){
+    if (window.__vrgGALoaded) return;
+    window.__vrgGALoaded = true;
+    gtag('consent', 'update', {analytics_storage:'granted'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DL2311BN92';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-DL2311BN92');
+  };
+  try {
+    var __vrgConsent = JSON.parse(localStorage.getItem('vrg-cookie-consent') || 'null');
+    if (__vrgConsent && __vrgConsent.choice === 'accepted') window.__vrgLoadGA();
+  } catch (e) {}
 </script>
 <title>ভ্রমণ আর গল্প — বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড</title>
 <meta name="description" content="বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড, হোটেল ও রিসোর্ট, ট্রিপ প্ল্যানার, ট্রেনের তথ্য, ম্যাপ ও ভ্রমণ বাজেট ক্যালকুলেটর — সব এক জায়গায়।">
@@ -33,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bs">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bu">
 <link rel="icon" href="images/logo.png">
 </head>
 <body>
@@ -51,7 +65,7 @@
 <a class="brand notranslate" translate="no" href="./" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="images/logo-transparent.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
 <span class="nav-bell-wrap bell-mobile-only" data-bell-wrap><button type="button" class="nav-bell" aria-haspopup="true" aria-expanded="false" aria-label="নোটিফিকেশন"><span aria-hidden="true">🔔</span><span class="nav-bell-badge" hidden></span></button><span class="nav-bell-panel" role="menu" hidden></span></span>
 <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু"><a href="./" aria-current="page" class="active">হোম</a><span class="nav-item has-drop" data-district-menu><a href="districts/" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">সমগ্র বাংলাদেশ <span class="caret" aria-hidden="true">▾</span></a></span><a href="world">বিশ্বভ্রমণ</a><span class="nav-item has-drop has-story" data-story-menu><button type="button" class="nav-drop-toggle story-toggle" aria-haspopup="true" aria-expanded="false">ভ্রমণ আর গল্প <span class="caret" aria-hidden="true">▾</span></button><span class="drop-panel story-panel" role="menu"><a role="menuitem" href="explore"><span class="story-ico" aria-hidden="true">🧭</span><span class="story-txt"><strong>এক্সপ্লোর — সব একসাথে</strong><small>জায়গা, গাইড, হোটেল, খাবার ও ট্রেন</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="famous"><span class="story-ico" aria-hidden="true">⭐</span><span class="story-txt"><strong>বিখ্যাত দর্শনীয় স্থান</strong><small>বাংলাদেশের সেরা জায়গাগুলো</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="food"><span class="story-ico" aria-hidden="true">🍽️</span><span class="story-txt"><strong>জেলাভিত্তিক বিখ্যাত খাবার</strong><small>কোন এলাকার কোন খাবার, কোথায় পাবেন</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="popular"><span class="story-ico" aria-hidden="true">🔥</span><span class="story-txt"><strong>জনপ্রিয় গাইড</strong><small>পাঠকদের সবচেয়ে পছন্দের গাইড</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="submit"><span class="story-ico" aria-hidden="true">📩</span><span class="story-txt"><strong>আমাদেরকে পাঠান</strong><small>আপনার এলাকার তথ্য ও ছবি পাঠান</small></span><span class="story-arrow" aria-hidden="true">→</span></a></span></span><a href="posts/">ভ্রমণ পোস্ট</a><a href="hotels">হোটেল</a><a href="train">ট্রেনের তথ্য</a><a href="calculator">ক্যালকুলেটর</a><span class="nav-bell-wrap" data-bell-wrap><button type="button" class="nav-bell" aria-haspopup="true" aria-expanded="false" aria-label="নোটিফিকেশন"><span aria-hidden="true">🔔</span><span class="nav-bell-badge" hidden></span></button><span class="nav-bell-panel" role="menu" hidden></span></span><a href="profile" class="nav-profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="about" class="nav-about">আমার সম্পর্কে</a><a class="nav-mobile-only" href="contact">যোগাযোগ</a><span class="nav-item has-more" data-more-menu><button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="আরও মেনু"><span aria-hidden="true">⋮</span></button><span class="more-panel" role="menu"><a role="menuitem" href="#heroSearch">🔍 সার্চ</a><a role="menuitem" href="explore">🧭 এক্সপ্লোর</a><a role="menuitem" href="world">🌍 বিশ্বভ্রমণ — বিশ্ব দেখুন</a><a role="menuitem" href="famous">⭐ বিখ্যাত দর্শনীয় স্থান</a><a role="menuitem" href="food">🍽️ বিখ্যাত খাবার</a><a role="menuitem" href="submit">📩 আমাদেরকে পাঠান</a><a role="menuitem" class="nav-profile" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a role="menuitem" href="calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a><a role="menuitem" href="about">আমার সম্পর্কে</a><a role="menuitem" href="contact">যোগাযোগ</a><a role="menuitem" href="credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><a role="menuitem" href="privacy-policy">গোপনীয়তা নীতি</a><a role="menuitem" href="terms">শর্তাবলী</a></span></span></nav>
+<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু"><a href="./" aria-current="page" class="active">হোম</a><span class="nav-item has-drop" data-district-menu><a href="districts/" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">সমগ্র বাংলাদেশ <span class="caret" aria-hidden="true">▾</span></a></span><a href="world">বিশ্বভ্রমণ</a><span class="nav-item has-drop has-story" data-story-menu><button type="button" class="nav-drop-toggle story-toggle" aria-haspopup="true" aria-expanded="false">ভ্রমণ আর গল্প <span class="caret" aria-hidden="true">▾</span></button><span class="drop-panel story-panel" role="menu"><a role="menuitem" href="explore"><span class="story-ico" aria-hidden="true">🧭</span><span class="story-txt"><strong>এক্সপ্লোর — সব একসাথে</strong><small>জায়গা, গাইড, হোটেল, খাবার ও ট্রেন</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="famous"><span class="story-ico" aria-hidden="true">⭐</span><span class="story-txt"><strong>বিখ্যাত দর্শনীয় স্থান</strong><small>বাংলাদেশের সেরা জায়গাগুলো</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="food"><span class="story-ico" aria-hidden="true">🍽️</span><span class="story-txt"><strong>জেলাভিত্তিক বিখ্যাত খাবার</strong><small>কোন এলাকার কোন খাবার, কোথায় পাবেন</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="popular"><span class="story-ico" aria-hidden="true">🔥</span><span class="story-txt"><strong>জনপ্রিয় গাইড</strong><small>পাঠকদের সবচেয়ে পছন্দের গাইড</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="submit"><span class="story-ico" aria-hidden="true">📩</span><span class="story-txt"><strong>আমাদেরকে পাঠান</strong><small>আপনার এলাকার তথ্য ও ছবি পাঠান</small></span><span class="story-arrow" aria-hidden="true">→</span></a></span></span><a href="posts/">ভ্রমণ পোস্ট</a><a href="hotels">হোটেল</a><a href="train">ট্রেনের তথ্য</a><a href="bus" class="nav-bus">বাস খুঁজুন</a><a href="calculator">ক্যালকুলেটর</a><span class="nav-bell-wrap" data-bell-wrap><button type="button" class="nav-bell" aria-haspopup="true" aria-expanded="false" aria-label="নোটিফিকেশন"><span aria-hidden="true">🔔</span><span class="nav-bell-badge" hidden></span></button><span class="nav-bell-panel" role="menu" hidden></span></span><a href="profile" class="nav-profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="about" class="nav-about">আমাদের সম্পর্কে</a><a class="nav-mobile-only" href="contact">যোগাযোগ</a><span class="nav-item has-more" data-more-menu><button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="আরও মেনু"><span aria-hidden="true">⋮</span></button><span class="more-panel" role="menu"><a role="menuitem" href="#heroSearch">🔍 সার্চ</a><a role="menuitem" href="explore">🧭 এক্সপ্লোর</a><a role="menuitem" href="world">🌍 বিশ্বভ্রমণ — বিশ্ব দেখুন</a><a role="menuitem" href="famous">⭐ বিখ্যাত দর্শনীয় স্থান</a><a role="menuitem" href="food">🍽️ বিখ্যাত খাবার</a><a role="menuitem" href="submit">📩 আমাদেরকে পাঠান</a><a role="menuitem" href="train">🚆 ট্রেনের তথ্য</a><a role="menuitem" href="bus">🚌 বাস খুঁজুন</a><a role="menuitem" class="nav-profile" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a role="menuitem" href="calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a><a role="menuitem" href="about">আমাদের সম্পর্কে</a><a role="menuitem" href="contact">যোগাযোগ</a><a role="menuitem" href="credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><a role="menuitem" href="privacy-policy">গোপনীয়তা নীতি</a><a role="menuitem" href="terms">শর্তাবলী</a></span></span></nav>
 </div></header>
 
 <main id="top">
@@ -83,8 +97,16 @@
 
       <ul class="hero-stats"><li><strong data-count="65">৬৫</strong><span>জেলার গাইড</span></li><li><strong data-count="8">৮</strong><span>বিভাগ</span></li><li><strong data-stat="posts" data-count="421">৪২১</strong><span>পোস্ট</span></li><li><strong data-count="748">৭৪৮</strong><span>হোটেল ও রিসোর্ট</span></li></ul>
       <!-- LATEST-STRIP-START -->
-<div class="latest-strip" aria-label="সর্বশেষ ৫টি পোস্ট"><div class="latest-strip-head"><span>🆕 সর্বশেষ পোস্ট</span><a href="posts/">সব পোস্ট →</a></div><div class="latest-strip-track"><a class="latest-strip-card" href="posts/winter-travel-bangladesh-top-10"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_Winter_Morning_in_Bangladesh.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Lalbagh_Fort_01.JPG?width=480'"></span><span class="latest-strip-body"><span class="latest-strip-meta">ভ্রমণ টিপস · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">শীতে কোথায় ঘুরবেন: বাংলাদেশের সেরা ১০টি জায়গা</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/thakurgaon-hotels"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Circuit_house,_Thakurgaon.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Main_Gate_Balia_Mosque.jpg?width=480'"></span><span class="latest-strip-body"><span class="latest-strip-meta">হোটেল ও রিসোর্ট · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">ঠাকুরগাঁওের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৬টি)</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/taltali-sea-beach"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dusk_beach_silhouettes_in_Taltali_coastal_estuary_Barguna_20261211_173640.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Falco_amurensis_in_flight.jpg?width=480'"></span><span class="latest-strip-body"><span class="latest-strip-meta">দর্শনীয় স্থান · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">তালতলী সমুদ্র সৈকত (শুভ সন্ধ্যা সৈকত), বরগুনা — কিভাবে যাবেন, খরচ ও দেখার সব তথ্য</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/sylhet-hotels"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Green_City_Sylhet,_Bangladesh.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong%20Sylhet.jpg?width=480'"></span><span class="latest-strip-body"><span class="latest-strip-meta">হোটেল ও রিসোর্ট · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">সিলেটের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (৩৭টি)</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/sunamganj-hotels"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tangua_haor_Sunamganj_Bangladesh_fresh_water_lake.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Tanguar%20haor,%20Bangladesh%2001.jpg?width=480'"></span><span class="latest-strip-body"><span class="latest-strip-meta">হোটেল ও রিসোর্ট · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">সুনামগঞ্জের সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া (২২টি)</span><span class="latest-strip-more">পড়ুন →</span></span></a></div></div>
+<div class="latest-strip" aria-label="সর্বশেষ ৫টি পোস্ট"><div class="latest-strip-head"><span>🆕 সর্বশেষ পোস্ট</span><a href="posts/">সব পোস্ট →</a></div><div class="latest-strip-track"><a class="latest-strip-card" href="posts/shariatpur-parks"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_Bangladesh_(4).JPG?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/BD_Shariatpur_District_locator_map.svg?width=480'"></span><span class="latest-strip-body"><span class="latest-strip-meta">দর্শনীয় স্থান · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">শরীয়তপুর জেলার পার্ক ও বিনোদন কেন্দ্র — মডার্ন ফ্যান্টাসি কিংডম, দিগম্বরী দিঘি, আনন্দবাজার বাঁধ ও খরচ</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/madaripur-parks"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shokuni_Lake_01.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_in_Madaripur.jpg?width=480'"></span><span class="latest-strip-body"><span class="latest-strip-meta">দর্শনীয় স্থান · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">মাদারীপুর জেলার পার্ক ও বিনোদন কেন্দ্র — শকুনি লেক ও ইকো পার্ক, পর্বত বাগান ও খরচ</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/rajbari-parks"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_Daulatdia_Ghat_Rajbari_Bangladesh_(2).JPG?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Daulatdiya.jpg?width=480'"></span><span class="latest-strip-body"><span class="latest-strip-meta">দর্শনীয় স্থান · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">রাজবাড়ী জেলার পার্ক ও বিনোদন কেন্দ্র — গোদার বাজার পদ্মার পাড়, গোয়ালন্দ ঘাট ও খরচ</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/gopalganj-parks"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gopalganj_District_locator_map.svg?width=480'"></span><span class="latest-strip-body"><span class="latest-strip-meta">দর্শনীয় স্থান · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">গোপালগঞ্জ জেলার পার্ক ও বিনোদন কেন্দ্র — মধুমতি লেক পার্ক, টুঙ্গিপাড়া, ভাসমান বাগান ও খরচ</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/faridpur-parks"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kumar_River_(Faridpur%E2%80%93Gopalganj)_in_Bakhunda.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_in_Dhalar_Morr_of_Faridpur_Sadar_Upazila.jpg?width=480'"></span><span class="latest-strip-body"><span class="latest-strip-meta">দর্শনীয় স্থান · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">ফরিদপুর জেলার পার্ক ও বিনোদন কেন্দ্র — শেখ রাসেল শিশু পার্ক, ফান প্যারাডাইস, পদ্মার চর ও খরচ</span><span class="latest-strip-more">পড়ুন →</span></span></a></div></div>
 <!-- LATEST-STRIP-END -->
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -111,6 +133,14 @@
       <div class="division-grid" id="divisionGrid"></div>
     </div>
   </section>
+
+
+
+
+
+
+
+
 
 
 
@@ -293,6 +323,14 @@
           
           
           
+          
+          
+          
+          
+          
+          
+          
+          
           <aside class="map-side-panel" id="mapSidePanel" hidden aria-live="polite"></aside>
           
           <p class="map-hint">🖱️ হুইলে জুম · ড্র্যাগে সরান · জেলা/পিনে ক্লিক করুন</p>
@@ -391,7 +429,7 @@
 <nav class="footer-links" aria-label="গাইড মেনু"><h3>গাইড</h3>
 <a href="districts/">জেলা গাইড</a><a href="posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="hotels">হোটেল ও রিসোর্ট</a><a href="popular">জনপ্রিয় গাইড</a><a href="world">বিশ্বভ্রমণ</a></nav>
 <nav class="footer-links" aria-label="টুলস মেনু"><h3>টুলস</h3>
-<a href="train">ট্রেনের তথ্য</a><a href="calculator">বাজেট ক্যালকুলেটর</a><a href="submit">📩 আমাদেরকে পাঠান</a><a class="nav-profile" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="contact">যোগাযোগ</a></nav>
+<a href="train">ট্রেনের তথ্য</a><a href="bus">🚌 বাস খুঁজুন</a><a href="calculator">বাজেট ক্যালকুলেটর</a><a href="submit">📩 আমাদেরকে পাঠান</a><a class="nav-profile" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="contact">যোগাযোগ</a></nav>
 <nav class="footer-social" aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
 <a class="social-btn btn-fb" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener"><span class="social-ico ico-fb" aria-hidden="true">f</span><span class="social-text"><strong>ফেসবুক গ্রুপ —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
 <a class="social-btn btn-yt" href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener"><span class="social-ico ico-yt" aria-hidden="true">▶</span><span class="social-text"><strong>ইউটিউব —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
@@ -400,13 +438,13 @@
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p class="footer-copy">© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
 <p class="footer-powered">ভ্রমণ আর গল্প — Powered by <a href="https://play.google.com/store/apps/developer?id=Imaginex+Creations&hl=en" target="_blank" rel="noopener">Imaginex Creations</a></p>
-<nav class="footer-small-links" aria-label="অন্যান্য লিংক"><a href="privacy-policy">গোপনীয়তা নীতি</a><span aria-hidden="true">·</span><a href="terms">শর্তাবলি</a><span aria-hidden="true">·</span><a href="credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><span aria-hidden="true">·</span><a href="about">আমার সম্পর্কে</a></nav>
+<nav class="footer-small-links" aria-label="অন্যান্য লিংক"><a href="privacy-policy">গোপনীয়তা নীতি</a><span aria-hidden="true">·</span><a href="terms">শর্তাবলি</a><span aria-hidden="true">·</span><a href="credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><span aria-hidden="true">·</span><a href="about">আমাদের সম্পর্কে</a><span aria-hidden="true">·</span><a href="#" data-cookie-settings>কুকি সেটিংস</a></nav>
 </div></footer>
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
 <a href="./"><span>🏠</span>হোম</a><a href="districts/"><span>📍</span>জেলা</a>
 <a href="hotels"><span>🏨</span>হোটেল</a><a href="posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="js/menu.js?v=20261216bb" defer></script><script src="js/tips.js?v=20261216au" defer></script><script src="js/footer-bus.js?v=20261216y" defer></script><script src="js/lang.js?v=20261216ab" defer></script><script src="js/auth.js?v=20261216bf" defer></script><script src="js/notifications.js?v=20261216bf" defer></script>
+<script src="js/menu.js?v=20261216bb" defer></script><script src="js/tips.js?v=20261216au" defer></script><script src="js/footer-bus.js?v=20261216y" defer></script><script src="js/lang.js?v=20261216ab" defer></script><script src="js/auth.js?v=20261216bf" defer></script><script src="js/notifications.js?v=20261216bf" defer></script><script src="js/cookie-consent.js?v=20261216bv" defer></script>
 
 <script src="js/guides-data.js?v=20261216t" defer></script>
 
@@ -483,10 +521,18 @@
 
 
 
+
+
+
+
+
+
+
+
 <script src="js/monthly.js?v=20261216ag" defer></script>
-<script src="js/main.js?v=20261216bg" defer></script><script src="js/search.js?v=20261216bc" defer></script>
+<script src="js/main.js?v=20261216bg" defer></script><script src="js/search.js?v=20261216bu" defer></script>
 <script>
-(function(){var done=false;function load(){if(done)return;done=true;["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an","js/map.js?v=20261216at","js/place-pins-data.js?v=20261216ao","js/aliases.js?v=20261216bq","js/trilingual-search.js?v=20261216bq","js/place-map.js?v=20261216bq"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
+(function(){var done=false;function load(){if(done)return;done=true;["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an","js/map.js?v=20261216at","js/place-pins-data.js?v=20261216ao","js/aliases.js?v=20261216bu","js/trilingual-search.js?v=20261216bu","js/place-map.js?v=20261216bu"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
 var sec=document.getElementById("map");
 var bd=document.getElementById("mapModeDistrict"),bp=document.getElementById("mapModePlaces");
 function early(places){window.__pendingMapMode=places;if(bd&&bp){bd.classList.toggle("active",!places);bp.classList.toggle("active",places);bd.setAttribute("aria-selected",String(!places));bp.setAttribute("aria-selected",String(places));}load();}
@@ -495,7 +541,7 @@ if(bp)bp.addEventListener("click",function(){early(true);});
 if("IntersectionObserver" in window&&sec){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load();}},{rootMargin:"700px"});io.observe(sec);}else{load();}})();
 </script>
 <!-- FOOD MAP LOADER --><script>
-(function(){var done=false;function load(){if(done)return;done=true;["js/aliases.js?v=20261216bq","js/trilingual-search.js?v=20261216bq","js/food-data.js?v=20261216ap","js/map-zoom.js?v=20261216an","js/food-map.js?v=20261216bq"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
+(function(){var done=false;function load(){if(done)return;done=true;["js/aliases.js?v=20261216bu","js/trilingual-search.js?v=20261216bu","js/food-data.js?v=20261216ap","js/map-zoom.js?v=20261216an","js/food-map.js?v=20261216bu"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
 var sec=document.getElementById("food-map");
 if(sec){sec.addEventListener("focusin",load);sec.addEventListener("pointerdown",load);}
 if("IntersectionObserver" in window&&sec){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load();}},{rootMargin:"700px"});io.observe(sec);}else{load();}})();

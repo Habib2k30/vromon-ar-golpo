@@ -3,6 +3,7 @@ title: "কুমিল্লার পার্কসমূহ — ম্যা
 category: "দর্শনীয় স্থান"
 district: "কুমিল্লা"
 date: 2026-12-16
+published: 2026-12-16T19:09
 description: "কুমিল্লার পার্ক: ম্যাজিক প্যারাডাইস, ধর্মসাগর পার্ক ও শিশু পার্ক, নগর উদ্যান, রাজেশপুর ইকো পার্ক — কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dharmasagar_(2).jpg?width=900"
 cover_credit: "কুমিল্লা শহরের ধর্মসাগর দীঘি — ছবি: Ferdous, Wikimedia Commons"

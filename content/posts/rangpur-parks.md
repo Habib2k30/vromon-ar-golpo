@@ -3,6 +3,7 @@ title: "রংপুর জেলার পার্ক ও উদ্যান �
 category: "দর্শনীয় স্থান"
 district: "রংপুর"
 date: 2026-12-16
+published: 2026-12-16T19:31
 description: "রংপুর জেলার পার্ক ও উদ্যান: চিকলী বিল ও ওয়াটার পার্ক, কালেক্টরেট সুরভী উদ্যান, ভিন্ন জগৎ পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=900"
 cover_credit: "রংপুরের তাজহাট জমিদার বাড়ি (রাজবাড়ি) — ছবি: Davidbstanley, Wikimedia Commons "

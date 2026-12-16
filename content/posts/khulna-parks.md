@@ -3,6 +3,7 @@ title: "খুলনার পার্ক ও বিনোদনকেন্দ
 category: "দর্শনীয় স্থান"
 district: "খুলনা"
 date: 2026-12-16
+published: 2026-12-16T19:17
 description: "খুলনা শহরের পার্ক: শহীদ হাদিস পার্ক, জাতিসংঘ শিশু পার্ক, খুলনা রিভারভিউ পার্ক ও রানা রিসোর্ট — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Khulna_Sky_View.jpg?width=900"
 cover_credit: "আকাশ থেকে খুলনা শহর — ছবিতে হাদিস পার্ক এলাকাও আছে — ছবি: Asm sultan, Wikimedia Commons"

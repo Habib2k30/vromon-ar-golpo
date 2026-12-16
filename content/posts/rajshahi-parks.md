@@ -3,6 +3,7 @@ title: "রাজশাহী জেলার পার্ক ও উদ্য�
 category: "দর্শনীয় স্থান"
 district: "রাজশাহী"
 date: 2026-12-16
+published: 2026-12-16T19:23
 description: "রাজশাহী জেলার পার্ক ও উদ্যান: শহীদ এ.এইচ.এম কামারুজ্জামান কেন্দ্রীয় উদ্যান ও চিড়িয়াখানা, পদ্মা গার্ডেন ও টি-বাঁধ, শহীদ জিয়া শিশু পার্ক — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20and%20boat%20at%20Shaheed%20A.H.M%20Qamaruzzaman%20Central%20Park%2C%20Rajshahi.jpg?width=900"
 cover_credit: "কেন্দ্রীয় উদ্যানের লেক ও নৌকা, রাজশাহী — ছবি: Kazi Faysal (Wikimedia Commons)"

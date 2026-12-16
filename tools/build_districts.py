@@ -445,13 +445,29 @@ ORG = {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "
                   "https://www.tiktok.com/@bangladeshitravelerhabib"]}
 
 GA4_ID = "G-DL2311BN92"  # Google Analytics 4 (Vromon R Golpo)
-GA4_SNIPPET = """<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DL2311BN92"></script>
+# কুকি সম্মতি: gtag.js শুধু ব্যবহারকারী ব্যানারে মেনে নিলেই লোড হয়
+# (js/cookie-consent.js)। আগে মেনে নেওয়া থাকলে সঙ্গে সঙ্গে লোড হয়।
+GA4_SNIPPET = """<!-- Google tag (gtag.js) — কুকি সম্মতির পরেই লোড হয় -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-DL2311BN92');
+  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied',
+    ad_personalization:'denied', analytics_storage:'denied', wait_for_update:500});
+  window.__vrgLoadGA = function(){
+    if (window.__vrgGALoaded) return;
+    window.__vrgGALoaded = true;
+    gtag('consent', 'update', {analytics_storage:'granted'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DL2311BN92';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-DL2311BN92');
+  };
+  try {
+    var __vrgConsent = JSON.parse(localStorage.getItem('vrg-cookie-consent') || 'null');
+    if (__vrgConsent && __vrgConsent.choice === 'accepted') window.__vrgLoadGA();
+  } catch (e) {}
 </script>"""
 
 def seo_tags(title, desc, url, og_type="website", jsonld=None):
@@ -488,10 +504,10 @@ def breadcrumb_ld(items):
 def header(p="", current=""):
     home = p if p else "./"
     items=[("home","হোম",home),("posts","ভ্রমণ পোস্ট",p+"posts/"),
-           ("hotels","হোটেল",p+"hotels"),("train","ট্রেনের তথ্য",p+"train"),
-           ("calculator","ক্যালকুলেটর",p+"calculator"),("profile","<span class=\"nav-profile-avatar\" aria-hidden=\"true\"><span class=\"nav-profile-ico\">👤</span></span><span class=\"nav-profile-label\">আমার প্রোফাইল</span>",p+"profile"),("about","আমার সম্পর্কে",p+"about")]
+           ("hotels","হোটেল",p+"hotels"),("train","ট্রেনের তথ্য",p+"train"),("bus","বাস খুঁজুন",p+"bus"),
+           ("calculator","ক্যালকুলেটর",p+"calculator"),("profile","<span class=\"nav-profile-avatar\" aria-hidden=\"true\"><span class=\"nav-profile-ico\">👤</span></span><span class=\"nav-profile-label\">আমার প্রোফাইল</span>",p+"profile"),("about","আমাদের সম্পর্কে",p+"about")]
     def nav_item(k,t,u):
-        cls="nav-about" if k=="about" else ("nav-profile" if k=="profile" else ("nav-calc" if k=="calculator" else ""))
+        cls="nav-about" if k=="about" else ("nav-profile" if k=="profile" else ("nav-calc" if k=="calculator" else ("nav-bus" if k=="bus" else "")))
         if k==current: cls=(cls+" active").strip()
         cur=' aria-current="page"' if k==current else ""
         cls_attr=f' class="{cls}"' if cls else ""
@@ -536,9 +552,11 @@ def header(p="", current=""):
           f'<a role="menuitem" href="{p}famous">⭐ বিখ্যাত দর্শনীয় স্থান</a>'
           f'<a role="menuitem" href="{p}food">🍽️ বিখ্যাত খাবার</a>'
           f'<a role="menuitem" href="{p}submit">📩 আমাদেরকে পাঠান</a>'
+          f'<a role="menuitem" href="{p}train">🚆 ট্রেনের তথ্য</a>'
+          f'<a role="menuitem" href="{p}bus">🚌 বাস খুঁজুন</a>'
           f'<a role="menuitem" class="nav-profile" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a>'
           f'<a role="menuitem" href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>'
-          f'<a role="menuitem" href="{p}about">আমার সম্পর্কে</a>'
+          f'<a role="menuitem" href="{p}about">আমাদের সম্পর্কে</a>'
           f'<a role="menuitem" href="{p}contact">যোগাযোগ</a>'
           f'<a role="menuitem" href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a>'
           f'<a role="menuitem" href="{p}privacy-policy">গোপনীয়তা নীতি</a>'
@@ -575,7 +593,7 @@ def footer(p=""):
 <nav class="footer-links" aria-label="গাইড মেনু"><h3>গাইড</h3>
 <a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}world">বিশ্বভ্রমণ</a></nav>
 <nav class="footer-links" aria-label="টুলস মেনু"><h3>টুলস</h3>
-<a href="{p}train">ট্রেনের তথ্য</a><a href="{p}calculator">বাজেট ক্যালকুলেটর</a><a href="{p}submit">📩 আমাদেরকে পাঠান</a><a class="nav-profile" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="{p}contact">যোগাযোগ</a></nav>
+<a href="{p}train">ট্রেনের তথ্য</a><a href="{p}bus">🚌 বাস খুঁজুন</a><a href="{p}calculator">বাজেট ক্যালকুলেটর</a><a href="{p}submit">📩 আমাদেরকে পাঠান</a><a class="nav-profile" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="{p}contact">যোগাযোগ</a></nav>
 <nav class="footer-social" aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
 <a class="social-btn btn-fb" href="{FB}" target="_blank" rel="noopener"><span class="social-ico ico-fb" aria-hidden="true">f</span><span class="social-text"><strong>ফেসবুক গ্রুপ —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
 <a class="social-btn btn-yt" href="{YT}" target="_blank" rel="noopener"><span class="social-ico ico-yt" aria-hidden="true">▶</span><span class="social-text"><strong>ইউটিউব —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
@@ -585,13 +603,13 @@ def footer(p=""):
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p class="footer-copy">© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
 <p class="footer-powered">ভ্রমণ আর গল্প — Powered by <a href="{PLAY}" target="_blank" rel="noopener">Imaginex Creations</a></p>
-<nav class="footer-small-links" aria-label="অন্যান্য লিংক"><a href="{p}privacy-policy">গোপনীয়তা নীতি</a><span aria-hidden="true">·</span><a href="{p}terms">শর্তাবলি</a><span aria-hidden="true">·</span><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><span aria-hidden="true">·</span><a href="{p}about">আমার সম্পর্কে</a></nav>
+<nav class="footer-small-links" aria-label="অন্যান্য লিংক"><a href="{p}privacy-policy">গোপনীয়তা নীতি</a><span aria-hidden="true">·</span><a href="{p}terms">শর্তাবলি</a><span aria-hidden="true">·</span><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><span aria-hidden="true">·</span><a href="{p}about">আমাদের সম্পর্কে</a><span aria-hidden="true">·</span><a href="#" data-cookie-settings>কুকি সেটিংস</a></nav>
 </div></footer>
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261216bb" defer></script><script src="{p}js/tips.js?v=20261216au" defer></script><script src="{p}js/footer-bus.js?v=20261216y" defer></script><script src="{p}js/lang.js?v=20261216ab" defer></script><script src="{p}js/auth.js?v=20261216bf" defer></script><script src="{p}js/notifications.js?v=20261216bf" defer></script>'''
+<script src="{p}js/menu.js?v=20261216bb" defer></script><script src="{p}js/tips.js?v=20261216au" defer></script><script src="{p}js/footer-bus.js?v=20261216y" defer></script><script src="{p}js/lang.js?v=20261216ab" defer></script><script src="{p}js/auth.js?v=20261216bf" defer></script><script src="{p}js/notifications.js?v=20261216bf" defer></script><script src="{p}js/cookie-consent.js?v=20261216bv" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -642,7 +660,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bs"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bu"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -760,7 +778,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bs"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bu"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
 </head><body>
 {HEADER}
 <main>

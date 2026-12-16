@@ -3,6 +3,7 @@ title: "দিনাজপুর জেলার পার্ক ও উদ্�
 category: "দর্শনীয় স্থান"
 district: "দিনাজপুর"
 date: 2026-12-16
+published: 2026-12-16T19:32
 description: "দিনাজপুর জেলার পার্ক ও উদ্যান: রামসাগর জাতীয় উদ্যান, স্বপ্নপুরী বিনোদন উদ্যান, সিংড়া জাতীয় উদ্যান — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Fishing_in_Ramsagor.jpg?width=900"
 cover_credit: "রামসাগর দিঘি, দিনাজপুর — ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"

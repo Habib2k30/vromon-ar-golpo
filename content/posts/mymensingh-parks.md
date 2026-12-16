@@ -3,6 +3,7 @@ title: "ময়মনসিংহ জেলার পার্ক ও উদ�
 category: "দর্শনীয় স্থান"
 district: "ময়মনসিংহ"
 date: 2026-12-16
+published: 2026-12-16T19:39
 description: "ময়মনসিংহ জেলার পার্ক ও উদ্যান: জয়নুল আবেদিন পার্ক, বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের বোটানিক্যাল গার্ডেন, বিপিন পার্ক ও সার্কিট হাউস মাঠ — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267?width=900"
 cover_credit: "জয়নুল আবেদিন পার্ক ও ব্রহ্মপুত্র নদ, ময়মনসিংহ — ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0)"

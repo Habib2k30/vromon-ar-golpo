@@ -3,6 +3,7 @@ title: "নোয়াখালীর পার্কসমূহ — ড্র
 category: "দর্শনীয় স্থান"
 district: "নোয়াখালী"
 date: 2026-12-16
+published: 2026-12-16T19:12
 description: "নোয়াখালীর পার্ক: ড্রিম ওয়ার্ল্ড পার্ক, মাইজদী পৌর পার্ক, নিঝুম দ্বীপ জাতীয় উদ্যান — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(03).jpg?width=900"
 cover_credit: "নিঝুম দ্বীপের বন ও প্রকৃতি, নোয়াখালী — ছবি: সাইফুল আপু (Md Saiful Islam Khan), Wikimedia Commons (CC BY-SA 4.0)"

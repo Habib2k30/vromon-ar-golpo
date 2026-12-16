@@ -3,6 +3,7 @@ title: "টাঙ্গাইল জেলার পার্ক ও বিন�
 category: "দর্শনীয় স্থান"
 district: "টাঙ্গাইল"
 date: 2026-12-16
+published: 2026-12-16T19:50
 description: "টাঙ্গাইলের পার্ক: মধুপুর জাতীয় উদ্যান, পীরগাছা রাবার বাগান, টাঙ্গাইল পৌর উদ্যান, ডিসি লেক, যমুনা সেতু এলাকার নদীপাড় ও উপেন্দ্র সরোবর — কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Pineapple_of_Modhupur_39.jpg?width=900"
 cover_credit: "মধুপুর, টাঙ্গাইল — ছবি: Frameofashik, Wikimedia Commons (CC BY-SA 4.0)"

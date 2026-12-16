@@ -3,6 +3,7 @@ title: "শেরপুর জেলার পার্ক ও উদ্যা�
 category: "দর্শনীয় স্থান"
 district: "শেরপুর"
 date: 2026-12-16
+published: 2026-12-16T19:41
 description: "শেরপুর জেলার পার্ক ও উদ্যান: গজনী অবকাশ কেন্দ্র, মধুটিলা ইকোপার্ক, শহরের অবস্থা ও পরিকল্পনা — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_polo_fishing.jpg?width=900"
 cover_credit: "শেরপুরে পলো বাওয়া উৎসব — ছবি: Ayman Nakib Badhan, Wikimedia Commons"
