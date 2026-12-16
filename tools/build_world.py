@@ -3,9 +3,9 @@
 # ভিসা তথ্য: ২০২৬-এর ডিসেম্বরে একাধিক সূত্রে (সংবাদ/ভিসা-গাইড) মিলিয়ে নেওয়া সাধারণ ধারণা;
 # প্রতিটি কার্ডেই "ভিসার নিয়ম বদলাতে পারে, দূতাবাস/অফিসিয়াল সাইটে যাচাই করুন" সতর্কতা আছে।
 # বাজেট আনুমানিক (জনপ্রতি, বিমান+হোটেল+খাওয়া, ৪–৫ দিন) — যাচাই করে নিতে বলা হয়েছে।
-# ছবি: লাইসেন্স অনিশ্চিত বলে ইমোজি+গ্রেডিয়েন্ট কার্ড (কপিরাইট ঝুঁকি নেই)।
+# কার্ডের ছবি: প্রতিটি দেশের বিস্তারিত পোস্টের Commons কভার (ক্রেডিট পোস্টের ভেতরে, থাম্বনেইলে নয়)।
 # অ্যাডমিনে "বিশ্বভ্রমণ" ক্যাটাগরির পোস্ট হলে build_posts.py এই পেজে নিজে নিজে বসিয়ে দেয়।
-import html, pathlib, sys
+import html, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_districts import ROOT, SITE, ORG, header, footer, seo_tags, breadcrumb_ld, card_img_url
 
@@ -182,6 +182,18 @@ POST_LINKS = {
     "মিশর": "egypt-travel-guide",
 }
 
+
+def post_cover(slug):
+    """দেশের পোস্টের কভার ছবি + জায়গার নাম (alt) — content/posts/<slug>.md থেকে।"""
+    if not slug: return "", ""
+    f = ROOT / "content" / "posts" / f"{slug}.md"
+    if not f.exists(): return "", ""
+    head = f.read_text(encoding="utf-8")[:2000]
+    m = re.search(r'^cover:\s*"?([^"\n]+)"?', head, re.M)
+    c = re.search(r'^cover_credit:\s*"?([^"\n]+)"?', head, re.M)
+    alt = c.group(1).split("—")[0].strip() if c else ""
+    return (card_img_url(m.group(1).strip(), 640) if m else ""), alt
+
 def world_posts_html(world_posts):
     if world_posts:
         cards = []
@@ -212,13 +224,17 @@ def build_world_page(world_posts=None):
         post_slug = POST_LINKS.get(name, "")
         post_btn = (f'<a class="world-post-btn" href="posts/{post_slug}">📖 বিস্তারিত পোস্ট পড়ুন →</a>'
                     if post_slug else "")
+        cover, cover_alt = post_cover(post_slug)
+        hero_img = (f'<img class="world-card-photo" src="{html.escape(cover)}" '
+                    f'alt="{html.escape(cover_alt or name)}" loading="lazy" decoding="async" '
+                    f'onerror="this.remove()">') if cover else ""
         cards.append(f'''<article class="world-card region-{region}" data-region="{region}" data-visa="{visa}" data-search="{search}"
  tabindex="0" role="button" aria-haspopup="dialog" aria-label="{html.escape(name)} — বিস্তারিত দেখুন"
  data-name="{html.escape(name)}" data-emoji="{emoji}" data-region-name="{region_name}"
  data-badge="{html.escape(badge)}" data-visa-detail="{html.escape(visa_detail)}"
  data-places="{html.escape(places)}" data-best="{html.escape(best)}"
  data-budget="{html.escape(budget)}" data-flight="{html.escape(flight)}" data-intro="{html.escape(intro)}" data-post="{post_slug}">
-<div class="world-card-hero"><span class="world-flag" aria-hidden="true">{emoji}</span>
+<div class="world-card-hero">{hero_img}<span class="world-flag" aria-hidden="true">{emoji}</span>
 <span class="world-visa-badge visa-{visa}">{html.escape(badge)}</span></div>
 <div class="world-card-body"><h2>{html.escape(name)}</h2>
 <p class="world-region">🌐 {region_name} · ✈️ {html.escape(flight)}</p>
@@ -374,7 +390,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216ap"><link rel="stylesheet" href="css/world.min.css?v=20261216ar">
+<link rel="stylesheet" href="css/style.min.css?v=20261216ap"><link rel="stylesheet" href="css/world.min.css?v=20261216as">
 </head><body>
 {header("", "world")}
 <main>{main_html}</main>

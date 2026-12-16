@@ -162,3 +162,14 @@
  .world-hero::after,.world-card,.combo-card,.world-post-card{animation:none}
  .world-card:hover,.combo-card:hover,.world-post-card:hover{transform:none}
 }
+
+/* দেশের কার্ডে জায়গার ছবি (পোস্টের কভার) */
+.world-card-hero{height:196px;padding:0}
+.world-card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.world-card:hover .world-card-photo{transform:scale(1.07)}
+.world-card-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,20,20,.28),transparent 42%,transparent 62%,rgba(20,20,20,.38));pointer-events:none}
+.world-card-hero::after{z-index:1}
+.world-card-hero .world-flag{position:absolute;left:14px;bottom:12px;z-index:2;width:56px;height:56px;font-size:2rem}
+.world-card-hero .world-visa-badge{position:absolute;top:12px;right:12px;z-index:2}
+@media(max-width:560px){.world-card-hero{height:168px}.world-card-hero .world-flag{width:48px;height:48px;font-size:1.7rem}}
+@media(prefers-reduced-motion:reduce){.world-card:hover .world-card-photo{transform:none}}
