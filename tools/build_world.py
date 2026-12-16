@@ -212,7 +212,7 @@ def build_world_page(world_posts=None):
         post_slug = POST_LINKS.get(name, "")
         post_btn = (f'<a class="world-post-btn" href="posts/{post_slug}">📖 বিস্তারিত পোস্ট পড়ুন →</a>'
                     if post_slug else "")
-        cards.append(f'''<article class="world-card" data-region="{region}" data-visa="{visa}" data-search="{search}"
+        cards.append(f'''<article class="world-card region-{region}" data-region="{region}" data-visa="{visa}" data-search="{search}"
  tabindex="0" role="button" aria-haspopup="dialog" aria-label="{html.escape(name)} — বিস্তারিত দেখুন"
  data-name="{html.escape(name)}" data-emoji="{emoji}" data-region-name="{region_name}"
  data-badge="{html.escape(badge)}" data-visa-detail="{html.escape(visa_detail)}"
@@ -374,7 +374,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216ap"><link rel="stylesheet" href="css/world.min.css?v=20261216am">
+<link rel="stylesheet" href="css/style.min.css?v=20261216ap"><link rel="stylesheet" href="css/world.min.css?v=20261216ar">
 </head><body>
 {header("", "world")}
 <main>{main_html}</main>

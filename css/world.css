@@ -90,3 +90,75 @@
 
 .world-post-btn{display:inline-block;margin-top:.7rem;background:#e85d04;color:#fff;font-weight:700;text-decoration:none;padding:.55rem 1rem;border-radius:999px}
 .world-post-btn:hover{background:#141414}
+
+/* ===== প্রিমিয়াম পলিশ (2026-12-16) ===== */
+.world-hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% -10%,rgba(255,183,3,.45),transparent 60%),radial-gradient(700px 380px at -10% 110%,rgba(232,93,4,.55),transparent 60%),linear-gradient(145deg,#141414 0%,#5c2408 45%,#7c2d12 68%,#e85d04 135%);padding:56px 0 46px}
+.world-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:26px 26px;opacity:.5;pointer-events:none}
+.world-hero::after{content:"🌍";position:absolute;right:-30px;top:-70px;font-size:330px;line-height:1;opacity:.16;pointer-events:none;animation:worldFloat 9s ease-in-out infinite}
+@keyframes worldFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(22px) rotate(4deg)}}
+.world-hero .container{position:relative;z-index:1}
+.world-hero h1{font-size:clamp(2.2rem,6vw,3.4rem);text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.world-hero h1::after{content:"";display:block;width:96px;height:5px;border-radius:99px;margin-top:12px;background:linear-gradient(90deg,#ffb703,#e85d04)}
+.world-stats li{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.45);border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.18);backdrop-filter:blur(8px);transition:transform .2s}
+.world-stats li:hover{transform:translateY(-3px)}
+.world-stats strong{color:#ffb703}
+.world-tools{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1.5px solid rgba(255,183,3,.65);border-radius:20px;box-shadow:0 22px 44px rgba(0,0,0,.28)}
+#worldSearch{border-radius:999px;padding:.95rem 1.3rem;box-shadow:inset 0 2px 8px rgba(232,93,4,.08)}
+#worldSearch:focus{box-shadow:0 0 0 4px rgba(232,93,4,.18)}
+.world-chip{transition:all .18s}
+.world-chip:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(232,93,4,.18)}
+.world-chip.active{background:linear-gradient(135deg,#e85d04,#ffb703);border-color:transparent;box-shadow:0 8px 18px rgba(232,93,4,.35)}
+.world-count{font-weight:700;color:#c94e03}
+@keyframes worldFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.world-card,.combo-card,.world-post-card{animation:worldFadeUp .55s ease both}
+.world-grid .world-card:nth-child(2),.combo-grid .combo-card:nth-child(2){animation-delay:.05s}
+.world-grid .world-card:nth-child(3),.combo-grid .combo-card:nth-child(3){animation-delay:.1s}
+.world-grid .world-card:nth-child(4){animation-delay:.15s}
+.world-grid .world-card:nth-child(5){animation-delay:.2s}
+.world-grid .world-card:nth-child(6){animation-delay:.25s}
+.world-card{border-radius:22px;border:1px solid #f6e3d2;box-shadow:0 6px 20px rgba(20,20,20,.06);transition:transform .25s,box-shadow .25s}
+.world-card:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 24px 44px rgba(232,93,4,.22)}
+.world-card-hero{position:relative;padding:1.25rem 1.3rem;overflow:hidden}
+.world-card-hero::after{content:"✈️";position:absolute;right:14px;bottom:-8px;font-size:2.4rem;opacity:.18;transform:rotate(18deg)}
+.world-card.region-asia .world-card-hero{background:linear-gradient(135deg,#fff1d6,#ffc98a 60%,#ff9e4f)}
+.world-card.region-middleeast .world-card-hero{background:linear-gradient(135deg,#141414,#5c2408 65%,#a63d06)}
+.world-card.region-other .world-card-hero{background:linear-gradient(135deg,#e85d04,#ff8a3d 55%,#ffb703)}
+.world-flag{width:76px;height:76px;display:grid;place-items:center;background:#fff;border-radius:50%;font-size:2.7rem;box-shadow:0 12px 24px rgba(0,0,0,.18),inset 0 0 0 3px rgba(255,183,3,.55);transition:transform .25s}
+.world-card:hover .world-flag{transform:scale(1.08) rotate(-4deg)}
+.world-visa-badge{box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.world-card h2{font-family:"Noto Serif Bengali",serif;font-size:1.38rem}
+.world-meta{gap:.4rem}
+.world-meta span{background:#fff8f1;border:1px solid #f6e3d2;border-radius:10px;padding:.38rem .65rem;color:#444}
+.world-link{font-size:1rem}
+.world-post-btn{background:linear-gradient(135deg,#e85d04,#ff8a3d);box-shadow:0 10px 20px rgba(232,93,4,.32);transition:all .2s;text-align:center}
+.world-post-btn:hover{background:#141414;transform:translateY(-2px)}
+.world-section h2{position:relative;padding-left:18px}
+.world-section h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;border-radius:99px;background:linear-gradient(180deg,#ffb703,#e85d04)}
+.combo-card{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 6px 20px rgba(20,20,20,.06);transition:transform .25s,box-shadow .25s}
+.combo-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#141414,#e85d04,#ffb703)}
+.combo-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(232,93,4,.2)}
+.combo-emoji{border-radius:50%;width:64px;height:64px;display:grid;place-items:center;padding:0;box-shadow:0 10px 20px rgba(232,93,4,.22)}
+.combo-route{display:inline-block;background:#fff8f1;border:1.5px dashed #ffb27a;border-radius:999px;padding:.32rem .8rem;color:#c94e03}
+.combo-steps{list-style:none;padding-left:0;counter-reset:comboStep;position:relative}
+.combo-steps::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;border-left:2px dashed #ffd9bd}
+.combo-steps li{position:relative;padding-left:46px;counter-increment:comboStep}
+.combo-steps li::before{content:counter(comboStep);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e85d04,#ffb703);color:#fff;font-weight:700;box-shadow:0 6px 14px rgba(232,93,4,.35);z-index:1}
+.combo-tips{border-left:4px solid #ffb703}
+.world-post-card{border-radius:20px;transition:transform .25s,box-shadow .25s}
+.world-post-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(232,93,4,.2)}
+.world-post-thumb img{transition:transform .4s}
+.world-post-card:hover .world-post-thumb img{transform:scale(1.06)}
+.world-note{background:linear-gradient(135deg,#fff4ea,#ffe7d2);border:1px solid #ffd9bd;box-shadow:0 14px 30px rgba(232,93,4,.12)}
+.world-modal{border-top:7px solid #e85d04;border-radius:24px}
+.world-modal-emoji{border-radius:50%;width:82px;height:82px;display:grid;place-items:center;padding:0;box-shadow:0 12px 24px rgba(232,93,4,.25)}
+@media(max-width:560px){
+ .world-hero{padding:38px 0 34px}
+ .world-hero::after{font-size:190px;right:-50px;top:-40px}
+ .world-flag{width:64px;height:64px;font-size:2.3rem}
+ .world-stats li{flex:1 1 40%}
+ .world-tools{padding:14px;border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-hero::after,.world-card,.combo-card,.world-post-card{animation:none}
+ .world-card:hover,.combo-card:hover,.world-post-card:hover{transform:none}
+}
