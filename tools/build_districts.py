@@ -489,9 +489,9 @@ def header(p="", current=""):
     home = p if p else "./"
     items=[("home","হোম",home),("posts","ভ্রমণ পোস্ট",p+"posts/"),
            ("hotels","হোটেল",p+"hotels"),("train","ট্রেনের তথ্য",p+"train"),
-           ("calculator","ক্যালকুলেটর",p+"calculator"),("profile","👤 আমার প্রোফাইল",p+"profile"),("about","আমার সম্পর্কে",p+"about")]
+           ("calculator","ক্যালকুলেটর",p+"calculator"),("profile","👤 <span class=\"nav-profile-label\">আমার প্রোফাইল</span>",p+"profile"),("about","আমার সম্পর্কে",p+"about")]
     def nav_item(k,t,u):
-        cls="nav-about" if k=="about" else ("nav-profile" if k=="profile" else "")
+        cls="nav-about" if k=="about" else ("nav-profile" if k=="profile" else ("nav-calc" if k=="calculator" else ""))
         if k==current: cls=(cls+" active").strip()
         cur=' aria-current="page"' if k==current else ""
         cls_attr=f' class="{cls}"' if cls else ""
@@ -582,8 +582,8 @@ def footer(p=""):
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
-<a href="{p}calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
-<script src="{p}js/menu.js?v=20261216ae" defer></script><script src="{p}js/tips.js?v=20261216au" defer></script><script src="{p}js/footer-bus.js?v=20261216y" defer></script><script src="{p}js/lang.js?v=20261216ab" defer></script><script src="{p}js/auth.js?v=20261216ba" defer></script>'''
+<a href="{p}profile"><span>👤</span>প্রোফাইল</a></nav>
+<script src="{p}js/menu.js?v=20261216bb" defer></script><script src="{p}js/tips.js?v=20261216au" defer></script><script src="{p}js/footer-bus.js?v=20261216y" defer></script><script src="{p}js/lang.js?v=20261216ab" defer></script><script src="{p}js/auth.js?v=20261216ba" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -621,7 +621,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216ba"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bb"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -720,7 +720,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216ba"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bb"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 </head><body>
 {HEADER}
 <main>

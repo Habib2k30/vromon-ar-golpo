@@ -1427,3 +1427,141 @@ body{top:0!important}
 .profile-toast.error{background:#b42318}
 .contrib-photo{overflow:hidden}
 .contrib-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+/* ===== হেডার সৌন্দর্য: টপবার + মেনু প্রিমিয়াম (সাদা/কমলা/কালো, সবুজ নেই) =====
+   টপবারে গভীর কমলা গ্রেডিয়েন্ট + বিন্দু-প্যাটার্ন, টিপস গ্লাস পিলে,
+   সোশ্যাল গ্লাস বৃত্তে, ভাষা পিল ডানপাশে। হেডার sticky গ্লাস, নিচে
+   কমলা গ্রেডিয়েন্ট লাইন, মেনু পিল hover + কমলা আন্ডারলাইন, active
+   গ্রেডিয়েন্ট পিল, আমার প্রোফাইল কালো পিলে সবসময় দৃশ্যমান। */
+.topbar .container,.site-header .container{width:min(1320px,97%)}
+.topbar{background:linear-gradient(90deg,#c2410c 0%,#ea580c 34%,#f97316 55%,#ea580c 80%,#c2410c 100%);border-bottom:0;box-shadow:inset 0 -1px 0 rgba(0,0,0,.18),0 4px 16px rgba(194,65,12,.28)}
+.topbar::before{display:block;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:18px 18px;opacity:.55}
+.topbar-inner{padding:8px 0;gap:14px}
+.topbar-text{background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:4px 16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);font-size:.9rem;line-height:1.55}
+.topbar-social{gap:9px}
+.topbar-social a{width:32px;height:32px;padding:0;border-radius:50%;align-items:center;justify-content:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.16);filter:none;transition:background .18s,color .18s,transform .18s,box-shadow .18s}
+.topbar-social a:hover{background:#fff;color:#e85d04;transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.24)}
+.topbar .lang-toggle{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.55);padding:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.18)}
+.topbar .lang-toggle button{padding:.34rem .78rem;transition:background .18s,color .18s}
+.topbar .lang-toggle button:not(.active):hover{background:rgba(255,255,255,.22)}
+.topbar .lang-toggle button.active{background:linear-gradient(180deg,#fff,#fff1e3);color:#c2410c;box-shadow:0 3px 9px rgba(0,0,0,.22)}
+.topbar .lang-toggle .lang-sep{opacity:.55}
+
+/* হেডার: sticky গ্লাস + নিচে কমলা গ্রেডিয়েন্ট লাইন + নরম ছায়া */
+.site-header{background:linear-gradient(180deg,rgba(255,250,243,.95),rgba(255,255,255,.95));-webkit-backdrop-filter:blur(14px) saturate(1.45);backdrop-filter:blur(14px) saturate(1.45);border-bottom:1px solid #ffd9bd;box-shadow:0 12px 32px rgba(124,45,18,.13)}
+.site-header::before{opacity:.07}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#ffb703,#f97316 32%,#e85d04 55%,#f97316 78%,#ffb703);pointer-events:none}
+.header-inner{padding:9px 0;gap:14px;flex-wrap:nowrap}
+.brand{flex:none;padding:4px 12px 4px 6px;border-radius:16px;transition:background .18s,box-shadow .18s}
+.brand:hover{background:rgba(255,241,227,.85);box-shadow:0 8px 20px rgba(232,93,4,.14)}
+.brand-logo{height:46px}
+
+/* মেনু: পিল hover, কমলা আন্ডারলাইন, active গ্রেডিয়েন্ট পিল — এক লাইনেই */
+.main-nav{gap:3px;font-size:.96rem;flex-wrap:nowrap}
+.main-nav>a,.main-nav .nav-drop-toggle{position:relative;padding:8px 11px;border-radius:999px;transition:background .18s,color .18s,box-shadow .18s}
+.main-nav>a::after,.main-nav .nav-drop-toggle::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ffb703,#e85d04);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.main-nav>a:hover,.main-nav .nav-drop-toggle:hover{background:#fff1e3;color:#c2410c}
+.main-nav>a:hover::after,.main-nav .nav-drop-toggle:hover::after{transform:scaleX(1)}
+.main-nav>a.active,.main-nav .nav-drop-toggle.active{background:linear-gradient(135deg,#f97316,#e85d04 58%,#c2410c);color:#fff;box-shadow:0 9px 20px rgba(232,93,4,.36)}
+.main-nav>a.active::after,.main-nav .nav-drop-toggle.active::after{background:#fff;transform:scaleX(1);opacity:.9}
+.main-nav .caret{display:inline-block;transition:transform .2s}
+.has-drop:hover .caret,.has-drop.open .caret{transform:rotate(180deg)}
+.main-nav>a.active .caret,.main-nav .nav-drop-toggle.active .caret{color:#fff}
+/* আমার প্রোফাইল: কালো পিল, ডেস্কটপে সবসময় দৃশ্যমান */
+.main-nav>a.nav-profile{background:#141414;color:#fff;box-shadow:0 9px 20px rgba(20,20,20,.28)}
+.main-nav>a.nav-profile:hover{background:linear-gradient(135deg,#f97316,#e85d04);color:#fff}
+.main-nav>a.nav-profile::after{background:#ffb703}
+.main-nav>a.nav-profile.active{background:linear-gradient(135deg,#f97316,#e85d04 58%,#c2410c)}
+/* ⋮ বাটন: গোল গ্লাস */
+.nav-more-btn{width:38px;height:38px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff4ea;border:1px solid #ffd9bd;color:#7c2d12;transition:background .18s,color .18s,transform .18s,box-shadow .18s}
+.nav-more-btn:hover,.nav-more-btn:focus-visible,.has-more.open .nav-more-btn{background:linear-gradient(135deg,#f97316,#e85d04);color:#fff;box-shadow:0 9px 20px rgba(232,93,4,.36);transform:translateY(-1px)}
+
+/* ড্রপডাউন প্যানেল: প্রিমিয়াম কার্ড */
+.drop-panel,.more-panel{top:calc(100% + 14px);border:1px solid #f3c49b;border-top:3px solid #f97316;border-radius:18px;padding:10px;box-shadow:0 30px 64px rgba(60,30,5,.26)}
+.drop-panel a,.more-panel a{border-radius:12px;padding:10px 12px;transition:background .15s,color .15s,transform .15s}
+.drop-panel a:hover,.drop-panel a:focus-visible,.more-panel a:hover,.more-panel a:focus-visible{background:linear-gradient(90deg,#fff1e3,#fffaf3);color:#c2410c;transform:translateX(2px)}
+.drop-sub{border:1px solid #f3c49b;border-radius:18px;padding:10px;box-shadow:0 30px 64px rgba(60,30,5,.26)}
+.story-panel{width:322px}
+.story-ico{background:linear-gradient(145deg,#fff4ea,#ffd9bd);border-color:#f3c49b;box-shadow:0 5px 12px rgba(232,93,4,.14)}
+.story-panel a:hover .story-ico{background:linear-gradient(135deg,#f97316,#e85d04);border-color:#e85d04}
+
+/* ডেস্কটপ ফিট: প্রোফাইল রেখে আমার সম্পর্কে/ক্যালকুলেটর আগে ⋮-তে যায় */
+@media(max-width:1320px){
+  .main-nav{gap:2px;font-size:.93rem}
+  .main-nav>a,.main-nav .nav-drop-toggle{padding:8px}
+  .brand-logo{height:44px}
+}
+@media(max-width:1180px){
+  .main-nav{font-size:.91rem}
+  .main-nav>a,.main-nav .nav-drop-toggle{padding:7px 8px}
+  .main-nav .nav-about,.main-nav>a[href$="calculator"]{display:none}
+  .brand-logo{height:40px}
+  .nav-more-btn{width:36px;height:36px}
+}
+
+/* হ্যামবার্গার + বটম ন্যাভ: ১০২৪px থেকে (মেনু চেপে না গিয়ে সুন্দর থাকে) */
+@media(max-width:1024px){
+  .menu-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:46px;min-width:46px;min-height:46px;padding:0;border-radius:50%;background:#fff4ea;border:1px solid #ffd9bd;box-shadow:0 7px 18px rgba(232,93,4,.16);transition:background .18s,box-shadow .18s}
+  .menu-btn span{width:22px;height:2.6px;margin:2.6px 0;background:#141414;border-radius:3px;transition:transform .22s,opacity .18s,background .18s}
+  .menu-btn:hover{background:#ffe7d2}
+  .menu-btn[aria-expanded="true"]{background:linear-gradient(135deg,#f97316,#e85d04);box-shadow:0 10px 22px rgba(232,93,4,.38)}
+  .menu-btn[aria-expanded="true"] span{background:#fff}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7.8px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.8px) rotate(-45deg)}
+  .brand-logo{height:40px}
+  .main-nav{position:absolute;top:calc(100% + 3px);left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:2px;font-size:1rem;max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,rgba(255,250,243,.98),rgba(255,255,255,.98));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #ffd9bd;border-radius:0 0 22px 22px;box-shadow:0 30px 56px rgba(60,30,5,.24);padding:12px 4% 16px}
+  .main-nav.open{display:flex}
+  .main-nav>a,.main-nav .nav-drop-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;padding:11px 14px;border-radius:13px;border-bottom:1px solid #ffe9d6;text-align:left}
+  .main-nav>a::after,.main-nav .nav-drop-toggle::after{display:none}
+  .main-nav .nav-about,.main-nav>a[href$="calculator"]{display:flex}
+  .main-nav>a.nav-profile{justify-content:center;margin:8px 0 4px;border-bottom:0;font-weight:700}
+  .main-nav a.nav-mobile-only{display:flex}
+  .has-drop,.has-story,.has-more{display:block}
+  .drop-panel,.more-panel{position:static;transform:none;width:auto;opacity:1;visibility:visible;display:none;box-shadow:none;border:0;border-top:0;border-radius:0;padding:2px 0 8px 12px}
+  .drop-panel::before{display:none}
+  .has-drop.open .drop-panel,.has-more.open .more-panel{display:block}
+  .has-drop:hover .drop-panel,.has-drop:focus-within .drop-panel{transform:none}
+  .drop-panel a,.more-panel a{min-height:46px;padding:10px 10px;border-bottom:0}
+  .drop-sub{position:static;width:auto;max-height:none;opacity:1;visibility:visible;display:none;box-shadow:none;border:0;padding:0 0 4px 16px}
+  .drop-sub::before{display:none}
+  .drop-div.open .drop-sub{display:block}
+  .drop-div .drop-arrow{transition:transform .18s}
+  .drop-div.open .drop-arrow{transform:rotate(90deg)}
+  .nav-more-btn{display:flex;width:100%;height:auto;min-height:50px;padding:11px 14px;border-radius:13px;justify-content:flex-start;border:0;background:transparent;box-shadow:none;color:#141414}
+  .has-more.open .nav-more-btn{background:#fff1e3;color:#c2410c;box-shadow:none;transform:none}
+  .story-panel{width:auto}
+  .story-panel a{min-height:52px}
+  .story-arrow{display:none}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:linear-gradient(180deg,rgba(255,250,243,.96),rgba(255,255,255,.97));-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid #ffd9bd;box-shadow:0 -12px 32px rgba(124,45,18,.16);padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+  .mobile-nav::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:linear-gradient(90deg,#ffb703,#f97316 35%,#e85d04 60%,#ffb703)}
+  .mobile-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:4px 1px;border-radius:15px;font-size:.76rem;font-weight:700;line-height:1.3;color:#3d2c1e;white-space:nowrap;transition:background .16s,color .16s,transform .16s}
+  .mobile-nav a span{font-size:1.22rem;line-height:1.2}
+  .mobile-nav a:active,.mobile-nav a:focus-visible{background:#fff1e3;color:#c2410c;transform:translateY(-2px)}
+}
+@media(max-width:640px){
+  .topbar-inner{gap:9px;padding:7px 0}
+  .topbar-text{padding:5px 12px;border-radius:16px;font-size:.8rem}
+  .topbar-social{gap:7px}
+  .topbar-social a{width:29px;height:29px}
+  .topbar .lang-toggle button{padding:.32rem .58rem}
+  .brand{padding:3px 6px 3px 2px}
+  .brand-logo{height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  .topbar-social a,.main-nav>a,.main-nav .nav-drop-toggle,.main-nav>a::after,.main-nav .nav-drop-toggle::after,.nav-more-btn,.menu-btn span,.mobile-nav a,.drop-panel a,.more-panel a{transition:none}
+  .topbar-social a:hover,.nav-more-btn:hover,.mobile-nav a:active{transform:none}
+}
+
+/* ===== সার্চ ড্রপডাউন: জনপ্রিয় চিপস/স্ট্যাটস কার্ডের ওপরে =====
+   গ্লাস চিপস/কার্ডের backdrop-filter+transform নিজস্ব stacking context
+   বানিয়ে ফলাফল ঢেকে দিত; সার্চ বক্সকে ওপরে তুলে দেওয়া হলো। */
+.hero{overflow:visible}
+.hero-content{position:relative;z-index:3}
+.hero-search{position:relative;z-index:60}
+.hero-search .search-results{position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:70;max-height:min(68vh,560px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff}
+.hero-tags,.hero-stats{position:relative;z-index:1}
+@media(max-width:640px){
+  .hero-search .search-results{max-height:min(62vh,520px)}
+}

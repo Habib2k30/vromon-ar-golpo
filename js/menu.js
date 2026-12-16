@@ -110,7 +110,7 @@
   panel.innerHTML = html;
   wrap.appendChild(panel);
 
-  var mobile = function () { return window.matchMedia("(max-width:820px)").matches; };
+  var mobile = function () { return window.matchMedia("(max-width:1024px)").matches; };
   function setExpanded(open) { toggle.setAttribute("aria-expanded", open); }
 
   wrap.addEventListener("mouseenter", function () { wrap.classList.remove("closed"); setExpanded(true); });
