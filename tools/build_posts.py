@@ -13,7 +13,7 @@ CATEGORY_SLUG = {
     "জেলা গাইড": "district-guide", "দর্শনীয় স্থান": "sightseeing-place",
     "হোটেল ও রিসোর্ট": "hotel-resort",
     "ট্রেনের তথ্য": "train", "ট্রিপ প্ল্যানার": "trip-planner",
-    "ভ্রমণ টিপস": "travel-tips", "ঘোষণা": "announcement",
+    "ভ্রমণ টিপস": "travel-tips", "ঘোষণা": "announcement", "বিশ্বভ্রমণ": "world",
 }
 
 # জেলার নাম -> slug / বিভাগ (অ্যাডমিনে জেলা বাছলে ম্যাপ ও হোটেল পেজে বসানোর জন্য)
@@ -46,6 +46,14 @@ PLACE_ALIASES = {
     "নীলফামারী": ["Nilphamari"], "পঞ্চগড়": ["Panchagarh"], "ঠাকুরগাঁও": ["Thakurgaon"],
     "ময়মনসিংহ": ["Mymensingh"], "জামালপুর": ["Jamalpur"], "নেত্রকোণা": ["Netrokona"],
     "শেরপুর": ["Sherpur"],
+    # বিশ্বভ্রমণ — দেশের নাম (ইংরেজিতে খুঁজলেও বিশ্বভ্রমণ পোস্ট আসবে)
+    "ভারত": ["India"], "নেপাল": ["Nepal"], "ভুটান": ["Bhutan"],
+    "থাইল্যান্ড": ["Thailand", "Bangkok"], "মালয়েশিয়া": ["Malaysia", "Kuala Lumpur"],
+    "সিঙ্গাপুর": ["Singapore"], "ইন্দোনেশিয়া": ["Indonesia"], "বালি": ["Bali"],
+    "মালদ্বীপ": ["Maldives"], "শ্রীলঙ্কা": ["Sri Lanka"], "দুবাই": ["Dubai", "UAE"],
+    "সৌদি আরব": ["Saudi Arabia", "Umrah"], "তুরস্ক": ["Turkey", "Turkiye", "Istanbul"],
+    "ভিয়েতনাম": ["Vietnam"], "চীন": ["China"], "জাপান": ["Japan"], "মিশর": ["Egypt"],
+    "বিশ্বভ্রমণ": ["World Travel", "International"],
     # পরিচিত জায়গা ও সাধারণ শব্দ
     "কুয়াকাটা": ["Kuakata"], "সেন্ট মার্টিন": ["Saint Martin", "St Martin", "St. Martin"],
     "সেন্টমার্টিন": ["Saint Martin", "St Martin"], "সাজেক": ["Sajek"],
@@ -262,7 +270,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216ah"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216aj"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -1070,7 +1078,7 @@ def place_map_home(posts):
     # ম্যাপের lazy-load তালিকায় পিনের ডেটা + লজিক (ম্যাপের কাছাকাছি গেলেই লোড)
     text = re.sub(r'\["js/posts-index\.js[^]]*\]',
                   '["js/posts-index.js?v=20261216c","js/map.js?v=20261216f",'
-                  '"js/place-pins-data.js?v=20261216ah","js/place-map.js?v=20261216ah"]',
+                  '"js/place-pins-data.js?v=20261216ah","js/place-map.js?v=20261216ai"]',
                   text, count=1)
     idx.write_text(text, encoding="utf-8")
     print(f"place pins: {len(pins)} pins, " +
@@ -1246,6 +1254,11 @@ def main():
     famous_count = famous_page(posts)
     explore_count = explore_page(posts)
     submit_page()
+    # বিশ্বভ্রমণ পেজ — অ্যাডমিনে "বিশ্বভ্রমণ" ক্যাটাগরির পোস্ট এখানে নিজে নিজে বসে
+    from build_world import build_world_page
+    world_posts = sorted([p for p in posts if p["category"] == "বিশ্বভ্রমণ"],
+                         key=lambda p: p.get("date", ""), reverse=True)
+    build_world_page(world_posts)
 
     # পোস্ট ইনডেক্স — ম্যাপের প্যানেল জেলা অনুযায়ী পোস্ট দেখাতে ব্যবহার করে
     index = {}

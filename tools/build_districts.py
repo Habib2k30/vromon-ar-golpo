@@ -488,8 +488,8 @@ def breadcrumb_ld(items):
 def header(p="", current=""):
     home = p if p else "./"
     items=[("home","হোম",home),("posts","ভ্রমণ পোস্ট",p+"posts/"),
-           ("hotels","হোটেল ও রিসোর্ট",p+"hotels"),("train","ট্রেনের তথ্য",p+"train"),
-           ("calculator","বাজেট ক্যালকুলেটর",p+"calculator"),("about","আমার সম্পর্কে",p+"about")]
+           ("hotels","হোটেল",p+"hotels"),("train","ট্রেনের তথ্য",p+"train"),
+           ("calculator","ক্যালকুলেটর",p+"calculator"),("about","আমার সম্পর্কে",p+"about")]
     def nav_item(k,t,u):
         cls="nav-about" if k=="about" else ""
         if k==current: cls=(cls+" active").strip()
@@ -515,13 +515,17 @@ def header(p="", current=""):
            + story_item(p+"popular","🔥","জনপ্রিয় গাইড","পাঠকদের সবচেয়ে পছন্দের গাইড")
            + story_item(p+"submit","📩","আমাদেরকে পাঠান","আপনার এলাকার তথ্য ও ছবি পাঠান")
            + f'</span></span>')
-    nav=nav_item(*items[0])+drop+story+"".join(nav_item(*i) for i in items[1:])
+    # "বিশ্বভ্রমণ" মেনু — সমগ্র বাংলাদেশের পাশে
+    world_cur=' aria-current="page" class="active"' if current=="world" else ""
+    world=f'<a href="{p}world"{world_cur}>বিশ্বভ্রমণ</a>'
+    nav=nav_item(*items[0])+drop+world+story+"".join(nav_item(*i) for i in items[1:])
     # ⋮ (তিন ডট) মেনু: সার্চসহ সেকেন্ডারি পেজগুলো; টগল js/menu.js-এ
     more=(f'<span class="nav-item has-more" data-more-menu>'
           f'<button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="আরও মেনু"><span aria-hidden="true">⋮</span></button>'
           f'<span class="more-panel" role="menu">'
           f'<a role="menuitem" href="{home}#heroSearch">🔍 সার্চ</a>'
           f'<a role="menuitem" href="{p}explore">🧭 এক্সপ্লোর</a>'
+          f'<a role="menuitem" href="{p}world">🌍 বিশ্বভ্রমণ — বিশ্ব দেখুন</a>'
           f'<a role="menuitem" href="{p}famous">⭐ বিখ্যাত দর্শনীয় স্থান</a>'
           f'<a role="menuitem" href="{p}food">🍽️ বিখ্যাত খাবার</a>'
           f'<a role="menuitem" href="{p}submit">📩 আমাদেরকে পাঠান</a>'
@@ -559,19 +563,17 @@ def footer(p=""):
 <p class="footer-tagline">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</p>
 <p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p>
 <p class="footer-chips"><span>৬৪ জেলার গাইড</span><span>৮ বিভাগ</span><span>হোটেলের ফোন নম্বরসহ</span></p></div>
-<nav aria-label="গাইড মেনু"><h3>গাইড</h3>
-<a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="{p}explore">এক্সপ্লোর</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}famous">বিখ্যাত দর্শনীয় স্থান</a><a href="{p}food">বিখ্যাত খাবার</a><a href="{p}posts/">ভ্রমণ পোস্ট</a>
-<a href="{p}posts/category-hotel-resort">এলাকা অনুযায়ী হোটেল পোস্ট</a><a href="{home}#map">মানচিত্রে জেলা খুঁজুন</a></nav>
-<nav aria-label="টুলস মেনু"><h3>টুলস</h3>
-<a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}train">ট্রেনের তথ্য</a><a href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>
-<a href="{p}about">আমার সম্পর্কে</a><a href="{p}contact">যোগাযোগ</a><a href="{p}submit">📩 আমাদেরকে পাঠান</a>
-<a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a></nav>
+<nav class="footer-links" aria-label="গাইড মেনু"><h3>গাইড</h3>
+<a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}world">বিশ্বভ্রমণ</a></nav>
+<nav class="footer-links" aria-label="টুলস মেনু"><h3>টুলস</h3>
+<a href="{p}train">ট্রেনের তথ্য</a><a href="{p}calculator">বাজেট ক্যালকুলেটর</a><a href="{p}submit">📩 আমাদেরকে পাঠান</a><a href="{p}contact">যোগাযোগ</a></nav>
 <nav class="footer-social" aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
 <a class="social-btn btn-fb" href="{FB}" target="_blank" rel="noopener"><span class="social-ico ico-fb" aria-hidden="true">f</span><span class="social-text"><strong>ফেসবুক গ্রুপ —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
 <a class="social-btn btn-yt" href="{YT}" target="_blank" rel="noopener"><span class="social-ico ico-yt" aria-hidden="true">▶</span><span class="social-text"><strong>ইউটিউব —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
 <a class="social-btn btn-tt" href="{TT}" target="_blank" rel="noopener"><span class="social-ico ico-tt" aria-hidden="true">♪</span><span class="social-text"><strong>টিকটক —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
 <a class="social-btn btn-play" href="{PLAY}" target="_blank" rel="noopener"><span class="social-ico ico-play" aria-hidden="true">▶</span><span class="social-text"><strong>গুগল প্লে স্টোর —</strong><small>Imaginex Creations</small></span><span class="social-arrow" aria-hidden="true">→</span></a></nav>
 </div><div class="container footer-bottom">
+<nav class="footer-small-links" aria-label="অন্যান্য লিংক"><a href="{p}privacy-policy">গোপনীয়তা নীতি</a><span aria-hidden="true">·</span><a href="{p}terms">শর্তাবলি</a><span aria-hidden="true">·</span><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><span aria-hidden="true">·</span><a href="{p}about">আমার সম্পর্কে</a></nav>
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p class="footer-copy">© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
 <p class="footer-powered">ভ্রমণ আর গল্প — Powered by <a href="{PLAY}" target="_blank" rel="noopener">Imaginex Creations</a></p>
@@ -618,7 +620,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216ah"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216aj"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -717,7 +719,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216ah"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216aj"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 </head><body>
 {HEADER}
 <main>

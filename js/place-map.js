@@ -2,12 +2,20 @@
 // ডেটা: js/place-pins-data.js (tools/build_posts.py দিয়ে তৈরি)।
 // পিনের অবস্থান আনুমানিক — জেলার কেন্দ্রের চারপাশে ছড়ানো।
 (function () {
+  var tries = 0;
+  function init() {
   var svg = document.getElementById("bdMap");
   var pins = window.PLACE_PINS || [];
   var btnDistrict = document.getElementById("mapModeDistrict");
   var btnPlaces = document.getElementById("mapModePlaces");
   var tools = document.getElementById("placeMapTools");
-  if (!svg || !btnDistrict || !btnPlaces || !tools || !pins.length) return;
+  if (!svg || !btnDistrict || !btnPlaces || !tools) return;
+  if (!pins.length) { // ডেটা ফাইল এখনো লোড হয়নি — অপেক্ষা করে আবার চেষ্টা
+    if (tries++ < 100) setTimeout(init, 100);
+    return;
+  }
+  if (window.__placeMapReady) return;
+  window.__placeMapReady = true;
 
   var panel = document.getElementById("mapPanel");
   var card = document.getElementById("placeCard");
@@ -181,7 +189,7 @@
     });
   }
   function closeCard() {
-    card.hidden = true;
+    if (card) card.hidden = true;
     if (selected && pinEl[selected.slug]) pinEl[selected.slug].classList.remove("selected");
     selected = null;
   }
@@ -238,7 +246,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       if (modal && !modal.hidden) closePlan();
-      else if (!card.hidden) closeCard();
+      else if (card && !card.hidden) closeCard();
     }
   });
 
@@ -276,4 +284,7 @@
   btnPlaces.addEventListener("click", function () { setMode(true); });
 
   setPlan(getPlan());
+  if (window.__pendingMapMode) setMode(true);
+  }
+  init();
 })();
