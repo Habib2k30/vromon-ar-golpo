@@ -3,7 +3,7 @@
 # প্রতিটি পোস্ট তার ক্যাটাগরির পেজে নিজে নিজে বসে যায়।
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld
+from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url
 
 CONTENT = ROOT / "content" / "posts"
 OUT = ROOT / "posts"
@@ -83,8 +83,28 @@ def post_cards(items, prefix=""):
             chips += f'<span class="chip">📍 {html.escape(p["district"])}</span>'
         if p.get("date"):
             chips += f'<span class="chip">{html.escape(p["date"])}</span>'
+        img = card_img_url(p["cover"]) if p.get("cover") else ""
+        credit = p.get("cover_credit", "")
+        if not img:
+            m = re.search(r'!\[[^\]]*\]\((https?://[^)\s]+)\)', p["body"])
+            if m: img = card_img_url(m.group(1))
+        if not img and p.get("district") and DISTRICT_SLUG.get(p["district"]):
+            img, credit = district_card_image(DISTRICT_SLUG[p["district"]])
+        place = p.get("district") or p["category"]
+        # কভার ভাঙা হলে জেলার ছবি; জেলা না থাকলে ফাইলের নামের জেলা
+        fb_slug = DISTRICT_SLUG.get(re.sub(r"\s*\(.*?\)\s*$", "", p.get("district", "")).strip())
+        if not fb_slug:
+            fb_slug = next((v for v in DISTRICT_SLUG.values() if p["slug"].startswith(v)), "dhaka")
+        fb_img, _ = district_card_image(fb_slug)
+        if not img: img, credit = fb_img, credit or _
+        onerror = f"this.onerror=null;this.src='{fb_img}'" if fb_img and fb_img != img else "this.remove()"
+        thumb = (f'<a class="guide-thumb" href="{prefix}{p["slug"]}">'
+                 + (f'<img src="{html.escape(img)}" alt="{html.escape(p["title"])}" loading="lazy" onerror="{onerror}">' if img else "")
+                 + f'<span class="place">{html.escape(place)}</span>'
+                 + (f'<span class="thumb-credit">{html.escape(credit)}</span>' if credit else "")
+                 + '</a>')
         out.append(f"""
-<article class="guide-card post-card" data-division="{html.escape(div)}" data-search="{search}"><div class="guide-body">
+<article class="guide-card post-card" data-division="{html.escape(div)}" data-district="{html.escape(p.get('district',''))}" data-search="{search}">{thumb}<div class="guide-body">
 <div class="guide-meta">{chips}</div>
 <h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
 <a class="guide-link" href="{prefix}{p['slug']}">পড়ুন →</a>
@@ -97,6 +117,28 @@ def hero(crumb, title, sub=""):
 <div class="container"><p class="breadcrumb">{crumb}</p>
 <h1>{title}</h1>{f'<p class="district-hero-sub">{sub}</p>' if sub else ''}</div></section>"""
 
+
+
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+def bn_num(n): return str(n).translate(BN_DIGITS)
+def update_hero_stats(posts):
+    """হোমপেজের হিরো সংখ্যা পোস্ট থেকে নিজে নিজে বসে — নতুন পোস্টে বাড়ে।"""
+    idx = ROOT / "index.html"
+    if not idx.exists(): return
+    districts = {re.sub(r"\s*\(.*?\)\s*$", "", p["district"]).strip() for p in posts if p.get("district")}
+    divisions = {DISTRICT_DIVISION[d] for d in districts if d in DISTRICT_DIVISION}
+    hotels = 0
+    data = ROOT / "js" / "hotels-data.js"
+    if data.exists(): hotels = data.read_text(encoding="utf-8").count('"slug":')
+    stats = (f'<ul class="hero-stats">'
+             f'<li><strong>{bn_num(len(districts))}</strong><span>জেলার গাইড</span></li>'
+             f'<li><strong>{bn_num(len(divisions))}</strong><span>বিভাগ</span></li>'
+             f'<li><strong data-stat="posts">{bn_num(len(posts))}</strong><span>পোস্ট</span></li>'
+             f'<li><strong>{bn_num(hotels)}</strong><span>হোটেল ও রিসোর্ট</span></li></ul>')
+    text = idx.read_text(encoding="utf-8")
+    text2 = re.sub(r'<ul class="hero-stats">.*?</ul>', stats, text, count=1, flags=re.S)
+    if text2 != text: idx.write_text(text2, encoding="utf-8")
+    print(f"hero stats: {len(districts)} districts, {len(divisions)} divisions, {len(posts)} posts, {hotels} hotels")
 
 def main():
     OUT.mkdir(exist_ok=True)
@@ -187,13 +229,16 @@ def main():
                      "এলাকা অনুযায়ী হোটেল পোস্ট — কিভাবে যাবেন, কোথায় থাকবেন, আনুমানিক ভাড়া আর ফোন নম্বরসহ। কার্ডে ক্লিক করলেই সেই এলাকার পোস্ট খুলবে।") + f"""
 <section class="section"><div class="container">
 <div class="hotel-filters"><div class="filter-search">
-<label class="sr-only" for="hotelSearch">জেলা বা এলাকা খুঁজুন</label>
-<input id="hotelSearch" type="search" placeholder="🔍 জেলা বা এলাকার নাম লিখুন…" autocomplete="off"></div>
+<label class="sr-only" for="hotelSearch">হোটেল, জেলা বা এলাকা খুঁজুন</label>
+<input id="hotelSearch" type="search" placeholder="🔍 হোটেলের নাম, জেলা বা এলাকা লিখুন…" autocomplete="off"></div>
 <div class="filter-controls"><label>বিভাগ
-<select id="divisionSelect"><option value="">সব বিভাগ</option>{div_options}</select></label></div></div>
+<select id="divisionSelect"><option value="">সব বিভাগ</option>{div_options}</select></label>
+<label>জেলা
+<select id="districtSelect"><option value="">সব জেলা</option></select></label></div></div>
 <p class="hotel-count" id="hotelCount" aria-live="polite"></p>
+<div id="hotelResults"></div>
 <div id="hotelGrid">{post_cards(hotel_posts, prefix="posts/")}</div>
-<p class="empty-note" id="hotelEmpty" hidden>এই নামে কোনো হোটেল পোস্ট পাওয়া যায়নি। অন্য জেলার নাম দিয়ে খুঁজুন।</p>
+<p class="empty-note" id="hotelEmpty" hidden>এই নামে কোনো হোটেল পাওয়া যায়নি। অন্য নাম বা জেলা দিয়ে খুঁজুন।</p>
 <div class="hotel-note"><h2>বুকিংয়ের আগে মনে রাখুন</h2><ul>
 <li>ভাড়াগুলো আনুমানিক — মৌসুম, সাপ্তাহিক ছুটি ও রুমের ধরন অনুযায়ী বদলাতে পারে। বুকিংয়ের আগে ফোনে ভাড়া ও সুবিধা যাচাই করে নিন।</li>
 <li>অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিশ্চিত হোন। ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাতে সতর্ক থাকুন।</li>
@@ -202,6 +247,7 @@ def main():
 <p>হোটেলের নাম, জেলা, এলাকা, ভাড়া আর ফোন নম্বর আমাদের ফেসবুক গ্রুপে পাঠান — যাচাই করে তালিকায় যোগ করা হবে।</p>
 <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
 </div></section>
+<script src="js/hotels-data.js"></script>
 <script src="js/hotels.js"></script>"""
     (ROOT / "hotels.html").write_text(
         shell("হোটেল ও রিসোর্ট — এলাকা অনুযায়ী হোটেল পোস্ট",
@@ -265,6 +311,7 @@ def main():
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 
+    update_hero_stats(posts)
     print(f"posts built: {len(posts)} (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}; + hotels.html, popular.html, posts-index, sitemap)")
 
 if __name__ == "__main__":

@@ -9,5 +9,5 @@
     seen[g.url] = true;
     return true;
   });
-  grid.innerHTML = all.map(guideCardHTML).join("");
+  grid.innerHTML = shuffleGuides(all).map(guideCardHTML).join("");
 })();

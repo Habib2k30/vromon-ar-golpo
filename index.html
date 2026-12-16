@@ -20,6 +20,7 @@
 <meta name="twitter:description" content="বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড, হোটেল ও রিসোর্ট, ট্রিপ প্ল্যানার, ট্রেনের তথ্য, ম্যাপ ও ভ্রমণ বাজেট ক্যালকুলেটর — সব এক জায়গায়।">
 <meta name="twitter:image" content="https://habib2k30.github.io/vromon-ar-golpo/images/logo.png">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "ভ্রমণ আর গল্প", "url": "https://habib2k30.github.io/vromon-ar-golpo/", "inLanguage": "bn", "publisher": {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "url": "https://habib2k30.github.io/vromon-ar-golpo/", "logo": "https://habib2k30.github.io/vromon-ar-golpo/images/logo.png", "founder": {"@type": "Person", "name": "আহসান হাবিব ইমন"}, "sameAs": ["https://www.facebook.com/groups/985112460059912", "https://www.youtube.com/@HabibTheBangladeshiTraveler", "https://www.tiktok.com/@bangladeshitravelerhabib"]}}, {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "url": "https://habib2k30.github.io/vromon-ar-golpo/", "logo": "https://habib2k30.github.io/vromon-ar-golpo/images/logo.png", "founder": {"@type": "Person", "name": "আহসান হাবিব ইমন"}, "sameAs": ["https://www.facebook.com/groups/985112460059912", "https://www.youtube.com/@HabibTheBangladeshiTraveler", "https://www.tiktok.com/@bangladeshitravelerhabib"], "@context": "https://schema.org"}]</script>
+<link rel="preconnect" href="https://commons.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
@@ -38,16 +39,18 @@
 <header class="site-header"><div class="container header-inner">
 <a class="brand" href="./" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="images/logo.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
 <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু"><a href="./" aria-current="page" class="active">হোম</a><span class="nav-item has-drop" data-district-menu><a href="districts/" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">৬৪ জেলা <span class="caret" aria-hidden="true">▾</span></a></span><a href="posts/">ভ্রমণ পোস্ট</a><a href="hotels">হোটেল ও রিসোর্ট</a><a href="calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a><a href="about">আমার সম্পর্কে</a><a class="nav-search" href="#heroSearch" aria-label="খুঁজুন">🔍</a></nav>
+<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু"><a href="./" aria-current="page" class="active">হোম</a><span class="nav-item has-drop" data-district-menu><a href="districts/" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">৬৪ জেলা <span class="caret" aria-hidden="true">▾</span></a></span><a href="posts/">ভ্রমণ পোস্ট</a><a href="hotels">হোটেল ও রিসোর্ট</a><a href="calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a><a href="about">আমার সম্পর্কে</a><a class="nav-mobile-only" href="popular">জনপ্রিয় গাইড</a><a class="nav-mobile-only" href="contact">যোগাযোগ</a><a class="nav-search" href="#heroSearch" aria-label="খুঁজুন">🔍</a></nav>
 </div></header>
 
 <main id="top">
   <!-- ===== HERO ===== -->
   <section class="hero">
+    <div class="hero-photo" aria-hidden="true"><img id="heroPhotoA" alt=""><img id="heroPhotoB" alt=""></div>
+    <span class="hero-credit" id="heroCredit"></span>
 
     <div class="container hero-content">
       <p class="hero-badge">🇧🇩 বাংলাদেশের ৬৪ জেলার পূর্ণাঙ্গ ভ্রমণ গাইড</p>
-      <h1>কোথায় ঘুরতে যাবেন?<br><span>গল্পটা শুরু হোক এখান থেকে।</span></h1>
+      <h1 id="heroTitle"><span data-type>কোথায় ঘুরতে যাবেন?</span><br><span class="accent" data-type>গল্পটা শুরু হোক এখান থেকে।</span></h1>
       <p class="hero-sub">দর্শনীয় স্থান, যাতায়াত, হোটেল, খাবার আর পুরো খরচের হিসাব — প্রতিটি জেলার গাইড সহজ বাংলায়, এক জায়গায়।</p>
 
       <form class="hero-search" id="heroSearch" role="search">
@@ -66,12 +69,7 @@
         <button data-search="বান্দরবান">বান্দরবান</button>
       </div>
 
-      <ul class="hero-stats">
-        <li><strong>৬৪</strong><span>জেলার গাইড</span></li>
-        <li><strong>৮</strong><span>বিভাগ</span></li>
-        <li><strong>৫০০+</strong><span>দর্শনীয় স্থান</span></li>
-        <li><strong>১০০%</strong><span>সহজ বাংলা</span></li>
-      </ul>
+      <ul class="hero-stats"><li><strong>৬৪</strong><span>জেলার গাইড</span></li><li><strong>৮</strong><span>বিভাগ</span></li><li><strong data-stat="posts">১২৩</strong><span>পোস্ট</span></li><li><strong>৬১৭</strong><span>হোটেল ও রিসোর্ট</span></li></ul>
     </div>
   </section>
 
@@ -101,8 +99,8 @@
       </div>
       <div class="map-wrap">
         <div class="map-box">
-          <svg id="bdMap" viewBox="0 0 460 647" role="group" aria-label="বাংলাদেশের মানচিত্র — জেলায় ক্লিক করুন"></svg>
-          <p class="map-credit">মানচিত্রের সীমানা: Natural Earth (public domain)</p>
+          <svg id="bdMap" viewBox="0 0 460 652" role="group" aria-label="বাংলাদেশের মানচিত্র — জেলায় ক্লিক করুন"></svg>
+          <p class="map-credit">জেলার সীমানা: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (CC BY 3.0 IGO) · উৎস: Bangladesh Bureau of Statistics / OCHA</p>
         </div>
         <aside class="map-panel" id="mapPanel" aria-live="polite">
           <p class="kicker">৬৪ জেলা গাইড</p>
@@ -168,7 +166,7 @@
 </div></footer>
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
 <a href="./"><span>🏠</span>হোম</a><a href="districts/"><span>📍</span>জেলা</a>
-<a href="hotels"><span>🏨</span>হোটেল</a><a href="posts/"><span>✍️</span>পোস্ট</a>
+<a href="hotels"><span>🏨</span>হোটেল</a><a href="posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a href="calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
 <script src="js/menu.js"></script>
 

@@ -40,3 +40,30 @@
   .toc{position:static}
   .district-hero{padding:40px 0 34px}
 }
+
+/* ===== মোবাইল-ফ্রেন্ডলি অডিট (~390px): পোস্ট/গাইড সহজে পড়া ===== */
+.guide-article{overflow-wrap:break-word}
+.guide-article a{overflow-wrap:anywhere}
+.guide-article img,.guide-article video,.guide-article iframe{max-width:100%;height:auto}
+.guide-article pre{overflow-x:auto;max-width:100%}
+.guide-cover figcaption,.guide-figure figcaption{overflow-wrap:anywhere}
+.table-wrap{max-width:100%;-webkit-overflow-scrolling:touch}
+.guide-article table{min-width:420px}
+@media(max-width:640px){
+  .district-hero{padding:34px 0 28px}
+  .district-hero h1{font-size:1.75rem;line-height:1.38;overflow-wrap:break-word}
+  .district-hero-sub{font-size:1rem}
+  .breadcrumb{font-size:.9rem;line-height:1.6}
+  .guide-layout{padding:26px 0 42px;gap:18px}
+  .toc{padding:16px 18px}
+  .toc ol{gap:2px}
+  .toc a{display:block;padding:7px 0}
+  .guide-article{font-size:1.05rem;line-height:1.85}
+  .guide-article h2{font-size:1.38rem;margin:30px 0 12px;line-height:1.45}
+  .guide-article h3{font-size:1.16rem;margin:22px 0 8px;line-height:1.5}
+  .guide-article ul,.guide-article ol{margin-left:20px}
+  .guide-article blockquote{padding:14px 16px}
+  .guide-article th,.guide-article td{padding:9px 11px}
+  .guide-article table{font-size:.95rem}
+  .guide-cta{padding:22px 16px;margin-top:34px}
+}

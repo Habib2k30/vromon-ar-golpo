@@ -45,3 +45,35 @@
 .hotel-cta p{color:var(--muted);margin-bottom:19px}
 @media(max-width:1024px){.hotel-grid{grid-template-columns:repeat(2,1fr)}.filter-controls{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.hotel-grid{grid-template-columns:1fr}.filter-controls{grid-template-columns:1fr 1fr}}
+.hotel-results-title{font-size:1.25rem;margin:18px 0 12px;color:#1a1a1a}
+.hotel-result-list{display:grid;gap:10px;margin-bottom:26px}
+.hotel-result{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.hotel-result strong{display:block;color:#1a1a1a}
+.hotel-result span{color:var(--muted);font-size:.92rem}
+.hotel-result-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:700}
+.hotel-result-links a{color:var(--accent)}
+
+/* ===== মোবাইল-ফ্রেন্ডলি অডিট (~390px): ফিল্টার ও ফলাফল এক কলামে ===== */
+.filter-controls label{min-width:0}
+.filter-controls select{max-width:100%}
+.hotel-result strong,.hotel-result span{overflow-wrap:anywhere}
+@media(max-width:640px){
+  .hotels-hero{padding:34px 0 28px}
+  .hotels-hero h1{font-size:1.75rem;line-height:1.38}
+  .hotels-hero-sub{font-size:1rem}
+  .hotels-section{padding-top:28px}
+  .hotel-filters{padding:16px}
+  .filter-search input{font-size:1rem;min-height:50px;padding:12px 14px}
+  /* বিভাগ/জেলা সিলেক্ট পুরো প্রস্থে, একটার নিচে একটা */
+  .filter-controls{grid-template-columns:1fr}
+  .filter-controls select{font-size:1rem;min-height:48px}
+  .hotel-card-top{padding:16px 16px 0}
+  .hotel-card-body{padding:12px 16px 16px}
+  .hotel-actions{padding:0 16px 16px}
+  .hotel-actions a{min-height:48px;display:flex;align-items:center;justify-content:center}
+  /* খুঁজে পাওয়া হোটেলের সারি: নাম ও লিংক আলাদা লাইনে */
+  .hotel-result{flex-direction:column;align-items:stretch;padding:14px 16px}
+  .hotel-result-links{gap:8px}
+  .hotel-result-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px}
+  .hotel-note,.hotel-cta{padding:20px 16px}
+}

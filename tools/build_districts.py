@@ -7,8 +7,7 @@ import html, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent      # vromon-ar-golpo-site/
 WS = ROOT.parent                                            # ~/workspace
 OUT = ROOT / "districts"
-BLOG = "https://vromonrgolpo.blogspot.com"
-TOP10 = BLOG + "/2026/12/bangladesh-best-10-travel-places.html"
+TOP10 = "../popular"  # সেরা জায়গার তালিকা এখন এই সাইটের জনপ্রিয় গাইড পেজে
 
 # slug, বাংলা নাম, বিভাগ, ড্রাফট ফাইল (না থাকলে None)
 DISTRICTS = [
@@ -47,6 +46,43 @@ DISTRICTS = [
     ("netrokona","নেত্রকোণা","ময়মনসিংহ","birishiri"),("sherpur","শেরপুর","ময়মনসিংহ","sherpur"),
 ]
 
+
+# কার্ডের ছবি — জেলা পেজে ছবি না থাকলে এই Commons ছবি (লাইসেন্সসহ যাচাই করা)
+CARD_IMAGE_OVERRIDE = {
+ "coxs-bazar": ("Cox's Bazar beach (3991311).jpg", "ছবি: Md Faysal Ahmed, CC0"),
+ "sylhet": ("Jaflong Sylhet.jpg", "ছবি: Abdul Momin, CC BY-SA 4.0"),
+ "moulvibazar": ("Tea gardens in Sreemangal 11.jpg", "ছবি: Kritzolina, CC BY-SA 4.0"),
+ "sunamganj": ("Tanguar haor, Bangladesh 01.jpg", "ছবি: Abdul Momin, CC BY-SA 4.0"),
+ "bagerhat": ("Sixty Dome Mosque at Bagerhat (2).jpg", "ছবি: Anup Sadi, CC BY-SA 4.0"),
+ "jashore": ("Pansy flowers, Jessore, Bangladesh.jpg", "ছবি: Tanvir Rahat, CC BY-SA 4.0"),
+ "pirojpur": ("A beautiful village called Kuriana in Pirojpur, Barisal.jpg", "ছবি: Lonely Explorer, CC BY-SA 4.0"),
+ "panchagarh": ("Tetulia Tea Garden.JPG", "ছবি: Fahimrb, CC BY-SA 4.0"),
+ "sherpur": ("Nalitabari Upazila, Bangladesh - panoramio.jpg", "ছবি: Sabbir Sohan, CC BY-SA 3.0"),
+}
+import urllib.parse as _up
+def card_img_url(url, width=800):
+    """Special:FilePath URL-কে কার্ডের মাপে আনে, বাংলা/স্পেস এনকোড করে।"""
+    if not url: return ""
+    base, _, q = url.partition("?")
+    base = _up.quote(_up.unquote(base), safe=":/?#[]@!$&'()*+,;=%")
+    return base + f"?width={width}"
+def district_card_image(slug):
+    """(url, credit) — জেলা পেজের প্রথম ছবি, না থাকলে override।"""
+    page = OUT / f"{slug}.html"
+    if page.exists():
+        imgs = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', page.read_text(encoding="utf-8")) if "logo" not in u]
+        if imgs: return card_img_url(imgs[0]), ""
+    if slug in CARD_IMAGE_OVERRIDE:
+        fname, credit = CARD_IMAGE_OVERRIDE[slug]
+        return "https://commons.wikimedia.org/wiki/Special:FilePath/" + _up.quote(fname) + "?width=800", credit
+    return "", ""
+def district_card(slug, name, division):
+    url, credit = district_card_image(slug)
+    thumb = (f'<span class="district-thumb"><img src="{html.escape(url)}" alt="{html.escape(name)}" loading="lazy" '
+             f'onerror="this.parentNode.classList.add(\'no-img\');this.remove()"></span>') if url else '<span class="district-thumb no-img"></span>'
+    return (f'<a class="district-card" href="{slug}">{thumb}'
+            f'<span><strong>{name}</strong><small>{division} বিভাগ</small></span><span class="arrow">→</span></a>')
+
 DIV_COLOR = {
     "ঢাকা":"linear-gradient(145deg,#1a1a1a,#7c2d12)","চট্টগ্রাম":"linear-gradient(145deg,#262626,#c2410c)",
     "খুলনা":"linear-gradient(145deg,#171717,#9a3412)","রাজশাহী":"linear-gradient(145deg,#1c1917,#b45309)",
@@ -75,7 +111,22 @@ SUMMARY = {
 EDITOR_STOP = ("যাচাই নোট", "ছবির পরিকল্পনা", "ছবির লিংক", "পোস্টের অংশ নয়", "এডিটরের জন্য")
 META_KEYS = ("শিরোনাম", "Permalink", "লেবেল", "সার্চ ডেসক্রিপশন", "লক্ষ্য স্লট", "ড্রাফট")
 
+
+BLOGSPOT_MAP = {
+    "bangladesh-best-10-travel-places": "../popular",
+    "sajek-valley-travel-guide": "../posts/rangamati-travel-guide",
+    "sundarbans-travel-guide": "../posts/khulna-travel-guide",
+    "sonargaon-panam-nagar-travel-guide": "../posts/sonargaon-travel-guide",
+    "rangamati-kaptai-travel-guide": "../posts/rangamati-travel-guide",
+}
+def fix_blogspot(text):
+    def rep(m):
+        slug = m.group(1)
+        return BLOGSPOT_MAP.get(slug, f"../posts/{slug}")
+    return re.sub(r'https://vromonrgolpo\.blogspot\.com/\d{4}/\d{2}/([a-z0-9-]+)\.html', rep, text)
+
 def inline(text):
+    text = fix_blogspot(text)
     # সামাজিক লিংকের <a> ট্যাগ থাকলে style বাদ দিয়ে রাখি
     anchors = []
     def keep(m):
@@ -88,7 +139,7 @@ def inline(text):
     text = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', text)
     text = re.sub(r'\[([^\]]+)\]\(((?:\.\./|\./)?[A-Za-z0-9_\-./?=&%]+)\)', r'<a href="\2">\1</a>', text)
     text = text.replace("<strong>বাংলাদেশের সেরা ১০টি ভ্রমণ স্থান</strong>",
-                        f'<a href="{TOP10}" target="_blank" rel="noopener"><strong>বাংলাদেশের সেরা ১০টি ভ্রমণ স্থান</strong></a>')
+                        f'<a href="{TOP10}"><strong>বাংলাদেশের সেরা ১০টি ভ্রমণ স্থান</strong></a>')
     for i, a in enumerate(anchors):
         text = text.replace(f"\x00{i}\x00", a.replace('">', '" target="_blank" rel="noopener">', 1))
     return text
@@ -293,7 +344,7 @@ def header(p="", current=""):
 <header class="site-header"><div class="container header-inner">
 <a class="brand" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
 <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-search" href="{p}#heroSearch" aria-label="খুঁজুন">🔍</a></nav>
+<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-mobile-only" href="{p}popular">জনপ্রিয় গাইড</a><a class="nav-mobile-only" href="{p}contact">যোগাযোগ</a><a class="nav-search" href="{p}#heroSearch" aria-label="খুঁজুন">🔍</a></nav>
 </div></header>'''
 
 def footer(p=""):
@@ -319,7 +370,7 @@ def footer(p=""):
 </div></footer>
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
-<a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>পোস্ট</a>
+<a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a href="{p}calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
 <script src="{p}js/menu.js"></script>'''
 HEADER = header("../", "districts")
@@ -343,9 +394,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     data_js = ROOT / "js" / "hotels-data.js"
     if data_js.exists() and f'"slug": "{slug}"' in data_js.read_text(encoding="utf-8"):
         hotel_btn = f'<a class="btn btn-primary" href="../posts/{slug}-hotels">🏨 {name} জেলার হোটেল ও রিসোর্ট দেখুন</a>'
-    rel = "".join(f'<a class="district-card" href="{s}"><span class="pin">📍</span>'
-                  f'<span><strong>{n}</strong><small>{division} বিভাগ</small></span><span class="arrow">→</span></a>'
-                  for s, n in related)
+    rel = "".join(district_card(s, n, division) for s, n in related)
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -403,8 +452,8 @@ def summary_article(slug, name):
     return f"""<p>{intro}</p>
 <h2 id="sec-1">যা যা দেখবেন</h2><ul>{items}</ul>
 <h2 id="sec-2">পূর্ণাঙ্গ গাইড</h2>
-<p>{name} জেলার বিস্তারিত গাইড — যাতায়াত, থাকা-খাওয়া আর পুরো খরচের হিসাবসহ — আমাদের ব্লগে প্রকাশিত আছে, আর এই ওয়েবসাইটেও শীঘ্রই পূর্ণাঙ্গ পেজ যোগ হবে।</p>
-<p><a class="btn btn-primary" href="{BLOG}/search?q={name}" target="_blank" rel="noopener">ব্লগে {name} গাইড পড়ুন →</a></p>
+<p>{name} জেলার পূর্ণাঙ্গ গাইড — যাতায়াত, থাকা-খাওয়া আর পুরো খরচের হিসাবসহ — এই ওয়েবসাইটে শীঘ্রই যোগ হবে। ততক্ষণে {name} হোটেল ও রিসোর্টের তালিকা আর জনপ্রিয় গাইড দেখে পরিকল্পনা সাজাতে পারেন।</p>
+<p><a class="btn btn-primary" href="../posts/{slug}-hotels">{name} হোটেল ও রিসোর্ট দেখুন →</a> <a class="btn btn-outline" href="../popular">জনপ্রিয় গাইড</a></p>
 <p>বিঃদ্রঃ সময়ের সাথে সাথে খরচ, রুট, ভাড়া ও আনুষঙ্গিক সবকিছু পরিবর্তিত হতে পারে। যাত্রার আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>"""
 
 def main():
@@ -429,6 +478,9 @@ def main():
             article = summary_article(slug, name)
             toc = [("sec-1", "যা যা দেখবেন"), ("sec-2", "পূর্ণাঙ্গ গাইড")]
             cover = None
+            if slug in CARD_IMAGE_OVERRIDE:
+                _f, _c = CARD_IMAGE_OVERRIDE[slug]
+                cover = ("https://commons.wikimedia.org/wiki/Special:FilePath/" + _up.quote(_f), name, _c + " (Wikimedia Commons)")
             summary += 1
         (OUT / f"{slug}.html").write_text(
             page(slug, name, div, title, desc, article, toc, cover, related), encoding="utf-8")
@@ -436,9 +488,7 @@ def main():
     # সব জেলার তালিকার পেজ
     groups = ""
     for div, items in by_div.items():
-        cards = "".join(f'<a class="district-card" href="{s}"><span class="pin">📍</span>'
-                        f'<span><strong>{n}</strong><small>{div} বিভাগ</small></span><span class="arrow">→</span></a>'
-                        for s, n in items)
+        cards = "".join(district_card(s, n, div) for s, n in items)
         groups += (f'<section class="section" style="padding:36px 0"><div class="container">'
                    f'<div class="section-head"><div><p class="kicker">{div} বিভাগ</p>'
                    f'<h2>{div} বিভাগের জেলা</h2></div></div>'
