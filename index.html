@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216t">
+<link rel="stylesheet" href="css/style.min.css?v=20261216y">
 <link rel="icon" href="images/logo.png">
 </head>
 <body>
@@ -62,9 +62,9 @@
       <h1 id="heroTitle"><span data-type>কোথায় ঘুরতে যাবেন?</span><br><span class="accent" data-type>গল্পটা শুরু হোক এখান থেকে।</span></h1>
       <p class="hero-sub">দর্শনীয় স্থান, যাতায়াত, হোটেল, খাবার আর পুরো খরচের হিসাব — প্রতিটি জেলার গাইড সহজ বাংলায়, এক জায়গায়।</p>
 
-      <form class="hero-search" id="heroSearch" role="search">
-        <label class="sr-only" for="searchInput">জেলা বা জায়গা খুঁজুন</label>
-        <input id="searchInput" type="search" placeholder="জেলা বা জায়গার নাম লিখুন — যেমন: কক্সবাজার, শ্রীমঙ্গল, খুলনা…" autocomplete="off">
+      <form class="hero-search" id="heroSearch" role="search" data-site-search data-base="">
+        <label class="sr-only" for="searchInput">জায়গা, হোটেল বা যেকোনো শব্দ খুঁজুন</label>
+        <input id="searchInput" type="search" placeholder="জায়গা, হোটেল বা যেকোনো শব্দ লিখুন — কক্সবাজার, Cox's Bazar, হাউসবোট…" autocomplete="off">
         <button type="submit">খুঁজুন</button>
         <div class="search-results" id="searchResults" hidden></div>
       </form>
@@ -78,7 +78,7 @@
         <button data-search="বান্দরবান">বান্দরবান</button>
       </div>
 
-      <ul class="hero-stats"><li><strong>৬৪</strong><span>জেলার গাইড</span></li><li><strong>৮</strong><span>বিভাগ</span></li><li><strong data-stat="posts">৩৩৯</strong><span>পোস্ট</span></li><li><strong>৭৩৩</strong><span>হোটেল ও রিসোর্ট</span></li></ul>
+      <ul class="hero-stats"><li><strong>৬৪</strong><span>জেলার গাইড</span></li><li><strong>৮</strong><span>বিভাগ</span></li><li><strong data-stat="posts">৩৩৯</strong><span>পোস্ট</span></li><li><strong>৭৪৮</strong><span>হোটেল ও রিসোর্ট</span></li></ul>
     </div>
   </section>
 
@@ -185,15 +185,16 @@
 </div><div class="container footer-bottom">
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p class="footer-copy">© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
+<p class="footer-powered">ভ্রমণ আর গল্প — Powered by <a href="https://play.google.com/store/apps/developer?id=Imaginex+Creations&hl=en" target="_blank" rel="noopener">Imaginex Creations</a></p>
 </div></footer>
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
 <a href="./"><span>🏠</span>হোম</a><a href="districts/"><span>📍</span>জেলা</a>
 <a href="hotels"><span>🏨</span>হোটেল</a><a href="posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a href="calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
-<script src="js/menu.js?v=20261216c" defer></script><script src="js/tips.js?v=20261216e" defer></script><script src="js/footer-bus.js?v=20261216q" defer></script>
+<script src="js/menu.js?v=20261216c" defer></script><script src="js/tips.js?v=20261216e" defer></script><script src="js/footer-bus.js?v=20261216y" defer></script>
 
 <script src="js/guides-data.js?v=20261216t" defer></script>
-<script src="js/main.js?v=20261216u" defer></script>
+<script src="js/main.js?v=20261216v" defer></script><script src="js/search.js?v=20261216z" defer></script>
 <script>
 (function(){var done=false;function load(){if(done)return;done=true;["js/posts-index.js?v=20261216c","js/map.js?v=20261216f"].forEach(function(src){var el=document.createElement("script");el.src=src;el.defer=true;document.body.appendChild(el);});}
 var sec=document.getElementById("map");

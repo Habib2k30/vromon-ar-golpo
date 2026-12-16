@@ -140,3 +140,16 @@
   .tl-end{min-width:52px}
   .tl-dur{font-size:.78rem;padding:2px 8px}
 }
+
+/* --- কার্ডে সরাসরি স্টপেজ স্টেশন (2026-12-16) --- */
+.tc-stops{background:#fffaf3;border:1px solid #ffe3c7;border-radius:12px;padding:11px 13px;margin:12px 0 2px}
+.tc-stops-label{margin:0 0 8px;font-weight:800;color:#c2410c;font-size:.96rem}
+.tc-stops-label small{color:var(--muted);font-weight:600}
+.stop-chips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0;line-height:1.5}
+.stop-chip{background:#fff;border:1px solid #ffd9bd;color:#1a1a1a;border-radius:999px;padding:2px 11px;font-weight:600;font-size:.9rem;white-space:nowrap}
+.stop-chip.start{background:#1a1a1a;border-color:#1a1a1a;color:#ffd9bd}
+.stop-chip.end{background:linear-gradient(135deg,#e85d04,#c2410c);border-color:transparent;color:#fff}
+.stop-chip.match{background:#ffb703;border-color:#ffb703;color:#1a1a1a;box-shadow:0 0 0 2px #fff,0 0 0 4px #ffb703}
+.stop-arrow{color:#e85d04;font-weight:800;font-size:.85rem}
+.tc-stops-note{margin:8px 0 0;color:var(--muted);font-size:.84rem;line-height:1.55}
+@media(max-width:860px){.stop-chip{font-size:.86rem;padding:2px 9px}}

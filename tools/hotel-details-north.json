@@ -623,5 +623,21 @@
   "facilities": "বাগান, ফ্রি ওয়াই-ফাই, ফ্রি পার্কিং, ২৪ ঘণ্টা ফ্রন্ট ডেস্ক, কনসিয়ার্জ, লাগেজ স্টোরেজ, শেয়ার্ড কিচেন, ক্যাম্পফায়ার/বারবিকিউ, খাবারের ব্যবস্থা, এলইডি টিভি, বারান্দা, এসি; দাম ফোনে নিশ্চিত করুন",
   "email": "",
   "source": "https://ghurifiri.bd/"
+ },
+ "panchagarh|এবি স্কয়ার হোটেল অ্যান্ড রেস্টুরেন্ট (AB Square Hotel and Restaurant)": {
+  "facilities": "নিজস্ব রেস্টুরেন্ট",
+  "source": "https://bdPlaces.com/hotels-in-panchagarh/"
+ },
+ "panchagarh|তেঁতুলিয়া জেলা পরিষদ ডাকবাংলো (Tetulia Zila Parishad Dak Bungalow)": {
+  "rooms": [
+   [
+    "দুই বেডের কক্ষ",
+    "৳৪০০ থেকে (প্রতি রাত)"
+   ]
+  ],
+  "source": "https://adarbepari.com/tetulia-dakbanglow"
+ },
+ "panchagarh|পঞ্চগড় সার্কিট হাউজ (Panchagarh Circuit House)": {
+  "source": "https://panchagarh.info/accommodation/"
  }
 }

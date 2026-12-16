@@ -551,12 +551,13 @@ def footer(p=""):
 </div><div class="container footer-bottom">
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p class="footer-copy">© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
+<p class="footer-powered">ভ্রমণ আর গল্প — Powered by <a href="{PLAY}" target="_blank" rel="noopener">Imaginex Creations</a></p>
 </div></footer>
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a href="{p}calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
-<script src="{p}js/menu.js" defer></script><script src="{p}js/tips.js?v=20261216e" defer></script><script src="{p}js/footer-bus.js?v=20261216q" defer></script>'''
+<script src="{p}js/menu.js" defer></script><script src="{p}js/tips.js?v=20261216e" defer></script><script src="{p}js/footer-bus.js?v=20261216y" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -594,7 +595,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216t"><link rel="stylesheet" href="../css/district.min.css?v=20261216t">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216y"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -693,7 +694,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216t"><link rel="stylesheet" href="../css/district.min.css?v=20261216t">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216y"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 </head><body>
 {HEADER}
 <main>

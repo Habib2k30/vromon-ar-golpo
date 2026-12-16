@@ -109,34 +109,7 @@ document.getElementById("latestGrid").innerHTML = latestGuides.map(guideCardHTML
 
 // জেলা গ্রিড হোমপেজে নেই (ব্যবহারকারীর নির্দেশ); বিভাগ কার্ড -> divisions/<slug>
 
-// --- Search ---
-const searchIndex = [
-  ...Object.entries(districts).flatMap(([div, names]) => names.map(name => ({ name, sub: div + " বিভাগের জেলা গাইড", url: districtUrl(name) })))
-];
-const input = document.getElementById("searchInput");
-const results = document.getElementById("searchResults");
-
-function showResults(q) {
-  q = q.trim();
-  if (!q) { results.hidden = true; return; }
-  const found = searchIndex.filter(i => i.name.includes(q)).slice(0, 7);
-  results.innerHTML = found.length
-    ? found.map(i => `<a href="${i.url}"><span>📍 ${i.name}</span><small>${i.sub}</small></a>`).join("")
-    : `<p class="none">“${q}” নামে কিছু পাওয়া যায়নি। জেলার নাম দিয়ে খুঁজে দেখুন।</p>`;
-  results.hidden = false;
-}
-input.addEventListener("input", () => showResults(input.value));
-document.addEventListener("click", e => { if (!e.target.closest(".hero-search")) results.hidden = true; });
-document.getElementById("heroSearch").addEventListener("submit", e => {
-  e.preventDefault();
-  const first = results.querySelector("a");
-  if (first) window.location.href = first.href;
-  else showResults(input.value);
-});
-document.querySelectorAll("[data-search]").forEach(btn =>
-  btn.addEventListener("click", () => { input.value = btn.dataset.search; showResults(input.value); input.focus(); }));
-
-
+// --- Search: js/search.js (ফুল-টেক্সট) ---
 
 // --- Hero: এলোমেলো ছবি বদল + টাইপিং অ্যানিমেশন ---
 (function(){

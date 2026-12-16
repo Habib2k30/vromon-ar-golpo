@@ -14,6 +14,28 @@
   if (!search || !cards.length) return;
   var hotels = (typeof HOTELS !== "undefined") ? HOTELS : [];
   var bn = function (n) { return n.toLocaleString("bn-BD"); };
+  // বাংলা/ইংরেজি দুই নামেই খোঁজা যাবে ("Cox's Bazar" লিখলেও কক্সবাজারের হোটেল আসবে)
+  var normQ = function (s) {
+    return String(s || "").normalize("NFC").toLowerCase()
+      .replace(/[০-৯]/g, function (d) { return "০১২৩৪৫৬৭৮৯".indexOf(d); })
+      .replace(/(\d)[-,](?=\d)/g, "$1")
+      .replace(/['’]/g, "").replace(/[^\p{L}\p{N}\p{M}\s]/gu, " ")
+      .replace(/\s+/g, " ").trim();
+  };
+  var aliases = (typeof PLACE_ALIASES !== "undefined") ? PLACE_ALIASES : {};
+  function haystack(h) {
+    var phoneDigits = String(h.phone || "").replace(/[^0-9০-৯]/g, "") + " " +
+                      String(h.tel || "").replace(/[^0-9]/g, "");
+    var base = h.name + " " + h.area + " " + (h.address || "") + " " + h.district +
+               " " + h.division + " " + String(h.slug || "").replace(/-/g, " ") +
+               " " + phoneDigits;
+    var extra = [];
+    Object.keys(aliases).forEach(function (bnName) {
+      if (base.indexOf(bnName) !== -1) extra.push(aliases[bnName].join(" "));
+    });
+    return normQ(base + " " + extra.join(" "));
+  }
+  hotels.forEach(function (h) { h._hay = haystack(h); });
   var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var byDivision = {};
@@ -58,7 +80,8 @@
     return '<span class="hotel-rent hotel-rent-unknown">💰 ভাড়া জানতে কল করুন</span>';
   }
   function apply() {
-    var term = search.value.trim().toLowerCase();
+    var term = normQ(search.value);
+    var termTokens = term ? term.split(" ") : [];
     var div = division ? division.value : "";
     var dist = district ? district.value : "";
     var range = budget ? budget.value : "";
@@ -71,8 +94,7 @@
         if (dist && h.district !== dist) return false;
         if (!inBudget(h, range)) return false;
         if (!term) return true;
-        return (h.name + " " + h.area + " " + (h.address || "") + " " + h.district + " " + h.division)
-          .toLowerCase().indexOf(term) !== -1;
+        return termTokens.every(function (tok) { return h._hay.indexOf(tok) !== -1; });
       });
       if (sortBy) {
         matches.sort(function (a, b) {
@@ -104,11 +126,16 @@
         results.innerHTML = '<p class="empty-note">এই খোঁজে কোনো হোটেল পাওয়া যায়নি। বাজেট বা জেলা বদলে দেখুন।</p>';
       } else { results.innerHTML = ""; }
     }
+    var matchedDistricts = {};
+    matches.forEach(function (h) { matchedDistricts[h.district] = true; });
     var shown = 0;
     cards.forEach(function (card) {
       var ok = (!div || card.getAttribute("data-division") === div) &&
                (!dist || card.getAttribute("data-district") === dist) &&
-               (!term || card.getAttribute("data-search").toLowerCase().indexOf(term) !== -1 || matches.length > 0);
+               (!term || matchedDistricts[card.getAttribute("data-district")] ||
+                termTokens.every(function (tok) {
+                  return normQ(card.getAttribute("data-search")).indexOf(tok) !== -1;
+                }));
       card.style.display = ok ? "" : "none";
       if (ok) shown++;
     });

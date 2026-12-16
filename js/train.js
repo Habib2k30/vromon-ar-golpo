@@ -48,6 +48,11 @@
       label = " — " + fromSel.value + " ⇄ " + toSel.value;
     else if (fromSel.value || toSel.value)
       label = " — " + (fromSel.value || toSel.value) + " স্টেশনের ট্রেন";
+    // বাছাই করা স্টেশন কার্ডের স্টপেজ চিপে হাইলাইট করুন
+    document.querySelectorAll(".stop-chip").forEach(function (chip) {
+      var s = norm(chip.getAttribute("data-stop"));
+      chip.classList.toggle("match", !!((from && s === from) || (to && s === to)));
+    });
     countEl.textContent = visible
       ? "🚆 " + toBn(visible) + "টি ট্রেন পাওয়া গেছে" + label
       : "কোনো ট্রেন পাওয়া যায়নি — স্টেশন বদলে দেখুন, অথবা অফিসিয়াল ই-টিকিট সাইটে যাচাই করুন।";
@@ -100,5 +105,36 @@
   if (reset) reset.addEventListener("click", function () {
     search.value = ""; fromSel.value = ""; toSel.value = ""; setRoute("", true);
   });
+  // মূল সার্চ থেকে এলে স্টেশন আগে থেকে বেছে দেওয়া (?station=পঞ্চগড় / ?from= / ?to= / ?q=)
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var engToBn = { "kamalapur": "ঢাকা", "dhaka": "ঢাকা", "airport": "বিমানবন্দর",
+      "biman bandar": "বিমানবন্দর", "chattogram": "চট্টগ্রাম", "chittagong": "চট্টগ্রাম",
+      "cox's bazar": "কক্সবাজার", "coxs bazar": "কক্সবাজার", "sylhet": "সিলেট",
+      "rajshahi": "রাজশাহী", "khulna": "খুলনা", "benapole": "বেনাপোল",
+      "rangpur": "রংপুর", "dinajpur": "দিনাজপুর", "panchagarh": "পঞ্চগড়",
+      "lalmonirhat": "লালমনিরহাট", "kurigram": "কুড়িগ্রাম", "chilahati": "চিলাহাটি",
+      "mymensingh": "ময়মনসিংহ", "jamalpur": "জামালপুর", "dewanganj": "দেওয়ানগঞ্জ",
+      "noakhali": "নোয়াখালী", "sirajganj": "সিরাজগঞ্জ", "cumilla": "কুমিল্লা",
+      "comilla": "কুমিল্লা", "feni": "ফেনী", "sreemangal": "শ্রীমঙ্গল",
+      "jashore": "যশোর", "jessore": "যশোর", "kushtia": "কুষ্টিয়া",
+      "faridpur": "ফরিদপুর", "bogura": "বগুড়া", "bogra": "বগুড়া",
+      "tangail": "টাঙ্গাইল", "akhaura": "আখাউড়া", "ishwardi": "ঈশ্বরদী",
+      "burimari": "বুড়িমারী", "chapainawabganj": "চাঁপাইনবাবগঞ্জ", "কমলাপুর": "ঢাকা" };
+    function pick(sel, value) {
+      if (!value) return false;
+      var v = engToBn[norm(value)] || value;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === v) { sel.value = v; return true; }
+      }
+      return false;
+    }
+    var station = params.get("station");
+    var picked = pick(fromSel, params.get("from") || station);
+    picked = pick(toSel, params.get("to")) || picked;
+    if (!picked && station) search.value = station;
+    var q = params.get("q");
+    if (q) search.value = q;
+  })();
   apply(false);
 })();

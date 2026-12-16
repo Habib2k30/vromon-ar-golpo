@@ -60,12 +60,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .hero-search input{flex:1;border:0;outline:0;padding:12px 18px;font:inherit;font-size:1.02rem;border-radius:10px;min-width:0;color:var(--ink);background:#fff}
 .hero-search button{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:12px 30px;border-radius:10px;cursor:pointer;transition:background .2s}
 .hero-search button:hover{background:var(--accent-dark)}
-.search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);text-align:left;overflow:hidden;z-index:5}
+.search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);text-align:left;overflow-y:auto;max-height:min(70vh,560px);z-index:20}
 .search-results a{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line)}
 .search-results a:last-child{border-bottom:0}
 .search-results a:hover{background:#fafafa}
 .search-results small{color:var(--muted)}
 .search-results .none{padding:14px 18px;color:var(--muted)}
+.search-count{padding:10px 18px;font-weight:700;color:var(--accent-dark);background:#fff4ea;border-bottom:1px solid var(--line)}
+.search-results .search-hit{border-bottom:1px solid var(--line)}
+.search-results a.search-hit-main{display:block;padding:12px 18px;border-bottom:0}
+.search-hit-phones{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.search-results a.search-hit-phone{display:inline-block;padding:7px 14px;border:1px solid var(--accent);border-radius:999px;color:var(--accent-dark);font-weight:700;border-bottom:1px solid var(--accent)}
+.search-results a.search-hit-post{display:inline-block;padding:7px 14px;border-radius:999px;background:#fff4ea;font-weight:700;border-bottom:0}
+.search-hit-title{display:block;font-weight:700;line-height:1.45}
+.search-hit-meta{display:block;margin-top:2px}
+.search-hit-snippet{display:block;margin-top:4px;color:var(--muted);font-size:.93rem;line-height:1.6}
+.search-results mark{background:#ffe1c2;color:inherit;padding:0 2px;border-radius:3px}
+.search-related-title{padding:10px 18px;font-weight:700;color:var(--accent-dark);background:#fff4ea;border-top:2px solid var(--line)}
+.search-results a.search-related{display:block;padding:10px 18px}
+.search-results a.search-related span{display:block;font-weight:600;line-height:1.45}
+.post-search{position:relative;max-width:680px;margin:0 auto 30px;display:flex;background:#fff;border:2px solid var(--line);border-radius:14px;padding:5px;box-shadow:var(--shadow)}
+.post-search input{flex:1;border:0;outline:0;padding:12px 16px;font:inherit;font-size:1rem;border-radius:10px;min-width:0;color:var(--ink);background:#fff}
+.post-search button{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:12px 26px;border-radius:10px;cursor:pointer}
+.post-search button:hover{background:var(--accent-dark)}
+@media (max-width:560px){.post-search{flex-direction:column;gap:6px}.post-search button{width:100%;min-height:48px}.search-results{max-height:65vh}.search-results a.search-hit-main{padding:13px 14px}}
 .hero-tags{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;color:#ffd9bd}
 .hero-tags button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);padding:4px 15px;border-radius:999px;font:inherit;cursor:pointer;transition:background .2s,color .2s}
 .hero-tags button:hover{background:#fff;color:var(--green-800)}
@@ -195,6 +213,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .ico-fb{background:#1877f2}.ico-yt{background:#d92d20;font-size:.8rem}.ico-tt{background:#111;border:1px solid rgba(255,255,255,.35)}
 .footer-bottom{border-top:1px solid rgba(194,65,12,.28);padding:20px 0 26px;text-align:center;font-size:.93rem;display:grid;gap:7px;color:#241105}
 .footer-copy{color:#000;font-weight:800}
+.footer-powered{color:#5c4633;font-size:.88rem}
+.footer-powered a{color:#c2410c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.footer-powered a:hover{color:#e85d04}
 .mobile-nav{display:none}
 
 /* Responsive */
@@ -647,3 +668,22 @@ body.map-popup-open{overflow:hidden}
 /* Mobile speed: skip off-screen card rendering (no visual change) */
 .post-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
 .read-strip{content-visibility:auto;contain-intrinsic-size:auto 220px}
+
+/* ফুটার বাস: ৮–১০ স্টপেজ — ছোট পিল, একটার পর একটা নাম ওপরে-নিচে (stagger)
+   যাতে পাশাপাশি নাম না ঠেকে; রোড/ব্যাকগ্রাউন্ড আগের মতোই (ব্যান্ড/সাদা দাগ নেই) */
+.route-stop{width:88px}
+.route-stop-name{font-size:.68rem;padding:0 6px;transition:background .35s ease,color .35s ease,box-shadow .35s ease,border-color .35s ease,transform .35s ease,opacity .35s ease}
+.route-stop.alt .route-stop-name{transform:translateY(-14px)}
+.route-stop-sign{font-size:15px;margin-top:2px}
+.route-stop::after{height:10px}
+.route-stop.active{transform:translateX(-50%) translateY(-6px) scale(1.2)}
+@media(max-width:640px){
+  .footer-route-track{margin:0 34px}
+  .route-stop{width:58px}
+  .route-stop-name{font-size:.58rem;padding:0 4px}
+  .route-stop-sign{font-size:13px}
+  /* মোবাইলে জায়গা কম — একটার পর একটা নাম লুকানো, স্ট্যান্ড চিহ্ন সব দেখা যায়;
+     বাস থামলে সেই স্টেশনের নাম পপ-আপে দেখা যায় */
+  .route-stop.alt .route-stop-name{opacity:0}
+  .route-stop.alt.active .route-stop-name{opacity:1}
+}

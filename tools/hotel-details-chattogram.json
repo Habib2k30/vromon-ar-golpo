@@ -813,5 +813,80 @@
   "facilities": "রেস্টুরেন্ট, ক্যাফে, ব্যাংকুয়েট ও কনফারেন্স হল, স্যালন ও স্পা, হেলথ ক্লাব, পার্কিং, ফ্রি ওয়াই-ফাই, ব্রেকফাস্ট অন্তর্ভুক্ত, এসি, ২৪ ঘণ্টা রুম সার্ভিস",
   "email": "reservation@hotelsaintmartin.com.bd",
   "source": "http://www.hotelsaintmartin.com.bd/"
+ },
+ "rangamati|সাজেক রিসোর্ট (Sajek Resort)": {
+  "rooms": [
+   [
+    "নন-এসি রুম",
+    "৳১০,০০০–১৫,০০০ (প্রতি রাত)"
+   ]
+  ],
+  "facilities": "খাবারের ব্যবস্থা",
+  "source": "https://thetravelerbd.com/best-resorts-in-sajek-valley/"
+ },
+ "rangamati|জুমঘর ইকো রিসোর্ট (Jumghor Eco Resort)": {
+  "rooms": [
+   [
+    "কটেজ রুম (সর্বোচ্চ ৪ জন)",
+    "৳৪,০০০–৫,০০০ (প্রতি রাত)"
+   ]
+  ],
+  "facilities": "বড় বারান্দা, দোলনা",
+  "source": "https://thetravelerbd.com/best-resorts-in-sajek-valley/"
+ },
+ "rangamati|টিজিবি লুসাই কটেজ (TGB Lushai Cottage)": {
+  "rooms": [
+   [
+    "কাপল/ফ্যামিলি/গ্রুপ রুম",
+    "৳২,৫০০–৪,৫০০ (প্রতি রাত)"
+   ]
+  ],
+  "facilities": "২৪ ঘণ্টা বিদ্যুৎ ও পানি, নিজস্ব রেস্টুরেন্ট",
+  "source": "https://thetravelerbd.com/best-resorts-in-sajek-valley/"
+ },
+ "rangamati|রিসোর্ট রুংরাং (Resort RungRang)": {
+  "rooms": [
+   [
+    "কাপল রুম",
+    "৳২,০০০–২,৮০০ (প্রতি রাত)"
+   ],
+   [
+    "ডাবল বেড রুম",
+    "৳২,৬০০–৩,৫০০ (প্রতি রাত)"
+   ]
+  ],
+  "source": "https://goroli.com/sajek-valley/"
+ },
+ "rangamati|ম্যাডভেঞ্চার রিসোর্ট (Madventure Resort)": {
+  "rooms": [
+   [
+    "কাপল/ডাবল রুম",
+    "৳৩,৫০০–৬,৫০০ (প্রতি রাত)"
+   ]
+  ],
+  "facilities": "প্রতি তলায় বড় বারান্দা, মেঘ দেখার ভিউ পয়েন্ট",
+  "source": "https://web.facebook.com/MadventureResort.sajek"
+ },
+ "rangamati|নিরিবিলি ইকো রিসোর্ট (Niribili Eco Resort)": {
+  "rooms": [
+   [
+    "প্রিমিয়াম রাউন্ড/সেমি-ডুপ্লেক্স কটেজ",
+    "৳৪,৯০০–৬,৫০০ (প্রতি রাত)"
+   ]
+  ],
+  "source": "https://www.facebook.com/niribilisajekbd/"
+ },
+ "rangamati|রুইলুই রিসোর্ট (Ruilui Resort)": {
+  "rooms": [
+   [
+    "কটেজ রুম",
+    "৳৪,০০০–৫,০০০ (প্রতি রাত)"
+   ]
+  ],
+  "facilities": "বড় বারান্দা থেকে মেঘ ও পাহাড়ের দৃশ্য",
+  "source": "https://www.facebook.com/RuiluiResort/"
+ },
+ "rangamati|গ্র্যান্ড সাজেক রিসোর্ট (Grand Sajek Resort)": {
+  "source": "https://www.facebook.com/grandsajek"
  }
 }
