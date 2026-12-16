@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # এলাকা অনুযায়ী হোটেল পোস্ট (content/posts/<slug>-hotels.md) তৈরি করে।
-# তথ্য: js/hotels-data.js (হোটেল) + districts/<slug>.html (যাতায়াত/দর্শনীয় স্থান)।
-# কোনো তথ্য বানানো হয় না — গাইডে না থাকলে শুধু গাইডের লিংক দেওয়া হয়।
-import html, json, pathlib, re
-from collections import OrderedDict
+# তথ্য: js/hotels-data.js (হোটেল) + tools/hotel-details-*.json (রুম/সুবিধা/ইমেইল,
+# অফিসিয়াল সূত্রে যাচাই করা) + districts/<slug>.html (যাতায়াত/দর্শনীয় স্থান)।
+# কোনো তথ্য বানানো হয় না — সুবিধা/রুমের তথ্য সূত্রে না থাকলে লেখা হয় না।
+import glob, html, json, pathlib, re
+from collections import Counter, OrderedDict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BN = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
@@ -41,8 +42,76 @@ def load_hotels():
     raw = (ROOT / "js" / "hotels-data.js").read_text(encoding="utf-8")
     return json.loads(raw[raw.index("["):raw.rindex("]") + 1])
 
+def load_details():
+    """রুমের ধরন/সুবিধা/ইমেইল — tools/hotel-details-*.json থেকে (slug|নাম চাবি)।"""
+    details = {}
+    for path in sorted(glob.glob(str(ROOT / "tools" / "hotel-details-*.json"))):
+        try:
+            details.update(json.loads(pathlib.Path(path).read_text(encoding="utf-8")))
+        except Exception:
+            pass
+    return details
+
 def strip_tags(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+def possessive(district):
+    """ঢাকা→ঢাকার, সুনামগঞ্জ→সুনামগঞ্জের, পটুয়াখালী→পটুয়াখালীর"""
+    if district.endswith(("া", "ী", "ি", "ু", "ূ", "ে", "ো")):
+        return district + "র"
+    return district + "ের"
+
+def money(n):
+    return "৳" + bn(f"{int(n):,}")
+
+def clean_note(note):
+    """ডেটার note থেকে ফোন নম্বর/অগোছালো অংশ বাদ দিয়ে বর্ণনার বাক্য।"""
+    t = (note or "").strip()
+    if not t:
+        return ""
+    t = re.sub(r"\+?880[\d\s-]{8,}", "", t)
+    t = re.sub(r"০১[\d০-৯\s-]{8,}", "", t)
+    t = re.sub(r"\s*[,/]\s*(?=[।;])", "", t)
+    t = re.sub(r"\s+", " ", t).strip(" ,;/")
+    t = re.sub(r"(।\s*){2,}", "। ", t).strip()
+    # ভাড়ার তথ্য টেবিলেই আছে; note-এর ভাড়া-বাক্য বাদ
+    parts = [p.strip() for p in t.split("।") if p.strip()
+             and not re.search(r"ভাড়া|প্রবেশ ফি|ছাড়ের কথা", p)]
+    t = "। ".join(parts)
+    if t and not t.endswith("।"):
+        t += "।"
+    return t if len(t) >= 15 else ""
+
+def describe(h, district, detail):
+    """২–৪ বাক্যের নিজের বর্ণনা — এলাকা/ধরন/কার জন্য উপযোগী/যাচাই করা সুবিধা।"""
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", h["name"]).strip()
+    area = (h.get("area") or "").strip()
+    typ = h.get("type") or "হোটেল"
+    sentences = []
+    if "হাউসবোট" in h["name"] or "হাউসবোট" in area:
+        sentences.append(f"{name} টাঙ্গুয়ার হাওরে রাত কাটানোর হাউসবোট — হাওরের পানিতে ভেসে সূর্যোদয়-সূর্যাস্ত দেখতে চাইলে এ ধরনের নৌকায় থাকা সবচেয়ে উপযোগী।")
+    elif typ == "রিসোর্ট":
+        sentences.append(f"{name} {area + ' এলাকার ' if area else ''}একটি রিসোর্ট, {district} ঘুরতে এসে নিরিবিলি পরিবেশে থাকতে চাওয়া পরিবার ও দলগত ভ্রমণকারীদের জন্য উপযোগী।")
+    elif typ == "কটেজ":
+        sentences.append(f"{name} {area + ' এলাকার ' if area else ''}কটেজ ধরনের থাকার জায়গা, প্রকৃতির কাছাকাছি শান্ত পরিবেশ পছন্দ যাদের তাদের জন্য ভালো।")
+    else:
+        sentences.append(f"{name} {area + ' এলাকার ' if area else ''}একটি আবাসিক হোটেল, {district} শহরে কাজে বা ঘুরতে এসে থাকার জন্য সুবিধাজনক।")
+    if h.get("star"):
+        sentences.append(f"এটি {bn(h['star'])} তারকা মানের {typ} হিসেবে তালিকাভুক্ত।")
+    note = clean_note(h.get("note"))
+    if note and name not in note:
+        sentences.append(note)
+    elif note:
+        sentences.append(note.split("।", 1)[-1].strip() or note)
+    facilities = (detail or {}).get("facilities", "").strip()
+    if facilities:
+        sentences.append(f"সুবিধার মধ্যে আছে {facilities}।")
+    if h.get("price") and h.get("priceMin") is not None:
+        budget = "বাজেটের মধ্যে" if h["priceMin"] < 2000 else ("মাঝারি বাজেটে" if h["priceMin"] < 5000 else "আরামদায়ক থাকার জন্য")
+        sentences.append(f"ভাড়ার দিক থেকে এটি {budget} পড়ে; মৌসুম অনুযায়ী দাম বদলাতে পারে বলে বুকিংয়ের আগে ফোনে যাচাই করে নিন।")
+    else:
+        sentences.append("রুমের ভাড়া মৌসুম অনুযায়ী বদলায়, তাই বুকিংয়ের আগে ফোনে জেনে নিন।")
+    return " ".join(s for s in sentences if s)
 
 def guide_sections(slug):
     """জেলা গাইড থেকে (যাতায়াত অনুচ্ছেদ, যাতায়াত অ্যাঙ্কর, দর্শনীয় স্থানের নাম, অ্যাঙ্কর)"""
@@ -72,65 +141,88 @@ def guide_sections(slug):
             sights = [strip_tags(x) for x in re.findall(r"<h3[^>]*>(.*?)</h3>", m.group(1), re.S)][:8]
     return transport_text, transport_anchor, sights, sights_anchor
 
+WARNINGS = {
+    "rangamati": "> **⚠️ সাজেক বন্ধ:** ২২ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত সাজেক পর্যটকদের জন্য বন্ধ। সাজেকের হোটেল/রিসোর্টের নাম-নম্বর শুধু তথ্যের জন্য দেওয়া হলো — এখন বুকিং বা অগ্রিম টাকা দেবেন না। যাত্রার আগে রাঙ্গামাটি জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।",
+    "coxs-bazar": "> **⚠️ সেন্টমার্টিন যাওয়ার আগে যাচাই করুন:** সেন্টমার্টিনে পর্যটক যাতায়াত মৌসুমভিত্তিক ও সরকারি নিয়মে নিয়ন্ত্রিত — অনুমোদিত জাহাজ, QR ট্রাভেল পাস ও দৈনিক পর্যটক সীমা থাকতে পারে, ছেঁড়া দ্বীপে প্রবেশও সীমিত। হোটেল বুকিং/অগ্রিম টাকার আগে পরিবেশ মন্ত্রণালয়/জেলা প্রশাসনের সর্বশেষ নোটিশ ও জাহাজের টিকিট নিশ্চিত করে নিন।",
+    "sunamganj": "> **⚠️ হাউসবোটে সতর্কতা:** টাঙ্গুয়ার হাওরে হাউসবোট চলাচলে প্রশাসনের নিষেধাজ্ঞা/নিয়ম থাকতে পারে — বুকিং বা অগ্রিম টাকার আগে সুনামগঞ্জ জেলা প্রশাসনের সর্বশেষ নির্দেশ যাচাই করুন।",
+}
+SUNDARBANS = "> **সুন্দরবন এলাকার রিসোর্ট:** পরিবেশ অধিদপ্তরের নির্দেশে সুন্দরবন-সংলগ্ন কিছু ইকো-রিসোর্ট বন্ধের খবর এসেছে। বুকিংয়ের আগে ফোনে রিসোর্টটি চালু আছে কিনা ও বন বিভাগের অনুমতি আছে কিনা যাচাই করে নিন।"
+
 def main():
+    details = load_details()
     groups = OrderedDict()
     for h in load_hotels():
         groups.setdefault(h["slug"], []).append(h)
     out = ROOT / "content" / "posts"
+    room_tables = 0
     for slug, hotels in groups.items():
         district, division = hotels[0]["district"], hotels[0]["division"]
         transport_text, t_anchor, sights, s_anchor = guide_sections(slug)
         guide = f"../districts/{slug}"
         top_names = ", ".join(re.sub(r"\s*\([^)]*\)\s*$", "", h["name"]).strip().replace('"', "")
                               for h in hotels[:3])
+        priced = [h for h in hotels if h.get("priceMin") is not None]
+        budget_txt = ""
+        if priced:
+            lo = min(h["priceMin"] for h in priced)
+            hi = max(h.get("priceMax") or h["priceMin"] for h in priced)
+            budget_txt = f" এখানে রুমের আনুমানিক ভাড়া মোটামুটি {money(lo)} থেকে {money(hi)} পর্যন্ত — বাজেট হোটেল থেকে আরামদায়ক রিসোর্ট, সব ধরনের থাকার জায়গাই পাবেন।"
+        areas = [a for a, _ in Counter(h["area"].split(",")[0].strip() for h in hotels if h.get("area")).most_common(4)]
+        area_txt = f" বেশিরভাগ হোটেল {', '.join(areas)} এলাকায়।" if areas else ""
         lines = [
             "---",
-            f'title: "{district} হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া ({bn(len(hotels))}টি)"',
+            f'title: "{possessive(district)} সেরা হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া ({bn(len(hotels))}টি)"',
             'category: "হোটেল ও রিসোর্ট"',
             f'district: "{district}"',
             "date: 2026-12-16",
-            f'description: "{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — {top_names}সহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"',
+            f'description: "{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — {top_names}সহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"',
             "draft: false",
             "---",
             "",
-        ]
-        lines += [f"{district} ({division} বিভাগ) ঘুরতে গেলে কিভাবে যাবেন, কোথায় থাকবেন আর কি কি দেখবেন — এই পোস্টে সব একসাথে দিলাম। প্রতিটি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) আর আনুমানিক ভাড়া নিচে দেওয়া আছে; ভ্রমণ আর গল্পের জেলা গাইডের পাশাপাশি এই তালিকা দেখে থাকার জায়গা ঠিক করে ফেলতে পারবেন।",
-            ""]
-        if slug == "rangamati":
-            lines += ["> **⚠️ সাজেক বন্ধ:** ২২ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত সাজেক পর্যটকদের জন্য বন্ধ। সাজেকের হোটেল/রিসোর্টের নাম-নম্বর শুধু তথ্যের জন্য দেওয়া হলো — এখন বুকিং বা অগ্রিম টাকা দেবেন না। যাত্রার আগে রাঙ্গামাটি জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।", ""]
-        if slug == "coxs-bazar":
-            lines += ["> **⚠️ সেন্টমার্টিন যাওয়ার আগে যাচাই করুন:** সেন্টমার্টিনে পর্যটক যাতায়াত মৌসুমভিত্তিক ও সরকারি নিয়মে নিয়ন্ত্রিত — অনুমোদিত জাহাজ, QR ট্রাভেল পাস ও দৈনিক পর্যটক সীমা থাকতে পারে, ছেঁড়া দ্বীপে প্রবেশও সীমিত। হোটেল বুকিং/অগ্রিম টাকার আগে পরিবেশ মন্ত্রণালয়/জেলা প্রশাসনের সর্বশেষ নোটিশ ও জাহাজের টিকিট নিশ্চিত করে নিন।", ""]
-        if slug in ("khulna", "bagerhat", "satkhira"):
-            lines += ["> **সুন্দরবন এলাকার রিসোর্ট:** পরিবেশ অধিদপ্তরের নির্দেশে সুন্দরবন-সংলগ্ন কিছু ইকো-রিসোর্ট বন্ধের খবর এসেছে। বুকিংয়ের আগে ফোনে রিসোর্টটি চালু আছে কিনা ও বন বিভাগের অনুমতি আছে কিনা যাচাই করে নিন।", ""]
-        lines += [
-            "## কিভাবে যাবেন",
+            f"{district} ({division} বিভাগ) ঘুরতে গেলে কোথায় থাকবেন, তা নিয়ে ভাবনা থাকেই। এই পোস্টে {possessive(district)} {bn(len(hotels))}টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন আর আনুমানিক ভাড়া একসাথে সাজিয়ে দিলাম, যাতে বাজেট অনুযায়ী থাকার জায়গা বেছে সরাসরি ফোনে বুকিং করতে পারেন।{budget_txt}{area_txt} ভ্রমণ আর গল্পের জেলা গাইডের সঙ্গে মিলিয়ে পড়লে পুরো ভ্রমণ পরিকল্পনাটাই সহজ হয়ে যাবে।",
             "",
         ]
+        if slug in WARNINGS:
+            lines += [WARNINGS[slug], ""]
+        if slug in ("khulna", "bagerhat", "satkhira"):
+            lines += [SUNDARBANS, ""]
+        lines += ["## কিভাবে যাবেন", ""]
         if transport_text:
             lines += [transport_text, ""]
         lines.append(f"বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [{district} জেলা গাইডের যাতায়াত অংশ]({guide}{'#' + t_anchor if t_anchor else ''}) পড়ুন।")
-        lines += ["", "## কোথায় থাকবেন: হোটেলের নাম, ঠিকানা ও ফোন নম্বর", "",
-                  f"{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের তালিকা — এলাকা, ঠিকানা, আনুমানিক ভাড়া আর ফোন নম্বরসহ। ফোন নম্বরে ট্যাপ করলেই কল করা যাবে:", ""]
+        lines += ["", f"## {possessive(district)} হোটেল ও রিসোর্টের তালিকা", "",
+                  f"নিচে {district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের বিস্তারিত তথ্য দেওয়া হলো — প্রতিটার বর্ণনা, রুমের ধরন ও আনুমানিক ভাড়া, ঠিকানা আর ফোন নম্বরসহ। ফোন নম্বরে ট্যাপ করলেই কল করা যাবে:", ""]
         seen_anchors = set()
         for i, h in enumerate(hotels, 1):
             anchor = hotel_anchor(h, i, seen_anchors)
+            detail = details.get(f"{slug}|{h['name']}", {})
             star_txt = f" {'★' * h['star']}" if h.get("star") else ""
-            lines += [f"### {bn(i)}. {h['name']}{star_txt} {{#{anchor}}}", "", f"- **ধরন:** {h['type']}"]
-            if h.get("star"):
-                lines.append(f"- **তারকা মান:** {'★' * h['star']} ({bn(h['star'])} তারকা)")
-            if h.get("area"):
-                lines.append(f"- **এলাকা:** {h['area']}")
+            lines += [f"## {bn(i)}. {h['name']}{star_txt} {{#{anchor}}}", "",
+                      describe(h, district, detail), "",
+                      "**রুমের ধরন ও ভাড়া**", "",
+                      "| রুমের ধরন | আনুমানিক ভাড়া |",
+                      "| --- | --- |"]
+            rooms = [r for r in detail.get("rooms", []) if len(r) >= 2 and r[0] and r[1]]
+            if rooms:
+                room_tables += 1
+                for room, rent in rooms:
+                    lines.append(f"| {room} | {rent} |")
+            elif h.get("price") and h.get("priceMin") is not None:
+                suffix = "" if ("প্যাকেজ" in h["price"] or "জনপ্রতি" in h["price"]) else " (প্রতি রাত)"
+                lines.append(f"| সাধারণ রুম | {h['price']}{suffix} |")
+            else:
+                lines.append("| সাধারণ রুম | ভাড়া জানতে কল করুন |")
+            lines += ["", "**যোগাযোগ**", ""]
             if h.get("address"):
                 lines.append(f"- **ঠিকানা:** {h['address']}")
-            if h.get("price") and h.get("priceMin") is not None:
-                suffix = "" if ("প্যাকেজ" in h["price"] or "জনপ্রতি" in h["price"]) else " (প্রতি রাত)"
-                lines.append(f"- **আনুমানিক ভাড়া:** {h['price']}{suffix} — যাচাই করে নিন")
-            else:
-                lines.append("- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন")
+            elif h.get("area"):
+                lines.append(f"- **এলাকা:** {h['area']}")
             if h.get("phone"):
                 tel = normalize_tel(h.get("tel") or h["phone"])
                 intl = f" ({tel})" if tel.startswith("+880") and tel not in h["phone"] else ""
-                lines.append(f'- **ফোন নম্বর:** <a href="tel:{tel}">{h["phone"]}</a>{intl}')
+                lines.append(f'- **মোবাইল:** <a href="tel:{tel}">{h["phone"]}</a>{intl}')
+            if detail.get("email"):
+                lines.append(f'- **ইমেইল:** <a href="mailto:{detail["email"]}">{detail["email"]}</a>')
             links = []
             if h.get("page"):
                 label = "ফেসবুক পেজ" if "facebook.com" in h["page"] else "ওয়েবসাইট"
@@ -146,17 +238,18 @@ def main():
             lines += [f"- {s}" for s in sights]
             lines.append("")
         lines.append(f"প্রতিটা জায়গার বিস্তারিত তথ্য, সেরা সময় আর খরচের হিসাব [{district} জেলা গাইডে]({guide}{'#' + s_anchor if s_anchor else ''}) পাবেন।")
-        lines += ["", "## বুকিংয়ের আগে মনে রাখুন", "",
-                  "- ভাড়াগুলো আনুমানিক — মৌসুম, সাপ্তাহিক ছুটি ও রুমের ধরন অনুযায়ী বদলাতে পারে। বুকিংয়ের আগে ফোনে ভাড়া ও সুবিধা যাচাই করে নিন।",
-                  "- অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিশ্চিত হোন। ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাতে সতর্ক থাকুন।",
-                  "- শীতের মৌসুম ও লম্বা ছুটিতে জনপ্রিয় জায়গার হোটেল আগেই ভরে যায় — আগেভাগে বুকিং করুন।",
+        lines += ["", "## বুকিং টিপস ও সতর্কতা", "",
+                  "- ভাড়াগুলো আনুমানিক — মৌসুম, সাপ্তাহিক ছুটি ও রুমের ধরন অনুযায়ী বদলাতে পারে। বুকিংয়ের আগে ফোনে ভাড়া, রুম খালি আছে কিনা ও সুবিধা যাচাই করে নিন।",
+                  "- অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিশ্চিত হোন; সম্ভব হলে ফেসবুক পেজ/ওয়েবসাইটে দেওয়া নম্বরের সঙ্গে মিলিয়ে নিন। ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাতে সতর্ক থাকুন, প্রতারণার ঘটনা ঘটে।",
+                  "- শীতের মৌসুম, ঈদ ও লম্বা ছুটিতে জনপ্রিয় জায়গার হোটেল আগেই ভরে যায় এবং ভাড়াও বাড়ে — আগেভাগে বুকিং করুন।",
+                  "- চেক-ইন/চেক-আউটের সময়, অতিরিক্ত বেড ও শিশুদের জন্য চার্জ আছে কিনা ফোনেই জেনে নিন।",
                   "",
                   f"আরও এলাকার হোটেল দেখতে [হোটেল ও রিসোর্ট পেজ](../hotels) দেখুন, আর ঘোরার পরিকল্পনার জন্য [{district} জেলা গাইড]({guide}) পড়ুন।",
                   "",
                   "*বিঃদ্রঃ খরচ, ভাড়া ও ফোন নম্বর সময়ের সাথে বদলাতে পারে। দেওয়া তথ্য শুধু প্রাথমিক ধারণা — বুকিং ও ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।*",
                   ""]
         (out / f"{slug}-hotels.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"hotel posts written: {len(groups)}")
+    print(f"hotel posts written: {len(groups)}, room-type tables: {room_tables}")
 
 if __name__ == "__main__":
     main()

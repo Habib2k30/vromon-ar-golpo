@@ -265,7 +265,11 @@ def md_to_html(lines):
         if s.startswith("[") and "লিংক" in s and "http" in s:   # এডিটরের লিংক-নোট
             i += 1; continue
         if s.startswith("## "):
-            text = s[3:].strip(); anchor = f"sec-{len(toc)+1}"
+            text = s[3:].strip()
+            m_id = re.search(r"\s*\{#([A-Za-z0-9_-]+)\}\s*$", text)
+            if m_id:  # স্থায়ী anchor (হোটেল heading) — TOC-তে যোগ হয় না
+                out.append(f'<h2 id="{m_id.group(1)}">{inline(text[:m_id.start()].strip())}</h2>'); i += 1; continue
+            anchor = f"sec-{len(toc)+1}"
             toc.append((anchor, text))
             out.append(f'<h2 id="{anchor}">{inline(text)}</h2>'); i += 1; continue
         if s.startswith("### "):
