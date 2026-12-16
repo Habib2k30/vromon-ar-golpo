@@ -1420,3 +1420,10 @@ body{top:0!important}
   .monthly-nav button{flex:1;padding:9px 4px;font-size:.92rem}
   #map .map-box{border-radius:20px;padding:10px}
 }
+.profile-save-status{grid-column:1/-1;margin:0;font-weight:600}
+.profile-save-status.ok{color:#9a3d00}
+.profile-save-status.error{color:#b42318}
+.profile-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;background:#141414;color:#fff;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:700;max-width:min(92vw,560px);text-align:center}
+.profile-toast.error{background:#b42318}
+.contrib-photo{overflow:hidden}
+.contrib-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}

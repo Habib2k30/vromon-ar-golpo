@@ -15,7 +15,7 @@
     try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? fb : v; }
     catch (e) { return fb; }
   }
-  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 
   var profile = lsGet("vrg-profile", {});           // {displayName, district, stats}
   var visited = lsGet("vrg-visited-districts", []); // [district slug]
@@ -32,7 +32,21 @@
     return { points: points, places: places, food: food, reviews: reviews, photos: photos };
   }
   function displayName() {
-    return profile.displayName || (user && user.displayName) || "ভ্রমণপ্রেমী";
+    var head = (document.getElementById("profileName") || {}).textContent || "";
+    head = head.trim();
+    return profile.displayName || (user && user.displayName) ||
+      (head && head !== "ভ্রমণপ্রেমী" && head !== "ভ্রমণকারী" ? head : "") || "ভ্রমণপ্রেমী";
+  }
+  function renderCardIdentity() {
+    var img = document.getElementById("cardPhotoImg");
+    var fb = document.getElementById("cardPhotoFallback");
+    var headImg = document.getElementById("profilePhoto");
+    var src = (user && user.photoURL) || (headImg && !headImg.hidden ? headImg.src : "");
+    if (img) {
+      if (src) { if (img.src !== src) img.src = src; img.hidden = false; if (fb) fb.hidden = true; }
+      else { img.hidden = true; if (fb) fb.hidden = false; }
+    }
+    renderCardIdentity();
   }
   function plan() { var p = lsGet("vrg-trip-plan", []); return Array.isArray(p) ? p : []; }
 
@@ -60,7 +74,7 @@
       var el = document.createElement("script");
       el.src = "js/food-data.js?v=20261216ak";
       el.onload = function () { districts = window.FOOD_MAP_DATA.foods; res(districts); };
-      el.onerror = rej;
+      el.onerror = function () { districts = null; rej(new Error("food-data-load")); };
       document.body.appendChild(el);
     });
   }
@@ -106,7 +120,27 @@
       lsSet("vrg-visited-districts", visited);
       saveCloud();
       renderAll();
+      toast((e.target.checked ? "✅ " : "বাদ দেওয়া হয়েছে: ") + districtName(slug) +
+        " — জেলা ঘোরা " + num(visited.length) + "/৬৪");
     });
+  }
+  function syncVisitedUI() {
+    document.querySelectorAll("#visitedPicker input[type=checkbox]").forEach(function (cb) {
+      cb.checked = visited.indexOf(cb.value) !== -1;
+    });
+    setText("visitedCount", num(visited.length) + "/৬৪");
+    setText("visitedCount2", num(visited.length) + "/৬৪ জেলা ঘোরা");
+    if (districts) { mapSvg(document.getElementById("bdMapMini")); mapSvg(document.getElementById("contribMap")); }
+  }
+  function toggleVisited(slug) {
+    var on = visited.indexOf(slug) === -1;
+    if (on) visited.push(slug);
+    else visited = visited.filter(function (x) { return x !== slug; });
+    lsSet("vrg-visited-districts", visited);
+    saveCloud(); renderAll();
+    toast((on ? "✅ " : "বাদ দেওয়া হয়েছে: ") + districtName(slug) +
+      " — জেলা ঘোরা " + num(visited.length) + "/৬৪");
+    return on;
   }
 
   // ---------- ঘোরা জেলার ছবি ----------
@@ -154,7 +188,11 @@
       (photo ? '<img class="map-photo-img" src="' + photo + '" alt="' + esc(d.district) + ' জেলায় আমার ছবি">'
              : '<p class="profile-empty">' + (isVisited
                  ? "এই জেলার ছবি এখনো দেওয়া হয়নি — নিচের তালিকা থেকে ছবি যোগ করুন।"
-                 : "ঘুরে এলে উপরে জেলাটা বেছে নিয়ে নিজের ছবি রাখতে পারবেন।") + "</p>");
+                 : "ঘুরে এলে উপরে জেলাটা বেছে নিয়ে নিজের ছবি রাখতে পারবেন।") + "</p>") +
+      ' <button type="button" class="btn btn-primary" id="mapToggleVisited">' +
+      (isVisited ? "ঘোরা তালিকা থেকে বাদ দিন" : "✅ ঘোরা হিসেবে চিহ্নিত করুন") + "</button>";
+    var tb = document.getElementById("mapToggleVisited");
+    if (tb) tb.addEventListener("click", function () { toggleVisited(d.slug); showMapPhoto(d); });
     panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   function renderVisitedPhotos() {
@@ -242,10 +280,29 @@
   }
   function saveCloud() {
     if (window.VRGAuth && window.VRGAuth.user()) {
-      window.VRGAuth.saveProfile({ displayName: profile.displayName || "",
+      return window.VRGAuth.saveProfile({ displayName: profile.displayName || "",
         district: profile.district || "", visited: visited, visitedCountries: visitedC,
         visitedPhotos: visitedPhotos });
     }
+    return Promise.resolve(false);
+  }
+  function toast(msg, ok) {
+    var t = document.getElementById("profileToast");
+    if (!t) { t = document.createElement("div"); t.id = "profileToast"; document.body.appendChild(t); }
+    t.className = "profile-toast" + (ok === false ? " error" : "");
+    t.setAttribute("role", "status"); t.textContent = msg; t.hidden = false;
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.hidden = true; }, 4500);
+  }
+  function prefillEdit() {
+    var nameEl = document.getElementById("editName");
+    var distEl = document.getElementById("editDistrict");
+    var headName = (document.getElementById("profileName") || {}).textContent || "";
+    if (nameEl && !nameEl.value.trim()) {
+      nameEl.value = profile.displayName || (user && user.displayName) ||
+        (headName && headName !== "ভ্রমণপ্রেমী" && headName !== "ভ্রমণকারী" ? headName.trim() : "");
+    }
+    if (distEl && profile.district) distEl.value = profile.district;
   }
 
   // ---------- সেভ করা জায়গা (ট্রিপ প্ল্যান) ----------
@@ -289,15 +346,14 @@
     setText("countryCount", num(visitedC.length) + "/১৬");
     setText("planCount2", num(plan().length));
     setText("profilePlanCount", num(plan().length));
-    setText("cardName", displayName());
+    renderCardIdentity();
     setText("cardDistrict", profile.district ? profile.district + ", বাংলাদেশ" : "বাংলাদেশ");
     setText("profileDistrictLine", profile.district ? "📍 " + profile.district + " জেলা" : "");
     setText("cardStats", num(visited.length) + "/৬৪ জেলা ঘোরা · " +
       num(visitedC.length) + "/১৬ দেশ ঘোরা · " + num(s.points) + " পয়েন্ট");
     var nameEl = document.getElementById("profileName");
     if (nameEl && (profile.displayName || user)) nameEl.textContent = displayName();
-    renderSaved(); renderVisitedPhotos();
-    if (districts) { mapSvg(document.getElementById("bdMapMini")); mapSvg(document.getElementById("contribMap")); }
+    renderSaved(); renderVisitedPhotos(); syncVisitedUI();
   }
 
   // ---------- এডিট ----------
@@ -307,19 +363,41 @@
     if (!btn || !form) return;
     btn.addEventListener("click", function () {
       form.hidden = !form.hidden;
-      if (!form.hidden) {
-        document.getElementById("editName").value = profile.displayName || (user && user.displayName) || "";
-        document.getElementById("editDistrict").value = profile.district || "";
-      }
+      if (!form.hidden) prefillEdit();
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      profile.displayName = document.getElementById("editName").value.trim();
-      profile.district = document.getElementById("editDistrict").value;
-      lsSet("vrg-profile", profile);
-      saveCloud();
-      form.hidden = true;
+      var status = document.getElementById("profileSaveStatus");
+      var saveBtn = document.getElementById("profileSaveBtn");
+      function say(msg, ok) {
+        if (status) { status.hidden = false; status.textContent = msg;
+          status.className = "profile-save-status" + (ok === false ? " error" : " ok"); }
+        toast(msg, ok);
+      }
+      var name = document.getElementById("editName").value.trim();
+      var district = document.getElementById("editDistrict").value || "";
+      if (!name) {
+        say("আপনার নাম লিখুন — জেলা বাছা বাধ্যতামূলক নয়।", false);
+        document.getElementById("editName").focus();
+        return;
+      }
+      profile.displayName = name;
+      profile.district = district;
+      var localOk = lsSet("vrg-profile", profile);
       renderAll();
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "সেভ হচ্ছে…"; }
+      saveCloud().then(function (cloudOk) {
+        if (cloudOk) say("✅ প্রোফাইল সেভ হয়েছে" + (district ? " — " + district + " জেলা" : "") + "।");
+        else if (localOk) say("✅ এই ব্রাউজারে সেভ হয়েছে। অ্যাকাউন্টে সিঙ্ক হয়নি — ইন্টারনেট/লগইন দেখে আবার সেভ করুন।");
+        else say("সেভ করা যায়নি — ব্রাউজারে জায়গা নেই বা সেটিংসে সমস্যা। অন্য ব্রাউজারে চেষ্টা করুন।", false);
+        if (localOk || cloudOk) form.hidden = true;
+      }).catch(function () {
+        say(localOk ? "✅ এই ব্রাউজারে সেভ হয়েছে। অ্যাকাউন্টে সিঙ্ক হয়নি — আবার চেষ্টা করুন।"
+                    : "সেভ করা যায়নি — আবার চেষ্টা করুন।", localOk);
+        if (localOk) form.hidden = true;
+      }).then(function () {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "সেভ করুন"; }
+      });
     });
   }
 
@@ -431,12 +509,14 @@
   }
   function loadAvatar() {
     return new Promise(function (res) {
-      if (!user || !user.photoURL) return res(null);
+      var headImg = document.getElementById("profilePhoto");
+      var src = (user && user.photoURL) || (headImg && !headImg.hidden ? headImg.src : "");
+      if (!src) return res(null);
       var img = new Image();
       img.crossOrigin = "anonymous";
       img.onload = function () { res(img); };
       img.onerror = function () { res(null); };
-      img.src = user.photoURL;
+      img.src = src;
     });
   }
   function initCard() {
@@ -613,7 +693,11 @@
     if (!document.getElementById("profileSignedIn")) return;
     initTabs(); initEdit(); initCard(); initDelete(); initHistory();
     renderCountryPicker(); renderAll(); renderMaps();
-    if (window.VRGAuth) {
+    (function hookAuth(tries) {
+      if (!window.VRGAuth) {
+        if (tries < 50) setTimeout(function () { hookAuth(tries + 1); }, 100);
+        return;
+      }
       window.VRGAuth.onUser(function (u) {
         user = u;
         initAdmin(u);
@@ -657,12 +741,12 @@
             if (box) { box.dataset.done = ""; box.innerHTML = ""; }
             var cbox = document.getElementById("countryPicker");
             if (cbox) cbox.dataset.done = "";
-            renderCountryPicker(); renderAll(); renderMaps();
+            renderCountryPicker(); renderAll(); renderMaps(); prefillEdit();
           });
         }
-        renderAll();
+        renderAll(); prefillEdit();
       });
-    }
+    })(0);
     window.addEventListener("vrg-plan-synced", renderAll);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

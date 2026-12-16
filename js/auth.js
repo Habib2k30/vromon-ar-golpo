@@ -246,13 +246,29 @@
     },
     saveProfile: function (data) {
       if (!configured || !user) return Promise.resolve(false);
+      data = data || {};
+      function strList(v) {
+        return Array.isArray(v) ? v.filter(function (x) { return typeof x === "string" && x; }) : [];
+      }
+      var photos = {};
+      if (data.visitedPhotos && typeof data.visitedPhotos === "object") {
+        Object.keys(data.visitedPhotos).forEach(function (k) {
+          var v = data.visitedPhotos[k];
+          if (typeof v === "string" && v.indexOf("data:image/") === 0) photos[k] = v;
+        });
+      }
+      var payload = {
+        displayName: typeof data.displayName === "string" ? data.displayName : "",
+        name: typeof data.displayName === "string" ? data.displayName : "",
+        district: typeof data.district === "string" ? data.district : "",
+        email: user.email || "",
+        visited: strList(data.visited),
+        visitedCountries: strList(data.visitedCountries),
+        visitedPhotos: photos
+      };
       return loadSdk().then(function (m) {
-        return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
-          { displayName: data.displayName || "", district: data.district || "",
-            visited: Array.isArray(data.visited) ? data.visited : [],
-            visitedCountries: Array.isArray(data.visitedCountries) ? data.visitedCountries : [],
-            visitedPhotos: (data.visitedPhotos && typeof data.visitedPhotos === "object") ? data.visitedPhotos : {},
-            updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        payload.updatedAt = m.fsMod.serverTimestamp();
+        return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid), payload, { merge: true });
       }).then(function () { return true; }).catch(function () { return false; });
     }
   };
