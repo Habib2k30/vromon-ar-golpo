@@ -153,3 +153,85 @@
 .stop-arrow{color:#e85d04;font-weight:800;font-size:.85rem}
 .tc-stops-note{margin:8px 0 0;color:var(--muted);font-size:.84rem;line-height:1.55}
 @media(max-width:860px){.stop-chip{font-size:.86rem;padding:2px 9px}}
+
+/* --- প্রিমিয়াম পলিশ (2026-12-16): ডার্ক হিরো, চলন্ত ট্রেন, গ্লাস ফিল্টার --- */
+.train-hero{color:#fff;padding:64px 0 74px;background:linear-gradient(100deg,rgba(10,10,10,.92) 0%,rgba(40,18,4,.86) 52%,rgba(194,65,12,.72) 125%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1200") center/cover}
+.train-hero::before{content:"";position:absolute;left:0;right:0;bottom:26px;height:14px;background:linear-gradient(180deg,transparent 0 3px,rgba(255,217,189,.85) 3px 5px,transparent 5px 9px,rgba(255,217,189,.85) 9px 11px,transparent 11px),repeating-linear-gradient(90deg,transparent 0 26px,rgba(255,183,3,.55) 26px 32px);pointer-events:none}
+.train-hero::after{content:none}
+.hero-train{position:absolute;bottom:34px;left:0;font-size:36px;line-height:1;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));will-change:transform}
+.train-hero .breadcrumb{color:#ffd9bd}.train-hero .breadcrumb a{color:#ffb703}
+.train-hero h1{color:#fff;font-family:"Noto Serif Bengali",serif;font-size:clamp(2.2rem,5.5vw,3.4rem);text-shadow:0 4px 24px rgba(0,0,0,.45);letter-spacing:.2px}
+.train-hero-sub{color:#fff1e6;font-size:1.1rem}
+.train-hero-stats span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(8px);color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.train-hero-stats strong{color:#ffb703}
+.train-hero-search input{border:2px solid rgba(255,183,3,.65);border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 16px 38px rgba(0,0,0,.4)}
+.train-h2,.train-route h2{font-family:"Noto Serif Bengali",serif}
+.train-h2{position:relative;padding-left:16px}
+.train-h2::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:6px;border-radius:6px;background:linear-gradient(180deg,#ffb703,#e85d04)}
+.route-card{border-radius:20px;padding:20px 18px;border:1px solid #ffd9bd;background:linear-gradient(160deg,#fff 30%,#fff3e4);transform-style:preserve-3d;will-change:transform}
+.route-card:hover{border-color:#e85d04;box-shadow:0 20px 38px rgba(194,65,12,.22)}
+.route-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;font-size:1.65rem;background:linear-gradient(140deg,#fff1e3,#ffd9bd);box-shadow:inset 0 0 0 1px #ffc79b,0 8px 18px rgba(194,65,12,.18)}
+.route-card strong{font-size:1.05rem;color:#141414}
+.train-filters{background:rgba(255,255,255,.84);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,183,3,.55);border-radius:22px;padding:18px;box-shadow:0 22px 48px rgba(60,25,0,.18)}
+.train-filters select{background:rgba(255,250,243,.92);border-radius:13px}
+.train-reset{border-radius:13px;background:linear-gradient(135deg,#e85d04,#c2410c);color:#fff;border:0;box-shadow:0 10px 22px rgba(232,93,4,.35)}
+.train-reset:hover{filter:brightness(1.08)}
+.train-route-chips button{border-radius:999px;background:rgba(255,255,255,.8);box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.train-route-chips button:hover{transform:translateY(-1px);border-color:#e85d04;color:#c2410c}
+.train-route-chips button.active{box-shadow:0 10px 22px rgba(232,93,4,.38);color:#fff}
+.train-route h2{border-bottom:0;position:relative;padding:0 0 12px 18px}
+.train-route h2::before{content:"";position:absolute;left:0;top:4px;bottom:14px;width:6px;border-radius:6px;background:linear-gradient(180deg,#ffb703,#c2410c)}
+.train-route h2::after{content:"";position:absolute;left:18px;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#e85d04,#ffd9bd 55%,transparent)}
+.route-meta span{box-shadow:0 4px 12px rgba(194,65,12,.10)}
+.train-card{position:relative;border-radius:22px;padding:20px;border:1px solid #ffe0c2;background:linear-gradient(175deg,#fff 62%,#fff8f1);overflow:hidden}
+.train-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#141414,#e85d04 45%,#ffb703)}
+.train-card:hover{border-color:#ffb703;box-shadow:0 24px 46px rgba(60,25,0,.16)}
+.train-card h3{font-family:"Noto Serif Bengali",serif;font-size:1.18rem}
+.train-num{box-shadow:0 6px 14px rgba(232,93,4,.35)}
+.tc-dur{background:linear-gradient(135deg,#fff1e3,#ffe0c2);border:1px solid #ffc79b}
+.tc-timeline{background:linear-gradient(90deg,#fff7ee,#fff 50%,#fff1e3);border-color:#ffd9bd;border-radius:16px;padding:13px 16px;box-shadow:inset 0 1px 0 #fff}
+.tl-line::before{height:4px;background:repeating-linear-gradient(90deg,#e85d04 0 10px,#ffd9bd 10px 19px);background-size:19px 4px;animation:tlflow 1.1s linear infinite}
+@keyframes tlflow{to{background-position:19px 0}}
+.tl-dot{width:13px;height:13px;box-shadow:0 0 0 3px #ffe3c7,0 0 0 5px #e85d04}
+.tl-dur{background:linear-gradient(135deg,#1c1c1c,#3d1a05);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.tc-times p{background:#fffaf3;border:1px solid #ffe9d4;border-radius:11px;padding:7px 11px}
+.tc-dir{border-radius:999px;padding:1px 11px}
+.off-badge,.cls-chip{box-shadow:0 4px 11px rgba(0,0,0,.07)}
+.tc-stops{background:linear-gradient(160deg,#fffaf3,#fff3e4);border:1px solid #ffd9bd;border-left:5px solid #e85d04;border-radius:16px;padding:13px 15px}
+.stop-chip{box-shadow:0 3px 9px rgba(60,25,0,.08);transition:transform .15s}
+.stop-chip:hover{transform:translateY(-2px)}
+.tc-detail{border-top:0}
+.tc-detail summary{display:block;text-align:center;background:linear-gradient(135deg,#fff1e3,#ffe3c7);border:1px solid #ffc79b;border-radius:13px;padding:11px;color:#c2410c;transition:filter .15s}
+.tc-detail summary:hover{filter:brightness(1.03)}
+.fare-table{border-radius:13px;overflow:hidden;box-shadow:0 8px 20px rgba(60,25,0,.10)}
+.fare-table th{background:linear-gradient(90deg,#141414,#7c2d12);padding:10px 13px}
+.fare-table td{padding:9px 13px}
+.fare-table td:last-child{text-align:right;font-weight:800;color:#c2410c}
+.fare-table tbody tr:hover{background:#fff1e3}
+.station-card{border-radius:22px;transition:transform .2s,box-shadow .2s}
+.station-card:hover{transform:translateY(-4px);box-shadow:0 22px 42px rgba(60,25,0,.15)}
+.station-card h3::before{content:"🚉";display:inline-grid;place-items:center;width:42px;height:42px;margin-right:10px;border-radius:13px;background:linear-gradient(140deg,#fff1e3,#ffd9bd);vertical-align:middle;font-size:1.25rem}
+.ticket-steps li{border-radius:20px;border-top:5px solid #e85d04;transition:transform .2s,box-shadow .2s}
+.ticket-steps li:hover{transform:translateY(-4px);box-shadow:0 20px 38px rgba(60,25,0,.14)}
+.ticket-steps li::before{width:38px;height:38px;font-size:1.05rem;box-shadow:0 10px 20px rgba(232,93,4,.4),0 0 0 4px #fff}
+.guide-box{border-radius:22px!important;transition:box-shadow .2s}
+.guide-box:hover{box-shadow:0 20px 40px rgba(60,25,0,.13)}
+.faq-item{border-radius:18px;transition:border-color .2s,box-shadow .2s}
+.faq-item:hover{border-color:#ffc79b}
+.faq-item[open]{box-shadow:0 16px 34px rgba(60,25,0,.12)}
+.faq-item summary::after{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:linear-gradient(140deg,#fff1e3,#ffd9bd);color:#c2410c}
+.tip-card{border-radius:20px;transition:transform .2s,box-shadow .2s}
+.tip-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(60,25,0,.13)}
+.train-cta{position:relative;overflow:hidden;border-radius:26px;padding:42px 30px;background:linear-gradient(120deg,#101010,#3d1a05 58%,#c2410c 135%);box-shadow:0 28px 56px rgba(60,25,0,.3)}
+.train-cta::before{content:"🚆";position:absolute;right:18px;bottom:-26px;font-size:130px;opacity:.14;pointer-events:none}
+.train-cta .btn{box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.note{border-radius:16px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){
+  .train-hero{padding:46px 0 66px}
+  .hero-train{font-size:30px;bottom:32px}
+  .train-card{padding:17px}
+  .route-icon{width:46px;height:46px}
+  .train-cta{padding:34px 20px}
+}

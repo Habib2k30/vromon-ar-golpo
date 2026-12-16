@@ -43,6 +43,48 @@
     });
   }
 
+  // "ভ্রমণ আর গল্প" ড্রপডাউন: hover/focus-এ CSS-এ খোলে; ক্লিক/ট্যাপে টগল
+  // (মোবাইলে অ্যাকর্ডিয়ন), Escape/বাইরে ক্লিকে বন্ধ, aria-expanded আপডেট
+  var storyWrap = document.querySelector("[data-story-menu]");
+  if (storyWrap) {
+    var storyBtn = storyWrap.querySelector(".story-toggle");
+    var setStory = function (open) {
+      storyWrap.classList.toggle("open", open);
+      storyWrap.classList.toggle("closed", !open);
+      if (storyBtn) storyBtn.setAttribute("aria-expanded", open);
+    };
+    if (storyBtn) {
+      storyBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = !storyWrap.classList.contains("closed") &&
+          (storyWrap.classList.contains("open") || storyWrap.matches(":hover") || storyWrap.matches(":focus-within"));
+        setStory(!isOpen);
+      });
+    }
+    storyWrap.addEventListener("mouseenter", function () {
+      storyWrap.classList.remove("closed");
+      if (storyBtn) storyBtn.setAttribute("aria-expanded", "true");
+    });
+    storyWrap.addEventListener("mouseleave", function () { setStory(false); storyWrap.classList.remove("closed"); });
+    storyWrap.addEventListener("focusin", function (e) {
+      // Escape-এর পর বাটনে ফোকাস ফিরলে যেন প্যানেল আবার না খোলে
+      if (!storyWrap.contains(e.relatedTarget)) storyWrap.classList.remove("closed");
+      if (storyBtn) storyBtn.setAttribute("aria-expanded", "true");
+    });
+    storyWrap.addEventListener("focusout", function (e) {
+      if (!storyWrap.contains(e.relatedTarget)) setStory(false);
+    });
+    storyWrap.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        setStory(false);
+        if (storyBtn) storyBtn.focus();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (!storyWrap.contains(e.target) && storyWrap.classList.contains("open")) setStory(false);
+    });
+  }
+
   var wrap = document.querySelector("[data-district-menu]");
   if (!wrap) return;
   var toggle = wrap.querySelector(".nav-drop-toggle");

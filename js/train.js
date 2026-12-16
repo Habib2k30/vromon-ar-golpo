@@ -138,3 +138,45 @@
   })();
   apply(false);
 })();
+
+// প্রিমিয়াম মোশন: হিরোতে চলন্ত ট্রেন, স্ক্রল রিভিল, কার্ড টিল্ট (ডেটা/ফিল্টারে হাত নয়)
+(function () {
+  var hero = document.querySelector(".train-hero");
+  if (hero) {
+    var train = document.createElement("span");
+    train.className = "hero-train"; train.textContent = "🚆";
+    train.setAttribute("aria-hidden", "true");
+    hero.appendChild(train);
+    var visible = true, start = null;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(hero);
+    }
+    (function move(ts) {
+      if (visible) {
+        if (start === null) start = ts;
+        var w = hero.clientWidth + 90;
+        var x = ((ts - start) / 14000 % 1) * w - 80;
+        train.style.transform = "translateX(" + x + "px)";
+      } else start = null;
+      requestAnimationFrame(move);
+    })(performance.now());
+  }
+  var revealEls = document.querySelectorAll(".route-card,.train-card,.station-card,.faq-item,.tip-card,.ticket-steps li");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "60px" });
+    revealEls.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  }
+  if (window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    document.querySelectorAll(".route-card").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - .5) * -7;
+        var ry = ((e.clientX - r.left) / r.width - .5) * 7;
+        card.style.transform = "perspective(700px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    });
+  }
+})();

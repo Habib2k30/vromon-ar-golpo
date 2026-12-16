@@ -262,7 +262,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216y"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216ae"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -482,6 +482,181 @@ def update_hero_stats(posts):
     if text2 != text: idx.write_text(text2, encoding="utf-8")
     print(f"hero stats: {len(districts)} districts, {len(divisions)} divisions, {len(posts)} posts, {hotels} hotels")
 
+def famous_page(posts):
+    """বিখ্যাত দর্শনীয় স্থান পেজ (/famous) — জনপ্রিয় চিহ্নিত দর্শনীয় স্থান
+    পোস্ট থেকে নিজে নিজে তৈরি; অ্যাডমিনে নতুন জনপ্রিয় দর্শনীয় পোস্ট
+    করলেই কার্ড ও সংখ্যা আপডেট হবে।"""
+    famous = [p for p in posts if p["category"] == "দর্শনীয় স্থান"
+              and p.get("popular", "").lower() == "true"]
+    divisions = ["ঢাকা", "চট্টগ্রাম", "খুলনা", "রাজশাহী", "বরিশাল", "সিলেট", "রংপুর", "ময়মনসিংহ"]
+    div_counts = {d: sum(1 for p in famous
+                         if DISTRICT_DIVISION.get(_clean_district(p.get("district", ""))) == d)
+                  for d in divisions}
+    districts = sorted({_clean_district(p.get("district", "")) for p in famous} - {""})
+    cards = []
+    for p in famous:
+        district = _clean_district(p.get("district", ""))
+        division = DISTRICT_DIVISION.get(district, "")
+        img, onerror = post_card_image(p)
+        search = html.escape(norm_text(
+            f"{p['title']} {district} {division} {p.get('description','')} "
+            + doc_aliases(norm_text(f"{p['title']} {district}"))))
+        thumb = (f'<a class="guide-thumb famous-thumb" href="posts/{p["slug"]}">'
+                 + (f'<img src="{html.escape(img)}" alt="{html.escape(p["title"])}" loading="lazy" decoding="async" onerror="{onerror}">' if img else "")
+                 + f'<span class="place">📍 {html.escape(district)}</span>'
+                 + '<span class="famous-star" title="জনপ্রিয়">⭐</span></a>')
+        cards.append(f"""
+<article class="guide-card post-card famous-card" data-division="{html.escape(division)}" data-district="{html.escape(district)}" data-title="{html.escape(p['title'])}" data-date="{html.escape(p.get('date',''))}" data-search="{search}">{thumb}<div class="guide-body">
+<div class="guide-meta"><span class="chip">দর্শনীয় স্থান</span><span class="chip">📍 {html.escape(district)}</span><span class="chip">{html.escape(division)} বিভাগ</span></div>
+<h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
+<a class="guide-link" href="posts/{p['slug']}">বিস্তারিত পড়ুন →</a>
+</div></article>""")
+    chips = '<button type="button" class="famous-chip active" data-division="">সব বিভাগ</button>' + "".join(
+        f'<button type="button" class="famous-chip" data-division="{d}">{d} ({bn_num(div_counts[d])})</button>'
+        for d in divisions if div_counts[d])
+    div_options = "".join(f'<option value="{d}">{d} বিভাগ</option>' for d in divisions if div_counts[d])
+    main_html = f"""
+<section class="famous-hero"><div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › বিখ্যাত দর্শনীয় স্থান</p>
+<h1>⭐ বিখ্যাত দর্শনীয় স্থান</h1>
+<p class="famous-hero-sub">বাংলাদেশের সবচেয়ে পরিচিত জায়গাগুলো এক পেজে — সমুদ্র সৈকত, পাহাড়, হাওর, ঐতিহাসিক নিদর্শন আর চা বাগান। বিভাগ বা জেলা বেছে, কিংবা নাম লিখে খুঁজে নিন; কার্ডে ক্লিক করলেই বিস্তারিত গাইড খুলবে।</p>
+<ul class="famous-stats"><li><strong>{bn_num(len(famous))}</strong><span>বিখ্যাত স্থান</span></li>
+<li><strong>{bn_num(len(districts))}</strong><span>জেলায় ছড়ানো</span></li>
+<li><strong>{bn_num(sum(1 for d in divisions if div_counts[d]))}</strong><span>বিভাগ</span></li></ul>
+</div></section>
+<section class="section"><div class="container">
+<div class="famous-filters">
+<div class="filter-search"><label class="sr-only" for="famousSearch">জায়গা বা জেলা খুঁজুন</label>
+<input id="famousSearch" type="search" placeholder="🔍 জায়গার নাম, জেলা বা Cox's Bazar লিখুন…" autocomplete="off"></div>
+<div class="filter-controls">
+<label>বিভাগ<select id="famousDivision"><option value="">সব বিভাগ</option>{div_options}</select></label>
+<label>জেলা<select id="famousDistrict"><option value="">সব জেলা</option></select></label>
+<label>সাজান<select id="famousSort"><option value="random">🎲 এলোমেলো</option><option value="name">নামের ক্রমে</option><option value="district">জেলার ক্রমে</option><option value="new">নতুন আগে</option></select></label>
+</div>
+<div class="famous-chips" role="group" aria-label="বিভাগ বাছুন">{chips}</div>
+</div>
+<p class="hotel-count" id="famousCount" aria-live="polite"></p>
+<div class="card-grid" id="famousGrid">{''.join(cards)}</div>
+<p class="empty-note" id="famousEmpty" hidden>এই নামে কোনো বিখ্যাত স্থান পাওয়া যায়নি। অন্য নাম, জেলা বা বিভাগ দিয়ে খুঁজুন।</p>
+<div class="hotel-post-banner" style="margin-top:32px"><div><h2>আরও গাইড দেখুন</h2>
+<p>পাঠকদের পছন্দের সব জনপ্রিয় গাইড, আর সব দর্শনীয় স্থানের পূর্ণ তালিকা।</p></div>
+<span class="famous-banner-btns"><a class="btn btn-primary" href="popular">⭐ জনপ্রিয় গাইড</a>
+<a class="btn btn-outline" href="posts/category-sightseeing-place">সব দর্শনীয় স্থান →</a></span></div>
+</div></section>
+<script src="js/famous.js?v=20261216ac" defer></script>"""
+    desc = (f"বাংলাদেশের বিখ্যাত দর্শনীয় স্থান — {bn_num(len(famous))}টি জনপ্রিয় জায়গা "
+            f"{bn_num(len(districts))} জেলা জুড়ে: কক্সবাজার, সুন্দরবন, সাজেক, শ্রীমঙ্গল, "
+            "জাফলং, কুয়াকাটাসহ। বিভাগ ও জেলা অনুযায়ী খুঁজুন, বিস্তারিত গাইড পড়ুন।")
+    (ROOT / "famous.html").write_text(
+        shell("বিখ্যাত দর্শনীয় স্থান — বাংলাদেশের জনপ্রিয় জায়গা", desc, main_html,
+              prefix="", current="famous", canonical=SITE + "/famous", og_type="website",
+              jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
+                       "name": "বিখ্যাত দর্শনীয় স্থান — বাংলাদেশের জনপ্রিয় জায়গা",
+                       "description": desc, "url": SITE + "/famous",
+                       "inLanguage": "bn", "publisher": ORG,
+                       "mainEntity": {"@type": "ItemList",
+                                      "name": "বাংলাদেশের বিখ্যাত দর্শনীয় স্থান",
+                                      "numberOfItems": len(famous),
+                                      "itemListElement": [
+                                          {"@type": "ListItem", "position": i + 1,
+                                           "name": p["title"],
+                                           "url": f"{SITE}/posts/{p['slug']}"}
+                                          for i, p in enumerate(famous)]}},
+                      breadcrumb_ld([("হোম", SITE + "/"),
+                                     ("বিখ্যাত দর্শনীয় স্থান", SITE + "/famous")])]),
+        encoding="utf-8")
+    return len(famous)
+
+
+def submit_page():
+    """আমাদেরকে পাঠান পেজ (/submit) — পাঠক নিজের এলাকার তথ্য/খাবার/ছবি
+    পাঠাতে পারবেন। স্ট্যাটিক সাইটে ব্যাকএন্ড নেই, তাই ফর্মের লেখা তৈরি করে
+    ফেসবুক গ্রুপ / ইমেইল / কপি দিয়ে পাঠানোর ব্যবস্থা (js/submit.js)।"""
+    district_options = "".join(f'<option value="{d}">{d}</option>' for d in DISTRICT_SLUG)
+    main_html = f"""
+<section class="submit-hero"><div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › আমাদেরকে পাঠান</p>
+<h1>📩 আমাদেরকে পাঠান</h1>
+<p class="submit-hero-sub">আপনার এলাকার দর্শনীয় স্থান, বিখ্যাত খাবার কোথায় পাওয়া যায়, হোটেল বা যেকোনো ভ্রমণ তথ্য — ছবিসহ আমাদের পাঠান। যাচাই করে ভালো তথ্য ওয়েবসাইটে প্রকাশ করা হবে, আপনার নামে কৃতিত্বসহ।</p>
+</div></section>
+<section class="section"><div class="container submit-wrap">
+<div class="submit-steps">
+<div class="submit-step"><b>১️⃣ ফর্মটি পূরণ করুন</b><p>নাম, জেলা, বিষয় আর বিস্তারিত লিখুন। ছবি বেছে নিলে এখানেই প্রিভিউ দেখতে পাবেন।</p></div>
+<div class="submit-step"><b>২️⃣ পাঠানোর উপায় বাছুন</b><p>ফেসবুক গ্রুপে পোস্ট, ইমেইল, অথবা লেখা কপি করে নিজের মতো পাঠান।</p></div>
+<div class="submit-step"><b>৩️⃣ যাচাইয়ের পর প্রকাশ</b><p>আমরা তথ্য যাচাই করে ওয়েবসাইটে প্রকাশ করবো — কৃতিত্বে আপনার দেওয়া নাম থাকবে।</p></div>
+</div>
+<form class="submit-card" id="submitForm" novalidate>
+<div class="submit-grid">
+<div class="submit-field"><label for="fName">আপনার নাম <span class="req">*</span></label>
+<input id="fName" name="name" type="text" autocomplete="name" placeholder="যেমন: মো. রাহিম উদ্দিন" required></div>
+<div class="submit-field"><label for="fCredit">প্রকাশে যে নামে কৃতিত্ব দেব</label>
+<input id="fCredit" name="credit" type="text" placeholder="খালি রাখলে আপনার নামই থাকবে">
+<span class="hint">ওয়েবসাইটে প্রকাশ হলে এই নামেই কৃতিত্ব দেওয়া হবে।</span></div>
+<div class="submit-field"><label for="fDistrict">জেলা <span class="req">*</span></label>
+<select id="fDistrict" name="district" required><option value="">জেলা বাছুন…</option>{district_options}</select></div>
+<div class="submit-field"><label for="fArea">এলাকা / ঠিকানা</label>
+<input id="fArea" name="area" type="text" placeholder="যেমন: সদর উপজেলা, বড় বাজারের পাশে"></div>
+<div class="submit-field"><label for="fCategory">বিষয় <span class="req">*</span></label>
+<select id="fCategory" name="category" required>
+<option value="">বিষয় বাছুন…</option>
+<option>দর্শনীয় স্থান</option><option>বিখ্যাত খাবার</option>
+<option>হোটেল ও রিসোর্ট</option><option>অন্যান্য</option></select></div>
+<div class="submit-field"><label for="fTitle">শিরোনাম <span class="req">*</span></label>
+<input id="fTitle" name="title" type="text" placeholder="যেমন: আমাদের এলাকার বিখ্যাত দই / অমুক ঝরনা" required></div>
+<div class="submit-field full"><label for="fDetails">বিস্তারিত লেখা <span class="req">*</span></label>
+<textarea id="fDetails" name="details" placeholder="জায়গাটা/খাবারটা সম্পর্কে যা জানেন লিখুন — ইতিহাস, কী দেখবেন বা খাবেন, কেন বিখ্যাত…" required></textarea></div>
+<div class="submit-field full"><label for="fWhere">কোথায় পাওয়া যাবে / কিভাবে যাবেন</label>
+<textarea id="fWhere" name="where" style="min-height:90px" placeholder="খাবার হলে কোন দোকান/বাজারে পাওয়া যায়, জায়গা হলে কোন রুটে কিভাবে যেতে হয়…"></textarea></div>
+<div class="submit-field"><label for="fTime">সেরা সময় / মৌসুম</label>
+<input id="fTime" name="time" type="text" placeholder="যেমন: শীতকালে, সারা বছর"></div>
+<div class="submit-field"><label for="fCost">আনুমানিক খরচ / দাম</label>
+<input id="fCost" name="cost" type="text" placeholder="যেমন: প্রতি কেজি আনুমানিক ৩০০ টাকা">
+<span class="hint">নিশ্চিত না হলে “আনুমানিক” লিখে দিন।</span></div>
+<div class="submit-field full"><label for="fPhoto">ছবি বেছে নিন</label>
+<div class="submit-photo">
+<input id="fPhoto" name="photo" type="file" accept="image/*" multiple>
+<p class="hint" style="margin:6px 0 0">নিজের তোলা ছবি দিন। ছবি এখানে আপলোড হয় না — পাঠানোর সময় ফেসবুক পোস্টে বা ইমেইলে নিজে সংযুক্ত করে দিতে হবে।</p>
+<div class="photo-preview" id="photoPreview" hidden></div>
+</div></div>
+<div class="submit-field full"><label for="fContact">যোগাযোগ (ঐচ্ছিক)</label>
+<input id="fContact" name="contact" type="text" autocomplete="email" placeholder="মোবাইল / ইমেইল / ফেসবুক আইডি — যাচাইয়ের প্রয়োজনে যোগাযোগের জন্য">
+<span class="hint">এই তথ্য ওয়েবসাইটে প্রকাশ করা হবে না।</span></div>
+<div class="submit-field full">
+<label class="submit-consent" for="fConsent"><input id="fConsent" type="checkbox" required>
+<span>আমি নিশ্চিত করছি — এই লেখা ও ছবি <strong>আমার নিজের</strong>, অন্য কারো লেখা/ছবি কপি করা নয়, এবং <strong>ভ্রমণ আর গল্প</strong> ওয়েবসাইটে আমার কৃতিত্বের নামসহ প্রকাশে আমার অনুমতি আছে। তথ্য যতটা জানি সঠিকভাবে দিয়েছি। <span class="req">*</span></span></label>
+</div>
+</div>
+<div class="submit-actions">
+<button type="button" class="btn btn-fb" id="btnFb">📘 ফেসবুক গ্রুপে পোস্ট করুন</button>
+<button type="button" class="btn btn-mail" id="btnMail">✉️ ইমেইলে পাঠান</button>
+<button type="button" class="btn btn-outline" id="btnCopy">📋 লেখা কপি করুন</button>
+</div>
+<p class="submit-status" id="submitStatus" role="status" aria-live="polite" hidden></p>
+</form>
+<div class="submit-note"><h2>পাঠানোর আগে জেনে নিন</h2>
+<ul>
+<li>এই ওয়েবসাইটে সরাসরি আপলোডের ব্যবস্থা নেই — ফর্মটি আপনার লেখা সাজিয়ে দেয়, তারপর <strong>ফেসবুক গ্রুপে পোস্ট</strong> বা <strong>ইমেইলে</strong> পাঠাতে হয়। ছবি পোস্ট/ইমেইলে নিজে সংযুক্ত করুন।</li>
+<li>পাঠানো তথ্য <strong>যাচাই ও সম্পাদনার পর</strong> ওয়েবসাইটে প্রকাশ করা হবে; ভুল বা যাচাই করা যায় না এমন তথ্য প্রকাশ করা হবে না।</li>
+<li>শুধু <strong>নিজের লেখা ও নিজের তোলা ছবি</strong> পাঠান — অন্যের ছবি/লেখা অনুমতি ছাড়া প্রকাশ করা যাবে না।</li>
+<li>প্রকাশ হলে কৃতিত্বে আপনার দেওয়া নাম থাকবে।</li>
+</ul></div>
+</div></section>
+<script src="js/submit.js?v=20261216ad" defer></script>"""
+    desc = ("আপনার এলাকার দর্শনীয় স্থান, বিখ্যাত খাবার কোথায় পাওয়া যায়, হোটেল বা "
+            "ভ্রমণ তথ্য ছবিসহ ভ্রমণ আর গল্পে পাঠান। যাচাইয়ের পর আপনার নামে "
+            "কৃতিত্বসহ ওয়েবসাইটে প্রকাশ করা হবে।")
+    (ROOT / "submit.html").write_text(
+        shell("আমাদেরকে পাঠান — আপনার এলাকার তথ্য ও ছবি পাঠান", desc, main_html,
+              prefix="", current="submit", canonical=SITE + "/submit", og_type="website",
+              jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
+                       "name": "আমাদেরকে পাঠান — আপনার এলাকার তথ্য ও ছবি পাঠান",
+                       "description": desc, "url": SITE + "/submit",
+                       "inLanguage": "bn", "publisher": ORG},
+                      breadcrumb_ld([("হোম", SITE + "/"),
+                                     ("আমাদেরকে পাঠান", SITE + "/submit")])]),
+        encoding="utf-8")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     posts = [parse_post(p) for p in sorted(CONTENT.glob("*.md"))]
@@ -632,19 +807,25 @@ def main():
 <div class="card-grid" id="popularGrid"></div>
 <h2 style="margin:36px 0 18px">আরও জনপ্রিয় পোস্ট</h2>
 {post_cards(popular, prefix="posts/") if popular else '<p class="empty-note">শীঘ্রই আরও জনপ্রিয় পোস্ট যোগ হবে।</p>'}
+<div class="hotel-post-banner" style="margin-top:32px"><div><h2>⭐ বিখ্যাত দর্শনীয় স্থান</h2>
+<p>বাংলাদেশের সবচেয়ে পরিচিত জায়গাগুলো বিভাগ ও জেলা অনুযায়ী সাজানো এক পেজে।</p></div>
+<a class="btn btn-primary" href="famous">বিখ্যাত স্থান দেখুন →</a></div>
 </div></section>
 <script src="js/guides-data.js?v=20261216t" defer></script>
 <script src="js/popular.js?v=20261216t" defer></script>"""
     (ROOT / "popular.html").write_text(
         shell("জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
               "ভ্রমণ আর গল্পের জনপ্রিয় ভ্রমণ গাইড — কক্সবাজার, শ্রীমঙ্গল, সুন্দরবন, কুয়াকাটা, বান্দরবান, সিলেটসহ পাঠকদের পছন্দের গাইড।",
-              main_html, prefix="", current="",
+              main_html, prefix="", current="popular",
               canonical="https://habib2k30.github.io/vromon-ar-golpo/popular", og_type="website",
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
                        "name": "জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
                        "url": SITE + "/popular", "inLanguage": "bn", "publisher": ORG},
                       breadcrumb_ld([("হোম", SITE + "/"), ("জনপ্রিয় গাইড", SITE + "/popular")])]),
         encoding="utf-8")
+
+    famous_count = famous_page(posts)
+    submit_page()
 
     # পোস্ট ইনডেক্স — ম্যাপের প্যানেল জেলা অনুযায়ী পোস্ট দেখাতে ব্যবহার করে
     index = {}
@@ -683,7 +864,7 @@ def main():
     refresh_district_post_sections()
     refresh_division_pages()
     update_hero_stats(posts)
-    print(f"posts built: {len(posts)} (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}; + hotels.html, popular.html, posts-index, search-index {search_docs} docs, sitemap)")
+    print(f"posts built: {len(posts)} (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}; + hotels.html, popular.html, famous.html, posts-index, search-index {search_docs} docs, sitemap)")
 
 if __name__ == "__main__":
     main()

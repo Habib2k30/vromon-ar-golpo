@@ -1,0 +1,80 @@
+/* বাংলা | EN ভাষা টগল — Google Translate দিয়ে পুরো পেজ অনুবাদ (মেশিন অনুবাদ) */
+(function () {
+  "use strict";
+  var KEY = "vag-lang";
+  function cookieVal() {
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+  function current() {
+    var c = cookieVal();
+    if (c.indexOf("/en") > -1) return "en";
+    try { return localStorage.getItem(KEY) === "en" && c ? "en" : "bn"; } catch (e) { return "bn"; }
+  }
+  function setCookie(val) {
+    var host = location.hostname;
+    var paths = ["/", "/vromon-ar-golpo/", location.pathname.replace(/[^/]*$/, "")];
+    paths.forEach(function (path) {
+      document.cookie = "googtrans=" + val + ";path=" + path + ";max-age=31536000";
+      if (host && host.indexOf(".") > -1) {
+        document.cookie = "googtrans=" + val + ";path=" + path + ";domain=." + host + ";max-age=31536000";
+      }
+    });
+  }
+  function clearCookie() {
+    var host = location.hostname;
+    ["/", "/vromon-ar-golpo/", location.pathname.replace(/[^/]*$/, "")].forEach(function (path) {
+      document.cookie = "googtrans=;path=" + path + ";max-age=0";
+      if (host && host.indexOf(".") > -1)
+        document.cookie = "googtrans=;path=" + path + ";domain=." + host + ";max-age=0";
+    });
+  }
+  function setLang(lang) {
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    if (lang === "en") setCookie("/bn/en"); else { clearCookie(); setCookie("/bn/bn"); }
+    location.reload();
+  }
+  function mark() {
+    var cur = current();
+    document.querySelectorAll(".lang-toggle button").forEach(function (b) {
+      var on = b.getAttribute("data-lang") === cur;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.documentElement.lang = cur === "en" ? "en" : "bn";
+  }
+  function protect() {
+    document.querySelectorAll('a[href^="tel:"], .brand, .footer-logo, .lang-toggle')
+      .forEach(function (el) { el.classList.add("notranslate"); el.setAttribute("translate", "no"); });
+  }
+  function loadTranslate() {
+    if (document.getElementById("google_translate_element")) return;
+    var div = document.createElement("div");
+    div.id = "google_translate_element";
+    div.className = "notranslate";
+    div.setAttribute("aria-hidden", "true");
+    document.body.appendChild(div);
+    window.googleTranslateElementInit = function () {
+      new google.translate.TranslateElement(
+        { pageLanguage: "bn", includedLanguages: "en,bn", autoDisplay: false },
+        "google_translate_element"
+      );
+    };
+    var s = document.createElement("script");
+    s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    protect();
+    mark();
+    document.querySelectorAll(".lang-toggle button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var lang = b.getAttribute("data-lang");
+        if (lang !== current()) setLang(lang);
+      });
+    });
+    /* শুধু English বেছে নেওয়া থাকলেই Google Translate লোড হবে — বাংলায় পেজ হালকা থাকে */
+    if (current() === "en") loadTranslate();
+  });
+})();
