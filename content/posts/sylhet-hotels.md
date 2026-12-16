@@ -3,7 +3,7 @@ title: "সিলেট হোটেল ও রিসোর্ট: থাকা�
 category: "হোটেল ও রিসোর্ট"
 district: "সিলেট"
 date: 2026-12-16
-description: "সিলেট জেলার ২৩টি হোটেল ও রিসোর্টের তালিকা — কিভাবে যাবেন, কোথায় থাকবেন, এলাকা, আনুমানিক ভাড়া ও ফোন নম্বরসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+description: "সিলেট জেলার ৩৭টি হোটেল ও রিসোর্টের তালিকা — কিভাবে যাবেন, কোথায় থাকবেন, এলাকা, আনুমানিক ভাড়া ও ফোন নম্বরসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -15,7 +15,7 @@ draft: false
 
 ## কোথায় থাকবেন
 
-সিলেট জেলার ২৩টি হোটেল ও রিসোর্টের তালিকা — এলাকা, আনুমানিক ভাড়া আর ফোন নম্বরসহ:
+সিলেট জেলার ৩৭টি হোটেল ও রিসোর্টের তালিকা — এলাকা, আনুমানিক ভাড়া আর ফোন নম্বরসহ:
 
 ### ১. গ্র্যান্ড প্যালেস হোটেল অ্যান্ড রিসোর্টস
 
@@ -200,6 +200,121 @@ draft: false
 - **ঠিকানা:** ৯৮২ পূর্ব দরগাহ গেট, সিলেট
 - **ফোন:** <a href="tel:+8801937776644">০১৯৩৭-৭৭৬৬৪৪</a>
 - **লিংক:** [ওয়েবসাইট](https://www.hotelstarpacific.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%AB%E0%A6%BF%E0%A6%95%20%E0%A6%AA%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AC%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%B9%20%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ২৪. উইন্ডসর হোটেল অ্যান্ড রিসোর্টস (Windsor Hotel & Resorts)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** সিলেট শহর / এয়ারপোর্ট রোড
+- **ঠিকানা:** বড়শালা, এয়ারপোর্ট রোড, সিলেট ৩১০০
+- **ফোন:** <a href="tel:+8801334924422">০১৩৩৪-৯২৪৪২২</a>
+- **লিংক:** [ওয়েবসাইট](https://windsorbd.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%89%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%B8%E0%A6%B0%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%B8%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%8F%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ২৫. এক্সেলসিয়র সিলেট হোটেল অ্যান্ড রিসোর্ট (Excelsior Sylhet Hotel & Resort)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** খাদিমনগর / তামাবিল রোড
+- **ঠিকানা:** জাকারিয়া সিটি, খাদিমপাড়া, তামাবিল রোড, সিলেট
+- **ফোন:** <a href="tel:+8801711436856">০১৭১১-৪৩৬৮৫৬</a>
+- **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/excelsiorsylhethotelresort) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B2%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%96%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0%20/%20%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ২৬. হোটেল মিরা গার্ডেন (Hotel Mira Garden)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সিলেট শহর / মিরাবাজার
+- **ঠিকানা:** মিরা টাওয়ার, মিরাবাজার, সিলেট ৩১০০
+- **ফোন:** <a href="tel:+8801938112244">০১৯৩৮-১১২২৪৪</a>
+- **লিংক:** [ওয়েবসাইট](http://www.hotelmiragarden.com.bd/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ২৭. হোটেল মেট্রো ইন্টারন্যাশনাল (Hotel Metro International)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সিলেট শহর / বন্দরবাজার
+- **ঠিকানা:** পূর্ব বন্দরবাজার, ধোপাদীঘির পাড় (দক্ষিণ), সিলেট ৩১০০
+- **আনুমানিক ভাড়া:** আনুমানিক ৳৪,৫০০-৯,৫০০ (যাচাই করে নিন) (প্রতি রাত)
+- **ফোন:** <a href="tel:+8801934777333">০১৯৩৪-৭৭৭৩৩৩</a>
+- **লিংক:** [ওয়েবসাইট](https://www.hotelmetrobd.net/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%87%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A7%8B%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ২৮. হোটেল গার্ডেন ইন (Hotel Garden Inn)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সিলেট শহর / শাহজালাল উপশহর
+- **ঠিকানা:** গার্ডেন টাওয়ার, শাহজালাল ব্রিজ লিংক রোড, সিলেট
+- **ফোন:** <a href="tel:+8801711271185">০১৭১১-২৭১১৮৫</a>
+- **লিংক:** [ওয়েবসাইট](http://www.hotelgardeninn.net/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2%20%E0%A6%89%E0%A6%AA%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ২৯. হিলটাউন হোটেল (Hiltown Hotel)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সিলেট শহর / তালতলা
+- **ঠিকানা:** ভিআইপি রোড, তেলিহাওর, তালতলা, সিলেট ৩১০০
+- **ফোন:** <a href="tel:+8801758366051">০১৭৫৮-৩৬৬০৫১</a>
+- **লিংক:** [ওয়েবসাইট](https://hiltownhotel.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%9F%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ৩০. সিলেট রিজেন্সি লিমিটেড (Sylhet Regency Ltd)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সিলেট শহর / আম্বরখানা
+- **ঠিকানা:** শাহজালাল মাজার রোড, আম্বরখানা, সিলেট ৩১০০
+- **আনুমানিক ভাড়া:** ৳৩,৬০০ থেকে (যাচাই করে নিন) (প্রতি রাত)
+- **ফোন:** <a href="tel:+8801313223366">০১৩১৩-২২৩৩৬৬</a>
+- **লিংক:** [ওয়েবসাইট](https://sylhetregency.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B0%E0%A6%BF%E0%A6%9C%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%86%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%96%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ৩১. হোটেল কমফোর্ট ইন সিলেট (Hotel Comfort-Inn Sylhet)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সিলেট শহর / দরগা গেট
+- **ঠিকানা:** পূর্ব দরগা গেট, এয়ারপোর্ট রোড, আম্বরখানা, সিলেট ৩১০০
+- **ফোন:** <a href="tel:+8801915990099">০১৯১৫-৯৯০০৯৯</a>
+- **লিংক:** [ওয়েবসাইট](https://hotelcomfortinnsylhet.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%AE%E0%A6%AB%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%20%E0%A6%97%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ৩২. রিচমন্ড হোটেল সিলেট (Richmond Hotel Sylhet)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সিলেট শহর / জিন্দাবাজার
+- **ঠিকানা:** ১০ম ও ১১তম তলা, আল-হামরা শপিং সিটি, হযরত শাহজালাল রোড, জিন্দাবাজার, সিলেট
+- **ফোন:** <a href="tel:+8801721509598">০১৭২১-৫০৯৫৯৮</a>
+- **লিংক:** [ওয়েবসাইট](https://richmondhotelsylhet.com/contact) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%BF%E0%A6%9A%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%9C%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ৩৩. হোটেল ফরচুন গার্ডেন (Hotel Fortune Garden)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সিলেট শহর / নাইওরপুল
+- **ঠিকানা:** ২৯/এ, বঙ্গবীর রোড, নাইওরপুল, সিলেট ৩১০০
+- **ফোন:** <a href="tel:+8801705444111">০১৭০৫-৪৪৪১১১</a>
+- **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/hotelfortunegarden/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AB%E0%A6%B0%E0%A6%9A%E0%A7%81%E0%A6%A8%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%93%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ৩৪. হোটেল হলি সিটি লিমিটেড (Hotel Holy City Ltd)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সিলেট শহর / দরগা গেট
+- **ঠিকানা:** রশীদ এম্পোরিয়াম (২য় তলা), পূর্ব দরগা গেট, সিলেট ৩১০০
+- **ফোন:** <a href="tel:+8801644167163">০১৬৪৪-১৬৭১৬৩</a>
+- **লিংক:** [ওয়েবসাইট](https://www.hotelholycitysylhet.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%20%E0%A6%97%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ৩৫. হোটেল সাউথ সিটি (Hotel South City)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সিলেট শহর / কদমতলী
+- **ঠিকানা:** মতিন কমপ্লেক্স, কদমতলী, দক্ষিণ সুরমা, সিলেট
+- **ফোন:** <a href="tel:+8801720115611">০১৭২০-১১৫৬১১</a>
+- **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%89%E0%A6%A5%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%95%E0%A6%A6%E0%A6%AE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ৩৬. পর্যটন মোটেল জাফলং (Parjatan Motel Jaflong)
+
+- **ধরন:** হোটেল
+- **এলাকা:** জাফলং
+- **ঠিকানা:** গুচ্ছগ্রাম, জাফলং, সিলেট
+- **ফোন:** <a href="tel:+8801991139029">০১৯৯১-১৩৯০২৯</a>
+- **লিংক:** [ওয়েবসাইট](https://hotels.gov.bd/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+
+### ৩৭. হোটেল শাহ আমিন (Shah Amin Hotel)
+
+- **ধরন:** হোটেল
+- **এলাকা:** জাফলং
+- **ঠিকানা:** বল্লা ঘাট রোড, জাফলং, গোয়াইনঘাট, সিলেট
+- **আনুমানিক ভাড়া:** আনুমানিক ৳১,০০০ থেকে (যাচাই করে নিন) (প্রতি রাত)
+- **ফোন:** <a href="tel:+8801795935679">০১৭৯৫-৯৩৫৬৭৯</a>
+- **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AE%E0%A6%BF%E0%A6%A8%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
 
 ## কি কি দেখবেন
 

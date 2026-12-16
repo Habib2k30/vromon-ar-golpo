@@ -3,7 +3,7 @@ title: "কক্সবাজার হোটেল ও রিসোর্ট: �
 category: "হোটেল ও রিসোর্ট"
 district: "কক্সবাজার"
 date: 2026-12-16
-description: "কক্সবাজার জেলার ২৪টি হোটেল ও রিসোর্টের তালিকা — কিভাবে যাবেন, কোথায় থাকবেন, এলাকা, আনুমানিক ভাড়া ও ফোন নম্বরসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+description: "কক্সবাজার জেলার ৪৫টি হোটেল ও রিসোর্টের তালিকা — কিভাবে যাবেন, কোথায় থাকবেন, এলাকা, আনুমানিক ভাড়া ও ফোন নম্বরসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -15,7 +15,7 @@ draft: false
 
 ## কোথায় থাকবেন
 
-কক্সবাজার জেলার ২৪টি হোটেল ও রিসোর্টের তালিকা — এলাকা, আনুমানিক ভাড়া আর ফোন নম্বরসহ:
+কক্সবাজার জেলার ৪৫টি হোটেল ও রিসোর্টের তালিকা — এলাকা, আনুমানিক ভাড়া আর ফোন নম্বরসহ:
 
 ### ১. অ্যালবাট্রস রিসোর্ট (Albatross Resort)
 
@@ -215,6 +215,174 @@ draft: false
 - **ঠিকানা:** প্লট ৩০, ব্লক বি, সি বিচ রোড, কলাতলী, কক্সবাজার
 - **ফোন:** <a href="tel:+88034163656">0341-63656</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%9F%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A6%BF%E0%A6%A1%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ২৫. দ্য সি প্রিন্সেস হোটেল (The Sea Princess Hotel)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সুগন্ধা, কলাতলী
+- **ঠিকানা:** সি ইন পয়েন্ট, সুগন্ধা, কলাতলী, কক্সবাজার
+- **ফোন:** <a href="tel:+8801780929059">০১৭৮০-৯২৯০৫৯</a>
+- **লিংক:** [ওয়েবসাইট](https://seaprincesshotel.com/contact/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%B8%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ২৬. গ্র্যান্ড বিচ রিসোর্ট (Grand Beach Resort)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** কলাতলী
+- **ঠিকানা:** ব্লক এ, প্লট ২৭, কলাতলী রোড, কক্সবাজার
+- **ফোন:** <a href="tel:+8801720355991">০১৭২০-৩৫৫৯৯১</a>
+- **লিংক:** [ওয়েবসাইট](https://grandbeachresortcox.com/contact) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ২৭. হোটেল কল্লোল (Hotel Kollol by J&Z Group)
+
+- **ধরন:** হোটেল
+- **এলাকা:** লাবনী পয়েন্ট
+- **ঠিকানা:** লাবনী বিচ পয়েন্ট, হোটেল-মোটেল জোন, সি বিচ রোড, কক্সবাজার-৪৭০০
+- **ফোন:** <a href="tel:+8801886777711">০১৮৮৬-৭৭৭৭১১</a>
+- **লিংক:** [ওয়েবসাইট](https://hotelkollolbd.com/about-us/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A7%8B%E0%A6%B2%20%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A7%80%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ২৮. হোটেল এলাফ ইন্টারন্যাশনাল (Hotel Elaf International)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সুগন্ধা পয়েন্ট, কলাতলী
+- **ঠিকানা:** প্লট ৫২, ব্লক বি, সুগন্ধা পয়েন্ট, কলাতলী, কক্সবাজার
+- **ফোন:** <a href="tel:+8801726000077">০১৭২৬-০০০০৭৭</a>
+- **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/adminelafinternational/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%AB%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ২৯. লাগুনা বিচ হোটেল অ্যান্ড রিসোর্ট (Laguna Beach Hotel & Resort)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সুগন্ধা পয়েন্ট, কলাতলী
+- **ঠিকানা:** প্লট ৩৯, ব্লক বি, সুগন্ধা পয়েন্ট, কলাতলী, কক্সবাজার
+- **ফোন:** <a href="tel:+8801889334434">০১৮৮৯-৩৩৪৪৩৪</a>
+- **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/lagunabeachhotelofficial) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B2%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৩০. হোটেল রেয়াদা ইন্টারন্যাশনাল (Hotel Reyadha International)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সুগন্ধা পয়েন্ট, কলাতলী
+- **ঠিকানা:** প্লট ৩৭, ব্লক বি, সুগন্ধা পয়েন্ট, কলাতলী রোড, কক্সবাজার
+- **ফোন:** <a href="tel:+8801711796576">০১৭১১-৭৯৬৫৭৬</a>
+- **লিংক:** [ওয়েবসাইট](https://reyadhainternational.com/executive-honeymoon-suite/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৩১. হোটেল কক্সস হিলটন (Hotel Cox's Hilton)
+
+- **ধরন:** হোটেল
+- **এলাকা:** সুগন্ধা পয়েন্ট, কলাতলী
+- **ঠিকানা:** ব্লক বি, প্লট ২৫, সুগন্ধা পয়েন্ট, কলাতলী রোড, কক্সবাজার-৪৭০০
+- **ফোন:** <a href="tel:+8801322889898">০১৩২২-৮৮৯৮৯৮</a>
+- **লিংক:** [ওয়েবসাইট](https://hotelcoxshilton.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%B8%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%9F%E0%A6%A8%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৩২. গ্রেস কক্স স্মার্ট হোটেল (Grace Cox Smart Hotel)
+
+- **ধরন:** হোটেল
+- **এলাকা:** কলাতলী
+- **ঠিকানা:** প্লট ২২, ব্লক সি, কলাতলী সি বিচ রোড, কক্সবাজার
+- **ফোন:** <a href="tel:+8801700707788">০১৭০০-৭০৭৭৮৮</a>
+- **লিংক:** [ওয়েবসাইট](https://hotelgracecox.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%20%E0%A6%B8%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৩৩. উইন্ডি টেরেস হোটেল (Windy Terrace Hotel)
+
+- **ধরন:** হোটেল
+- **এলাকা:** কলাতলী
+- **ঠিকানা:** প্লট ৩৯-৪০, ব্লক সি, কলাতলী, কক্সবাজার
+- **ফোন:** <a href="tel:+8801752360675">০১৭৫২-৩৬০৬৭৫</a>
+- **লিংক:** [ওয়েবসাইট](https://www.windyterrace.com/contact) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%89%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BF%20%E0%A6%9F%E0%A7%87%E0%A6%B0%E0%A7%87%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৩৪. গ্রিন নেচার রিসোর্ট অ্যান্ড সুইটস (Green Nature Resort and Suites)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** সুগন্ধা
+- **ঠিকানা:** হোল্ডিং ১৫৭/এ, সুগন্ধা বিচ পয়েন্ট রোড, কক্সবাজার
+- **ফোন:** <a href="tel:+8801889641111">০১৮৮৯-৬৪১১১১</a>
+- **লিংক:** [ওয়েবসাইট](https://greennaturecoxsbazar.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A8%E0%A7%87%E0%A6%9A%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%81%E0%A6%87%E0%A6%9F%E0%A6%B8%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৩৫. রয়েল বিচ রিসোর্ট (Royal Beach Resort)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** কলাতলী
+- **ঠিকানা:** প্লট বি-৬৪, পিডব্লিউডি হোটেল জোন, কলাতলী, কক্সবাজার-৪৭০০
+- **ফোন:** <a href="tel:+8801708777772">০১৭০৮-৭৭৭৭৭২</a>
+- **লিংক:** [ওয়েবসাইট](https://www.royalbeachbd.com/write_us/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৩৬. হোটেল সি ক্রাউন (Hotel Sea Crown)
+
+- **ধরন:** হোটেল
+- **এলাকা:** মেরিন ড্রাইভ, কলাতলী
+- **ঠিকানা:** মেরিন ড্রাইভ, কলাতলী নিউ বিচ, কক্সবাজার
+- **ফোন:** <a href="tel:+8801817089420">০১৮১৭-০৮৯৪২০</a>
+- **লিংক:** [ওয়েবসাইট](https://hotelseacrownbd.com/contact/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%20%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AD%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৩৭. হোটেল সুইট সাদাফ (Hotel Suite Sadaf)
+
+- **ধরন:** হোটেল
+- **এলাকা:** মেরিন ড্রাইভ, কলাতলী
+- **ঠিকানা:** মেরিন ড্রাইভ রোড, দক্ষিণ কলাতলী, কক্সবাজার
+- **ফোন:** <a href="tel:+8801844010221">০১৮৪৪-০১০২২১</a>
+- **লিংক:** [ওয়েবসাইট](https://suitesadaf.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%AB%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AD%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৩৮. ডিভাইন ইকো রিসোর্ট (Divine Eco Resort)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** কলাতলী বিচ পয়েন্ট
+- **ঠিকানা:** হোটেল-মোটেল জোন-২, কলাতলী বিচ পয়েন্ট, কক্সবাজার-৪৭০০
+- **ফোন:** <a href="tel:+8801958054411">০১৯৫৮-০৫৪৪১১</a>
+- **লিংক:** [ওয়েবসাইট](https://divineecoresort.net/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%87%E0%A6%A8%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৩৯. মারমেইড ইকো রিসোর্ট (Mermaid Eco Resort)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** পেঁচারদ্বীপ, মেরিন ড্রাইভ, রামু
+- **ঠিকানা:** পেঁচারদ্বীপ, মেরিন ড্রাইভ রোড, কক্সবাজার-৪৭৩০
+- **ফোন:** <a href="tel:+8801841416464">০১৮৪১-৪১৬৪৬৪</a>
+- **লিংক:** [ওয়েবসাইট](https://mermaidecoresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%AE%E0%A7%87%E0%A6%87%E0%A6%A1%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A7%87%E0%A6%81%E0%A6%9A%E0%A6%BE%E0%A6%B0%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA%2C%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AD%2C%20%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৪০. ইনানী বিচ রিসোর্ট অ্যান্ড স্পা (Inani Beach Resort & Spa)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** ইনানী, জালিয়া পালং
+- **ঠিকানা:** ইনানী বিচ, জালিয়া পালং, কক্সবাজার-৪৭৫০
+- **ফোন:** <a href="tel:+8801896148888">০১৮৯৬-১৪৮৮৮৮</a>
+- **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%82%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৪১. ফ্যান্টাসি হোটেল অ্যান্ড রিসোর্ট (Fantasy Hotel & Resort)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** সেন্টমার্টিন, টেকনাফ
+- **ঠিকানা:** দেলপাড়া, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার-৪৭৬২
+- **ফোন:** <a href="tel:+8801844488081">০১৮৪৪-৪৮৮০৮১</a>
+- **লিংক:** [ওয়েবসাইট](https://www.hotelfantasy.com.bd/en/contact) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AB%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B8%E0%A6%BF%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%2C%20%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%A8%E0%A6%BE%E0%A6%AB%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৪২. সান অ্যান্ড স্যান্ড টুইন বিচ রিসোর্ট (Sun & Sand Twin Beach Resort)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** সেন্টমার্টিন, টেকনাফ
+- **ঠিকানা:** মেরিন পার্কের পাশে, গোলাচিপা, সেন্টমার্টিন দ্বীপ, টেকনাফ-৪৭৬০
+- **ফোন:** <a href="tel:+8801880088905">০১৮৮০-০৮৮৯০৫</a>
+- **লিংক:** [ওয়েবসাইট](https://www.snstwinbeach.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%A8%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%9F%E0%A7%81%E0%A6%87%E0%A6%A8%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%2C%20%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%A8%E0%A6%BE%E0%A6%AB%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৪৩. ড্রিমার্স প্যারাডাইস বিচ রিসোর্ট (Dreamers' Paradise Beach Resort)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** সেন্টমার্টিন, টেকনাফ
+- **ঠিকানা:** পোস্ট অফিস রোড, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার-৪৭৬২
+- **ফোন:** <a href="tel:+8801917888974">০১৯১৭-৮৮৮৯৭৪</a>
+- **লিংক:** [ওয়েবসাইট](https://dreamersparadiseresort.com/contact) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%2C%20%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%A8%E0%A6%BE%E0%A6%AB%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৪৪. হোটেল সি কুইন (Hotel Sea Queen)
+
+- **ধরন:** হোটেল
+- **এলাকা:** ঝাউতলা
+- **ঠিকানা:** মেইন রোড, ঝাউতলা, কক্সবাজার
+- **ফোন:** <a href="tel:+8801819321888">০১৮১৯-৩২১৮৮৮</a>
+- **লিংক:** [ওয়েবসাইট](https://www.hotelseaqueen.net/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%20%E0%A6%95%E0%A7%81%E0%A6%87%E0%A6%A8%20%E0%A6%9D%E0%A6%BE%E0%A6%89%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+
+### ৪৫. ডেরা রিসোর্ট অ্যান্ড স্পা, ইনানী (DERA Resort & Spa, Inani)
+
+- **ধরন:** রিসোর্ট
+- **এলাকা:** ইনানী, মেরিন ড্রাইভ
+- **ঠিকানা:** ইনানী, মেরিন ড্রাইভ, উখিয়া, কক্সবাজার
+- **ফোন:** <a href="tel:+8801896001112">০১৮৯৬-০০১১১২</a>
+- **লিংক:** [ওয়েবসাইট](https://www.deraresort.com/about-us/contact-us) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A7%87%E0%A6%B0%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%2C%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AD%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
 
 ## কি কি দেখবেন
 
