@@ -3,8 +3,9 @@
 # প্রতিটি পোস্ট তার ক্যাটাগরির পেজে নিজে নিজে বসে যায়।
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url, strip_md_links
+from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url, strip_md_links, refresh_district_post_sections
 from build_hotel_posts import load_hotels, normalize_tel, english_name, hotel_anchor
+from build_divisions import refresh_division_pages
 
 CONTENT = ROOT / "content" / "posts"
 OUT = ROOT / "posts"
@@ -360,7 +361,7 @@ def main():
     # পোস্ট ইনডেক্স — ম্যাপের প্যানেল জেলা অনুযায়ী পোস্ট দেখাতে ব্যবহার করে
     index = {}
     for p in posts:
-        slug = DISTRICT_SLUG.get(p.get("district", ""))
+        slug = DISTRICT_SLUG.get(re.sub(r"\s*\(.*?\)\s*$", "", p.get("district", "")).strip())
         if slug:
             index.setdefault(slug, []).append(
                 {"title": p["title"], "url": f"posts/{p['slug']}", "category": p["category"]})
@@ -376,6 +377,9 @@ def main():
             urls.append(f"{base}/{f.stem}")
     urls.append(f"{base}/districts/")
     urls += [f"{base}/districts/{f.stem}" for f in sorted((ROOT / "districts").glob("*.html")) if f.name != "index.html"]
+    if (ROOT / "divisions").exists():
+        urls.append(f"{base}/divisions/")
+        urls += [f"{base}/divisions/{f.stem}" for f in sorted((ROOT / "divisions").glob("*.html")) if f.name != "index.html"]
     urls.append(f"{base}/posts/")
     urls += [f"{base}/posts/{f.stem}" for f in sorted(OUT.glob("*.html")) if f.name != "index.html"]
     import datetime
@@ -386,6 +390,8 @@ def main():
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 
+    refresh_district_post_sections()
+    refresh_division_pages()
     update_hero_stats(posts)
     print(f"posts built: {len(posts)} (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}; + hotels.html, popular.html, posts-index, sitemap)")
 

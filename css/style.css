@@ -280,7 +280,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .topbar-social a:hover{color:#ffb703}
 .brand-logo{height:48px;width:auto;display:block}
 .main-nav a.active{color:var(--accent)}
-.nav-search{font-size:1.05rem}
+/* ⋮ (তিন ডট) মেনু — সার্চসহ সেকেন্ডারি পেজ */
+.has-more{position:relative;display:inline-flex}
+.nav-more-btn{background:none;border:0;cursor:pointer;font:inherit;font-size:1.4rem;font-weight:700;line-height:1;color:inherit;padding:2px 10px;border-radius:8px}
+.nav-more-btn:hover,.nav-more-btn:focus-visible{color:var(--accent);background:#fff4ea}
+.more-panel{position:absolute;top:calc(100% + 12px);right:0;width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .18s,transform .18s,visibility .18s;z-index:70;font-weight:500}
+.has-more.open .more-panel{opacity:1;visibility:visible;transform:translateY(0)}
+.more-panel a{display:flex;align-items:center;padding:9px 12px;border-radius:8px;color:var(--ink);white-space:nowrap}
+.more-panel a:hover,.more-panel a:focus-visible{background:#fff4ea;color:var(--accent)}
 .footer-tagline{color:#141414;font-weight:800;margin-bottom:9px}
 .hotel-post-banner{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;background:#fff4ea;border:1px solid #ffd9bd;border-radius:var(--radius);padding:24px 28px}
 .hotel-post-banner h2{color:var(--green-800);font-size:1.35rem;margin-bottom:6px}
@@ -292,7 +299,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .brand-logo{height:40px}
   .topbar-text{font-size:.82rem}
   .main-nav a{border-bottom:1px solid var(--line)}
-  .nav-search{border-bottom:0}
+  .has-more{display:block;border-bottom:1px solid var(--line)}
+  .nav-more-btn{display:flex;align-items:center;width:100%;min-height:48px;padding:11px 6px;text-align:left}
+  .more-panel{position:static;width:auto;opacity:1;visibility:visible;transform:none;transition:none;display:none;box-shadow:none;border:0;border-radius:0;padding:2px 0 8px 14px}
+  .has-more.open .more-panel{display:block}
+  .more-panel a{padding:10px 6px;border-bottom:0}
 }
 
 /* ===== Hero — সাদা/হালকা, কালো হেডিং, অরেঞ্জ অ্যাকসেন্ট (সবুজ নেই) ===== */
@@ -312,7 +323,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .map-credit{font-size:.78rem;color:var(--muted);font-weight:600;margin-top:8px;text-align:center}
 .map-credit a{color:var(--accent)}
 
-/* ===== "৬৪ জেলা" ড্রপডাউন মেগা-মেনু ===== */
+/* ===== "সমগ্র বাংলাদেশ" ড্রপডাউন মেগা-মেনু ===== */
 .has-drop{position:relative;display:inline-flex}
 .nav-drop-toggle .caret{font-size:.75em;color:var(--accent)}
 .drop-panel{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(4px);width:240px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:70;font-weight:500}
@@ -322,6 +333,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .drop-panel a{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:8px;color:var(--ink);white-space:nowrap}
 .drop-panel a:hover,.drop-panel a:focus-visible{background:#fff4ea;color:var(--accent)}
 .drop-all{font-weight:700;color:var(--accent);border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;margin-bottom:4px}
+.drop-div-all{font-weight:700;color:var(--accent);border-bottom:1px solid var(--line);margin-bottom:4px}
 .drop-div{position:relative}
 .drop-arrow{color:var(--accent);font-weight:700}
 .drop-sub{position:absolute;top:-8px;left:calc(100% + 4px);width:210px;max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s;z-index:71}
@@ -356,11 +368,10 @@ img{height:auto}
 .brand-logo{max-width:min(230px,64vw)}
 .nav-mobile-only{display:none}
 @media(max-width:820px){
-  /* হ্যামবার্গার মেনু: ৬৪ জেলার অ্যাকর্ডিয়ন খুললেও মেনুর ভেতরেই স্ক্রল হবে */
+  /* হ্যামবার্গার মেনু: সমগ্র বাংলাদেশ মেনুর অ্যাকর্ডিয়ন খুললেও মেনুর ভেতরেই স্ক্রল হবে */
   .main-nav{max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .main-nav a{min-height:48px;display:flex;align-items:center}
   .main-nav a.nav-mobile-only{display:flex}
-  .nav-search{justify-content:flex-start}
   .menu-btn{min-width:44px;min-height:44px}
   /* বটম ন্যাভ যেন কনটেন্ট না ঢাকে */
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}

@@ -1,6 +1,6 @@
-// মোবাইল মেনু + "৬৪ জেলা" ড্রপডাউন মেগা-মেনু — সব পেজে ব্যবহার হয়
+// মোবাইল মেনু + "সমগ্র বাংলাদেশ" ড্রপডাউন মেগা-মেনু — সব পেজে ব্যবহার হয়
 // ড্রপডাউন JS দিয়ে তৈরি হয় যাতে প্রতিটা পেজে ৬৪ লিংক বসাতে না হয়;
-// JS না থাকলেও "৬৪ জেলা" লিংক districts/ পেজে নিয়ে যায়।
+// JS না থাকলেও "সমগ্র বাংলাদেশ" লিংক districts/ পেজে নিয়ে যায়।
 (function () {
   var btn = document.getElementById("menuBtn");
   var nav = document.getElementById("mainNav");
@@ -14,6 +14,35 @@
     });
   }
 
+  // ⋮ (তিন ডট) মেনু: ক্লিক/ট্যাপে খোলে, বাইরে ক্লিক বা Escape-এ বন্ধ
+  var moreWrap = document.querySelector("[data-more-menu]");
+  if (moreWrap) {
+    var moreBtn = moreWrap.querySelector(".nav-more-btn");
+    var closeMore = function () {
+      moreWrap.classList.remove("open");
+      if (moreBtn) moreBtn.setAttribute("aria-expanded", "false");
+    };
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = moreWrap.classList.toggle("open");
+        moreBtn.setAttribute("aria-expanded", open);
+      });
+    }
+    moreWrap.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeMore();
+    });
+    document.addEventListener("click", function (e) {
+      if (!moreWrap.contains(e.target)) closeMore();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && moreWrap.classList.contains("open")) {
+        closeMore();
+        if (moreBtn) moreBtn.focus();
+      }
+    });
+  }
+
   var wrap = document.querySelector("[data-district-menu]");
   if (!wrap) return;
   var toggle = wrap.querySelector(".nav-drop-toggle");
@@ -21,15 +50,17 @@
   // লিংক থেকে পেজের আপেক্ষিক পথ বের করা ("" বা "../")
   var base = toggle.getAttribute("href").replace(/districts\/$/, "");
 
-  var DIVISIONS = [["ঢাকা", [["ঢাকা", "dhaka"], ["গাজীপুর", "gazipur"], ["নারায়ণগঞ্জ", "narayanganj"], ["টাঙ্গাইল", "tangail"], ["কিশোরগঞ্জ", "kishoreganj"], ["মানিকগঞ্জ", "manikganj"], ["মুন্সীগঞ্জ", "munshiganj"], ["নরসিংদী", "narsingdi"], ["ফরিদপুর", "faridpur"], ["গোপালগঞ্জ", "gopalganj"], ["মাদারীপুর", "madaripur"], ["রাজবাড়ী", "rajbari"], ["শরীয়তপুর", "shariatpur"]]], ["চট্টগ্রাম", [["চট্টগ্রাম", "chattogram"], ["কক্সবাজার", "coxs-bazar"], ["বান্দরবান", "bandarban"], ["রাঙ্গামাটি", "rangamati"], ["খাগড়াছড়ি", "khagrachhari"], ["কুমিল্লা", "cumilla"], ["চাঁদপুর", "chandpur"], ["ব্রাহ্মণবাড়িয়া", "brahmanbaria"], ["ফেনী", "feni"], ["নোয়াখালী", "noakhali"], ["লক্ষ্মীপুর", "lakshmipur"]]], ["খুলনা", [["খুলনা", "khulna"], ["যশোর", "jashore"], ["কুষ্টিয়া", "kushtia"], ["সাতক্ষীরা", "satkhira"], ["বাগেরহাট", "bagerhat"], ["ঝিনাইদহ", "jhenaidah"], ["মাগুরা", "magura"], ["নড়াইল", "narail"], ["চুয়াডাঙ্গা", "chuadanga"], ["মেহেরপুর", "meherpur"]]], ["রাজশাহী", [["রাজশাহী", "rajshahi"], ["বগুড়া", "bogura"], ["পাবনা", "pabna"], ["সিরাজগঞ্জ", "sirajganj"], ["নওগাঁ", "naogaon"], ["নাটোর", "natore"], ["চাঁপাইনবাবগঞ্জ", "chapainawabganj"], ["জয়পুরহাট", "joypurhat"]]], ["বরিশাল", [["বরিশাল", "barishal"], ["পটুয়াখালী", "patuakhali"], ["ভোলা", "bhola"], ["বরগুনা", "barguna"], ["পিরোজপুর", "pirojpur"], ["ঝালকাঠি", "jhalokathi"]]], ["সিলেট", [["সিলেট", "sylhet"], ["মৌলভীবাজার", "moulvibazar"], ["হবিগঞ্জ", "habiganj"], ["সুনামগঞ্জ", "sunamganj"]]], ["রংপুর", [["রংপুর", "rangpur"], ["দিনাজপুর", "dinajpur"], ["কুড়িগ্রাম", "kurigram"], ["গাইবান্ধা", "gaibandha"], ["লালমনিরহাট", "lalmonirhat"], ["নীলফামারী", "nilphamari"], ["পঞ্চগড়", "panchagarh"], ["ঠাকুরগাঁও", "thakurgaon"]]], ["ময়মনসিংহ", [["ময়মনসিংহ", "mymensingh"], ["জামালপুর", "jamalpur"], ["নেত্রকোণা", "netrokona"], ["শেরপুর", "sherpur"]]]];
+  var DIVISIONS = [["ঢাকা", "dhaka", [["ঢাকা", "dhaka"], ["গাজীপুর", "gazipur"], ["নারায়ণগঞ্জ", "narayanganj"], ["টাঙ্গাইল", "tangail"], ["কিশোরগঞ্জ", "kishoreganj"], ["মানিকগঞ্জ", "manikganj"], ["মুন্সীগঞ্জ", "munshiganj"], ["নরসিংদী", "narsingdi"], ["ফরিদপুর", "faridpur"], ["গোপালগঞ্জ", "gopalganj"], ["মাদারীপুর", "madaripur"], ["রাজবাড়ী", "rajbari"], ["শরীয়তপুর", "shariatpur"]]], ["চট্টগ্রাম", "chattogram", [["চট্টগ্রাম", "chattogram"], ["কক্সবাজার", "coxs-bazar"], ["বান্দরবান", "bandarban"], ["রাঙ্গামাটি", "rangamati"], ["খাগড়াছড়ি", "khagrachhari"], ["কুমিল্লা", "cumilla"], ["চাঁদপুর", "chandpur"], ["ব্রাহ্মণবাড়িয়া", "brahmanbaria"], ["ফেনী", "feni"], ["নোয়াখালী", "noakhali"], ["লক্ষ্মীপুর", "lakshmipur"]]], ["খুলনা", "khulna", [["খুলনা", "khulna"], ["যশোর", "jashore"], ["কুষ্টিয়া", "kushtia"], ["সাতক্ষীরা", "satkhira"], ["বাগেরহাট", "bagerhat"], ["ঝিনাইদহ", "jhenaidah"], ["মাগুরা", "magura"], ["নড়াইল", "narail"], ["চুয়াডাঙ্গা", "chuadanga"], ["মেহেরপুর", "meherpur"]]], ["রাজশাহী", "rajshahi", [["রাজশাহী", "rajshahi"], ["বগুড়া", "bogura"], ["পাবনা", "pabna"], ["সিরাজগঞ্জ", "sirajganj"], ["নওগাঁ", "naogaon"], ["নাটোর", "natore"], ["চাঁপাইনবাবগঞ্জ", "chapainawabganj"], ["জয়পুরহাট", "joypurhat"]]], ["বরিশাল", "barishal", [["বরিশাল", "barishal"], ["পটুয়াখালী", "patuakhali"], ["ভোলা", "bhola"], ["বরগুনা", "barguna"], ["পিরোজপুর", "pirojpur"], ["ঝালকাঠি", "jhalokathi"]]], ["সিলেট", "sylhet", [["সিলেট", "sylhet"], ["মৌলভীবাজার", "moulvibazar"], ["হবিগঞ্জ", "habiganj"], ["সুনামগঞ্জ", "sunamganj"]]], ["রংপুর", "rangpur", [["রংপুর", "rangpur"], ["দিনাজপুর", "dinajpur"], ["কুড়িগ্রাম", "kurigram"], ["গাইবান্ধা", "gaibandha"], ["লালমনিরহাট", "lalmonirhat"], ["নীলফামারী", "nilphamari"], ["পঞ্চগড়", "panchagarh"], ["ঠাকুরগাঁও", "thakurgaon"]]], ["ময়মনসিংহ", "mymensingh", [["ময়মনসিংহ", "mymensingh"], ["জামালপুর", "jamalpur"], ["নেত্রকোণা", "netrokona"], ["শেরপুর", "sherpur"]]]];
 
   var panel = document.createElement("div");
   panel.className = "drop-panel";
   var html = '<a class="drop-all" href="' + base + 'districts/">সব জেলা দেখুন →</a>';
   DIVISIONS.forEach(function (div) {
-    html += '<div class="drop-div"><a class="drop-div-link" href="' + base + 'districts/" aria-haspopup="true" aria-expanded="false">' +
-      div[0] + ' বিভাগ <span class="drop-arrow" aria-hidden="true">›</span></a><div class="drop-sub">';
-    div[1].forEach(function (d) {
+    // বিভাগের নামে ক্লিক -> বিভাগ পেজ (জেলা + সব পোস্ট); hover/মোবাইল ট্যাপে জেলার সাবমেনু
+    html += '<div class="drop-div"><a class="drop-div-link" href="' + base + "divisions/" + div[1] + '" aria-haspopup="true" aria-expanded="false">' +
+      div[0] + ' বিভাগ <span class="drop-arrow" aria-hidden="true">›</span></a><div class="drop-sub">' +
+      '<a class="drop-div-all" href="' + base + "divisions/" + div[1] + '">' + div[0] + ' বিভাগের সব পোস্ট →</a>';
+    div[2].forEach(function (d) {
       html += '<a href="' + base + "districts/" + d[1] + '">' + d[0] + "</a>";
     });
     html += "</div></div>";

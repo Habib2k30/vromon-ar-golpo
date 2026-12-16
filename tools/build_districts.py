@@ -83,6 +83,121 @@ def district_card(slug, name, division):
     return (f'<a class="district-card" href="{slug}">{thumb}'
             f'<span><strong>{name}</strong><small>{division} বিভাগ</small></span><span class="arrow">→</span></a>')
 
+# ===== জেলার সব ভ্রমণ পোস্ট (জেলা পেজের কার্ড সেকশন) =====
+# content/posts/*.md-এর frontmatter-এ district মিললেই সেই জেলার পেজে কার্ড বসে।
+# build_posts.py CI-তে refresh_district_post_sections() চালায়, তাই অ্যাডমিনের
+# নতুন পোস্টও জেলা পেজে নিজে নিজে আসে (জেলা HTML কমিট করা থাকে)।
+DISTRICT_POSTS_START = "<!-- district-posts:start -->"
+DISTRICT_POSTS_END = "<!-- district-posts:end -->"
+_BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+def _bn(n): return str(n).translate(_BN_DIGITS)
+def _norm_district(name):
+    # "পটুয়াখালী (কুয়াকাটা)" -> "পটুয়াখালী"
+    return re.sub(r"\s*\(.*?\)\s*$", "", (name or "")).strip()
+
+def load_district_posts():
+    """{জেলার বাংলা নাম: [post, ...]} — popular আগে, তারপর নতুন তারিখ আগে।"""
+    groups = {}
+    content = ROOT / "content" / "posts"
+    if not content.exists():
+        return groups
+    for path in sorted(content.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        meta, body = {}, text
+        if text.startswith("---"):
+            head, _, body = text[3:].partition("\n---")
+            for ln in head.splitlines():
+                m = re.match(r"^(\w+):\s*(.*)$", ln.strip())
+                if m:
+                    meta[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+        if meta.get("draft", "false").lower() == "true":
+            continue
+        district = _norm_district(meta.get("district", ""))
+        if not district:
+            continue
+        meta.setdefault("title", path.stem)
+        meta.setdefault("category", "ভ্রমণ পোস্ট")
+        meta["slug"] = path.stem
+        meta["district"] = district
+        if not meta.get("cover"):
+            m = re.search(r"!\[[^\]]*\]\((https?://[^)\s]+)\)", body)
+            if m:
+                meta["cover"] = m.group(1)
+        groups.setdefault(district, []).append(meta)
+    for items in groups.values():
+        items.sort(key=lambda x: (x.get("popular", "").lower() == "true",
+                                  x.get("date", "")), reverse=True)
+    return groups
+
+def district_posts_section(slug, name, posts_by_district=None):
+    if posts_by_district is None:
+        posts_by_district = load_district_posts()
+    items = posts_by_district.get(name, [])
+    head = (f'<div class="section-head"><div><p class="kicker">ভ্রমণ পোস্ট</p>'
+            f'<h2>{html.escape(name)}ের সব ভ্রমণ পোস্ট</h2></div>'
+            f'<span class="district-posts-count">{_bn(len(items))}টি পোস্ট</span></div>')
+    if not items:
+        body = f'<p class="empty-note">{html.escape(name)} জেলার কোনো পোস্ট এখনো যোগ হয়নি। শীঘ্রই আসছে।</p>'
+        return (DISTRICT_POSTS_START + '<section class="section district-posts" id="district-posts">'
+                f'<div class="container">{head}{body}</div></section>' + DISTRICT_POSTS_END)
+    fb_img, fb_credit = district_card_image(slug)
+    cards = []
+    for post in items:
+        img = card_img_url(post["cover"]) if post.get("cover") else fb_img
+        credit = strip_md_links(post.get("cover_credit", "")) if post.get("cover") else fb_credit
+        onerror = (f"this.onerror=null;this.src='{fb_img}'" if fb_img and fb_img != img
+                   else "this.remove()")
+        thumb = (f'<a class="guide-thumb" href="../posts/{post["slug"]}">'
+                 + (f'<img src="{html.escape(img)}" alt="{html.escape(post["title"])}" '
+                    f'loading="lazy" onerror="{onerror}">' if img else "")
+                 + f'<span class="place">{html.escape(name)}</span>'
+                 + (f'<span class="thumb-credit">{html.escape(credit)}</span>' if credit else "")
+                 + "</a>")
+        chips = f'<span class="chip chip-cat">{html.escape(post["category"])}</span>'
+        if post.get("popular", "").lower() == "true":
+            chips += '<span class="chip chip-popular">⭐ জনপ্রিয়</span>'
+        desc = (post.get("description") or "").strip()
+        if len(desc) > 150:
+            desc = desc[:147].rsplit(" ", 1)[0] + "…"
+        cards.append(
+            f'<article class="guide-card post-card">{thumb}<div class="guide-body">'
+            f'<div class="guide-meta">{chips}</div>'
+            f'<h3><a href="../posts/{post["slug"]}">{html.escape(post["title"])}</a></h3>'
+            f'<p>{html.escape(desc)}</p>'
+            f'<a class="guide-link" href="../posts/{post["slug"]}">পড়ুন →</a>'
+            f'</div></article>')
+    return (DISTRICT_POSTS_START
+            + '<section class="section district-posts" id="district-posts"><div class="container">'
+            + head
+            + f'<p class="district-posts-sub">{html.escape(name)} জেলার দর্শনীয় স্থান, জেলা গাইড আর হোটেলের পোস্ট এক জায়গায় — যেকোনো কার্ডে ক্লিক করলেই পুরো পোস্ট খুলবে।</p>'
+            + '<div class="card-grid">' + "".join(cards) + "</div>"
+            + "</div></section>" + DISTRICT_POSTS_END)
+
+def refresh_district_post_sections():
+    """কমিট করা জেলা HTML-এ পোস্ট সেকশন হালনাগাদ করে (CI/build_posts থেকে)।"""
+    posts_by_district = load_district_posts()
+    total = updated = 0
+    for slug, name, _div, _draft in DISTRICTS:
+        page_path = OUT / f"{slug}.html"
+        if not page_path.exists():
+            continue
+        section = district_posts_section(slug, name, posts_by_district)
+        total += len(posts_by_district.get(name, []))
+        text = page_path.read_text(encoding="utf-8")
+        if DISTRICT_POSTS_START in text and DISTRICT_POSTS_END in text:
+            new = re.sub(re.escape(DISTRICT_POSTS_START) + r".*?" + re.escape(DISTRICT_POSTS_END),
+                         lambda m: section, text, count=1, flags=re.S)
+        elif '<section class="section section-alt">' in text:
+            new = text.replace('<section class="section section-alt">',
+                               section + '\n<section class="section section-alt">', 1)
+        else:
+            new = text.replace("</main>", section + "\n</main>", 1)
+        if new != text:
+            page_path.write_text(new, encoding="utf-8")
+            updated += 1
+    print(f"district post sections: {total} cards across 64 districts ({updated} pages updated)")
+    return total
+
 DIV_COLOR = {
     "ঢাকা":"linear-gradient(145deg,#1a1a1a,#7c2d12)","চট্টগ্রাম":"linear-gradient(145deg,#262626,#c2410c)",
     "খুলনা":"linear-gradient(145deg,#171717,#9a3412)","রাজশাহী":"linear-gradient(145deg,#1c1917,#b45309)",
@@ -378,11 +493,23 @@ def header(p="", current=""):
     def nav_item(k,t,u):
         cur=' aria-current="page" class="active"' if k==current else ""
         return f'<a href="{u}"{cur}>{t}</a>'
-    # "৬৪ জেলা" ড্রপডাউন: প্যানেল js/menu.js তৈরি করে; JS ছাড়া লিংক districts/ পেজে যায়
+    # "সমগ্র বাংলাদেশ" ড্রপডাউন: প্যানেল js/menu.js তৈরি করে; JS ছাড়া লিংক districts/ পেজে যায়
     drop_cur=' aria-current="page" class="nav-drop-toggle active"' if current=="districts" else ' class="nav-drop-toggle"'
     drop=(f'<span class="nav-item has-drop" data-district-menu>'
-          f'<a href="{p}districts/"{drop_cur} aria-haspopup="true" aria-expanded="false">৬৪ জেলা <span class="caret" aria-hidden="true">▾</span></a></span>')
+          f'<a href="{p}districts/"{drop_cur} aria-haspopup="true" aria-expanded="false">সমগ্র বাংলাদেশ <span class="caret" aria-hidden="true">▾</span></a></span>')
     nav=nav_item(*items[0])+drop+"".join(nav_item(*i) for i in items[1:])
+    # ⋮ (তিন ডট) মেনু: সার্চসহ সেকেন্ডারি পেজগুলো; টগল js/menu.js-এ
+    more=(f'<span class="nav-item has-more" data-more-menu>'
+          f'<button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="আরও মেনু"><span aria-hidden="true">⋮</span></button>'
+          f'<span class="more-panel" role="menu">'
+          f'<a role="menuitem" href="{home}#heroSearch">🔍 সার্চ</a>'
+          f'<a role="menuitem" href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>'
+          f'<a role="menuitem" href="{p}about">আমার সম্পর্কে</a>'
+          f'<a role="menuitem" href="{p}contact">যোগাযোগ</a>'
+          f'<a role="menuitem" href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a>'
+          f'<a role="menuitem" href="{p}privacy-policy">গোপনীয়তা নীতি</a>'
+          f'<a role="menuitem" href="{p}terms">শর্তাবলী</a>'
+          f'</span></span>')
     return f'''<div class="topbar"><div class="container topbar-inner">
 <span class="topbar-text">🌿 ভ্রমণ আর গল্প — ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span>
 <span class="topbar-social">
@@ -393,7 +520,7 @@ def header(p="", current=""):
 <header class="site-header"><div class="container header-inner">
 <a class="brand" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
 <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-mobile-only" href="{p}popular">জনপ্রিয় গাইড</a><a class="nav-mobile-only" href="{p}contact">যোগাযোগ</a><a class="nav-search" href="{home}#heroSearch" aria-label="খুঁজুন">🔍</a></nav>
+<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-mobile-only" href="{p}popular">জনপ্রিয় গাইড</a><a class="nav-mobile-only" href="{p}contact">যোগাযোগ</a>{more}</nav>
 </div></header>'''
 
 def footer(p=""):
@@ -487,6 +614,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></div>
 </article>
 </div>
+{district_posts_section(slug, name)}
 <section class="section section-alt"><div class="container">
 <div class="section-head"><div><p class="kicker">{division} বিভাগের আরও জেলা</p><h2>আশপাশের গাইড</h2></div>
 <a class="text-link" href="./">সব ৬৪ জেলা →</a></div>
