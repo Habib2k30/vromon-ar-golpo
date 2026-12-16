@@ -32,7 +32,7 @@
 
     <nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">
       <a href="#divisions">বিভাগ</a>
-      <a href="#districts">৬৪ জেলা</a>
+      <a href="districts/index.html">৬৪ জেলা</a>
       <a href="#popular">জনপ্রিয় গাইড</a>
       <a href="hotels.html">হোটেল ও রিসোর্ট</a>
       <a href="#tools">ট্রিপ প্ল্যানার</a>
@@ -110,9 +110,32 @@
           <p class="kicker">বিভাগ অনুযায়ী ঘুরুন</p>
           <h2>৮টি বিভাগ, ৬৪টি গল্প</h2>
         </div>
-        <a class="text-link" href="#districts">সব জেলা দেখুন →</a>
+        <a class="text-link" href="districts/index.html">সব জেলা দেখুন →</a>
       </div>
       <div class="division-grid" id="divisionGrid"></div>
+    </div>
+  </section>
+
+<!-- ===== MAP ===== -->
+  <section class="section" id="map">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">৬৪ জেলা গাইড</p>
+          <h2>মানচিত্রে জেলা খুঁজুন</h2>
+        </div>
+        <a class="text-link" href="districts/index.html">সব জেলা দেখুন →</a>
+      </div>
+      <div class="map-wrap">
+        <div class="map-box">
+          <svg id="bdMap" viewBox="0 0 440 622" role="group" aria-label="বাংলাদেশের মানচিত্র — জেলায় ক্লিক করুন"></svg>
+        </div>
+        <aside class="map-panel" id="mapPanel" aria-live="polite">
+          <p class="kicker">৬৪ জেলা গাইড</p>
+          <h3>মানচিত্রে যেকোনো জেলায় ক্লিক করুন</h3>
+          <p class="map-panel-text">যে জেলায় ক্লিক করবেন, সেই জেলার গাইড, পোস্ট আর হোটেলের তথ্য এখানেই দেখা যাবে।</p>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -124,26 +147,12 @@
           <p class="kicker">পাঠকদের পছন্দ</p>
           <h2>জনপ্রিয় ভ্রমণ গাইড</h2>
         </div>
-        <a class="text-link" href="https://vromonrgolpo.blogspot.com/search?max-results=50" target="_blank" rel="noopener">সব পোস্ট দেখুন →</a>
+        <a class="text-link" href="posts/index.html" target="_blank" rel="noopener">সব পোস্ট দেখুন →</a>
       </div>
       <div class="card-grid" id="popularGrid"></div>
     </div>
   </section>
 
-  <!-- ===== DISTRICTS ===== -->
-  <section class="section" id="districts">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="kicker">জেলা বেছে নিন</p>
-          <h2>৬৪ জেলার গাইড</h2>
-        </div>
-        <div class="filter-row" role="group" aria-label="বিভাগ ফিল্টার" id="divisionFilter"></div>
-      </div>
-      <div class="district-grid" id="districtGrid"></div>
-      <p class="empty-note" id="districtEmpty" hidden>কোনো জেলা পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</p>
-    </div>
-  </section>
 
   <!-- ===== TOOLS ===== -->
   <section class="section section-dark" id="tools">
@@ -173,7 +182,7 @@
           <p>কোন জেলায় কোন ট্রেন যায়, সময় ও ভাড়ার ধারণা একসাথে।</p>
           <span class="tool-link">ট্রেন খুঁজুন →</span>
         </a>
-        <a class="tool-card" href="#districts">
+        <a class="tool-card" href="districts/index.html">
           <span class="tool-icon">🗺️</span>
           <h3>ভ্রমণ ম্যাপ</h3>
           <p>ম্যাপে জেলা বেছে সরাসরি সেই জেলার গাইডে চলে যান।</p>
@@ -239,7 +248,7 @@
           <p class="kicker">নতুন প্রকাশিত</p>
           <h2>সর্বশেষ গাইড</h2>
         </div>
-        <a class="text-link" href="https://vromonrgolpo.blogspot.com" target="_blank" rel="noopener">ব্লগে পড়ুন →</a>
+        <a class="text-link" href="posts/index.html">সব পোস্ট পড়ুন →</a>
       </div>
       <div class="card-grid" id="latestGrid"></div>
     </div>
@@ -268,7 +277,7 @@
     <nav aria-label="ফুটার মেনু">
       <h3>গাইড</h3>
       <a href="#divisions">বিভাগসমূহ</a>
-      <a href="#districts">৬৪ জেলা</a>
+      <a href="districts/index.html">৬৪ জেলা</a>
       <a href="#popular">জনপ্রিয় গাইড</a>
       <a href="#latest">সর্বশেষ গাইড</a>
     </nav>
@@ -295,12 +304,13 @@
 
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
   <a href="#top"><span>🏠</span>হোম</a>
-  <a href="#districts"><span>📍</span>জেলা</a>
+  <a href="districts/index.html"><span>📍</span>জেলা</a>
   <a href="hotels.html"><span>🏨</span>হোটেল</a>
   <a href="#tools"><span>🧭</span>প্ল্যানার</a>
   <a href="#calculator"><span>🧮</span>বাজেট</a>
 </nav>
 
 <script src="js/main.js"></script>
+<script src="js/map.js"></script>
 </body>
 </html>
