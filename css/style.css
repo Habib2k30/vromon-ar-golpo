@@ -167,14 +167,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .btn-fb{background:#1877f2;color:#fff}.btn-yt{background:#d92d20;color:#fff}.btn-tt{background:#161823;color:#fff}
 .community-btns .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 
-/* Footer — গাঢ় সবুজ */
-.site-footer{background:var(--green-900);color:#f5c9a3;padding:56px 0 0}
-.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;padding-bottom:38px}
-.footer-brand{font-size:1.55rem;color:#fff;margin-bottom:11px}
-.site-footer h3{color:#fff;margin-bottom:13px;font-size:1.02rem}
-.site-footer nav{display:grid;gap:9px;align-content:start}
-.site-footer nav a:hover{color:#ffb703}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding:18px 0 24px;text-align:center;font-size:.93rem;display:grid;gap:6px}
+/* Footer — গাঢ় বাদামি, অরেঞ্জ অ্যাকসেন্ট */
+.site-footer{position:relative;background:linear-gradient(180deg,#2b1608 0%,#201106 55%,#170c04 100%);color:#f3d9c2;padding:64px 0 0;margin-top:0}
+.site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#e85d04,#ffb703,#e85d04)}
+.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.25fr;gap:40px;padding-bottom:44px}
+.footer-logo{display:inline-block;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .2s}
+.footer-logo:hover{transform:translateY(-2px)}
+.footer-logo img{display:block;height:46px;width:auto;max-width:230px}
+.footer-tagline{color:#ffb703;font-weight:700;margin:16px 0 8px;letter-spacing:.01em}
+.footer-about p{color:#e8cdb2}
+.footer-about strong{color:#fff}
+.footer-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.footer-chips span{border:1px solid rgba(255,183,3,.45);color:#ffd9bd;border-radius:999px;padding:4px 12px;font-size:.86rem;font-weight:600;background:rgba(232,93,4,.12)}
+.site-footer h3{color:#fff;margin-bottom:18px;font-size:1.05rem;position:relative;padding-bottom:10px}
+.site-footer h3::after{content:"";position:absolute;left:0;bottom:0;width:38px;height:3px;border-radius:3px;background:linear-gradient(90deg,#e85d04,#ffb703)}
+.site-footer nav{display:grid;gap:4px;align-content:start}
+.site-footer nav a{color:#f3d9c2;padding:5px 0 5px 16px;position:relative;transition:color .18s,transform .18s}
+.site-footer nav a::before{content:"›";position:absolute;left:0;color:#e85d04;font-weight:800}
+.site-footer nav a:hover{color:#ffb703;transform:translateX(3px)}
+.footer-social a.social-btn{display:flex;align-items:center;gap:11px;padding:10px 14px 10px 10px;margin-bottom:10px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.05);font-weight:600;line-height:1.45}
+.footer-social a.social-btn::before{content:none}
+.footer-social a.social-btn:hover{background:rgba(232,93,4,.18);border-color:rgba(255,183,3,.55);color:#fff;transform:translateY(-2px)}
+.social-ico{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1rem;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.ico-fb{background:#1877f2}.ico-yt{background:#d92d20;font-size:.8rem}.ico-tt{background:#111;border:1px solid rgba(255,255,255,.35)}
+.footer-bottom{border-top:1px solid rgba(255,183,3,.22);padding:20px 0 26px;text-align:center;font-size:.93rem;display:grid;gap:7px;color:#d9bda0}
+.footer-copy{color:#fff;font-weight:700}
 .mobile-nav{display:none}
 
 /* Responsive */

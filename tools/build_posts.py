@@ -9,7 +9,8 @@ from build_hotel_posts import load_hotels, normalize_tel, english_name, hotel_an
 CONTENT = ROOT / "content" / "posts"
 OUT = ROOT / "posts"
 CATEGORY_SLUG = {
-    "জেলা গাইড": "district-guide", "হোটেল ও রিসোর্ট": "hotel-resort",
+    "জেলা গাইড": "district-guide", "দর্শনীয় স্থান": "sightseeing-place",
+    "হোটেল ও রিসোর্ট": "hotel-resort",
     "ট্রেনের তথ্য": "train", "ট্রিপ প্ল্যানার": "trip-planner",
     "ভ্রমণ টিপস": "travel-tips", "ঘোষণা": "announcement",
 }

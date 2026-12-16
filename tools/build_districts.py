@@ -395,23 +395,24 @@ def header(p="", current=""):
 def footer(p=""):
     home = p if p else "./"
     return f'''<footer class="site-footer"><div class="container footer-grid">
-<div><p class="footer-brand">ভ্রমণ আর গল্প</p>
+<div class="footer-about"><a class="footer-logo" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img src="{p}images/logo.png" alt="ভ্রমণ আর গল্প" width="305" height="75" loading="lazy"></a>
 <p class="footer-tagline">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</p>
-<p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p></div>
+<p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p>
+<p class="footer-chips"><span>৬৪ জেলার গাইড</span><span>৮ বিভাগ</span><span>হোটেলের ফোন নম্বরসহ</span></p></div>
 <nav aria-label="গাইড মেনু"><h3>গাইড</h3>
-<a href="{p}districts/">জেলা গাইড</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}posts/">ভ্রমণ পোস্ট</a>
+<a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}posts/">ভ্রমণ পোস্ট</a>
 <a href="{p}posts/category-hotel-resort">এলাকা অনুযায়ী হোটেল পোস্ট</a><a href="{home}#map">মানচিত্রে জেলা খুঁজুন</a></nav>
 <nav aria-label="টুলস মেনু"><h3>টুলস</h3>
 <a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>
 <a href="{p}about">আমার সম্পর্কে</a><a href="{p}contact">যোগাযোগ</a>
 <a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a></nav>
-<nav aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
-<a href="{FB}" target="_blank" rel="noopener">ফেসবুক গ্রুপ — ভ্রমণ আর গল্প</a>
-<a href="{YT}" target="_blank" rel="noopener">ইউটিউব — Habib - The Bangladeshi Traveler</a>
-<a href="{TT}" target="_blank" rel="noopener">টিকটক — @bangladeshitravelerhabib</a></nav>
+<nav class="footer-social" aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
+<a class="social-btn" href="{FB}" target="_blank" rel="noopener"><span class="social-ico ico-fb" aria-hidden="true">f</span>ফেসবুক গ্রুপ — ভ্রমণ আর গল্প</a>
+<a class="social-btn" href="{YT}" target="_blank" rel="noopener"><span class="social-ico ico-yt" aria-hidden="true">▶</span>ইউটিউব — Habib - The Bangladeshi Traveler</a>
+<a class="social-btn" href="{TT}" target="_blank" rel="noopener"><span class="social-ico ico-tt" aria-hidden="true">♪</span>টিকটক — @bangladeshitravelerhabib</a></nav>
 </div><div class="container footer-bottom">
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
-<p>© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
+<p class="footer-copy">© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
 </div></footer>
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
