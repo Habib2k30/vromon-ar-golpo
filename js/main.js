@@ -101,7 +101,6 @@ document.getElementById("divisionGrid").innerHTML = divisions.map(d => `
     <h3>${d.name} বিভাগ</h3>
     <p>${d.tagline}</p>
     <p class="count">${bn(districts[d.name].length)}টি জেলার গাইড ও সব পোস্ট →</p>
-    ${d.credit ? `<span class="thumb-credit">${d.credit}</span>` : ""}
   </a>`).join("");
 
 // --- Guide cards (guideCardHTML: js/guides-data.js) ---

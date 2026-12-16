@@ -20,7 +20,6 @@ const guideCardHTML = g => `
     <a class="guide-thumb" style="background:${g.grad}" href="${g.url}">
       ${g.img ? `<img src="${g.img}" alt="${g.place}" loading="lazy" onerror="this.remove()">` : ""}
       <span class="emoji">${g.emoji}</span><span class="place">${g.place}</span>
-      ${g.credit ? `<span class="thumb-credit">${g.credit}</span>` : ""}
     </a>
     <div class="guide-body">
       <h3>${g.title}</h3><p>${g.desc}</p>

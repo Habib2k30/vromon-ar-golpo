@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261216e">
+<link rel="stylesheet" href="css/style.css?v=20261216i">
 <link rel="icon" href="images/logo.png">
 </head>
 <body>
@@ -78,7 +78,7 @@
         <button data-search="বান্দরবান">বান্দরবান</button>
       </div>
 
-      <ul class="hero-stats"><li><strong>৬৪</strong><span>জেলার গাইড</span></li><li><strong>৮</strong><span>বিভাগ</span></li><li><strong data-stat="posts">২৯৪</strong><span>পোস্ট</span></li><li><strong>৭৩৩</strong><span>হোটেল ও রিসোর্ট</span></li></ul>
+      <ul class="hero-stats"><li><strong>৬৪</strong><span>জেলার গাইড</span></li><li><strong>৮</strong><span>বিভাগ</span></li><li><strong data-stat="posts">৩১২</strong><span>পোস্ট</span></li><li><strong>৭৩৩</strong><span>হোটেল ও রিসোর্ট</span></li></ul>
     </div>
   </section>
 
@@ -108,14 +108,20 @@
       </div>
       <div class="map-wrap">
         <div class="map-box">
-          <svg id="bdMap" viewBox="0 0 460 652" tabindex="-1" role="group" aria-label="বাংলাদেশের মানচিত্র — জেলায় ক্লিক করুন, সেই জেলায় জুম হবে"></svg>
-          <button type="button" id="mapReset" class="map-reset" hidden>↩ পুরো মানচিত্র দেখুন</button>
+          <svg id="bdMap" class="bd-map" viewBox="0 0 460 652" tabindex="-1" role="group" aria-label="বাংলাদেশের মানচিত্র — জেলায় ক্লিক করুন, পপআপে সেই জেলা জুম হয়ে খুলবে"></svg>
         </div>
         <aside class="map-panel" id="mapPanel" aria-live="polite">
           <p class="kicker">৬৪ জেলা গাইড</p>
           <h3>মানচিত্রে যেকোনো জেলায় ক্লিক করুন</h3>
-          <p class="map-panel-text">যে জেলায় ক্লিক করবেন, মানচিত্র সেই জেলায় জুম হবে আর সেই জেলার গাইড, পোস্ট আর হোটেলের তথ্য এখানেই দেখা যাবে।</p>
+          <p class="map-panel-text">যে জেলায় ক্লিক করবেন, সেই জেলা পপআপে জুম হয়ে খুলবে — পেছনে পুরো মানচিত্রও দেখা যাবে। জেলার গাইড, পোস্ট আর হোটেলের তথ্য পপআপে ও এখানে দুই জায়গাতেই পাবেন।</p>
         </aside>
+      </div>
+      <div class="map-popup-backdrop" id="mapPopup" hidden>
+        <div class="map-popup" role="dialog" aria-modal="true" aria-labelledby="mapPopupTitle">
+          <button type="button" class="map-popup-close" id="mapPopupClose" aria-label="পপআপ বন্ধ করুন">✕</button>
+          <div class="map-popup-map" id="mapPopupMap"></div>
+          <div class="map-popup-body" id="mapPopupBody"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -154,7 +160,14 @@
 
 </main>
 
-<footer class="site-footer"><div class="container footer-grid">
+<footer class="site-footer"><div class="container footer-route" aria-label="আজকের রুট: ঢাকা থেকে কক্সবাজার, মাঝে কুমিল্লা ও ফেনী">
+<p class="footer-route-label">🚌 আজকের রুট: <strong class="footer-route-name">ঢাকা → কক্সবাজার</strong></p>
+<div class="footer-route-track" aria-hidden="true"><div class="footer-route-line"></div>
+<span class="route-stop" style="--x:0%"><span class="route-stop-name">ঢাকা</span><span class="route-stop-sign">🚏</span></span>
+<span class="route-stop" style="--x:33.333%"><span class="route-stop-name">কুমিল্লা</span><span class="route-stop-sign">🚏</span></span>
+<span class="route-stop" style="--x:66.666%"><span class="route-stop-name">ফেনী</span><span class="route-stop-sign">🚏</span></span>
+<span class="route-stop" style="--x:100%"><span class="route-stop-name">কক্সবাজার</span><span class="route-stop-sign">🚏</span></span>
+<span class="route-bus">🚌</span></div></div><div class="container footer-grid">
 <div class="footer-about"><a class="footer-logo" href="./" aria-label="ভ্রমণ আর গল্প — হোম"><img src="images/logo-transparent.png" alt="ভ্রমণ আর গল্প" width="305" height="75" loading="lazy"></a>
 <p class="footer-tagline">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</p>
 <p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p>
@@ -178,11 +191,11 @@
 <a href="./"><span>🏠</span>হোম</a><a href="districts/"><span>📍</span>জেলা</a>
 <a href="hotels"><span>🏨</span>হোটেল</a><a href="posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a href="calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
-<script src="js/menu.js?v=20261216c"></script><script src="js/tips.js?v=20261216e" defer></script>
+<script src="js/menu.js?v=20261216c"></script><script src="js/tips.js?v=20261216e" defer></script><script src="js/footer-bus.js?v=20261216h" defer></script>
 
-<script src="js/guides-data.js?v=20261216c"></script>
-<script src="js/main.js?v=20261216c"></script>
+<script src="js/guides-data.js?v=20261216g"></script>
+<script src="js/main.js?v=20261216g"></script>
 <script src="js/posts-index.js?v=20261216c"></script>
-<script src="js/map.js?v=20261216c"></script>
+<script src="js/map.js?v=20261216f"></script>
 </body>
 </html>

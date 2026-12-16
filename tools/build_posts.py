@@ -105,7 +105,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.css?v=20261216e"><link rel="stylesheet" href="{prefix}css/district.css">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.css?v=20261216i"><link rel="stylesheet" href="{prefix}css/district.css">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -158,7 +158,6 @@ def post_cards(items, prefix=""):
         thumb = (f'<a class="guide-thumb" href="{prefix}{p["slug"]}">'
                  + (f'<img src="{html.escape(img)}" alt="{html.escape(p["title"])}" loading="lazy" onerror="{onerror}">' if img else "")
                  + f'<span class="place">{html.escape(place)}</span>'
-                 + (f'<span class="thumb-credit">{html.escape(credit)}</span>' if credit else "")
                  + '</a>')
         out.append(f"""
 <article class="guide-card post-card" data-division="{html.escape(div)}" data-district="{html.escape(p.get('district',''))}" data-search="{search}">{thumb}<div class="guide-body">
@@ -345,8 +344,8 @@ def main():
 <h2 style="margin:36px 0 18px">আরও জনপ্রিয় পোস্ট</h2>
 {post_cards(popular, prefix="posts/") if popular else '<p class="empty-note">শীঘ্রই আরও জনপ্রিয় পোস্ট যোগ হবে।</p>'}
 </div></section>
-<script src="js/guides-data.js"></script>
-<script src="js/popular.js"></script>"""
+<script src="js/guides-data.js?v=20261216g"></script>
+<script src="js/popular.js?v=20261216g"></script>"""
     (ROOT / "popular.html").write_text(
         shell("জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
               "ভ্রমণ আর গল্পের জনপ্রিয় ভ্রমণ গাইড — কক্সবাজার, শ্রীমঙ্গল, সুন্দরবন, কুয়াকাটা, বান্দরবান, সিলেটসহ পাঠকদের পছন্দের গাইড।",

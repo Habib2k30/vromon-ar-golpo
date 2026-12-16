@@ -98,7 +98,6 @@ def _post_card(post, district_name, district_slug):
              + (f'<img src="{html.escape(img)}" alt="{html.escape(post["title"])}" '
                 f'loading="lazy" onerror="{onerror}">' if img else "")
              + f'<span class="place">{html.escape(district_name)}</span>'
-             + (f'<span class="thumb-credit">{html.escape(credit)}</span>' if credit else "")
              + "</a>")
     chips = (f'<span class="chip chip-cat">{html.escape(post["category"])}</span>'
              f'<span class="chip chip-district">📍 {html.escape(district_name)}</span>')
@@ -212,7 +211,7 @@ def division_page(div, posts_by_district):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="stylesheet" href="../css/style.css?v=20261216e"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216i"><link rel="stylesheet" href="../css/district.css">
 <link rel="icon" href="../images/logo.png">
 </head><body>
 {header("../", "districts")}
@@ -247,7 +246,7 @@ def divisions_index(posts_by_district):
             f'alt="{html.escape(name)} বিভাগ" loading="lazy" onerror="this.remove()">'
             f'<span class="emoji">{emoji}</span><h3>{name} বিভাগ</h3><p>{html.escape(tagline)}</p>'
             f'<p class="count">{_bn(len(districts))}টি জেলা · {_bn(total)}টি পোস্ট →</p>'
-            f'<span class="thumb-credit">{html.escape(credit)}</span></a>')
+            f'</a>')
     title = "বাংলাদেশের ৮ বিভাগের ভ্রমণ গাইড"
     desc = "ঢাকা, চট্টগ্রাম, খুলনা, রাজশাহী, বরিশাল, সিলেট, রংপুর ও ময়মনসিংহ — ৮ বিভাগের জেলা আর সব ভ্রমণ পোস্ট বিভাগ অনুযায়ী সাজানো।"
     url = SITE + "/divisions/"
@@ -265,7 +264,7 @@ def divisions_index(posts_by_district):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="stylesheet" href="../css/style.css?v=20261216e"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216i"><link rel="stylesheet" href="../css/district.css">
 <link rel="icon" href="../images/logo.png">
 </head><body>
 {header("../", "districts")}

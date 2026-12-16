@@ -172,50 +172,20 @@
   svg.appendChild(pinsLayer);
   var shapeBySlug = {}, pinBySlug = {}, pinParts = {};
 
-  // ===== জুম: ক্লিক করা জেলায় viewBox স্মুথভাবে জুম হয় =====
+  // ===== জুম পপআপ: জেলায় ক্লিক করলে পপআপে সেই জেলা জুম হয়ে খোলে =====
+  // পেছনের ব্যাকড্রপ মাত্র ৩০% কালো (rgba(0,0,0,.30)), তাই পুরো মানচিত্র পেছনে দেখা যায়।
   var HOME_VB = [0, 0, 460, 652];
   var ASPECT = HOME_VB[2] / HOME_VB[3];
-  var currentVB = HOME_VB.slice();
-  var zoomAnim = null;
-  var resetBtn = document.getElementById("mapReset");
-  var defaultPanelHTML = panel.innerHTML;
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var popup = document.getElementById("mapPopup");
+  var popupMap = document.getElementById("mapPopupMap");
+  var popupBody = document.getElementById("mapPopupBody");
+  var popupClose = document.getElementById("mapPopupClose");
+  var popupOpen = false;
+  var lastTrigger = null;
 
-  function applyVB(vb) {
-    currentVB = vb;
-    svg.setAttribute("viewBox", vb.map(function (n) { return n.toFixed(2); }).join(" "));
-    var zoom = HOME_VB[2] / vb[2];
-    svg.style.setProperty("--map-zoom", zoom.toFixed(3));
-    // পিন/লেবেল যাতে জুমেও একই মাপে পড়া যায় (counter-scale)
-    for (var slug in pinParts) {
-      var p = pinParts[slug];
-      p.dot.setAttribute("r", (4.6 / zoom).toFixed(2));
-      p.hit.setAttribute("r", (11 / zoom).toFixed(2));
-      p.label.setAttribute("y", (p.cy - 7 / zoom).toFixed(2));
-    }
-    svg.classList.toggle("zoomed", zoom > 1.05);
-    if (resetBtn) resetBtn.hidden = zoom <= 1.05;
-  }
-
-  function animateVB(target) {
-    if (zoomAnim) cancelAnimationFrame(zoomAnim);
-    if (reduceMotion.matches) { applyVB(target.slice()); return; }
-    var from = currentVB.slice();
-    var start = null, DURATION = 650;
-    function step(ts) {
-      if (!start) start = ts;
-      var t = Math.min((ts - start) / DURATION, 1);
-      var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // easeInOutCubic
-      applyVB(from.map(function (v, i) { return v + (target[i] - v) * e; }));
-      if (t < 1) zoomAnim = requestAnimationFrame(step);
-      else zoomAnim = null;
-    }
-    zoomAnim = requestAnimationFrame(step);
-  }
-
-  function zoomToDistrict(dist) {
+  // জেলার চারপাশে প্যাডিংসহ জুম viewBox (মানচিত্রের aspect ratio ঠিক রেখে)
+  function districtVB(dist) {
     var bb = shapeBySlug[dist.slug].getBBox();
-    // জেলার চারপাশে প্যাডিংসহ, মানচিত্রের aspect ratio ঠিক রেখে (লেআউট লাফাবে না)
     var w = Math.max(bb.width, bb.height * ASPECT) * 1.45;
     w = Math.max(115, Math.min(w, 240)); // খুব ছোট জেলায় অতিরিক্ত জুম নয়
     var h = w / ASPECT;
@@ -223,27 +193,75 @@
     var y = bb.y + bb.height / 2 - h / 2;
     x = Math.max(0, Math.min(x, HOME_VB[2] - w));
     y = Math.max(0, Math.min(y, HOME_VB[3] - h));
-    animateVB([x, y, w, h]);
-    svg.setAttribute("aria-label", dist.name + " জেলায় জুম করা হয়েছে — অন্য জেলায় ক্লিক করলে সেখানে জুম হবে");
+    return [x, y, w, h];
   }
 
-  function resetMap() {
-    if (selected) {
-      shapeBySlug[selected].classList.remove("active");
-      pinBySlug[selected].classList.remove("active");
-      selected = null;
+  function openPopup(dist, html) {
+    if (!popup || !popupMap || !popupBody) return;
+    // মূল মানচিত্রের ক্লোন পপআপে জুম করে বসানো হয় — মূল মানচিত্র আগের মতোই থাকে
+    var clone = svg.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.removeAttribute("tabindex");
+    clone.setAttribute("class", "bd-map map-popup-svg zoomed");
+    clone.setAttribute("role", "img");
+    clone.setAttribute("aria-label", dist.name + " জেলা জুম করা মানচিত্র");
+    var vb = districtVB(dist);
+    var zoom = HOME_VB[2] / vb[2];
+    clone.setAttribute("viewBox", vb.map(function (n) { return n.toFixed(2); }).join(" "));
+    clone.style.setProperty("--map-zoom", zoom.toFixed(3));
+    // পিন/লেবেল যাতে জুমেও একই মাপে পড়া যায় (counter-scale); আশেপাশের জেলা হালকা থাকে
+    var pins = clone.querySelectorAll(".map-pin");
+    for (var i = 0; i < pins.length; i++) {
+      var pin = pins[i];
+      pin.removeAttribute("tabindex");
+      pin.removeAttribute("role");
+      pin.removeAttribute("aria-label");
+      pin.setAttribute("aria-hidden", "true");
+      pin.classList.remove("hover");
+      var dot = pin.querySelector(".pin-dot");
+      var hit = pin.querySelector(".pin-hit");
+      var label = pin.querySelector(".pin-label");
+      if (dot) dot.setAttribute("r", (4.6 / zoom).toFixed(2));
+      if (hit) hit.setAttribute("r", (11 / zoom).toFixed(2));
+      if (dot && label) label.setAttribute("y", (Number(dot.getAttribute("cy")) - 7 / zoom).toFixed(2));
     }
-    panel.innerHTML = defaultPanelHTML;
-    svg.setAttribute("aria-label", "বাংলাদেশের মানচিত্র — জেলায় ক্লিক করুন, সেই জেলায় জুম হবে");
-    animateVB(HOME_VB.slice());
+    var hoverShapes = clone.querySelectorAll(".district-shape.hover");
+    for (var j = 0; j < hoverShapes.length; j++) hoverShapes[j].classList.remove("hover");
+    popupMap.innerHTML = "";
+    popupMap.appendChild(clone);
+    popupBody.innerHTML = html.replace("<h3>", '<h3 id="mapPopupTitle">');
+    lastTrigger = pinBySlug[dist.slug] || document.activeElement;
+    popup.hidden = false;
+    popupOpen = true;
+    document.body.classList.add("map-popup-open");
+    if (popupClose) popupClose.focus({ preventScroll: true });
   }
-  if (resetBtn) resetBtn.addEventListener("click", function () {
-    resetMap();
-    svg.focus({ preventScroll: true });
-  });
-  svg.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && currentVB[2] < HOME_VB[2] - 1) resetMap();
-  });
+
+  function closePopup() {
+    if (!popup || !popupOpen) return;
+    popup.hidden = true;
+    popupOpen = false;
+    document.body.classList.remove("map-popup-open");
+    if (lastTrigger && lastTrigger.focus) lastTrigger.focus({ preventScroll: true });
+    lastTrigger = null;
+  }
+
+  if (popup) {
+    if (popupClose) popupClose.addEventListener("click", closePopup);
+    // ব্যাকড্রপে (কার্ডের বাইরে) ক্লিক করলে বন্ধ
+    popup.addEventListener("click", function (e) { if (e.target === popup) closePopup(); });
+    document.addEventListener("keydown", function (e) {
+      if (!popupOpen) return;
+      if (e.key === "Escape") { closePopup(); return; }
+      if (e.key !== "Tab") return;
+      // ফোকাস পপআপের ভেতরেই ঘোরে (focus trap)
+      var focusables = popup.querySelectorAll("button, a[href]");
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
 
   var selected = null;
   function setHover(dist, on) {
@@ -258,7 +276,6 @@
     selected = dist.slug;
     shapeBySlug[selected].classList.add("active");
     pinBySlug[selected].classList.add("active");
-    zoomToDistrict(dist);
     // অ্যাডমিন পোস্ট ইনডেক্স (build_posts.py তৈরি করে) থাকলে সেটাই, নাহলে হার্ডকোড তালিকা
     var indexed = (window.POSTS_INDEX && window.POSTS_INDEX[dist.slug]) || null;
     var posts = indexed ? indexed.slice() : (POSTS[dist.slug] || []).slice();
@@ -282,6 +299,7 @@
     }
     html += '</div>';
     panel.innerHTML = html;
+    openPopup(dist, html);
   }
 
   DISTRICTS.forEach(function (dist) {
@@ -328,5 +346,4 @@
     pinsLayer.appendChild(g);
     pinBySlug[dist.slug] = g;
   });
-  applyVB(HOME_VB.slice());
 })();
