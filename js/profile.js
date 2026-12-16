@@ -394,6 +394,7 @@
       profile.displayName = name;
       profile.district = district;
       var localOk = lsSet("vrg-profile", profile);
+      try { window.dispatchEvent(new CustomEvent("vrg-profile-updated")); } catch (e) {}
       renderAll();
       if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "সেভ হচ্ছে…"; }
       saveCloud(true).then(function (cloudOk) {
@@ -672,6 +673,64 @@
           .toLowerCase().indexOf(q) !== -1;
       }));
     }); }
+    // নোটিফিকেশন পাঠানো + সাম্প্রতিক তালিকা (Firestore notifications)
+    var nForm = document.getElementById("adminNotifForm");
+    var nStatus = document.getElementById("adminNotifStatus");
+    function nSay(msg) { if (nStatus) nStatus.textContent = msg; }
+    function loadNotifList() {
+      var box = document.getElementById("adminNotifList");
+      if (!box || !window.VRGAuth.loadNotifications) return;
+      window.VRGAuth.loadNotifications().then(function (list) {
+        box.innerHTML = list.length
+          ? '<ul class="admin-user-list">' + list.slice(0, 10).map(function (x) {
+              return "<li><b>🔔 " + esc(x.title) + "</b> <span>" + esc(x.body || "") + "</span> " +
+                '<button type="button" class="btn btn-danger admin-mini" data-notif-del="' +
+                esc(x.docId || "") + '">🗑️ মুছুন</button></li>';
+            }).join("") + "</ul>"
+          : '<p class="profile-empty">এখনো কোনো নোটিফিকেশন পাঠানো হয়নি।</p>';
+      }).catch(function () {
+        box.innerHTML = '<p class="profile-empty">নোটিফিকেশনের তালিকা পড়া যায়নি — Firestore Rules আপডেট করে Publish করেছেন কিনা দেখুন (firestore.rules)।</p>';
+      });
+    }
+    loadNotifList();
+    var nList = document.getElementById("adminNotifList");
+    if (nList && !nList.dataset.listener) {
+      nList.dataset.listener = "1";
+      nList.addEventListener("click", function (ev) {
+        var btn = ev.target.closest("[data-notif-del]");
+        if (!btn) return;
+        if (!window.confirm("এই নোটিফিকেশনটি মুছে ফেলবেন?")) return;
+        btn.disabled = true;
+        window.VRGAuth.deleteNotification(btn.getAttribute("data-notif-del"))
+          .then(function () { nSay("✅ নোটিফিকেশন মুছে ফেলা হয়েছে।"); loadNotifList(); })
+          .catch(function () { btn.disabled = false; nSay("মুছা যায়নি — Firestore Rules Publish করা আছে কিনা দেখুন।"); });
+      });
+    }
+    if (nForm && !nForm.dataset.listener) {
+      nForm.dataset.listener = "1";
+      nForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var title = (document.getElementById("adminNotifTitle") || {}).value || "";
+        var body = (document.getElementById("adminNotifBody") || {}).value || "";
+        var link = (document.getElementById("adminNotifLink") || {}).value || "";
+        if (!title.trim()) { nSay("শিরোনাম লিখুন।"); return; }
+        var sendBtn = document.getElementById("adminNotifSend");
+        if (sendBtn) sendBtn.disabled = true;
+        nSay("পাঠানো হচ্ছে…");
+        window.VRGAuth.sendNotification({ title: title, body: body, link: link })
+          .then(function () {
+            nSay("✅ নোটিফিকেশন পাঠানো হয়েছে — সবার বেল 🔔-এ দেখা যাবে।");
+            nForm.reset();
+            loadNotifList();
+          })
+          .catch(function (e) {
+            nSay((e && e.code === "permission-denied")
+              ? "পাঠানো যায়নি — Firestore Rules আপডেট করে Publish করতে হবে (firestore.rules ফাইলটি Firebase Console → Firestore → Rules-এ বসান)।"
+              : "পাঠানো যায়নি — আবার চেষ্টা করুন। (" + ((e && (e.code || e.message)) || "") + ")");
+          })
+          .then(function () { if (sendBtn) sendBtn.disabled = false; });
+      });
+    }
   }
 
 

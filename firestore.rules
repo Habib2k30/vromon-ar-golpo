@@ -5,6 +5,7 @@ rules_version = '2';
 // সাধারণ ইউজার: শুধু নিজের তথ্য (users/{নিজের uid}) পড়তে/লিখতে পারবে।
 // অ্যাডমিন (habibexpress4@gmail.com): সব ইউজারের তথ্য পড়তে পারবে
 // (অ্যাডমিন প্যানেলে ইউজার সংখ্যা ও দেশ অনুযায়ী তালিকার জন্য)।
+// notifications: সবাই পড়তে পারবে (বেল 🔔), লেখা/মুছা শুধু অ্যাডমিন।
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -20,6 +21,17 @@ service cloud.firestore {
       // লেখা/বদলানো/মুছা শুধু নিজের তথ্যে
       allow create, update, delete: if request.auth != null
         && request.auth.uid == userId;
+    }
+
+    match /notifications/{notifId} {
+      // বেলের নোটিফিকেশন সবাই দেখতে পারবে (লগইন ছাড়াও)
+      allow read: if true;
+      // পাঠানো/বদলানো/মুছা শুধু অ্যাডমিন
+      allow create: if isAdmin()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200;
+      allow update, delete: if isAdmin();
     }
 
     // অন্য সব জায়গায় প্রবেশ বন্ধ

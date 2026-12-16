@@ -341,7 +341,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bd"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bf"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -877,6 +877,11 @@ def profile_page():
         "// অ্যাডমিন প্যানেলের পোস্ট তালিকা — tools/build_posts.py দিয়ে তৈরি\n"
         "window.ADMIN_POSTS = " + json.dumps(admin_posts, ensure_ascii=False) + ";\n",
         encoding="utf-8")
+    # নোটিফিকেশন বেলের fallback: সর্বশেষ ১০ পোস্ট
+    (ROOT / "js" / "latest-updates.js").write_text(
+        "// সর্বশেষ পোস্ট — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
+        "window.LATEST_UPDATES = " + json.dumps(admin_posts[:10], ensure_ascii=False) + ";\n",
+        encoding="utf-8")
     post_count_bn = str(len(admin_posts)).translate(bn)
     hotel_js = ROOT / "js" / "hotels-data.js"
     hotel_count = hotel_js.read_text(encoding="utf-8").count('"name":') if hotel_js.exists() else 0
@@ -1022,6 +1027,16 @@ def profile_page():
 <div id="adminCountries"><p class="profile-empty">ইউজারের তথ্য লোড হচ্ছে…</p></div>
 <h4 class="admin-sub">👥 সাম্প্রতিক ইউজার</h4>
 <div id="adminUsers"></div>
+<h4 class="admin-sub">🔔 নোটিফিকেশন পাঠান</h4>
+<p class="admin-note">এখানে পাঠালে সবার প্রোফাইলের পাশের বেল 🔔-এ দেখা যাবে। প্রথমবার পাঠানোর আগে Firestore-এর Rules আপডেট করে Publish করতে হবে (তৈরি ফাইল: <code>firestore.rules</code>)। সাইট বন্ধ থাকলেও ফোনে পুশ পাঠাতে পরে FCM সেটআপ লাগবে।</p>
+<form id="adminNotifForm" class="admin-notif-form">
+<label>শিরোনাম *<input id="adminNotifTitle" type="text" maxlength="200" required placeholder="যেমন: নতুন পোস্ট এসেছে!"></label>
+<label>বিস্তারিত (ঐচ্ছিক)<textarea id="adminNotifBody" rows="2" maxlength="500" placeholder="ছোট করে লিখুন…"></textarea></label>
+<label>লিংক (ঐচ্ছিক)<input id="adminNotifLink" type="text" maxlength="500" placeholder="যেমন: posts/coxs-bazar-travel-guide"></label>
+<button type="submit" class="btn btn-primary" id="adminNotifSend">🔔 নোটিফিকেশন পাঠান</button>
+<p class="admin-note" id="adminNotifStatus" role="status" aria-live="polite"></p>
+</form>
+<div id="adminNotifList"></div>
 <h4 class="admin-sub">📝 পোস্ট খুঁজুন, এডিট বা মুছুন</h4>
 <label class="admin-search">পোস্টের নাম লিখুন<input id="adminPostSearch" type="search" placeholder="যেমন: কক্সবাজার, হোটেল, লালবাগ…"></label>
 <p class="admin-note" id="adminPostCount"></p>
@@ -1037,7 +1052,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/profile.js?v=20261216bd" defer></script>"""
+<script src="js/profile.js?v=20261216bf" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(

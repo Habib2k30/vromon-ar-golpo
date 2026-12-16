@@ -1,0 +1,228 @@
+// ভ্রমণ আর গল্প — নোটিফিকেশন বেল (প্রোফাইলের পাশে)
+// উৎস: Firestore "notifications" কালেকশন (অ্যাডমিন প্যানেল থেকে পাঠানো)।
+// সেটা না পেলে/খালি থাকলে সর্বশেষ পোস্টগুলোই আপডেট হিসেবে দেখায়।
+// সৎ নোট: এটা সাইট খোলা থাকলে দেখা নোটিফিকেশন। সাইট বন্ধ থাকলেও
+// ফোনে পুশ পাঠাতে Firebase Cloud Messaging (FCM) + VAPID key +
+// service worker সেটআপ আলাদা করে লাগবে — পরে করা যাবে।
+(function () {
+  "use strict";
+  var wraps = Array.prototype.slice.call(document.querySelectorAll("[data-bell-wrap]"));
+  if (!wraps.length) return;
+  var script = document.currentScript;
+  var base = "";
+  if (script && script.src) base = script.src.replace(/js\/notifications\.js.*$/, "");
+  var READ_KEY = "vrg-notif-read";
+  var SHOWN_KEY = "vrg-notif-shown";
+  var BN = "০১২৩৪৫৬৭৮৯";
+  function bn(n) { return String(n).replace(/\d/g, function (d) { return BN[d]; }); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function loadList(key) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || "null");
+      return Array.isArray(v) ? v : null;
+    } catch (e) { return null; }
+  }
+  function saveList(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list.slice(-200))); } catch (e) {}
+  }
+  var readIds = loadList(READ_KEY);
+  var firstVisit = readIds === null;
+  if (firstVisit) readIds = [];
+  var items = [];
+  var loaded = false;
+
+  function isRead(id) { return readIds.indexOf(id) !== -1; }
+  function unreadCount() {
+    return items.filter(function (x) { return !isRead(x.id); }).length;
+  }
+  function whenText(time) {
+    if (!time) return "";
+    var d = new Date(time), now = new Date();
+    var days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) -
+      new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
+    if (days <= 0) return "আজ";
+    if (days === 1) return "গতকাল";
+    if (days < 30) return bn(days) + " দিন আগে";
+    try { return d.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }); }
+    catch (e) { return ""; }
+  }
+  function itemHref(x) {
+    var link = String(x.link || "").trim();
+    if (!link) return "";
+    if (/^https?:\/\//i.test(link)) return link;
+    return base + link.replace(/^\//, "");
+  }
+  function panelHtml() {
+    var list;
+    if (!loaded) {
+      list = '<p class="nav-bell-empty">লোড হচ্ছে…</p>';
+    } else if (!items.length) {
+      list = '<p class="nav-bell-empty">এখনো কোনো নোটিফিকেশন নেই। নতুন পোস্ট বা আপডেট এলে এখানে দেখা যাবে।</p>';
+    } else {
+      list = '<div class="nav-bell-list">' + items.map(function (x) {
+        var href = itemHref(x);
+        var inner = '<span class="nav-bell-dot' + (isRead(x.id) ? " is-read" : "") + '" aria-hidden="true"></span>' +
+          '<span class="nav-bell-txt"><strong>' + esc(x.title) + "</strong>" +
+          (x.body ? "<small>" + esc(x.body) + "</small>" : "") +
+          (x.time ? '<small class="nav-bell-when">' + esc(whenText(x.time)) + "</small>" : "") +
+          "</span>";
+        var cls = "nav-bell-item" + (isRead(x.id) ? " is-read" : "");
+        return href
+          ? '<a class="' + cls + '" href="' + esc(href) + '" data-notif-id="' + esc(x.id) + '">' + inner + "</a>"
+          : '<button type="button" class="' + cls + '" data-notif-id="' + esc(x.id) + '">' + inner + "</button>";
+      }).join("") + "</div>";
+    }
+    var permBtn = "";
+    if ("Notification" in window && Notification.permission === "default") {
+      permBtn = '<button type="button" class="nav-bell-perm" data-bell-perm>🔔 ব্রাউজারে নোটিফিকেশন চালু করুন</button>';
+    }
+    return '<div class="nav-bell-head"><strong>🔔 নোটিফিকেশন</strong>' +
+      (unreadCount() ? '<button type="button" class="nav-bell-allread" data-bell-allread>সব পড়া হয়েছে</button>' : "") +
+      "</div>" + list + permBtn +
+      '<p class="nav-bell-note">নতুন আপডেট বেল খুললেই এখানে দেখা যাবে। সাইট বন্ধ থাকলেও ফোনে পুশ পাঠাতে পরে আলাদা সেটআপ (FCM) লাগবে।</p>';
+  }
+  function render() {
+    var n = unreadCount();
+    wraps.forEach(function (w) {
+      var badge = w.querySelector(".nav-bell-badge");
+      if (badge) {
+        badge.hidden = !n;
+        badge.textContent = n > 9 ? bn(9) + "+" : bn(n);
+      }
+      var btn = w.querySelector(".nav-bell");
+      if (btn) btn.setAttribute("aria-label", n ? "নোটিফিকেশন — " + bn(n) + "টি নতুন" : "নোটিফিকেশন");
+      var panel = w.querySelector(".nav-bell-panel");
+      if (panel) panel.innerHTML = panelHtml();
+    });
+  }
+  function markRead(id) {
+    if (!isRead(id)) { readIds.push(id); saveList(READ_KEY, readIds); }
+    render();
+  }
+  function markAllRead() {
+    items.forEach(function (x) { if (!isRead(x.id)) readIds.push(x.id); });
+    saveList(READ_KEY, readIds);
+    render();
+  }
+  function closeAll(except) {
+    wraps.forEach(function (w) {
+      if (w === except) return;
+      w.classList.remove("open");
+      var b = w.querySelector(".nav-bell");
+      if (b) b.setAttribute("aria-expanded", "false");
+      var p = w.querySelector(".nav-bell-panel");
+      if (p) p.hidden = true;
+    });
+  }
+  wraps.forEach(function (w) {
+    var btn = w.querySelector(".nav-bell");
+    var panel = w.querySelector(".nav-bell-panel");
+    if (!btn || !panel) return;
+    btn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var opening = !w.classList.contains("open");
+      closeAll(w);
+      w.classList.toggle("open", opening);
+      btn.setAttribute("aria-expanded", opening ? "true" : "false");
+      panel.hidden = !opening;
+      if (opening) render();
+    });
+    panel.addEventListener("click", function (ev) {
+      var all = ev.target.closest("[data-bell-allread]");
+      if (all) { markAllRead(); return; }
+      var perm = ev.target.closest("[data-bell-perm]");
+      if (perm) {
+        if ("Notification" in window) {
+          Notification.requestPermission().then(function () { render(); maybeShowBrowser(); });
+        }
+        return;
+      }
+      var item = ev.target.closest("[data-notif-id]");
+      if (item) markRead(item.getAttribute("data-notif-id"));
+    });
+  });
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.closest("[data-bell-wrap]")) closeAll(null);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeAll(null);
+  });
+
+  function maybeShowBrowser() {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    var shown = loadList(SHOWN_KEY) || [];
+    var fresh = items.filter(function (x) {
+      return !isRead(x.id) && shown.indexOf(x.id) === -1;
+    }).slice(0, 3);
+    fresh.forEach(function (x) {
+      try {
+        var n = new Notification(x.title, {
+          body: x.body || "ভ্রমণ আর গল্পে নতুন আপডেট",
+          icon: base + "images/logo.png"
+        });
+        var href = itemHref(x);
+        if (href) n.onclick = function () { window.focus(); location.href = href; };
+      } catch (e) {}
+      shown.push(x.id);
+    });
+    if (fresh.length) saveList(SHOWN_KEY, shown);
+  }
+  function finish(list) {
+    items = list.slice(0, 15);
+    loaded = true;
+    if (firstVisit) {
+      // প্রথমবার: শুধু সবশেষ ৩টি নতুন দেখাক, বাকিগুলো পড়া ধরা হোক
+      items.slice(3).forEach(function (x) { if (!isRead(x.id)) readIds.push(x.id); });
+      saveList(READ_KEY, readIds);
+      firstVisit = false;
+    }
+    render();
+    maybeShowBrowser();
+  }
+  function loadLatestPosts() {
+    return new Promise(function (resolve) {
+      if (window.LATEST_UPDATES) { resolve(window.LATEST_UPDATES); return; }
+      var el = document.createElement("script");
+      el.src = base + "js/latest-updates.js?v=20261216bf";
+      el.onload = function () { resolve(window.LATEST_UPDATES || []); };
+      el.onerror = function () { resolve([]); };
+      document.body.appendChild(el);
+    }).then(function (posts) {
+      return (posts || []).map(function (p) {
+        return {
+          id: "post-" + p.slug,
+          title: "নতুন পোস্ট: " + p.title,
+          body: [p.category, p.district].filter(Boolean).join(" · "),
+          link: "posts/" + p.slug,
+          time: p.date ? new Date(p.date + "T12:00:00").getTime() : 0
+        };
+      });
+    });
+  }
+  function load() {
+    var fromDb = (window.VRGAuth && window.VRGAuth.loadNotifications)
+      ? window.VRGAuth.loadNotifications().catch(function () { return []; })
+      : Promise.resolve([]);
+    fromDb.then(function (dbItems) {
+      dbItems = Array.isArray(dbItems) ? dbItems : [];
+      if (dbItems.length >= 5) { finish(dbItems); return null; }
+      return loadLatestPosts().then(function (posts) {
+        var seen = {};
+        var merged = dbItems.concat(posts).filter(function (x) {
+          if (seen[x.id]) return false;
+          seen[x.id] = true;
+          return true;
+        }).sort(function (a, b) { return (b.time || 0) - (a.time || 0); });
+        finish(merged);
+      });
+    }).catch(function () {
+      loadLatestPosts().then(finish).catch(function () { finish([]); });
+    });
+  }
+  render();
+  load();
+})();

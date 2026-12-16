@@ -489,7 +489,7 @@ def header(p="", current=""):
     home = p if p else "./"
     items=[("home","হোম",home),("posts","ভ্রমণ পোস্ট",p+"posts/"),
            ("hotels","হোটেল",p+"hotels"),("train","ট্রেনের তথ্য",p+"train"),
-           ("calculator","ক্যালকুলেটর",p+"calculator"),("profile","👤 <span class=\"nav-profile-label\">আমার প্রোফাইল</span>",p+"profile"),("about","আমার সম্পর্কে",p+"about")]
+           ("calculator","ক্যালকুলেটর",p+"calculator"),("profile","<span class=\"nav-profile-avatar\" aria-hidden=\"true\"><span class=\"nav-profile-ico\">👤</span></span><span class=\"nav-profile-label\">আমার প্রোফাইল</span>",p+"profile"),("about","আমার সম্পর্কে",p+"about")]
     def nav_item(k,t,u):
         cls="nav-about" if k=="about" else ("nav-profile" if k=="profile" else ("nav-calc" if k=="calculator" else ""))
         if k==current: cls=(cls+" active").strip()
@@ -518,7 +518,14 @@ def header(p="", current=""):
     # "বিশ্বভ্রমণ" মেনু — সমগ্র বাংলাদেশের পাশে
     world_cur=' aria-current="page" class="active"' if current=="world" else ""
     world=f'<a href="{p}world"{world_cur}>বিশ্বভ্রমণ</a>'
-    nav=nav_item(*items[0])+drop+world+story+"".join(nav_item(*i) for i in items[1:])
+    # নোটিফিকেশন বেল — প্রোফাইল পিলের ঠিক পাশে (ডেস্কটপ + মোবাইল হ্যামবার্গার)
+    bell=('<span class="nav-bell-wrap" data-bell-wrap>'
+          '<button type="button" class="nav-bell" aria-haspopup="true" aria-expanded="false" aria-label="নোটিফিকেশন">'
+          '<span aria-hidden="true">🔔</span><span class="nav-bell-badge" hidden></span></button>'
+          '<span class="nav-bell-panel" role="menu" hidden></span></span>')
+    bell_mobile=bell.replace('nav-bell-wrap','nav-bell-wrap bell-mobile-only')
+    nav_items="".join((bell if k=="profile" else "")+nav_item(k,t,u) for k,t,u in items[1:])
+    nav=nav_item(*items[0])+drop+world+story+nav_items
     # ⋮ (তিন ডট) মেনু: সার্চসহ সেকেন্ডারি পেজগুলো; টগল js/menu.js-এ
     more=(f'<span class="nav-item has-more" data-more-menu>'
           f'<button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="আরও মেনু"><span aria-hidden="true">⋮</span></button>'
@@ -529,7 +536,7 @@ def header(p="", current=""):
           f'<a role="menuitem" href="{p}famous">⭐ বিখ্যাত দর্শনীয় স্থান</a>'
           f'<a role="menuitem" href="{p}food">🍽️ বিখ্যাত খাবার</a>'
           f'<a role="menuitem" href="{p}submit">📩 আমাদেরকে পাঠান</a>'
-          f'<a role="menuitem" href="{p}profile">👤 আমার প্রোফাইল</a>'
+          f'<a role="menuitem" class="nav-profile" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a>'
           f'<a role="menuitem" href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>'
           f'<a role="menuitem" href="{p}about">আমার সম্পর্কে</a>'
           f'<a role="menuitem" href="{p}contact">যোগাযোগ</a>'
@@ -547,6 +554,7 @@ def header(p="", current=""):
 <span class="lang-toggle notranslate" translate="no" role="group" aria-label="Language / ভাষা"><button type="button" data-lang="bn">বাংলা</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="en">EN</button></span></div></div>
 <header class="site-header"><div class="container header-inner">
 <a class="brand notranslate" translate="no" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo-transparent.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
+{bell_mobile}
 <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-mobile-only" href="{p}contact">যোগাযোগ</a>{more}</nav>
 </div></header>'''
@@ -567,7 +575,7 @@ def footer(p=""):
 <nav class="footer-links" aria-label="গাইড মেনু"><h3>গাইড</h3>
 <a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}world">বিশ্বভ্রমণ</a></nav>
 <nav class="footer-links" aria-label="টুলস মেনু"><h3>টুলস</h3>
-<a href="{p}train">ট্রেনের তথ্য</a><a href="{p}calculator">বাজেট ক্যালকুলেটর</a><a href="{p}submit">📩 আমাদেরকে পাঠান</a><a href="{p}profile">👤 আমার প্রোফাইল</a><a href="{p}contact">যোগাযোগ</a></nav>
+<a href="{p}train">ট্রেনের তথ্য</a><a href="{p}calculator">বাজেট ক্যালকুলেটর</a><a href="{p}submit">📩 আমাদেরকে পাঠান</a><a class="nav-profile" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="{p}contact">যোগাযোগ</a></nav>
 <nav class="footer-social" aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
 <a class="social-btn btn-fb" href="{FB}" target="_blank" rel="noopener"><span class="social-ico ico-fb" aria-hidden="true">f</span><span class="social-text"><strong>ফেসবুক গ্রুপ —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
 <a class="social-btn btn-yt" href="{YT}" target="_blank" rel="noopener"><span class="social-ico ico-yt" aria-hidden="true">▶</span><span class="social-text"><strong>ইউটিউব —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
@@ -582,8 +590,8 @@ def footer(p=""):
 <nav class="mobile-nav" aria-label="মোবাইল মেনু">
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
-<a href="{p}profile"><span>👤</span>প্রোফাইল</a></nav>
-<script src="{p}js/menu.js?v=20261216bb" defer></script><script src="{p}js/tips.js?v=20261216au" defer></script><script src="{p}js/footer-bus.js?v=20261216y" defer></script><script src="{p}js/lang.js?v=20261216ab" defer></script><script src="{p}js/auth.js?v=20261216bd" defer></script>'''
+<a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
+<script src="{p}js/menu.js?v=20261216bb" defer></script><script src="{p}js/tips.js?v=20261216au" defer></script><script src="{p}js/footer-bus.js?v=20261216y" defer></script><script src="{p}js/lang.js?v=20261216ab" defer></script><script src="{p}js/auth.js?v=20261216bf" defer></script><script src="{p}js/notifications.js?v=20261216bf" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -621,7 +629,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bd"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bf"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -738,7 +746,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bd"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bf"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 </head><body>
 {HEADER}
 <main>

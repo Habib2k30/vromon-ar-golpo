@@ -86,7 +86,72 @@
     // হোমপেজের পিন-ম্যাপ প্যানেলকে জানানো (কাউন্ট/তালিকা রিফ্রেশ)
     try { window.dispatchEvent(new CustomEvent("vrg-plan-synced", { detail: list })); } catch (e) {}
   }
-  function emit() { listeners.forEach(function (fn) { try { fn(user); } catch (e) {} }); }
+  function emit() {
+    updateNavProfile(user);
+    listeners.forEach(function (fn) { try { fn(user); } catch (e) {} });
+  }
+
+  // ---------- মেনুর প্রোফাইল পিলে ছবি ----------
+  // লগইন থাকলে সব .nav-profile (ডেস্কটপ মেনু, মোবাইল হ্যামবার্গার, ⋮ মেনু,
+  // ফুটার, বটম ন্যাভ) — গোল ছবি + "প্রোফাইল"; লগআউটে 👤 + আগের লেখা।
+  // ছবি লোড না হলে (Google ছবি মাঝে মাঝে আটকায়) 👤-তেই ফিরে যায়।
+  function updateNavProfile(u) {
+    if (!document.querySelectorAll) return;
+    var savedName = "";
+    try { savedName = (JSON.parse(localStorage.getItem("vrg-profile") || "{}").displayName) || ""; } catch (e) {}
+    var name = u ? (savedName || u.displayName || "") : "";
+    document.querySelectorAll(".nav-profile").forEach(function (a) {
+      var avatar = a.querySelector(".nav-profile-avatar");
+      var label = a.querySelector(".nav-profile-label");
+      if (!avatar || !label) {
+        // পুরনো মার্কআপ (শুধু 👤 লেখা) হলেও নিজে গুছিয়ে নেয়
+        var oldLabel = (a.textContent || "").replace("👤", "").trim() || "আমার প্রোফাইল";
+        a.textContent = "";
+        avatar = document.createElement("span");
+        avatar.className = "nav-profile-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        label = document.createElement("span");
+        label.className = "nav-profile-label";
+        label.textContent = oldLabel;
+        a.appendChild(avatar);
+        a.appendChild(label);
+      }
+      if (!a.dataset.profileLabel) a.dataset.profileLabel = label.textContent.trim();
+      var inMain = !!(a.closest && a.closest(".main-nav"));
+      a.classList.toggle("is-logged-in", !!u);
+      label.textContent = (u && inMain) ? "প্রোফাইল" : a.dataset.profileLabel;
+      var tip = u ? ((name ? name + " — " : "") + "আমার প্রোফাইল") : "আমার প্রোফাইল";
+      a.title = tip;
+      a.setAttribute("aria-label", tip);
+      var img = avatar.querySelector("img");
+      if (u && u.photoURL) {
+        if (!img || img.getAttribute("src") !== u.photoURL) {
+          avatar.textContent = "";
+          img = document.createElement("img");
+          img.alt = "";
+          img.referrerPolicy = "no-referrer";
+          img.decoding = "async";
+          img.onerror = function () {
+            avatar.textContent = "";
+            var ico = document.createElement("span");
+            ico.className = "nav-profile-ico";
+            ico.textContent = "👤";
+            avatar.appendChild(ico);
+          };
+          img.src = u.photoURL;
+          avatar.appendChild(img);
+        }
+      } else if (!avatar.querySelector(".nav-profile-ico")) {
+        avatar.textContent = "";
+        var ico2 = document.createElement("span");
+        ico2.className = "nav-profile-ico";
+        ico2.textContent = "👤";
+        avatar.appendChild(ico2);
+      }
+    });
+  }
+  // প্রোফাইল পেজে নাম বদলালে পিলের title-ও সাথে সাথে বদলায়
+  window.addEventListener("vrg-profile-updated", function () { updateNavProfile(user); });
 
   function loadSdk() {
     if (loading) return loading;
@@ -160,6 +225,50 @@
         var out = [];
         snap.forEach(function (d) { var v = d.data() || {}; v.uid = d.id; out.push(v); });
         return out;
+      });
+    },
+    // নোটিফিকেশন: Firestore "notifications" কালেকশন (সবার পড়া যায়,
+    // লেখা শুধু অ্যাডমিন — firestore.rules-এ নিয়ম থাকতে হবে)
+    loadNotifications: function () {
+      if (!configured) return Promise.resolve([]);
+      return loadSdk().then(function (m) {
+        var q = m.fsMod.query(m.fsMod.collection(db, "notifications"),
+          m.fsMod.orderBy("createdAt", "desc"), m.fsMod.limit(20));
+        return m.fsMod.getDocs(q);
+      }).then(function (snap) {
+        var out = [];
+        snap.forEach(function (d) {
+          var v = d.data() || {};
+          var t = 0;
+          if (v.createdAt && v.createdAt.toMillis) t = v.createdAt.toMillis();
+          else if (v.createdAt && v.createdAt.seconds) t = v.createdAt.seconds * 1000;
+          if (v.title) out.push({ id: "db-" + d.id, docId: d.id, title: String(v.title),
+            body: String(v.body || ""), link: String(v.link || ""), time: t });
+        });
+        return out;
+      });
+    },
+    // শুধু অ্যাডমিন: নোটিফিকেশন পাঠানো
+    sendNotification: function (data) {
+      if (!configured || !user || !isAdmin(user)) return Promise.reject(new Error("not-admin"));
+      data = data || {};
+      var title = String(data.title || "").trim().slice(0, 200);
+      if (!title) return Promise.reject(new Error("no-title"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.addDoc(m.fsMod.collection(db, "notifications"), {
+          title: title,
+          body: String(data.body || "").trim().slice(0, 500),
+          link: String(data.link || "").trim().slice(0, 500),
+          createdBy: user.email || "",
+          createdAt: m.fsMod.serverTimestamp()
+        });
+      });
+    },
+    // শুধু অ্যাডমিন: নোটিফিকেশন মুছা
+    deleteNotification: function (docId) {
+      if (!configured || !user || !isAdmin(user)) return Promise.reject(new Error("not-admin"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.deleteDoc(m.fsMod.doc(db, "notifications", String(docId)));
       });
     },
     user: function () { return user; },
@@ -434,8 +543,8 @@
       }
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { initProfile(); recordHistory(); });
-  else { initProfile(); recordHistory(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { updateNavProfile(user); initProfile(); recordHistory(); });
+  else { updateNavProfile(user); initProfile(); recordHistory(); }
 
   // কনফিগ থাকলে আগের লগইন অবস্থা ফিরিয়ে আনা (সব পেজে সিঙ্কের জন্য)
   if (configured) loadSdk().catch(function () {});

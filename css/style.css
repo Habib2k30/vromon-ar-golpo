@@ -1590,3 +1590,57 @@ body{top:0!important}
 .admin-panel{padding:16px 14px}
 .profile-toast{bottom:92px;border-radius:18px}
 }
+
+/* প্রোফাইল পিলে ছবি: লগইন থাকলে গোল Google ছবি + প্রোফাইল, না থাকলে 👤 */
+.nav-profile{display:inline-flex;align-items:center;gap:.45em}
+.nav-profile-avatar{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;background:#fff4ea;border:2px solid #ffd9bd;line-height:1}
+.nav-profile-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+.nav-profile-ico{font-size:.8rem;line-height:1}
+.main-nav>a.nav-profile{padding-left:7px}
+.main-nav>a.nav-profile .nav-profile-avatar{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.85)}
+@media(min-width:1025px) and (max-width:1120px){.main-nav>a.nav-profile{display:inline-flex}}
+.mobile-nav a.nav-profile{gap:1px}
+.mobile-nav .nav-profile-avatar{width:27px;height:27px}
+.mobile-nav .nav-profile-label{font-size:.76rem;line-height:1.3}
+.mobile-nav .nav-profile-ico{font-size:.85rem}
+@media(max-width:1024px){.main-nav>a.nav-profile{justify-content:center}}
+
+/* ===== নোটিফিকেশন বেল: প্রোফাইলের পাশে ===== */
+.nav-bell-wrap{position:relative;display:inline-flex;align-items:center;flex:none}
+.nav-bell{position:relative;width:42px;height:42px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid #f3c49b;box-shadow:0 6px 16px rgba(232,93,4,.16);cursor:pointer;font-size:1.12rem;line-height:1;transition:background .18s,box-shadow .18s,transform .18s}
+.nav-bell:hover,.nav-bell:focus-visible,.nav-bell-wrap.open .nav-bell{background:linear-gradient(135deg,#f97316,#e85d04);box-shadow:0 9px 20px rgba(232,93,4,.38);transform:translateY(-1px)}
+.nav-bell-badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font-size:.72rem;font-weight:800;line-height:20px;text-align:center;border:2px solid #fff;box-shadow:0 4px 10px rgba(220,38,38,.4)}
+.nav-bell-badge[hidden]{display:none}
+.bell-mobile-only{display:none}
+.nav-bell-panel{position:absolute;top:calc(100% + 14px);right:-70px;width:min(360px,92vw);max-height:min(70vh,560px);overflow-y:auto;background:#fff;border:1px solid #f3c49b;border-top:3px solid #f97316;border-radius:18px;box-shadow:0 30px 64px rgba(60,30,5,.28);padding:14px;z-index:90;text-align:left}
+.nav-bell-panel[hidden]{display:none}
+.nav-bell-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.nav-bell-head strong{font-size:1.02rem;color:#141414}
+.nav-bell-allread{background:#fff1e3;border:1px solid #ffd9bd;color:#c2410c;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.82rem;cursor:pointer}
+.nav-bell-allread:hover{background:linear-gradient(135deg,#f97316,#e85d04);color:#fff}
+.nav-bell-list{display:flex;flex-direction:column;gap:4px}
+.nav-bell-item{display:flex;gap:10px;align-items:flex-start;width:100%;padding:10px;border:0;border-radius:13px;background:transparent;text-align:left;cursor:pointer;font:inherit;color:#141414;text-decoration:none}
+.nav-bell-item:hover,.nav-bell-item:focus-visible{background:linear-gradient(90deg,#fff1e3,#fffaf3)}
+.nav-bell-item.is-read{opacity:.62}
+.nav-bell-dot{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#e85d04;box-shadow:0 0 0 3px #ffe7d2}
+.nav-bell-dot.is-read{background:#d6c7b8;box-shadow:none}
+.nav-bell-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nav-bell-txt strong{font-size:.94rem;line-height:1.45}
+.nav-bell-txt small{color:#6b5744;line-height:1.5}
+.nav-bell-when{color:#c2410c!important;font-weight:700;font-size:.78rem}
+.nav-bell-empty{color:#6b5744;margin:8px 2px;line-height:1.6}
+.nav-bell-perm{width:100%;margin-top:10px;padding:11px;border:0;border-radius:13px;background:linear-gradient(135deg,#f97316,#e85d04);color:#fff;font-weight:700;cursor:pointer}
+.nav-bell-note{margin:10px 2px 0;color:#8a7460;font-size:.8rem;line-height:1.6}
+.admin-notif-form{display:grid;gap:10px;margin:10px 0 14px}
+.admin-notif-form label{display:grid;gap:5px;font-weight:700}
+.admin-notif-form input,.admin-notif-form textarea{padding:11px 13px;border:1.5px solid #f3c49b;border-radius:12px;font:inherit;background:#fffdf9;width:100%;box-sizing:border-box}
+.admin-notif-form input:focus,.admin-notif-form textarea:focus{outline:2px solid #f97316;outline-offset:1px}
+@media(max-width:1320px){.nav-bell{width:38px;height:38px}}
+@media(max-width:1024px){
+  .bell-mobile-only{display:inline-flex;margin-left:auto}
+  .main-nav .nav-bell-wrap{display:flex;justify-content:center;margin:8px 0 0}
+  .main-nav .nav-bell{width:auto;height:auto;min-height:50px;padding:11px 22px;border-radius:999px}
+  .main-nav .nav-bell::after{content:" নোটিফিকেশন";font-weight:700;font-size:.98rem}
+  .nav-bell-panel{position:fixed;top:76px;left:12px;right:12px;width:auto;max-height:calc(100dvh - 180px);z-index:95}
+}
+@media(prefers-reduced-motion:reduce){.nav-bell{transition:none}.nav-bell:hover{transform:none}}
