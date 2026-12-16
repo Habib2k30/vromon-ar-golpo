@@ -18,13 +18,25 @@
   };
   var norm = function (s) { return bnDigits(String(s || "")).toLowerCase().trim(); };
   var toBn = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[+d]; }); };
+  cards.forEach(function (el) { el._prep = window.TriSearch ? TriSearch.prepare("train ট্রেন " + (el.getAttribute("data-train") || "") + " " + (el.getAttribute("data-stations") || "").replace(/\|/g, " ") + " " + (el.getAttribute("data-route") || "")) : null; });
   var activeRoute = "";
 
+  function stationList(el) {
+    return (el.getAttribute("data-stations") || "").split("|").map(norm);
+  }
   function serves(el, station) {
     if (!station) return true;
-    var list = (el.getAttribute("data-stations") || "").split("|");
-    for (var i = 0; i < list.length; i++) if (norm(list[i]) === station) return true;
-    return false;
+    return stationList(el).indexOf(station) !== -1;
+  }
+  // কঠোর রুট ফিল্টার: দুই স্টেশনই এই ট্রেনের নিজের স্টপেজ তালিকায়
+  // থাকতে হবে এবং একই যাত্রাপথে পড়তে হবে (যাওয়া বা ফেরা — যেকোনো
+  // একদিকে ক্রম মিললেই চলবে, কারণ ট্রেন দুই দিকেই চলে)।
+  function servesRoute(el, from, to) {
+    if (!from && !to) return true;
+    if (!from || !to) return serves(el, from || to);
+    var list = stationList(el);
+    var i = list.indexOf(from), j = list.indexOf(to);
+    return i !== -1 && j !== -1 && i !== j;
   }
 
   function apply(scroll) {
@@ -34,8 +46,8 @@
     cards.forEach(function (el) {
       var hay = norm(el.getAttribute("data-train"));
       var route = el.getAttribute("data-route") || "";
-      var ok = (!q || hay.indexOf(q) !== -1) &&
-               serves(el, from) && serves(el, to) &&
+      var ok = (!q || (window.TriSearch ? TriSearch.matches(search.value, el._prep) : hay.indexOf(q) !== -1)) &&
+               servesRoute(el, from, to) &&
                (!activeRoute || route === activeRoute);
       el.style.display = ok ? "" : "none";
       if (ok) { visible++; seen[route] = true; }
@@ -45,7 +57,7 @@
     });
     var label = "";
     if (fromSel.value && toSel.value && fromSel.value !== toSel.value)
-      label = " — " + fromSel.value + " ⇄ " + toSel.value;
+      label = " — শুধু " + fromSel.value + " ⇄ " + toSel.value + " রুটের ট্রেন";
     else if (fromSel.value || toSel.value)
       label = " — " + (fromSel.value || toSel.value) + " স্টেশনের ট্রেন";
     // বাছাই করা স্টেশন কার্ডের স্টপেজ চিপে হাইলাইট করুন
@@ -123,7 +135,7 @@
       "burimari": "বুড়িমারী", "chapainawabganj": "চাঁপাইনবাবগঞ্জ", "কমলাপুর": "ঢাকা" };
     function pick(sel, value) {
       if (!value) return false;
-      var v = engToBn[norm(value)] || value;
+      var v = engToBn[norm(value)] || (window.TriSearch ? TriSearch.resolveBn(value) : "") || value;
       for (var i = 0; i < sel.options.length; i++) {
         if (sel.options[i].value === v) { sel.value = v; return true; }
       }

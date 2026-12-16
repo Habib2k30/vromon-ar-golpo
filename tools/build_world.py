@@ -309,16 +309,18 @@ def build_world_page(world_posts=None):
   <p id="worldModalPost" hidden><a class="world-post-btn" id="worldModalPostLink" href="#">📖 বিস্তারিত পোস্ট পড়ুন →</a></p>
  </div>
 </div>
+<script src="js/aliases.js?v=20261216bq"></script><script src="js/trilingual-search.js?v=20261216bq"></script>
 <script>
 (function(){{
 var q=document.getElementById('worldSearch'),grid=document.getElementById('worldGrid'),
 cards=[].slice.call(grid.children),count=document.getElementById('worldCount'),region='all',visa='all';
 function norm(s){{return (s||'').toLowerCase();}}
 function apply(){{
- var term=norm(q.value.trim()),shown=0;
+ var term=q.value.trim(),shown=0;
  cards.forEach(function(c){{
+  if(!c._prep&&window.TriSearch)c._prep=TriSearch.prepare(c.dataset.search);
   var ok=(region==='all'||c.dataset.region===region)&&(visa==='all'||c.dataset.visa===visa)
-        &&(!term||norm(c.dataset.search).indexOf(term)>-1);
+        &&(!term||(window.TriSearch?TriSearch.matches(term,c._prep):norm(c.dataset.search).indexOf(norm(term))>-1));
   c.style.display=ok?'':'none'; if(ok)shown++;
  }});
  count.textContent=shown?('🌍 '+shown+'টি দেশ দেখানো হচ্ছে'):'😔 এই নামে কোনো দেশ পাওয়া যায়নি — অন্য নামে খুঁজে দেখুন';
@@ -390,7 +392,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bo"><link rel="stylesheet" href="css/world.min.css?v=20261216as">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bs"><link rel="stylesheet" href="css/world.min.css?v=20261216as">
 </head><body>
 {header("", "world")}
 <main>{main_html}</main>

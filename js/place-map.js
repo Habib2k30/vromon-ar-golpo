@@ -110,12 +110,13 @@
   svg.appendChild(layer);
 
   // ---------- ফিল্টার + সার্চ ----------
+  pins.forEach(function (p) { p._prep = window.TriSearch ? TriSearch.prepare(p.name + " " + (p.title || "") + " " + p.district + " " + p.div + " " + p.cat + " " + (p.desc || "") + " " + p.slug.replace(/-/g, " ")) : null; });
   var activeCat = "", query = "";
   function applyFilter() {
     var shown = 0;
     pins.forEach(function (p) {
       var ok = (!activeCat || p.cat === activeCat) &&
-        (!query || norm(p.name + " " + p.district + " " + p.div + " " + p.cat).indexOf(query) !== -1);
+        (!query || (window.TriSearch ? TriSearch.matches(query, p._prep) : norm(p.name + " " + p.district + " " + p.div + " " + p.cat).indexOf(norm(query)) !== -1));
       pinEl[p.slug].style.display = ok ? "" : "none";
       if (ok) shown++;
     });
@@ -136,7 +137,7 @@
     });
   });
   if (search) search.addEventListener("input", function () {
-    query = norm(search.value);
+    query = search.value.trim();
     applyFilter();
   });
 

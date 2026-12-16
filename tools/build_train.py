@@ -6,8 +6,9 @@
 কোনো রেফারেন্স সাইটের লেখা/তথ্য কপি করা হয়নি।
 চালান: python3 tools/build_train.py
 """
-import html
+import html, json
 from build_districts import ROOT, SITE, ORG, seo_tags, breadcrumb_ld, header, footer
+from train_extra import EXTRA_ROUTES, EXTRA_TERMINI, EXTRA_STOPS
 
 # (নাম, নম্বর, যাওয়া, ফেরা, সাপ্তাহিক বন্ধ, আনুমানিক ভাড়া)
 ROUTES = [
@@ -93,16 +94,25 @@ ROUTES = [
       ]),
 ]
 
+ROUTES = ROUTES + EXTRA_ROUTES
+
 STATIONS = ["ঢাকা","বিমানবন্দর","চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ফেনী","সিলেট","শ্রীমঙ্গল",
             "রাজশাহী","খুলনা","বেনাপোল","যশোর","কুষ্টিয়া","ফরিদপুর","রংপুর","বগুড়া","টাঙ্গাইল",
             "দিনাজপুর","পঞ্চগড়","লালমনিরহাট","কুড়িগ্রাম","চিলাহাটি","ময়মনসিংহ",
-            "জামালপুর","দেওয়ানগঞ্জ","নোয়াখালী","সিরাজগঞ্জ","চাঁপাইনবাবগঞ্জ","বুড়িমারী","আখাউড়া","ঈশ্বরদী"]
+            "জামালপুর","দেওয়ানগঞ্জ","নোয়াখালী","সিরাজগঞ্জ","চাঁপাইনবাবগঞ্জ","বুড়িমারী","আখাউড়া","ঈশ্বরদী",
+            "নরসিংদী","ভৈরব বাজার","ব্রাহ্মণবাড়িয়া","লাকসাম","শায়েস্তাগঞ্জ","কুলাউড়া","জয়দেবপুর",
+            "যমুনা সেতু পূর্ব","ঈশ্বরদী বাইপাস","আব্দুলপুর","ভাঙ্গা","রাজবাড়ী","গাইবান্ধা","পার্বতীপুর",
+            "ঠাকুরগাঁও রোড","কাউনিয়া","গফরগাঁও","চৌমুহনী","চাঁদপুর","কিশোরগঞ্জ","মোহনগঞ্জ","নেত্রকোণা",
+            "সান্তাহার","নাটোর","জয়পুরহাট","সৈয়দপুর","নীলফামারী","ডোমার","পাবনা","চাটমোহর","উল্লাপাড়া",
+            "ঢালারচর","গোপালগঞ্জ","কালুখালী","পোড়াদহ","চুয়াডাঙ্গা","নোয়াপাড়া","বোনারপাড়া","ইব্রাহিমাবাদ",
+            "রামু","চকরিয়া","দোহাজারী","পটিয়া","তারাকান্দি","ভূঞাপুর","রহনপুর","আমনুরা","মাওয়া","টঙ্গী"]
 # ট্রেনভিত্তিক আসল শেষ স্টেশন (রুটের সাধারণ গন্তব্য থেকে আলাদা হলে)
 TERMINI = {"রংপুর এক্সপ্রেস":"রংপুর","রূপসী বাংলা এক্সপ্রেস":"বেনাপোল","বেনাপোল এক্সপ্রেস":"বেনাপোল",
  "কুড়িগ্রাম এক্সপ্রেস":"কুড়িগ্রাম","নীলসাগর এক্সপ্রেস":"চিলাহাটি","চিলাহাটি এক্সপ্রেস":"চিলাহাটি",
  "বুড়িমারী এক্সপ্রেস":"বুড়িমারী","তিস্তা এক্সপ্রেস":"দেওয়ানগঞ্জ","ব্রহ্মপুত্র এক্সপ্রেস":"দেওয়ানগঞ্জ",
  "বনলতা এক্সপ্রেস":"চাঁপাইনবাবগঞ্জ","সিরাজগঞ্জ এক্সপ্রেস":"সিরাজগঞ্জ","উপকূল এক্সপ্রেস":"নোয়াখালী",
  "জামালপুর এক্সপ্রেস":"ভূঞাপুর","অগ্নিবীণা এক্সপ্রেস":"তারাকান্দি","যমুনা এক্সপ্রেস":"তারাকান্দি"}
+TERMINI.update(EXTRA_TERMINI)
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -186,8 +196,51 @@ NONSTOP_NOTE = {
  "মহানগর এক্সপ্রেস": "পথে আরও অনেক স্টেশনে থামে — ওপরে প্রধান স্টপেজগুলো দেওয়া।",
 }
 
+try:
+    TRAIN_TIMES = json.loads((ROOT / "tools" / "train-times.json").read_text(encoding="utf-8"))
+except Exception:
+    TRAIN_TIMES = {}
+VERIFY_STOPS = TRAIN_TIMES.get("_verify", {})
+for _name, _spec in EXTRA_STOPS.items():
+    if _name in TRAIN_TIMES: continue
+    _rows = []
+    _parts = _spec.split(",")
+    for _i, _part in enumerate(_parts):
+        if "|" in _part:
+            _st, _tm = _part.split("|", 1)
+            if "/" in _tm:
+                _arr, _dep = _tm.split("/", 1)
+            elif _i == 0:
+                _arr, _dep = None, _tm
+            elif _i == len(_parts) - 1:
+                _arr, _dep = _tm, None
+            else:
+                _arr, _dep = _tm, _tm
+        else:
+            _st, _arr, _dep = _part, None, None
+        _rows.append([_st.strip(), _arr, _dep])
+    TRAIN_TIMES[_name] = _rows
+
+def fmt_time(t):
+    if not t: return ""
+    h, m = map(int, t.split(":"))
+    per = "ভোর" if h < 6 else "সকাল" if h < 12 else "দুপুর" if h < 15 else "বিকেল" if h < 18 else "সন্ধ্যা" if h < 20 else "রাত"
+    hh = h % 12 or 12
+    return f"{per} {to_bn(hh)}:{to_bn(f'{m:02d}')}"
+
+def mins(t):
+    if not t: return None
+    h, m = map(int, t.split(":")); return h * 60 + m
+
 def stop_chips_html(route, name):
-    stops = STOP_OVERRIDES.get(name) or STOP_LIST.get(route["slug"], [route["frm"], route["to"]])
+    data = TRAIN_TIMES.get(name)
+    if data:
+        major = set(STATIONS) | {"যমুনা সেতু পূর্ব", "ঈশ্বরদী বাইপাস", "চৌমুহনী", "জামালপুর টাউন"}
+        stops = [x[0] for x in data if x[0] in major] or [x[0] for x in data]
+        if stops[0] != data[0][0]: stops.insert(0, data[0][0])
+        if stops[-1] != data[-1][0]: stops.append(data[-1][0])
+    else:
+        stops = STOP_OVERRIDES.get(name) or STOP_LIST.get(route["slug"], [route["frm"], route["to"]])
     chips = []
     for i, s in enumerate(stops):
         cls = "stop-chip start" if i == 0 else ("stop-chip end" if i == len(stops) - 1 else "stop-chip")
@@ -220,70 +273,66 @@ def known_times(text):
     return out
 
 def route_line_html(route, name, go):
-    """ক্লিকে খোলা রুট লাইন: স্টেশনের পর স্টেশন, জানা সময়, বিরতি ও পথের সময়।
-    বিরতির মিনিট ও মাঝের স্টেশনের সময় যাচাই করা সূত্রে না পেলে বানানো হয় না।"""
-    stops = STOP_OVERRIDES.get(name) or STOP_LIST.get(route["slug"], [route["frm"], route["to"]])
-    known = known_times(go)
-    # নামের ভিন্ন রূপ মেলানো (ঢাকা কমলাপুর/সিরাজগঞ্জ বাজার ইত্যাদি)
-    alias = {"ঢাকা": ["ঢাকা", "ঢাকা কমলাপুর"], "সিরাজগঞ্জ বাজার": ["সিরাজগঞ্জ বাজার", "সিরাজগঞ্জ"]}
+    """রুট লাইন: train-times.json-এর যাচাই-মেলানো সময়; বিরতি ও পথের সময় হিসাব করা।"""
+    data = TRAIN_TIMES.get(name)
+    if not data:
+        stops = STOP_OVERRIDES.get(name) or STOP_LIST.get(route["slug"], [route["frm"], route["to"]])
+        data = [[x, None, None] for x in stops]
+    verify = set(VERIFY_STOPS.get(name, []))
     rows = []
-    for i, s in enumerate(stops):
-        label = ""
-        for key in alias.get(s, [s]):
-            if key in known:
-                label = known[key]
-                break
+    for i, (sname, arr, dep) in enumerate(data):
         if i == 0:
-            when = f"ছাড়ে {label}" if label else "ছাড়ার সময় যাচাই করুন"
+            when = f"ছাড়ে {fmt_time(dep)}" if dep else "ছাড়ার সময় যাচাই করুন"
             halt = "শুরুর স্টেশন"
-        elif i == len(stops) - 1:
-            when = f"পৌঁছায় {label}" if label else "পৌঁছানোর সময় যাচাই করুন"
+        elif i == len(data) - 1:
+            when = f"পৌঁছায় {fmt_time(arr)}" if arr else "পৌঁছানোর সময় যাচাই করুন"
             halt = "শেষ স্টেশন"
         else:
-            when = label if label else "সময় যাচাই করুন"
-            halt = "বিরতি কত মিনিট — যাচাই করুন"
-        cls = "rl-stop start" if i == 0 else ("rl-stop end" if i == len(stops) - 1 else "rl-stop")
+            when = (f"পৌঁছায় {fmt_time(arr)}" + (f" · ছাড়ে {fmt_time(dep)}" if dep else "")) if arr else "সময় যাচাই করুন"
+            if arr and dep:
+                d = mins(dep) - mins(arr)
+                if d < 0: d += 24 * 60
+                halt = f"বিরতি {to_bn(d)} মিনিট"
+            else:
+                halt = "বিরতি কত মিনিট — যাচাই করুন"
+            if sname in verify:
+                halt += " (সূত্রে মতভেদ — যাচাই করুন)"
+        cls = "rl-stop start" if i == 0 else ("rl-stop end" if i == len(data) - 1 else "rl-stop")
         rows.append(
             f'<li class="{cls}"><span class="rl-dot" aria-hidden="true"></span>'
-            f'<span class="rl-name">{esc(s)}</span>'
+            f'<span class="rl-name">{esc(sname)}</span>'
             f'<span class="rl-when">{esc(when)}</span>'
             f'<span class="rl-halt">{esc(halt)}</span></li>')
-        if i < len(stops) - 1:
-            nxt = stops[i + 1]
-            nxt_label = ""
-            for key in alias.get(nxt, [nxt]):
-                if key in known:
-                    nxt_label = known[key]
-                    break
+        if i < len(data) - 1:
+            nxt, narr, _ = data[i + 1]
             seg = ""
-            if label and nxt_label:
-                a, b = label_minutes(label), label_minutes(nxt_label)
-                if a is not None and b is not None:
-                    d = b - a
-                    if d <= 0:
-                        d += 24 * 60
-                    h, mnt = divmod(d, 60)
-                    seg = f"⏱️ {esc(s)} → {esc(nxt)}: প্রায় {to_bn(h)} ঘণ্টা" + (f" {to_bn(mnt)} মিনিট" if mnt else "")
+            if dep and narr:
+                d = mins(narr) - mins(dep)
+                if d <= 0: d += 24 * 60
+                h, mnt = divmod(d, 60)
+                seg = f"⏱️ {esc(sname)} → {esc(nxt)}: প্রায় " + (f"{to_bn(h)} ঘণ্টা " if h else "") + (f"{to_bn(mnt)} মিনিট" if mnt else "")
+                seg = seg.strip()
             if not seg:
-                seg = f"⏱️ {esc(s)} → {esc(nxt)}: কতক্ষণ লাগে — সময় যাচাই করুন"
-            rows.append(f'<li class="rl-seg" aria-hidden="false"><span>{seg}</span></li>')
+                seg = f"⏱️ {esc(sname)} → {esc(nxt)}: কতক্ষণ লাগে — সময় যাচাই করুন"
+            rows.append(f'<li class="rl-seg"><span>{seg}</span></li>')
     return ('<details class="tc-route"><summary>🚉 রুট লাইন দেখুন — কোন স্টেশনের পর কোন স্টেশন, '
             'কতক্ষণ থামে, এক স্টেশন থেকে আরেক স্টেশনে কতক্ষণ</summary>'
             '<div class="tc-route-body">'
-            '<p class="rl-dir">যাওয়া পথে (প্রধান স্টপেজ অনুযায়ী)</p>'
+            '<p class="rl-dir">যাওয়া পথে — সব স্টপেজ ও সময় (আনুমানিক)</p>'
             f'<ol class="route-line">{"".join(rows)}</ol>'
-            '<p class="tc-stops-note">মাঝের স্টেশনে পৌঁছানো/ছাড়ার সময় ও বিরতির মিনিট '
-            'অফিসিয়াল টাইম টেবিল-৫৪-এর পূর্ণ কপি হাতে না পাওয়ায় বানিয়ে দেওয়া হয়নি — '
-            'যেখানে আমাদের যাচাই করা তথ্যে সময় আছে শুধু সেখানেই সময় দেওয়া হয়েছে। '
-            'বাকিগুলো টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" '
-            'target="_blank" rel="noopener">eticket.railway.gov.bd</a> বা Rail Sheba অ্যাপে '
-            'আপনার স্টেশন দিয়ে যাচাই করে নিন।</p>'
+            '<p class="tc-stops-note">সময় টাইম টেবিল-৫৪ যুগের শিডিউল সূত্র মিলিয়ে দেওয়া, আনুমানিক — '
+            'রেলওয়ে বদলাতে পারে। টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" '
+            'target="_blank" rel="noopener">eticket.railway.gov.bd</a> বা Rail Sheba অ্যাপে যাচাই করে নিন।</p>'
             '</div></details>')
 
 ROUTE_ICON = {"dhaka-chattogram":"🏙️","dhaka-coxs-bazar":"🏖️","dhaka-sylhet":"🍃",
  "chattogram-sylhet":"⛰️","dhaka-rajshahi":"🥭","dhaka-khulna-benapole":"🌉",
  "dhaka-rangpur-panchagarh":"🌾","dhaka-lalmonirhat-kurigram":"🚜",
  "dhaka-mymensingh-jamalpur":"🌊","dhaka-noakhali-sirajganj":"🛤️"}
+ROUTE_ICON.update({"dhaka-kishoreganj":"🕌","dhaka-mohanganj":"🛶","chattogram-coxs-bazar":"🐚",
+ "chattogram-chandpur":"🐟","chattogram-jamalpur":"🌿","mail-east":"✉️","khulna-rajshahi":"🦐",
+ "khulna-chilahati":"🚂","rajshahi-north":"🥭","santahar-north":"🌾",
+ "rajshahi-dhalarchar-tungipara":"🌉","dhaka-pabna":"🏞️","mail-west":"✉️"})
 POPULAR = ["dhaka-coxs-bazar","dhaka-chattogram","dhaka-sylhet","dhaka-rajshahi","dhaka-khulna-benapole","dhaka-rangpur-panchagarh"]
 
 STATION_INFO = [
@@ -334,22 +383,31 @@ def fare_rows(fare):
 def classes_of(fare):
     return [c for c, _ in fare_rows(fare)]
 
+STATION_ALIAS = {"জামালপুর টাউন": "জামালপুর", "কুষ্টিয়া কোর্ট": "কুষ্টিয়া",
+                 "সিরাজগঞ্জ বাজার": "সিরাজগঞ্জ", "ঢাকা কমলাপুর": "ঢাকা",
+                 "চট্টগ্রাম স্টেশন": "চট্টগ্রাম", "নোয়াখালী স্টেশন": "নোয়াখালী"}
+
 def stations_of(route, name, go, back):
-    """ট্রেনটি যেসব স্টেশনে থামে/যায় — ফিল্টারের জন্য।"""
+    """ট্রেনটি আসলে যেসব স্টেশনে থামে — ক্রম অনুযায়ী, ফিল্টারের জন্য।
+    রুটের সাধারণ স্টপেজ ধরে অনুমান করা হয় না: শুধু এই ট্রেনের নিজের
+    স্টপেজ তালিকা (train-times.json / STOP_OVERRIDES) ব্যবহার হয়, যাতে
+    খোঁজা রুটের বাইরের ট্রেন ফিল্টারে না আসে।"""
     dest = TERMINI.get(name, route["to"])
-    found = {route["frm"], dest}
-    text = go + " " + back + " " + STOPPAGES.get(route["slug"], "")
-    for st in STATIONS:
-        if st in text:
-            found.add(st)
-    # রুটের মাঝের বড় স্টেশন সব ট্রেনে নাও থাকতে পারে (নন-স্টপ) — সেগুলো বাদ
-    if name in ("সুবর্ণ এক্সপ্রেস", "সোনার বাংলা এক্সপ্রেস"):
-        found -= {"নরসিংদী", "কুমিল্লা", "ফেনী", "আখাউড়া"}
-    if name in ("পর্যটক এক্সপ্রেস", "কক্সবাজার এক্সপ্রেস"):
-        found -= {"কুমিল্লা", "ফেনী", "আখাউড়া"}
-    if name == "মহানগর এক্সপ্রেস":  # কক্সবাজার পথে মাঝের বড় স্টেশনে থামে
-        found |= {"কুমিল্লা", "ফেনী", "আখাউড়া"}
-    return dest, sorted(found)
+    data = TRAIN_TIMES.get(name)
+    if data:
+        stops = [STATION_ALIAS.get(x[0], x[0]) for x in data]
+    else:
+        stops = [STATION_ALIAS.get(s, s) for s in
+                 (STOP_OVERRIDES.get(name) or STOP_LIST.get(route["slug"], [route["frm"], dest]))]
+    # রুটের সাধারণ শুরু/শেষ জোর করে বসানো হয় না — মেইল রুটে ট্রেনভেদে
+    # শুরু আলাদা হতে পারে; ভুল স্টেশন বসালে ফিল্টারে ভুল ট্রেন আসবে।
+    if not stops:
+        stops = [route["frm"], dest]
+    seen, ordered = set(), []
+    for s in stops:
+        if s not in seen:
+            seen.add(s); ordered.append(s)
+    return dest, ordered
 
 def time_labels(text):
     return re.findall(r"(?:ভোর|সকাল|দুপুর|বিকেল|সন্ধ্যা|রাত)\s*[০-৯]+:[০-৯]+", text)
@@ -379,11 +437,14 @@ def train_cards(route):
         gt, bt = time_labels(go), time_labels(back)
         dep = gt[0] if gt else ""
         arr = gt[-1] if len(gt) > 1 else ""
+        _data = TRAIN_TIMES.get(name)
+        _start = _data[0][0] if _data else route["frm"]
+        _end = _data[-1][0] if _data else dest
         timeline = (
             '<div class="tc-timeline">'
-            f'<span class="tl-end"><strong>{esc(route["frm"])}</strong><small>{esc(dep)}</small></span>'
+            f'<span class="tl-end"><strong>{esc(_start)}</strong><small>{esc(dep)}</small></span>'
             f'<span class="tl-line"><span class="tl-dot"></span><span class="tl-dur">⏱️ {esc(dur)}</span><span class="tl-dot"></span></span>'
-            f'<span class="tl-end right"><strong>{esc(dest)}</strong><small>{esc(arr)}</small></span></div>')
+            f'<span class="tl-end right"><strong>{esc(_end)}</strong><small>{esc(arr)}</small></span></div>')
         cards.append(f"""<article class="train-card" {attrs}>
 <div class="tc-head"><h3>{esc(name)}<span class="train-num">{esc(num)}</span></h3>
 {f'<span class="tc-dur">⏱️ {esc(dur)}</span>' if dur else ''}</div>
@@ -437,8 +498,8 @@ def main():
         f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
         for q, a in FAQ)
 
-    title = "ট্রেনের তথ্য — আন্তঃনগর ট্রেনের সময়সূচী, ভাড়া ও টিকিট কাটার নিয়ম"
-    desc = ("বাংলাদেশের প্রধান আন্তঃনগর ট্রেনের সময়সূচী, স্টপেজ, সাপ্তাহিক বন্ধের দিন ও আনুমানিক ভাড়া — "
+    title = "ট্রেনের তথ্য — বাংলাদেশের সব ট্রেনের সময়সূচী, ভাড়া ও টিকিট কাটার নিয়ম"
+    desc = ("বাংলাদেশের বাংলাদেশের আন্তঃনগর, মেইল ও কমিউটার ট্রেনের সময়সূচী, স্টপেজ, সাপ্তাহিক বন্ধের দিন ও আনুমানিক ভাড়া — "
             "ঢাকা-চট্টগ্রাম, ঢাকা-কক্সবাজার, ঢাকা-সিলেট, ঢাকা-রাজশাহী, ঢাকা-খুলনা, ঢাকা-পঞ্চগড়সহ সব রুট, "
             "সঙ্গে স্টেশনের তথ্য ও অনলাইনে টিকিট কাটার নিয়ম।")
     url = SITE + "/train"
@@ -447,7 +508,7 @@ def main():
          "url": url, "inLanguage": "bn", "publisher": ORG},
         breadcrumb_ld([("হোম", SITE + "/"), ("ট্রেনের তথ্য", url)]),
         {"@context": "https://schema.org", "@type": "ItemList",
-         "name": "বাংলাদেশের আন্তঃনগর ট্রেনের তালিকা",
+         "name": "বাংলাদেশের ট্রেনের তালিকা",
          "numberOfItems": total,
          "itemListElement": [
              {"@type": "ListItem", "position": i + 1,
@@ -462,9 +523,9 @@ def main():
 <div class="container">
 <p class="breadcrumb"><a href="./">হোম</a> › ট্রেনের তথ্য</p>
 <h1>🚆 ট্রেনের তথ্য</h1>
-<p class="train-hero-sub">প্রধান আন্তঃনগর ট্রেনের সময়সূচী, স্টপেজ, সাপ্তাহিক বন্ধ আর আনুমানিক ভাড়া — রুট অনুযায়ী সাজানো। ট্রেনের নাম, নম্বর বা রুট লিখে খুঁজুন।</p>
+<p class="train-hero-sub">বাংলাদেশের আন্তঃনগর, মেইল ও কমিউটার ট্রেনের সময়সূচী, স্টপেজ, সাপ্তাহিক বন্ধ আর আনুমানিক ভাড়া — রুট অনুযায়ী সাজানো। ট্রেনের নাম, নম্বর বা রুট লিখে খুঁজুন।</p>
 <div class="train-hero-stats">
-<span><strong>{to_bn(total)}টি</strong> আন্তঃনগর ট্রেন</span>
+<span><strong>{to_bn(total)}টি</strong> ট্রেন (আন্তঃনগর, মেইল ও কমিউটার)</span>
 <span><strong>{to_bn(len(ROUTES))}টি</strong> রুট</span>
 <span><strong>{to_bn(len(STATIONS))}টি</strong> স্টেশন</span>
 </div>
@@ -474,9 +535,7 @@ def main():
 </div>
 </div></section>
 <section class="section"><div class="container">
-<h2 class="train-h2">⭐ জনপ্রিয় রুট</h2>
-<div class="route-cards">{popular_cards}</div>
-
+<h2 class="train-h2">🔍 ট্রেন খুঁজুন</h2>
 <div class="train-filters" id="trainFilters">
 <div class="train-filter-row">
 <label>কোথা থেকে
@@ -490,6 +549,8 @@ def main():
 <p class="train-count" id="trainCount" aria-live="polite"></p>
 <p class="train-filter-hint">💡 স্টেশন বাছলেই নিচে শুধু ওই পথের ট্রেন দেখাবে। মাঝের স্টেশন (কুমিল্লা, শ্রীমঙ্গল, যশোর, বগুড়া…) দিয়েও খোঁজা যায়। প্রথমে ট্রেনের নামের তালিকা আসবে — ট্রেনের নামে ক্লিক করলেই রুট লাইনে কোন স্টেশনের পর কোন স্টেশন, বিরতি ও পথের সময় দেখাবে।</p>
 </div>
+<h2 class="train-h2">⭐ জনপ্রিয় রুট</h2>
+<div class="route-cards">{popular_cards}</div>
 <p class="note">⚠️ নিচের সময় ও ভাড়া বাংলাদেশ রেলওয়ের টাইম টেবিল-৫৪ (১০ মার্চ ২০২৫ থেকে কার্যকর) ও পরবর্তী অফিসিয়াল পরিবর্তন অনুযায়ী সাজানো, তবে <strong>সবই আনুমানিক</strong> — রেলওয়ে যেকোনো সময় সময়সূচী ও ভাড়া বদলাতে পারে। টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><strong>eticket.railway.gov.bd</strong></a> ওয়েবসাইট বা Rail Sheba অ্যাপে আপনার যাত্রার তারিখ দিয়ে সর্বশেষ সময়, বন্ধের দিন ও ভাড়া যাচাই করে নিন।</p>
 {chr(10).join(sections)}
 
@@ -566,12 +627,12 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bo"><link rel="stylesheet" href="css/district.min.css?v=20261216bm"><link rel="stylesheet" href="css/train.min.css?v=20261216bk">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bs"><link rel="stylesheet" href="css/district.min.css?v=20261216bm"><link rel="stylesheet" href="css/train.min.css?v=20261216bp">
 </head><body>
 {header("", "train")}
 <main>{main_html}</main>
 {footer("")}
-<script src="js/train.js?v=20261216bk" defer></script>
+<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script><script src="js/train.js?v=20261216br" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")

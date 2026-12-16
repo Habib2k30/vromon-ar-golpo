@@ -1772,3 +1772,11 @@ body{top:0!important}
   .latest-strip-card{flex:0 0 min(72vw,280px);scroll-snap-align:start}
 }
 @media (prefers-reduced-motion:reduce){.latest-strip-card,.latest-strip-thumb img{transition:none}}
+
+/* লোগো একটু বড় (হেডার+ফুটার), মেনু এক লাইনেই */
+.brand-logo{height:58px;max-width:min(280px,64vw)}
+.footer-logo img{height:58px;max-width:290px}
+@media(max-width:1320px){.brand-logo{height:54px}.main-nav>a,.main-nav .nav-drop-toggle{padding:8px 7px}}
+@media(max-width:1180px){.brand-logo{height:50px}}
+@media(max-width:1024px){.brand-logo{height:48px}}
+@media(max-width:640px){.brand-logo{height:44px;max-width:62vw}.footer-logo img{height:52px;max-width:260px}}

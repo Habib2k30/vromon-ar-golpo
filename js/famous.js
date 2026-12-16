@@ -33,13 +33,14 @@
     }).join("");
     if (list.indexOf(cur) >= 0) distSel.value = cur;
   }
+  cards.forEach(function (c) { c._prep = window.TriSearch ? TriSearch.prepare((c.dataset.search || "") + " " + (c.dataset.title || "") + " " + (c.dataset.district || "") + " " + (c.dataset.division || "")) : null; });
   function apply() {
     var q = norm(search.value), words = q ? q.split(" ") : [];
     var shown = 0;
     cards.forEach(function (c) {
       var ok = (!divSel.value || c.dataset.division === divSel.value) &&
         (!distSel.value || c.dataset.district === distSel.value) &&
-        words.every(function (w) { return (c.dataset.search || "").indexOf(w) >= 0; });
+        (window.TriSearch ? TriSearch.matches(search.value, c._prep) : words.every(function (w) { return (c.dataset.search || "").indexOf(w) >= 0; }));
       c.hidden = !ok;
       if (ok) shown++;
     });

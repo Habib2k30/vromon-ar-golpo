@@ -700,11 +700,12 @@
     loadPosts();
     var search = document.getElementById("adminPostSearch");
     if (search && !search.dataset.listener) { search.dataset.listener="1"; search.addEventListener("input", function () {
-      var q = search.value.trim().toLowerCase();
+      var q = search.value.trim();
       var all = window.ADMIN_POSTS || [];
       renderPosts(!q ? all : all.filter(function (x) {
-        return (x.title + " " + x.slug + " " + (x.category || "") + " " + (x.district || ""))
-          .toLowerCase().indexOf(q) !== -1;
+        var hay = x.title + " " + x.slug.replace(/-/g, " ") + " " + (x.category || "") + " " + (x.district || "");
+        return window.TriSearch ? TriSearch.matches(q, hay)
+          : hay.toLowerCase().indexOf(q.toLowerCase()) !== -1;
       }));
     }); }
     // নোটিফিকেশন পাঠানো + সাম্প্রতিক তালিকা (Firestore notifications)

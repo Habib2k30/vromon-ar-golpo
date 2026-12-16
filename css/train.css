@@ -333,3 +333,18 @@
 .rl-seg{position:relative;padding:2px 0 2px 34px;color:#c2410c;font-weight:600;font-size:.9rem}
 .rl-seg span{background:#fffaf3;border:1px dashed #ffc79b;border-radius:999px;padding:2px 12px;display:inline-block;line-height:1.6}
 @media(max-width:560px){.rl-stop{gap:4px 8px;padding-left:30px}.rl-seg{padding-left:30px}.route-line::before{left:15px}.rl-dot{left:1px}}
+
+/* 2026-12-16 পরিষ্কার সাজানো: hero → খুঁজুন → জনপ্রিয় রুট → ট্রেন → স্টেশন → টিকিট → FAQ */
+.train-h2{margin:34px 0 14px}
+.train-filters{margin-bottom:8px}
+.route-cards{margin-bottom:8px}
+.train-route{margin-top:46px}
+.train-cards{gap:18px}
+.rl-when{font-weight:700;color:#1a1a1a}
+.rl-halt{color:#c2410c;font-weight:600}
+@media(max-width:640px){
+ .train-h2{margin:26px 0 12px}
+ .train-route{margin-top:34px}
+ .route-line{padding-left:14px}
+ .rl-stop{grid-template-columns:1fr;gap:2px}
+}

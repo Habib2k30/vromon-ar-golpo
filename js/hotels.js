@@ -55,7 +55,7 @@
     }
     return false;
   }
-  hotels.forEach(function (h) { h._hay = haystack(h); h._hayCanon = h._hay.split(' ').filter(Boolean).map(canonLatin); });
+  hotels.forEach(function (h) { h._hay = haystack(h); h._hayCanon = h._hay.split(' ').filter(Boolean).map(canonLatin); h._prep = window.TriSearch ? TriSearch.prepare(h._hay) : null; });
   var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var byDivision = {};
@@ -114,7 +114,7 @@
         if (dist && h.district !== dist) return false;
         if (!inBudget(h, range)) return false;
         if (!term) return true;
-        return termTokens.every(function (tok) { return tokMatch(h._hay, h._hayCanon, tok); });
+        return window.TriSearch ? TriSearch.matches(search.value, h._prep) : termTokens.every(function (tok) { return tokMatch(h._hay, h._hayCanon, tok); });
       });
       if (sortBy) {
         matches.sort(function (a, b) {
@@ -153,9 +153,10 @@
       var ok = (!div || card.getAttribute("data-division") === div) &&
                (!dist || card.getAttribute("data-district") === dist) &&
                (!term || matchedDistricts[card.getAttribute("data-district")] ||
-                termTokens.every(function (tok) {
-                  return normQ(card.getAttribute("data-search")).indexOf(tok) !== -1;
-                }));
+                (window.TriSearch ? TriSearch.matches(search.value, card.getAttribute("data-search") || "") :
+                  termTokens.every(function (tok) {
+                    return normQ(card.getAttribute("data-search")).indexOf(tok) !== -1;
+                  })));
       card.style.display = ok ? "" : "none";
       if (ok) shown++;
     });

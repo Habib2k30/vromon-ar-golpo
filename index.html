@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bo">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bs">
 <link rel="icon" href="images/logo.png">
 </head>
 <body>
@@ -88,6 +88,12 @@
       
       
       
+      
+      
+      
+      
+      
+      
     </div>
   </section>
 
@@ -104,6 +110,12 @@
       <div class="division-grid" id="divisionGrid"></div>
     </div>
   </section>
+
+
+
+
+
+
 
 
 
@@ -222,6 +234,12 @@
         <div class="map-box">
           <svg id="bdMap" class="bd-map" viewBox="0 0 460 652" tabindex="0" role="group" aria-label="বাংলাদেশের মানচিত্র — হুইল বা পিঞ্চে জুম, ড্র্যাগে সরান, জেলায় ক্লিক করুন"></svg>
           <!-- PLACE CARD --><div class="place-card map-side-panel" id="placeCard" hidden></div><!-- /PLACE CARD -->
+          
+          
+          
+          
+          
+          
           
           
           
@@ -455,10 +473,16 @@
 
 
 
+
+
+
+
+
+
 <script src="js/monthly.js?v=20261216ag" defer></script>
 <script src="js/main.js?v=20261216bg" defer></script><script src="js/search.js?v=20261216bc" defer></script>
 <script>
-(function(){var done=false;function load(){if(done)return;done=true;["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an","js/map.js?v=20261216at","js/place-pins-data.js?v=20261216ao","js/place-map.js?v=20261216av"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
+(function(){var done=false;function load(){if(done)return;done=true;["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an","js/map.js?v=20261216at","js/place-pins-data.js?v=20261216ao","js/aliases.js?v=20261216bq","js/trilingual-search.js?v=20261216bq","js/place-map.js?v=20261216bq"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
 var sec=document.getElementById("map");
 var bd=document.getElementById("mapModeDistrict"),bp=document.getElementById("mapModePlaces");
 function early(places){window.__pendingMapMode=places;if(bd&&bp){bd.classList.toggle("active",!places);bp.classList.toggle("active",places);bd.setAttribute("aria-selected",String(!places));bp.setAttribute("aria-selected",String(places));}load();}
@@ -467,7 +491,7 @@ if(bp)bp.addEventListener("click",function(){early(true);});
 if("IntersectionObserver" in window&&sec){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load();}},{rootMargin:"700px"});io.observe(sec);}else{load();}})();
 </script>
 <!-- FOOD MAP LOADER --><script>
-(function(){var done=false;function load(){if(done)return;done=true;["js/food-data.js?v=20261216ap","js/map-zoom.js?v=20261216an","js/food-map.js?v=20261216ap"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
+(function(){var done=false;function load(){if(done)return;done=true;["js/aliases.js?v=20261216bq","js/trilingual-search.js?v=20261216bq","js/food-data.js?v=20261216ap","js/map-zoom.js?v=20261216an","js/food-map.js?v=20261216bq"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
 var sec=document.getElementById("food-map");
 if(sec){sec.addEventListener("focusin",load);sec.addEventListener("pointerdown",load);}
 if("IntersectionObserver" in window&&sec){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load();}},{rootMargin:"700px"});io.observe(sec);}else{load();}})();

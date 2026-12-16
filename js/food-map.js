@@ -19,6 +19,7 @@
     if (root.__foodMapReady) return;
     root.__foodMapReady = true;
     var foods = data.foods || [];
+    foods.forEach(function (f) { f._prep = window.TriSearch ? TriSearch.prepare(f.district + " " + f.food + " " + f.div + " " + f.why + " " + f.where + " " + f.slug.replace(/-/g, " ")) : null; });
     var svgBox = root.querySelector(".food-map-svgbox");
     var search = root.querySelector(".food-map-search input");
     var results = root.querySelector(".food-map-results");
@@ -176,12 +177,20 @@
     if (search && results) {
       function hideResults() { results.hidden = true; results.innerHTML = ""; }
       search.addEventListener("input", function () {
-        var term = search.value.trim().toLowerCase();
+        var term = search.value.trim();
         if (!term) { hideResults(); return; }
         var hits = foods.filter(function (f) {
-          return (f.district + " " + f.food + " " + f.div + " " + f.why)
-            .toLowerCase().indexOf(term) > -1;
-        }).slice(0, 8);
+          return window.TriSearch ? TriSearch.matches(term, f._prep)
+            : (f.district + " " + f.food + " " + f.div + " " + f.why)
+                .toLowerCase().indexOf(term.toLowerCase()) > -1;
+        });
+        if (window.TriSearch) {
+          var bnName = TriSearch.resolveBn(term);
+          hits.sort(function (a, b) {
+            return (b.district === bnName ? 1 : 0) - (a.district === bnName ? 1 : 0);
+          });
+        }
+        hits = hits.slice(0, 8);
         if (!hits.length) {
           results.innerHTML = '<p class="food-map-noresult">😔 এই নামে কিছু পাওয়া যায়নি — অন্য নামে খুঁজে দেখুন</p>';
           results.hidden = false; return;

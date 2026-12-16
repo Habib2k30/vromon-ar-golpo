@@ -143,6 +143,25 @@ BANGLISH_VARIANTS = {
     "থাকা": ["thaka", "stay"], "দর্শনীয়": ["dorshonio", "sightseeing"],
     "সমুদ্র": ["somudro", "sea"], "সৈকত": ["soikot"],
     "চা বাগান": ["cha bagan", "cha baghan"],
+    # খাবার ও দেশের বাংলিশ বানানভেদ (food/world সার্চেও)
+    "রসমালাই": ["Rosmalai", "Roshmalai"], "দই": ["Doi", "Dahi", "Yogurt"],
+    "কাচ্চি": ["Kacchi", "Kacci"], "বাকরখানি": ["Bakorkhani", "Baqarkhani"],
+    "মেজবান": ["Mejban", "Mezban"], "চুইঝাল": ["Chuijhal", "Chui Jhal"],
+    "সাতকরা": ["Satkora", "Shatkora"], "ইলিশ": ["Ilish", "Hilsa"],
+    "শুঁটকি": ["Shutki", "Sutki"], "খেজুর গুড়": ["Khejur Gur", "Date Jaggery"],
+    "গুড়": ["Gur", "Jaggery"], "চমচম": ["Chomchom", "Chamcham"],
+    "মণ্ডা": ["Monda", "Manda"], "পনির": ["Ponir", "Paneer", "Cheese"],
+    "আম": ["Aam", "Mango"], "লিচু": ["Lichu", "Litchi", "Lychee"],
+    "মিষ্টি": ["Misti", "Sweets"], "পিঠা": ["Pitha"], "চা": ["Cha", "Tea"],
+    "বিরিয়ানি": ["Biriyani", "Biryani"], "খাবার": ["Khabar", "Food"],
+    "ভারত": ["Bharat"], "থাইল্যান্ড": ["Tailand", "Thiland"],
+    "মালয়েশিয়া": ["Malesia", "Malasia"], "সিঙ্গাপুর": ["Singapur"],
+    "ইন্দোনেশিয়া": ["Indonesia", "Indonasia"], "মালদ্বীপ": ["Maldip", "Maldweep"],
+    "শ্রীলঙ্কা": ["Srilanka", "Sri Langka"], "সংযুক্ত আরব আমিরাত": ["UAE", "Dubai"],
+    "সৌদি আরব": ["Saudi", "Soudi", "Umrah", "Omrah"],
+    "তুরস্ক": ["Turki", "Turkey"], "ভিয়েতনাম": ["Vietnam", "Biyetnam"],
+    "চীন": ["China", "Chin"], "জাপান": ["Japan", "Japan"],
+    "মিশর": ["Misor", "Egypt"], "নেপাল": ["Nepal"], "ভুটান": ["Bhutan", "Butan"],
 }
 for _bn, _vars in BANGLISH_VARIANTS.items():
     PLACE_ALIASES.setdefault(_bn, [])
@@ -341,7 +360,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bo"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bm">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bs"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bm">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -684,7 +703,7 @@ def famous_page(posts):
 <span class="famous-banner-btns"><a class="btn btn-primary" href="popular">⭐ জনপ্রিয় গাইড</a>
 <a class="btn btn-outline" href="posts/category-sightseeing-place">সব দর্শনীয় স্থান →</a></span></div>
 </div></section>
-<script src="js/famous.js?v=20261216ac" defer></script>"""
+<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script><script src="js/famous.js?v=20261216bq" defer></script>"""
     desc = (f"বাংলাদেশের বিখ্যাত দর্শনীয় স্থান — {bn_num(len(famous))}টি জনপ্রিয় জায়গা "
             f"{bn_num(len(districts))} জেলা জুড়ে: কক্সবাজার, সুন্দরবন, সাজেক, শ্রীমঙ্গল, "
             "জাফলং, কুয়াকাটাসহ। বিভাগ ও জেলা অনুযায়ী খুঁজুন, বিস্তারিত গাইড পড়ুন।")
@@ -787,7 +806,7 @@ def explore_page(posts):
 <a class="btn btn-outline" href="hotels">🏨 হোটেল</a>
 <a class="btn btn-outline" href="train">🚆 ট্রেন</a></span></div>
 </div></section>
-<script src="js/explore.js?v=20261216ag" defer></script>"""
+<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script><script src="js/explore.js?v=20261216bq" defer></script>"""
     desc = (f"বাংলাদেশ ভ্রমণের সব গাইড এক পেজে — {bn_num(len(posts))}টি পোস্ট: "
             f"{bn_num(cat_counts['দর্শনীয় স্থান'])}টি দর্শনীয় স্থান, ৬৪ জেলার গাইড ও হোটেল। "
             "নাম, বিভাগ ও ক্যাটাগরি অনুযায়ী খুঁজে নতুন জায়গা আবিষ্কার করুন।")
@@ -1163,7 +1182,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/profile.js?v=20261216bl" defer></script><script src="js/post-editor.js?v=20261216bn" defer></script>"""
+<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script><script src="js/profile.js?v=20261216bq" defer></script><script src="js/post-editor.js?v=20261216bn" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(
@@ -1489,7 +1508,7 @@ def place_map_home(posts):
     text = re.sub(r'\["js/posts-index\.js[^]]*\]',
                   '["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an",'
                   '"js/map.js?v=20261216at","js/place-pins-data.js?v=20261216ao",'
-                  '"js/place-map.js?v=20261216av"]',
+                  '"js/aliases.js?v=20261216bq","js/trilingual-search.js?v=20261216bq","js/place-map.js?v=20261216bq"]',
                   text, count=1)
     idx.write_text(text, encoding="utf-8")
     print(f"place pins: {len(pins)} pins, " +
@@ -1620,8 +1639,8 @@ def main():
 <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
 </div></section>
 <script src="js/hotels-data.js?v=20261216w" defer></script>
-<script src="js/aliases.js?v=20261216bc" defer></script>
-<script src="js/hotels.js?v=20261216bc" defer></script>"""
+<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script>
+<script src="js/hotels.js?v=20261216bq" defer></script>"""
     (ROOT / "hotels.html").write_text(
         shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
               "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",
