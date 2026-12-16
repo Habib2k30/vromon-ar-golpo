@@ -434,6 +434,7 @@ def md_to_html(lines):
 FB="https://www.facebook.com/groups/985112460059912"
 YT="https://www.youtube.com/@HabibTheBangladeshiTraveler"
 TT="https://www.tiktok.com/@bangladeshitravelerhabib"
+PLAY="https://play.google.com/store/apps/developer?id=Imaginex+Creations&hl=en"
 
 SITE = "https://habib2k30.github.io/vromon-ar-golpo"
 ORG = {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "url": SITE + "/",
@@ -545,7 +546,8 @@ def footer(p=""):
 <nav class="footer-social" aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
 <a class="social-btn btn-fb" href="{FB}" target="_blank" rel="noopener"><span class="social-ico ico-fb" aria-hidden="true">f</span><span class="social-text"><strong>ফেসবুক গ্রুপ —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
 <a class="social-btn btn-yt" href="{YT}" target="_blank" rel="noopener"><span class="social-ico ico-yt" aria-hidden="true">▶</span><span class="social-text"><strong>ইউটিউব —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
-<a class="social-btn btn-tt" href="{TT}" target="_blank" rel="noopener"><span class="social-ico ico-tt" aria-hidden="true">♪</span><span class="social-text"><strong>টিকটক —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a></nav>
+<a class="social-btn btn-tt" href="{TT}" target="_blank" rel="noopener"><span class="social-ico ico-tt" aria-hidden="true">♪</span><span class="social-text"><strong>টিকটক —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a>
+<a class="social-btn btn-play" href="{PLAY}" target="_blank" rel="noopener"><span class="social-ico ico-play" aria-hidden="true">▶</span><span class="social-text"><strong>গুগল প্লে স্টোর —</strong><small>ভ্রমণ আর গল্প</small></span><span class="social-arrow" aria-hidden="true">→</span></a></nav>
 </div><div class="container footer-bottom">
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p class="footer-copy">© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
@@ -592,7 +594,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216s"><link rel="stylesheet" href="../css/district.min.css?v=20261216s">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216t"><link rel="stylesheet" href="../css/district.min.css?v=20261216t">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -691,7 +693,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216s"><link rel="stylesheet" href="../css/district.min.css?v=20261216s">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216t"><link rel="stylesheet" href="../css/district.min.css?v=20261216t">
 </head><body>
 {HEADER}
 <main>

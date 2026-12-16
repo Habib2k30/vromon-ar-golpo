@@ -636,6 +636,9 @@ body.map-popup-open{overflow:hidden}
 .footer-social a.btn-yt:hover .social-arrow{background:#d92d20;border-color:#d92d20;color:#fff;transform:translateX(3px)}
 .footer-social a.btn-tt:hover{border-color:#111;box-shadow:0 14px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.95)}
 .footer-social a.btn-tt:hover .social-arrow{background:#111;border-color:#111;color:#fff;transform:translateX(3px)}
+.footer-social .ico-play{background:linear-gradient(145deg,#00d2ff 0%,#00f076 45%,#ffce00 75%,#ff3a44 100%);font-size:.8rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:0 8px 18px rgba(0,180,120,.4)}
+.footer-social a.btn-play:hover{border-color:#00a86b;box-shadow:0 14px 30px rgba(0,168,107,.28),inset 0 1px 0 rgba(255,255,255,.95)}
+.footer-social a.btn-play:hover .social-arrow{background:#00a86b;border-color:#00a86b;color:#fff;transform:translateX(3px)}
 @media(max-width:820px){
   .footer-social a.social-btn{width:100%;padding:13px 14px}
   .footer-social .social-text strong{font-size:1.02rem}
