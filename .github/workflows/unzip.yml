@@ -13,7 +13,10 @@ jobs:
       - name: Extract and commit
         run: |
           unzip -o site-upload.zip
-          rm site-upload.zip .github/workflows/unzip.yml
+          echo "=====BUILD_YML_START====="
+          cat .github/workflows/build.yml
+          echo "=====BUILD_YML_END====="
+          rm site-upload.zip .github/workflows/unzip.yml .github/workflows/build.yml
           git config user.name "Habib2k30"
           git config user.email "habibexpress4@gmail.com"
           git add -A
