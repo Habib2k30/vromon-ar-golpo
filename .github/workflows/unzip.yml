@@ -1,0 +1,20 @@
+name: Unzip site files
+on:
+  push:
+    paths: [site-upload.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o site-upload.zip
+          rm site-upload.zip .github/workflows/unzip.yml
+          git config user.name Habib2k30
+          git config user.email habibexpress4@gmail.com
+          git add -A
+          git commit -m "ওয়েবসাইটের সব ফাইল বসানো হলো"
+          git push
