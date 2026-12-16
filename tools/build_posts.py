@@ -4,6 +4,7 @@
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url, strip_md_links
+from build_hotel_posts import load_hotels, normalize_tel, english_name, hotel_anchor
 
 CONTENT = ROOT / "content" / "posts"
 OUT = ROOT / "posts"
@@ -17,6 +18,58 @@ CATEGORY_SLUG = {
 DISTRICT_SLUG = {'ঢাকা': 'dhaka', 'গাজীপুর': 'gazipur', 'নারায়ণগঞ্জ': 'narayanganj', 'টাঙ্গাইল': 'tangail', 'কিশোরগঞ্জ': 'kishoreganj', 'মানিকগঞ্জ': 'manikganj', 'মুন্সীগঞ্জ': 'munshiganj', 'নরসিংদী': 'narsingdi', 'ফরিদপুর': 'faridpur', 'গোপালগঞ্জ': 'gopalganj', 'মাদারীপুর': 'madaripur', 'রাজবাড়ী': 'rajbari', 'শরীয়তপুর': 'shariatpur', 'চট্টগ্রাম': 'chattogram', 'কক্সবাজার': 'coxs-bazar', 'বান্দরবান': 'bandarban', 'রাঙ্গামাটি': 'rangamati', 'খাগড়াছড়ি': 'khagrachhari', 'কুমিল্লা': 'cumilla', 'চাঁদপুর': 'chandpur', 'ব্রাহ্মণবাড়িয়া': 'brahmanbaria', 'ফেনী': 'feni', 'নোয়াখালী': 'noakhali', 'লক্ষ্মীপুর': 'lakshmipur', 'খুলনা': 'khulna', 'যশোর': 'jashore', 'কুষ্টিয়া': 'kushtia', 'সাতক্ষীরা': 'satkhira', 'বাগেরহাট': 'bagerhat', 'ঝিনাইদহ': 'jhenaidah', 'মাগুরা': 'magura', 'নড়াইল': 'narail', 'চুয়াডাঙ্গা': 'chuadanga', 'মেহেরপুর': 'meherpur', 'রাজশাহী': 'rajshahi', 'বগুড়া': 'bogura', 'পাবনা': 'pabna', 'সিরাজগঞ্জ': 'sirajganj', 'নওগাঁ': 'naogaon', 'নাটোর': 'natore', 'চাঁপাইনবাবগঞ্জ': 'chapainawabganj', 'জয়পুরহাট': 'joypurhat', 'বরিশাল': 'barishal', 'পটুয়াখালী': 'patuakhali', 'ভোলা': 'bhola', 'বরগুনা': 'barguna', 'পিরোজপুর': 'pirojpur', 'ঝালকাঠি': 'jhalokathi', 'সিলেট': 'sylhet', 'মৌলভীবাজার': 'moulvibazar', 'হবিগঞ্জ': 'habiganj', 'সুনামগঞ্জ': 'sunamganj', 'রংপুর': 'rangpur', 'দিনাজপুর': 'dinajpur', 'কুড়িগ্রাম': 'kurigram', 'গাইবান্ধা': 'gaibandha', 'লালমনিরহাট': 'lalmonirhat', 'নীলফামারী': 'nilphamari', 'পঞ্চগড়': 'panchagarh', 'ঠাকুরগাঁও': 'thakurgaon', 'ময়মনসিংহ': 'mymensingh', 'জামালপুর': 'jamalpur', 'নেত্রকোণা': 'netrokona', 'শেরপুর': 'sherpur'}
 DISTRICT_DIVISION = {'ঢাকা': 'ঢাকা', 'গাজীপুর': 'ঢাকা', 'নারায়ণগঞ্জ': 'ঢাকা', 'টাঙ্গাইল': 'ঢাকা', 'কিশোরগঞ্জ': 'ঢাকা', 'মানিকগঞ্জ': 'ঢাকা', 'মুন্সীগঞ্জ': 'ঢাকা', 'নরসিংদী': 'ঢাকা', 'ফরিদপুর': 'ঢাকা', 'গোপালগঞ্জ': 'ঢাকা', 'মাদারীপুর': 'ঢাকা', 'রাজবাড়ী': 'ঢাকা', 'শরীয়তপুর': 'ঢাকা', 'চট্টগ্রাম': 'চট্টগ্রাম', 'কক্সবাজার': 'চট্টগ্রাম', 'বান্দরবান': 'চট্টগ্রাম', 'রাঙ্গামাটি': 'চট্টগ্রাম', 'খাগড়াছড়ি': 'চট্টগ্রাম', 'কুমিল্লা': 'চট্টগ্রাম', 'চাঁদপুর': 'চট্টগ্রাম', 'ব্রাহ্মণবাড়িয়া': 'চট্টগ্রাম', 'ফেনী': 'চট্টগ্রাম', 'নোয়াখালী': 'চট্টগ্রাম', 'লক্ষ্মীপুর': 'চট্টগ্রাম', 'খুলনা': 'খুলনা', 'যশোর': 'খুলনা', 'কুষ্টিয়া': 'খুলনা', 'সাতক্ষীরা': 'খুলনা', 'বাগেরহাট': 'খুলনা', 'ঝিনাইদহ': 'খুলনা', 'মাগুরা': 'খুলনা', 'নড়াইল': 'খুলনা', 'চুয়াডাঙ্গা': 'খুলনা', 'মেহেরপুর': 'খুলনা', 'রাজশাহী': 'রাজশাহী', 'বগুড়া': 'রাজশাহী', 'পাবনা': 'রাজশাহী', 'সিরাজগঞ্জ': 'রাজশাহী', 'নওগাঁ': 'রাজশাহী', 'নাটোর': 'রাজশাহী', 'চাঁপাইনবাবগঞ্জ': 'রাজশাহী', 'জয়পুরহাট': 'রাজশাহী', 'বরিশাল': 'বরিশাল', 'পটুয়াখালী': 'বরিশাল', 'ভোলা': 'বরিশাল', 'বরগুনা': 'বরিশাল', 'পিরোজপুর': 'বরিশাল', 'ঝালকাঠি': 'বরিশাল', 'সিলেট': 'সিলেট', 'মৌলভীবাজার': 'সিলেট', 'হবিগঞ্জ': 'সিলেট', 'সুনামগঞ্জ': 'সিলেট', 'রংপুর': 'রংপুর', 'দিনাজপুর': 'রংপুর', 'কুড়িগ্রাম': 'রংপুর', 'গাইবান্ধা': 'রংপুর', 'লালমনিরহাট': 'রংপুর', 'নীলফামারী': 'রংপুর', 'পঞ্চগড়': 'রংপুর', 'ঠাকুরগাঁও': 'রংপুর', 'ময়মনসিংহ': 'ময়মনসিংহ', 'জামালপুর': 'ময়মনসিংহ', 'নেত্রকোণা': 'ময়মনসিংহ', 'শেরপুর': 'ময়মনসিংহ'}
 HOTEL_CATEGORY = "হোটেল ও রিসোর্ট"
+
+def hotels_by_district():
+    groups = {}
+    try:
+        for h in load_hotels():
+            groups.setdefault(h["slug"], []).append(h)
+    except Exception:
+        pass
+    return groups
+
+HOTELS_BY_DISTRICT = hotels_by_district()
+HOTEL_TYPE_LD = {"হোটেল": "Hotel", "রিসোর্ট": "Resort", "কটেজ": "LodgingBusiness"}
+
+def hotel_itemlist_ld(post):
+    """জেলা হোটেল পোস্টে প্রতিটি হোটেলের নাম/ফোন/ঠিকানা structured data হিসেবে,
+    যাতে Google-এ "হোটেলের নাম ফোন নম্বর" খুঁজলে পেজটি মিলতে পারে।"""
+    if post["category"] != HOTEL_CATEGORY or not post["slug"].endswith("-hotels"):
+        return None
+    hotels = HOTELS_BY_DISTRICT.get(post["slug"][:-len("-hotels")])
+    if not hotels:
+        return None
+    seen, items = set(), []
+    for i, h in enumerate(hotels, 1):
+        anchor = hotel_anchor(h, i, seen)
+        item = {"@type": HOTEL_TYPE_LD.get(h.get("type", ""), "LodgingBusiness"),
+                "name": h["name"],
+                "url": f"{SITE}/posts/{post['slug']}#{anchor}"}
+        eng = english_name(h["name"])
+        if eng:
+            item["alternateName"] = eng
+        tel = normalize_tel(h.get("tel") or h.get("phone", ""))
+        if tel.startswith("+880"):
+            item["telephone"] = tel
+        address = {"@type": "PostalAddress", "addressCountry": "BD",
+                   "addressLocality": h.get("district", ""),
+                   "addressRegion": (h.get("division", "") + " বিভাগ").strip()}
+        street = h.get("address") or h.get("area", "")
+        if street:
+            address["streetAddress"] = street
+        item["address"] = address
+        if h.get("page"):
+            item["sameAs"] = h["page"]
+        if h.get("maps"):
+            item["hasMap"] = h["maps"]
+        if h.get("price"):
+            item["priceRange"] = h["price"]
+        items.append({"@type": "ListItem", "position": i, "item": item})
+    district = hotels[0].get("district", "")
+    return {"@context": "https://schema.org", "@type": "ItemList",
+            "name": f"{district} হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা",
+            "description": post.get("description", ""),
+            "numberOfItems": len(items), "itemListElement": items}
 
 def parse_post(path):
     text = path.read_text(encoding="utf-8")
@@ -184,6 +237,9 @@ def main():
                    breadcrumb_ld([("হোম", SITE + "/"), ("ভ্রমণ পোস্ট", SITE + "/posts/"),
                                   (p["category"], f"{SITE}/posts/category-{cat_slug}"),
                                   (p["title"], f"{SITE}/posts/{p['slug']}")])]
+        hotel_ld = hotel_itemlist_ld(p)
+        if hotel_ld:
+            post_ld.append(hotel_ld)
         (OUT / f"{p['slug']}.html").write_text(
             shell(p["title"], p.get("description", p["title"]), main_html, p["slug"], jsonld=post_ld),
             encoding="utf-8")
@@ -214,7 +270,9 @@ def main():
         main_html = hero(f'<a href="../">হোম</a> › <a href="./">ভ্রমণ পোস্ট</a> › {cat}', cat) + f"""
 <section class="section"><div class="container">{post_cards(items)}</div></section>"""
         (OUT / f"category-{slug}.html").write_text(
-            shell(cat, f"{cat} ক্যাটাগরির পোস্ট — ভ্রমণ আর গল্প", main_html, f"category-{slug}",
+            shell(cat, ("জেলা অনুযায়ী হোটেল ও রিসোর্টের পোস্ট — হোটেলের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়াসহ।"
+                        if cat == HOTEL_CATEGORY else f"{cat} ক্যাটাগরির পোস্ট — ভ্রমণ আর গল্প"),
+                  main_html, f"category-{slug}",
                   og_type="website",
                   jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": cat,
                            "url": f"{SITE}/posts/category-{slug}", "inLanguage": "bn", "publisher": ORG},
@@ -225,8 +283,8 @@ def main():
     # হোটেল ও রিসোর্ট পেজ — অ্যাডমিনে হোটেল ক্যাটাগরির পোস্ট করলেই এখানে কার্ড বসে
     divisions = sorted({DISTRICT_DIVISION.get(p.get("district", ""), "") for p in hotel_posts} - {""})
     div_options = "".join(f'<option value="{html.escape(d)}">{html.escape(d)} বিভাগ</option>' for d in divisions)
-    main_html = hero('<a href="./">হোম</a> › হোটেল ও রিসোর্ট', "🏨 হোটেল ও রিসোর্ট",
-                     "এলাকা অনুযায়ী হোটেল পোস্ট — কিভাবে যাবেন, কোথায় থাকবেন, আনুমানিক ভাড়া আর ফোন নম্বরসহ। কার্ডে ক্লিক করলেই সেই এলাকার পোস্ট খুলবে।") + f"""
+    main_html = hero('<a href="./">হোম</a> › হোটেল ও রিসোর্ট', "🏨 হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা",
+                     "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্ট — নাম, ঠিকানা, ফোন নম্বর (phone number) আর আনুমানিক ভাড়াসহ। হোটেলের নাম লিখে খুঁজুন, বা জেলার কার্ডে ক্লিক করে সেই এলাকার সব হোটেল দেখুন।") + f"""
 <section class="section"><div class="container">
 <div class="hotel-filters"><div class="filter-search">
 <label class="sr-only" for="hotelSearch">হোটেল, জেলা বা এলাকা খুঁজুন</label>
@@ -250,14 +308,23 @@ def main():
 <script src="js/hotels-data.js"></script>
 <script src="js/hotels.js"></script>"""
     (ROOT / "hotels.html").write_text(
-        shell("হোটেল ও রিসোর্ট — এলাকা অনুযায়ী হোটেল পোস্ট",
-              "বাংলাদেশের এলাকা অনুযায়ী হোটেল ও রিসোর্টের পোস্ট — কিভাবে যাবেন, কোথায় থাকবেন, আনুমানিক ভাড়া ও ফোন নম্বরসহ।",
+        shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
+              "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",
               main_html, prefix="", current="hotels",
               canonical="https://habib2k30.github.io/vromon-ar-golpo/hotels",
               extra_css='<link rel="stylesheet" href="css/hotels.css">', og_type="website",
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
-                       "name": "হোটেল ও রিসোর্ট — এলাকা অনুযায়ী হোটেল পোস্ট",
-                       "url": SITE + "/hotels", "inLanguage": "bn", "publisher": ORG},
+                       "name": "হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
+                       "description": "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়া।",
+                       "url": SITE + "/hotels", "inLanguage": "bn", "publisher": ORG,
+                       "mainEntity": {"@type": "ItemList",
+                                      "name": "জেলা অনুযায়ী হোটেল ও রিসোর্টের তালিকা",
+                                      "numberOfItems": len(hotel_posts),
+                                      "itemListElement": [
+                                          {"@type": "ListItem", "position": i + 1,
+                                           "name": hp["title"],
+                                           "url": f"{SITE}/posts/{hp['slug']}"}
+                                          for i, hp in enumerate(hotel_posts)]}},
                       breadcrumb_ld([("হোম", SITE + "/"), ("হোটেল ও রিসোর্ট", SITE + "/hotels")])]),
         encoding="utf-8")
 

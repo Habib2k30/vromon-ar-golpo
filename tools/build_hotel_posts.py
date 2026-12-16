@@ -9,6 +9,34 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BN = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 bn = lambda n: str(n).translate(BN)
 
+BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+def normalize_tel(tel):
+    """ফোন নম্বর আন্তর্জাতিক (+880) ফরম্যাটে — tel: লিংক ও structured data-র জন্য।"""
+    t = str(tel or "").translate(BN_DIGITS).strip()
+    digits = re.sub(r"\D", "", t)
+    if digits.startswith("880"):
+        return "+" + digits
+    if digits.startswith("0"):
+        return "+880" + digits[1:]
+    return t
+
+def english_name(name):
+    m = re.search(r"\(([^)]*[A-Za-z][^)]*)\)\s*$", name or "")
+    return m.group(1).strip() if m else ""
+
+def hotel_anchor(hotel, index, seen):
+    """প্রতিটি হোটেলের heading-এর স্থায়ী unique anchor (ইংরেজি নাম থাকলে তা দিয়ে)।"""
+    eng = english_name(hotel.get("name", ""))
+    base = re.sub(r"[^a-z0-9]+", "-", eng.lower()).strip("-") if eng else ""
+    if not base:
+        base = f"hotel-{index}"
+    anchor, n = base, 2
+    while anchor in seen:
+        anchor = f"{base}-{n}"; n += 1
+    seen.add(anchor)
+    return anchor
+
 def load_hotels():
     raw = (ROOT / "js" / "hotels-data.js").read_text(encoding="utf-8")
     return json.loads(raw[raw.index("["):raw.rindex("]") + 1])
@@ -53,18 +81,20 @@ def main():
         district, division = hotels[0]["district"], hotels[0]["division"]
         transport_text, t_anchor, sights, s_anchor = guide_sections(slug)
         guide = f"../districts/{slug}"
+        top_names = ", ".join(re.sub(r"\s*\([^)]*\)\s*$", "", h["name"]).strip().replace('"', "")
+                              for h in hotels[:3])
         lines = [
             "---",
-            f'title: "{district} হোটেল ও রিসোর্ট: থাকার জায়গা, ভাড়া ও ফোন নম্বর"',
+            f'title: "{district} হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও ভাড়া ({bn(len(hotels))}টি)"',
             'category: "হোটেল ও রিসোর্ট"',
             f'district: "{district}"',
             "date: 2026-12-16",
-            f'description: "{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের তালিকা — কিভাবে যাবেন, কোথায় থাকবেন, এলাকা, আনুমানিক ভাড়া ও ফোন নম্বরসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"',
+            f'description: "{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — {top_names}সহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"',
             "draft: false",
             "---",
             "",
         ]
-        lines += [f"{district} ({division} বিভাগ) ঘুরতে গেলে কিভাবে যাবেন, কোথায় থাকবেন আর কি কি দেখবেন — এই পোস্টে সব একসাথে দিলাম। ভ্রমণ আর গল্পের জেলা গাইডের পাশাপাশি এই তালিকা দেখে থাকার জায়গা ঠিক করে ফেলতে পারবেন।",
+        lines += [f"{district} ({division} বিভাগ) ঘুরতে গেলে কিভাবে যাবেন, কোথায় থাকবেন আর কি কি দেখবেন — এই পোস্টে সব একসাথে দিলাম। প্রতিটি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) আর আনুমানিক ভাড়া নিচে দেওয়া আছে; ভ্রমণ আর গল্পের জেলা গাইডের পাশাপাশি এই তালিকা দেখে থাকার জায়গা ঠিক করে ফেলতে পারবেন।",
             ""]
         if slug == "rangamati":
             lines += ["> **⚠️ সাজেক বন্ধ:** ২২ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত সাজেক পর্যটকদের জন্য বন্ধ। সাজেকের হোটেল/রিসোর্টের নাম-নম্বর শুধু তথ্যের জন্য দেওয়া হলো — এখন বুকিং বা অগ্রিম টাকা দেবেন না। যাত্রার আগে রাঙ্গামাটি জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।", ""]
@@ -79,10 +109,12 @@ def main():
         if transport_text:
             lines += [transport_text, ""]
         lines.append(f"বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [{district} জেলা গাইডের যাতায়াত অংশ]({guide}{'#' + t_anchor if t_anchor else ''}) পড়ুন।")
-        lines += ["", "## কোথায় থাকবেন", "",
-                  f"{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের তালিকা — এলাকা, আনুমানিক ভাড়া আর ফোন নম্বরসহ:", ""]
+        lines += ["", "## কোথায় থাকবেন: হোটেলের নাম, ঠিকানা ও ফোন নম্বর", "",
+                  f"{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের তালিকা — এলাকা, ঠিকানা, আনুমানিক ভাড়া আর ফোন নম্বরসহ। ফোন নম্বরে ট্যাপ করলেই কল করা যাবে:", ""]
+        seen_anchors = set()
         for i, h in enumerate(hotels, 1):
-            lines += [f"### {bn(i)}. {h['name']}", "", f"- **ধরন:** {h['type']}"]
+            anchor = hotel_anchor(h, i, seen_anchors)
+            lines += [f"### {bn(i)}. {h['name']} {{#{anchor}}}", "", f"- **ধরন:** {h['type']}"]
             if h.get("area"):
                 lines.append(f"- **এলাকা:** {h['area']}")
             if h.get("address"):
@@ -90,8 +122,9 @@ def main():
             if h.get("price"):
                 lines.append(f"- **আনুমানিক ভাড়া:** {h['price']} (প্রতি রাত)")
             if h.get("phone"):
-                tel = h.get("tel") or h["phone"]
-                lines.append(f'- **ফোন:** <a href="tel:{tel}">{h["phone"]}</a>')
+                tel = normalize_tel(h.get("tel") or h["phone"])
+                intl = f" ({tel})" if tel.startswith("+880") and tel not in h["phone"] else ""
+                lines.append(f'- **ফোন নম্বর:** <a href="tel:{tel}">{h["phone"]}</a>{intl}')
             links = []
             if h.get("page"):
                 label = "ফেসবুক পেজ" if "facebook.com" in h["page"] else "ওয়েবসাইট"

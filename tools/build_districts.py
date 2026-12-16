@@ -269,7 +269,13 @@ def md_to_html(lines):
             toc.append((anchor, text))
             out.append(f'<h2 id="{anchor}">{inline(text)}</h2>'); i += 1; continue
         if s.startswith("### "):
-            out.append(f"<h3>{inline(s[4:].strip())}</h3>"); i += 1; continue
+            text = s[4:].strip()
+            m_id = re.search(r"\s*\{#([A-Za-z0-9_-]+)\}\s*$", text)
+            id_attr = ""
+            if m_id:
+                id_attr = f' id="{m_id.group(1)}"'
+                text = text[:m_id.start()].strip()
+            out.append(f"<h3{id_attr}>{inline(text)}</h3>"); i += 1; continue
         if s.startswith("# "):
             i += 1; continue
         if s == "---":
@@ -372,7 +378,7 @@ def header(p="", current=""):
 <header class="site-header"><div class="container header-inner">
 <a class="brand" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
 <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-mobile-only" href="{p}popular">জনপ্রিয় গাইড</a><a class="nav-mobile-only" href="{p}contact">যোগাযোগ</a><a class="nav-search" href="{p}#heroSearch" aria-label="খুঁজুন">🔍</a></nav>
+<nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-mobile-only" href="{p}popular">জনপ্রিয় গাইড</a><a class="nav-mobile-only" href="{p}contact">যোগাযোগ</a><a class="nav-search" href="{home}#heroSearch" aria-label="খুঁজুন">🔍</a></nav>
 </div></header>'''
 
 def footer(p=""):
@@ -421,7 +427,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     hotel_btn = ""
     data_js = ROOT / "js" / "hotels-data.js"
     if data_js.exists() and f'"slug": "{slug}"' in data_js.read_text(encoding="utf-8"):
-        hotel_btn = f'<a class="btn btn-primary" href="../posts/{slug}-hotels">🏨 {name} জেলার হোটেল ও রিসোর্ট দেখুন</a>'
+        hotel_btn = f'<a class="btn btn-primary" href="../posts/{slug}-hotels">🏨 {name} জেলার হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা দেখুন</a>'
     rel = "".join(district_card(s, n, division) for s, n in related)
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -481,7 +487,7 @@ def summary_article(slug, name):
 <h2 id="sec-1">যা যা দেখবেন</h2><ul>{items}</ul>
 <h2 id="sec-2">পূর্ণাঙ্গ গাইড</h2>
 <p>{name} জেলার পূর্ণাঙ্গ গাইড — যাতায়াত, থাকা-খাওয়া আর পুরো খরচের হিসাবসহ — এই ওয়েবসাইটে শীঘ্রই যোগ হবে। ততক্ষণে {name} হোটেল ও রিসোর্টের তালিকা আর জনপ্রিয় গাইড দেখে পরিকল্পনা সাজাতে পারেন।</p>
-<p><a class="btn btn-primary" href="../posts/{slug}-hotels">{name} হোটেল ও রিসোর্ট দেখুন →</a> <a class="btn btn-outline" href="../popular">জনপ্রিয় গাইড</a></p>
+<p><a class="btn btn-primary" href="../posts/{slug}-hotels">{name} হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা দেখুন →</a> <a class="btn btn-outline" href="../popular">জনপ্রিয় গাইড</a></p>
 <p>বিঃদ্রঃ সময়ের সাথে সাথে খরচ, রুট, ভাড়া ও আনুষঙ্গিক সবকিছু পরিবর্তিত হতে পারে। যাত্রার আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>"""
 
 def main():
