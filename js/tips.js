@@ -1,7 +1,8 @@
 // টপ বারে ভ্রমণ টিপস — প্রতি ১০ মিনিটে নতুন টিপস (Asia/Dhaka সময় অনুযায়ী)
 // কোন টিপস দেখাবে তা বর্তমান ১০-মিনিটের স্লট দিয়ে ঠিক হয়, তাই সব
 // ভিজিটর একই সময়ে একই টিপস দেখেন এবং প্রতি ১০ মিনিটে বদলে যায়।
-// JS না থাকলে টপ বারে মূল ট্যাগলাইনটাই থেকে যায়।
+// টিপসটা কেউ এখনই টাইপ করছে এমনভাবে অক্ষরে অক্ষরে আসে, শেষে
+// ব্লিংকিং কার্সরসহ থেমে থাকে। JS না থাকলে মূল ট্যাগলাইনটাই থাকে।
 (function () {
   var TIPS = [
     "ট্রেনের টিকিট অগ্রিম কিনুন, ঈদ-ছুটিতে আসন দ্রুত শেষ হয়ে যায়।",
@@ -56,6 +57,21 @@
   var reduced = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var currentSlot = null;
+  var timer = null;
+  var generation = 0;
+
+  // টাইপ করা লেখা + ব্লিংকিং কার্সর; পুরো টিপস aria-label-এ থাকে
+  // যাতে স্ক্রিন রিডার অর্ধেক লেখা না পড়ে।
+  var typedEl = document.createElement("span");
+  typedEl.className = "tip-typed";
+  typedEl.setAttribute("aria-hidden", "true");
+  var cursorEl = document.createElement("span");
+  cursorEl.className = "tip-cursor";
+  cursorEl.setAttribute("aria-hidden", "true");
+  el.textContent = "";
+  el.appendChild(typedEl);
+  el.appendChild(cursorEl);
+  el.classList.remove("tip-fade-out");
 
   function slotNow() {
     return Math.floor((Date.now() + DHAKA_OFFSET_MS) / SLOT_MS);
@@ -64,28 +80,89 @@
     var i = ((slot % TIPS.length) + TIPS.length) % TIPS.length;
     return "💡 ভ্রমণ টিপস: " + TIPS[i];
   }
-  function show(slot, fade) {
+
+  // বাংলা যুক্তাক্ষর/কার ভেঙে যাতে না যায়, গ্রাফিম ধরে টাইপ হয়।
+  function graphemes(text) {
+    if (window.Intl && Intl.Segmenter) {
+      try {
+        return Array.from(
+          new Intl.Segmenter("bn", { granularity: "grapheme" }).segment(text),
+          function (part) { return part.segment; }
+        );
+      } catch (e) { /* নিচের ফলব্যাক */ }
+    }
+    var out = [];
+    Array.from(text).forEach(function (ch) {
+      var prev = out[out.length - 1] || "";
+      var joinsPrev = /[\p{M}\u200c\u200d]/u.test(ch) ||
+        /[\u09cd\u200d]$/.test(prev);
+      if (out.length && joinsPrev) out[out.length - 1] += ch;
+      else out.push(ch);
+    });
+    return out;
+  }
+
+  function typeText(text, gen) {
+    var parts = graphemes(text);
+    var i = 0;
+    typedEl.textContent = "";
+    (function step() {
+      if (gen !== generation) return;
+      if (i >= parts.length) return; // শেষ — কার্সর ব্লিংক করে থেমে থাকে
+      var ch = parts[i++];
+      typedEl.textContent += ch;
+      var delay = 38 + Math.random() * 38;
+      if (ch === " ") delay = 24;
+      else if (/[।,:;!?—-]/.test(ch)) delay = 190;
+      timer = setTimeout(step, delay);
+    })();
+  }
+
+  function show(slot, eraseFirst) {
     var text = tipFor(slot);
-    if (!fade || reduced) {
-      el.textContent = text;
+    var gen = ++generation;
+    if (timer) clearTimeout(timer);
+    el.setAttribute("aria-label", text);
+    if (reduced) {
+      typedEl.textContent = text;
+      cursorEl.style.display = "none";
       return;
     }
-    el.classList.add("tip-fade-out");
-    setTimeout(function () {
-      el.textContent = text;
-      el.classList.remove("tip-fade-out");
-    }, 450);
+    cursorEl.style.display = "";
+    if (!eraseFirst || !typedEl.textContent) {
+      typeText(text, gen);
+      return;
+    }
+    // আগের টিপস দ্রুত মুছে তারপর নতুনটা টাইপ হয়
+    var parts = graphemes(typedEl.textContent);
+    (function erase() {
+      if (gen !== generation) return;
+      if (!parts.length) {
+        typedEl.textContent = "";
+        timer = setTimeout(function () {
+          if (gen === generation) typeText(text, gen);
+        }, 260);
+        return;
+      }
+      parts.pop();
+      typedEl.textContent = parts.join("");
+      timer = setTimeout(erase, 11);
+    })();
   }
 
   currentSlot = slotNow();
   show(currentSlot, false);
 
-  // প্রতি মিনিটে দেখা হয়; ১০-মিনিটের স্লট বদলালেই ফেড হয়ে নতুন টিপস আসে
-  setInterval(function () {
+  function checkSlot() {
     var s = slotNow();
     if (s !== currentSlot) {
       currentSlot = s;
       show(s, true);
     }
-  }, 60 * 1000);
+  }
+  // প্রতি সেকেন্ডে দেখা হয়; ১০-মিনিটের স্লট বদলালেই নতুন টিপস টাইপ হয়
+  setInterval(checkSlot, 1000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) checkSlot();
+  });
 })();

@@ -485,7 +485,7 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216at"><link rel="stylesheet" href="css/district.min.css?v=20261216z"><link rel="stylesheet" href="css/train.min.css?v=20261216aq">
+<link rel="stylesheet" href="css/style.min.css?v=20261216ay"><link rel="stylesheet" href="css/district.min.css?v=20261216z"><link rel="stylesheet" href="css/train.min.css?v=20261216aq">
 </head><body>
 {header("", "train")}
 <main>{main_html}</main>

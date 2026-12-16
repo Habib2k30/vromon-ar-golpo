@@ -1,0 +1,670 @@
+// ভ্রমণ আর গল্প — প্রোফাইল পেজ: ট্যাব, ম্যাপ পাসপোর্ট, খোঁজদাতা কার্ড
+// ডেটা: localStorage (vrg-profile / vrg-visited-districts / vrg-visited-countries
+// / vrg-trip-plan); Google লগইন থাকলে Firestore-এও সিঙ্ক (js/auth.js)।
+// জেলার সীমানা: js/food-data.js (geoBoundaries ADM2, CC BY 3.0 IGO)।
+(function () {
+  "use strict";
+  var BN = "০১২৩৪৫৬৭৮৯";
+  function num(n) { return String(n).replace(/\d/g, function (d) { return BN[d]; }); }
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function lsGet(k, fb) {
+    try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? fb : v; }
+    catch (e) { return fb; }
+  }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  var profile = lsGet("vrg-profile", {});           // {displayName, district, stats}
+  var visited = lsGet("vrg-visited-districts", []); // [district slug]
+  var visitedC = lsGet("vrg-visited-countries", []);// [country slug]
+  var visitedPhotos = lsGet("vrg-visited-photos", {}); // {slug: dataURL jpeg}
+  if (!visitedPhotos || typeof visitedPhotos !== "object" || Array.isArray(visitedPhotos)) visitedPhotos = {};
+  var user = null, districts = null;                // food-data থেকে
+
+  function stats() {
+    var s = profile.stats || {};
+    var places = +s.places || 0, food = +s.food || 0,
+        reviews = +s.reviews || 0, photos = +s.photos || 0;
+    var points = (+s.points) || (places * 10 + food * 10 + reviews * 5 + photos * 2);
+    return { points: points, places: places, food: food, reviews: reviews, photos: photos };
+  }
+  function displayName() {
+    return profile.displayName || (user && user.displayName) || "ভ্রমণপ্রেমী";
+  }
+  function plan() { var p = lsGet("vrg-trip-plan", []); return Array.isArray(p) ? p : []; }
+
+  // ---------- ট্যাব ----------
+  function initTabs() {
+    var tabs = document.querySelectorAll("[data-profile-tab]");
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        tabs.forEach(function (x) {
+          x.classList.toggle("active", x === t);
+          x.setAttribute("aria-selected", x === t ? "true" : "false");
+        });
+        document.querySelectorAll("[data-profile-panel]").forEach(function (pn) {
+          pn.hidden = pn.getAttribute("data-profile-panel") !== t.getAttribute("data-profile-tab");
+        });
+      });
+    });
+  }
+
+  // ---------- জেলার ম্যাপ (SVG) ----------
+  function loadDistricts() {
+    if (districts) return Promise.resolve(districts);
+    if (window.FOOD_MAP_DATA) { districts = window.FOOD_MAP_DATA.foods; return Promise.resolve(districts); }
+    return new Promise(function (res, rej) {
+      var el = document.createElement("script");
+      el.src = "js/food-data.js?v=20261216ak";
+      el.onload = function () { districts = window.FOOD_MAP_DATA.foods; res(districts); };
+      el.onerror = rej;
+      document.body.appendChild(el);
+    });
+  }
+  function mapSvg(el, big) {
+    if (!el || !districts) return;
+    var NS = "http://www.w3.org/2000/svg";
+    el.setAttribute("viewBox", "0 0 460 652");
+    el.innerHTML = "";
+    districts.forEach(function (d) {
+      var p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d.path);
+      p.setAttribute("class", "profile-map-district" + (visited.indexOf(d.slug) !== -1 ? " visited" : "") +
+        (visitedPhotos[d.slug] ? " has-photo" : ""));
+      p.style.cursor = "pointer";
+      p.addEventListener("click", function () { showMapPhoto(d); });
+      var t = document.createElementNS(NS, "title");
+      t.textContent = d.district + (visited.indexOf(d.slug) !== -1 ? " — ঘোরা হয়েছে" : "");
+      p.appendChild(t);
+      el.appendChild(p);
+    });
+  }
+  function renderMaps() {
+    loadDistricts().then(function () {
+      mapSvg(document.getElementById("bdMapMini"));
+      mapSvg(document.getElementById("contribMap"));
+      renderVisitedPicker();
+    }).catch(function () {});
+  }
+
+  // ---------- ঘোরা জেলা বাছাই ----------
+  function renderVisitedPicker() {
+    var box = document.getElementById("visitedPicker");
+    if (!box || !districts || box.dataset.done) return;
+    box.dataset.done = "1";
+    box.innerHTML = districts.map(function (d) {
+      return '<label class="visited-chip"><input type="checkbox" value="' + esc(d.slug) + '"' +
+        (visited.indexOf(d.slug) !== -1 ? " checked" : "") + "> " + esc(d.district) + "</label>";
+    }).join("");
+    box.addEventListener("change", function (e) {
+      var slug = e.target.value;
+      if (e.target.checked && visited.indexOf(slug) === -1) visited.push(slug);
+      if (!e.target.checked) visited = visited.filter(function (s) { return s !== slug; });
+      lsSet("vrg-visited-districts", visited);
+      saveCloud();
+      renderAll();
+    });
+  }
+
+  // ---------- ঘোরা জেলার ছবি ----------
+  var MAX_PHOTO_BYTES = 180000;      // প্রতি ছবি ~১৮০KB (dataURL অক্ষর)
+  var MAX_TOTAL_PHOTO_BYTES = 700000; // মোট ~৭০০KB — Firestore ১MB ডক সীমার ভেতরে
+  function photosTotal() {
+    return Object.keys(visitedPhotos).reduce(function (a, k) { return a + String(visitedPhotos[k] || "").length; }, 0);
+  }
+  function districtName(slug) {
+    var d = (districts || []).filter(function (x) { return x.slug === slug; })[0];
+    return d ? d.district : slug;
+  }
+  function compressPhoto(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var maxSide = 800, quality = 0.82, out = "";
+        for (var attempt = 0; attempt < 6; attempt++) {
+          var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          var cv = document.createElement("canvas");
+          cv.width = Math.max(1, Math.round(img.width * scale));
+          cv.height = Math.max(1, Math.round(img.height * scale));
+          cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+          out = cv.toDataURL("image/jpeg", quality);
+          if (out.length <= MAX_PHOTO_BYTES) break;
+          quality -= 0.14; maxSide = Math.round(maxSide * 0.78);
+          if (quality < 0.3) break;
+        }
+        res(out);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error("bad-image")); };
+      img.src = url;
+    });
+  }
+  function showMapPhoto(d) {
+    var panel = document.getElementById("mapPhotoPanel");
+    if (!panel) return;
+    var photo = visitedPhotos[d.slug];
+    var isVisited = visited.indexOf(d.slug) !== -1;
+    panel.hidden = false;
+    panel.innerHTML = "<b>📍 " + esc(d.district) + "</b>" +
+      (isVisited ? " — ঘোরা হয়েছে ✅" : " — এখনো ঘোরা হয়নি") +
+      (photo ? '<img class="map-photo-img" src="' + photo + '" alt="' + esc(d.district) + ' জেলায় আমার ছবি">'
+             : '<p class="profile-empty">' + (isVisited
+                 ? "এই জেলার ছবি এখনো দেওয়া হয়নি — নিচের তালিকা থেকে ছবি যোগ করুন।"
+                 : "ঘুরে এলে উপরে জেলাটা বেছে নিয়ে নিজের ছবি রাখতে পারবেন।") + "</p>");
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function renderVisitedPhotos() {
+    var box = document.getElementById("visitedPhotos");
+    if (!box) return;
+    if (!visited.length) {
+      box.innerHTML = '<p class="profile-empty">আগে উপরে ঘোরা জেলাগুলো বেছে নিন — তারপর প্রতিটির পাশে ছবি দিতে পারবেন।</p>';
+    } else {
+      box.innerHTML = '<div class="visited-photo-grid">' + visited.map(function (slug) {
+        var photo = visitedPhotos[slug];
+        return '<div class="visited-photo-card">' +
+          (photo ? '<img class="visited-photo-img" data-photo-view="' + esc(slug) + '" src="' + photo +
+                   '" alt="' + esc(districtName(slug)) + ' জেলায় আমার ছবি" loading="lazy">'
+                 : '<div class="visited-photo-empty">📷</div>') +
+          "<b>" + esc(districtName(slug)) + "</b>" +
+          '<label class="btn btn-outline photo-btn">' + (photo ? "ছবি বদলান" : "ছবি যোগ করুন") +
+          '<input type="file" accept="image/*" hidden data-photo-input="' + esc(slug) + '"></label>' +
+          (photo ? '<button type="button" class="photo-del" data-photo-del="' + esc(slug) + '">ছবি মুছুন</button>' : "") +
+          "</div>";
+      }).join("") + "</div>" +
+      '<p class="profile-empty">ছবির জায়গা: ' + num(Math.round(photosTotal() / 1024)) + "KB / " +
+      num(Math.round(MAX_TOTAL_PHOTO_BYTES / 1024)) + "KB</p>";
+    }
+    var card = document.getElementById("cardPhotos");
+    if (card) {
+      var withPhoto = visited.filter(function (slug) { return visitedPhotos[slug]; }).slice(0, 4);
+      card.innerHTML = withPhoto.map(function (slug) {
+        return '<figure><img src="' + visitedPhotos[slug] + '" alt="' + esc(districtName(slug)) +
+          ' জেলায় আমার ছবি" loading="lazy"><figcaption>' + esc(districtName(slug)) + "</figcaption></figure>";
+      }).join("");
+    }
+    if (!box.dataset.done) {
+      box.dataset.done = "1";
+      box.addEventListener("change", function (e) {
+        var slug = e.target.getAttribute && e.target.getAttribute("data-photo-input");
+        if (!slug || !e.target.files || !e.target.files[0]) return;
+        compressPhoto(e.target.files[0]).then(function (dataUrl) {
+          var others = photosTotal() - String(visitedPhotos[slug] || "").length;
+          if (others + dataUrl.length > MAX_TOTAL_PHOTO_BYTES) {
+            window.alert("ছবির জায়গা শেষ — আগে কোনো ছবি মুছে তারপর নতুন ছবি দিন।");
+            return;
+          }
+          visitedPhotos[slug] = dataUrl;
+          try { localStorage.setItem("vrg-visited-photos", JSON.stringify(visitedPhotos)); }
+          catch (err) {
+            delete visitedPhotos[slug];
+            window.alert("ব্রাউজারে জায়গা নেই — ছবি সেভ করা যায়নি।");
+            return;
+          }
+          saveCloud(); renderAll();
+        }).catch(function () { window.alert("ছবিটা পড়া যায়নি — অন্য ছবি চেষ্টা করুন।"); });
+      });
+      box.addEventListener("click", function (e) {
+        var del = e.target.getAttribute && e.target.getAttribute("data-photo-del");
+        if (del) {
+          if (!window.confirm(districtName(del) + " জেলার ছবি মুছে ফেলবেন?")) return;
+          delete visitedPhotos[del];
+          lsSet("vrg-visited-photos", visitedPhotos);
+          saveCloud(); renderAll();
+          return;
+        }
+        var view = e.target.getAttribute && e.target.getAttribute("data-photo-view");
+        if (view && visitedPhotos[view]) {
+          var d = (districts || []).filter(function (x) { return x.slug === view; })[0];
+          if (d) showMapPhoto(d);
+        }
+      });
+    }
+  }
+  function renderCountryPicker() {
+    var box = document.getElementById("countryPicker");
+    if (!box || box.dataset.done) return;
+    box.dataset.done = "1";
+    box.querySelectorAll("input[type=checkbox]").forEach(function (cb) {
+      cb.checked = visitedC.indexOf(cb.value) !== -1;
+    });
+    box.addEventListener("change", function (e) {
+      var slug = e.target.value;
+      if (e.target.checked && visitedC.indexOf(slug) === -1) visitedC.push(slug);
+      if (!e.target.checked) visitedC = visitedC.filter(function (s) { return s !== slug; });
+      lsSet("vrg-visited-countries", visitedC);
+      saveCloud();
+      renderAll();
+    });
+  }
+  function saveCloud() {
+    if (window.VRGAuth && window.VRGAuth.user()) {
+      window.VRGAuth.saveProfile({ displayName: profile.displayName || "",
+        district: profile.district || "", visited: visited, visitedCountries: visitedC,
+        visitedPhotos: visitedPhotos });
+    }
+  }
+
+  // ---------- সেভ করা জায়গা (ট্রিপ প্ল্যান) ----------
+  function renderSaved() {
+    var box = document.getElementById("savedPlaces");
+    if (!box) return;
+    var list = plan();
+    if (!list.length) {
+      box.innerHTML = '<p class="profile-empty">এখনো কোনো জায়গা সেভ করা হয়নি। ' +
+        '<a href="./#map">ম্যাপে পিনে চাপ দিয়ে</a> “+ ট্রিপ প্ল্যানে যোগ করুন” বাটনে পছন্দের জায়গা সাজিয়ে রাখুন।</p>';
+      return;
+    }
+    box.innerHTML = '<ol class="saved-list">' + list.map(function (slug, i) {
+      var name = slug.replace(/-/g, " ");
+      return "<li><span class=\"saved-no\">" + num(i + 1) + "</span>" +
+        '<a href="posts/' + esc(slug) + '">' + esc(name) + "</a></li>";
+    }).join("") + "</ol>" +
+    '<p class="profile-empty">জায়গার পুরো নাম ও ছবি হোমপেজের ম্যাপের ট্রিপ প্ল্যানে দেখতে পাবেন।</p>';
+    // পিন ডেটা পেলে আসল নাম বসানো
+    if (window.PLACE_PINS) fillSavedNames(list);
+  }
+  function fillSavedNames(list) {
+    var by = {};
+    (window.PLACE_PINS || []).forEach(function (p) { by[p.slug] = p; });
+    document.querySelectorAll("#savedPlaces a").forEach(function (a, i) {
+      if (by[list[i]]) a.textContent = by[list[i]].name + " — " + by[list[i]].district;
+    });
+  }
+
+  // ---------- সব সংখ্যা/লেখা রিফ্রেশ ----------
+  function setText(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
+  function renderAll() {
+    var s = stats();
+    setText("statPoints", num(s.points));
+    setText("statPlaces", num(s.places));
+    setText("statFood", num(s.food));
+    setText("statReviews", num(s.reviews));
+    setText("statPhotos", num(s.photos));
+    setText("visitedCount", num(visited.length) + "/৬৪");
+    setText("visitedCount2", num(visited.length) + "/৬৪ জেলা ঘোরা");
+    setText("countryCount", num(visitedC.length) + "/১৬");
+    setText("planCount2", num(plan().length));
+    setText("profilePlanCount", num(plan().length));
+    setText("cardName", displayName());
+    setText("cardDistrict", profile.district ? profile.district + ", বাংলাদেশ" : "বাংলাদেশ");
+    setText("profileDistrictLine", profile.district ? "📍 " + profile.district + " জেলা" : "");
+    setText("cardStats", num(visited.length) + "/৬৪ জেলা ঘোরা · " +
+      num(visitedC.length) + "/১৬ দেশ ঘোরা · " + num(s.points) + " পয়েন্ট");
+    var nameEl = document.getElementById("profileName");
+    if (nameEl && (profile.displayName || user)) nameEl.textContent = displayName();
+    renderSaved(); renderVisitedPhotos();
+    if (districts) { mapSvg(document.getElementById("bdMapMini")); mapSvg(document.getElementById("contribMap")); }
+  }
+
+  // ---------- এডিট ----------
+  function initEdit() {
+    var btn = document.getElementById("profileEditBtn");
+    var form = document.getElementById("profileEditForm");
+    if (!btn || !form) return;
+    btn.addEventListener("click", function () {
+      form.hidden = !form.hidden;
+      if (!form.hidden) {
+        document.getElementById("editName").value = profile.displayName || (user && user.displayName) || "";
+        document.getElementById("editDistrict").value = profile.district || "";
+      }
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      profile.displayName = document.getElementById("editName").value.trim();
+      profile.district = document.getElementById("editDistrict").value;
+      lsSet("vrg-profile", profile);
+      saveCloud();
+      form.hidden = true;
+      renderAll();
+    });
+  }
+
+  // ---------- খোঁজদাতা কার্ড (canvas) ----------
+  function drawCard() {
+    return loadDistricts().then(function () {
+      var W = 1080, H = 1350;
+      var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      var c = cv.getContext("2d");
+      var g = c.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#141414"); g.addColorStop(.55, "#7c2d12"); g.addColorStop(1, "#e85d04");
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.fillStyle = "rgba(255,255,255,.06)";
+      for (var i = 0; i < 90; i++) { c.beginPath(); c.arc((i * 137) % W, (i * 211) % H, 3, 0, 7); c.fill(); }
+      // কার্ডের ভেতরের সাদা প্যানেল
+      c.fillStyle = "#fff";
+      roundRect(c, 54, 54, W - 108, H - 108, 42); c.fill();
+      // লোগো (বাঁয়ে) + খোঁজদাতা কার্ড (ডানে)
+      c.fillStyle = "#141414"; c.font = "800 44px 'Noto Serif Bengali',serif";
+      c.textAlign = "left"; c.fillText("ভ্রমণ আর গল্প", 104, 142);
+      c.fillStyle = "#e85d04"; c.font = "700 25px 'Hind Siliguri',sans-serif";
+      c.fillText("ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি", 106, 182);
+      c.textAlign = "right"; c.fillStyle = "#141414";
+      c.font = "800 40px 'Noto Serif Bengali',serif";
+      c.fillText("খোঁজদাতা কার্ড", W - 104, 142);
+      c.strokeStyle = "#ffd9bd"; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(104, 216); c.lineTo(W - 104, 216); c.stroke();
+      // ম্যাপ (ডানে)
+      c.save();
+      c.translate(W - 470, 250); c.scale(0.82, 0.82);
+      districts.forEach(function (d) {
+        var p = new Path2D(d.path);
+        c.fillStyle = visited.indexOf(d.slug) !== -1 ? "#e85d04" : "#ffe8d6";
+        c.fill(p);
+        c.strokeStyle = "#fff"; c.lineWidth = 1.4; c.stroke(p);
+      });
+      c.restore();
+      // ছবি/অবতার (বাঁয়ে)
+      return loadAvatar().then(function (img) {
+        var cx = 252, cy = 430, r = 128;
+        c.save();
+        c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip();
+        if (img) c.drawImage(img, cx - r, cy - r, r * 2, r * 2);
+        else {
+          c.fillStyle = "#fff4ea"; c.fillRect(cx - r, cy - r, r * 2, r * 2);
+          c.fillStyle = "#e85d04"; c.font = "800 120px 'Hind Siliguri',sans-serif";
+          c.textAlign = "center"; c.fillText(displayName().charAt(0) || "ভ", cx, cy + 44);
+        }
+        c.restore();
+        c.strokeStyle = "#e85d04"; c.lineWidth = 7;
+        c.beginPath(); c.arc(cx, cy, r, 0, 7); c.stroke();
+        // নাম ও তথ্য
+        c.textAlign = "center"; c.fillStyle = "#c24e02";
+        c.font = "700 34px 'Hind Siliguri',sans-serif";
+        c.fillText("🧭 ভ্রমণপ্রেমী", W / 2, 660);
+        c.fillStyle = "#141414"; c.font = "800 62px 'Noto Serif Bengali',serif";
+        c.fillText(displayName(), W / 2, 738);
+        c.fillStyle = "#6b5a4d"; c.font = "500 36px 'Hind Siliguri',sans-serif";
+        c.fillText(profile.district ? profile.district + ", বাংলাদেশ" : "বাংলাদেশ", W / 2, 792);
+        // পরিসংখ্যান
+        var s = stats();
+        var rows = [
+          [num(visited.length) + "/৬৪", "জেলা ঘোরা"],
+          [num(visitedC.length) + "/১৬", "দেশ ঘোরা"],
+          [num(s.points), "মোট পয়েন্ট"],
+          [num(plan().length), "প্ল্যানে জায়গা"]
+        ];
+        rows.forEach(function (row, i) {
+          var x = 170 + i * 248;
+          c.fillStyle = "#fff4ea"; roundRect(c, x - 104, 842, 208, 150, 24); c.fill();
+          c.fillStyle = "#e85d04"; c.font = "800 52px 'Hind Siliguri',sans-serif";
+          c.fillText(row[0], x, 916);
+          c.fillStyle = "#3d3d3d"; c.font = "600 30px 'Hind Siliguri',sans-serif";
+          c.fillText(row[1], x, 962);
+        });
+        return loadVisitedPhotoImgs().then(function (imgs) {
+        imgs.forEach(function (item, i) {
+          var x = W / 2 + (i - (imgs.length - 1) / 2) * 196;
+          c.save(); roundRect(c, x - 88, 1012, 176, 132, 18); c.clip();
+          c.drawImage(item.img, x - 88, 1012, 176, 132); c.restore();
+          c.fillStyle = "#141414"; c.font = "600 25px 'Hind Siliguri',sans-serif";
+          c.fillText(item.name, x, 1172);
+        });
+        c.fillStyle = "#6b5a4d"; c.font = "500 31px 'Hind Siliguri',sans-serif";
+        c.fillText("কমলা রঙের জেলাগুলো আমার ঘোরা — বাকিগুলো একদিন ঘুরবো ইনশাআল্লাহ।", W / 2, 1222);
+        c.fillStyle = "#141414"; c.font = "700 34px 'Hind Siliguri',sans-serif";
+        c.fillText("habib2k30.github.io/vromon-ar-golpo", W / 2, 1274);
+        return cv;
+        });
+      });
+    });
+  }
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  function loadVisitedPhotoImgs() {
+    var slugs = visited.filter(function (slug) { return visitedPhotos[slug]; }).slice(0, 4);
+    return Promise.all(slugs.map(function (slug) {
+      return new Promise(function (res) {
+        var img = new Image();
+        img.onload = function () { res({ img: img, name: districtName(slug) }); };
+        img.onerror = function () { res(null); };
+        img.src = visitedPhotos[slug];
+      });
+    })).then(function (list) { return list.filter(Boolean); });
+  }
+  function loadAvatar() {
+    return new Promise(function (res) {
+      if (!user || !user.photoURL) return res(null);
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function () { res(img); };
+      img.onerror = function () { res(null); };
+      img.src = user.photoURL;
+    });
+  }
+  function initCard() {
+    var dl = document.getElementById("cardDownloadBtn");
+    var sh = document.getElementById("cardShareBtn");
+    function busy(btn, fn) {
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        btn.disabled = true;
+        drawCard().then(fn).catch(function () {}).then(function () { btn.disabled = false; });
+      });
+    }
+    busy(dl, function (cv) {
+      var a = document.createElement("a");
+      a.download = "vromon-ar-golpo-card.png";
+      a.href = cv.toDataURL("image/png");
+      a.click();
+    });
+    busy(sh, function (cv) {
+      return new Promise(function (res) {
+        cv.toBlob(function (blob) {
+          var file = new File([blob], "vromon-ar-golpo-card.png", { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], title: "আমার খোঁজদাতা কার্ড — ভ্রমণ আর গল্প" })
+              .catch(function () {}).then(res);
+          } else {
+            var a = document.createElement("a");
+            a.download = "vromon-ar-golpo-card.png";
+            a.href = URL.createObjectURL(blob); a.click();
+            res();
+          }
+        }, "image/png");
+      });
+    });
+  }
+
+  // ---------- অ্যাকাউন্ট মুছে ফেলা ----------
+  function initDelete() {
+    var btn = document.getElementById("deleteAccountBtn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var status = document.getElementById("authStatus");
+      if (!window.VRGAuth || !window.VRGAuth.configured || !window.VRGAuth.user()) {
+        if (status) {
+          status.hidden = false;
+          status.textContent = "লগইন চালু না থাকায় মুছার মতো অ্যাকাউন্ট নেই। এই ব্রাউজারের প্ল্যান মুছতে চাইলে ম্যাপের ট্রিপ প্ল্যান থেকে “সব মুছে ফেলুন” ব্যবহার করুন।";
+        }
+        return;
+      }
+      if (!window.confirm("সত্যিই আপনার অ্যাকাউন্ট ও সেভ করা সব তথ্য (ট্রিপ প্ল্যান, ঘোরা জেলা) মুছে ফেলবেন? এটা ফিরিয়ে আনা যাবে না।")) return;
+      if (!window.confirm("আবার নিশ্চিত করুন — অ্যাকাউন্ট মুছে ফেলা হবে।")) return;
+      btn.disabled = true;
+      window.VRGAuth.deleteAccount().then(function () {
+        ["vrg-trip-plan", "vrg-history", "vrg-profile", "vrg-visited-districts", "vrg-visited-countries", "vrg-visited-photos"]
+          .forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+        if (status) { status.hidden = false; status.textContent = "আপনার অ্যাকাউন্ট ও তথ্য মুছে ফেলা হয়েছে।"; }
+        setTimeout(function () { location.reload(); }, 1200);
+      }).catch(function (e) {
+        btn.disabled = false;
+        if (status) {
+          status.hidden = false;
+          status.textContent = (e && e.code === "auth/requires-recent-login")
+            ? "নিরাপত্তার জন্য আবার সাইন ইন করে তারপর মুছুন।"
+            : "মুছা যায়নি — আবার চেষ্টা করুন। (" + ((e && (e.code || e.message)) || "") + ")";
+        }
+      });
+    });
+  }
+
+
+  // ---------- অ্যাডমিন প্যানেল (শুধু অ্যাডমিন ইমেইলে লগইন থাকলে) ----------
+  function initAdmin(u) {
+    var panel = document.getElementById("adminPanel");
+    if (!panel) return;
+    var admin = !!(window.VRGAuth && window.VRGAuth.isAdmin && window.VRGAuth.isAdmin(u));
+    panel.hidden = !admin;
+    if (!admin || panel.dataset.done) return;
+    panel.dataset.done = "1";
+    // ইউজার সংখ্যা + দেশ অনুযায়ী
+    window.VRGAuth.loadAllUsers().then(function (users) {
+      setText("adminUserCount", num(users.length));
+      var byCountry = {};
+      users.forEach(function (x) {
+        var c = x.country || "অজানা";
+        byCountry[c] = (byCountry[c] || 0) + 1;
+      });
+      var countries = Object.keys(byCountry).sort(function (a, b) { return byCountry[b] - byCountry[a]; });
+      setText("adminCountryCount", num(countries.length));
+      var cbox = document.getElementById("adminCountries");
+      if (cbox) cbox.innerHTML = countries.length
+        ? '<ul class="admin-country-list">' + countries.map(function (c) {
+            return "<li><span>" + esc(c) + "</span><b>" + num(byCountry[c]) + " জন</b></li>";
+          }).join("") + "</ul>"
+        : '<p class="profile-empty">এখনো কোনো ইউজার নেই।</p>';
+      var ubox = document.getElementById("adminUsers");
+      if (ubox) ubox.innerHTML = users.length
+        ? '<ul class="admin-user-list">' + users.slice(0, 30).map(function (x) {
+            return "<li><b>" + esc(x.displayName || x.name || "ভ্রমণকারী") + "</b> " +
+              "<span>" + esc(x.email || "") + "</span> " +
+              "<small>" + esc(x.country || "অজানা") + (x.district ? " · " + esc(x.district) : "") + "</small></li>";
+          }).join("") + "</ul>"
+        : '<p class="profile-empty">এখনো কোনো ইউজার নেই।</p>';
+    }).catch(function (e) {
+      setText("adminUserCount", "—"); setText("adminCountryCount", "—");
+      var cbox = document.getElementById("adminCountries");
+      if (cbox) cbox.innerHTML = '<p class="profile-empty">ইউজারের তথ্য পড়া যায়নি। Firestore Rules-এ অ্যাডমিন read অনুমতি দেওয়া আছে কিনা দেখুন (firestore.rules ফাইলটি Firebase Console-এ বসান)।</p>';
+    });
+    // পোস্ট তালিকা: খোঁজা + এডিট/মুছা
+    function renderPosts(list) {
+      var box = document.getElementById("adminPostList");
+      setText("adminPostCount", num(list.length) + "টি পোস্ট দেখাচ্ছে");
+      if (!box) return;
+      box.innerHTML = list.slice(0, 50).map(function (x) {
+        return '<div class="admin-post-row"><div class="admin-post-info">' +
+          '<a href="posts/' + esc(x.slug) + '">' + esc(x.title) + "</a>" +
+          "<small>" + esc(x.category || "") + (x.district ? " · " + esc(x.district) : "") +
+          (x.date ? " · " + esc(x.date) : "") + "</small></div>" +
+          '<span class="admin-post-btns">' +
+          '<a class="btn btn-outline admin-mini" href="admin/#/collections/posts/entries/' + esc(x.slug) + '">✏️ এডিট</a>' +
+          '<a class="btn btn-danger admin-mini" target="_blank" rel="noopener" href="https://github.com/Habib2k30/vromon-ar-golpo/delete/main/content/posts/' + esc(x.slug) + '.md">🗑️ মুছুন</a>' +
+          "</span></div>";
+      }).join("") || '<p class="profile-empty">কোনো পোস্ট পাওয়া যায়নি।</p>';
+    }
+    function loadPosts() {
+      if (window.ADMIN_POSTS) { renderPosts(window.ADMIN_POSTS); return; }
+      var el = document.createElement("script");
+      el.src = "js/admin-posts.js?v=20261216ax";
+      el.onload = function () { renderPosts(window.ADMIN_POSTS || []); };
+      el.onerror = function () { renderPosts([]); };
+      document.body.appendChild(el);
+    }
+    loadPosts();
+    var search = document.getElementById("adminPostSearch");
+    if (search) search.addEventListener("input", function () {
+      var q = search.value.trim().toLowerCase();
+      var all = window.ADMIN_POSTS || [];
+      renderPosts(!q ? all : all.filter(function (x) {
+        return (x.title + " " + x.slug + " " + (x.category || "") + " " + (x.district || ""))
+          .toLowerCase().indexOf(q) !== -1;
+      }));
+    });
+  }
+
+
+  // ---------- সম্প্রতি দেখেছেন ----------
+  function renderHistory() {
+    var box = document.getElementById("recentHistory");
+    if (!box) return;
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem("vrg-history") || "[]"); } catch (e) {}
+    if (!Array.isArray(list) || !list.length) {
+      box.innerHTML = '<p class="profile-empty">এখনো কোনো পোস্ট দেখা হয়নি। পোস্ট পড়লে এখানে সম্প্রতি দেখা পোস্টগুলো আসবে।</p>';
+      return;
+    }
+    box.innerHTML = '<ol class="saved-list">' + list.slice(0, 15).map(function (x, i) {
+      var when = x.time ? new Date(x.time).toLocaleDateString("bn-BD", { day: "numeric", month: "long" }) : "";
+      return "<li><span class=\"saved-no\">" + num(i + 1) + "</span>" +
+        '<a href="' + esc(x.url || ("posts/" + x.slug)) + '">' + esc(x.title || x.slug) + "</a>" +
+        (when ? ' <small class="history-when">' + esc(when) + "</small>" : "") + "</li>";
+    }).join("") + "</ol>";
+  }
+  function initHistory() {
+    renderHistory();
+    var btn = document.getElementById("clearHistoryBtn");
+    if (btn) btn.addEventListener("click", function () {
+      if (!window.confirm("সম্প্রতি দেখা পোস্টের ইতিহাস মুছে ফেলবেন?")) return;
+      try { localStorage.removeItem("vrg-history"); } catch (e) {}
+      if (window.VRGAuth && window.VRGAuth.clearHistory) window.VRGAuth.clearHistory();
+      renderHistory();
+    });
+  }
+
+  function init() {
+    if (!document.getElementById("profileSignedIn")) return;
+    initTabs(); initEdit(); initCard(); initDelete(); initHistory();
+    renderCountryPicker(); renderAll(); renderMaps();
+    if (window.VRGAuth) {
+      window.VRGAuth.onUser(function (u) {
+        user = u;
+        initAdmin(u);
+        if (u) {
+          window.VRGAuth.loadProfile().then(function (d) {
+            if (!d) return;
+            if (d.displayName) profile.displayName = d.displayName;
+            if (d.district) profile.district = d.district;
+            if (d.stats) profile.stats = d.stats;
+            if (d.visited && d.visited.length) {
+              d.visited.forEach(function (s) { if (visited.indexOf(s) === -1) visited.push(s); });
+              lsSet("vrg-visited-districts", visited);
+            }
+            if (d.visitedCountries && d.visitedCountries.length) {
+              d.visitedCountries.forEach(function (s) { if (visitedC.indexOf(s) === -1) visitedC.push(s); });
+              lsSet("vrg-visited-countries", visitedC);
+            }
+            if (d.visitedPhotos && typeof d.visitedPhotos === "object") {
+              Object.keys(d.visitedPhotos).forEach(function (k) {
+                if (typeof d.visitedPhotos[k] === "string" &&
+                    d.visitedPhotos[k].indexOf("data:image/") === 0 && !visitedPhotos[k]) {
+                  visitedPhotos[k] = d.visitedPhotos[k];
+                }
+              });
+              try { localStorage.setItem("vrg-visited-photos", JSON.stringify(visitedPhotos)); } catch (e) {}
+            }
+            if (d.history && d.history.length) {
+              var local = [];
+              try { local = JSON.parse(localStorage.getItem("vrg-history") || "[]"); } catch (e) {}
+              var by = {};
+              local.concat(d.history).forEach(function (x) {
+                if (x && x.slug && (!by[x.slug] || (x.time || 0) > (by[x.slug].time || 0))) by[x.slug] = x;
+              });
+              var merged = Object.keys(by).map(function (k) { return by[k]; })
+                .sort(function (a, b) { return (b.time || 0) - (a.time || 0); }).slice(0, 30);
+              try { localStorage.setItem("vrg-history", JSON.stringify(merged)); } catch (e) {}
+              renderHistory();
+            }
+            lsSet("vrg-profile", profile);
+            var box = document.getElementById("visitedPicker");
+            if (box) { box.dataset.done = ""; box.innerHTML = ""; }
+            var cbox = document.getElementById("countryPicker");
+            if (cbox) cbox.dataset.done = "";
+            renderCountryPicker(); renderAll(); renderMaps();
+          });
+        }
+        renderAll();
+      });
+    }
+    window.addEventListener("vrg-plan-synced", renderAll);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

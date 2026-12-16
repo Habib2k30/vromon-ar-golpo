@@ -270,7 +270,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216at"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216ay"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -777,6 +777,209 @@ def submit_page():
 
 
 
+def profile_page():
+    """আমার প্রোফাইল পেজ (/profile) — Google / ইমেইল লগইন (Firebase Auth)।
+    js/auth.js-এ Firebase config বসানো না থাকলে সেটআপ-নোট দেখায়,
+    ভুয়া লগইন হয় না। লগইন থাকলে ট্রিপ প্ল্যান Firestore-এ সিঙ্ক হয়।"""
+    district_options = "".join(f'<option value="{d}">{d}</option>' for d in DISTRICT_SLUG)
+    countries = [("india","🇮🇳 ভারত"),("nepal","🇳🇵 নেপাল"),("bhutan","🇧🇹 ভুটান"),
+      ("thailand","🇹🇭 থাইল্যান্ড"),("malaysia","🇲🇾 মালয়েশিয়া"),("singapore","🇸🇬 সিঙ্গাপুর"),
+      ("bali","🇮🇩 ইন্দোনেশিয়া (বালি)"),("maldives","🇲🇻 মালদ্বীপ"),("sri-lanka","🇱🇰 শ্রীলঙ্কা"),
+      ("dubai","🇦🇪 দুবাই (আমিরাত)"),("saudi-arabia","🇸🇦 সৌদি আরব"),("turkey","🇹🇷 তুরস্ক"),
+      ("vietnam","🇻🇳 ভিয়েতনাম"),("china","🇨🇳 চীন"),("japan","🇯🇵 জাপান"),("egypt","🇪🇬 মিশর")]
+    country_chips = "".join(
+        f'<label class="visited-chip"><input type="checkbox" value="{slug}"> {name}</label>'
+        for slug, name in countries)
+    # অ্যাডমিন ড্যাশবোর্ডের সংখ্যা ও পোস্ট তালিকা (শুধু অ্যাডমিন লগইনে দেখায়)
+    bn = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+    admin_posts = []
+    for md in sorted(CONTENT.glob("*.md")):
+        head = md.read_text(encoding="utf-8", errors="ignore")[:2000]
+        def fm(key):
+            m = re.search(rf"^{key}:\s*(.+)$", head, re.M)
+            return m.group(1).strip().strip('"').strip("'") if m else ""
+        admin_posts.append({"slug": md.stem, "title": fm("title") or md.stem,
+                            "category": fm("category"), "district": fm("district"),
+                            "date": fm("date")[:10]})
+    admin_posts.sort(key=lambda x: x["date"], reverse=True)
+    (ROOT / "js" / "admin-posts.js").write_text(
+        "// অ্যাডমিন প্যানেলের পোস্ট তালিকা — tools/build_posts.py দিয়ে তৈরি\n"
+        "window.ADMIN_POSTS = " + json.dumps(admin_posts, ensure_ascii=False) + ";\n",
+        encoding="utf-8")
+    post_count_bn = str(len(admin_posts)).translate(bn)
+    hotel_js = ROOT / "js" / "hotels-data.js"
+    hotel_count = hotel_js.read_text(encoding="utf-8").count('"name":') if hotel_js.exists() else 0
+    hotel_count_bn = str(hotel_count).translate(bn)
+    main_html = f"""
+<section class="profile-hero"><div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › আমার প্রোফাইল</p>
+<h1>আমার প্রোফাইল</h1>
+<p class="profile-hero-sub">Google অথবা ইমেইল দিয়ে সাইন ইন করলে আপনার ট্রিপ প্ল্যান সব ফোন ও কম্পিউটারে একই থাকবে।</p>
+</div></section>
+<section class="section"><div class="container profile-wrap">
+<div class="profile-card">
+<div id="profileSignedOut">
+<h2>আপনার অ্যাকাউন্ট</h2>
+<p>সাইন ইন করলে আপনার সবকিছু এক জায়গায় থাকবে, যেকোনো ফোন বা কম্পিউটারে:</p>
+<ul class="profile-benefits">
+<li>🧳 <b>আপনার ট্রিপ প্ল্যান</b> — ম্যাপ থেকে সাজানো জায়গার তালিকা সব ডিভাইসে একই দেখাবে</li>
+<li>📍 <b>সেভ করা জায়গা</b> — পছন্দের দর্শনীয় স্থান হারিয়ে যাবে না, ব্রাউজার বদলালেও থাকবে</li>
+<li>📩 <b>পাঠানো তথ্য</b> — আমাদেরকে পাঠানো আপনার এলাকার তথ্য ও ছবির সঙ্গে আপনার নাম জুড়ে থাকবে</li>
+</ul>
+<div class="auth-tabs" role="tablist" aria-label="লগইনের উপায়">
+<button type="button" role="tab" aria-selected="true" class="active" data-auth-tab="google">Google</button>
+<button type="button" role="tab" aria-selected="false" data-auth-tab="email">✉️ ইমেইল</button>
+</div>
+<div data-auth-panel="google">
+<button type="button" class="btn-google" id="googleSignInBtn"><span class="g-ico" aria-hidden="true">G</span> Google দিয়ে সাইন ইন করুন</button>
+</div>
+<div data-auth-panel="email" hidden>
+<h3 class="auth-form-title" id="emailFormTitle">ইমেইলে লগইন</h3>
+<form id="emailAuthForm" class="auth-form" novalidate>
+<label id="emailNameRow" hidden>আপনার নাম<input id="emailName" type="text" autocomplete="name" placeholder="যেমন: আহসান হাবিব"></label>
+<label>ইমেইল ঠিকানা<input id="emailAddress" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>পাসওয়ার্ড<input id="emailPassword" type="password" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষর"></label>
+<button type="submit" class="btn btn-primary auth-submit" id="emailSubmitBtn">লগইন করুন</button>
+</form>
+<p class="auth-toggle-line"><button type="button" class="link-btn" id="emailModeToggle">অ্যাকাউন্ট নেই? নতুন অ্যাকাউন্ট খুলুন</button></p>
+<p class="auth-toggle-line"><button type="button" class="link-btn" id="forgotToggle">পাসওয়ার্ড ভুলে গেছেন?</button></p>
+<div id="forgotBox" class="forgot-box" hidden>
+<p>আপনার ইমেইল লিখুন — পাসওয়ার্ড বদলানোর লিংক ওই ইমেইলেই পাঠানো হবে। মেইলটি <strong>“ভ্রমণ আর গল্প”</strong> নাম থেকে আসবে।</p>
+<label>আপনার ইমেইল<input id="resetEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<div class="profile-actions">
+<button type="button" class="btn btn-primary" id="resetBtn">পাসওয়ার্ড বদলানোর লিংক পাঠান</button>
+</div>
+</div>
+</div>
+<p class="profile-setup-note" id="authSetupNote" hidden>⚙️ <strong>লগইন এখনো চালু হয়নি।</strong> ওয়েবসাইটের মালিককে Firebase সেটআপ শেষ করে <code>js/auth.js</code>-এ config বসাতে হবে। ততদিন আপনার ট্রিপ প্ল্যান এই ব্রাউজারেই সেভ থাকবে — অন্য ফোন/কম্পিউটারে দেখা যাবে না।</p>
+<p class="profile-privacy">Google লগইনে আমরা শুধু আপনার নাম, ইমেইল আর ছবি নিই। ইমেইলে অ্যাকাউন্ট খুললে নাম আর ইমেইল সেভ থাকে। পাসওয়ার্ড আমরা কখনোই দেখি না — সেটা Firebase-এর কাছেই সুরক্ষিত থাকে। বিস্তারিত <a href="privacy-policy">গোপনীয়তা নীতি</a> পেজে।</p>
+</div>
+<div id="profileSignedIn" hidden>
+<div class="profile-user">
+<img id="profilePhoto" alt="আপনার ছবি" width="76" height="76" hidden>
+<div class="profile-user-info"><h3 id="profileName">ভ্রমণপ্রেমী</h3>
+<p id="profileDistrictLine"></p><p id="profileEmail"></p></div>
+<button type="button" class="btn btn-outline profile-edit-btn" id="profileEditBtn">✏️ এডিট করুন</button>
+</div>
+<form id="profileEditForm" class="profile-edit-form" hidden>
+<label>আপনার নাম<input id="editName" type="text" autocomplete="name"></label>
+<label>আপনার জেলা<select id="editDistrict"><option value="">জেলা বাছুন…</option>{district_options}</select></label>
+<button type="submit" class="btn btn-primary">সেভ করুন</button>
+</form>
+<div class="profile-tabs" role="tablist" aria-label="প্রোফাইল ট্যাব">
+<button type="button" role="tab" aria-selected="true" class="active" data-profile-tab="travel">🧳 আমার ভ্রমণ</button>
+<button type="button" role="tab" aria-selected="false" data-profile-tab="contrib">⭐ অবদান প্রোফাইল</button>
+</div>
+<div data-profile-panel="travel">
+<h3 class="profile-sec-title">🕘 সম্প্রতি দেখেছেন</h3>
+<div id="recentHistory"></div>
+<div class="profile-actions"><button type="button" class="btn btn-outline" id="clearHistoryBtn">ইতিহাস মুছে ফেলুন</button></div>
+<p class="profile-privacy">আপনি কোন পোস্ট দেখেছেন, তা শুধু আপনার নিজের সুবিধার জন্য এই ব্রাউজারে সেভ থাকে; লগইন থাকলে আপনার অ্যাকাউন্টেও সিঙ্ক হয় যাতে অন্য ফোনে দেখতে পারেন। এই ইতিহাস কারো কাছে বিক্রি বা বিজ্ঞাপনে ব্যবহার হয় না — যেকোনো সময় উপরের বাটনে মুছে ফেলতে পারবেন।</p>
+<h3 class="profile-sec-title">📍 যেতে চাই — সেভ করা জায়গা</h3>
+<div id="savedPlaces"></div>
+<h3 class="profile-sec-title">🗺️ আমার ম্যাপ পাসপোর্ট ও প্ল্যান</h3>
+<div class="passport-grid">
+<div class="passport-card"><svg id="bdMapMini" class="profile-map" role="img" aria-label="বাংলাদেশের ম্যাপ — ঘোরা জেলা কমলা"></svg>
+<strong>বাংলাদেশ ম্যাপ</strong><span>জেলা ঘোরা <b id="visitedCount">০/৬৪</b></span></div>
+<div class="passport-card"><div class="passport-ico">🌍</div>
+<strong>বিশ্ব ম্যাপ</strong><span>দেশ ঘোরা <b id="countryCount">০/১৬</b></span>
+<a href="world">বিশ্বভ্রমণ দেখুন →</a></div>
+<div class="passport-card"><div class="passport-ico">🛂</div>
+<strong>ভ্রমণ পাসপোর্ট</strong><span id="visitedCount2">০/৬৪ জেলা ঘোরা</span>
+<span class="passport-stamp">ভ্রমণপ্রেমী</span></div>
+<div class="passport-card"><div class="passport-ico">🧳</div>
+<strong>ট্রিপ প্ল্যান</strong><span>প্ল্যানে <b id="planCount2">০</b>টি জায়গা</span>
+<a href="./#map">ম্যাপে প্ল্যান সাজান →</a></div>
+</div>
+<details class="visited-details"><summary>✅ কোন কোন জেলা ঘুরেছেন, বেছে নিন</summary>
+<div id="visitedPicker" class="visited-picker"></div></details>
+<h3 class="profile-sec-title">📸 ঘোরা জেলার ছবি</h3>
+<p class="profile-empty">ঘোরা জেলার পাশে আপনার নিজের ছবি রাখতে পারবেন। ছবি ছোট করে (সর্বোচ্চ ৮০০px) আপনার ব্রাউজারে সেভ থাকে; লগইন থাকলে অ্যাকাউন্টেও সিঙ্ক হয়, যাতে অন্য ফোনেও দেখতে পান। জায়গা বাঁচাতে মোট ছবির আকার সীমিত রাখা হয়েছে।</p>
+<div id="visitedPhotos"></div>
+<div id="mapPhotoPanel" class="map-photo-panel" hidden></div>
+<details class="visited-details"><summary>🌍 কোন কোন দেশ ঘুরেছেন, বেছে নিন</summary>
+<div id="countryPicker" class="visited-picker">{country_chips}</div></details>
+<h3 class="profile-sec-title">🏆 খেলার সেরা স্কোর</h3>
+<p class="profile-empty">শীঘ্রই আসছে — ভ্রমণ কুইজ/খেলা চালু হলে আপনার সেরা স্কোর এখানে দেখাবে।</p>
+</div>
+<div data-profile-panel="contrib" hidden>
+<div class="stats-row">
+<div class="stat-box"><strong id="statPoints">০</strong><span>মোট পয়েন্ট</span></div>
+<div class="stat-box"><strong id="statPlaces">০</strong><span>জায়গা</span></div>
+<div class="stat-box"><strong id="statFood">০</strong><span>পণ্য ও খাবার</span></div>
+<div class="stat-box"><strong id="statReviews">০</strong><span>রিভিউ</span></div>
+<div class="stat-box"><strong id="statPhotos">০</strong><span>ছবি</span></div>
+</div>
+<p class="profile-empty">অবদানের সংখ্যা আপনার পাঠানো তথ্য প্রকাশ হলে বাড়বে। <a href="submit">📩 আপনার এলাকার তথ্য পাঠান →</a></p>
+<h3 class="profile-sec-title">🧭 আপনার খোঁজদাতা কার্ড</h3>
+<div class="contrib-card">
+<div class="contrib-card-head"><span class="contrib-logo">ভ্রমণ আর গল্প</span><span class="contrib-card-title">খোঁজদাতা কার্ড</span></div>
+<div class="contrib-card-body">
+<div class="contrib-photo"><span aria-hidden="true">🧭</span></div>
+<svg id="contribMap" class="profile-map contrib-map" role="img" aria-label="বাংলাদেশের ম্যাপ — ঘোরা জেলা কমলা"></svg>
+</div>
+<p class="contrib-role">ভ্রমণপ্রেমী</p>
+<p class="contrib-name" id="cardName">ভ্রমণপ্রেমী</p>
+<p class="contrib-place" id="cardDistrict">বাংলাদেশ</p>
+<p class="contrib-stats" id="cardStats">০/৬৪ জেলা ঘোরা</p>
+<div class="card-photos" id="cardPhotos"></div>
+<p class="contrib-note">কমলা রঙের জেলাগুলো আমার ঘোরা — বাকিগুলো একদিন ঘুরবো ইনশাআল্লাহ।</p>
+<p class="contrib-url">habib2k30.github.io/vromon-ar-golpo</p>
+</div>
+<div class="profile-actions">
+<button type="button" class="btn btn-primary" id="cardDownloadBtn">⬇️ কার্ড ডাউনলোড করুন</button>
+<button type="button" class="btn btn-outline" id="cardShareBtn">↗ শেয়ার করুন</button>
+</div>
+</div>
+<section class="admin-panel" id="adminPanel" hidden aria-label="অ্যাডমিন প্যানেল">
+<h3 class="profile-sec-title">🛠️ অ্যাডমিন প্যানেল</h3>
+<p class="admin-note">আপনি অ্যাডমিন হিসেবে লগইন করেছেন। এখান থেকে পোস্ট করা, এডিট ও মুছা এবং ইউজারের তথ্য দেখা যাবে।</p>
+<div class="stats-row admin-stats">
+<div class="stat-box"><strong>{post_count_bn}</strong><span>মোট পোস্ট</span></div>
+<div class="stat-box"><strong>{hotel_count_bn}</strong><span>হোটেল ও রিসোর্ট</span></div>
+<div class="stat-box"><strong id="adminUserCount">…</strong><span>মোট ইউজার</span></div>
+<div class="stat-box"><strong id="adminCountryCount">…</strong><span>দেশ (আনুমানিক)</span></div>
+</div>
+<div class="profile-actions admin-actions">
+<a class="btn btn-primary" href="admin/">✍️ নতুন পোস্ট করুন</a>
+<a class="btn btn-outline" href="admin/">📚 সব পোস্ট (অ্যাডমিন)</a>
+<a class="btn btn-outline" href="submit">📩 পাঠানো তথ্য দেখুন</a>
+</div>
+<p class="admin-note">পাঠানো তথ্য (আমাদেরকে পাঠান ফর্ম) ফেসবুক গ্রুপ/ইমেইলে আসে — ওয়েবসাইটে সরাসরি সেভ হয় না। যাচাই করে অ্যাডমিন থেকে পোস্ট করুন।</p>
+<h4 class="admin-sub">🌍 দেশ অনুযায়ী ইউজার <small>(টাইমজোন থেকে আনুমানিক)</small></h4>
+<div id="adminCountries"><p class="profile-empty">ইউজারের তথ্য লোড হচ্ছে…</p></div>
+<h4 class="admin-sub">👥 সাম্প্রতিক ইউজার</h4>
+<div id="adminUsers"></div>
+<h4 class="admin-sub">📝 পোস্ট খুঁজুন, এডিট বা মুছুন</h4>
+<label class="admin-search">পোস্টের নাম লিখুন<input id="adminPostSearch" type="search" placeholder="যেমন: কক্সবাজার, হোটেল, লালবাগ…"></label>
+<p class="admin-note" id="adminPostCount"></p>
+<div id="adminPostList"></div>
+<p class="admin-note">⚙️ ইউজারের তালিকা দেখতে Firestore-এর Rules-এ অ্যাডমিনকে read অনুমতি দিতে হবে — তৈরি rules ফাইল: <code>firestore.rules</code> (Firebase Console → Firestore → Rules-এ বসান)। সাধারণ ইউজার শুধু নিজের তথ্যই দেখতে/বদলাতে পারবে।</p>
+</section>
+<p class="profile-plan-line">🧳 আপনার ট্রিপ প্ল্যানে এখন <strong id="profilePlanCount">০</strong>টি জায়গা আছে — আপনার অ্যাকাউন্টে সেভ হচ্ছে, অন্য ফোন/কম্পিউটারে লগইন করলেই একই প্ল্যান পাবেন।</p>
+<div class="profile-actions profile-danger">
+<button type="button" class="btn btn-outline" id="googleSignOutBtn">সাইন আউট করুন</button>
+<button type="button" class="btn btn-danger" id="deleteAccountBtn">অ্যাকাউন্ট মুছে ফেলুন</button>
+</div>
+</div>
+<p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
+</div>
+</div></section>
+<script src="js/profile.js?v=20261216ay" defer></script>"""
+    desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
+            "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
+    (ROOT / "profile.html").write_text(
+        shell("আমার প্রোফাইল — সাইন ইন করুন", desc, main_html,
+              prefix="", current="profile", canonical=SITE + "/profile", og_type="website",
+              jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
+                       "name": "আমার প্রোফাইল — সাইন ইন করুন",
+                       "description": desc, "url": SITE + "/profile",
+                       "inLanguage": "bn", "publisher": ORG},
+                      breadcrumb_ld([("হোম", SITE + "/"),
+                                     ("আমার প্রোফাইল", SITE + "/profile")])]),
+        encoding="utf-8")
+
+
 # ---------- এই মাসে কোথায় ঘুরবেন (হোমপেজ) ----------
 # মাস অনুযায়ী ঋতুভিত্তিক সাজেশন — আমাদের নিজের পোস্ট থেকে বাছাই।
 # বন্ধ জায়গা (সাজেক) সাজেশনে নেই; সুন্দরবন জুন–আগস্ট বন্ধ বলে ওই মাসে নেই;
@@ -1088,7 +1291,7 @@ def place_map_home(posts):
     text = re.sub(r'\["js/posts-index\.js[^]]*\]',
                   '["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an",'
                   '"js/map.js?v=20261216at","js/place-pins-data.js?v=20261216ao",'
-                  '"js/place-map.js?v=20261216ao"]',
+                  '"js/place-map.js?v=20261216av"]',
                   text, count=1)
     idx.write_text(text, encoding="utf-8")
     print(f"place pins: {len(pins)} pins, " +
@@ -1264,6 +1467,7 @@ def main():
     famous_count = famous_page(posts)
     explore_count = explore_page(posts)
     submit_page()
+    profile_page()
     # বিশ্বভ্রমণ পেজ — অ্যাডমিনে "বিশ্বভ্রমণ" ক্যাটাগরির পোস্ট এখানে নিজে নিজে বসে
     from build_world import build_world_page
     world_posts = sorted([p for p in posts if p["category"] == "বিশ্বভ্রমণ"],

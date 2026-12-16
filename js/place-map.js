@@ -58,7 +58,14 @@
   function setPlan(list) {
     try { localStorage.setItem(PLAN_KEY, JSON.stringify(list)); } catch (e) {}
     if (planCount) planCount.textContent = num(list.length);
+    // Google লগইন থাকলে js/auth.js এই ইভেন্টে ক্লাউডে সিঙ্ক করে
+    try { window.dispatchEvent(new CustomEvent("vrg-plan-changed", { detail: list })); } catch (e) {}
   }
+  // ক্লাউড থেকে প্ল্যান এলে (অন্য ডিভাইসের প্ল্যানসহ) কাউন্ট/মোডাল রিফ্রেশ
+  window.addEventListener("vrg-plan-synced", function () {
+    if (planCount) planCount.textContent = num(getPlan().length);
+    if (modal && !modal.hidden) renderPlan();
+  });
   function inPlan(slug) { return getPlan().indexOf(slug) !== -1; }
   function togglePlan(slug) {
     var list = getPlan(), i = list.indexOf(slug);
