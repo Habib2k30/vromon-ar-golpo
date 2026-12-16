@@ -595,6 +595,21 @@ def footer(p=""):
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
+def toc_sidebar(toc, url, title):
+    """'এই লেখায়' সাইডবার — js/toc.js scrollspy দিয়ে স্ক্রিনের বিষয় চিহ্নিত করে।"""
+    if not toc or len(toc) < 2:
+        return ""
+    import urllib.parse as _u
+    share_url = _u.quote(url, safe="")
+    share_text = _u.quote(title, safe="")
+    items = "".join(f'<li><a href="#{a}">{html.escape(t)}</a></li>' for a, t in toc)
+    return ('<aside class="toc"><h2>এই লেখায়</h2><ol>' + items + "</ol>"
+            '<div class="toc-share"><p>শেয়ার করুন</p><div class="toc-share-btns">'
+            f'<a href="https://www.facebook.com/sharer/sharer.php?u={share_url}" target="_blank" rel="noopener" aria-label="ফেসবুকে শেয়ার করুন" title="ফেসবুকে শেয়ার করুন">f</a>'
+            f'<a href="https://wa.me/?text={share_text}%20{share_url}" target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপে শেয়ার করুন" title="হোয়াটসঅ্যাপে শেয়ার করুন">✆</a>'
+            '<button type="button" data-copy-link aria-label="লিংক কপি করুন" title="লিংক কপি করুন">🔗</button>'
+            "</div></div></aside>")
+
 def page(slug, name, division, title, desc, article, toc, cover, related):
     cover_html = ""
     if cover:
@@ -605,10 +620,8 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
         cover_html = (f'<figure class="guide-cover"><img src="{html.escape(src)}" alt="{html.escape(alt)}" fetchpriority="high" decoding="async" '
                       f'onerror="this.closest(\'figure\').remove()">'
                       f'<figcaption>{html.escape(alt)}<span>{html.escape(strip_md_links(credit))}{src_link}</span></figcaption></figure>')
-    toc_html = ""
-    if toc:
-        toc_html = ('<aside class="toc"><h2>এই গাইডে যা আছে</h2><ol>' +
-                    "".join(f'<li><a href="#{a}">{html.escape(t)}</a></li>' for a, t in toc) + "</ol></aside>")
+    toc_html = toc_sidebar(toc, f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}",
+                           title)
     hotel_btn = ""
     data_js = ROOT / "js" / "hotels-data.js"
     if data_js.exists() and f'"slug": "{slug}"' in data_js.read_text(encoding="utf-8"):
@@ -629,7 +642,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bl"><link rel="stylesheet" href="../css/district.min.css?v=20261216bl">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bn"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -664,6 +677,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></section>
 </main>
 {FOOTER}
+<script src="../js/toc.js?v=20261216bm" defer></script>
 </body></html>"""
 
 def summary_article(slug, name):
@@ -746,7 +760,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216bl"><link rel="stylesheet" href="../css/district.min.css?v=20261216bl">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216bn"><link rel="stylesheet" href="../css/district.min.css?v=20261216bm">
 </head><body>
 {HEADER}
 <main>

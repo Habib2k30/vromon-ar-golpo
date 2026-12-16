@@ -1739,3 +1739,13 @@ body{top:0!important}
 .pe-pv-body img{max-width:100%;border-radius:10px}
 .pe-pv-url{font-size:.88rem;color:#6b5a4d;border-top:1px dashed #f3c49b;padding-top:8px}
 @media(max-width:700px){.pe-grid{grid-template-columns:1fr}.post-editor{padding:14px 12px}}
+/* প্রকাশের আগে ক্রস-চেক চেকলিস্ট (সব পোস্টে একই নিয়ম) */
+.pe-crosscheck{border:2px solid #f3c49b;border-radius:16px;padding:14px 16px;margin:4px 0;background:#fffaf3;display:grid;gap:10px}
+.pe-crosscheck legend{font-weight:800;color:#c24e02;padding:0 8px}
+.pe-crosscheck label{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.65;cursor:pointer;background:#fff;border:1.5px solid #f7e8da;border-radius:12px;padding:10px 12px}
+.pe-crosscheck label:has(input:checked){border-color:#1c7a2e;background:#f2fbf3}
+.pe-crosscheck input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin-top:3px;accent-color:#e85d04}
+.pe-crosscheck-done{border-color:#1c7a2e}
+.pe-check-hint{line-height:1.7}
+#pePublishBtn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
+.post-disclaimer{text-align:left}

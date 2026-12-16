@@ -7,11 +7,17 @@
 .district-hero h1{font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800}
 .district-hero-sub{max-width:740px;margin-top:13px;font-size:1.06rem;color:#fff1e6}
 .guide-layout{display:grid;grid-template-columns:262px 1fr;gap:44px;padding:44px 0 60px;align-items:start;background:#fff}
-.toc{position:sticky;top:92px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm)}
+.toc{position:sticky;top:92px;max-height:calc(100vh - 116px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#f0c49a transparent;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;box-shadow:var(--shadow-sm)}
 .toc h2{font-size:1.08rem;color:var(--green-800);margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid var(--line)}
-.toc ol{padding-left:20px;display:grid;gap:7px}
-.toc a{font-weight:600;color:var(--green-700)}
-.toc a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.toc a{display:block;font-weight:600;color:var(--green-700);padding:7px 10px 7px 13px;border-left:3px solid transparent;border-radius:0 8px 8px 0;line-height:1.45;transition:color .18s,background .18s,border-color .18s}
+.toc a:hover{color:var(--accent);background:#fff7ed}
+.toc a.active{color:#e85d04;font-weight:800;border-left-color:#e85d04;background:#fff4ea}
+.toc-share{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.toc-share p{font-weight:700;color:var(--green-800);margin-bottom:10px}
+.toc-share-btns{display:flex;gap:10px}
+.toc-share-btns a,.toc-share-btns button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#141414;font:inherit;font-weight:800;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;transition:border-color .18s,color .18s,transform .18s}
+.toc-share-btns a:hover,.toc-share-btns button:hover{border-color:#e85d04;color:#e85d04;transform:translateY(-2px)}
 .guide-article{max-width:770px;font-size:1.06rem;line-height:1.78}
 .guide-article p{margin-bottom:16px}
 .guide-article h2{font-size:1.55rem;color:var(--green-800);margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:96px}
@@ -37,7 +43,7 @@
 .guide-cta a.btn{color:#fff;text-decoration:none}
 @media(max-width:900px){
   .guide-layout{grid-template-columns:1fr;gap:24px;padding:32px 0 46px}
-  .toc{position:static}
+  .toc{position:static;max-height:300px}
   .district-hero{padding:40px 0 34px}
 }
 
@@ -55,9 +61,9 @@
   .district-hero-sub{font-size:1rem}
   .breadcrumb{font-size:.9rem;line-height:1.6}
   .guide-layout{padding:26px 0 42px;gap:18px}
-  .toc{padding:16px 18px}
+  .toc{padding:16px 14px;max-height:270px}
   .toc ol{gap:2px}
-  .toc a{display:block;padding:7px 0}
+  .toc a{padding:7px 10px 7px 13px}
   .guide-article{font-size:1.05rem;line-height:1.85}
   .guide-article h2{font-size:1.38rem;margin:30px 0 12px;line-height:1.45}
   .guide-article h3{font-size:1.16rem;margin:22px 0 8px;line-height:1.5}

@@ -3,7 +3,7 @@
 # প্রতিটি পোস্ট তার ক্যাটাগরির পেজে নিজে নিজে বসে যায়।
 import collections, html, json, pathlib, re, sys, unicodedata
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url, strip_md_links, refresh_district_post_sections
+from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url, strip_md_links, refresh_district_post_sections, toc_sidebar
 from build_hotel_posts import load_hotels, normalize_tel, english_name, hotel_anchor
 from build_divisions import refresh_division_pages
 
@@ -341,11 +341,12 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bl"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bl">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bn"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bm">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
 {footer(prefix)}
+<script src="{prefix}js/toc.js?v=20261216bm" defer></script>
 </body></html>"""
 
 def hotel_info_box(p):
@@ -374,6 +375,17 @@ TRAIN_STATIONS = ["ঢাকা", "বিমানবন্দর", "চট্�
 DISTRICT_STATION = {"মৌলভীবাজার": "শ্রীমঙ্গল", "পাবনা": "ঈশ্বরদী",
                     "ব্রাহ্মণবাড়িয়া": "আখাউড়া", "নীলফামারী": "চিলাহাটি",
                     "গাজীপুর": "বিমানবন্দর", "নারায়ণগঞ্জ": "ঢাকা"}
+
+def disclaimer_box(p):
+    """সব পোস্টে একই ডিসক্লেইমার — লেখার ভেতরে না থাকলে টেমপ্লেট থেকে বসে।
+    (বিদ্যমান ৩৫৭ পোস্টের সবগুলোতেই লেখার ভেতরে আছে; নতুন এডিটর পোস্টে
+    বাদ গেলেও পেজে ডিসক্লেইমার থাকবেই।)"""
+    body = p.get("body", "")
+    if "বিঃদ্রঃ" in body or "বদলাতে পারে" in body or "বদলে যেতে পারে" in body:
+        return ""
+    return ('<div class="guide-cta post-disclaimer"><h2>বিঃদ্রঃ</h2>'
+            '<p>সময়ের সঙ্গে সঙ্গে খরচ, রুট, ভাড়া, মৌসুম ও সরকারি নির্দেশনা বদলে যেতে পারে। '
+            'এখানে দেওয়া খরচগুলো শুধু একটা প্রাথমিক ধারণা — রওনা হওয়ার আগে সর্বশেষ তথ্য ও নির্দেশনা মিলিয়ে নিন।</p></div>')
 
 def train_widget(p):
     """পোস্টের একদম শেষে ট্রেন রুট বাছাই — সার্চে সরাসরি ট্রেন পেজে
@@ -1061,6 +1073,18 @@ def profile_page():
 <label><input id="peDraft" type="checkbox"> ড্রাফট (প্রকাশ না করে রাখুন)</label>
 </div>
 <label class="pe-field">মূল লেখা (Markdown)<textarea id="peBody" rows="16" placeholder="## শিরোনাম&#10;&#10;এখানে লেখা লিখুন… **বোল্ড**, - তালিকা, [লিংক](posts/…) চলবে।"></textarea></label>
+<fieldset class="pe-crosscheck" id="peCrosscheck">
+<legend>✅ প্রকাশের আগে ক্রস-চেক — সবগুলোতে টিক না দিলে প্রকাশ হবে না</legend>
+<p class="admin-note">নিয়ম: পোস্ট করার আগে অবশ্যই <b>Gemini / ChatGPT / Google বা অন্য নির্ভরযোগ্য সোর্স</b> দিয়ে ক্রস-চেক করে নিন। ভুল তথ্য যেন না থাকে; যেখানে নিশ্চিত নন, সেখানে “আনুমানিক / যাচাই করে নিন” ভাষায় লিখুন যাতে কেউ ভুল বলতে না পারে। <span id="peCheckCount"></span></p>
+<label><input type="checkbox" class="pe-check" id="peCheckFacts"> <span><b>তথ্য ক্রস-চেক হয়েছে</b> — Gemini/ChatGPT/Google/অন্য সোর্সে মিলিয়েছি; নাম, জায়গা, ফোন নম্বর, ইতিহাসে ভুল নেই; অনিশ্চিত জায়গায় আনুমানিক/যাচাই ভাষা আছে।</span></label>
+<label><input type="checkbox" class="pe-check" id="peCheckCosts"> <span><b>খরচ আনুমানিক লেখা</b> — ভাড়া/হোটেল/খরচের হিসাব মিলেছে (যোগফল ঠিক), সব জায়গায় “আনুমানিক/প্রায়” আর যাচাইয়ের নোট আছে।</span></label>
+<label><input type="checkbox" class="pe-check" id="peCheckWarnings"> <span><b>সতর্কতা হালনাগাদ</b> — বন্ধ/বিধিনিষেধ/মৌসুম/সরকারি নির্দেশনা (যেমন সাজেক বন্ধ, সেন্ট মার্টিনের নিয়ম) যাচাই করে সতর্কতা লিখেছি; বন্ধ জায়গায় যাওয়ার/অগ্রিম টাকার পরামর্শ নেই।</span></label>
+<label><input type="checkbox" class="pe-check" id="peCheckImage"> <span><b>ছবির ক্রেডিট ঠিক আছে</b> — কভার ও লেখার ভেতরের সব ছবি নিজের বা কপিরাইটমুক্ত (CC/পাবলিক ডোমেইন), প্রতিটির নিচে লেখক/লাইসেন্স/উৎস লিংক আছে; থাম্বনেইলে ক্রেডিট নেই।</span></label>
+<label><input type="checkbox" class="pe-check" id="peCheckDisclaimer"> <span><b>ডিসক্লেইমার আছে</b> — শেষে “বিঃদ্রঃ খরচ, রুট ও ভাড়া বদলাতে পারে…” লেখা আছে (না থাকলে টেমপ্লেট থেকে নিজে বসবে, তবু নিজে দেখে নিয়েছি)।</span></label>
+<label><input type="checkbox" class="pe-check" id="peCheckSocial"> <span><b>FB + YouTube লিংক আছে</b> — শেষে “আমাদের সাথে যুক্ত থাকুন”-এ ফেসবুক গ্রুপ ও ইউটিউব চ্যানেলের লিংক আছে (টেমপ্লেট থেকেও আসে), ডুপ্লিকেট হয়নি।</span></label>
+<label><input type="checkbox" class="pe-check" id="peCheckStyle"> <span><b>সব পোস্টের মতো একই স্টাইল</b> — সহজ বাংলা, ## হেডিং দিয়ে ভাগ করা (এই লেখায়/TOC আসবে), মাঝখানে একবার “ভ্রমণ আর গল্প” উল্লেখ, বানান ঠিক।</span></label>
+<p class="admin-note pe-check-hint" id="peCheckHint" role="status" aria-live="polite"></p>
+</fieldset>
 <div class="profile-actions">
 <button type="submit" class="btn btn-primary" id="pePublishBtn">🚀 পোস্ট প্রকাশ করুন</button>
 <button type="button" class="btn btn-outline" id="peCloseBtn">বন্ধ করুন</button>
@@ -1099,7 +1123,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/profile.js?v=20261216bl" defer></script><script src="js/post-editor.js?v=20261216bl" defer></script>"""
+<script src="js/profile.js?v=20261216bl" defer></script><script src="js/post-editor.js?v=20261216bn" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(
@@ -1446,6 +1470,9 @@ def main():
                           f'onerror="this.closest(\'figure\').remove()">'
                           + (f"<figcaption><span>{credit}</span></figcaption>" if credit else "") + "</figure>")
         cat_slug = CATEGORY_SLUG.get(p["category"], "travel-tips")
+        toc_html = toc_sidebar(toc, f"{SITE}/posts/{p['slug']}", p["title"])
+        layout_style = "" if toc_html else ' style="grid-template-columns:1fr"'
+        article_style = "" if toc_html else ' style="margin-inline:auto"'
         main_html = f"""
 <section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
 <div class="container">
@@ -1454,11 +1481,13 @@ def main():
 <p class="district-hero-sub">{html.escape(p.get('description',''))}</p>
 <p class="breadcrumb" style="margin-top:12px">✍️ আহসান হাবিব ইমন{(' · ' + html.escape(p['date'])) if p.get('date') else ''}{(' · 📍 ' + html.escape(p['district'])) if p.get('district') else ''}</p>
 </div></section>
-<div class="container guide-layout" style="grid-template-columns:1fr">
-<article class="guide-article" style="margin-inline:auto">
+<div class="container guide-layout"{layout_style}>
+{toc_html}
+<article class="guide-article"{article_style}>
 {cover_html}
 {article}
 {hotel_info_box(p)}
+{disclaimer_box(p)}
 {related_posts(p, posts)}
 <div class="guide-cta"><h2>আমাদের সাথে যুক্ত থাকুন</h2>
 <p>নতুন গাইড আর ভ্রমণের গল্প সবার আগে পেতে যুক্ত হোন।</p>

@@ -117,8 +117,49 @@
     return out.join("\n");
   }
 
+  // প্রকাশের আগে ক্রস-চেক চেকলিস্ট (সব পোস্টে একই নিয়ম)
+  var CHECKLIST = ["peCheckFacts", "peCheckCosts", "peCheckWarnings",
+    "peCheckImage", "peCheckDisclaimer", "peCheckSocial", "peCheckStyle"];
+  function checklistState(checkedIds, isDraft) {
+    var done = {};
+    (checkedIds || []).forEach(function (id) { done[id] = true; });
+    var missing = CHECKLIST.filter(function (id) { return !done[id]; });
+    // ড্রাফট লাইভ হয় না, তাই ড্রাফটে টিক ছাড়াই সেভ চলবে;
+    // প্রকাশ/আপডেটে সবগুলো টিক বাধ্যতামূলক।
+    return { ok: !!isDraft || missing.length === 0, missing: missing,
+             doneCount: CHECKLIST.length - missing.length, total: CHECKLIST.length };
+  }
+  // লেখা দেখে অটো-ইঙ্গিত (টিক নিজে দিতে হবে, এটা শুধু সাহায্য)
+  function checklistHints(f) {
+    var body = String(f.body || "");
+    return {
+      disclaimer: /বিঃদ্রঃ|বদলাতে পারে|বদলে যেতে পারে/.test(body),
+      social: body.indexOf("facebook.com/groups/985112460059912") !== -1 &&
+              body.indexOf("youtube.com/@HabibTheBangladeshiTraveler") !== -1,
+      headings: (body.match(/^##\s/gm) || []).length,
+      approx: /আনুমানিক|প্রায়|যাচাই/.test(body),
+      coverCredit: !f.cover || !!String(f.cover_credit || "").trim(),
+      brand: body.indexOf("ভ্রমণ আর গল্প") !== -1
+    };
+  }
+  var STARTER_BODY = [
+    "## ভূমিকা", "", "এখানে লেখা শুরু করুন… মাঝখানে স্বাভাবিকভাবে একবার ভ্রমণ আর গল্প-এর উল্লেখ রাখুন।", "",
+    "## সংক্ষেপে জেনে নিন", "", "- কোথায়: ", "- কয়দিন লাগবে: ", "- সেরা সময়: ", "",
+    "## যা যা দেখবেন", "", "### জায়গার নাম", "",
+    "**ইতিহাস/পরিচিতি:** ", "", "**কী দেখবেন:** ", "", "**সেরা সময়:** ", "**কতক্ষণ লাগবে:** ", "**ব্যবহারিক টিপস:** ", "",
+    "## কিভাবে যাবেন", "", "", "## কোথায় থাকবেন", "", "",
+    "## কী খাবেন", "", "", "## খরচের ধারণা", "",
+    "| খাত | আনুমানিক খরচ |", "|---|---|", "| যাতায়াত | প্রায় ৳ |", "| থাকা (১ রাত) | প্রায় ৳ |", "| খাওয়া ও অন্যান্য | প্রায় ৳ |", "| **মোট (জনপ্রতি)** | **প্রায় ৳** |", "",
+    "## টিপস ও সতর্কতা", "", "- বন্ধ/বিধিনিষেধ থাকলে সবার আগে সতর্কতা লিখুন।", "",
+    "বিঃদ্রঃ সময়ের সঙ্গে সঙ্গে খরচ, রুট, ভাড়া, মৌসুম ও সরকারি নির্দেশনা বদলে যেতে পারে। এখানে দেওয়া খরচগুলো শুধু একটা প্রাথমিক ধারণা — রওনা হওয়ার আগে সর্বশেষ তথ্য ও নির্দেশনা মিলিয়ে নিন।", "",
+    "**আমাদের সাথে যুক্ত থাকুন**", "",
+    '- আমাদের ফেসবুক গ্রুপ — <a href="https://www.facebook.com/groups/985112460059912" style="color: #1155cc; text-decoration: underline; font-weight: bold;">ভ্রমণ আর গল্প</a>',
+    '- আমাদের ইউটিউব চ্যানেল — <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" style="color: #1155cc; text-decoration: underline; font-weight: bold;">Habib - The Bangladeshi Traveler</a>', ""
+  ].join("\n");
+
   var api = { slugify: slugify, buildMarkdown: buildMarkdown, parseMarkdown: parseMarkdown,
-    apiPayload: apiPayload, mdPreview: mdPreview, b64encodeUtf8: b64encodeUtf8, b64decodeUtf8: b64decodeUtf8 };
+    apiPayload: apiPayload, mdPreview: mdPreview, CHECKLIST: CHECKLIST,
+    checklistState: checklistState, checklistHints: checklistHints, STARTER_BODY: STARTER_BODY, b64encodeUtf8: b64encodeUtf8, b64decodeUtf8: b64decodeUtf8 };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.VRGPostEditor = api;
   if (typeof document === "undefined") return;
@@ -187,6 +228,7 @@
     $("peSlug").readOnly = !!slug;
     $("peHeading").textContent = slug ? "✏️ পোস্ট এডিট করুন" : "✍️ নতুন পোস্ট লিখুন";
     $("pePublishBtn").textContent = slug ? "✅ আপডেট প্রকাশ করুন" : "🚀 পোস্ট প্রকাশ করুন";
+    resetChecklist();
     renderPreview();
   }
   function openEditor() {
@@ -209,15 +251,57 @@
       '<p class="pe-pv-url">ঠিকানা হবে: posts/' + esc(f.slug || "…") + "</p>";
   }
 
+  function checkedIds() {
+    return CHECKLIST.filter(function (id) { var el = $(id); return el && el.checked; });
+  }
+  function resetChecklist() {
+    CHECKLIST.forEach(function (id) { var el = $(id); if (el) el.checked = false; });
+    updateChecklistUI();
+  }
+  function updateChecklistUI() {
+    var f;
+    try { f = fields(); } catch (e) { return; }
+    var st = checklistState(checkedIds(), f.draft);
+    var count = $("peCheckCount");
+    if (count) count.textContent = "(" + st.doneCount + "/" + st.total + " টিক দেওয়া হয়েছে)";
+    var hint = $("peCheckHint");
+    if (hint) {
+      var h = checklistHints(f), notes = [];
+      notes.push(h.disclaimer ? "✓ লেখায় ডিসক্লেইমার আছে" : "⚠ লেখায় ডিসক্লেইমার পাওয়া যায়নি (টেমপ্লেট থেকে বসবে)");
+      notes.push(h.social ? "✓ লেখায় FB+YT লিংক আছে" : "⚠ লেখায় FB+YT লিংক নেই (টেমপ্লেটের বাটন আসবে)");
+      notes.push(h.headings >= 2 ? "✓ " + h.headings + "টি ## হেডিং (TOC আসবে)" : "⚠ ## হেডিং কম — TOC আসবে না");
+      notes.push(h.approx ? "✓ আনুমানিক/যাচাই ভাষা আছে" : "⚠ আনুমানিক/যাচাই ভাষা পাওয়া যায়নি");
+      notes.push(h.coverCredit ? "✓ কভার ক্রেডিট ঠিক আছে" : "⚠ কভার ছবির ক্রেডিট দেওয়া হয়নি");
+      notes.push(h.brand ? "✓ “ভ্রমণ আর গল্প” উল্লেখ আছে" : "⚠ “ভ্রমণ আর গল্প” উল্লেখ নেই");
+      hint.textContent = "অটো-ইঙ্গিত: " + notes.join(" · ");
+    }
+    var btn = $("pePublishBtn");
+    if (btn && !btn.dataset.publishing) {
+      btn.disabled = !st.ok;
+      btn.title = st.ok ? "" : "আগে ক্রস-চেক চেকলিস্টের সবগুলোতে টিক দিন";
+    }
+    var box = $("peCrosscheck");
+    if (box) box.classList.toggle("pe-crosscheck-done", st.missing.length === 0);
+    return st;
+  }
+
   function publish(ev) {
     ev.preventDefault();
     var f = fields();
     if (!f.title) { say("শিরোনাম লিখুন।"); $("peTitle").focus(); return; }
     if (!f.slug) { say("ইংরেজি ঠিকানা (slug) লিখুন — যেমন: coxs-bazar-new-post"); $("peSlug").focus(); return; }
     if (!f.body.trim()) { say("মূল লেখা লিখুন।"); $("peBody").focus(); return; }
+    var check = updateChecklistUI();
+    if (check && !check.ok) {
+      say("প্রকাশের আগে ক্রস-চেক চেকলিস্টের সবগুলোতে টিক দিন — এখনো " + check.missing.length + "টি বাকি। Gemini/ChatGPT/Google বা অন্য সোর্স দিয়ে মিলিয়ে তারপর টিক দিন।");
+      var box = $("peCrosscheck");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      var first = $(check.missing[0]); if (first) first.focus();
+      return;
+    }
     if (f.cover && !f.cover_credit && !window.confirm("কভার ছবির ক্রেডিট দেওয়া হয়নি। কপিরাইটমুক্ত ছবি হলে লেখক/লাইসেন্স লেখা উচিত। তবু প্রকাশ করবেন?")) return;
     if (!needToken()) return;
-    var btn = $("pePublishBtn"); btn.disabled = true;
+    var btn = $("pePublishBtn"); btn.dataset.publishing = "1"; btn.disabled = true;
     say("GitHub-এ প্রকাশ করা হচ্ছে…");
     var doPut = function (sha) {
       return gh(filePath(f.slug), { method: "PUT", body: apiPayload(f, sha) });
@@ -236,11 +320,12 @@
     start.then(function (res) {
       editing = { slug: f.slug, sha: (res.content && res.content.sha) || "" };
       $("peSlug").readOnly = true;
+      resetChecklist();
       say("✅ প্রকাশ হয়েছে! ওয়েবসাইট তৈরি হতে প্রায় ১ মিনিট লাগবে, তারপর এখানে দেখা যাবে: posts/" + f.slug, true);
     }).catch(function (e) {
       if (!e.cancel) say(ghError(e, "প্রকাশ"));
       else say("প্রকাশ বাতিল করা হয়েছে — অন্য ইংরেজি ঠিকানা দিন।");
-    }).then(function () { btn.disabled = false; });
+    }).then(function () { delete btn.dataset.publishing; updateChecklistUI(); });
   }
 
   function editPost(slug) {
@@ -293,8 +378,7 @@
     // নতুন পোস্ট বাটন → এডিটর (Sveltia নয়)
     var newBtn = $("adminNewPostBtn");
     if (newBtn) newBtn.addEventListener("click", function () {
-      fill({ category: "ভ্রমণ টিপস", date: todayDhaka(),
-        body: "## ভূমিকা\n\nএখানে লেখা শুরু করুন…\n\n## যা যা দেখবেন\n\n- \n\n## কিভাবে যাবেন\n\n\n## খরচের ধারণা\n\n\nবিঃদ্রঃ খরচ, রুট ও ভাড়া বদলাতে পারে — যাওয়ার আগে সর্বশেষ তথ্য যাচাই করে নিন।" }, "", "");
+      fill({ category: "ভ্রমণ টিপস", date: todayDhaka(), body: STARTER_BODY }, "", "");
       openEditor(); say("");
       $("peTitle").focus();
     });
@@ -309,11 +393,17 @@
         var s = slugify($("peTitle").value);
         if (s) $("peSlug").value = s;
       }
-      renderPreview();
+      renderPreview(); updateChecklistUI();
     });
     $("peSlug").addEventListener("input", function () { $("peSlug").dataset.touched = "1"; renderPreview(); });
     ["peCategory", "peDistrict", "peDate", "peDesc", "peCover", "peCoverCredit", "pePopular", "peDraft", "peBody"]
-      .forEach(function (id) { $(id).addEventListener("input", renderPreview); $(id).addEventListener("change", renderPreview); });
+      .forEach(function (id) {
+        $(id).addEventListener("input", function () { renderPreview(); updateChecklistUI(); });
+        $(id).addEventListener("change", function () { renderPreview(); updateChecklistUI(); });
+      });
+    CHECKLIST.forEach(function (id) {
+      var el = $(id); if (el) el.addEventListener("change", updateChecklistUI);
+    });
     form.addEventListener("submit", publish);
     $("peCloseBtn").addEventListener("click", function () { $("postEditor").hidden = true; });
     // পোস্ট তালিকার এডিট/মুছা বাটন (profile.js বানায়)
