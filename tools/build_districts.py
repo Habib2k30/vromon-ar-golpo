@@ -511,14 +511,14 @@ def header(p="", current=""):
           f'<a role="menuitem" href="{p}terms">শর্তাবলী</a>'
           f'</span></span>')
     return f'''<div class="topbar"><div class="container topbar-inner">
-<span class="topbar-text">🌿 ভ্রমণ আর গল্প — ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span>
+<span class="topbar-text" id="topbarTip">🌿 ভ্রমণ আর গল্প — ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span>
 <span class="topbar-social">
 <a href="{FB}" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
 <a href="{YT}" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>
 <a href="{TT}" target="_blank" rel="noopener" aria-label="টিকটক"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/></svg></a>
 </span></div></div>
 <header class="site-header"><div class="container header-inner">
-<a class="brand" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
+<a class="brand" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo-transparent.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
 <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-mobile-only" href="{p}popular">জনপ্রিয় গাইড</a><a class="nav-mobile-only" href="{p}contact">যোগাযোগ</a>{more}</nav>
 </div></header>'''
@@ -549,7 +549,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a href="{p}calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
-<script src="{p}js/menu.js"></script>'''
+<script src="{p}js/menu.js"></script><script src="{p}js/tips.js?v=20261216e" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -587,7 +587,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216e"><link rel="stylesheet" href="../css/district.css">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -686,7 +686,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216e"><link rel="stylesheet" href="../css/district.css">
 </head><body>
 {HEADER}
 <main>
