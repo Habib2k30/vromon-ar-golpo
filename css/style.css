@@ -551,22 +551,8 @@ body.map-popup-open{overflow:hidden}
 .route-stop-name{font-size:.82rem;font-weight:800;color:#141414;background:rgba(255,255,255,.78);border:1px solid rgba(194,65,12,.4);border-radius:999px;padding:1px 10px;white-space:nowrap;line-height:1.5}
 .route-stop-sign{font-size:19px;line-height:1.25;margin-top:3px}
 .route-stop::after{content:"";width:2px;height:14px;background:#e85d04;border-radius:2px}
-.route-bus{position:absolute;top:28px;left:0;z-index:2;font-size:34px;line-height:1;transform:translateX(-50%) scaleX(-1);filter:drop-shadow(0 3px 3px rgba(20,12,4,.3));animation:footerBus 40s linear infinite;animation-play-state:running;will-change:left,opacity;pointer-events:none}
-/* hover-এ থামানো হয় না — মাউস/ট্যাপ ফুটারের ওপরে থাকলেও বাস চলতেই থাকে */
-@keyframes footerBus{
-  0%{left:0;opacity:0}
-  2%{left:0;opacity:1}
-  6%{left:0;opacity:1}
-  30%{left:33.333%;opacity:1}
-  35%{left:33.333%;opacity:1}
-  59%{left:66.666%;opacity:1}
-  64%{left:66.666%;opacity:1}
-  88%{left:100%;opacity:1}
-  93%{left:100%;opacity:1}
-  96%{left:100%;opacity:0}
-  97%{left:0;opacity:0}
-  100%{left:0;opacity:0}
-}
+.route-bus{position:absolute;top:28px;left:0;z-index:2;font-size:34px;line-height:1;transform:translateX(-50%) scaleX(-1);filter:drop-shadow(0 3px 3px rgba(20,12,4,.3));will-change:left,opacity;pointer-events:none}
+/* বাস JS (requestAnimationFrame) দিয়ে চলে — CSS animation/reduced-motion-এর ওপর নির্ভর নয়; JS না থাকলে শুরুর স্ট্যান্ডে স্থির */
 @media(max-width:640px){
   .footer-route{padding-bottom:20px}
   .footer-route-track{margin:0 26px;height:82px}
@@ -575,9 +561,6 @@ body.map-popup-open{overflow:hidden}
   .route-stop-sign{font-size:16px}
   .route-bus{font-size:28px;top:32px}
   .footer-route-line{top:54px;height:24px;left:-8px;right:-8px}
-}
-@media(prefers-reduced-motion:reduce){
-  .route-bus{animation:none;left:0;opacity:1}
 }
 /* বাসের রোড স্ট্রিপ ফুটারের একদম ওপরে — orange লাইন নেই */
 .site-footer{padding-top:0}

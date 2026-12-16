@@ -554,7 +554,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a href="{p}calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
-<script src="{p}js/menu.js"></script><script src="{p}js/tips.js?v=20261216e" defer></script><script src="{p}js/footer-bus.js?v=20261216j" defer></script>'''
+<script src="{p}js/menu.js"></script><script src="{p}js/tips.js?v=20261216e" defer></script><script src="{p}js/footer-bus.js?v=20261216m" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -592,7 +592,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.css?v=20261216j"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216m"><link rel="stylesheet" href="../css/district.css">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -691,7 +691,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.css?v=20261216j"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216m"><link rel="stylesheet" href="../css/district.css">
 </head><body>
 {HEADER}
 <main>

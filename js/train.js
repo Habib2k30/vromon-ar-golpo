@@ -1,14 +1,17 @@
 // ট্রেনের তথ্য — সার্চ, স্টেশন ও রুট ফিল্টার (কার্ডের ওপর কাজ করে)
+// স্টেশন ফিল্টার: ট্রেনের data-stations তালিকায় স্টেশন থাকলেই মিলবে
+// (শুরুর/শেষ/মাঝের স্টেশন সবই ধরা হয়, দুই দিকের যাত্রাই দেখায়)।
 (function () {
   var search = document.getElementById("trainSearch");
   var fromSel = document.getElementById("trainFrom");
   var toSel = document.getElementById("trainTo");
   var countEl = document.getElementById("trainCount");
   var reset = document.getElementById("trainReset");
+  var swap = document.getElementById("trainSwap");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".train-route-chips button"));
   var cards = Array.prototype.slice.call(document.querySelectorAll("[data-train]"));
   var sections = Array.prototype.slice.call(document.querySelectorAll("[data-route-section]"));
-  if (!search || !cards.length) return;
+  if (!search || !fromSel || !toSel || !countEl || !cards.length) return;
   var bnDigits = function (s) {
     var map = {"০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9"};
     return s.replace(/[০-৯]/g, function (d) { return map[d]; });
@@ -16,16 +19,23 @@
   var norm = function (s) { return bnDigits(String(s || "")).toLowerCase().trim(); };
   var toBn = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[+d]; }); };
   var activeRoute = "";
-  function apply() {
+
+  function serves(el, station) {
+    if (!station) return true;
+    var list = (el.getAttribute("data-stations") || "").split("|");
+    for (var i = 0; i < list.length; i++) if (norm(list[i]) === station) return true;
+    return false;
+  }
+
+  function apply(scroll) {
     var q = norm(search.value), from = norm(fromSel.value), to = norm(toSel.value);
+    if (from && from === to) to = ""; // একই স্টেশন দুইবার দিলে একবারই ধরুন
     var seen = {}, visible = 0;
     cards.forEach(function (el) {
       var hay = norm(el.getAttribute("data-train"));
-      var eFrom = norm(el.getAttribute("data-from")), eTo = norm(el.getAttribute("data-to"));
       var route = el.getAttribute("data-route") || "";
       var ok = (!q || hay.indexOf(q) !== -1) &&
-               (!from || eFrom === from || eTo === from || hay.indexOf(from) !== -1) &&
-               (!to || eTo === to || eFrom === to || hay.indexOf(to) !== -1) &&
+               serves(el, from) && serves(el, to) &&
                (!activeRoute || route === activeRoute);
       el.style.display = ok ? "" : "none";
       if (ok) { visible++; seen[route] = true; }
@@ -33,31 +43,62 @@
     sections.forEach(function (sec) {
       sec.style.display = seen[sec.getAttribute("data-route-section")] ? "" : "none";
     });
+    var label = "";
+    if (fromSel.value && toSel.value && fromSel.value !== toSel.value)
+      label = " — " + fromSel.value + " ⇄ " + toSel.value;
+    else if (fromSel.value || toSel.value)
+      label = " — " + (fromSel.value || toSel.value) + " স্টেশনের ট্রেন";
     countEl.textContent = visible
-      ? toBn(visible) + "টি ট্রেন পাওয়া গেছে"
-      : "কোনো ট্রেন পাওয়া যায়নি — সার্চ বদলে দেখুন, অথবা অফিসিয়াল ই-টিকিট সাইটে যাচাই করুন।";
+      ? "🚆 " + toBn(visible) + "টি ট্রেন পাওয়া গেছে" + label
+      : "কোনো ট্রেন পাওয়া যায়নি — স্টেশন বদলে দেখুন, অথবা অফিসিয়াল ই-টিকিট সাইটে যাচাই করুন।";
+    countEl.classList.toggle("none", !visible);
+    if (scroll && countEl.scrollIntoView) {
+      var filters = document.getElementById("trainFilters");
+      if (filters) filters.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
-  function setRoute(route) {
+
+  function clearRoute() {
+    activeRoute = "";
+    chips.forEach(function (c) { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
+  }
+  function setRoute(route, scroll) {
     activeRoute = route;
     chips.forEach(function (c) {
-      c.classList.toggle("active", activeRoute !== "" && (c.getAttribute("data-route-chip") || "") === activeRoute);
+      var on = activeRoute !== "" && (c.getAttribute("data-route-chip") || "") === activeRoute;
+      c.classList.toggle("active", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    apply();
+    apply(scroll);
   }
-  search.addEventListener("input", apply);
-  fromSel.addEventListener("change", apply);
-  toSel.addEventListener("change", apply);
+
+  // সার্চ/স্টেশন বদলালে রুট চিপ ছেড়ে দিন — নইলে দুই ফিল্টার মিলে ০ ফল আসতে পারে
+  search.addEventListener("input", function () { clearRoute(); apply(false); });
+  search.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); apply(true); }
+  });
+  fromSel.addEventListener("change", function () { clearRoute(); apply(true); });
+  toSel.addEventListener("change", function () { clearRoute(); apply(true); });
+  if (swap) swap.addEventListener("click", function () {
+    var t = fromSel.value; fromSel.value = toSel.value; toSel.value = t;
+    clearRoute(); apply(true);
+  });
   chips.forEach(function (chip) {
+    chip.setAttribute("aria-pressed", "false");
     chip.addEventListener("click", function () {
       var route = chip.getAttribute("data-route-chip") || "";
-      setRoute(activeRoute === route ? "" : route);
+      search.value = ""; fromSel.value = ""; toSel.value = "";
+      setRoute(activeRoute === route ? "" : route, true);
     });
   });
   document.querySelectorAll("[data-route-jump]").forEach(function (a) {
-    a.addEventListener("click", function () { setRoute(a.getAttribute("data-route-jump") || ""); });
+    a.addEventListener("click", function () {
+      search.value = ""; fromSel.value = ""; toSel.value = "";
+      setRoute(a.getAttribute("data-route-jump") || "", false);
+    });
   });
   if (reset) reset.addEventListener("click", function () {
-    search.value = ""; fromSel.value = ""; toSel.value = ""; setRoute("");
+    search.value = ""; fromSel.value = ""; toSel.value = ""; setRoute("", true);
   });
-  apply();
+  apply(false);
 })();

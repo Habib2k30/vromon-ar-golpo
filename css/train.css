@@ -90,3 +90,53 @@
   .route-cards{grid-template-columns:repeat(2,1fr)}
   .train-hero{padding:42px 0 38px}
 }
+
+/* --- 2026-12-16 beautify: হালকা ছবির হিরো, টাইমলাইন কার্ড, ব্যাজ --- */
+.train-hero{color:#1a1a1a;background:linear-gradient(rgba(255,250,243,.90),rgba(255,243,228,.94)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1600") center/cover}
+.train-hero::after{opacity:.07}
+.train-hero .breadcrumb{color:#7c2d12}.train-hero .breadcrumb a{color:#c2410c}
+.train-hero h1{color:#c2410c}
+.train-hero-sub{color:#333}
+.train-hero-stats span{background:rgba(255,255,255,.75);border-color:#ffd9bd;color:#1a1a1a}
+.train-hero-stats strong{color:#c2410c}
+.train-hero-search input{border:2px solid #ffd9bd;box-shadow:0 10px 26px rgba(194,65,12,.16)}
+.route-card{border-top:4px solid var(--accent);background:linear-gradient(165deg,#fff,#fff7f0)}
+.route-card:hover{background:linear-gradient(165deg,#fff,#ffefe0)}
+.train-filters{box-shadow:0 14px 34px rgba(0,0,0,.14);border-color:#ffd9bd;scroll-margin-top:76px}
+.train-filter-row{grid-template-columns:1fr auto 1fr auto}
+.train-swap{align-self:end;width:46px;height:46px;border-radius:50%;border:2px solid var(--accent);background:#fff4ea;color:#c2410c;font-size:1.25rem;font-weight:800;cursor:pointer;transition:transform .25s,background .2s}
+.train-swap:hover{background:var(--accent);color:#fff;transform:rotate(180deg)}
+.train-filters select{padding:13px;font-size:1.02rem;border:2px solid #ffd9bd;background:#fffaf3;font-weight:600}
+.train-filters select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px #ffe3c7}
+.train-count{font-size:1.08rem;color:#c2410c;margin:12px 0 0}
+.train-count.none{color:#b3261e}
+.train-filter-hint{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+.route-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.route-meta span{background:#fff4ea;border:1px solid #ffd9bd;color:#7c2d12;border-radius:999px;padding:4px 13px;font-weight:600;font-size:.92rem}
+.tc-timeline{display:flex;align-items:center;gap:10px;margin:14px 0 10px;background:#fffaf3;border:1px solid #ffe3c7;border-radius:12px;padding:10px 14px}
+.tl-end{display:grid;line-height:1.25;min-width:64px}
+.tl-end strong{color:#1a1a1a}
+.tl-end small{color:#c2410c;font-weight:700}
+.tl-end.right{text-align:right}
+.tl-line{flex:1;display:flex;align-items:center;gap:6px;position:relative}
+.tl-line::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:repeating-linear-gradient(90deg,#e85d04 0 9px,#ffd9bd 9px 17px)}
+.tl-dot{width:11px;height:11px;border-radius:50%;background:#e85d04;border:2px solid #fff;box-shadow:0 0 0 2px #e85d04;position:relative;z-index:1;flex:none}
+.tl-line .tl-dot:last-child{margin-left:auto}
+.tl-dur{position:relative;z-index:1;margin:0 auto;background:#1a1a1a;color:#fff;border-radius:999px;padding:2px 11px;font-size:.84rem;font-weight:700;white-space:nowrap}
+.tc-badges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 2px}
+.off-badge{background:#fdecea;border:1px solid #f5c6c0;color:#b3261e;font-weight:700;border-radius:999px;padding:3px 12px;font-size:.88rem}
+.off-badge.daily{background:#1a1a1a;border-color:#1a1a1a;color:#ffd9bd}
+.cls-chip{background:#fff4ea;border:1px solid #ffd9bd;color:#7c2d12;font-weight:600;border-radius:999px;padding:3px 11px;font-size:.88rem}
+.station-card{border-top:5px solid var(--accent);background:linear-gradient(165deg,#fff 55%,#ffefe0)}
+.faq-item summary{list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"＋";color:var(--accent);font-weight:800}
+.faq-item[open] summary::after{content:"－"}
+.faq-item[open]{border-color:#ffb703;background:#fffaf3}
+@media(max-width:860px){
+  .train-filter-row{grid-template-columns:1fr auto 1fr}
+  .train-reset{grid-column:1/-1;padding:13px}
+  .train-swap{width:42px;height:42px}
+  .tl-end{min-width:52px}
+  .tl-dur{font-size:.78rem;padding:2px 8px}
+}

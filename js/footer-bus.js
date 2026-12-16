@@ -47,4 +47,42 @@
       "বাসের রুট: " + route[0] + " থেকে " + route[3] +
       ", মাঝে " + route[1] + " ও " + route[2]);
   });
+  // বাসের চলাচল — JS requestAnimationFrame দিয়ে (CSS animation নয়),
+  // তাই prefers-reduced-motion বা global animation:none থাকলেও বাস চলবে
+  // (ব্যবহারকারী স্পষ্টভাবে চলমান বাস চেয়েছেন)।
+  // চক্র ৪০ সেকেন্ড: প্রতিটি স্ট্যান্ডে ২ সেকেন্ড থামে, মাঝে ধীরে চলে।
+  var buses = document.querySelectorAll(".route-bus");
+  if (buses.length) {
+    var STOPS = [0, 33.333, 66.666, 100];
+    var CYCLE = 40000, PAUSE = 2000, LEG = 10000;
+    function busState(t) {
+      var x = ((t % CYCLE) + CYCLE) % CYCLE;
+      if (x < PAUSE) return { left: STOPS[0], opacity: Math.min(1, x / 600) };
+      for (var i = 0; i < 3; i++) {
+        var legStart = PAUSE + i * (LEG + PAUSE);
+        if (x < legStart + LEG) {
+          var f = (x - legStart) / LEG;
+          return { left: STOPS[i] + (STOPS[i + 1] - STOPS[i]) * f, opacity: 1 };
+        }
+        if (x < legStart + LEG + PAUSE) return { left: STOPS[i + 1], opacity: 1 };
+      }
+      // শেষ স্ট্যান্ডের পর ফেড-আউট, তারপর অদৃশ্যভাবে শুরুতে ফেরা
+      var tail = x - (PAUSE + 3 * LEG + 3 * PAUSE); // 38000 থেকে
+      if (tail < 1000) return { left: STOPS[3], opacity: 1 - tail / 1000 };
+      return { left: STOPS[0], opacity: 0 };
+    }
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    function frame(now) {
+      var st = busState(now - t0 + 2500); // শুরুতেই চলতে দেখা যাক
+      buses.forEach(function (bus) {
+        bus.style.left = st.left.toFixed(3) + "%";
+        bus.style.opacity = st.opacity.toFixed(3);
+      });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    // টেস্টের জন্য
+    window.__footerBusState = busState;
+  }
+
 })();

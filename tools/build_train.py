@@ -93,9 +93,15 @@ ROUTES = [
       ]),
 ]
 
-STATIONS = ["ঢাকা","চট্টগ্রাম","কক্সবাজার","সিলেট","রাজশাহী","খুলনা","বেনাপোল","রংপুর",
+STATIONS = ["ঢাকা","বিমানবন্দর","চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ফেনী","সিলেট","শ্রীমঙ্গল",
+            "রাজশাহী","খুলনা","বেনাপোল","যশোর","কুষ্টিয়া","ফরিদপুর","রংপুর","বগুড়া","টাঙ্গাইল",
             "দিনাজপুর","পঞ্চগড়","লালমনিরহাট","কুড়িগ্রাম","চিলাহাটি","ময়মনসিংহ",
-            "জামালপুর","দেওয়ানগঞ্জ","নোয়াখালী","সিরাজগঞ্জ","চাঁপাইনবাবগঞ্জ","বুড়িমারী"]
+            "জামালপুর","দেওয়ানগঞ্জ","নোয়াখালী","সিরাজগঞ্জ","চাঁপাইনবাবগঞ্জ","বুড়িমারী","আখাউড়া","ঈশ্বরদী"]
+# ট্রেনভিত্তিক আসল শেষ স্টেশন (রুটের সাধারণ গন্তব্য থেকে আলাদা হলে)
+TERMINI = {"রংপুর এক্সপ্রেস":"রংপুর","রূপসী বাংলা এক্সপ্রেস":"বেনাপোল","বেনাপোল এক্সপ্রেস":"বেনাপোল",
+ "কুড়িগ্রাম এক্সপ্রেস":"কুড়িগ্রাম","নীলসাগর এক্সপ্রেস":"চিলাহাটি","চিলাহাটি এক্সপ্রেস":"চিলাহাটি",
+ "বুড়িমারী এক্সপ্রেস":"বুড়িমারী","তিস্তা এক্সপ্রেস":"দেওয়ানগঞ্জ","ব্রহ্মপুত্র এক্সপ্রেস":"দেওয়ানগঞ্জ",
+ "বনলতা এক্সপ্রেস":"চাঁপাইনবাবগঞ্জ","সিরাজগঞ্জ এক্সপ্রেস":"সিরাজগঞ্জ","উপকূল এক্সপ্রেস":"নোয়াখালী"}
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -172,6 +178,10 @@ FAQ = [
   "যাত্রার ৪৮ ঘণ্টা বা বেশি আগে ফেরতে ৳৪০ বা ভাড়ার ১০% (যেটি বেশি), ৪৮–২৪ ঘণ্টায় ২৫%, ২৪–১২ ঘণ্টায় ৫০%, ১২–৬ ঘণ্টায় ৭৫% কাটে; ৬ ঘণ্টার কম আগে রিফান্ড নেই। অনলাইন সার্ভিস চার্জ ফেরতযোগ্য নয়।"),
  ("শোভন চেয়ার, স্নিগ্ধা আর এসি বার্থের পার্থক্য কী?",
   "শোভন চেয়ার নন-এসি চেয়ার আসন, স্নিগ্ধা এসি চেয়ার, এসি সিট/বার্থে শুয়ে যাওয়ার ব্যবস্থা থাকে (রাতের লম্বা যাত্রায় আরামদায়ক)। সব ট্রেনে সব শ্রেণি থাকে না — টিকিট কাটার সময় দেখে নিন।"),
+ ("শিশুদের টিকিটের নিয়ম কী?",
+  "অফিসিয়াল ই-টিকিট শর্ত অনুযায়ী ৩ থেকে ১২ বছর বয়সী শিশুর জন্য শিশু (minor) টিকিট কেনা বাধ্যতামূলক — টিকিট কাটার সময় যাত্রী বাছাইয়ে শিশু অপশন বেছে নিন, ভাড়া প্রাপ্তবয়স্কের চেয়ে কম। ৩ বছরের কম বয়সী শিশু সাধারণত আলাদা আসন ছাড়া অভিভাবকের কোলে যেতে পারে; আলাদা আসন চাইলে শিশু টিকিট কাটুন। বয়সের প্রমাণ (জন্ম নিবন্ধন) সঙ্গে রাখা ভালো।"),
+ ("মালপত্র কতটুকু ফ্রি নেওয়া যায়?",
+  "অফিসিয়াল শর্ত অনুযায়ী যাত্রীপ্রতি ফ্রি মালপত্র: এসি শ্রেণিতে ৫৬ কেজি, প্রথম শ্রেণিতে ৩৭.৫ কেজি, শোভন চেয়ার/শোভনে ২৮ কেজি, সুলভে ২৩ কেজি। এর বেশি হলে অতিরিক্ত ফি লাগতে পারে — বড় মালপত্র থাকলে স্টেশনে জেনে নিন।"),
  ("ট্রেন এখন কোথায় আছে জানবো কীভাবে?",
   "রেলওয়ের তথ্যের হেল্পলাইন ১৩১-এ কল করা যায়। এছাড়া Rail Sheba অ্যাপে ট্রেনের অবস্থান দেখার সুবিধা থাকতে পারে — অ্যাপে যাচাই করে নিন।"),
 ]
@@ -188,12 +198,33 @@ def fare_rows(fare):
 def classes_of(fare):
     return [c for c, _ in fare_rows(fare)]
 
+def stations_of(route, name, go, back):
+    """ট্রেনটি যেসব স্টেশনে থামে/যায় — ফিল্টারের জন্য।"""
+    dest = TERMINI.get(name, route["to"])
+    found = {route["frm"], dest}
+    text = go + " " + back + " " + STOPPAGES.get(route["slug"], "")
+    for st in STATIONS:
+        if st in text:
+            found.add(st)
+    # রুটের মাঝের বড় স্টেশন সব ট্রেনে নাও থাকতে পারে (নন-স্টপ) — সেগুলো বাদ
+    if name in ("সুবর্ণ এক্সপ্রেস", "সোনার বাংলা এক্সপ্রেস"):
+        found -= {"নরসিংদী", "কুমিল্লা", "ফেনী", "আখাউড়া"}
+    if name in ("পর্যটক এক্সপ্রেস", "কক্সবাজার এক্সপ্রেস"):
+        found -= {"কুমিল্লা", "ফেনী", "আখাউড়া"}
+    if name == "মহানগর এক্সপ্রেস":  # কক্সবাজার পথে মাঝের বড় স্টেশনে থামে
+        found |= {"কুমিল্লা", "ফেনী", "আখাউড়া"}
+    return dest, sorted(found)
+
+def time_labels(text):
+    return re.findall(r"(?:ভোর|সকাল|দুপুর|বিকেল|সন্ধ্যা|রাত)\s*[০-৯]+:[০-৯]+", text)
+
 def train_cards(route):
     cards = []
     for name, num, go, back, off, fare in route["trains"]:
-        hay = f"{name} {num} {route['title']} {route['frm']} {route['to']} {go} {back} {STOPPAGES.get(route['slug'],'')}"
+        dest, stns = stations_of(route, name, go, back)
+        hay = f"{name} {num} {route['title']} {' '.join(stns)} {go} {back}"
         attrs = (f'data-train="{esc(hay)}" data-from="{esc(route["frm"])}" '
-                 f'data-to="{esc(route["to"])}" data-route="{route["slug"]}"')
+                 f'data-to="{esc(dest)}" data-stations="{esc("|".join(stns))}" data-route="{route["slug"]}"')
         dur = duration(go)
         fr = fare_rows(fare)
         fare_table = ""
@@ -204,23 +235,36 @@ def train_cards(route):
                           "</tbody></table>")
         else:
             fare_table = f'<p class="tc-meta">💰 {esc(fare)}</p>'
-        cls = " · ".join(classes_of(fare))
-        cards.append(f'''<article class="train-card" {attrs}>
+        cls = classes_of(fare)
+        cls_chips = "".join(f'<span class="cls-chip">{esc(c)}</span>' for c in cls)
+        daily = off.startswith("নেই")
+        off_badge = ('<span class="off-badge daily">✅ প্রতিদিন চলে</span>' if daily
+                     else f'<span class="off-badge">🗓️ বন্ধ: {esc(off)}</span>')
+        gt, bt = time_labels(go), time_labels(back)
+        dep = gt[0] if gt else ""
+        arr = gt[-1] if len(gt) > 1 else ""
+        timeline = (
+            '<div class="tc-timeline">'
+            f'<span class="tl-end"><strong>{esc(route["frm"])}</strong><small>{esc(dep)}</small></span>'
+            f'<span class="tl-line"><span class="tl-dot"></span><span class="tl-dur">⏱️ {esc(dur)}</span><span class="tl-dot"></span></span>'
+            f'<span class="tl-end right"><strong>{esc(dest)}</strong><small>{esc(arr)}</small></span></div>')
+        cards.append(f"""<article class="train-card" {attrs}>
 <div class="tc-head"><h3>{esc(name)}<span class="train-num">{esc(num)}</span></h3>
 {f'<span class="tc-dur">⏱️ {esc(dur)}</span>' if dur else ''}</div>
+{timeline}
 <div class="tc-times">
 <p><span class="tc-dir">যাওয়া</span> {esc(go)}</p>
 <p><span class="tc-dir back">ফেরা</span> {esc(back)}</p>
 </div>
-<p class="tc-meta">🗓️ সাপ্তাহিক বন্ধ: <span class="train-off">{esc(off)}</span></p>
+<p class="tc-badges">{off_badge}{cls_chips}</p>
 <details class="tc-detail"><summary>বিস্তারিত — স্টপেজ, শ্রেণি ও ভাড়া</summary>
 <div class="tc-detail-body">
+<p><strong>কোন স্টেশন থেকে ছাড়ে:</strong> {esc('ঢাকা কমলাপুর' if route['frm']=='ঢাকা' else route['frm'])} <small>(বিমানবন্দর স্টেশন থেকেও ওঠা যায় এমন ট্রেনে টিকিটে শুরুর স্টেশন মিলিয়ে নিন)</small></p>
 <p><strong>প্রধান স্টপেজ:</strong> {esc(STOPPAGES.get(route['slug'], 'ই-টিকিটে দেখুন'))} <small>(ট্রেনভেদে বদলাতে পারে, যাচাই করে নিন)</small></p>
-{f'<p><strong>আসন শ্রেণি:</strong> {esc(cls)}</p>' if cls else ''}
 {fare_table}
 <p class="tc-note">ভাড়া আনুমানিক; অনলাইনে আসনপ্রতি প্রায় ৳২০ সার্ভিস চার্জ যোগ হয়। চূড়ান্ত ভাড়া ও খালি আসন অফিসিয়াল ই-টিকিটে দেখুন।</p>
 </div></details>
-</article>''')
+</article>""")
     return "\n".join(cards)
 
 def main():
@@ -237,8 +281,15 @@ def main():
         for s in POPULAR)
     sections = []
     for r in ROUTES:
+        durs = [duration(t[2]) for t in r["trains"] if duration(t[2])]
+        daily_n = sum(1 for t in r["trains"] if t[4].startswith("নেই"))
+        meta = (f'<p class="route-meta"><span>🚆 {to_bn(len(r["trains"]))}টি ট্রেন</span>'
+                f'<span>⏱️ যাত্রা {esc(durs[0]) if durs else ""}</span>'
+                f'<span>🚉 ছাড়ে: {esc("ঢাকা কমলাপুর" if r["frm"]=="ঢাকা" else r["frm"])}</span>'
+                f'<span>🗓️ {to_bn(daily_n)}টি প্রতিদিন, বাকিগুলোর সাপ্তাহিক বন্ধ আছে</span></p>')
         sections.append(f'''<section class="train-route" id="{r["slug"]}" data-route-section="{r["slug"]}">
 <h2>{ROUTE_ICON.get(r["slug"],"🚆")} {esc(r["title"])} ট্রেনের সময়সূচী ও ভাড়া</h2>
+{meta}
 <p class="route-note">{esc(r["note"])}</p>
 <div class="train-cards">{train_cards(r)}</div>
 </section>''')
@@ -295,11 +346,13 @@ def main():
 <select id="trainFrom"><option value="">সব স্টেশন</option>{opts}</select></label>
 <label>কোথায় যাবেন
 <select id="trainTo"><option value="">সব স্টেশন</option>{opts}</select></label>
+<button type="button" id="trainSwap" class="train-swap" aria-label="শুরুর ও গন্তব্য স্টেশন অদলবদল করুন" title="অদলবদল">⇄</button>
 <button type="button" id="trainReset" class="train-reset">সব দেখুন</button>
 </div>
 <div class="train-route-chips" aria-label="রুট অনুযায়ী দেখুন">{chips}</div>
-</div>
 <p class="train-count" id="trainCount" aria-live="polite"></p>
+<p class="train-filter-hint">💡 স্টেশন বাছলেই নিচে শুধু ওই পথের ট্রেন দেখাবে। মাঝের স্টেশন (কুমিল্লা, শ্রীমঙ্গল, যশোর, বগুড়া…) দিয়েও খোঁজা যায়।</p>
+</div>
 <p class="note">⚠️ নিচের সময় ও ভাড়া বাংলাদেশ রেলওয়ের টাইম টেবিল-৫৪ (১০ মার্চ ২০২৫ থেকে কার্যকর) ও পরবর্তী অফিসিয়াল পরিবর্তন অনুযায়ী সাজানো, তবে <strong>সবই আনুমানিক</strong> — রেলওয়ে যেকোনো সময় সময়সূচী ও ভাড়া বদলাতে পারে। টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><strong>eticket.railway.gov.bd</strong></a> ওয়েবসাইট বা Rail Sheba অ্যাপে আপনার যাত্রার তারিখ দিয়ে সর্বশেষ সময়, বন্ধের দিন ও ভাড়া যাচাই করে নিন।</p>
 {chr(10).join(sections)}
 
@@ -325,6 +378,8 @@ def main():
 <li>সাধারণ নিয়মে যাত্রার <strong>১০ দিন আগে</strong> থেকে অগ্রিম টিকিট বিক্রি হয়; সংবাদ অনুযায়ী <strong>১ জানুয়ারি ২০২৭ থেকে ৭ দিন আগে</strong> বিক্রি হবে — বর্তমান নিয়ম ই-টিকিট সাইটে দেখে নিন।</li>
 <li>টিকিট <strong>হস্তান্তরযোগ্য নয়</strong>।</li>
 <li>ঈদ ও বিশেষ দিনে আলাদা সূচি থাকে এবং ঈদের অগ্রিম টিকিট সাধারণত ফেরতযোগ্য নয়।</li>
+<li>👶 <strong>শিশু:</strong> ৩–১২ বছর বয়সে শিশু (minor) টিকিট বাধ্যতামূলক; ৩ বছরের কমে আলাদা আসন ছাড়া সাধারণত টিকিট লাগে না।</li>
+<li>🧳 <strong>মালপত্র ফ্রি:</strong> এসি ৫৬ কেজি, প্রথম শ্রেণি ৩৭.৫ কেজি, শোভন চেয়ার/শোভন ২৮ কেজি, সুলভ ২৩ কেজি (অফিসিয়াল শর্ত অনুযায়ী)।</li>
 <li>রেলওয়ের তথ্যের জন্য হেল্পলাইন: <strong>১৩১</strong>।</li>
 </ul></div>
 <div class="guide-box"><h3>টিকিট ফেরত ও রিফান্ড</h3>
@@ -374,12 +429,12 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261216j"><link rel="stylesheet" href="css/district.css"><link rel="stylesheet" href="css/train.css">
+<link rel="stylesheet" href="css/style.css?v=20261216m"><link rel="stylesheet" href="css/district.css"><link rel="stylesheet" href="css/train.css?v=20261216k">
 </head><body>
 {header("", "train")}
 <main>{main_html}</main>
 {footer("")}
-<script src="js/train.js"></script>
+<script src="js/train.js?v=20261216k"></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")
