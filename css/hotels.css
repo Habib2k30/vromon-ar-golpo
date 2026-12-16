@@ -3,7 +3,7 @@
 .breadcrumb{opacity:.92;font-size:.95rem;margin-bottom:13px}
 .breadcrumb a{text-decoration:underline;text-underline-offset:3px}
 .hotels-hero h1{font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800}
-.hotels-hero-sub{max-width:720px;margin-top:13px;font-size:1.06rem;color:#e9f3ec}
+.hotels-hero-sub{max-width:720px;margin-top:13px;font-size:1.06rem;color:#fff1e6}
 .hotels-stats{justify-content:flex-start;margin:32px 0 0;padding-top:24px;max-width:none}
 .hotels-section{padding-top:40px;background:#fff}
 .hotel-filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:15px;margin-bottom:24px;box-shadow:var(--shadow-sm)}
@@ -17,12 +17,12 @@
 .hotel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .hotel-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .hotel-card:hover{transform:perspective(900px) rotateX(1.6deg) rotateY(-1.6deg) translateY(-4px);box-shadow:var(--shadow-lift);border-color:#c4d8ca}
+  .hotel-card:hover{transform:perspective(900px) rotateX(1.6deg) rotateY(-1.6deg) translateY(-4px);box-shadow:var(--shadow-lift);border-color:#f5c9a3}
 }
 .hotel-card-top{padding:18px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .hotel-emoji{font-size:1.9rem;line-height:1}
 .hotel-type{background:#fff;border:1px solid var(--line);color:var(--green-700);padding:2px 12px;border-radius:999px;font-size:.84rem;font-weight:700;white-space:nowrap}
-.hotel-type.resort{background:#eef6f0;border-color:#cfe4d5;color:#166534}
+.hotel-type.resort{background:#fff4ea;border-color:#ffd9bd;color:#c24e02}
 .hotel-card-body{padding:13px 20px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
 .hotel-card-body h3{font-size:1.15rem;color:var(--green-800);line-height:1.45}
 .hotel-place{color:var(--muted);font-size:.96rem}
