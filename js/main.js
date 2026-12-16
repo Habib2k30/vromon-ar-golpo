@@ -158,3 +158,23 @@ document.getElementById("latestGrid").innerHTML = latestGuides.map(guideCardHTML
     setTimeout(typePart,250);
   }
 })();
+
+// --- স্ক্রলে reveal অ্যানিমেশন (হোমপেজ সেকশন ও কার্ড) ---
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if(!("IntersectionObserver" in window)) return;
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  const watch=el=>{ if(el && !el.classList.contains("reveal")){ el.classList.add("reveal"); io.observe(el); } };
+  document.querySelectorAll(".section-head").forEach(watch);
+  const grids=["divisionGrid","monthlyGrid","popularGrid","latestGrid"];
+  const watchCards=()=>grids.forEach(id=>{
+    const g=document.getElementById(id);
+    if(g) [...g.children].forEach(watch);
+  });
+  watchCards();
+  // মাস বদলালে নতুন কার্ড আসে — সেগুলোও reveal হবে
+  const mg=document.getElementById("monthlyGrid");
+  if(mg) new MutationObserver(()=>[...mg.children].forEach(c=>{ c.classList.add("reveal","in"); })).observe(mg,{childList:true});
+})();

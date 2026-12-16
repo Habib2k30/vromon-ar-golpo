@@ -1299,3 +1299,124 @@ body{top:0!important}
 .card-photos figure{margin:0;width:118px}
 .card-photos img{width:118px;height:88px;object-fit:cover;border-radius:12px;border:2px solid #ffd9bd}
 .card-photos figcaption{font-size:.88rem;color:#6b5a4d;margin-top:4px}
+
+/* ===== হোমপেজ আধুনিক লুক (সাদা/কমলা/কালো, সবুজ নেই) =====
+   হিরোতে ছবির ওপর হালকা গ্রেডিয়েন্ট + গ্লাস সার্চ/স্ট্যাটস, সেকশন শিরোনামে
+   কমলা বার, কার্ডে বড় radius/নরম ছায়া/hover lift, স্ক্রলে reveal অ্যানিমেশন।
+   সব সেকশন/ম্যাপ/ডেটা আগের মতোই; শুধু উপস্থাপনা আধুনিক। */
+.hero{border-bottom:0;background:linear-gradient(180deg,#fff3e4,#fff)}
+.hero-photo img{transform:scale(1.04)}
+.hero-photo::after{background:
+  radial-gradient(720px 340px at 50% -60px,rgba(249,115,22,.28),rgba(249,115,22,0) 62%),
+  linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(255,247,237,.72) 52%,rgba(255,255,255,.96) 100%)}
+.hero-content{padding:88px 0 66px}
+.hero-badge{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);border:1px solid rgba(232,93,4,.35);color:#9a3412;box-shadow:0 8px 24px rgba(232,93,4,.16);padding:7px 18px}
+.hero h1{font-size:clamp(2.15rem,5.8vw,3.6rem);letter-spacing:.01em;text-shadow:0 2px 22px rgba(255,255,255,.75)}
+.hero h1 .accent{background:linear-gradient(92deg,#c2410c,#f97316 55%,#ffb703);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:1.12rem;color:#4a3a2e}
+.hero-search{max-width:700px;border-radius:999px;padding:6px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border:1px solid rgba(232,93,4,.32);box-shadow:0 22px 48px rgba(124,45,18,.22),inset 0 1px 0 #fff;transition:box-shadow .25s,border-color .25s}
+.hero-search:focus-within{border-color:#e85d04;box-shadow:0 0 0 4px rgba(232,93,4,.18),0 24px 52px rgba(124,45,18,.26)}
+.hero-search input{background:transparent;padding:13px 22px}
+.hero-search button{border-radius:999px;padding:13px 34px;background:linear-gradient(135deg,#f97316,#e85d04 55%,#c2410c);box-shadow:0 10px 24px rgba(232,93,4,.42);transition:transform .2s,box-shadow .2s}
+.hero-search button:hover{background:linear-gradient(135deg,#fb923c,#f97316 55%,#e85d04);transform:translateY(-1px);box-shadow:0 14px 30px rgba(232,93,4,.5)}
+.hero-search .search-results{border-radius:20px;border-color:#f3c49b;box-shadow:0 26px 56px rgba(60,30,5,.24)}
+.hero-tags{margin-top:20px;color:#6b5a4e;font-weight:600}
+.hero-tags button{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(232,93,4,.35);color:#7c2d12;padding:6px 17px;box-shadow:0 5px 16px rgba(124,45,18,.12);transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.hero-tags button:hover{background:#141414;border-color:#141414;color:#ffb703;transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,20,20,.28)}
+.hero-stats{gap:14px;border-top:0;margin-top:42px;max-width:760px}
+.hero-stats li{flex:1 1 130px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);border:1px solid rgba(232,93,4,.28);border-radius:20px;padding:16px 10px 13px;box-shadow:0 14px 32px rgba(124,45,18,.14),inset 0 1px 0 #fff;transition:transform .25s,box-shadow .25s}
+.hero-stats li:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(124,45,18,.2),inset 0 1px 0 #fff}
+.hero-stats strong{font-size:1.85rem;background:linear-gradient(92deg,#c2410c,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats span{color:#6b5a4e;font-weight:600}
+.hero-credit{background:rgba(255,255,255,.65);border-radius:999px;padding:1px 10px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* সেকশন: বেশি শ্বাস, হালকা উষ্ণ alt ব্যাকগ্রাউন্ড, শিরোনামে কমলা বার */
+.section{padding:74px 0}
+.section-alt{background:linear-gradient(180deg,#fffaf3,#fff4ea 55%,#fffaf3);border-top:1px solid #ffe3c7;border-bottom:1px solid #ffe3c7}
+.section-head{margin-bottom:34px;align-items:flex-end}
+.kicker{display:inline-block;background:#141414;color:#ffb703;font-size:.85rem;letter-spacing:.04em;padding:.32rem .9rem;border-radius:999px;margin-bottom:.6rem;box-shadow:0 8px 20px rgba(20,20,20,.2)}
+.section-head h2{position:relative;padding-bottom:12px;font-size:clamp(1.65rem,3.6vw,2.3rem)}
+.section-head h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,#e85d04,#ffb703)}
+.section-head .text-link{flex:none;background:#fff;border:1.5px solid #e85d04;color:#c2410c;padding:.62rem 1.2rem;border-radius:999px;box-shadow:0 8px 20px rgba(232,93,4,.15);transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.section-head .text-link:hover{background:linear-gradient(135deg,#f97316,#e85d04);color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 14px 28px rgba(232,93,4,.34)}
+
+/* কার্ড: বড় radius, উষ্ণ বর্ডার, নরম ছায়া, hover lift + ছবি জুম */
+.card-grid{gap:22px}
+.guide-card{border:1px solid #f3e2d3;border-radius:22px;box-shadow:0 10px 28px rgba(124,45,18,.09);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.guide-thumb{min-height:168px}
+.guide-thumb img{transition:transform .55s ease}
+.guide-body{padding:20px 22px 22px;gap:10px}
+.guide-body h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;font-size:1.16rem}
+.chip{background:#fff4ea;border-color:#f6ddc8;color:#7c2d12}
+.guide-link{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:#fff4ea;border:1px solid #f0c9a8;color:#c2410c;border-radius:999px;padding:5px 16px;transition:background .2s,color .2s,border-color .2s}
+.guide-card:hover .guide-link{background:linear-gradient(135deg,#f97316,#e85d04);border-color:#e85d04;color:#fff;text-decoration:none}
+.division-grid{gap:18px}
+.division-card{min-height:212px;border-radius:22px;padding:24px 22px;box-shadow:0 14px 34px rgba(124,45,18,.18)}
+.division-card::before{background:linear-gradient(180deg,rgba(20,20,20,.02) 26%,rgba(20,20,20,.78))}
+.division-card h3{font-size:1.55rem}
+.division-card .emoji{background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.45)}
+.division-card .count{background:linear-gradient(135deg,#f97316,#e85d04);box-shadow:0 8px 20px rgba(232,93,4,.45);padding:4px 14px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .guide-card:hover,.division-card:hover{transform:translateY(-6px);box-shadow:0 26px 52px rgba(124,45,18,.22);border-color:#f0c9a8}
+  .guide-card:hover .guide-thumb img{transform:scale(1.07)}
+  .division-card:hover .division-photo{transform:scale(1.08)}
+}
+
+/* মাসিক সাজেশন: পিল ন্যাভ + কার্ড ছবি */
+.monthly-nav{background:#fff;border:1px solid #f0c9a8;border-radius:999px;padding:4px;box-shadow:0 8px 22px rgba(124,45,18,.1)}
+.monthly-nav button{border:0;background:transparent;padding:8px 18px}
+.monthly-nav button:hover{background:linear-gradient(135deg,#f97316,#e85d04);color:#fff}
+.monthly-thumb{height:172px}
+.monthly-month{background:linear-gradient(135deg,#f97316,#e85d04);box-shadow:0 8px 20px rgba(232,93,4,.45);padding:3px 14px;z-index:2}
+.monthly-sub{font-size:1.02rem}
+
+/* ম্যাপ সেকশন: আধুনিক ফ্রেম (ম্যাপের ভেতরের কাজ আগের মতোই) */
+#map .map-box{border:1px solid #f3c49b;border-radius:28px;padding:18px;background:linear-gradient(180deg,#fffaf3,#fff3e4);box-shadow:0 18px 44px rgba(232,93,4,.13)}
+.map-mode-toggle{box-shadow:0 8px 22px rgba(124,45,18,.1)}
+.map-mode-toggle button{transition:background .2s,color .2s,box-shadow .2s}
+.map-mode-toggle button.active{background:linear-gradient(135deg,#f97316,#e85d04);box-shadow:0 8px 20px rgba(232,93,4,.4)}
+.place-chip{transition:transform .18s,box-shadow .18s,border-color .18s,background .18s,color .18s;box-shadow:0 4px 14px rgba(124,45,18,.07)}
+.place-chip:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(232,93,4,.2)}
+.place-map-search input{border-radius:999px;box-shadow:0 8px 24px rgba(232,93,4,.1)}
+.trip-plan-btn{border-radius:999px;box-shadow:0 10px 24px rgba(20,20,20,.24);transition:transform .2s,background .2s}
+.trip-plan-btn:hover{transform:translateY(-2px)}
+.map-hint{font-weight:600;color:#9a6a4a}
+
+/* স্ক্রলে reveal — JS .reveal যোগ করে, দেখা গেলে .in; JS না থাকলে সব স্বাভাবিক */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.card-grid .reveal:nth-child(3n+2),.division-grid .reveal:nth-child(4n+2){transition-delay:.08s}
+.card-grid .reveal:nth-child(3n),.division-grid .reveal:nth-child(4n+3){transition-delay:.16s}
+.division-grid .reveal:nth-child(4n){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero-photo img{transform:none}
+  .guide-card,.division-card,.hero-stats li,.hero-tags button{transition:none}
+}
+
+/* মোবাইল */
+@media(max-width:820px){
+  .section{padding:52px 0}
+  .hero-content{padding:56px 0 48px}
+}
+@media(max-width:560px){
+  .hero-content{padding:44px 0 40px}
+  .hero h1{font-size:2rem}
+  .hero-sub{font-size:1.04rem}
+  .hero-search{border-radius:24px;padding:7px}
+  .hero-search input{padding:13px 16px}
+  .hero-search button{border-radius:18px}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+  .hero-stats li{padding:13px 6px 11px;border-radius:18px}
+  .hero-stats strong{font-size:1.55rem}
+  .section{padding:46px 0}
+  .section-head{margin-bottom:24px}
+  .section-head .text-link{padding:.55rem 1.05rem}
+  .guide-card,.division-card{border-radius:19px}
+  .division-card{min-height:168px}
+  .guide-thumb{min-height:150px}
+  .monthly-thumb{height:158px}
+  .monthly-nav{width:100%}
+  .monthly-nav button{flex:1;padding:9px 4px;font-size:.92rem}
+  #map .map-box{border-radius:20px;padding:10px}
+}
