@@ -1326,7 +1326,9 @@ body{top:0!important}
 .hero-stats{gap:14px;border-top:0;margin-top:42px;max-width:760px}
 .hero-stats li{flex:1 1 130px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);border:1px solid rgba(232,93,4,.28);border-radius:20px;padding:16px 10px 13px;box-shadow:0 14px 32px rgba(124,45,18,.14),inset 0 1px 0 #fff;transition:transform .25s,box-shadow .25s}
 .hero-stats li:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(124,45,18,.2),inset 0 1px 0 #fff}
-.hero-stats strong{font-size:1.85rem;background:linear-gradient(92deg,#c2410c,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats strong{font-size:1.85rem;background:linear-gradient(92deg,#c2410c,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.hero-stats strong.counted{animation:stat-pop .45s ease}
+@keyframes stat-pop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
 .hero-stats span{color:#6b5a4e;font-weight:600}
 .hero-credit{background:rgba(255,255,255,.65);border-radius:999px;padding:1px 10px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
@@ -1644,3 +1646,70 @@ body{top:0!important}
   .nav-bell-panel{position:fixed;top:76px;left:12px;right:12px;width:auto;max-height:calc(100dvh - 180px);z-index:95}
 }
 @media(prefers-reduced-motion:reduce){.nav-bell{transition:none}.nav-bell:hover{transform:none}}
+
+/* ===== কার্ড অ্যানিমেশন: হোভারে লিফট+ছবি জুম+শাইন, ক্লিক/ট্যাপে প্রেস =====
+   বিভাগ / মাসিক / জনপ্রিয় / সর্বশেষ / সব পোস্ট কার্ডে (guide-card) */
+.guide-card,.district-card,.read-mini,.explore-tile{position:relative}
+.guide-card,.division-card,.district-card,.read-mini,.explore-tile{
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .32s cubic-bezier(.22,.9,.3,1.2),box-shadow .32s ease,border-color .32s ease;
+}
+/* শাইন সুইপ — আলোর ঝলক কার্ডের ওপর দিয়ে যাবে */
+.guide-card::after,.division-card::after,.district-card::after,.read-mini::after,.explore-tile::after{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);
+  transform:translateX(-170%);transition:transform .75s ease;
+}
+.guide-thumb,.monthly-thumb{overflow:hidden}
+.guide-thumb img,.monthly-thumb img,.division-photo,.read-mini-thumb img{
+  transition:transform .6s cubic-bezier(.22,.9,.3,1);
+}
+.guide-link,.division-card .count,.read-mini-pill,.monthly-month{
+  transition:transform .3s ease,background .25s ease,color .25s ease,border-color .25s ease,box-shadow .3s ease;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .guide-card:hover,.division-card:hover{
+    transform:translateY(-8px) scale(1.015);
+    box-shadow:0 30px 58px rgba(124,45,18,.26);border-color:#f0b98a;
+  }
+  .district-card:hover,.read-mini:hover,.explore-tile:hover{
+    transform:translateY(-5px) scale(1.01);
+    box-shadow:0 20px 42px rgba(124,45,18,.2);border-color:#f0b98a;
+  }
+  .guide-card:hover::after,.division-card:hover::after,.district-card:hover::after,
+  .read-mini:hover::after,.explore-tile:hover::after{transform:translateX(170%)}
+  .guide-card:hover .guide-thumb img,.guide-card:hover .monthly-thumb img,
+  .division-card:hover .division-photo,.read-mini:hover .read-mini-thumb img{
+    transform:scale(1.1) rotate(.6deg);
+  }
+  .guide-card:hover .guide-link{transform:translateX(5px);box-shadow:0 8px 20px rgba(232,93,4,.4)}
+  .division-card:hover .count{transform:translateX(5px)}
+  .division-card:hover .emoji{transform:scale(1.12) rotate(-6deg)}
+  .guide-card:hover .monthly-month{transform:translateY(-2px)}
+  .read-mini:hover .read-mini-pill{transform:translateX(4px)}
+  /* reveal-এর stagger delay যেন হোভারে দেরি না করে */
+  .guide-card.reveal.in:hover,.division-card.reveal.in:hover{transition-delay:0s}
+}
+/* কীবোর্ড ফোকাসেও একই লিফট */
+@media(prefers-reduced-motion:no-preference){
+  .guide-card:focus-visible,.division-card:focus-visible,.district-card:focus-visible,
+  .read-mini:focus-visible,.explore-tile:focus-visible{
+    transform:translateY(-6px);box-shadow:0 26px 52px rgba(124,45,18,.24);
+  }
+  /* ক্লিক / মোবাইল ট্যাপ: চাপ খাওয়ার অনুভূতি */
+  .guide-card:active,.division-card:active,.district-card:active,
+  .read-mini:active,.explore-tile:active{
+    transform:scale(.965);transition-duration:.12s;
+    box-shadow:0 10px 24px rgba(124,45,18,.2);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .guide-card,.division-card,.district-card,.read-mini,.explore-tile,
+  .guide-thumb img,.monthly-thumb img,.division-photo,.read-mini-thumb img,
+  .guide-link,.division-card .count,.read-mini-pill,.monthly-month{transition:none}
+  .guide-card::after,.division-card::after,.district-card::after,
+  .read-mini::after,.explore-tile::after{display:none}
+  .guide-card:hover,.division-card:hover,.district-card:hover,.read-mini:hover,.explore-tile:hover,
+  .guide-card:active,.division-card:active,.district-card:active,.read-mini:active,.explore-tile:active,
+  .guide-card:hover .guide-thumb img,.division-card:hover .division-photo{transform:none}
+}

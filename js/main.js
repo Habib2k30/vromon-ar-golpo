@@ -178,3 +178,41 @@ document.getElementById("latestGrid").innerHTML = latestGuides.map(guideCardHTML
   const mg=document.getElementById("monthlyGrid");
   if(mg) new MutationObserver(()=>[...mg.children].forEach(c=>{ c.classList.add("reveal","in"); })).observe(mg,{childList:true});
 })();
+
+// --- হিরো স্ট্যাটস: সংখ্যা গুনে ওঠা (৬৪ / ৮ / পোস্ট / হোটেল) ---
+(function(){
+  const nums=[...document.querySelectorAll(".hero-stats strong[data-count]")];
+  if(!nums.length) return;
+  // অ্যানিমেশন কমানো থাকলে বা IntersectionObserver না থাকলে
+  // HTML-এ লেখা আসল সংখ্যাই থেকে যাবে — কিছু বদলানো হবে না।
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if(!("IntersectionObserver" in window)) return;
+  const DURATION=1500;
+  const easeOutCubic=t=>1-Math.pow(1-t,3);
+  const animate=el=>{
+    const target=parseInt(el.dataset.count,10);
+    if(!isFinite(target)||target<=0) return;
+    const finalText=el.textContent;
+    el.classList.add("counting");
+    let start=null;
+    const step=now=>{
+      if(start===null) start=now;
+      const t=Math.min((now-start)/DURATION,1);
+      el.textContent=bn(target*easeOutCubic(t));
+      if(t<1) requestAnimationFrame(step);
+      else { el.textContent=finalText; el.classList.remove("counting"); el.classList.add("counted"); }
+    };
+    el.textContent=bn(0);
+    requestAnimationFrame(step);
+  };
+  // একবারই চলবে: দেখা গেলেই শুরু, তারপর আর নয়
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const i=nums.indexOf(e.target);
+      setTimeout(()=>animate(e.target),Math.max(i,0)*120);
+    });
+  },{threshold:.4});
+  nums.forEach(el=>io.observe(el));
+})();

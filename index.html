@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bf">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bh">
 <link rel="icon" href="images/logo.png">
 </head>
 <body>
@@ -81,7 +81,7 @@
         <button data-search="বান্দরবান">বান্দরবান</button>
       </div>
 
-      <ul class="hero-stats"><li><strong>৬৪</strong><span>জেলার গাইড</span></li><li><strong>৮</strong><span>বিভাগ</span></li><li><strong data-stat="posts">৩৫৬</strong><span>পোস্ট</span></li><li><strong>৭৪৮</strong><span>হোটেল ও রিসোর্ট</span></li></ul>
+      <ul class="hero-stats"><li><strong data-count="64">৬৪</strong><span>জেলার গাইড</span></li><li><strong data-count="8">৮</strong><span>বিভাগ</span></li><li><strong data-stat="posts" data-count="356">৩৫৬</strong><span>পোস্ট</span></li><li><strong data-count="748">৭৪৮</strong><span>হোটেল ও রিসোর্ট</span></li></ul>
     </div>
   </section>
 
@@ -98,6 +98,8 @@
       <div class="division-grid" id="divisionGrid"></div>
     </div>
   </section>
+
+
 
 
 
@@ -199,6 +201,8 @@
         <div class="map-box">
           <svg id="bdMap" class="bd-map" viewBox="0 0 460 652" tabindex="0" role="group" aria-label="বাংলাদেশের মানচিত্র — হুইল বা পিঞ্চে জুম, ড্র্যাগে সরান, জেলায় ক্লিক করুন"></svg>
           <!-- PLACE CARD --><div class="place-card map-side-panel" id="placeCard" hidden></div><!-- /PLACE CARD -->
+          
+          
           
           
           
@@ -398,8 +402,10 @@
 
 
 
+
+
 <script src="js/monthly.js?v=20261216ag" defer></script>
-<script src="js/main.js?v=20261216az" defer></script><script src="js/search.js?v=20261216bc" defer></script>
+<script src="js/main.js?v=20261216bg" defer></script><script src="js/search.js?v=20261216bc" defer></script>
 <script>
 (function(){var done=false;function load(){if(done)return;done=true;["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an","js/map.js?v=20261216at","js/place-pins-data.js?v=20261216ao","js/place-map.js?v=20261216av"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
 var sec=document.getElementById("map");

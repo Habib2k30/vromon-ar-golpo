@@ -143,3 +143,22 @@
   .related-grid{grid-template-columns:1fr;gap:14px}
   .related-title{font-size:1rem}
 }
+
+/* সম্পর্কিত কার্ড: হোভার লিফট+শাইন, ট্যাপে প্রেস (style.css-এর কার্ড অ্যানিমেশনের সাথে মিলিয়ে) */
+.related-card{position:relative;-webkit-tap-highlight-color:transparent;transition:transform .32s cubic-bezier(.22,.9,.3,1.2),box-shadow .32s ease,border-color .32s ease}
+.related-card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);transform:translateX(-170%);transition:transform .75s ease}
+.related-thumb{overflow:hidden}
+.related-thumb img{transition:transform .6s cubic-bezier(.22,.9,.3,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .related-card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 24px 48px rgba(124,45,18,.22);border-color:#f0b98a}
+  .related-card:hover::after{transform:translateX(170%)}
+  .related-card:hover .related-thumb img{transform:scale(1.1) rotate(.6deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .related-card:active{transform:scale(.965);transition-duration:.12s}
+}
+@media(prefers-reduced-motion:reduce){
+  .related-card,.related-thumb img{transition:none}
+  .related-card::after{display:none}
+  .related-card:hover,.related-card:active,.related-card:hover .related-thumb img{transform:none}
+}

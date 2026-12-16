@@ -341,7 +341,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bf"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bh"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bh">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -559,11 +559,13 @@ def update_hero_stats(posts):
     hotels = 0
     data = ROOT / "js" / "hotels-data.js"
     if data.exists(): hotels = data.read_text(encoding="utf-8").count('"slug":')
+    # data-count: হোমপেজে সংখ্যা গুনে ওঠার অ্যানিমেশনের লক্ষ্য (js/main.js);
+    # লেখা সংখ্যাটাই আসল — JS না থাকলে/অ্যানিমেশন বন্ধ থাকলেও ঠিক সংখ্যা দেখায়।
     stats = (f'<ul class="hero-stats">'
-             f'<li><strong>{bn_num(len(districts))}</strong><span>জেলার গাইড</span></li>'
-             f'<li><strong>{bn_num(len(divisions))}</strong><span>বিভাগ</span></li>'
-             f'<li><strong data-stat="posts">{bn_num(len(posts))}</strong><span>পোস্ট</span></li>'
-             f'<li><strong>{bn_num(hotels)}</strong><span>হোটেল ও রিসোর্ট</span></li></ul>')
+             f'<li><strong data-count="{len(districts)}">{bn_num(len(districts))}</strong><span>জেলার গাইড</span></li>'
+             f'<li><strong data-count="{len(divisions)}">{bn_num(len(divisions))}</strong><span>বিভাগ</span></li>'
+             f'<li><strong data-stat="posts" data-count="{len(posts)}">{bn_num(len(posts))}</strong><span>পোস্ট</span></li>'
+             f'<li><strong data-count="{hotels}">{bn_num(hotels)}</strong><span>হোটেল ও রিসোর্ট</span></li></ul>')
     text = idx.read_text(encoding="utf-8")
     text2 = re.sub(r'<ul class="hero-stats">.*?</ul>', stats, text, count=1, flags=re.S)
     if text2 != text: idx.write_text(text2, encoding="utf-8")
