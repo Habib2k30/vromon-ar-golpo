@@ -1749,3 +1749,26 @@ body{top:0!important}
 .pe-check-hint{line-height:1.7}
 #pePublishBtn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
 .post-disclaimer{text-align:left}
+
+/* হিরো স্ট্যাটসের নিচে সর্বশেষ ৫ পোস্টের সারি */
+.latest-strip{margin:26px auto 0;max-width:980px;text-align:left}
+.latest-strip-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-weight:800;color:#141414}
+.latest-strip-head a{color:#c2410c;text-decoration:none;font-size:.92rem;white-space:nowrap}
+.latest-strip-head a:hover{text-decoration:underline}
+.latest-strip-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.latest-strip-card{display:flex;flex-direction:column;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(232,93,4,.3);border-radius:18px;overflow:hidden;text-decoration:none;color:#141414;box-shadow:0 12px 28px rgba(124,45,18,.13);transition:transform .25s,box-shadow .25s,border-color .25s}
+.latest-strip-card:hover,.latest-strip-card:focus-visible{transform:translateY(-5px);border-color:#e85d04;box-shadow:0 20px 40px rgba(124,45,18,.22)}
+.latest-strip-card:active{transform:scale(.97)}
+.latest-strip-thumb{display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#fff4ea,#ffd9bd)}
+.latest-strip-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.latest-strip-card:hover .latest-strip-thumb img{transform:scale(1.08)}
+.latest-strip-body{display:flex;flex-direction:column;gap:5px;padding:11px 12px 12px;flex:1}
+.latest-strip-meta{font-size:.74rem;font-weight:700;color:#c2410c}
+.latest-strip-title{font-weight:800;line-height:1.45;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.latest-strip-more{margin-top:auto;font-size:.82rem;font-weight:800;color:#e85d04}
+@media (max-width:900px){
+  .latest-strip-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .latest-strip-track::-webkit-scrollbar{display:none}
+  .latest-strip-card{flex:0 0 min(72vw,280px);scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.latest-strip-card,.latest-strip-thumb img{transition:none}}

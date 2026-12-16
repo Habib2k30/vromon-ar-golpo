@@ -341,7 +341,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bn"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bm">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bo"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216bm">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -582,6 +582,46 @@ def update_hero_stats(posts):
     text2 = re.sub(r'<ul class="hero-stats">.*?</ul>', stats, text, count=1, flags=re.S)
     if text2 != text: idx.write_text(text2, encoding="utf-8")
     print(f"hero stats: {len(districts)} districts, {len(divisions)} divisions, {len(posts)} posts, {hotels} hotels")
+
+BN_MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"]
+def bn_date(iso):
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", iso or "")
+    if not m: return iso or ""
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    return f"{bn_num(d)} {BN_MONTHS[mo-1]} {bn_num(y)}" if 1 <= mo <= 12 else iso
+
+def latest_strip_home(posts):
+    """হিরো স্ট্যাটসের ঠিক নিচে সর্বশেষ ৫ পোস্টের সারি (ছবিসহ)।
+    posts তারিখ অনুযায়ী সাজানো (নতুন আগে) — নতুন পোস্ট এলেই নিজে বদলায়।
+    থাম্বনেইলে ক্রেডিট নেই (ক্রেডিট পোস্টের ভেতরে)।"""
+    idx = ROOT / "index.html"
+    if not idx.exists(): return
+    # একই তারিখের অনেক পোস্ট থাকলে ফাইলের সর্বশেষ বদলের সময় অনুযায়ী আগে
+    latest = sorted(posts, key=lambda p: (p.get("date",""),
+                    (CONTENT / f"{p['slug']}.md").stat().st_mtime
+                    if (CONTENT / f"{p['slug']}.md").exists() else 0), reverse=True)
+    cards = []
+    for p in latest[:5]:
+        img, onerror = post_card_image(p)
+        meta = " · ".join(x for x in [p.get("category",""), bn_date(p.get("date",""))] if x)
+        cards.append(
+            f'<a class="latest-strip-card" href="posts/{p["slug"]}">'
+            f'<span class="latest-strip-thumb"><img src="{html.escape(img)}" alt="" loading="lazy" decoding="async" onerror="{onerror}"></span>'
+            f'<span class="latest-strip-body"><span class="latest-strip-meta">{html.escape(meta)}</span>'
+            f'<span class="latest-strip-title">{html.escape(p["title"])}</span>'
+            f'<span class="latest-strip-more">পড়ুন →</span></span></a>')
+    strip = ('<!-- LATEST-STRIP-START -->\n'
+             '<div class="latest-strip" aria-label="সর্বশেষ ৫টি পোস্ট">'
+             '<div class="latest-strip-head"><span>🆕 সর্বশেষ পোস্ট</span>'
+             '<a href="posts/">সব পোস্ট →</a></div>'
+             f'<div class="latest-strip-track">{"".join(cards)}</div></div>\n'
+             '<!-- LATEST-STRIP-END -->')
+    text = idx.read_text(encoding="utf-8")
+    text = re.sub(r"<!-- LATEST-STRIP-START -->.*?<!-- LATEST-STRIP-END -->", "", text, count=1, flags=re.S)
+    text, n = re.subn(r'(<ul class="hero-stats">.*?</ul>)', r"\1\n      " + strip.replace("\\", "\\\\"), text, count=1, flags=re.S)
+    if n: idx.write_text(text, encoding="utf-8")
+    print(f"latest strip: {min(5,len(posts))} posts below hero stats")
+
 
 def famous_page(posts):
     """বিখ্যাত দর্শনীয় স্থান পেজ (/famous) — জনপ্রিয় চিহ্নিত দর্শনীয় স্থান
@@ -1674,6 +1714,7 @@ def main():
     refresh_district_post_sections()
     refresh_division_pages()
     update_hero_stats(posts)
+    latest_strip_home(posts)
     monthly_home(posts)
     place_map_home(posts)
     print(f"posts built: {len(posts)} (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}, explore {explore_count}; + hotels.html, popular.html, famous.html, explore.html, posts-index, search-index {search_docs} docs, sitemap)")
