@@ -429,7 +429,7 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261216p"><link rel="stylesheet" href="css/district.css"><link rel="stylesheet" href="css/train.css?v=20261216k">
+<link rel="stylesheet" href="css/style.css?v=20261216q"><link rel="stylesheet" href="css/district.css"><link rel="stylesheet" href="css/train.css?v=20261216k">
 </head><body>
 {header("", "train")}
 <main>{main_html}</main>
