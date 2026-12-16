@@ -235,3 +235,32 @@
   .route-icon{width:46px;height:46px}
   .train-cta{padding:34px 20px}
 }
+
+/* --- হিরো ট্রেন: ইঞ্জিন + ৩ বগি (2026-12-16) --- */
+.hero-train{display:flex;align-items:flex-end;gap:.14em;font-size:34px;bottom:30px;filter:drop-shadow(0 7px 10px rgba(0,0,0,.5))}
+.ht-unit{position:relative;flex:none;animation:htbob .55s ease-in-out infinite alternate}
+.ht-bogie{width:1.95em;height:.92em;border-radius:.16em .16em .1em .1em;background:linear-gradient(180deg,#fff7ee 0 34%,#e85d04 34% 78%,#141414 78%);box-shadow:inset 0 0 0 .045em rgba(20,20,20,.55)}
+.ht-bogie.b2{background:linear-gradient(180deg,#fff7ee 0 34%,#ffb703 34% 78%,#141414 78%)}
+.ht-bogie.b3{background:linear-gradient(180deg,#fff7ee 0 34%,#c2410c 34% 78%,#141414 78%)}
+.ht-roof{position:absolute;left:-.05em;right:-.05em;top:-.13em;height:.16em;border-radius:.12em;background:#141414}
+.ht-wins{position:absolute;left:.14em;right:.14em;top:.1em;display:flex;gap:.11em}
+.ht-wins i{flex:1;height:.3em;border-radius:.06em;background:linear-gradient(160deg,#fff,#ffd9bd);box-shadow:inset 0 0 0 .035em rgba(20,20,20,.6)}
+.ht-door{position:absolute;right:.09em;top:.08em;width:.2em;height:.68em;border-radius:.05em;background:rgba(20,20,20,.75)}
+.ht-loco{width:2.15em;height:1.05em;border-radius:.18em .42em .12em .12em;background:linear-gradient(180deg,#2b2b2b 0 30%,#e85d04 30% 76%,#141414 76%);box-shadow:inset 0 0 0 .045em rgba(0,0,0,.6)}
+.ht-cab{position:absolute;left:.12em;top:-.34em;width:.72em;height:.42em;border-radius:.12em .12em 0 0;background:#141414}
+.ht-cab i{position:absolute;inset:.07em .09em;border-radius:.06em;background:linear-gradient(160deg,#fff,#ffd9bd)}
+.ht-nose-win{position:absolute;right:.16em;top:.12em;width:.42em;height:.3em;border-radius:.06em;background:linear-gradient(160deg,#fff,#ffd9bd);box-shadow:inset 0 0 0 .035em rgba(0,0,0,.55)}
+.ht-light{position:absolute;right:-.04em;top:.52em;width:.13em;height:.13em;border-radius:50%;background:#ffb703;box-shadow:0 0 .35em .12em rgba(255,183,3,.75)}
+.ht-stack{position:absolute;right:.55em;top:-.24em;width:.2em;height:.26em;border-radius:.05em;background:#141414}
+.ht-smoke{position:absolute;right:.48em;top:-.5em;width:.26em;height:.26em;border-radius:50%;background:rgba(255,255,255,.85);animation:htsmoke 1.4s ease-out infinite}
+.ht-smoke.s2{animation-delay:.45s}.ht-smoke.s3{animation-delay:.9s}
+.ht-wheels{position:absolute;left:.16em;right:.16em;bottom:-.17em;display:flex;justify-content:space-between}
+.ht-wheels i{width:.3em;height:.3em;border-radius:50%;background:radial-gradient(circle,#ffd9bd 0 22%,#141414 24% 62%,#e85d04 64% 78%,#141414 80%);animation:htspin .7s linear infinite}
+.ht-link{align-self:center;width:.16em;height:.09em;margin-bottom:.28em;border-radius:.05em;background:#141414;flex:none}
+@keyframes htbob{from{transform:translateY(0)}to{transform:translateY(-.045em)}}
+@keyframes htspin{to{transform:rotate(360deg)}}
+@keyframes htsmoke{0%{transform:translate(0,0) scale(.6);opacity:.9}100%{transform:translate(-.7em,-.75em) scale(1.7);opacity:0}}
+@media(max-width:860px){.hero-train{font-size:25px;bottom:30px}}
+.hero-train .ht-unit:nth-child(3){animation-delay:.12s}
+.hero-train .ht-unit:nth-child(5){animation-delay:.24s}
+.hero-train .ht-unit:nth-child(7){animation-delay:.36s}

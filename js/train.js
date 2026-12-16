@@ -144,8 +144,26 @@
   var hero = document.querySelector(".train-hero");
   if (hero) {
     var train = document.createElement("span");
-    train.className = "hero-train"; train.textContent = "🚆";
+    train.className = "hero-train";
     train.setAttribute("aria-hidden", "true");
+    // ইঞ্জিনের পেছনে ৩টি বগি — জানালা, দরজা, চাকাসহ
+    function bogie(cls) {
+      var b = document.createElement("span");
+      b.className = "ht-unit ht-bogie " + cls;
+      b.innerHTML = '<span class="ht-roof"></span><span class="ht-wins"><i></i><i></i><i></i><i></i></span>' +
+        '<span class="ht-door"></span><span class="ht-wheels"><i></i><i></i></span>';
+      return b;
+    }
+    function link() { var l = document.createElement("span"); l.className = "ht-link"; return l; }
+    var loco = document.createElement("span");
+    loco.className = "ht-unit ht-loco";
+    loco.innerHTML = '<span class="ht-smoke"></span><span class="ht-smoke s2"></span><span class="ht-smoke s3"></span>' +
+      '<span class="ht-stack"></span><span class="ht-cab"><i></i></span><span class="ht-nose-win"></span>' +
+      '<span class="ht-light"></span><span class="ht-wheels"><i></i><i></i><i></i></span>';
+    train.appendChild(bogie("b3")); train.appendChild(link());
+    train.appendChild(bogie("b2")); train.appendChild(link());
+    train.appendChild(bogie("b1")); train.appendChild(link());
+    train.appendChild(loco);
     hero.appendChild(train);
     var visible = true, start = null;
     if ("IntersectionObserver" in window) {
@@ -154,8 +172,9 @@
     (function move(ts) {
       if (visible) {
         if (start === null) start = ts;
-        var w = hero.clientWidth + 90;
-        var x = ((ts - start) / 14000 % 1) * w - 80;
+        var tw = train.offsetWidth || 300;
+        var w = hero.clientWidth + tw + 40;
+        var x = ((ts - start) / 16000 % 1) * w - tw - 20;
         train.style.transform = "translateX(" + x + "px)";
       } else start = null;
       requestAnimationFrame(move);

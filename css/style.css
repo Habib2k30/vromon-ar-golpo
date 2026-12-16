@@ -1076,3 +1076,70 @@ body{top:0!important}
 .place-related-card img{width:64px;height:48px;object-fit:cover;border-radius:8px;flex:0 0 auto}
 .place-related-card strong{display:block;color:#1a1a1a;font-size:.92rem;line-height:1.4}
 .place-related-card small{color:#7c2d12;font-weight:700}
+
+/* ===== খাবারের ম্যাপ সেকশন: সৌন্দর্য পলিশ (উষ্ণ রঙ, সবুজ নেই) ===== */
+#food-map{position:relative;overflow:hidden;background:
+  radial-gradient(560px 300px at 12% 0%,rgba(255,183,3,.16),transparent 65%),
+  radial-gradient(620px 340px at 88% 12%,rgba(232,93,4,.13),transparent 65%),
+  linear-gradient(180deg,#fffaf3 0%,#fff3e4 55%,#fffaf3 100%)}
+#food-map .section-head{align-items:flex-end;margin-bottom:20px}
+#food-map .kicker{display:inline-block;background:#141414;color:#ffb703;font-weight:700;font-size:.85rem;letter-spacing:.04em;padding:.32rem .85rem;border-radius:999px;margin-bottom:.55rem}
+#food-map h2{font-family:"Noto Serif Bengali","Hind Siliguri",serif;font-size:clamp(1.55rem,3.4vw,2.25rem);line-height:1.3;color:#141414}
+#food-map .section-head .text-link{flex:none;background:#fff;border:1.5px solid #e85d04;color:#c2410c;font-weight:700;text-decoration:none;padding:.6rem 1.1rem;border-radius:999px;box-shadow:0 6px 18px rgba(232,93,4,.14);transition:transform .18s,background .18s,color .18s}
+#food-map .section-head .text-link:hover{background:#e85d04;color:#fff;transform:translateY(-2px)}
+.food-map-wrap{max-width:1020px}
+.food-map-stats{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin:2px auto 14px}
+.food-map-stats span{background:rgba(255,255,255,.92);border:1px solid #ffd9bd;border-radius:999px;padding:.42rem 1rem;font-size:.92rem;color:#7c2d12;box-shadow:0 5px 16px rgba(232,93,4,.10)}
+.food-map-stats strong{color:#c2410c;font-size:1.05rem}
+.food-map-tools{max-width:680px;margin-bottom:16px}
+.food-map-search input{padding:15px 20px;border:1.5px solid #f3c49b;background:rgba(255,255,255,.97);box-shadow:0 10px 28px rgba(232,93,4,.14),inset 0 1px 0 #fff;transition:border-color .18s,box-shadow .18s}
+.food-map-search input:hover{border-color:#e85d04}
+.food-map-search input:focus{outline:none;border-color:#e85d04;box-shadow:0 0 0 4px rgba(232,93,4,.18),0 12px 30px rgba(232,93,4,.18)}
+.food-map-chips{gap:.55rem;margin-bottom:12px}
+.food-map-chip{display:inline-flex;align-items:center;gap:.1rem;border:1.5px solid #f3c49b;background:rgba(255,255,255,.94);color:#3d2b1f;font-weight:600;padding:.5rem 1rem;box-shadow:0 4px 14px rgba(124,45,18,.08);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s,color .18s}
+.food-map-chip i{width:13px;height:13px;border-radius:50%;margin-right:7px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(124,45,18,.28),0 2px 5px rgba(124,45,18,.25)}
+.food-map-chip small{opacity:.65;font-weight:700;margin-left:3px}
+.food-map-chip:hover{transform:translateY(-2px);border-color:#e85d04;color:#c2410c;box-shadow:0 9px 22px rgba(232,93,4,.20)}
+.food-map-chip.active{background:linear-gradient(135deg,#e85d04,#c2410c);border-color:#c2410c;color:#fff;box-shadow:0 10px 24px rgba(232,93,4,.35)}
+.food-map-chip.active small{opacity:.85}
+.food-map-count{display:table;margin:0 auto 14px;background:#141414;color:#ffd9bd;font-size:.9rem;font-weight:600;padding:.42rem 1.05rem;border-radius:999px;box-shadow:0 8px 20px rgba(20,20,20,.22)}
+.food-map-count:empty{display:none}
+.food-map-box{border:1px solid #f3c49b;border-radius:28px;padding:20px 12px 12px;background:
+  radial-gradient(rgba(232,93,4,.10) 1.2px,transparent 1.3px) 0 0/22px 22px,
+  radial-gradient(520px 320px at 50% 38%,rgba(255,183,3,.20),transparent 70%),
+  linear-gradient(180deg,#fffdf8,#fff1de);
+  box-shadow:0 24px 54px rgba(124,45,18,.16),0 4px 14px rgba(124,45,18,.08),inset 0 1px 0 #fff}
+.food-map-svg{position:relative;z-index:1}
+.food-map-district{stroke:#fffaf3;stroke-width:calc(1.15px / var(--map-zoom,1));stroke-linejoin:round;transition:opacity .25s,filter .18s,stroke .15s}
+.food-map-district:hover,.food-map-district:focus-visible{stroke:#141414;stroke-width:calc(2px / var(--map-zoom,1));filter:brightness(1.09) saturate(1.12) drop-shadow(0 3px 5px rgba(124,45,18,.35));outline:none}
+.food-map-district.selected{fill:#e85d04;stroke:#141414;stroke-width:calc(2.2px / var(--map-zoom,1));filter:drop-shadow(0 4px 8px rgba(194,65,12,.45))}
+.food-map-district.dim{opacity:.14;filter:saturate(.55)}
+.food-pin{transform-box:fill-box;transform-origin:center;transition:transform .2s ease,opacity .25s;filter:drop-shadow(0 1.5px 2.5px rgba(60,30,5,.35))}
+.food-pin.dim{opacity:.15}
+.food-pin.hover,.food-pin.selected{transform:scale(1.35)}
+.food-pin-halo{r:calc(9.5px / var(--map-zoom,1));fill:rgba(255,255,255,.96);stroke:rgba(124,45,18,.35);stroke-width:calc(1px / var(--map-zoom,1))}
+.food-pin.hover .food-pin-halo,.food-pin.selected .food-pin-halo{stroke:#e85d04;stroke-width:calc(1.8px / var(--map-zoom,1))}
+.food-pin-gi-badge{r:calc(5px / var(--map-zoom,1));fill:#ffb703;stroke:#fff;stroke-width:calc(1.2px / var(--map-zoom,1))}
+.food-map-emoji{font-size:calc(11.5px * var(--label-grow,1) / var(--map-zoom,1))}
+.food-map-gi-star{font-size:calc(7.5px / var(--map-zoom,1));fill:#7c2d12;dominant-baseline:central}
+.food-map-dlabel{fill:#2b1a0e;stroke:rgba(255,250,243,.95)}
+.food-map-legend{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;justify-content:center;align-items:center;margin:14px auto 0;font-size:.88rem;font-weight:600;color:#7c2d12}
+.food-map-legend span{display:inline-flex;align-items:center;gap:.4rem}
+.food-legend-pin{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #f3c49b;box-shadow:0 3px 9px rgba(124,45,18,.18);font-style:normal;font-size:.85rem}
+.food-legend-star{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#ffb703;color:#7c2d12;border:1.5px solid #fff;box-shadow:0 3px 9px rgba(124,45,18,.25);font-style:normal;font-size:.8rem}
+.food-map-note{color:#9a6a4a}
+.food-map-results{border-radius:18px;border-color:#f3c49b;box-shadow:0 22px 50px rgba(60,30,5,.22)}
+.food-map-result{transition:background .15s}
+.food-map-result>span:first-child{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;border-radius:50%;background:linear-gradient(145deg,#fff4ea,#ffd9bd);border:1px solid #f3c49b}
+@media(max-width:760px){
+  #food-map .section-head{align-items:flex-start}
+  .food-map-box{border-radius:20px;padding:12px 4px 6px}
+  .food-map-chip{padding:.48rem .8rem;font-size:.88rem}
+  .food-map-stats span{padding:.36rem .8rem;font-size:.86rem}
+  .food-map-legend{gap:.4rem .8rem;font-size:.82rem}
+  .food-map-count{font-size:.84rem;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .food-pin,.food-map-chip,.food-map-district,#food-map .section-head .text-link{transition:none}
+  .food-pin.hover,.food-pin.selected{transform:none}
+}

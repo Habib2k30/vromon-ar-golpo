@@ -3,9 +3,9 @@
 (function () {
   "use strict";
   var DIV_COLORS = {
-    "ঢাকা": "#ffd9bd", "চট্টগ্রাম": "#ffb703", "খুলনা": "#ffc49b",
-    "বরিশাল": "#ffe8d6", "সিলেট": "#ffab73", "রাজশাহী": "#f4c95d",
-    "রংপুর": "#f1e3d3", "ময়মনসিংহ": "#e9d8c3"
+    "ঢাকা": "#f4a261", "চট্টগ্রাম": "#f2b705", "খুলনা": "#e76f51",
+    "বরিশাল": "#e9c46a", "সিলেট": "#d97706", "রাজশাহী": "#d98a7e",
+    "রংপুর": "#b08968", "ময়মনসিংহ": "#c08552"
   };
   var BN = "০১২৩৪৫৬৭৮৯";
   function bn(n) { return String(n).replace(/\d/g, function (d) { return BN[d]; }); }
@@ -50,13 +50,15 @@
     var popupBody = backdrop.querySelector(".food-map-popup-body");
     var closeBtn = backdrop.querySelector(".food-map-popup-close");
     var lastFocus = null, selected = null;
-    var pathBySlug = {};
+    var pathBySlug = {}, pinBySlug = {};
 
     function openPopup(f, trigger) {
       lastFocus = trigger || document.activeElement;
-      if (selected) selected.classList.remove("selected");
+      if (selected) { selected.classList.remove("selected");
+        var op = pinBySlug[selected.dataset.slug]; if (op) op.classList.remove("selected"); }
       selected = pathBySlug[f.slug] || null;
-      if (selected) selected.classList.add("selected");
+      if (selected) { selected.classList.add("selected");
+        var np = pinBySlug[f.slug]; if (np) np.classList.add("selected"); }
       var foodLink = root.getAttribute("data-food-link") || "food";
       popupBody.innerHTML =
         '<div class="food-map-popup-head"><span class="food-map-popup-emoji" aria-hidden="true">' + esc(f.emoji) + "</span>" +
@@ -84,7 +86,9 @@
     }
     function closePopup() {
       backdrop.hidden = true;
-      if (selected) { selected.classList.remove("selected"); selected = null; }
+      if (selected) { selected.classList.remove("selected");
+        var cp = pinBySlug[selected.dataset.slug]; if (cp) cp.classList.remove("selected");
+        selected = null; }
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     closeBtn.addEventListener("click", closePopup);
@@ -111,23 +115,41 @@
       });
       shapes.appendChild(p);
       pathBySlug[f.slug] = p;
+      var pin = document.createElementNS(NS, "g");
+      pin.setAttribute("class", "food-pin");
+      var halo = document.createElementNS(NS, "circle");
+      halo.setAttribute("cx", f.x); halo.setAttribute("cy", f.y);
+      halo.setAttribute("class", "food-pin-halo");
+      pin.appendChild(halo);
       var label = document.createElementNS(NS, "text");
       label.setAttribute("x", f.x); label.setAttribute("y", f.y);
       label.setAttribute("class", "food-map-emoji");
       label.textContent = f.emoji;
-      labels.appendChild(label);
-      var dlab = document.createElementNS(NS, "text");
-      dlab.setAttribute("x", f.x); dlab.setAttribute("y", f.y + 11);
-      dlab.setAttribute("class", "food-map-dlabel");
-      dlab.textContent = f.district;
-      labels.appendChild(dlab);
+      pin.appendChild(label);
       if (f.gi) {
+        var badge = document.createElementNS(NS, "circle");
+        badge.setAttribute("cx", f.x + 7); badge.setAttribute("cy", f.y - 7);
+        badge.setAttribute("class", "food-pin-gi-badge");
+        pin.appendChild(badge);
         var star = document.createElementNS(NS, "text");
         star.setAttribute("x", f.x + 7); star.setAttribute("y", f.y - 7);
         star.setAttribute("class", "food-map-gi-star");
         star.textContent = "★";
-        labels.appendChild(star);
+        pin.appendChild(star);
       }
+      labels.appendChild(pin);
+      pinBySlug[f.slug] = pin;
+      ["mouseenter", "focus"].forEach(function (ev) {
+        p.addEventListener(ev, function () { pin.classList.add("hover"); });
+      });
+      ["mouseleave", "blur"].forEach(function (ev) {
+        p.addEventListener(ev, function () { pin.classList.remove("hover"); });
+      });
+      var dlab = document.createElementNS(NS, "text");
+      dlab.setAttribute("x", f.x); dlab.setAttribute("y", f.y + 13);
+      dlab.setAttribute("class", "food-map-dlabel");
+      dlab.textContent = f.district;
+      labels.appendChild(dlab);
     });
 
     var activeDiv = "";
@@ -136,6 +158,7 @@
       foods.forEach(function (f) {
         var ok = !activeDiv || f.div === activeDiv;
         pathBySlug[f.slug].classList.toggle("dim", !ok);
+        if (pinBySlug[f.slug]) pinBySlug[f.slug].classList.toggle("dim", !ok);
         if (ok) shown++;
       });
       if (count) count.textContent = "🍽️ " + bn(shown) + "টি জেলার বিখ্যাত খাবার ম্যাপে আছে — জেলায় চাপ দিলেই বিস্তারিত খুলবে";
