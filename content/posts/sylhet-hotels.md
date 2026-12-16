@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "সিলেট"
 date: 2026-12-16
 description: "সিলেট জেলার ৩৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — গ্র্যান্ড প্যালেস হোটেল অ্যান্ড রিসোর্টস, গ্র্যান্ড মোস্তফা হোটেল আবাবিল, গ্র্যান্ড সিলেট হোটেল অ্যান্ড রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Green_City_Sylhet%2C_Bangladesh.jpg?width=900"
+cover_credit: "সিলেট — ছবি: Nayeemibnmatiur, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
 

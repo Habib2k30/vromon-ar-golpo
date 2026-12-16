@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "কুষ্টিয়া"
 date: 2026-12-16
 description: "কুষ্টিয়া জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — দেশা টার্ক, হোটেল নূর ইন্টারন্যাশনাল, হোটেল রাতুল আবাসিকসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rail_line_near_Mojompur_Gate%2C_Kushtia_%282%29.jpg?width=900"
+cover_credit: "কুষ্টিয়া — ছবি: ইমন, Wikimedia Commons (CC BY 4.0)"
 draft: false
 ---
 

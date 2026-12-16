@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "ফরিদপুর"
 date: 2026-12-16
 description: "ফরিদপুর জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — হোটেল জে কে ইন্টারন্যাশনাল, হোটেল পদ্মা আবাসিক, হোটেল পার্ক প্যালেসসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bamboo_market_in_Faridpur_beside_N804_%28Bangladesh%29.jpg?width=900"
+cover_credit: "ফরিদপুর — ছবি: Sakib8785, Wikimedia Commons (CC BY 4.0)"
 draft: false
 ---
 

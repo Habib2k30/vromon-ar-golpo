@@ -4,8 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "ঝিনাইদহ"
 date: 2026-12-16
 description: "ঝিনাইদহ শহরের কাছে মুরারীদহে নবগঙ্গা নদীর তীরে মিয়ার দালান: ১২২৯–১২৩৬ বঙ্গাব্দে তৈরি পুরোনো জমিদার বাড়ির ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nabaganga_River.jpg?width=900"
-cover_credit: "মিয়ার দালানের পাশ দিয়ে বয়ে যাওয়া নবগঙ্গা নদী, ঝিনাইদহ — ছবি: Yahya, Wikimedia Commons"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0_%E0%A6%A6%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%A8%2C_%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9.jpg?width=900"
+cover_credit: "মিয়ার দালান, ঝিনাইদহ — ছবি: Md Abdul Wahab, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
 ---

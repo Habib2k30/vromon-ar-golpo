@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "ময়মনসিংহ"
 date: 2026-12-16
 description: "ময়মনসিংহ জেলার ১৩টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — ইস্টার্ন হেরিটেজ রিসোর্ট, ঈশা খাঁ হোটেল, গ্রীনস্কেপ ইকো রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mymensingh_Landscape_123.jpg?width=900"
+cover_credit: "ময়মনসিংহ — ছবি: IqbalHossain, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
 

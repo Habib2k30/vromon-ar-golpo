@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "চাঁদপুর"
 date: 2026-12-16
 description: "চাঁদপুর জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — ফারিশা হোটেল অ্যান্ড রিসোর্ট, মোহনপুর পর্যটন লিমিটেড, হোটেল এলিট লাক্সারিসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mole_Head%2C_Chandpur%2C_Bangladesh.jpg?width=900"
+cover_credit: "চাঁদপুর — ছবি: Redmin, Wikimedia Commons (CC BY 4.0)"
 draft: false
 ---
 

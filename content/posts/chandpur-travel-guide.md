@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "চাঁদপুর"
 date: 2026-11-30
 description: "চাঁদপুর ঘুরে দেখা: ঢাকা থেকে লঞ্চ-বাস ভাড়া, তিন নদীর মোহনা, ইলিশ ঘাট, হাজীগঞ্জ মসজিদ, খরচ ও হোটেল।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Lanch%20Ghat.jpg"
-cover_credit: "চাঁদপুর লঞ্চঘাট — ছবি: AsikBinRahim, CC BY-SA 4.0 — চাঁদপুর লঞ্চঘাট, দেশের অন্যতম গুরুত্বপূর্ণ নদীবন্দর।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur_seen_from_the_river_05.jpg?width=900"
+cover_credit: "চাঁদপুর — ছবি: Kritzolina, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
 ---

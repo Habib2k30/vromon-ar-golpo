@@ -4,6 +4,8 @@ category: "জেলা গাইড"
 district: "পিরোজপুর"
 date: 2026-12-03
 description: "পিরোজপুর ঘুরে দেখা: আটঘর-কুড়িয়ানা ভাসমান পেয়ারা বাজার, মমিন মসজিদ, ভাসমান বাগান, যাতায়াত, খরচ ও হোটেল।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Floating_market_%2CBarisal.JPG?width=900"
+cover_credit: "পিরোজপুরের ভাসমান পেয়ারা বাজার — ছবি: Muktar Hossain, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
 ---

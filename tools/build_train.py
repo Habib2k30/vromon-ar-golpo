@@ -315,8 +315,7 @@ def route_line_html(route, name, go):
             if not seg:
                 seg = f"⏱️ {esc(sname)} → {esc(nxt)}: কতক্ষণ লাগে — সময় যাচাই করুন"
             rows.append(f'<li class="rl-seg"><span>{seg}</span></li>')
-    return ('<details class="tc-route"><summary>🚉 রুট লাইন দেখুন — কোন স্টেশনের পর কোন স্টেশন, '
-            'কতক্ষণ থামে, এক স্টেশন থেকে আরেক স্টেশনে কতক্ষণ</summary>'
+    return ('<details class="tc-route"><summary>🚉 রুট লাইন দেখুন</summary>'
             '<div class="tc-route-body">'
             '<p class="rl-dir">যাওয়া পথে — সব স্টপেজ ও সময় (আনুমানিক)</p>'
             f'<ol class="route-line">{"".join(rows)}</ol>'
@@ -423,10 +422,10 @@ def train_cards(route):
         fr = fare_rows(fare)
         fare_table = ""
         if fr:
-            fare_table = ('<table class="fare-table"><thead><tr><th>শ্রেণি</th>'
+            fare_table = ('<div class="fare-wrap"><table class="fare-table"><thead><tr><th>শ্রেণি</th>'
                           '<th>আনুমানিক ভাড়া (একমুখী)</th></tr></thead><tbody>' +
                           "".join(f"<tr><td>{esc(c)}</td><td>{esc(v)}</td></tr>" for c, v in fr) +
-                          "</tbody></table>")
+                          "</tbody></table></div>")
         else:
             fare_table = f'<p class="tc-meta">💰 {esc(fare)}</p>'
         cls = classes_of(fare)
@@ -443,11 +442,10 @@ def train_cards(route):
         timeline = (
             '<div class="tc-timeline">'
             f'<span class="tl-end"><strong>{esc(_start)}</strong><small>{esc(dep)}</small></span>'
-            f'<span class="tl-line"><span class="tl-dot"></span><span class="tl-dur">⏱️ {esc(dur)}</span><span class="tl-dot"></span></span>'
+            f'<span class="tl-line"><span class="tl-dot"></span>{f"<span class=\"tl-dur\">⏱️ {esc(dur)}</span>" if dur else ""}<span class="tl-dot"></span></span>'
             f'<span class="tl-end right"><strong>{esc(_end)}</strong><small>{esc(arr)}</small></span></div>')
         cards.append(f"""<article class="train-card" {attrs}>
-<div class="tc-head"><h3>{esc(name)}<span class="train-num">{esc(num)}</span></h3>
-{f'<span class="tc-dur">⏱️ {esc(dur)}</span>' if dur else ''}</div>
+<div class="tc-head"><h3>{esc(name)}<span class="train-num">{esc(num)}</span></h3></div>
 {timeline}
 <div class="tc-times">
 <p><span class="tc-dir">যাওয়া</span> {esc(go)}</p>
@@ -455,13 +453,15 @@ def train_cards(route):
 </div>
 <p class="tc-badges">{off_badge}{cls_chips}</p>
 {stop_chips_html(route, name)}
+<div class="tc-actions">
 {route_line_html(route, name, go)}
-<details class="tc-detail"><summary>বিস্তারিত — শ্রেণি ও ভাড়া</summary>
+<details class="tc-detail"><summary>🎫 শ্রেণি ও ভাড়া</summary>
 <div class="tc-detail-body">
 <p><strong>কোন স্টেশন থেকে ছাড়ে:</strong> {esc('ঢাকা কমলাপুর' if route['frm']=='ঢাকা' else route['frm'])} <small>(বিমানবন্দর স্টেশন থেকেও ওঠা যায় এমন ট্রেনে টিকিটে শুরুর স্টেশন মিলিয়ে নিন)</small></p>
 {fare_table}
 <p class="tc-note">ভাড়া আনুমানিক; অনলাইনে আসনপ্রতি প্রায় ৳২০ সার্ভিস চার্জ যোগ হয়। চূড়ান্ত ভাড়া ও খালি আসন অফিসিয়াল ই-টিকিটে দেখুন।</p>
 </div></details>
+</div>
 </article>""")
     return "\n".join(cards)
 
@@ -475,7 +475,8 @@ def main():
         f'<a class="route-card" href="#{s}" data-route-jump="{s}">'
         f'<span class="route-icon">{ROUTE_ICON.get(s,"🚆")}</span>'
         f'<strong>{esc(by_slug[s]["title"])}</strong>'
-        f'<small>{to_bn(len(by_slug[s]["trains"]))}টি ট্রেন · {esc(duration(by_slug[s]["trains"][0][2]))}</small></a>'
+        f'<small>{to_bn(len(by_slug[s]["trains"]))}টি ট্রেন · {esc(duration(by_slug[s]["trains"][0][2]))}</small>'
+        f'<span class="route-go">ট্রেনগুলো দেখুন →</span></a>'
         for s in POPULAR)
     sections = []
     for r in ROUTES:
@@ -486,13 +487,14 @@ def main():
                 f'<span>🚉 ছাড়ে: {esc("ঢাকা কমলাপুর" if r["frm"]=="ঢাকা" else r["frm"])}</span>'
                 f'<span>🗓️ {to_bn(daily_n)}টি প্রতিদিন, বাকিগুলোর সাপ্তাহিক বন্ধ আছে</span></p>')
         sections.append(f'''<section class="train-route" id="{r["slug"]}" data-route-section="{r["slug"]}">
-<h2>{ROUTE_ICON.get(r["slug"],"🚆")} {esc(r["title"])} ট্রেনের সময়সূচী ও ভাড়া</h2>
+<div class="route-head"><span class="route-head-ico" aria-hidden="true">{ROUTE_ICON.get(r["slug"],"🚆")}</span>
+<div class="route-head-main"><h2>{esc(r["title"])} ট্রেনের সময়সূচী ও ভাড়া</h2>
 {meta}
-<p class="route-note">{esc(r["note"])}</p>
+<p class="route-note">{esc(r["note"])}</p></div></div>
 <div class="train-cards">{train_cards(r)}</div>
 </section>''')
     station_cards = "".join(
-        f'<article class="station-card"><h3>🚉 {esc(n)}</h3><p>{esc(a)}</p><p class="station-fac">{esc(b)}</p></article>'
+        f'<article class="station-card"><h3><span class="station-ico" aria-hidden="true">🚉</span>{esc(n)}</h3><p>{esc(a)}</p><p class="station-fac">{esc(b)}</p></article>'
         for n, a, b in STATION_INFO)
     faq_html = "".join(
         f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
@@ -522,21 +524,27 @@ def main():
     main_html = f'''<section class="train-hero">
 <div class="container">
 <p class="breadcrumb"><a href="./">হোম</a> › ট্রেনের তথ্য</p>
-<h1>🚆 ট্রেনের তথ্য</h1>
+<p class="train-eyebrow">🚆 বাংলাদেশ রেলওয়ে · সব রুট এক পেজে</p>
+<h1>ট্রেনের <span class="accent">তথ্য</span></h1>
 <p class="train-hero-sub">বাংলাদেশের আন্তঃনগর, মেইল ও কমিউটার ট্রেনের সময়সূচী, স্টপেজ, সাপ্তাহিক বন্ধ আর আনুমানিক ভাড়া — রুট অনুযায়ী সাজানো। ট্রেনের নাম, নম্বর বা রুট লিখে খুঁজুন।</p>
 <div class="train-hero-stats">
-<span><strong>{to_bn(total)}টি</strong> ট্রেন (আন্তঃনগর, মেইল ও কমিউটার)</span>
-<span><strong>{to_bn(len(ROUTES))}টি</strong> রুট</span>
-<span><strong>{to_bn(len(STATIONS))}টি</strong> স্টেশন</span>
+<span><strong>{to_bn(total)}টি</strong>ট্রেন (আন্তঃনগর, মেইল ও কমিউটার)</span>
+<span><strong>{to_bn(len(ROUTES))}টি</strong>রুট</span>
+<span><strong>{to_bn(len(STATIONS))}টি</strong>স্টেশন</span>
 </div>
 <div class="train-hero-search">
 <label class="sr-only" for="trainSearch">ট্রেনের নাম বা নম্বর খুঁজুন</label>
 <input type="search" id="trainSearch" placeholder="🔍 ট্রেনের নাম বা নম্বর — যেমন: সুবর্ণ, কক্সবাজার এক্সপ্রেস, ৭০২" autocomplete="off">
+<p class="train-hero-hint">বাংলা, ইংরেজি বা Banglish — যেভাবেই লিখুন, ট্রেন খুঁজে পাবেন। নিচে স্টেশন দিয়েও খোঁজা যায়।</p>
 </div>
 </div></section>
-<section class="section"><div class="container">
-<h2 class="train-h2">🔍 ট্রেন খুঁজুন</h2>
+<section class="section train-page-section"><div class="container">
+<div class="train-sec-head"><span class="train-sec-ico" aria-hidden="true">🔍</span>
+<div><h2 class="train-h2">ট্রেন খুঁজুন</h2>
+<p class="train-sec-sub">কোথা থেকে কোথায় যাবেন বাছলেই শুধু ওই পথের ট্রেন দেখাবে — মাঝের স্টেশন দিয়েও চলবে।</p></div></div>
 <div class="train-filters" id="trainFilters">
+<div class="train-filter-head"><p class="train-filter-title">📍 কোথা থেকে → 🏁 কোথায় যাবেন</p>
+<p class="train-count" id="trainCount" aria-live="polite"></p></div>
 <div class="train-filter-row">
 <label>কোথা থেকে
 <select id="trainFrom"><option value="">সব স্টেশন</option>{opts}</select></label>
@@ -545,24 +553,28 @@ def main():
 <select id="trainTo"><option value="">সব স্টেশন</option>{opts}</select></label>
 <button type="button" id="trainReset" class="train-reset">সব দেখুন</button>
 </div>
+<p class="train-chips-label">রুট অনুযায়ী দেখুন:</p>
 <div class="train-route-chips" aria-label="রুট অনুযায়ী দেখুন">{chips}</div>
-<p class="train-count" id="trainCount" aria-live="polite"></p>
 <p class="train-filter-hint">💡 স্টেশন বাছলেই নিচে শুধু ওই পথের ট্রেন দেখাবে। মাঝের স্টেশন (কুমিল্লা, শ্রীমঙ্গল, যশোর, বগুড়া…) দিয়েও খোঁজা যায়। প্রথমে ট্রেনের নামের তালিকা আসবে — ট্রেনের নামে ক্লিক করলেই রুট লাইনে কোন স্টেশনের পর কোন স্টেশন, বিরতি ও পথের সময় দেখাবে।</p>
 </div>
-<h2 class="train-h2">⭐ জনপ্রিয় রুট</h2>
+<div class="train-sec-head"><span class="train-sec-ico" aria-hidden="true">⭐</span>
+<div><h2 class="train-h2">জনপ্রিয় রুট</h2>
+<p class="train-sec-sub">সবচেয়ে বেশি খোঁজা রুটগুলো — কার্ডে ক্লিক করলেই ওই রুটের ট্রেন আসবে।</p></div></div>
 <div class="route-cards">{popular_cards}</div>
-<p class="note">⚠️ নিচের সময় ও ভাড়া বাংলাদেশ রেলওয়ের টাইম টেবিল-৫৪ (১০ মার্চ ২০২৫ থেকে কার্যকর) ও পরবর্তী অফিসিয়াল পরিবর্তন অনুযায়ী সাজানো, তবে <strong>সবই আনুমানিক</strong> — রেলওয়ে যেকোনো সময় সময়সূচী ও ভাড়া বদলাতে পারে। টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><strong>eticket.railway.gov.bd</strong></a> ওয়েবসাইট বা Rail Sheba অ্যাপে আপনার যাত্রার তারিখ দিয়ে সর্বশেষ সময়, বন্ধের দিন ও ভাড়া যাচাই করে নিন।</p>
+<p class="note train-note">⚠️ নিচের সময় ও ভাড়া বাংলাদেশ রেলওয়ের টাইম টেবিল-৫৪ (১০ মার্চ ২০২৫ থেকে কার্যকর) ও পরবর্তী অফিসিয়াল পরিবর্তন অনুযায়ী সাজানো, তবে <strong>সবই আনুমানিক</strong> — রেলওয়ে যেকোনো সময় সময়সূচী ও ভাড়া বদলাতে পারে। টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><strong>eticket.railway.gov.bd</strong></a> ওয়েবসাইট বা Rail Sheba অ্যাপে আপনার যাত্রার তারিখ দিয়ে সর্বশেষ সময়, বন্ধের দিন ও ভাড়া যাচাই করে নিন।</p>
 {chr(10).join(sections)}
 
 <section class="train-route" id="stations">
-<h2>🚉 প্রধান স্টেশনের তথ্য</h2>
-<p class="route-note">স্টেশনের সুবিধা বদলাতে পারে — পৌঁছে তথ্য ডেস্ক/ডিসপ্লে বোর্ডে মিলিয়ে নিন।</p>
+<div class="route-head"><span class="route-head-ico" aria-hidden="true">🚉</span>
+<div class="route-head-main"><h2>প্রধান স্টেশনের তথ্য</h2>
+<p class="route-note">স্টেশনের সুবিধা বদলাতে পারে — পৌঁছে তথ্য ডেস্ক/ডিসপ্লে বোর্ডে মিলিয়ে নিন।</p></div></div>
 <div class="station-cards">{station_cards}</div>
 </section>
 
 <section class="train-route" id="ticket-guide">
-<h2>🎫 অনলাইনে ট্রেনের টিকিট কাটার নিয়ম</h2>
-<p class="route-note">অফিসিয়াল ওয়েবসাইট <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener">eticket.railway.gov.bd</a>, Rail Sheba অ্যাপ অথবা স্টেশনের কাউন্টার থেকে টিকিট কাটা যায়।</p>
+<div class="route-head"><span class="route-head-ico" aria-hidden="true">🎫</span>
+<div class="route-head-main"><h2>অনলাইনে ট্রেনের টিকিট কাটার নিয়ম</h2>
+<p class="route-note">অফিসিয়াল ওয়েবসাইট <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener">eticket.railway.gov.bd</a>, Rail Sheba অ্যাপ অথবা স্টেশনের কাউন্টার থেকে টিকিট কাটা যায়।</p></div></div>
 <ol class="ticket-steps">
 <li><strong>রেজিস্টার করুন</strong><span>সচল মোবাইল নম্বরে OTP যাচাই; প্রাপ্তবয়স্ক যাত্রীর NID নম্বর ও জন্মতারিখ লাগে, নাম NID অনুযায়ী হুবহু লিখুন।</span></li>
 <li><strong>ট্রেন খুঁজুন</strong><span>যাত্রা শুরুর স্টেশন, গন্তব্য ও তারিখ বেছে ট্রেনের তালিকা দেখুন; সাপ্তাহিক বন্ধের দিন মিলিয়ে নিন।</span></li>
@@ -571,7 +583,7 @@ def main():
 <li><strong>ই-টিকিট সংরক্ষণ করুন</strong><span>Purchase History / My Tickets ও সাধারণত ইমেইলে পাওয়া যায়; যাত্রায় ছবিযুক্ত পরিচয়পত্র সঙ্গে রাখুন।</span></li>
 </ol>
 <div class="train-guide">
-<div class="guide-box"><h3>মনে রাখবেন</h3>
+<div class="guide-box"><h3>📌 মনে রাখবেন</h3>
 <ul>
 <li>সাধারণ নিয়মে যাত্রার <strong>১০ দিন আগে</strong> থেকে অগ্রিম টিকিট বিক্রি হয়; সংবাদ অনুযায়ী <strong>১ জানুয়ারি ২০২৭ থেকে ৭ দিন আগে</strong> বিক্রি হবে — বর্তমান নিয়ম ই-টিকিট সাইটে দেখে নিন।</li>
 <li>টিকিট <strong>হস্তান্তরযোগ্য নয়</strong>।</li>
@@ -580,7 +592,7 @@ def main():
 <li>🧳 <strong>মালপত্র ফ্রি:</strong> এসি ৫৬ কেজি, প্রথম শ্রেণি ৩৭.৫ কেজি, শোভন চেয়ার/শোভন ২৮ কেজি, সুলভ ২৩ কেজি (অফিসিয়াল শর্ত অনুযায়ী)।</li>
 <li>রেলওয়ের তথ্যের জন্য হেল্পলাইন: <strong>১৩১</strong>।</li>
 </ul></div>
-<div class="guide-box"><h3>টিকিট ফেরত ও রিফান্ড</h3>
+<div class="guide-box"><h3>↩️ টিকিট ফেরত ও রিফান্ড</h3>
 <p>অফিসিয়াল ই-টিকিট শর্ত অনুযায়ী যাত্রা শুরুর আগে ফেরত দিলে কর্তন হয়:</p>
 <ul>
 <li>৪৮ ঘণ্টা বা তার বেশি আগে: ৳৪০ অথবা ভাড়ার ১০%, যেটি বেশি</li>
@@ -593,19 +605,23 @@ def main():
 </div></section>
 
 <section class="train-route" id="train-faq">
-<h2>❓ সাধারণ প্রশ্ন</h2>
+<div class="route-head"><span class="route-head-ico" aria-hidden="true">❓</span>
+<div class="route-head-main"><h2>সাধারণ প্রশ্ন</h2>
+<p class="route-note">টিকিট, রিফান্ড, শিশু ও মালপত্র নিয়ে সবচেয়ে বেশি করা প্রশ্নের উত্তর।</p></div></div>
 <div class="faq-list">{faq_html}</div>
 </section>
 
 <section class="train-route" id="train-tips">
-<h2>💡 ভ্রমণের টিপস</h2>
+<div class="route-head"><span class="route-head-ico" aria-hidden="true">💡</span>
+<div class="route-head-main"><h2>ভ্রমণের টিপস</h2>
+<p class="route-note">ঝামেলাহীন ট্রেনযাত্রার জন্য ছোট ছোট কাজের পরামর্শ।</p></div></div>
 <div class="tips-grid">
-<div class="tip-card">🎟️<p>ছুটির দিন ও ঈদের আগে টিকিট দ্রুত শেষ হয় — বিক্রি শুরুর দিন সকালেই চেষ্টা করুন।</p></div>
-<div class="tip-card">🌙<p>রাতের লম্বা যাত্রায় এসি বার্থ আরামদায়ক; দিনের যাত্রায় স্নিগ্ধা (এসি চেয়ার) ভালো।</p></div>
-<div class="tip-card">⏰<p>ট্রেন ছাড়ার অন্তত ৩০ মিনিট আগে স্টেশনে পৌঁছান; ঢাকায় কমলাপুরগামী যানজট মাথায় রাখুন।</p></div>
-<div class="tip-card">🗓️<p>সাপ্তাহিক বন্ধের দিন মিলিয়ে তারিখ ঠিক করুন — বন্ধের দিনে ওই ট্রেন চলবে না।</p></div>
-<div class="tip-card">🧳<p>মালপত্র নিজের কাছে রাখুন, অপরিচিতের দেওয়া খাবার খাবেন না, প্ল্যাটফর্মে সতর্ক থাকুন।</p></div>
-<div class="tip-card">🏨<p>গন্তব্যের জেলা গাইড ও হোটেলের ফোন নম্বর আমাদের <a href="districts/">জেলা গাইড</a> ও <a href="hotels">হোটেল পোস্টে</a> পাবেন।</p></div>
+<div class="tip-card"><span class="tip-ico" aria-hidden="true">🎟️</span><p>ছুটির দিন ও ঈদের আগে টিকিট দ্রুত শেষ হয় — বিক্রি শুরুর দিন সকালেই চেষ্টা করুন।</p></div>
+<div class="tip-card"><span class="tip-ico" aria-hidden="true">🌙</span><p>রাতের লম্বা যাত্রায় এসি বার্থ আরামদায়ক; দিনের যাত্রায় স্নিগ্ধা (এসি চেয়ার) ভালো।</p></div>
+<div class="tip-card"><span class="tip-ico" aria-hidden="true">⏰</span><p>ট্রেন ছাড়ার অন্তত ৩০ মিনিট আগে স্টেশনে পৌঁছান; ঢাকায় কমলাপুরগামী যানজট মাথায় রাখুন।</p></div>
+<div class="tip-card"><span class="tip-ico" aria-hidden="true">🗓️</span><p>সাপ্তাহিক বন্ধের দিন মিলিয়ে তারিখ ঠিক করুন — বন্ধের দিনে ওই ট্রেন চলবে না।</p></div>
+<div class="tip-card"><span class="tip-ico" aria-hidden="true">🧳</span><p>মালপত্র নিজের কাছে রাখুন, অপরিচিতের দেওয়া খাবার খাবেন না, প্ল্যাটফর্মে সতর্ক থাকুন।</p></div>
+<div class="tip-card"><span class="tip-ico" aria-hidden="true">🏨</span><p>গন্তব্যের জেলা গাইড ও হোটেলের ফোন নম্বর আমাদের <a href="districts/">জেলা গাইড</a> ও <a href="hotels">হোটেল পোস্টে</a> পাবেন।</p></div>
 </div></section>
 
 <div class="train-cta">
@@ -613,7 +629,7 @@ def main():
 <p>সঠিক সময়, খালি আসন আর চূড়ান্ত ভাড়া দেখতে বাংলাদেশ রেলওয়ের অফিসিয়াল ই-টিকিট ওয়েবসাইটে যান।</p>
 <a class="btn btn-primary" href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener">eticket.railway.gov.bd →</a>
 </div>
-<p class="note" style="margin-top:22px">বিঃদ্রঃ ট্রেনের সময়, সাপ্তাহিক বন্ধ ও ভাড়া বাংলাদেশ রেলওয়ে যেকোনো সময় পরিবর্তন করতে পারে। এখানে দেওয়া তথ্য শুধু প্রাথমিক ধারণা — টিকিট কাটার আগে অফিসিয়াল ই-টিকিট সাইটে যাত্রার তারিখ দিয়ে সর্বশেষ তথ্য যাচাই করে নিন।</p>
+<p class="note train-note">বিঃদ্রঃ ট্রেনের সময়, সাপ্তাহিক বন্ধ ও ভাড়া বাংলাদেশ রেলওয়ে যেকোনো সময় পরিবর্তন করতে পারে। এখানে দেওয়া তথ্য শুধু প্রাথমিক ধারণা — টিকিট কাটার আগে অফিসিয়াল ই-টিকিট সাইটে যাত্রার তারিখ দিয়ে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 </div></section>'''
 
     page = f'''<!DOCTYPE html>
@@ -627,12 +643,12 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bs"><link rel="stylesheet" href="css/district.min.css?v=20261216bm"><link rel="stylesheet" href="css/train.min.css?v=20261216bp">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bs"><link rel="stylesheet" href="css/district.min.css?v=20261216bm"><link rel="stylesheet" href="css/train.min.css?v=20261216bt">
 </head><body>
 {header("", "train")}
 <main>{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script><script src="js/train.js?v=20261216br" defer></script>
+<script src="js/aliases.js?v=20261216bq" defer></script><script src="js/trilingual-search.js?v=20261216bq" defer></script><script src="js/train.js?v=20261216bt" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")

@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "পঞ্চগড়"
 date: 2026-12-16
 description: "পঞ্চগড় জেলার ২৩টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — কাজী ব্রাদার্স আবাসিক হোটেল, ডাহুক টি রিসোর্ট, তেঁতুলিয়া স্কয়ার আবাসিক হোটেলসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_near_Panchagarh_1.jpg?width=900"
+cover_credit: "পঞ্চগড় — ছবি: Umarcreationbd, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
 

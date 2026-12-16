@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "কুড়িগ্রাম"
 date: 2026-12-16
 description: "কুড়িগ্রাম জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — ইএসডিএফ গেস্ট হাউস, জামান ইন হোটেল অ্যান্ড স্যুটস, জেলা পরিষদ ডাকবাংলো কুড়িগ্রামসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_view%2C_Kurigram%2C_Bangladesh_2.jpg?width=900"
+cover_credit: "কুড়িগ্রাম — ছবি: Tanvir Rahat, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
 

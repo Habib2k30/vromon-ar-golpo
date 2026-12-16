@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "গাজীপুর"
 date: 2026-11-12
 description: "গাজীপুর ঘুরে দেখা: ভাওয়াল জাতীয় উদ্যান, সাফারি পার্ক, নুহাশ পল্লী, ভাওয়াল রাজবাড়ি, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_Road_of_Bhawal_Nationa_Park,_Gazipur.jpg"
-cover_credit: "ভাওয়াল জাতীয় উদ্যানের শালবনের ভেতর দিয়ে রাস্তা — ছবি: Shimul Mohammad, Wikimedia Commons, CC BY-SA 4.0"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Asian_Openbill_Stork_%28_Anastomus_oscitans%29_in_Gazipur%2C_Bangladesh.jpg?width=900"
+cover_credit: "ভাওয়াল বন, গাজীপুর — ছবি: MamunSheikh121, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
 ---

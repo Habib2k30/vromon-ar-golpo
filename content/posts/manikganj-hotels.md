@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "মানিকগঞ্জ"
 date: 2026-12-16
 description: "মানিকগঞ্জ জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — ডেরা রিসোর্ট অ্যান্ড স্পা, পদ্মা রিভারভিউ হোটেল অ্যান্ড রিসোর্ট, শান্তি আবাসিক হোটেলসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Manikganj_Padma_River.jpg?width=900"
+cover_credit: "মানিকগঞ্জ — ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
 

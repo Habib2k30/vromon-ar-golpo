@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "নেত্রকোণা"
 date: 2026-12-16
 description: "নেত্রকোণা জেলার ১০টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — ওয়াইএমসিএ রেস্ট হাউজ, ওয়াইডব্লিউসিএ রেস্ট হাউজ, ক্ষুদ্র নৃ-গোষ্ঠী কালচারাল একাডেমী রেস্ট হাউজসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Netrokona_Stadium_-_Winter_2018.jpg?width=900"
+cover_credit: "নেত্রকোণা — ছবি: Faysal Bin Darul, Wikimedia Commons (CC0)"
 draft: false
 ---
 

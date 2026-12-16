@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "নাটোর"
 date: 2026-12-16
 description: "নাটোর জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — উত্তরা মোটেল আবাসিক, বনপাড়া আবাসিক হোটেল, হোটেল আরোশ রেসিডেন্সিয়ালসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Natore_Oushudhi_Gram-Farmer_field_Visit_2024_%2838%29.jpg?width=900"
+cover_credit: "নাটোর — ছবি: Aashaa, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
 

@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "চট্টগ্রাম"
 date: 2026-12-16
 description: "চট্টগ্রাম জেলার ১৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অর্কিড বিজনেস হোটেল, অ্যারিস্টোস বুটিক হোটেল, এশিয়ান এসআর হোটেলসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chittagong_War_Cemetery%2C_Chattogram%2C_Bangladesh_%282%29.jpg?width=900"
+cover_credit: "চট্টগ্রাম — ছবি: Md. T Mahtab, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
 

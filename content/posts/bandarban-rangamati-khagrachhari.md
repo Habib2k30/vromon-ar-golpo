@@ -3,8 +3,8 @@ title: "পাহাড়ে কোথায় যাবেন — বান�
 category: "ভ্রমণ টিপস"
 date: 2026-11-01
 description: "বান্দরবান, রাঙ্গামাটি নাকি খাগড়াছড়ি: খরচ ও তুলনা"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilachal,_Bandarban_(06).jpg?width=900"
-cover_credit: "নীলাচল থেকে বান্দরবানের পাহাড়ের দৃশ্য — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dajiling_Para-_Among_Bangladesh%E2%80%99s_Highest_Villages.jpg?width=900"
+cover_credit: "দাজিলিং পাড়া, বান্দরবান — ছবি: S.H. Tanim, Wikimedia Commons (CC BY 4.0)"
 popular: true
 draft: false
 ---

@@ -3,8 +3,8 @@ title: "শীতে কোথায় ঘুরবেন: বাংলাদ�
 category: "ভ্রমণ টিপস"
 date: 2026-12-16
 description: "শীতে কোথায় ঘুরবেন — কক্সবাজার, সেন্ট মার্টিন, কুয়াকাটা, সুন্দরবন, তেঁতুলিয়া, শ্রীমঙ্গল, জাফলং, নীলগিরি, গদখালী ও সোনারগাঁওসহ বাংলাদেশের সেরা ১০টি জায়গা, যাতায়াত, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_at_Kuakata_beach.JPG?width=900"
-cover_credit: "কুয়াকাটা সৈকতে সূর্যোদয়, পটুয়াখালী — ছবি: Happiest persoN, Wikimedia Commons (CC BY-SA 4.0)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_Winter_Morning_in_Bangladesh.jpg?width=900"
+cover_credit: "শীতের সকাল, বাংলাদেশ — ছবি: Ashef Emran, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
 ---

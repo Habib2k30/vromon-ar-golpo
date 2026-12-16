@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "সুনামগঞ্জ"
 date: 2026-12-16
 description: "সুনামগঞ্জ জেলার ২২টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — কুহেলিকা, দ্য পিস প্যালেস লাক্সারি হোটেল, বজরাসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tangua_haor_Sunamganj_Bangladesh_fresh_water_lake.jpg?width=900"
+cover_credit: "সুনামগঞ্জ — ছবি: MHPhotoz, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
 

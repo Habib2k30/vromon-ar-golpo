@@ -4,8 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "বরগুনা"
 date: 2026-12-16
 description: "শুভ সন্ধ্যা সমুদ্র সৈকত, তালতলী বরগুনা: ঢাকা থেকে যাওয়ার উপায়, ঝাউবন ও সূর্যাস্ত, ভাঙনের বর্তমান অবস্থা, থাকা, খাবার ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/নিদ্রার_চর_২.webp?width=900"
-cover_credit: "কাছের নিদ্রার চর, তালতলী (শুভ সন্ধ্যা সৈকতের ছবি নয়) — ছবি: রিফাত আর, Wikimedia Commons (CC0)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dusk_beach_silhouettes_in_Taltali_coastal_estuary_Barguna_20261211_173640.jpg?width=900"
+cover_credit: "তালতলী সৈকত, বরগুনা — ছবি: TanvirSdq, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
 ---

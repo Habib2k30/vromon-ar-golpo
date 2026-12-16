@@ -4,6 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "শরীয়তপুর"
 date: 2026-12-14
 description: "ধানুকা মনসা বাড়ি শরীয়তপুর সদর: ময়ূর ভট্টের বাড়ি, কালী-দুর্গা-মনসা মন্দির, নহবতখানা, সংস্কৃত টোল, কিভাবে যাবেন ও খরচ।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Manasha_Temple%2C_Shariatpur_%28back_view%29.jpg?width=900"
+cover_credit: "শরীয়তপুর — ছবি: Shuvajit BD, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
 ---

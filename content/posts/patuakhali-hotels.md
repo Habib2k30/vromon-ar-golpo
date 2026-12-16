@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "পটুয়াখালী"
 date: 2026-12-16
 description: "পটুয়াখালী জেলার ২৯টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — ওশান ভিউ হোটেল অ্যান্ড কনভেনশন, কুয়াকাটা গেস্ট হাউজ, কুয়াকাটা গ্র্যান্ড হোটেল অ্যান্ড সি রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Patuakhali_Launch_Ghat.jpg?width=900"
+cover_credit: "পটুয়াখালী — ছবি: Shahriar Islam, Wikimedia Commons (Public domain)"
 draft: false
 ---
 

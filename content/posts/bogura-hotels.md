@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "বগুড়া"
 date: 2026-12-16
 description: "বগুড়া জেলার ১৩টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অ্যানেক্স স্যুটস, উড বার্ন হোটেল, পর্যটন মোটেল বগুড়াসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bogura_railway_station.jpg?width=900"
+cover_credit: "বগুড়া — ছবি: 5h4m6u, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
 

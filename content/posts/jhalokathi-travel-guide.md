@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "ঝালকাঠি"
 date: 2026-12-04
 description: "ঝালকাঠি ঘুরে দেখা: ভিমরুলি ভাসমান পেয়ারা বাজার, গাবখান সেতু, কীর্তিপাশা জমিদার বাড়ি, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kirtipasa%20Land%20lord%27s%20Home%20(3).jpg"
-cover_credit: "কীর্তিপাশা জমিদার বাড়ি — ছবি: ডা. এমদাদুল হক মামুন, নিজের কাজ"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bhimruli_Floating_Guava_Market%2C_Jhalokathi%2C_Barisal.jpg?width=900"
+cover_credit: "ভীমরুলি ভাসমান পেয়ারা বাজার, ঝালকাঠি — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
 ---

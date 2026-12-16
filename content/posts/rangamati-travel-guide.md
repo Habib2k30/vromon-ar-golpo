@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "রাঙ্গামাটি"
 date: 2026-12-16
 description: "রাঙ্গামাটি ভ্রমণ গাইড: কাপ্তাই লেক, ঝুলন্ত সেতু, রাজবন বিহার, শুভলং ঝরনা, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kaptai_lake_view.jpg"
-cover_credit: "ছবি: Nasif jamil, Wikimedia Commons (CC BY-SA 4.0)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hanging_bridge_in_Rangamati%2C_Chittagong.jpg?width=900"
+cover_credit: "রাঙ্গামাটির ঝুলন্ত সেতু — ছবি: Md. Ismail, Wikimedia Commons (CC BY 2.0)"
 popular: true
 draft: false
 ---

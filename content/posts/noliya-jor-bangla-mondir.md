@@ -4,6 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "রাজবাড়ী"
 date: 2026-12-09
 description: "নলিয়া জোড় বাংলা মন্দির বালিয়াকান্দি রাজবাড়ী: সপ্তদশ শতাব্দীর জোড়া মন্দিরের ইতিহাস, কিভাবে যাবেন, খরচ, সেরা সময় ও টিপস।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Beauty_of_rajbari.JPG?width=900"
+cover_credit: "বালিয়াকান্দি, রাজবাড়ী — ছবি: Emdadul hasan, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
 ---

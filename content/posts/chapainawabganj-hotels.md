@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "চাঁপাইনবাবগঞ্জ"
 date: 2026-12-16
 description: "চাঁপাইনবাবগঞ্জ জেলার ৮টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — ম্যাঙ্গো গার্ডেন রিট্রিট, হোটেল আল নাহিদ, শান্তি মোড়/আরামবাগ, হোটেল আল-হেরা ইন্টারন্যাশনাল, সোনার মোড়সহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Historical_Mosque%2CChapainawabganj%2CBangladesh.jpg?width=900"
+cover_credit: "চাঁপাইনবাবগঞ্জ — ছবি: Tanvireti, Wikimedia Commons (CC0)"
 draft: false
 ---
 

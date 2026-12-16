@@ -4,6 +4,8 @@ category: "হোটেল ও রিসোর্ট"
 district: "খাগড়াছড়ি"
 date: 2026-12-16
 description: "খাগড়াছড়ি জেলার ১৩টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অরণ্য বিলাস, গাংচিল, গিরি থেবার রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mass_Novice_program-_Ramgarh%2C_Khagrachhari_-_Bangladesh.jpg?width=900"
+cover_credit: "খাগড়াছড়ি — ছবি: MOHAMMAD SHAJAHAN Bangladesh, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
 

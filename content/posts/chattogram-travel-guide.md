@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "চট্টগ্রাম"
 date: 2026-12-16
 description: "চট্টগ্রাম ভ্রমণ গাইড: পতেঙ্গা সমুদ্রসৈকত, ফয়'স লেক, বাটালি পাহাড়, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Patenga%20sea%20beach%20(29).jpg"
-cover_credit: "ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bulk_carrier_undergoing_ship_recycling_in_Chattogram_%28Chittagong%29%2C_Bangladesh.jpg?width=900"
+cover_credit: "চট্টগ্রাম — ছবি: Nayeemgms, Wikimedia Commons (CC BY 4.0)"
 popular: true
 draft: false
 ---

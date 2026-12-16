@@ -4,8 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "শরীয়তপুর"
 date: 2026-12-11
 description: "পদ্মা সেতু জাজিরা প্রান্ত শরীয়তপুর: নাওডোবা নদীপাড়, সূর্যাস্ত, ইলিশ, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়ের তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Multipurpose_Bridge.jpg?width=900"
-cover_credit: "পদ্মা সেতু — ছবি: Jubair Bin Iqbal, Wikimedia Commons (CC BY-SA 4.0)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Bridge_03.jpg?width=900"
+cover_credit: "পদ্মা সেতু — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
 ---

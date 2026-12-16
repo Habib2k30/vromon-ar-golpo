@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "ঢাকা"
 date: 2026-11-13
 description: "ঢাকা ঘুরে দেখা: লালবাগ কেল্লা, আহসান মঞ্জিল, তারা মসজিদ, হাতিরঝিল, যাতায়াত, হোটেল, খাবার ও খরচসহ সব দরকারি তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan_Manzil_01.jpg"
-cover_credit: "ঢাকার আহসান মঞ্জিল — ছবি: Azim Khan Ronnie, Wikimedia Commons"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dhaka_City_Kuril_Flyover_1.jpg?width=900"
+cover_credit: "ঢাকা শহর — ছবি: IbnSina20, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
 ---
