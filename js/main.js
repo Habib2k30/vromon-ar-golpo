@@ -154,14 +154,14 @@ document.querySelectorAll("[data-search]").forEach(btn =>
   const credit=document.getElementById("heroCredit");
   if(layers[0]){
     let cur=Math.floor(Math.random()*photos.length), front=0;
-    const show=(i,layer)=>{layer.src=photos[i][0];layer.alt=photos[i][1];};
+    const show=(i,layer)=>{layer.src=photos[i][0];layer.alt=photos[i][1].split(" — ")[0];};
     show(cur,layers[0]); layers[0].classList.add("on");
-    if(credit) credit.textContent=photos[cur][1]+" (Wikimedia Commons)";
+    if(credit) credit.textContent=photos[cur][1].split(" — ")[0];
     if(!reduced && layers[1]) setInterval(()=>{
       let next; do{next=Math.floor(Math.random()*photos.length);}while(next===cur);
       cur=next; const back=layers[1-front];
       back.onload=()=>{back.classList.add("on");layers[front].classList.remove("on");front=1-front;
-        if(credit) credit.textContent=photos[cur][1]+" (Wikimedia Commons)";};
+        if(credit) credit.textContent=photos[cur][1].split(" — ")[0];};
       show(cur,back);
     },6000);
   }

@@ -223,7 +223,7 @@ def division_page(div, posts_by_district):
 <h1>{emoji} {name} বিভাগ</h1>
 <p class="district-hero-sub">{html.escape(intro)}</p>
 <p class="division-hero-stats"><span>{_bn(len(districts))}টি জেলা</span><span>{_bn(total)}টি পোস্ট</span><span>{html.escape(tagline)}</span></p>
-<p class="division-hero-credit">{html.escape(credit)}</p>
+<p class="division-hero-credit">{html.escape(credit.split(" — ")[0])}</p>
 </div></section>
 {division_content_section(name, posts_by_district)}
 <section class="section section-alt"><div class="container">
