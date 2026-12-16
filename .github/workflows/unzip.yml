@@ -1,0 +1,39 @@
+name: Unzip site upload
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - site-upload.zip
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unzip-site-upload
+  cancel-in-progress: false
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Unzip site-upload.zip
+        run: |
+          test -f site-upload.zip
+          unzip -o site-upload.zip -x ".github/*"
+          rm -f site-upload.zip
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Unzip site-upload.zip"
+            git push
+          fi
