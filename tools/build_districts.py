@@ -125,6 +125,11 @@ def fix_blogspot(text):
         return BLOGSPOT_MAP.get(slug, f"../posts/{slug}")
     return re.sub(r'https://vromonrgolpo\.blogspot\.com/\d{4}/\d{2}/([a-z0-9-]+)\.html', rep, text)
 
+def strip_md_links(c):
+    # ক্রেডিটে থাকা [ছবির উৎস](url) মার্কডাউন সরাই — উৎস লিংক আলাদাভাবে যোগ হয়
+    c = re.sub(r'\s*[—\-–]?\s*\[[^\]]*\]\((?:[^()]|\([^()]*\))*\)', '', c or '')
+    return re.sub(r'\s+', ' ', c).strip(' ;—-')
+
 def inline(text):
     text = fix_blogspot(text)
     # সামাজিক লিংকের <a> ট্যাগ থাকলে style বাদ দিয়ে রাখি
@@ -136,8 +141,13 @@ def inline(text):
     text = html.escape(text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'(?<!\*)\*([^*\n]+)\*(?!\*)', r'<em>\1</em>', text)
-    text = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', text)
-    text = re.sub(r'\[([^\]]+)\]\(((?:\.\./|\./)?[A-Za-z0-9_\-./?=&%]+)\)', r'<a href="\2">\1</a>', text)
+    # মার্কডাউন লিংক — URL-এ #anchor ও বন্ধনী থাকলেও চলবে
+    def md_link(m):
+        label, url = m.group(1), m.group(2)
+        if url.startswith(("http://", "https://")):
+            return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+        return f'<a href="{url}">{label}</a>'
+    text = re.sub(r'\[([^\]]+)\]\(((?:[^()\s]|\([^()]*\))+)\)', md_link, text)
     text = text.replace("<strong>বাংলাদেশের সেরা ১০টি ভ্রমণ স্থান</strong>",
                         f'<a href="{TOP10}"><strong>বাংলাদেশের সেরা ১০টি ভ্রমণ স্থান</strong></a>')
     for i, a in enumerate(anchors):
@@ -148,7 +158,7 @@ def figure(url, alt, credit):
     src = url + ("&" if "?" in url else "?") + "width=1200"
     fname = url.rstrip("/").split("/")[-1]
     src_link = f' <a href="https://commons.wikimedia.org/wiki/File:{fname}" target="_blank" rel="noopener">উৎস ও লাইসেন্স</a>' if "Special:FilePath" in url else ""
-    cap = f"<figcaption>{html.escape(alt)}" + (f"<span>{html.escape(credit)}{src_link}</span>" if credit or src_link else "") + "</figcaption>"
+    cap = f"<figcaption>{html.escape(alt)}" + (f"<span>{html.escape(strip_md_links(credit))}{src_link}</span>" if credit or src_link else "") + "</figcaption>"
     return (f'<figure class="guide-figure"><img src="{html.escape(src)}" alt="{html.escape(alt)}" '
             f'loading="lazy" onerror="this.closest(\'figure\').remove()">{cap}</figure>')
 
@@ -385,7 +395,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
         src_link = f' <a href="https://commons.wikimedia.org/wiki/File:{fname}" target="_blank" rel="noopener">উৎস ও লাইসেন্স</a>' if "Special:FilePath" in url else ""
         cover_html = (f'<figure class="guide-cover"><img src="{html.escape(src)}" alt="{html.escape(alt)}" '
                       f'onerror="this.closest(\'figure\').remove()">'
-                      f'<figcaption>{html.escape(alt)}<span>{html.escape(credit)}{src_link}</span></figcaption></figure>')
+                      f'<figcaption>{html.escape(alt)}<span>{html.escape(strip_md_links(credit))}{src_link}</span></figcaption></figure>')
     toc_html = ""
     if toc:
         toc_html = ('<aside class="toc"><h2>এই গাইডে যা আছে</h2><ol>' +

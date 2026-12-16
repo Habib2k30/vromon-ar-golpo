@@ -3,7 +3,7 @@
 # প্রতিটি পোস্ট তার ক্যাটাগরির পেজে নিজে নিজে বসে যায়।
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url
+from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url, strip_md_links
 
 CONTENT = ROOT / "content" / "posts"
 OUT = ROOT / "posts"
@@ -150,7 +150,7 @@ def main():
         article, toc, cover = md_to_html(p["body"].splitlines())
         cover_html = ""
         if p.get("cover"):
-            credit = html.escape(p.get("cover_credit", ""))
+            credit = html.escape(strip_md_links(p.get("cover_credit", "")))
             cover_html = (f'<figure class="guide-cover"><img src="{html.escape(p["cover"])}" alt="{html.escape(p["title"])}" '
                           f'onerror="this.closest(\'figure\').remove()">'
                           + (f"<figcaption><span>{credit}</span></figcaption>" if credit else "") + "</figure>")
