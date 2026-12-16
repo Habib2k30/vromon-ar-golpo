@@ -369,7 +369,7 @@ def breadcrumb_ld(items):
 def header(p="", current=""):
     home = p if p else "./"
     items=[("home","হোম",home),("posts","ভ্রমণ পোস্ট",p+"posts/"),
-           ("hotels","হোটেল ও রিসোর্ট",p+"hotels"),
+           ("hotels","হোটেল ও রিসোর্ট",p+"hotels"),("train","ট্রেনের তথ্য",p+"train"),
            ("calculator","ভ্রমণ বাজেট ক্যালকুলেটর",p+"calculator"),("about","আমার সম্পর্কে",p+"about")]
     def nav_item(k,t,u):
         cur=' aria-current="page" class="active"' if k==current else ""
@@ -403,7 +403,7 @@ def footer(p=""):
 <a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}posts/">ভ্রমণ পোস্ট</a>
 <a href="{p}posts/category-hotel-resort">এলাকা অনুযায়ী হোটেল পোস্ট</a><a href="{home}#map">মানচিত্রে জেলা খুঁজুন</a></nav>
 <nav aria-label="টুলস মেনু"><h3>টুলস</h3>
-<a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>
+<a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}train">ট্রেনের তথ্য</a><a href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>
 <a href="{p}about">আমার সম্পর্কে</a><a href="{p}contact">যোগাযোগ</a>
 <a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a></nav>
 <nav class="footer-social" aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>

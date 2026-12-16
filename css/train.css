@@ -1,0 +1,44 @@
+/* ট্রেনের তথ্য পেজ — সাদা/কমলা/কালো */
+.train-filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:14px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.train-filter-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:13px}
+.train-filters label{display:grid;gap:6px;font-weight:600;color:var(--green-800);font-size:.95rem;min-width:0}
+.train-filters input,.train-filters select{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:0;width:100%;color:var(--ink)}
+.train-filters input:focus,.train-filters select:focus{border-color:var(--accent)}
+.train-route-chips{display:flex;gap:8px;flex-wrap:wrap}
+.train-route-chips button{border:1px solid var(--line);background:#fff;padding:6px 15px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;color:var(--green-700);transition:background .2s,color .2s,border-color .2s}
+.train-route-chips button:hover{border-color:var(--accent)}
+.train-route-chips button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.train-count{color:var(--muted);font-weight:600;margin:14px 0 4px}
+.train-route{margin-top:38px}
+.train-route h2{font-size:clamp(1.3rem,3vw,1.7rem);color:var(--green-800);border-bottom:3px solid var(--accent);padding-bottom:8px;margin-bottom:6px}
+.train-route .route-note{color:var(--muted);margin-bottom:16px}
+.train-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);background:#fff}
+.train-table{width:100%;border-collapse:collapse;min-width:760px;font-size:.98rem}
+.train-table th{background:#1c1c1c;color:#fff;text-align:left;padding:12px 14px;font-weight:700;white-space:nowrap}
+.train-table td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+.train-table tbody tr:nth-child(even){background:#fff7f0}
+.train-table tbody tr:hover{background:#fff1e3}
+.train-name{font-weight:700;color:var(--green-800)}
+.train-num{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:0 8px;font-size:.85rem;font-weight:700;margin-left:6px;white-space:nowrap}
+.train-off{color:#b33c00;font-weight:600}
+.train-fare{white-space:nowrap}
+.train-fare small{display:block;color:var(--muted);white-space:normal}
+.train-cards{display:none}
+.train-guide{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.train-guide .guide-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+.train-guide h3{color:var(--green-800);margin-bottom:10px;font-size:1.15rem}
+.train-guide ol,.train-guide ul{padding-left:22px;display:grid;gap:7px}
+.train-cta{background:linear-gradient(145deg,#1a1a1a,#7c2d12);color:#fff;border-radius:var(--radius);padding:26px;text-align:center}
+.train-cta h2{color:#fff;margin-bottom:8px}
+.train-cta p{color:#ffe8d6;max-width:640px;margin:0 auto 16px}
+@media(max-width:860px){
+  .train-filter-row{grid-template-columns:1fr}
+  .train-guide{grid-template-columns:1fr}
+  .train-table-wrap{display:none}
+  .train-cards{display:grid;gap:14px}
+  .train-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm)}
+  .train-card h3{color:var(--green-800);font-size:1.08rem;margin-bottom:6px}
+  .train-card p{margin:3px 0}
+  .train-card .tc-route{font-weight:700}
+  .train-card .tc-meta{color:var(--muted);font-size:.94rem}
+}
