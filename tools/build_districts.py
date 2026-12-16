@@ -592,7 +592,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.css?v=20261216m"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216n"><link rel="stylesheet" href="../css/district.css">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -691,7 +691,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.css?v=20261216m"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.css?v=20261216n"><link rel="stylesheet" href="../css/district.css">
 </head><body>
 {HEADER}
 <main>

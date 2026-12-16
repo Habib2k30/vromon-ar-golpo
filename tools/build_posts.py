@@ -105,7 +105,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.css?v=20261216m"><link rel="stylesheet" href="{prefix}css/district.css">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.css?v=20261216n"><link rel="stylesheet" href="{prefix}css/district.css">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -127,8 +127,50 @@ def hotel_info_box(p):
             f'<div class="community-btns"><a class="btn btn-primary" href="../districts/{slug}">{d} জেলা গাইড পড়ুন →</a>'
             f'<a class="btn btn-outline" href="../hotels">সব এলাকার হোটেল পোস্ট</a></div></div>')
 
-def post_cards(items, prefix=""):
-    """পোস্ট কার্ডের গ্রিড; prefix: posts/ থেকে হলে "", রুট থেকে হলে "posts/" """
+def post_card_image(p):
+    """কার্ডের ছবি + ভাঙা হলে জেলার ছবি (fallback)। ক্রেডিট কার্ডে দেখানো হয় না।"""
+    img = card_img_url(p["cover"]) if p.get("cover") else ""
+    if not img:
+        m = re.search(r'!\[[^\]]*\]\((https?://[^)\s]+)\)', p["body"])
+        if m: img = card_img_url(m.group(1))
+    if not img and p.get("district") and DISTRICT_SLUG.get(p["district"]):
+        img, _ = district_card_image(DISTRICT_SLUG[p["district"]])
+    fb_slug = DISTRICT_SLUG.get(re.sub(r"\s*\(.*?\)\s*$", "", p.get("district", "")).strip())
+    if not fb_slug:
+        fb_slug = next((v for v in DISTRICT_SLUG.values() if p["slug"].startswith(v)), "dhaka")
+    fb_img, _ = district_card_image(fb_slug)
+    if not img: img = fb_img
+    onerror = f"this.onerror=null;this.src='{fb_img}'" if fb_img and fb_img != img else "this.remove()"
+    return img, onerror
+
+def read_strip(pool, prefix, strip_no, per_strip=6):
+    """'পড়ে দেখুন' অনুভূমিক স্ট্রিপ — জনপ্রিয় পোস্টের ছোট কার্ড, স্ক্রলযোগ্য।
+    strip_no অনুযায়ী বাছাই ঘোরে, তাই প্রতি স্ট্রিপে আলাদা পোস্ট আসে।"""
+    if not pool:
+        return ""
+    start = (strip_no * per_strip) % len(pool)
+    picks = [pool[(start + i) % len(pool)] for i in range(min(per_strip, len(pool)))]
+    cards = []
+    for p in picks:
+        img, onerror = post_card_image(p)
+        thumb = (f'<span class="read-mini-thumb">'
+                 + (f'<img src="{html.escape(img)}" alt="" loading="lazy" onerror="{onerror}">' if img else "")
+                 + '</span>')
+        cards.append(f"""
+<a class="read-mini" href="{prefix}{p['slug']}">
+<span class="read-mini-body"><span class="read-mini-cat">{html.escape(p['category'])}</span>
+<span class="read-mini-title">{html.escape(p['title'])}</span>
+<span class="read-mini-pill">পড়ুন</span></span>{thumb}</a>""")
+    return f"""
+<section class="read-strip" aria-label="পড়ে দেখুন">
+<div class="read-strip-head"><h2>পড়ে দেখুন</h2>
+<div class="read-strip-arrows"><button type="button" class="read-arrow" data-read-prev aria-label="আগের পোস্টগুলো দেখুন">‹</button><button type="button" class="read-arrow" data-read-next aria-label="পরের পোস্টগুলো দেখুন">›</button></div></div>
+<div class="read-strip-track">{''.join(cards)}</div>
+</section>"""
+
+def post_cards(items, prefix="", strip_pool=None):
+    """পোস্ট কার্ডের গ্রিড; prefix: posts/ থেকে হলে "", রুট থেকে হলে "posts/"
+    strip_pool দিলে প্রতি ৬টি কার্ডের পর 'পড়ে দেখুন' স্ট্রিপ বসে।"""
     if not items:
         return '<p class="empty-note">এই ক্যাটাগরিতে এখনো কোনো পোস্ট নেই।</p>'
     out = []
@@ -140,21 +182,8 @@ def post_cards(items, prefix=""):
             chips += f'<span class="chip">📍 {html.escape(p["district"])}</span>'
         if p.get("date"):
             chips += f'<span class="chip">{html.escape(p["date"])}</span>'
-        img = card_img_url(p["cover"]) if p.get("cover") else ""
-        credit = p.get("cover_credit", "")
-        if not img:
-            m = re.search(r'!\[[^\]]*\]\((https?://[^)\s]+)\)', p["body"])
-            if m: img = card_img_url(m.group(1))
-        if not img and p.get("district") and DISTRICT_SLUG.get(p["district"]):
-            img, credit = district_card_image(DISTRICT_SLUG[p["district"]])
+        img, onerror = post_card_image(p)
         place = p.get("district") or p["category"]
-        # কভার ভাঙা হলে জেলার ছবি; জেলা না থাকলে ফাইলের নামের জেলা
-        fb_slug = DISTRICT_SLUG.get(re.sub(r"\s*\(.*?\)\s*$", "", p.get("district", "")).strip())
-        if not fb_slug:
-            fb_slug = next((v for v in DISTRICT_SLUG.values() if p["slug"].startswith(v)), "dhaka")
-        fb_img, _ = district_card_image(fb_slug)
-        if not img: img, credit = fb_img, credit or _
-        onerror = f"this.onerror=null;this.src='{fb_img}'" if fb_img and fb_img != img else "this.remove()"
         thumb = (f'<a class="guide-thumb" href="{prefix}{p["slug"]}">'
                  + (f'<img src="{html.escape(img)}" alt="{html.escape(p["title"])}" loading="lazy" onerror="{onerror}">' if img else "")
                  + f'<span class="place">{html.escape(place)}</span>'
@@ -165,7 +194,18 @@ def post_cards(items, prefix=""):
 <h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
 <a class="guide-link" href="{prefix}{p['slug']}">পড়ুন →</a>
 </div></article>""")
-    return '<div class="card-grid">' + "".join(out) + "</div>"
+    if not strip_pool:
+        return '<div class="card-grid">' + "".join(out) + "</div>"
+    # প্রতি ৬টি কার্ডের পর পূর্ণ-প্রস্থের 'পড়ে দেখুন' স্ট্রিপ (শেষে নয়)
+    parts, strip_no = [], 0
+    for i in range(0, len(out), 6):
+        parts.append('<div class="card-grid">' + "".join(out[i:i + 6]) + "</div>")
+        if i + 6 < len(out):
+            parts.append(read_strip(strip_pool, prefix, strip_no))
+            strip_no += 1
+    script_prefix = "../" if prefix == "" else ""
+    parts.append(f'<script src="{script_prefix}js/read-strip.js?v=20261216n" defer></script>')
+    return "".join(parts)
 
 def hero(crumb, title, sub=""):
     return f"""
@@ -254,7 +294,7 @@ def main():
     # ভ্রমণ পোস্ট পেজ — হোটেল পোস্ট বাদে বাকি সব; হোটেলের আলাদা সেকশন লিংক
     main_html = hero('<a href="../">হোম</a> › ভ্রমণ পোস্ট', "ভ্রমণ পোস্ট",
                      "জেলা গাইড, ভ্রমণের গল্প আর টিপস — ক্যাটাগরি অনুযায়ী সাজানো।") + f"""
-<section class="section"><div class="container">{post_cards(travel)}
+<section class="section"><div class="container">{post_cards(travel, strip_pool=[p for p in popular if p["category"] != HOTEL_CATEGORY] or travel)}
 <div class="hotel-post-banner" style="margin-top:28px"><div><h2>হোটেল ও রিসোর্টের পোস্ট</h2>
 <p>এলাকা অনুযায়ী হোটেলের তালিকা আলাদা পেজে সাজানো আছে।</p></div>
 <a class="btn btn-primary" href="../hotels">হোটেল পোস্ট দেখুন →</a></div>
@@ -271,7 +311,7 @@ def main():
     for cat, slug in CATEGORY_SLUG.items():
         items = [p for p in posts if p["category"] == cat]
         main_html = hero(f'<a href="../">হোম</a> › <a href="./">ভ্রমণ পোস্ট</a> › {cat}', cat) + f"""
-<section class="section"><div class="container">{post_cards(items)}</div></section>"""
+<section class="section"><div class="container">{post_cards(items, strip_pool=popular or posts)}</div></section>"""
         (OUT / f"category-{slug}.html").write_text(
             shell(cat, ("জেলা অনুযায়ী হোটেল ও রিসোর্টের পোস্ট — হোটেলের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়াসহ।"
                         if cat == HOTEL_CATEGORY else f"{cat} ক্যাটাগরির পোস্ট — ভ্রমণ আর গল্প"),
