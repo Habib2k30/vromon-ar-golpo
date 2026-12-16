@@ -1,40 +1,42 @@
-/* জেলা গাইড পেজের ডিজাইন */
-.district-hero{color:#fff;padding:56px 0 48px}
-.breadcrumb{opacity:.9;font-size:.95rem;margin-bottom:14px}
-.breadcrumb a{text-decoration:underline}
-.district-hero h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:800}
-.district-hero-sub{max-width:760px;margin-top:14px;font-size:1.08rem;color:#eaf5ee}
-.guide-layout{display:grid;grid-template-columns:270px 1fr;gap:44px;padding:48px 0 64px;align-items:start}
-.toc{position:sticky;top:92px;background:var(--sand);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.toc h2{font-size:1.1rem;color:var(--green-700);margin-bottom:12px}
-.toc ol{padding-left:20px;display:grid;gap:8px}
-.toc a{font-weight:600;color:var(--green-800)}
-.toc a:hover{color:var(--orange)}
-.guide-article{max-width:780px;font-size:1.06rem}
+/* জেলা গাইড ও পোস্ট পেজ — সাদা ব্যাকগ্রাউন্ড, পত্রিকার মতো পরিষ্কার লেখা */
+.district-hero{position:relative;color:#fff;padding:52px 0 44px;overflow:hidden}
+.district-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,39,28,.10),rgba(7,39,28,.34))}
+.district-hero .container{position:relative}
+.breadcrumb{opacity:.92;font-size:.95rem;margin-bottom:13px}
+.breadcrumb a{text-decoration:underline;text-underline-offset:3px}
+.district-hero h1{font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800}
+.district-hero-sub{max-width:740px;margin-top:13px;font-size:1.06rem;color:#e9f3ec}
+.guide-layout{display:grid;grid-template-columns:262px 1fr;gap:44px;padding:44px 0 60px;align-items:start;background:#fff}
+.toc{position:sticky;top:92px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm)}
+.toc h2{font-size:1.08rem;color:var(--green-800);margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.toc ol{padding-left:20px;display:grid;gap:7px}
+.toc a{font-weight:600;color:var(--green-700)}
+.toc a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.guide-article{max-width:770px;font-size:1.06rem;line-height:1.78}
 .guide-article p{margin-bottom:16px}
-.guide-article h2{font-size:1.65rem;color:var(--green-700);margin:38px 0 14px;padding-top:8px;scroll-margin-top:96px}
-.guide-article h2:first-of-type{margin-top:10px}
-.guide-article h3{font-size:1.25rem;color:var(--green-800);margin:28px 0 10px}
+.guide-article h2{font-size:1.55rem;color:var(--green-800);margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.guide-article h2:first-of-type{margin-top:8px}
+.guide-article h3{font-size:1.22rem;color:var(--green-800);margin:27px 0 9px}
 .guide-article ul,.guide-article ol{margin:0 0 18px 22px;display:grid;gap:7px}
-.guide-article a{color:#0b5cad;text-decoration:underline;font-weight:600}
+.guide-article a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.guide-article a:hover{color:var(--accent-dark)}
 .guide-article hr{border:0;border-top:1px solid var(--line);margin:30px 0}
-.guide-article blockquote{background:var(--sand);border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:16px 20px;margin-bottom:18px}
+.guide-article blockquote{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:15px 20px;margin-bottom:18px}
 .guide-cover,.guide-figure{margin:0 0 26px}
-.guide-cover img,.guide-figure img{width:100%;border-radius:var(--radius);display:block;aspect-ratio:16/9;object-fit:cover;background:var(--sand)}
-.guide-cover figcaption,.guide-figure figcaption{color:var(--muted);font-size:.92rem;margin-top:9px;text-align:center}
+.guide-cover img,.guide-figure img{width:100%;border-radius:var(--radius);display:block;aspect-ratio:16/9;object-fit:cover;background:#eef2ef;border:1px solid var(--line)}
+.guide-cover figcaption,.guide-figure figcaption{color:var(--muted);font-size:.92rem;margin-top:8px}
 .guide-cover figcaption span,.guide-figure figcaption span{display:block;font-size:.85rem}
-.table-wrap{overflow-x:auto;margin-bottom:22px;border:1px solid var(--line);border-radius:14px}
+.table-wrap{overflow-x:auto;margin-bottom:22px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .guide-article table{width:100%;border-collapse:collapse;background:#fff;font-size:.98rem}
-.guide-article th{background:var(--green-700);color:#fff;text-align:left;padding:11px 14px;white-space:nowrap}
-.guide-article td{padding:10px 14px;border-top:1px solid #f0ead8;vertical-align:top}
-.guide-article tr:nth-child(even) td{background:#fdfaf2}
-.guide-cta{background:linear-gradient(150deg,#fff3d6,var(--sand));border:1px solid var(--line);border-radius:var(--radius);padding:30px;text-align:center;margin-top:44px}
-.guide-cta h2{margin:0 0 8px}
+.guide-article th{background:var(--green-800);color:#fff;text-align:left;padding:11px 14px;white-space:nowrap;font-weight:700}
+.guide-article td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.guide-cta{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;text-align:center;margin-top:44px;box-shadow:var(--shadow-sm)}
+.guide-cta h2{margin:0 0 8px;border-bottom:0;padding-bottom:0}
 .guide-cta p{color:var(--muted)}
 .guide-cta .community-btns{margin-top:18px}
 .guide-cta a.btn{color:#fff;text-decoration:none}
 @media(max-width:900px){
-  .guide-layout{grid-template-columns:1fr;gap:26px;padding:34px 0 48px}
+  .guide-layout{grid-template-columns:1fr;gap:24px;padding:32px 0 46px}
   .toc{position:static}
-  .district-hero{padding:42px 0 36px}
+  .district-hero{padding:40px 0 34px}
 }
