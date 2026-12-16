@@ -23,6 +23,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** চুয়াডাঙ্গা শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801718661513">01718-661513</a> (+8801718661513)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%96%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh)
 
@@ -30,6 +31,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** চুয়াডাঙ্গা শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801711443081">01711-443081</a> (+8801711443081)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh)
 
@@ -37,7 +39,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** বাদুরতলা, আবু খালিদ টাওয়ার, শহীদ আবুল কাশেম সড়ক, চুয়াডাঙ্গা
-- **আনুমানিক ভাড়া:** ৳১,২০০ (প্রতি রাত)
+- **আনুমানিক ভাড়া:** ৳১,২০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801351478719">+8801351478719</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AD%E0%A6%BF%E0%A6%86%E0%A6%87%E0%A6%AA%E0%A6%BF%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A6%A4%E0%A6%B2%E0%A6%BE%2C%20%E0%A6%86%E0%A6%AC%E0%A7%81%20%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%A6%20%E0%A6%9F%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A7%87%E0%A6%AE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh)
 
@@ -46,7 +48,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** ১২ শহীদ আবুল কাশেম সড়ক, চুয়াডাঙ্গা (সরকারি বালিকা বিদ্যালয়ের উল্টো দিকে)
 - **ঠিকানা:** শহীদ আবুল কাশেম সড়ক, চুয়াডাঙ্গা শহর
-- **আনুমানিক ভাড়া:** ৳৪,০০০ (প্রতি রাত)
+- **আনুমানিক ভাড়া:** ৳৪,০০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801301272744">+8801301272744</a>
 - **লিংক:** [ওয়েবসাইট](https://hotelshahidpalace.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A7%A7%E0%A7%A8%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A7%87%E0%A6%AE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%28%E0%A6%B8%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%AC%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A6%BE%20%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%89%E0%A6%B2%E0%A7%8D%E0%A6%9F%E0%A7%8B%20%E0%A6%A6%E0%A6%BF%E0%A6%95%E0%A7%87%29%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh)
 
@@ -54,6 +56,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** ০৮ মুক্তি পাড়া সড়ক, চুয়াডাঙ্গা
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801742472736">+8801742472736</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%20%E0%A7%A6%E0%A7%AE%20%E0%A6%AE%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh)
 
@@ -61,6 +64,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** চুয়াডাঙ্গা শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801711939697">01711-939697</a> (+8801711939697)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%B0%E0%A6%AE%E0%A6%BE%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh)
 
@@ -68,6 +72,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** চুয়াডাঙ্গা শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801714812527">01714-812527</a> (+8801714812527)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh)
 

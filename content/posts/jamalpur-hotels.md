@@ -24,6 +24,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** কালাবহ, জামালপুর
 - **ঠিকানা:** কালাবহ, জামালপুর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801723230002">01723-230002</a> (+8801723230002)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%A6%E0%A7%87%E0%A6%B2%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A6%B9%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 
@@ -32,7 +33,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** রহিমা প্লাজা, তমালতলা, জামালপুর শহর
 - **ঠিকানা:** রহিমা প্লাজা, তমালতলা, জামালপুর-২০০০
-- **আনুমানিক ভাড়া:** ৳৮০০–৪,৫০০ (প্রতি রাত)
+- **আনুমানিক ভাড়া:** ৳৮০০–৪,৫০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801403168950">01403-168950</a> (+8801403168950)
 - **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/HotelGrandSafeer) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%87%E0%A6%AB%E0%A6%BF%E0%A6%B0%20%E0%A6%B0%E0%A6%B9%E0%A6%BF%E0%A6%AE%E0%A6%BE%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%2C%20%E0%A6%A4%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A6%BE%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 
@@ -40,6 +41,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** জামালপুর শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+88098163133">0981-63133</a> (+88098163133)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A6%BE%E0%A6%9C%E0%A6%AE%E0%A6%B9%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 
@@ -48,7 +50,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** রওশন আরা কমপ্লেক্স, মেডিকেল রোড, তমালতলা, জামালপুর
 - **ঠিকানা:** রওশন আরা কমপ্লেক্স, মেডিকেল রোড, তমালতলা, জামালপুর-২০০০
-- **আনুমানিক ভাড়া:** ৳৯০০–৩,৫০০ (প্রতি রাত)
+- **আনুমানিক ভাড়া:** ৳৯০০–৩,৫০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801775218266">01775-218266</a> (+8801775218266)
 - **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/HotelRowshonInt/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%93%E0%A6%B6%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A6%93%E0%A6%B6%E0%A6%A8%20%E0%A6%86%E0%A6%B0%E0%A6%BE%20%E0%A6%95%E0%A6%AE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B8%2C%20%E0%A6%AE%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%A4%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A6%BE%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 
@@ -56,6 +58,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** সকাল বাজার, মেডিকেল রোড, জামালপুর শহর
+- **আনুমানিক ভাড়া:** ৳২,৮০০–২,৮০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801735544650">01735-544650</a> (+8801735544650)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%95%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%AE%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 
@@ -63,6 +66,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** জামালপুর শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801712225622">01712-225622</a> (+8801712225622)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 
@@ -70,6 +74,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** জামালপুর শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801717629225">01717-629225</a> (+8801717629225)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A7%87%E0%A6%96%20%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 
@@ -77,6 +82,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** জামালপুর সদর, জামালপুর শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+88098162666">0981-62666</a> (+88098162666)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%AC%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 
@@ -85,7 +91,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** কালীঘাট, মেডিকেল রোড, জামালপুর শহর
 - **ঠিকানা:** কালীঘাট, মেডিকেল রোড, জামালপুর-২০০০
-- **আনুমানিক ভাড়া:** ৳১,২০০–৩,০০০ (প্রতি রাত)
+- **আনুমানিক ভাড়া:** ৳১,২০০–৩,০০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801713211494">01713-211494</a> (+8801713211494)
 - **লিংক:** [ওয়েবসাইট](https://hotelstarjamalpur.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%AE%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 

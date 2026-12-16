@@ -114,13 +114,19 @@ def main():
         seen_anchors = set()
         for i, h in enumerate(hotels, 1):
             anchor = hotel_anchor(h, i, seen_anchors)
-            lines += [f"### {bn(i)}. {h['name']} {{#{anchor}}}", "", f"- **ধরন:** {h['type']}"]
+            star_txt = f" {'★' * h['star']}" if h.get("star") else ""
+            lines += [f"### {bn(i)}. {h['name']}{star_txt} {{#{anchor}}}", "", f"- **ধরন:** {h['type']}"]
+            if h.get("star"):
+                lines.append(f"- **তারকা মান:** {'★' * h['star']} ({bn(h['star'])} তারকা)")
             if h.get("area"):
                 lines.append(f"- **এলাকা:** {h['area']}")
             if h.get("address"):
                 lines.append(f"- **ঠিকানা:** {h['address']}")
-            if h.get("price"):
-                lines.append(f"- **আনুমানিক ভাড়া:** {h['price']} (প্রতি রাত)")
+            if h.get("price") and h.get("priceMin") is not None:
+                suffix = "" if ("প্যাকেজ" in h["price"] or "জনপ্রতি" in h["price"]) else " (প্রতি রাত)"
+                lines.append(f"- **আনুমানিক ভাড়া:** {h['price']}{suffix} — যাচাই করে নিন")
+            else:
+                lines.append("- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন")
             if h.get("phone"):
                 tel = normalize_tel(h.get("tel") or h["phone"])
                 intl = f" ({tel})" if tel.startswith("+880") and tel not in h["phone"] else ""

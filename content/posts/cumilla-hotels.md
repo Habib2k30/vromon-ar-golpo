@@ -24,6 +24,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** বাইপাস রোড
 - **ঠিকানা:** কুমিল্লা-চট্টগ্রাম বাইপাস রোড, কুমিল্লা
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801943484645">01943-484645</a> (+8801943484645)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%AE.%E0%A6%8F%E0%A6%B8.%20%E0%A6%A8%E0%A6%BE%E0%A6%88%E0%A6%AE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%AA%E0%A6%BE%E0%A6%B8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh)
 
@@ -32,7 +33,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** লাকসাম রোড
 - **ঠিকানা:** ৯৩১ লাকসাম রোড, কুমিল্লা
-- **আনুমানিক ভাড়া:** ৳৫,০০০–১০,০০০ (প্রতি রাত)
+- **আনুমানিক ভাড়া:** ৳৫,০০০–১০,০০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801317302323">01317-302323</a> (+8801317302323)
 - **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/oasishotelcumilla) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%B8%E0%A6%BE%E0%A6%AE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh)
 
@@ -41,6 +42,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** কুমিল্লা শহর
 - **ঠিকানা:** কুমিল্লা
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801711262898">01711-262898</a> (+8801711262898)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh)
 
@@ -49,6 +51,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** ইপিজেড
 - **ঠিকানা:** ইপিজেড পকেট গেট, দুলিপাড়া, কুমিল্লা
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801749423796">01749-423796</a> (+8801749423796)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%BE%E0%A6%87%20%E0%A6%AC%E0%A6%BE%E0%A6%87%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%AA%E0%A6%BF%E0%A6%9C%E0%A7%87%E0%A6%A1%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh)
 
@@ -57,14 +60,17 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** কুমিল্লা শহর
 - **ঠিকানা:** ২১৪, কুমিল্লা
+- **আনুমানিক ভাড়া:** ৳৪,৫৮০–৬,৯৯৯ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801981770777">01981-770777</a> (+8801981770777)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%B2%E0%A6%BF%E0%A6%9F%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh)
 
-### ৬. হোটেল গ্র্যান্ড ক্যাসেল (Hotel Grand Castle) {#hotel-grand-castle}
+### ৬. হোটেল গ্র্যান্ড ক্যাসেল (Hotel Grand Castle) ★★★ {#hotel-grand-castle}
 
 - **ধরন:** হোটেল
+- **তারকা মান:** ★★★ (৩ তারকা)
 - **এলাকা:** টমসম ব্রিজ
 - **ঠিকানা:** এস. আলম জমজম টাওয়ার, টমসম ব্রিজ, কুমিল্লা
+- **আনুমানিক ভাড়া:** ৳২,৩০০–৪,৩০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801760998939">01760-998939</a> (+8801760998939)
 - **লিংক:** [ওয়েবসাইট](https://grandcastlebd.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A7%87%E0%A6%B2%20%E0%A6%9F%E0%A6%AE%E0%A6%B8%E0%A6%AE%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%9C%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh)
 
@@ -73,22 +79,27 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** কুমিল্লা শহর
 - **ঠিকানা:** কুমিল্লা
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801346804400">01346-804400</a> (+8801346804400)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9F%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%B9%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh)
 
-### ৮. হোটেল ভিক্টরি আবাসিক কুমিল্লা (Hotel Victory Abashik) {#hotel-victory-abashik}
+### ৮. হোটেল ভিক্টরি আবাসিক কুমিল্লা (Hotel Victory Abashik) ★★★ {#hotel-victory-abashik}
 
 - **ধরন:** হোটেল
+- **তারকা মান:** ★★★ (৩ তারকা)
 - **এলাকা:** কান্দিরপাড়
 - **ঠিকানা:** জাহাঙ্গীর জমজম টাওয়ার, ভিক্টোরিয়া কলেজ রোড, কান্দিরপাড়, কুমিল্লা
+- **আনুমানিক ভাড়া:** ৳৩,৯০০–৪,৯৪২ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801714030094">01714-030094</a> (+8801714030094)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AD%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%B0%E0%A6%BF%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh)
 
-### ৯. হোটেল স্কাই ভিশন (Hotel Sky Vision) {#hotel-sky-vision}
+### ৯. হোটেল স্কাই ভিশন (Hotel Sky Vision) ★★★ {#hotel-sky-vision}
 
 - **ধরন:** হোটেল
+- **তারকা মান:** ★★★ (৩ তারকা)
 - **এলাকা:** কুমিল্লা শহর
 - **ঠিকানা:** সাইবা ট্রেড সেন্টার (৭ম তলা), কুমিল্লা
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801716806000">01716-806000</a> (+8801716806000)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%87%20%E0%A6%AD%E0%A6%BF%E0%A6%B6%E0%A6%A8%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh)
 
@@ -97,6 +108,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** বাদুরতলা
 - **ঠিকানা:** বাদুরতলা, কুমিল্লা
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801327642190">01327-642190</a> (+8801327642190)
 - **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/HotelHolidayParkInternationalCumilla) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh)
 

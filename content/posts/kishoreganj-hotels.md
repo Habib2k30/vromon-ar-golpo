@@ -24,6 +24,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** নিকলী
 - **ঠিকানা:** নিকলী, কিশোরগঞ্জ
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801872471716">০১৮৭২-৪৭১৭১৬</a> (+8801872471716)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%B0%E0%A6%AC%E0%A6%BF%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
@@ -32,14 +33,17 @@ draft: false
 - **ধরন:** রিসোর্ট
 - **এলাকা:** সোতাল রোড, কিশোরগঞ্জ সদর
 - **ঠিকানা:** সোতাল রোড, কিশোরগঞ্জ সদর ২৩০০
+- **আনুমানিক ভাড়া:** ৳২,৪৯৯–২,৪৯৯ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801308508855">০১৩০৮-৫০৮৮৫৫</a> (+8801308508855)
 - **লিংক:** [ওয়েবসাইট](https://kishoreganjhaorresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%8B%E0%A6%A4%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
-### ৩. প্রেসিডেন্ট রিসোর্ট (President Resort) {#president-resort}
+### ৩. প্রেসিডেন্ট রিসোর্ট (President Resort) ★★ {#president-resort}
 
 - **ধরন:** রিসোর্ট
+- **তারকা মান:** ★★ (২ তারকা)
 - **এলাকা:** মিঠামইন
 - **ঠিকানা:** হোসেনপুর গ্রাম, মিঠামইন, কিশোরগঞ্জ
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801810102873">০১৮১০-১০২৮৭৩</a> (+8801810102873)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BF%E0%A6%A0%E0%A6%BE%E0%A6%AE%E0%A6%87%E0%A6%A8%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
@@ -48,6 +52,7 @@ draft: false
 - **ধরন:** রিসোর্ট
 - **এলাকা:** নিকলী হাওর
 - **ঠিকানা:** নিকলী, কিশোরগঞ্জ
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801919184981">০১৯১৯-১৮৪৯৮১</a> (+8801919184981)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%B2%E0%A7%80%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
@@ -56,14 +61,17 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** বত্রিশ, কিশোরগঞ্জ সদর
 - **ঠিকানা:** জেলা স্মরণী মোড়, বত্রিশ, কিশোরগঞ্জ
+- **আনুমানিক ভাড়া:** ৳৩,৫০০–৪,৫০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801765508501">০১৭৬৫-৫০৮৫০১</a> (+8801765508501)
 - **লিংক:** [ওয়েবসাইট](https://www.hotelmayakunjo.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%AC%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%B6%2C%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
-### ৬. হোটেল শেরাটন কিশোরগঞ্জ (Hotel Sheraton Kishoreganj) {#hotel-sheraton-kishoreganj}
+### ৬. হোটেল শেরাটন কিশোরগঞ্জ (Hotel Sheraton Kishoreganj) ★★ {#hotel-sheraton-kishoreganj}
 
 - **ধরন:** হোটেল
+- **তারকা মান:** ★★ (২ তারকা)
 - **এলাকা:** স্টেশন রোড, কিশোরগঞ্জ সদর
 - **ঠিকানা:** খান টাওয়ার, ৬৬৫ স্টেশন রোড, কিশোরগঞ্জ
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801957231230">০১৯৫৭-২৩১২৩০</a> (+8801957231230)
 - **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/HotelSheratonKishoreganj/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%BE%E0%A6%9F%E0%A6%A8%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 

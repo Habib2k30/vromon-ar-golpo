@@ -64,6 +64,8 @@ def hotel_itemlist_ld(post):
             item["hasMap"] = h["maps"]
         if h.get("price"):
             item["priceRange"] = h["price"]
+        if h.get("star"):
+            item["starRating"] = {"@type": "Rating", "ratingValue": h["star"]}
         items.append({"@type": "ListItem", "position": i, "item": item})
     district = hotels[0].get("district", "")
     return {"@context": "https://schema.org", "@type": "ItemList",
@@ -292,7 +294,12 @@ def main():
 <div class="filter-controls"><label>বিভাগ
 <select id="divisionSelect"><option value="">সব বিভাগ</option>{div_options}</select></label>
 <label>জেলা
-<select id="districtSelect"><option value="">সব জেলা</option></select></label></div></div>
+<select id="districtSelect"><option value="">সব জেলা</option></select></label>
+<label>আনুমানিক ভাড়া (প্রতি রাত)
+<select id="budgetSelect"><option value="">সব বাজেট</option><option value="0-1000">৳১,০০০-এর নিচে</option><option value="1000-2000">৳১,০০০–২,০০০</option><option value="2000-4000">৳২,০০০–৪,০০০</option><option value="4000-8000">৳৪,০০০–৮,০০০</option><option value="8000-">৳৮,০০০+</option></select></label>
+<label>ভাড়া অনুযায়ী সাজান
+<select id="sortSelect"><option value="">সাধারণ ক্রম</option><option value="low">ভাড়া কম → বেশি</option><option value="high">ভাড়া বেশি → কম</option></select></label></div>
+<p class="filter-note">ভাড়া আনুমানিক, যাচাই করে নিন। যেসব হোটেলের ভাড়া জানা নেই, বাজেট ফিল্টার বাছলে সেগুলো দেখানো হবে না — ভাড়া জানতে কল করুন। ★ চিহ্ন শুধু যাচাই করা তারকা-মানের হোটেলেই দেওয়া হয়েছে।</p></div>
 <p class="hotel-count" id="hotelCount" aria-live="polite"></p>
 <div id="hotelResults"></div>
 <div id="hotelGrid">{post_cards(hotel_posts, prefix="posts/")}</div>

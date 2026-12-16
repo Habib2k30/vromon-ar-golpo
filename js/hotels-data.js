@@ -7,15 +7,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "গুলশান-২",
   "address": "বাড়ি ৪৭, রোড ৪১, গুলশান-২, ঢাকা ১২১২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১৩,৬০০–১৯,২০০",
+  "priceMin": 13600,
+  "priceMax": 19200,
   "phone": "০২-৫৫০৫৯৬২০",
   "tel": "+880255059620",
   "page": "https://www.amari.com/dhaka",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A6%B6%E0%A6%BE%E0%A6%A8-%E0%A7%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "ইন্টারকন্টিনেন্টাল ঢাকা (InterContinental Dhaka)",
@@ -24,15 +25,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "মিন্টো রোড, রমনা",
   "address": "১, মিন্টো রোড, ঢাকা ১০০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১৭,০০০–২৪,১০০",
+  "priceMin": 17000,
+  "priceMax": 24100,
   "phone": "০২-৫৫৬৬৩০৩০",
   "tel": "+880255663030",
   "page": "https://www.ihg.com/intercontinental/hotels/us/en/dhaka/dachb/hoteldetail",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%95%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B2%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%AE%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A7%8B%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B0%E0%A6%AE%E0%A6%A8%E0%A6%BE%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "ক্রাউন প্লাজা ঢাকা গুলশান (Crowne Plaza Dhaka Gulshan)",
@@ -41,15 +43,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "গুলশান-২",
   "address": "৬/এ, নর্থ অ্যাভিনিউ, গুলশান-২, ঢাকা ১২১২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১০,৫০০–১৬,৭০০",
+  "priceMin": 10500,
+  "priceMax": 16700,
   "phone": "০৯৬০৯-৪৪৪৫৫৫",
   "tel": "+8809609444555",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A6%B6%E0%A6%BE%E0%A6%A8%20%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A6%B6%E0%A6%BE%E0%A6%A8-%E0%A7%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "গ্র্যান্ড প্রিন্স হোটেল (Grand Prince Hotel)",
@@ -58,15 +61,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "মিরপুর-১",
   "address": "প্যারাডাইস প্লাজা, মিরপুর-১, ঢাকা ১২১৬",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,৯০০–৬,৫০০",
+  "priceMin": 4900,
+  "priceMax": 6500,
   "phone": "০১৭১৮-৯৬২১৫৬",
   "tel": "+8801718962156",
   "page": "http://www.grandprince-dhaka.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0-%E0%A7%A7%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "ঢাকা রিজেন্সি হোটেল অ্যান্ড রিসোর্ট (Dhaka Regency Hotel & Resort)",
@@ -75,15 +79,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "নিকুঞ্জ-২",
   "address": "এয়ারপোর্ট রোড, নিকুঞ্জ-২, ঢাকা ১২২৯",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,১৫৭–১৩,৯৫৩",
+  "priceMin": 8157,
+  "priceMax": 13953,
   "phone": "০১৭১৩-৩৩২৬৫১",
   "tel": "+8801713332651",
   "page": "https://www.dhakaregency.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%9C%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A7%81%E0%A6%9E%E0%A7%8D%E0%A6%9C-%E0%A7%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "দ্য ওয়েস্টিন ঢাকা (The Westin Dhaka)",
@@ -92,15 +97,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "গুলশান-২",
   "address": "প্লট-০১, রোড ৪৫, গুলশান-২, ঢাকা ১২১২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১৪,৫০০–২২,১০০",
+  "priceMin": 14500,
+  "priceMax": 22100,
   "phone": "০৯৬৩৮-২২৮৮১১",
   "tel": "+8809638228811",
   "page": "https://www.marriott.com/en-us/hotels/dacwi-the-westin-dhaka/overview/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A6%B6%E0%A6%BE%E0%A6%A8-%E0%A7%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "ফার্স হোটেল অ্যান্ড রিসোর্টস (FARS Hotel & Resorts)",
@@ -109,15 +115,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "বিজয়নগর, মতিঝিল",
   "address": "২১২, শহীদ সৈয়দ নজরুল ইসলাম সরণি, ঢাকা ১০০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,০০০–৬,৫০০",
+  "priceMin": 6000,
+  "priceMax": 6500,
   "phone": "০১৭৯৮-৪১৮৩৬৩",
   "tel": "+8801798418363",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AB%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%B8%20%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%AE%E0%A6%A4%E0%A6%BF%E0%A6%9D%E0%A6%BF%E0%A6%B2%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 4
  },
  {
   "name": "বেস্ট ওয়েস্টার্ন প্লাস ম্যাপল লিফ (Best Western Plus Maple Leaf)",
@@ -126,15 +133,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "উত্তরা সেক্টর ১",
   "address": "প্লট ১/বি, রোড ১, সেক্টর ১, উত্তরা, ঢাকা ১২৩০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১০,৯২০–১৪,৫০০",
+  "priceMin": 10920,
+  "priceMax": 14500,
   "phone": "০২-৪১০৯১২৪৭",
   "tel": "+880241091247",
   "page": "https://www.bestwestern.com/en-us/book/hotel/76803",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B8%20%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%B2%20%E0%A6%B2%E0%A6%BF%E0%A6%AB%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%BE%20%E0%A6%B8%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%B0%20%E0%A7%A7%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 4
  },
  {
   "name": "রেনেসাঁ ঢাকা গুলশান হোটেল (Renaissance Dhaka Gulshan Hotel)",
@@ -143,15 +151,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "গুলশান",
   "address": "৭৮, গুলশান অ্যাভিনিউ, ঢাকা ১২১২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১৬,২০০–২৬,৫০০",
+  "priceMin": 16200,
+  "priceMax": 26500,
   "phone": "০৯৬৩৮-২০০১০০",
   "tel": "+8809638200100",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%87%E0%A6%B8%E0%A6%BE%E0%A6%81%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A6%B6%E0%A6%BE%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A6%B6%E0%A6%BE%E0%A6%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "র্যাডিসন ব্লু ঢাকা ওয়াটার গার্ডেন (Radisson Blu Dhaka Water Garden)",
@@ -160,15 +169,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "ঢাকা ক্যান্টনমেন্ট, এয়ারপোর্ট রোড",
   "address": "এয়ারপোর্ট রোড, ঢাকা ক্যান্টনমেন্ট, ঢাকা ১২০৬",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১৬,১০০–২২,৮০০",
+  "priceMin": 16100,
+  "priceMax": 22800,
   "phone": "০৯৬৬৬-৭৭৪৪৬৬",
   "tel": "+8809666774466",
   "page": "https://www.radissonhotels.com/en-us/hotels/radisson-blu-dhaka",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A1%E0%A6%BF%E0%A6%B8%E0%A6%A8%20%E0%A6%AC%E0%A7%8D%E0%A6%B2%E0%A7%81%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%A8%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%8F%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "লে মেরিডিয়ান ঢাকা (Le Méridien Dhaka)",
@@ -177,15 +187,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "নিকুঞ্জ-২, খিলক্ষেত",
   "address": "৭৯/এ, এয়ারপোর্ট রোড, নিকুঞ্জ-২, খিলক্ষেত, ঢাকা ১২২৯",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১৪,৩০০–২০,২০০",
+  "priceMin": 14300,
+  "priceMax": 20200,
   "phone": "০৯৬৩৮-৯০০০৮৯",
   "tel": "+8809638900089",
   "page": "https://www.marriott.com/en-us/hotels/dacmd-le-meridien-dhaka/overview/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B2%E0%A7%87%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A1%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A7%81%E0%A6%9E%E0%A7%8D%E0%A6%9C-%E0%A7%A8%2C%20%E0%A6%96%E0%A6%BF%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%87%E0%A6%A4%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "লেকশোর গ্র্যান্ড (Lakeshore Grand)",
@@ -194,15 +205,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "গুলশান-২",
   "address": "বাড়ি ৪৬, রোড ৪১, গুলশান-২, ঢাকা ১২১২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,৫০০–৯,৫০০",
+  "priceMin": 8500,
+  "priceMax": 9500,
   "phone": "০১৯৩৬-৪৪৪১১১",
   "tel": "+8801936444111",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A6%B6%E0%A6%BE%E0%A6%A8-%E0%A7%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "শেরাটন ঢাকা (Sheraton Dhaka)",
@@ -219,7 +231,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%BE%E0%A6%9F%E0%A6%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "সিক্স সিজনস হোটেল (Six Seasons Hotel)",
@@ -228,15 +241,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "গুলশান-২",
   "address": "বাড়ি ১৯, রোড ৯৬, গুলশান-২, ঢাকা ১২১২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১০,৩০৭–১৩,৪৪৪",
+  "priceMin": 10307,
+  "priceMax": 13444,
   "phone": "০৯৬০৪-৬৬৬৬৬৬",
   "tel": "+8809604666666",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B8%20%E0%A6%B8%E0%A6%BF%E0%A6%9C%E0%A6%A8%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A6%B6%E0%A6%BE%E0%A6%A8-%E0%A7%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সুন্দরবন হোটেল (Sundarban Hotel)",
@@ -253,7 +267,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/sundarban.hotel2026",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হলিডে ইন ঢাকা সিটি সেন্টার (Holiday Inn Dhaka City Centre)",
@@ -262,15 +277,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "তেজগাঁও",
   "address": "২৩, শহীদ তাজউদ্দীন আহমেদ অ্যাভিনিউ, তেজগাঁও, ঢাকা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,৩০০–১০,৫০০",
+  "priceMin": 8300,
+  "priceMax": 10500,
   "phone": "০৯৬৩৮-৫৫৫৬৬৬",
   "tel": "+8809638555666",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%87%E0%A6%A8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%A4%E0%A7%87%E0%A6%9C%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "হায়াত প্লেস ঢাকা উত্তরা (Hyatt Place Dhaka Uttara)",
@@ -279,15 +295,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "উত্তরা সেক্টর ৩",
   "address": "প্লট ২ ও ৪, জসিমউদ্দীন রোড, সেক্টর ৩, উত্তরা, ঢাকা ১২৩০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১০,৯৯৯–১২,৯৯৯",
+  "priceMin": 10999,
+  "priceMax": 12999,
   "phone": "০৯৬০৬-৭৭১২৩৪",
   "tel": "+8809606771234",
   "page": "https://www.hyatt.com/hyatt-place/en-US/daczd-hyatt-place-dhaka-uttara",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A4%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%BE%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%BE%20%E0%A6%B8%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%B0%20%E0%A7%A9%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্যাসিফিক",
@@ -296,15 +313,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "মতিঝিল",
   "address": "১০৭, কাজী নজরুল ইসলাম অ্যাভিনিউ, ঢাকা ১২১৫",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,২০০–২,০০০",
+  "priceMin": 1200,
+  "priceMax": 2000,
   "phone": "+880 2-57161060",
   "tel": "+880257161060",
   "page": "https://www.panpacific.com/en/hotels-and-resorts/pp-dhaka.html",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%AB%E0%A6%BF%E0%A6%95%20%E0%A6%AE%E0%A6%A4%E0%A6%BF%E0%A6%9D%E0%A6%BF%E0%A6%B2%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "ব্যবসায়িক এলাকার পরিচিত হোটেল। ",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রাজমনি ঈসা খাঁ (Hotel Razmoni Ishakha)",
@@ -313,15 +331,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "কাকরাইল",
   "address": "৮৯/৩, ভিআইপি রোড, কাকরাইল, ঢাকা ১০০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,৭০০–৮,০০০",
+  "priceMin": 5700,
+  "priceMax": 8000,
   "phone": "০১৭৬০-০০৪৮১৪",
   "tel": "+8801760004814",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AE%E0%A6%A8%E0%A6%BF%20%E0%A6%88%E0%A6%B8%E0%A6%BE%20%E0%A6%96%E0%A6%BE%E0%A6%81%20%E0%A6%95%E0%A6%BE%E0%A6%95%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সারিনা ঢাকা (Hotel Sarina Dhaka)",
@@ -330,15 +349,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "বনানী",
   "address": "প্লট ২৭, রোড ১৭, বনানী, ঢাকা ১২১৩",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৭,৯৩২–১০,২৪৫",
+  "priceMin": 7932,
+  "priceMax": 10245,
   "phone": "০১৭৩০-০২০৩১৩",
   "tel": "+8801730020313",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A6%BE%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "হোটেল ৭১",
@@ -355,7 +375,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A7%AD%E0%A7%A7%20%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%97%E0%A6%B0%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh",
   "note": "সিঙ্গেল রুম প্রায় ৳২,৯৫০–৩,৪০০, টুইন/ডাবল প্রায় ৳৪,০০০–৪,৬০০ বলে সূত্রে পাওয়া যায়। , ০১৮৭৫-০৯৯২১৮",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "গ্রিন ভিউ গলফ রিসোর্ট (Green View Golf Resort)",
@@ -372,7 +393,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%97%E0%A6%B2%E0%A6%AB%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AD%E0%A6%BE%E0%A6%82%E0%A6%A8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%9F%E0%A6%BF%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "গ্রিন হেভেন কটেজ অ্যান্ড রিসোর্ট (Green Heaven Cottage & Resort)",
@@ -381,15 +403,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "পুবাইল",
   "address": "পুবাইল, গাজীপুর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,০০০–৮,০০০",
+  "priceMin": 6000,
+  "priceMax": 8000,
   "phone": "০১৮১০-০৭৬৭৯১",
   "tel": "+8801810076791",
   "page": "https://www.facebook.com/greenheavencottage",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%B9%E0%A7%87%E0%A6%AD%E0%A7%87%E0%A6%A8%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A7%81%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ছুটি রিসোর্ট",
@@ -406,7 +429,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9B%E0%A7%81%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%81%E0%A6%95%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%2C%20%E0%A6%86%E0%A6%AE%E0%A6%A4%E0%A6%B2%E0%A7%80%2C%20%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%A6%E0%A7%87%E0%A6%AC%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": ", ০১৭৭৭-১১৪৪৯৯। রুম প্রায় ৳৭,৫০০ থেকে শুরু বলে জানা যায়।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ড্রিম স্কয়ার রিসোর্ট (Dream Square Resort)",
@@ -423,7 +447,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%93%E0%A6%A8%E0%A6%BE%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ঢাকা রিসোর্ট (Dhaka Resort)",
@@ -432,15 +457,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "কালিয়াকৈর",
   "address": "বান্দাবাড়ী, কালিয়াকৈর, গাজীপুর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৭,৫৯০–১২,৬৫০",
+  "priceMin": 7590,
+  "priceMax": 12650,
   "phone": "০১৭৬২-৫৫৪৪৪৪",
   "tel": "+8801762554444",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A7%88%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "তুরাগ ওয়াটারফ্রন্ট রিসোর্ট (Turag Waterfront Resort)",
@@ -449,15 +475,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "গাজীপুর",
   "address": "গাজীপুর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৯,০০০–১২,০০০",
+  "priceMin": 9000,
+  "priceMax": 12000,
   "phone": "০১৭৩০-৮৬৩৯৩৩",
   "tel": "+8801730863933",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A4%E0%A7%81%E0%A6%B0%E0%A6%BE%E0%A6%97%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "দ্য বেস ক্যাম্প (The Base Camp)",
@@ -466,15 +493,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "রাজেন্দ্রপুর",
   "address": "গজারিয়াপাড়া, রাজেন্দ্রপুর, গাজীপুর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৩,৫০০",
+  "priceMin": 2500,
+  "priceMax": 3500,
   "phone": "০১৯৫২-৭৭৭৯৯৯",
   "tel": "+8801952777999",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%AC%E0%A7%87%E0%A6%B8%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AA%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নক্ষত্রবাড়ি রিসোর্ট",
@@ -491,7 +519,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": ", ০১৭৭২-২২৪২৮২। প্রবেশ ফি প্রায় ৳৫০০, কাপল রুম প্রায় ৳৬,৩২৫–৬,৯৫৭ বলে তালিকায় পাওয়া যায়।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নীল কমল রিসোর্ট (Neel Komol Resort)",
@@ -508,7 +537,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A7%80%E0%A6%B2%20%E0%A6%95%E0%A6%AE%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%A4%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "পুবালি বাতাসে রিসোর্ট (Pubali Batashe Resort)",
@@ -525,7 +555,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A7%81%E0%A6%AC%E0%A6%BE%E0%A6%B2%E0%A6%BF%20%E0%A6%AC%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%B8%E0%A7%87%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A7%81%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ভাওয়াল রিসোর্ট অ্যান্ড স্পা",
@@ -542,7 +573,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AD%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%BE%20%E0%A6%A8%E0%A6%B2%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BF%2C%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "প্রায় ৬৫ একর জায়গায় ভিলা-কটেজ। , ০১৮৭১-০০৪০০৭। এক বেডরুম ভিলা ছুটির দিনে প্রায় ৳১৩,৮০০, সপ্তাহের দিনে প্রায় ৳১১,০৪০ বলে তালিকায় পাওয়া যায়।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "রাজেন্দ্র ইকো রিসোর্ট (Rajendra Eco Resort)",
@@ -551,15 +583,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "ভবানীপুর, রাজেন্দ্রপুর",
   "address": "পিঙ্গাইল, ভবানীপুর বাজার, গাজীপুর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,৫০০–১০,৫০০",
+  "priceMin": 5500,
+  "priceMax": 10500,
   "phone": "০১৯১১-৯৩৪৩৩৩",
   "tel": "+8801911934333",
   "page": "https://rajendraecoresort-ltd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AD%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সারাহ রিসোর্ট",
@@ -576,7 +609,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%B9%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%2C%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "–৮১। রুমভেদে ভাড়া প্রায় ৳৮,৫০০ থেকে শুরু বলে জানা যায়।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সিগাল রিসোর্ট (Seagull Resort)",
@@ -585,15 +619,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "মাওনা, শ্রীপুর",
   "address": "মাওনা, শ্রীপুর, গাজীপুর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–১০,০০০",
+  "priceMin": 3000,
+  "priceMax": 10000,
   "phone": "০১৭৬৬-৬৬৬৫৩৫",
   "tel": "+8801766666535",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%97%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%93%E0%A6%A8%E0%A6%BE%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ক্রিয়েটিভ প্যালেস (Creative Palace)",
@@ -610,7 +645,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%9F%E0%A6%BF%E0%A6%AD%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%A8%E0%A6%A4%E0%A7%81%E0%A6%A8%20%E0%A6%9A%E0%A6%BE%E0%A6%B7%E0%A6%BE%E0%A6%A2%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "নারায়ণগঞ্জ ক্লাব লিমিটেড (Narayanganj Club Ltd)",
@@ -627,7 +663,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AC%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%AE%E0%A6%BF%E0%A6%B6%E0%A6%A8%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ব্রাদার্স আবাসিক হোটেল (Brothers Abashik Hotel)",
@@ -644,7 +681,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A7%A8%20%E0%A6%A8%E0%A6%82%20%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "শায়রা গার্ডেন রিসোর্টস (Shaira Garden Resorts)",
@@ -653,15 +691,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "মদনপুর, বন্দর",
   "address": "মদনপুর, আন্ধিরপাড়, বন্দর, নারায়ণগঞ্জ ১৪১২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,০০০–৭,০০০",
+  "priceMin": 5000,
+  "priceMax": 7000,
   "phone": "০১৯০৮-৮০৯৮৮৯",
   "tel": "+8801908809889",
   "page": "https://www.facebook.com/ShairaGardenResorts",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%B0%E0%A6%BE%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%B8%20%E0%A6%AE%E0%A6%A6%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সোনারগাঁও রয়েল রিসোর্ট (Sonargaon Royal Resort)",
@@ -678,7 +717,8 @@ const HOTELS = [
   "page": "http://sonargaonroyalresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "হোটেল নিউ অতিথি",
@@ -695,7 +735,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%85%E0%A6%A4%E0%A6%BF%E0%A6%A5%E0%A6%BF%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "এলেঙ্গা রিসোর্ট (Elenga Resort)",
@@ -704,15 +745,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "এলেঙ্গা, কালিহাতী",
   "address": "এলেঙ্গা, কালিহাতী, টাঙ্গাইল",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–১২,০০০",
+  "priceMin": 3000,
+  "priceMax": 12000,
   "phone": "০১৮১৯-৪১০০৬২",
   "tel": "+8801819410062",
   "page": "http://www.elengaresort.net/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%B2%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%8F%E0%A6%B2%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%2C%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A7%80%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "ওয়াটার গার্ডেন রিসোর্ট অ্যান্ড স্পা (Water Garden Resort & Spa)",
@@ -721,15 +763,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "দাপনাজোর, বাসাইল",
   "address": "দাপনাজোর, বাসাইল, টাঙ্গাইল",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,০০০–৯,৫০০",
+  "priceMin": 6000,
+  "priceMax": 9500,
   "phone": "০১৮৪৪-৬১১৫৯০",
   "tel": "+8801844611590",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%BE%20%E0%A6%A6%E0%A6%BE%E0%A6%AA%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A7%8B%E0%A6%B0%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "যমুনা রিসোর্ট / বঙ্গবন্ধু সেতু রিসোর্ট (Jamuna Resort)",
@@ -746,7 +789,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/jamunaresort/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AF%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20/%20%E0%A6%AC%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%81%20%E0%A6%B8%E0%A7%87%E0%A6%A4%E0%A7%81%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AF%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A7%87%E0%A6%A4%E0%A7%81%20%E0%A6%AA%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A7%80%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "রয়েল রিসোর্ট, ধনবাড়ী নবাব মঞ্জিল (Royal Resort)",
@@ -763,7 +807,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%A7%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%AC%20%E0%A6%AE%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%BF%E0%A6%B2%20%E0%A6%A7%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল প্রিন্স (Hotel Prince)",
@@ -780,7 +825,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%AD%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সাগর (Hotel Sagar)",
@@ -797,7 +843,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%9C%E0%A6%97%E0%A7%8D%E0%A6%B2%E0%A7%81%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "আরবি হোটেল আবাসিক (Arabi Hotel)",
@@ -814,7 +861,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%B0%E0%A6%AC%E0%A6%BF%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "কিশোরগঞ্জ হাওর রিসোর্ট (Kishoreganj Haor Resort)",
@@ -823,15 +871,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "সোতাল রোড, কিশোরগঞ্জ সদর",
   "address": "সোতাল রোড, কিশোরগঞ্জ সদর ২৩০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৪৯৯–২,৪৯৯",
+  "priceMin": 2499,
+  "priceMax": 2499,
   "phone": "০১৩০৮-৫০৮৮৫৫",
   "tel": "+8801308508855",
   "page": "https://kishoreganjhaorresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%8B%E0%A6%A4%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "প্রেসিডেন্ট রিসোর্ট (President Resort)",
@@ -848,7 +897,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BF%E0%A6%A0%E0%A6%BE%E0%A6%AE%E0%A6%87%E0%A6%A8%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 2
  },
  {
   "name": "হাওর ভিউ রেস্টুরেন্ট অ্যান্ড রিসোর্ট (Haor View)",
@@ -865,7 +915,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%B2%E0%A7%80%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল মায়াকুঞ্জ (Hotel Mayakunjo)",
@@ -874,15 +925,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "বত্রিশ, কিশোরগঞ্জ সদর",
   "address": "জেলা স্মরণী মোড়, বত্রিশ, কিশোরগঞ্জ",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৫০০–৪,৫০০",
+  "priceMin": 3500,
+  "priceMax": 4500,
   "phone": "০১৭৬৫-৫০৮৫০১",
   "tel": "+8801765508501",
   "page": "https://www.hotelmayakunjo.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%AC%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%B6%2C%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শেরাটন কিশোরগঞ্জ (Hotel Sheraton Kishoreganj)",
@@ -899,7 +951,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/HotelSheratonKishoreganj/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%BE%E0%A6%9F%E0%A6%A8%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%B6%E0%A7%8B%E0%A6%B0%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "ডেরা রিসোর্ট অ্যান্ড স্পা (DERA Resort & Spa)",
@@ -908,15 +961,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "বালিয়াখোড়া, ঘিওর",
   "address": "বালিয়াখোড়া, ঘিওর, মানিকগঞ্জ",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১৬,০০০–৭৯,০০০",
+  "priceMin": 16000,
+  "priceMax": 79000,
   "phone": "০১৮৯৬-০০১২১২",
   "tel": "+8801896001212",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A7%87%E0%A6%B0%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A7%8B%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%98%E0%A6%BF%E0%A6%93%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 5
  },
  {
   "name": "পদ্মা রিভারভিউ হোটেল অ্যান্ড রিসোর্ট (Padma Riverview Hotel & Resort)",
@@ -933,7 +987,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%A6%E0%A7%8D%E0%A6%AE%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%BE%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AB%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%B6%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "শান্তি আবাসিক হোটেল",
@@ -950,7 +1005,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%B0%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "শায়ান হোটেল অ্যান্ড রিসোর্ট (Shayan Hotel & Resort)",
@@ -967,7 +1023,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BE%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 2
  },
  {
   "name": "সেন্ট্রাল পার্ক আবাসিক হোটেল",
@@ -984,7 +1041,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%B0%E0%A6%BE%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল বৈকালী আবাসিক",
@@ -1001,7 +1059,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A7%88%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%B0%E0%A6%AB%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "এম জে হলিডে রিসোর্ট (M J Holiday Resort)",
@@ -1018,7 +1077,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%AE%20%E0%A6%9C%E0%A7%87%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%9B%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A6%E0%A6%BF%E0%A6%96%E0%A6%BE%E0%A6%A8%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ঢালীস আম্বার নিবাস রিসোর্ট (Dhali's Amber Nivaas)",
@@ -1027,15 +1087,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "ইছাপুরা, সিরাজদিখান",
   "address": "বাহেরকোচি, ইছাপুরা রোড, সিরাজদিখান, মুন্সীগঞ্জ",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১১,৯৯৯–৩৫,৯৯৯",
+  "priceMin": 11999,
+  "priceMax": 35999,
   "phone": "০১৭০৮-৫৯০৩০০",
   "tel": "+8801708590300",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A2%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%B8%20%E0%A6%86%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%B0%20%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%9B%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A6%E0%A6%BF%E0%A6%96%E0%A6%BE%E0%A6%A8%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "পদ্মা রিসোর্ট (Padma Resort)",
@@ -1052,7 +1113,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%A6%E0%A7%8D%E0%A6%AE%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B2%E0%A7%8C%E0%A6%B9%E0%A6%9C%E0%A6%82%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মডার্ন পার্ক অ্যান্ড রিসোর্ট (Modern Park & Resort)",
@@ -1061,15 +1123,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "নিমতলা, ঢাকা-মাওয়া এক্সপ্রেসওয়ে",
   "address": "নিমতলা, ঢাকা-মাওয়া এক্সপ্রেসওয়ে, মুন্সীগঞ্জ",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১০,০৯৫–১৫,৪০৮",
+  "priceMin": 10095,
+  "priceMax": 15408,
   "phone": "০১৩২৪-২৪৯৯০০",
   "tel": "+8801324249900",
   "page": "https://www.facebook.com/modernpark.resort",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%A1%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%AE%E0%A6%A4%E0%A6%B2%E0%A6%BE%2C%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE-%E0%A6%AE%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মাওয়া রিসোর্ট (Mawa Resort)",
@@ -1086,7 +1149,8 @@ const HOTELS = [
   "page": "http://www.mawaresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%B2%E0%A7%8C%E0%A6%B9%E0%A6%9C%E0%A6%82%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মেঘনা ভিলেজ হলিডে রিসোর্ট (Meghna Village Holiday Resort)",
@@ -1095,15 +1159,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "বালুয়াকান্দি, গজারিয়া",
   "address": "বালুয়াকান্দি, গজারিয়া, মুন্সীগঞ্জ",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–১০,০০০",
+  "priceMin": 4000,
+  "priceMax": 10000,
   "phone": "০১৭১৮-৪৭১৯৬১",
   "tel": "+8801718471961",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%A8%E0%A6%BE%20%E0%A6%AD%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9C%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%E0%A6%B2%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%2C%20%E0%A6%97%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সুবর্ণ ভূমি রিসোর্ট (Subarna Bhumi Resort)",
@@ -1120,7 +1185,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%81%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A3%20%E0%A6%AD%E0%A7%82%E0%A6%AE%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A7%8B%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%80%2C%20%E0%A6%97%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ড্রিম হলিডে পার্ক কটেজ (Dream Holiday Park)",
@@ -1129,15 +1195,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "পাঁচদোনা",
   "address": "পাঁচদোনা, নরসিংদী",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,০০০–১০,০০০",
+  "priceMin": 5000,
+  "priceMax": 10000,
   "phone": "০১৭৬২-৬৯৬৩০২",
   "tel": "+8801762696302",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%AA%E0%A6%BE%E0%A6%81%E0%A6%9A%E0%A6%A6%E0%A7%8B%E0%A6%A8%E0%A6%BE%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হেরিটেজ ইকো রিসোর্ট (Heritage Eco Resort)",
@@ -1146,15 +1213,16 @@ const HOTELS = [
   "division": "ঢাকা",
   "area": "মাধবদী",
   "address": "মাধবদী, নরসিংদী",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৯,৫০০–১৪,৫০০",
+  "priceMin": 9500,
+  "priceMax": 14500,
   "phone": "০৯৬১৭-১৮১৮১৮",
   "tel": "+8809617181818",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%A7%E0%A6%AC%E0%A6%A6%E0%A7%80%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল এক্স নরসিংদী (Hotel X)",
@@ -1171,7 +1239,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20%E0%A6%B6%E0%A7%87%E0%A6%96%E0%A7%87%E0%A6%B0%E0%A6%9A%E0%A6%B0%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A7%81%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নগর প্যালেস আবাসিক",
@@ -1188,7 +1257,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%97%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AD%E0%A7%87%E0%A6%B2%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নিরাপদ আবাসিক",
@@ -1205,7 +1275,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%AA%E0%A6%A6%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%2C%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নিরালা আবাসিক",
@@ -1222,7 +1293,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%B2%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B0%E0%A6%BF%20%E0%A6%AA%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%BF%2C%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রিল্যাক্স আবাসিক",
@@ -1239,7 +1311,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%B2%2C%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল জে কে ইন্টারন্যাশনাল (Hotel J K International)",
@@ -1256,7 +1329,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A7%87%20%E0%A6%95%E0%A7%87%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%A8%E0%A6%BF%E0%A6%B2%E0%A6%9F%E0%A7%81%E0%A6%B2%E0%A6%BF%2C%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল পদ্মা আবাসিক",
@@ -1273,7 +1347,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%A6%E0%A7%8D%E0%A6%AE%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল পার্ক প্যালেস",
@@ -1290,7 +1365,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রাজস্থান",
@@ -1307,7 +1383,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রূপসী বাংলা আবাসিক",
@@ -1324,7 +1401,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%82%E0%A6%AA%E0%A6%B8%E0%A7%80%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল র‌্যাফেলস ইন (Raffles Inn)",
@@ -1341,7 +1419,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E2%80%8C%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AB%E0%A7%87%E0%A6%B2%E0%A6%B8%20%E0%A6%87%E0%A6%A8%20%E0%A6%97%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%9A%E0%A6%BE%E0%A6%AE%E0%A6%9F%2C%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল লাক্সারী",
@@ -1358,7 +1437,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%80%20%E0%A6%97%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%9A%E0%A6%BE%E0%A6%AE%E0%A6%9F%2C%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পর্যটন হোটেল মধুমতি (Hotel Modhumoti, Parjatan)",
@@ -1375,7 +1455,8 @@ const HOTELS = [
   "page": "https://hotels.gov.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%A7%E0%A7%81%E0%A6%AE%E0%A6%A4%E0%A6%BF%20%E0%A6%9F%E0%A7%81%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BF%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "মৌসুমী আবাসিক হোটেল",
@@ -1392,7 +1473,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%8C%E0%A6%B8%E0%A7%81%E0%A6%AE%E0%A7%80%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B2%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সম্পা হোটেল",
@@ -1409,7 +1491,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A7%8C%E0%A6%B0%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%80%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল পার্ক",
@@ -1426,7 +1509,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%86%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রিফাত",
@@ -1443,7 +1527,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A6%BE%E0%A6%A4%20%E0%A6%9A%E0%A7%8C%E0%A6%B0%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%80%2C%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সোহাগ",
@@ -1460,7 +1545,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%97%20%E0%A6%AA%E0%A7%8B%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A6%AB%E0%A6%BF%E0%A6%B8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল জাহিদ",
@@ -1477,7 +1563,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%A6%20%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%8B%E0%A6%A8%E0%A7%8B%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মেট্রো",
@@ -1494,7 +1581,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%87%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A7%8B%20%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%8B%E0%A6%A8%E0%A7%8B%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সামির ইন্টারন্যাশনাল",
@@ -1511,7 +1599,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%B0%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A6%E0%A7%80%20%E0%A6%AE%E0%A7%87%E0%A6%87%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সার্বিক ইন্টারন্যাশনাল",
@@ -1528,7 +1617,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%BF%E0%A6%95%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C%20%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সুমন",
@@ -1545,7 +1635,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%AE%E0%A6%A8%20%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%8B%E0%A6%A8%E0%A7%8B%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পদ্মা রিভারভিউ হোটেল অ্যান্ড রিসোর্ট",
@@ -1562,7 +1653,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%A6%E0%A7%8D%E0%A6%AE%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল গোল্ডেন",
@@ -1579,7 +1671,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নাজমা",
@@ -1596,7 +1689,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AE%E0%A6%BE%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল লতিফ আবাসিক",
@@ -1613,7 +1707,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B2%E0%A6%A4%E0%A6%BF%E0%A6%AB%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AA%E0%A6%BE%E0%A6%82%E0%A6%B6%E0%A6%BE%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সেভেনটি ওয়ান আবাসিক অ্যান্ড রিসোর্ট",
@@ -1630,7 +1725,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%87%E0%A6%AD%E0%A7%87%E0%A6%A8%E0%A6%9F%E0%A6%BF%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "খাঁন প্যালেস ইন্টারন্যাশনাল",
@@ -1647,7 +1743,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%96%E0%A6%BE%E0%A6%81%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%A6%E0%A7%81%E0%A6%AC%E0%A6%BE%E0%A6%87%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%2C%20%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%82%2C%20%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "জনতা হোটেল",
@@ -1664,7 +1761,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A6%A8%E0%A6%A4%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%82%2C%20%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "নূর হোটেল ইন্টারন্যাশনাল",
@@ -1681,7 +1779,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A7%82%E0%A6%B0%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%82%20%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পদ্মা এ ডব্লিউ টি রেস্ট হাউস (Padma AWT Rest House)",
@@ -1698,7 +1797,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%A6%E0%A7%8D%E0%A6%AE%E0%A6%BE%20%E0%A6%8F%20%E0%A6%A1%E0%A6%AC%E0%A7%8D%E0%A6%B2%E0%A6%BF%E0%A6%89%20%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%A8%E0%A6%BE%E0%A6%93%E0%A6%A1%E0%A7%8B%E0%A6%AC%E0%A6%BE%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%9C%E0%A6%BF%E0%A6%B0%E0%A6%BE%20%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "প্রতিমা আবাসিক হোটেল",
@@ -1715,7 +1815,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%82%20%E0%A6%AE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সিকদার আবাসিক হোটেল",
@@ -1732,7 +1833,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%95%E0%A6%A6%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%82%E0%A6%AA%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "অর্কিড বিজনেস হোটেল (Orchid Business Hotel)",
@@ -1741,15 +1843,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "আগ্রাবাদ",
   "address": "১৭৩৯ শেখ মুজিব রোড, আগ্রাবাদ, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–৪,৫০০",
+  "priceMin": 3000,
+  "priceMax": 4500,
   "phone": "01321-234601",
   "tel": "+8801321234601",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A6%BF%E0%A6%A1%20%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%A8%E0%A7%87%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "অ্যারিস্টোস বুটিক হোটেল (Aristos Boutique Hotel)",
@@ -1758,15 +1861,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "চট্টগ্রাম শহর",
   "address": "চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,১৬৩–৪,১৭০",
+  "priceMin": 3163,
+  "priceMax": 4170,
   "phone": "031-2852380",
   "tel": "+880312852380",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%B8%20%E0%A6%AC%E0%A7%81%E0%A6%9F%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "এশিয়ান এসআর হোটেল (Asian SR Hotel)",
@@ -1775,15 +1879,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "স্টেশন রোড",
   "address": "২৯১ স্টেশন রোড, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,০০০–৪,০০০",
+  "priceMin": 2000,
+  "priceMax": 4000,
   "phone": "01711-889555",
   "tel": "+8801711889555",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%B6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8%20%E0%A6%8F%E0%A6%B8%E0%A6%86%E0%A6%B0%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ওয়েল পার্ক রেসিডেন্স (Well Park Residence)",
@@ -1792,15 +1897,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "জিইসি মোড়",
   "address": "রোড ১, প্লট ২, ও.আর. নিজাম রোড, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,৯০০–৯,৫০০",
+  "priceMin": 5900,
+  "priceMax": 9500,
   "phone": "01841-735551",
   "tel": "+8801841735551",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%9C%E0%A6%BF%E0%A6%87%E0%A6%B8%E0%A6%BF%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 4
  },
  {
   "name": "দ্য অ্যাভিনিউ হোটেল অ্যান্ড স্যুইটস (The Avenue Hotel & Suites)",
@@ -1809,15 +1915,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "লালখান বাজার",
   "address": "ইস্পাহানি মোড়, লালখান বাজার, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,১০০–৬,৩০০",
+  "priceMin": 5100,
+  "priceMax": 6300,
   "phone": "031-627987",
   "tel": "+88031627987",
   "page": "https://theavenuectg.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AD%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%87%E0%A6%9F%E0%A6%B8%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%96%E0%A6%BE%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "দ্য পেনিনসুলা চিটাগং (৪ তারকা)",
@@ -1834,7 +1941,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%AA%E0%A7%87%E0%A6%A8%E0%A6%BF%E0%A6%A8%E0%A6%B8%E0%A7%81%E0%A6%B2%E0%A6%BE%20%E0%A6%9A%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%97%E0%A6%82%20%E0%A6%AC%E0%A7%81%E0%A6%B2%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%2C%20%E0%A7%AA%E0%A7%AE%E0%A7%AC/%E0%A6%AC%E0%A6%BF%20%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A6%BF%E0%A6%8F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AD%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%89%2C%20%E0%A6%9C%E0%A6%BF%E0%A6%87%E0%A6%B8%E0%A6%BF%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 4
  },
  {
   "name": "ব্রিসা মেরিনা সিবিসি রিসোর্ট (Brisa Marina CBC Resort)",
@@ -1843,15 +1951,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "পতেঙ্গা",
   "address": "ঘাট ১১, এয়ারপোর্ট রোড, পূর্ব পতেঙ্গা, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,৯০০–১০,০০০",
+  "priceMin": 8900,
+  "priceMax": 10000,
   "phone": "031-2502364",
   "tel": "+880312502364",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A6%BE%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%BF%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%A4%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 4
  },
  {
   "name": "মেরিডিয়ান হোটেল অ্যান্ড রেস্টুরেন্ট (Meridian Hotel & Restaurant)",
@@ -1860,15 +1969,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "জিইসি মোড়",
   "address": "১৩৬৭ সিডিএ অ্যাভিনিউ, জিইসি মোড়, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,২০০–৩,০৮০",
+  "priceMin": 2200,
+  "priceMax": 3080,
   "phone": "01709-662929",
   "tel": "+8801709662929",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A1%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%9C%E0%A6%BF%E0%A6%87%E0%A6%B8%E0%A6%BF%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "র্যাডিসন ব্লু চট্টগ্রাম বে ভিউ (Radisson Blu Chattogram Bay View)",
@@ -1877,15 +1987,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "লালখান বাজার",
   "address": "শহীদ সাইফুদ্দিন খালেদ রোড, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১১,৮০০–১৬,৬০০",
+  "priceMin": 11800,
+  "priceMax": 16600,
   "phone": "09612-600800",
   "tel": "+8809612600800",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A1%E0%A6%BF%E0%A6%B8%E0%A6%A8%20%E0%A6%AC%E0%A7%8D%E0%A6%B2%E0%A7%81%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%AC%E0%A7%87%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%96%E0%A6%BE%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "হোটেল আগ্রাবাদ (৪ তারকা)",
@@ -1902,7 +2013,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%A6%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%B2%E0%A7%80%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%86%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 4
  },
  {
   "name": "হোটেল গোল্ডেন ইন চট্টগ্রাম (Hotel Golden Inn)",
@@ -1911,15 +2023,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "স্টেশন রোড",
   "address": "৩৩৬ স্টেশন রোড, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,০০০–২,২০০",
+  "priceMin": 1000,
+  "priceMax": 2200,
   "phone": "01711-819025",
   "tel": "+8801711819025",
   "page": "https://www.facebook.com/goldeninnltd",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%87%E0%A6%A8%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল টাওয়ার ইন (৩ তারকা)",
@@ -1936,7 +2049,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9F%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%87%E0%A6%A8%20%E0%A7%A7%E0%A7%AE%E0%A7%A9%20%E0%A6%9C%E0%A7%81%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A7%80%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল ডায়মন্ড পার্ক (Hotel Diamond Park)",
@@ -1945,15 +2059,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কোতোয়ালী",
   "address": "খাজা সুপার মার্কেট, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮০০–১,৩০০",
+  "priceMin": 800,
+  "priceMax": 1300,
   "phone": "01973-306306",
   "tel": "+8801973306306",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A1%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%95%E0%A7%8B%E0%A6%A4%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল রয়েল অ্যাভিনিউ (Hotel Royal Avenue)",
@@ -1962,15 +2077,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "চকবাজার",
   "address": "৮১৫ সিকান্দার প্লাজা, সিডিএ অ্যাভিনিউ, দামপাড়া, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,২০০–৩,০০০",
+  "priceMin": 2200,
+  "priceMax": 3000,
   "phone": "01926-686365",
   "tel": "+8801926686365",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AD%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%9A%E0%A6%95%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সাফিনা লিমিটেড (Hotel Safina Ltd.)",
@@ -1987,7 +2103,8 @@ const HOTELS = [
   "page": "https://staysafina.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%AB%E0%A6%BF%E0%A6%A8%E0%A6%BE%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%95%E0%A7%8B%E0%A6%A4%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সেন্ট মার্টিন লিমিটেড (Hotel Saint Martin Ltd.)",
@@ -1996,15 +2113,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "আগ্রাবাদ",
   "address": "২৫-৩৩ শেখ মুজিব রোড, আগ্রাবাদ, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৫০০–৪,৭০০",
+  "priceMin": 3500,
+  "priceMax": 4700,
   "phone": "01766-111666",
   "tel": "+8801766111666",
   "page": "http://www.hotelsaintmartin.com.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%86%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোয়াইট পার্ক হোটেল অ্যান্ড স্যুইটস (White Park Hotel & Suites)",
@@ -2013,15 +2131,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "পোর্ট কানেক্টিং রোড",
   "address": "এমকেএইচ টাওয়ার, প্লট ৮/এ, পোর্ট কানেক্টিং রোড, চট্টগ্রাম",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–৬,০০০",
+  "priceMin": 4000,
+  "priceMax": 6000,
   "phone": "01810-004581",
   "tel": "+8801810004581",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%9F%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%87%E0%A6%9F%E0%A6%B8%20%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%82%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "অ্যালবাট্রস রিসোর্ট (Albatross Resort)",
@@ -2030,15 +2149,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "কলাতলী রোড, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–৫,৫০০",
+  "priceMin": 3000,
+  "priceMax": 5500,
   "phone": "0341-64684",
   "tel": "+88034164684",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AC%E0%A6%BE%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%B8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ইউনি রিসোর্ট (Uni Resort)",
@@ -2047,15 +2167,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৩,০০০ থেকে",
+  "priceMin": 3000,
   "priceMax": null,
   "phone": "01713-160167",
   "tel": "+8801713160167",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ইনানী রয়েল রিসোর্ট (Inani Royal Resort)",
@@ -2064,15 +2185,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "ইনানী",
   "address": "মেরিন ড্রাইভ রোড, ইনানী, উখিয়া, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,৪০০–৫,৫০০",
+  "priceMin": 4400,
+  "priceMax": 5500,
   "phone": "01777-790170",
   "tel": "+8801777790170",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "ওশান প্যারাডাইস হোটেল অ্যান্ড রিসোর্ট (Ocean Paradise)",
@@ -2081,15 +2203,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "২৮-২৯ হোটেল-মোটেল জোন, কলাতলী রোড, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১২,০০০–১৭,০০০",
+  "priceMin": 12000,
+  "priceMax": 17000,
   "phone": "01938-846761",
   "tel": "+8801938846761",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%B6%E0%A6%BE%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 5
  },
  {
   "name": "ড্রিম নাইট রিসোর্ট (Dream Night Resort)",
@@ -2106,7 +2229,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%9F%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "দ্য আটলান্টিক রিসোর্ট (The Atlantic Resort)",
@@ -2123,7 +2247,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%86%E0%A6%9F%E0%A6%B2%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%95%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 2
  },
  {
   "name": "নীল দিগন্তে রিসোর্ট (Neel Digante Resort)",
@@ -2140,7 +2265,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A7%80%E0%A6%B2%20%E0%A6%A6%E0%A6%BF%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A7%87%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নীসর্গো হোটেল অ্যান্ড রিসোর্ট (Neeshorgo)",
@@ -2149,15 +2275,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "মেরিন ড্রাইভ",
   "address": "প্লট ৪৯২, মেরিন ড্রাইভ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,৫০০–১২,৫০০",
+  "priceMin": 4500,
+  "priceMax": 12500,
   "phone": "01627-366399",
   "tel": "+8801627366399",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A7%80%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AD%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 4
  },
  {
   "name": "প্রাসাদ প্যারাডাইস রিসোর্ট (Praasad Paradise Resort)",
@@ -2174,7 +2301,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A6%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "প্রিন্স হেভেন রিসোর্ট (Prince Heaven Resort)",
@@ -2191,7 +2319,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%B9%E0%A7%87%E0%A6%AD%E0%A7%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বেস্ট ওয়েস্টার্ন হেরিটেজ (Best Western Heritage)",
@@ -2200,15 +2329,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,০০০–১১,০০০",
+  "priceMin": 5000,
+  "priceMax": 11000,
   "phone": "01777-744034",
   "tel": "+8801777744034",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8%20%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ব্লু মেরিন রিসোর্ট (Blue Marine Resort)",
@@ -2225,7 +2355,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%8D%E0%A6%B2%E0%A7%81%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মারমেইড বিচ রিসোর্ট (Mermaid Beach Resort)",
@@ -2234,15 +2365,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "প্যাঁচার দ্বীপ",
   "address": "প্যাঁচার দ্বীপ, মেরিন ড্রাইভ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১২,০০০–৩৬,০০০",
+  "priceMin": 12000,
+  "priceMax": 36000,
   "phone": "01833-331707",
   "tel": "+8801833331707",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%AE%E0%A7%87%E0%A6%87%E0%A6%A1%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%81%E0%A6%9A%E0%A6%BE%E0%A6%B0%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মোটেল প্রবাল (Motel Probal, পর্যটন করপোরেশন)",
@@ -2251,15 +2383,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "লাবণী",
   "address": "কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,৪০০–২,৫০০",
+  "priceMin": 1400,
+  "priceMax": 2500,
   "phone": "0341-63211",
   "tel": "+88034163211",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%B2%20%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A6%A3%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "লং বিচ হোটেল (Long Beach Hotel)",
@@ -2268,15 +2401,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "১৪ কলাতলী রোড, হোটেল-মোটেল জোন, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,৫০০–১৭,০০০",
+  "priceMin": 6500,
+  "priceMax": 17000,
   "phone": "01755-660051",
   "tel": "+8801755660051",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B2%E0%A6%82%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 4
  },
  {
   "name": "সায়ারি ইকো রিসোর্ট (Sayari Eco Resort)",
@@ -2293,7 +2427,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সায়েমান বিচ রিসোর্ট (Sayeman Beach Resort)",
@@ -2302,15 +2437,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "মেরিন ড্রাইভ রোড, কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৭,৫০০–১৩,০০০",
+  "priceMin": 7500,
+  "priceMax": 13000,
   "phone": "01401-777888",
   "tel": "+8801401777888",
   "page": "https://sayemanresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%AE%E0%A6%BE%E0%A6%A8%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সি পার্ল বিচ রিসোর্ট অ্যান্ড স্পা (Sea Pearl, সাবেক Royal Tulip)",
@@ -2319,15 +2455,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "ইনানী",
   "address": "ইনানী, উখিয়া, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,৫০০–১৪,০০০",
+  "priceMin": 5500,
+  "priceMax": 14000,
   "phone": "01844-016120",
   "tel": "+8801844016120",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B2%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 5
  },
  {
   "name": "সিগাল হোটেল (Seagull Hotel)",
@@ -2336,15 +2473,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সুগন্ধা",
   "address": "হোটেল-মোটেল জোন, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,০০০–১২,০০০",
+  "priceMin": 5000,
+  "priceMax": 12000,
   "phone": "01766-666530",
   "tel": "+8801766666530",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%97%E0%A6%BE%E0%A6%B2%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল দ্য কক্স টুডে (Hotel The Cox Today)",
@@ -2353,15 +2491,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "প্লট ৭, রোড ২, হোটেল-মোটেল জোন, কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–১২,০০০",
+  "priceMin": 4000,
+  "priceMax": 12000,
   "phone": "01755-598449",
   "tel": "+8801755598449",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%20%E0%A6%9F%E0%A7%81%E0%A6%A1%E0%A7%87%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্রাইম পার্ক (Hotel Prime Park)",
@@ -2370,15 +2509,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "প্লট ৫৮, ব্লক সি, হোটেল-মোটেল জোন, কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৩০০–৩,৮০০",
+  "priceMin": 2300,
+  "priceMax": 3800,
   "phone": "01670-762672",
   "tel": "+8801670762672",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AE%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল মিডিয়া ইন্টারন্যাশনাল (Hotel Media International)",
@@ -2387,15 +2527,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সুগন্ধা",
   "address": "সি বিচ রোড, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৭,০০০",
+  "priceMin": 2500,
+  "priceMax": 7000,
   "phone": "01711-341164",
   "tel": "+8801711341164",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BF%E0%A6%A1%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল সি ওয়ার্ল্ড (Hotel Sea World)",
@@ -2404,15 +2545,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "হোটেল-মোটেল জোন, সি বিচ রোড, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,০০০–৯,৫০০",
+  "priceMin": 5000,
+  "priceMax": 9500,
   "phone": "01938-817507",
   "tel": "+8801938817507",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B2%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোয়াইট অর্কিড (White Orchid)",
@@ -2421,15 +2563,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "প্লট ৩০, ব্লক বি, সি বিচ রোড, কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৬,৫০০",
+  "priceMin": 2500,
+  "priceMax": 6500,
   "phone": "0341-63656",
   "tel": "+88034163656",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%9F%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A6%BF%E0%A6%A1%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ইকোসেন্স রিসোর্ট, নীলাচল (Ecosense Resort)",
@@ -2438,15 +2581,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "নীলাচল",
   "address": "নীলাচল রোড, বান্দরবান",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,৭২০–১১,৮৫৮",
+  "priceMin": 6720,
+  "priceMax": 11858,
   "phone": "01324-733711",
   "tel": "+8801324733711",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%95%E0%A7%8B%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%B2%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "কুটুম ভ্যালি রিসোর্ট (Kutum Valley Resort)",
@@ -2455,15 +2599,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কানা পাড়া",
   "address": "কেবি রোড, কানা পাড়া, বান্দরবান",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,৯০০–৬,১০০",
+  "priceMin": 5900,
+  "priceMax": 6100,
   "phone": "01711-055589",
   "tel": "+8801711055589",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%81%E0%A6%9F%E0%A7%81%E0%A6%AE%20%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 2
  },
  {
   "name": "নীলগিরি রিসোর্ট (সেনাবাহিনী পরিচালিত)",
@@ -2472,15 +2617,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "নীলগিরির চূড়ায়, জেলার সেরা ভিউয়ের কটেজ",
   "address": "",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–১০,০০০",
+  "priceMin": 4000,
+  "priceMax": 10000,
   "phone": "01769-299999",
   "tel": "+8801769299999",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%B0%20%E0%A6%9A%E0%A7%82%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%AF%E0%A6%BC%2C%20%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A7%87%E0%A6%B0%E0%A6%BE%20%E0%A6%AD%E0%A6%BF%E0%A6%89%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "নীলগিরির চূড়ায়, জেলার সেরা ভিউয়ের কটেজ। আগেভাগে বুকিং ছাড়া পাওয়া কঠিন; ভাড়া বেশি। ।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "প্রাসাদ প্যারাডাইস বান্দরবান (Praasad Paradise Bandarban)",
@@ -2497,7 +2643,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A6%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বান্দরবান হিল রিসোর্ট (Bandarban Hill Resort)",
@@ -2514,7 +2661,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%9A%E0%A6%BF%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A7%81%E0%A6%95%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "মেঘবাড়ি রিসোর্ট (Meghbari Resort)",
@@ -2531,7 +2679,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%AB%E0%A7%87%E0%A6%9C%E0%A6%98%E0%A7%8B%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "লাবা তং হিল রিসোর্ট (Labah Tong Hill Resort)",
@@ -2540,15 +2689,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "হাফেজঘোনা",
   "address": "হাফেজঘোনা, চিম্বুক রোড, বান্দরবান",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,০৫০–১৩,৮০০",
+  "priceMin": 8050,
+  "priceMax": 13800,
   "phone": "01894-938150",
   "tel": "+8801894938150",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A6%BE%20%E0%A6%A4%E0%A6%82%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%AB%E0%A7%87%E0%A6%9C%E0%A6%98%E0%A7%8B%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সাইরু হিল রিসোর্ট (SAIRU Hill Resorts)",
@@ -2557,15 +2707,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "চিম্বুক রোড",
   "address": "বারো মাইল, চিম্বুক রোড, শুয়ালক, বান্দরবান",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১৪,৯৫০–২৮,৭৫০",
+  "priceMin": 14950,
+  "priceMax": 28750,
   "phone": "01847-417309",
   "tel": "+8801847417309",
   "page": "https://sairuresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%B0%E0%A7%81%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%9A%E0%A6%BF%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A7%81%E0%A6%95%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হলিডে ইন রিসোর্ট, মেঘলা (Holiday Inn Resort)",
@@ -2574,15 +2725,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "মেঘলা",
   "address": "মেঘলা, বান্দরবান",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৩,০০০",
+  "priceMin": 2500,
+  "priceMax": 3000,
   "phone": "01777-765782",
   "tel": "+8801777765782",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%B2%E0%A6%BE%20%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হিলসাইড রিসোর্ট, মিলনছড়ি (Hillside Resort)",
@@ -2599,7 +2751,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A6%A8%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A6%A8%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল নীলাদ্রি বান্দরবান (Hotel Niladri)",
@@ -2608,15 +2761,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "নীলাচল রোড",
   "address": "নীলাচল রোড, যৌথখামার, বান্দরবান",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৭০০–২,৭০০",
+  "priceMin": 2700,
+  "priceMax": 2700,
   "phone": "01537-775558",
   "tel": "+8801537775558",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্লাজা বান্দরবান, আর্মি পাড়া",
@@ -2633,7 +2787,8 @@ const HOTELS = [
   "page": "https://www.plazabandarban.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%2C%20%E0%A6%86%E0%A6%B0%E0%A7%8D%E0%A6%AE%E0%A6%BF%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A7%87%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%9D%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "বাজারের কাছে, মাঝারি মানের হোটেল। (গুগল ও হোটেলের নিজস্ব তালিকায় মিলেছে)। ভাড়া প্রায় ৳১,৫০০–৭,০০০ (কক্ষের ধরন অনুযায়ী)।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ফোর স্টার, বান্দরবান বাজার",
@@ -2650,7 +2805,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AB%E0%A7%8B%E0%A6%B0%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%9F%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%B0%20%E0%A6%AD%E0%A7%87%E0%A6%A4%E0%A6%B0%E0%A7%87%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "বাজেট হোটেল, বাজারের ভেতরে। ভাড়া প্রায় ৳৫০০–২,২৫০। , ০১৮১৩-২৭৮৭৩১।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হিল কুইন (Hotel Hill Queen)",
@@ -2667,7 +2823,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%20%E0%A6%95%E0%A7%81%E0%A6%87%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হিল ভিউ, বাসস্ট্যান্ড এলাকা",
@@ -2684,7 +2841,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%20%E0%A6%AD%E0%A6%BF%E0%A6%89%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%A1%E0%A6%BC%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A7%8B%E0%A6%B0%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%2C%20%E0%A7%A7%E0%A7%AA%E0%A7%A6%E0%A6%9F%E0%A6%BF%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B7%2C%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%93%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A6%BF%E0%A6%82%20%E0%A6%86%E0%A6%9B%E0%A7%87%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh",
   "note": "শহরের বড় হোটেলগুলোর একটি, ১৪০টি কক্ষ, রেস্টুরেন্ট ও পার্কিং আছে। / ০১৭৯০-৮৪২৭৭৭। নন-এসি কক্ষ প্রায় ৳১,৫০০ থেকে শুরু (মৌসুম ও ছাড় অনুযায়ী বদলায়)।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "অরণ্যক হলিডে রিসোর্ট (Aranyak Holiday Resort)",
@@ -2693,15 +2851,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "রাঙ্গামাটি সেনানিবাস",
   "address": "রাঙ্গামাটি সেনানিবাস এলাকা, রাঙ্গামাটি",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,০০০–১২,০০০",
+  "priceMin": 5000,
+  "priceMax": 12000,
   "phone": "01769-312021",
   "tel": "+8801769312021",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%85%E0%A6%B0%E0%A6%A3%E0%A7%8D%E0%A6%AF%E0%A6%95%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B8%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "আলো রিসোর্ট (Alo Resort)",
@@ -2710,15 +2869,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সাজেক",
   "address": "সাজেক, বাঘাইছড়ি, রাঙ্গামাটি",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,০০০–১,৫০০",
+  "priceMin": 1000,
+  "priceMax": 1500,
   "phone": "01863-606906",
   "tel": "+8801863606906",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%B2%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ওয়াইল্ডউড আইল্যান্ড রিসোর্ট (Wildwood Island Resort)",
@@ -2727,15 +2887,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কাপ্তাই লেক",
   "address": "রাঙ্গামাটি",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,০০০–৯,৫০০",
+  "priceMin": 5000,
+  "priceMax": 9500,
   "phone": "01833-334309",
   "tel": "+8801833334309",
   "page": "https://wildwoodisland.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A7%8D%E0%A6%A1%E0%A6%89%E0%A6%A1%20%E0%A6%86%E0%A6%87%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%87%20%E0%A6%B2%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "গসপেল রিসোর্ট (Gospel Resort)",
@@ -2744,15 +2905,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সাজেক",
   "address": "সাজেক ভ্যালি, বাঘাইছড়ি, রাঙ্গামাটি",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–২,৫০০",
+  "priceMin": 2500,
+  "priceMax": 2500,
   "phone": "01845-764648",
   "tel": "+8801845764648",
   "page": "http://www.gospelresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A6%B8%E0%A6%AA%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "দ্য গ্র্যান্ড হিল তাজ (The Grand Hill Taj)",
@@ -2761,15 +2923,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কাপ্তাই লেক",
   "address": "কাপ্তাই লেকের দ্বীপ, রাঙ্গামাটি",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,০০০–৭,০০০",
+  "priceMin": 2000,
+  "priceMax": 7000,
   "phone": "01581-495115",
   "tel": "+8801581495115",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%20%E0%A6%A4%E0%A6%BE%E0%A6%9C%20%E0%A6%95%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%87%20%E0%A6%B2%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "পর্যটন হলিডে কমপ্লেক্স (পর্যটন মোটেল)",
@@ -2786,7 +2949,8 @@ const HOTELS = [
   "page": "https://hotels.gov.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%95%E0%A6%AE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B8%20%E0%A6%9D%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A7%8D%E0%A6%A4%20%E0%A6%B8%E0%A7%87%E0%A6%A4%E0%A7%81%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%B6%E0%A7%87%2C%20%E0%A6%A4%E0%A6%AC%E0%A6%B2%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পলওয়েল পার্ক অ্যান্ড কটেজ (Paulwell Park and Cottage)",
@@ -2795,15 +2959,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "রাঙ্গামাটি শহর",
   "address": "রাঙ্গামাটি",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–১০,০০০",
+  "priceMin": 4000,
+  "priceMax": 10000,
   "phone": "01877-725540",
   "tel": "+8801877725540",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B2%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মেঘ মাচাং (Megh Machang)",
@@ -2812,15 +2977,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সাজেক",
   "address": "রুইলুই পাড়া, সাজেক, বাঘাইছড়ি, রাঙ্গামাটি",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৫০০–৪,৫০০",
+  "priceMin": 3500,
+  "priceMax": 4500,
   "phone": "01822-168877",
   "tel": "+8801822168877",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%20%E0%A6%AE%E0%A6%BE%E0%A6%9A%E0%A6%BE%E0%A6%82%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মেঘপল্লী রিসোর্ট (MeghPolli Resort)",
@@ -2829,15 +2995,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সাজেক",
   "address": "রুইলুই পাড়া, সাজেক, বাঘাইছড়ি, রাঙ্গামাটি",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,৫০০–৭,২০০",
+  "priceMin": 5500,
+  "priceMax": 7200,
   "phone": "01886-761065",
   "tel": "+8801886761065",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%AA%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A7%80%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মেঘপুঞ্জি রিসোর্ট (Meghpunji Resort)",
@@ -2846,15 +3013,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সাজেক",
   "address": "রুইলুই পাড়া, সাজেক, বাঘাইছড়ি, রাঙ্গামাটি",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–৬,০০০",
+  "priceMin": 4000,
+  "priceMax": 6000,
   "phone": "01815-761065",
   "tel": "+8801815761065",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%AA%E0%A7%81%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "রানময় রিসোর্ট (Runmoy Resort)",
@@ -2863,15 +3031,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সাজেক",
   "address": "সাজেক, বাঘাইছড়ি, রাঙ্গামাটি",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,৪৫০–৪,৯৫০",
+  "priceMin": 4450,
+  "priceMax": 4950,
   "phone": "01862-011852",
   "tel": "+8801862011852",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A6%AE%E0%A6%AF%E0%A6%BC%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল ক্রাউন প্লাজা, রাঙ্গামাটি (Hotel Crowne Plaza)",
@@ -2888,7 +3057,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%2C%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্রিন ক্যাসল",
@@ -2905,7 +3075,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সুফিয়া ইন্টারন্যাশনাল",
@@ -2922,7 +3093,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%AB%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AB%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%95%E0%A6%BE%E0%A6%81%E0%A6%A0%E0%A6%BE%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "অরণ্য বিলাস (Arannya Bilas)",
@@ -2939,7 +3111,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%85%E0%A6%B0%E0%A6%A3%E0%A7%8D%E0%A6%AF%20%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A6%BE%E0%A6%B8%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%95%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গাংচিল",
@@ -2956,7 +3129,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A6%BE%E0%A6%82%E0%A6%9A%E0%A6%BF%E0%A6%B2%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গিরি থেবার রিসোর্ট",
@@ -2973,7 +3147,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A6%BF%20%E0%A6%A5%E0%A7%87%E0%A6%AC%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B8%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "তারেং চুমুই (Tareng Chumui)",
@@ -2990,7 +3165,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%82%20%E0%A6%9A%E0%A7%81%E0%A6%AE%E0%A7%81%E0%A6%87%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "পর্যটন মোটেল, খাগড়াছড়ি",
@@ -3007,7 +3183,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/hotel.hill.heaven.khagrachhari",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%2C%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল-আমিন",
@@ -3024,7 +3201,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2-%E0%A6%86%E0%A6%AE%E0%A6%BF%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ইকোচারি ইন",
@@ -3041,7 +3219,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%87%E0%A6%95%E0%A7%8B%E0%A6%9A%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%87%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল গায়রিং",
@@ -3058,7 +3237,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%B0%E0%A6%BF%E0%A6%82%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নূর রেসিডেনশিয়াল",
@@ -3075,7 +3255,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A7%82%E0%A6%B0%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মাউন্ট ইন",
@@ -3092,7 +3273,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শৈল শোভারণা",
@@ -3109,7 +3291,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A7%88%E0%A6%B2%20%E0%A6%B6%E0%A7%8B%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A6%A3%E0%A6%BE%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হিল প্যারাডাইস",
@@ -3126,7 +3309,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হিল হেভেন",
@@ -3143,7 +3327,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%20%E0%A6%B9%E0%A7%87%E0%A6%AD%E0%A7%87%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "এম.এস. নাঈম হোটেল (M.S Naim Hotel)",
@@ -3160,7 +3345,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%AE.%E0%A6%8F%E0%A6%B8.%20%E0%A6%A8%E0%A6%BE%E0%A6%88%E0%A6%AE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%AA%E0%A6%BE%E0%A6%B8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ওয়েসিস হোটেল কুমিল্লা (Oasis Hotel Cumilla)",
@@ -3177,7 +3363,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/oasishotelcumilla",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%B8%E0%A6%BE%E0%A6%AE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "নিশ্বাস হোটেল (Nishwas Hotel)",
@@ -3194,7 +3381,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "বাই বাই হোটেল অ্যান্ড রেস্টুরেন্ট (Bai Bai Hotel)",
@@ -3211,7 +3399,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%BE%E0%A6%87%20%E0%A6%AC%E0%A6%BE%E0%A6%87%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%AA%E0%A6%BF%E0%A6%9C%E0%A7%87%E0%A6%A1%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল এলিট প্যালেস (Hotel Elite Palace)",
@@ -3220,15 +3409,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কুমিল্লা শহর",
   "address": "২১৪, কুমিল্লা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,৫৮০–৬,৯৯৯",
+  "priceMin": 4580,
+  "priceMax": 6999,
   "phone": "01981-770777",
   "tel": "+8801981770777",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%B2%E0%A6%BF%E0%A6%9F%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্র্যান্ড ক্যাসেল (Hotel Grand Castle)",
@@ -3237,15 +3427,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "টমসম ব্রিজ",
   "address": "এস. আলম জমজম টাওয়ার, টমসম ব্রিজ, কুমিল্লা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৩০০–৪,৩০০",
+  "priceMin": 2300,
+  "priceMax": 4300,
   "phone": "01760-998939",
   "tel": "+8801760998939",
   "page": "https://grandcastlebd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A7%87%E0%A6%B2%20%E0%A6%9F%E0%A6%AE%E0%A6%B8%E0%A6%AE%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%9C%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল টাউন হল আবাসিক (Hotel Town Hall)",
@@ -3262,7 +3453,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9F%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%B9%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ভিক্টরি আবাসিক কুমিল্লা (Hotel Victory Abashik)",
@@ -3271,15 +3463,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কান্দিরপাড়",
   "address": "জাহাঙ্গীর জমজম টাওয়ার, ভিক্টোরিয়া কলেজ রোড, কান্দিরপাড়, কুমিল্লা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৯০০–৪,৯৪২",
+  "priceMin": 3900,
+  "priceMax": 4942,
   "phone": "01714-030094",
   "tel": "+8801714030094",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AD%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%B0%E0%A6%BF%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল স্কাই ভিশন (Hotel Sky Vision)",
@@ -3296,7 +3489,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%87%20%E0%A6%AD%E0%A6%BF%E0%A6%B6%E0%A6%A8%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল হলিডে পার্ক ইন্টারন্যাশনাল কুমিল্লা (Hotel Holiday Park International)",
@@ -3313,7 +3507,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/HotelHolidayParkInternationalCumilla",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ফারিশা হোটেল অ্যান্ড রিসোর্ট (Farisha Hotel & Resort)",
@@ -3330,7 +3525,8 @@ const HOTELS = [
   "page": "https://www.farisharesort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AB%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A6%AE%E0%A6%BE%E0%A6%B9%E0%A6%AE%E0%A7%81%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মোহনপুর পর্যটন লিমিটেড (Mohanpur Parjatan Ltd.)",
@@ -3347,7 +3543,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%AE%E0%A6%A4%E0%A6%B2%E0%A6%AC%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল এলিট লাক্সারি",
@@ -3364,7 +3561,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%B2%E0%A6%BF%E0%A6%9F%20%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A7%80%20%E0%A6%A8%E0%A6%9C%E0%A6%B0%E0%A7%81%E0%A6%B2%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্র্যান্ড হিলশা",
@@ -3381,7 +3579,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/HotelGrandHilsha",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%B6%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%AD%E0%A6%AC%E0%A6%A8%2C%20%E0%A6%95%E0%A6%AC%E0%A6%BF%20%E0%A6%A8%E0%A6%9C%E0%A6%B0%E0%A7%81%E0%A6%B2%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A6%A8%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্রিন্স",
@@ -3398,7 +3597,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%AE%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%AF%E0%A7%8B%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রয়েল রুপালি (Hotel Royal Rupali)",
@@ -3415,7 +3615,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%81%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%BF%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "আশিক আবাসিক হোটেল (Ashik Plaza)",
@@ -3432,7 +3633,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%B6%E0%A6%BF%E0%A6%95%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9F%E0%A6%BF.%E0%A6%8F.%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%A3%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "উজান ভাটি রিসোর্ট (Ujan Bhati Resort)",
@@ -3449,7 +3651,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%89%E0%A6%9C%E0%A6%BE%E0%A6%A8%20%E0%A6%AD%E0%A6%BE%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%86%E0%A6%B6%E0%A7%81%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%A3%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল অর্কিড আবাসিক (Hotel Orchid)",
@@ -3466,7 +3669,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A6%BF%E0%A6%A1%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%A3%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আরাফাত আবাসিক (Hotel Arafat)",
@@ -3483,7 +3687,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B0%E0%A6%BE%E0%A6%AB%E0%A6%BE%E0%A6%A4%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%A3%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল-মঞ্জুর",
@@ -3500,7 +3705,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2-%E0%A6%AE%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A7%81%E0%A6%B0%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%A3%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্র্যান্ড এ মালেক",
@@ -3517,7 +3723,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%8F%20%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%95%20%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%A3%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল তিতাস ভিউ",
@@ -3534,7 +3741,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A6%BF%E0%A6%A4%E0%A6%BE%E0%A6%B8%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%95%E0%A7%87%20%E0%A6%A6%E0%A6%BE%E0%A6%B8%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%9F%2C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%A3%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শান্ত আবাসিক",
@@ -3551,7 +3759,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B0%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%87%E0%A6%87%E0%A6%9F%2C%20%E0%A6%86%E0%A6%B6%E0%A7%81%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%A3%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সম্রাট আবাসিক (Hotel Samrat)",
@@ -3568,7 +3777,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%9F%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%A3%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সুলতান ইন্টারন্যাশনাল",
@@ -3585,7 +3795,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%B2%E0%A6%A4%E0%A6%BE%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%A3%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গোল্ডেন প্যালেস (Golden Palace)",
@@ -3594,15 +3805,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "ফেনী শহর",
   "address": "৩০৬ নকশী রোকেয়া টাওয়ার, শহীদ শহীদুল্লাহ কায়সার রোড, ফেনী",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৫০০–৭,০০০",
+  "priceMin": 3500,
+  "priceMax": 7000,
   "phone": "01898-444490",
   "tel": "+8801898444490",
   "page": "https://www.facebook.com/GoldenPalaceFeni",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "বেস্ট ইন হোটেল (Best Inn Hotel)",
@@ -3619,7 +3831,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/BestInnHotelFeni/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "শমসের গাজীর বাঁশের কেল্লা রিসোর্ট (ছাগলনাইয়া)",
@@ -3628,15 +3841,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "অনাবাসিকদের প্রবেশ ফি ২০ টাকা আর সিঙ্গেল রুম ৩,০০০–৩,৫০০ টাকার কথা একটিমাত্র সূত্রে লেখা আ",
   "address": "এসএসকে রোড, ফেনী",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–৭,০০০",
+  "priceMin": 3000,
+  "priceMax": 7000,
   "phone": "01714-267305",
   "tel": "+8801714267305",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A6%AE%E0%A6%B8%E0%A7%87%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%81%E0%A6%B6%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A7%87%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A7%87%E0%A6%B6%20%E0%A6%AB%E0%A6%BF%20%E0%A7%A8%E0%A7%A6%20%E0%A6%9F%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%86%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%81%E0%A6%AE%20%E0%A7%A9%2C%E0%A7%A6%E0%A7%A6%E0%A7%A6%E2%80%93%E0%A7%A9%2C%E0%A7%AB%E0%A7%A6%E0%A7%A6%20%E0%A6%9F%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%20%E0%A6%B8%E0%A7%82%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A7%87%20%E0%A6%B2%E0%A7%87%E0%A6%96%E0%A6%BE%20%E0%A6%86%20%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%20Bangladesh",
   "note": "অনাবাসিকদের প্রবেশ ফি ২০ টাকা আর সিঙ্গেল রুম ৩,০০০–৩,৫০০ টাকার কথা একটিমাত্র সূত্রে লেখা আছে। যাওয়ার আগে ফোনে যাচাই করে নিন।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল মিডওয়ে ফেনী (Hotel Midway Feni)",
@@ -3653,7 +3867,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BF%E0%A6%A1%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%20%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%AA%20%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মিডনাইট (Hotel Midnight)",
@@ -3670,7 +3885,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BF%E0%A6%A1%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%9F%20%E0%A6%8F%E0%A6%B8%E0%A6%8F%E0%A6%B8%E0%A6%95%E0%A7%87%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "কেওড়া রিসোর্ট (Keora Resort)",
@@ -3687,7 +3903,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%87%E0%A6%93%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%9C%E0%A7%81%E0%A6%AE%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA%20%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "কোকো বিচ ক্যাম্পসাইট অ্যান্ড কটেজ (Coco Beach Campsite & Cottage)",
@@ -3704,7 +3921,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%8B%E0%A6%95%E0%A7%8B%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%AE%E0%A7%81%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নিউ হোটেল ইয়ামেনী ইন্টারন্যাশনাল (Hotel Yeamini International)",
@@ -3721,7 +3939,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%80%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%87%E0%A6%9C%E0%A6%A6%E0%A7%80%20%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "নিঝুম ড্রিম ল্যান্ড রিসোর্ট",
@@ -3738,7 +3957,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%9D%E0%A7%81%E0%A6%AE%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%9F%E0%A6%BF%E0%A6%B2%E0%A6%BE%20%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "বন্দরটিলা। ।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নিঝুম রিসোর্ট (অবকাশ পর্যটন)",
@@ -3755,7 +3975,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%9D%E0%A7%81%E0%A6%AE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "নামার বাজার। ভাড়া ৳১,০০০–৩,০০০; ১৫ এপ্রিল–৩০ সেপ্টেম্বর অফ-সিজনে ৫০% ছাড়ের কথা বিভিন্ন সূত্রে আছে। রিসোর্টের ইনচার্জ: ০১৭২৪-১৪৫৮৬৪; ঢাকা অফিস: ৮৩৫৮৪৮৫, ৯৩৪২৩৫১, ০১৫৫২৩৭২২৬৯।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল দ্বীপ সম্পদ",
@@ -3772,7 +3993,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%A6%20%E0%A6%AB%E0%A7%8B%E0%A6%A8%3A%20%E0%A7%A6%E0%A7%A7%E0%A7%AD%E0%A7%A8%E0%A7%A6%20%E0%A7%AC%E0%A7%A6%E0%A7%A7%20%E0%A7%A6%E0%A7%A8%E0%A7%AC%2C%20%E0%A7%A6%E0%A7%A7%E0%A7%AD%E0%A7%AC%E0%A7%A6%20%E0%A7%A6%E0%A7%A6%E0%A7%AE%E0%A7%A7%E0%A7%A6%E0%A7%AC%20%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": ", ০১৭৬০ ০০৮১০৬।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ভ্যালেন্টিনো",
@@ -3781,15 +4003,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "মেইন রোড, মাইজদী কোর্ট",
   "address": "আহসান ভবন, গুপ্তাংকা, মেইন রোড, মাইজদী কোর্ট, নোয়াখালী",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–১০,০০০",
+  "priceMin": 2500,
+  "priceMax": 10000,
   "phone": "01795-855555",
   "tel": "+8801795855555",
   "page": "https://www.hotelvalentinobd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%E0%A7%8B%20%E0%A6%AE%E0%A7%87%E0%A6%87%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%87%E0%A6%9C%E0%A6%A6%E0%A7%80%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "মেইন রোড, মাইজদী কোর্ট। ।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শাহীন",
@@ -3806,7 +4029,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%E0%A6%A8%20%E0%A6%AB%E0%A7%8B%E0%A6%A8%3A%20%E0%A7%A6%E0%A7%A7%E0%A7%AE%E0%A7%AC%E0%A7%A9%E0%A7%A7%E0%A7%AB%E0%A7%A6%E0%A7%AE%E0%A7%AE%E0%A7%A7%20%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সোহেল",
@@ -3823,7 +4047,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8B%E0%A6%B9%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%9C%E0%A6%BE%E0%A6%B0%3A%20%E0%A7%A6%E0%A7%A7%E0%A7%AE%E0%A7%AC%E0%A7%AE%E0%A7%AC%E0%A7%A7%E0%A7%A8%E0%A7%A7%E0%A7%A9%E0%A7%AB%20%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "ম্যানেজার: ০১৮৬৮৬১২১৩৫।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "আলারদান হোটেল অ্যান্ড স্যুইটস (Allardan Hotel and Suites)",
@@ -3840,7 +4065,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%B0%E0%A6%A6%E0%A6%BE%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%87%E0%A6%9F%E0%A6%B8%20%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%80%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "এন আর গেস্ট হাউজ",
@@ -3857,7 +4083,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%A8%20%E0%A6%86%E0%A6%B0%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সোনার বাংলা গেস্ট হাউজ",
@@ -3874,7 +4101,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "স্টার গেস্ট হাউজ, জে বি রোড",
@@ -3891,7 +4119,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%2C%20%E0%A6%9C%E0%A7%87%20%E0%A6%AC%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আবেহায়াত, সদর",
@@ -3908,7 +4137,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A7%87%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A4%2C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ইউনিক",
@@ -3925,7 +4155,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%95%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গোলাপ",
@@ -3942,7 +4173,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8B%E0%A6%B2%E0%A6%BE%E0%A6%AA%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নুর (Hotel Nur)",
@@ -3959,7 +4191,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A7%81%E0%A6%B0%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ইরাবতী ইকো রিসোর্ট",
@@ -3968,15 +4201,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "ধাংমারি, বানীশান্তা, দাকোপ (সুন্দরবন)",
   "address": "ধাংমারি, বানীশান্তা, দাকোপ (সুন্দরবন)",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–১২,০০০",
+  "priceMin": 3000,
+  "priceMax": 12000,
   "phone": "01404-004400",
   "tel": "+8801404004400",
   "page": "https://www.irabotiecoresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%A4%E0%A7%80%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A7%E0%A6%BE%E0%A6%82%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%BF%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%80%E0%A6%B6%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%BE%2C%20%E0%A6%A6%E0%A6%BE%E0%A6%95%E0%A7%8B%E0%A6%AA%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ওয়েস্টার্ন ইন ইন্টারন্যাশনাল",
@@ -3985,15 +4219,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "লোয়ার যশোর রোড, খুলনা শহর",
   "address": "লোয়ার যশোর রোড, খুলনা শহর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৯৫০–৩,৫০০",
+  "priceMin": 950,
+  "priceMax": 3500,
   "phone": "01711-431000",
   "tel": "+8801711431000",
   "page": "https://westerninnkhulna.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8%20%E0%A6%87%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B2%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "গোল কানন ইকো রিসোর্ট",
@@ -4002,15 +4237,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "পশ্চিম ধাংমারি, দাকোপ (সুন্দরবন)",
   "address": "পশ্চিম ধাংমারি, দাকোপ (সুন্দরবন)",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–২,৫০০",
+  "priceMin": 2500,
+  "priceMax": 2500,
   "phone": "01611-102324",
   "tel": "+8801611102324",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8B%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A6%A8%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%A7%E0%A6%BE%E0%A6%82%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%BF%2C%20%E0%A6%A6%E0%A6%BE%E0%A6%95%E0%A7%8B%E0%A6%AA%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "জঙ্গলবাড়ি ম্যানগ্রোভ রিসোর্ট",
@@ -4019,15 +4255,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "ধাংমারি রোড, দাকোপ (সুন্দরবন)",
   "address": "ধাংমারি রোড, দাকোপ (সুন্দরবন)",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,৫০০–১০,০০০",
+  "priceMin": 4500,
+  "priceMax": 10000,
   "phone": "01711-762407",
   "tel": "+8801711762407",
   "page": "https://junglebariresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8B%E0%A6%AD%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A7%E0%A6%BE%E0%A6%82%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%A6%E0%A6%BE%E0%A6%95%E0%A7%8B%E0%A6%AA%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "টাইগার গার্ডেন ইন্টারন্যাশনাল",
@@ -4044,7 +4281,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%97%E0%A6%BE%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%95%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%8F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AD%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "দ্য গ্র্যান্ড প্ল্যাসিড",
@@ -4053,15 +4291,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "শের-ই-বাংলা রোড, ময়লাপোতা, খুলনা",
   "address": "শের-ই-বাংলা রোড, ময়লাপোতা, খুলনা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–১০,০০০",
+  "priceMin": 3000,
+  "priceMax": 10000,
   "phone": "01312-347373",
   "tel": "+8801312347373",
   "page": "https://www.thegrandplacid.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%A1%20%E0%A6%B6%E0%A7%87%E0%A6%B0-%E0%A6%87-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%B2%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%A4%E0%A6%BE%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "বনবিবি ফরেস্ট রিসোর্ট",
@@ -4070,15 +4309,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "ধাংমারি, দাকোপ (সুন্দরবন)",
   "address": "ধাংমারি, দাকোপ (সুন্দরবন)",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৩,৫০০ থেকে",
+  "priceMin": 3500,
   "priceMax": null,
   "phone": "01886-463232",
   "tel": "+8801886463232",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%E0%A6%AC%E0%A6%BF%E0%A6%AC%E0%A6%BF%20%E0%A6%AB%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A7%E0%A6%BE%E0%A6%82%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%BF%2C%20%E0%A6%A6%E0%A6%BE%E0%A6%95%E0%A7%8B%E0%A6%AA%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বনলতা ইকো কটেজ",
@@ -4095,7 +4335,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%E0%A6%B2%E0%A6%A4%E0%A6%BE%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%A1%E0%A7%8B%E0%A6%AC/%E0%A6%95%E0%A7%88%E0%A6%B2%E0%A6%BE%E0%A6%B6%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%2C%20%E0%A6%A6%E0%A6%BE%E0%A6%95%E0%A7%8B%E0%A6%AA%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ম্যানগ্রোভ ভ্যালি সুন্দরবন ইকো রিসোর্ট",
@@ -4104,15 +4345,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "পশ্চিম ধাংমারি, দাকোপ (সুন্দরবন)",
   "address": "পশ্চিম ধাংমারি, দাকোপ (সুন্দরবন)",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,০০০–৯,০০০",
+  "priceMin": 8000,
+  "priceMax": 9000,
   "phone": "01703-584483",
   "tel": "+8801703584483",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8B%E0%A6%AD%20%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%BF%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%A7%E0%A6%BE%E0%A6%82%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%BF%2C%20%E0%A6%A6%E0%A6%BE%E0%A6%95%E0%A7%8B%E0%A6%AA%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "যাত্রা ফ্ল্যাগশিপ খুলনা সিটি সেন্টার",
@@ -4121,15 +4363,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "সোনাডাঙ্গা, খুলনা শহর",
   "address": "রোড ০৬, সোনাডাঙ্গা আবাসিক এলাকা, খুলনা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৬০০–৩,০০০",
+  "priceMin": 2600,
+  "priceMax": 3000,
   "phone": "01309-552872",
   "tel": "+8801309552872",
   "page": "https://www.flagship.jatra.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AF%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%AB%E0%A7%8D%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%97%E0%A6%B6%E0%A6%BF%E0%A6%AA%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সিটি ইন",
@@ -4146,7 +4389,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%87%E0%A6%A8%20%E0%A6%95%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%8F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AD%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সুন্দরী ইকো রিসোর্ট",
@@ -4155,15 +4399,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "পশ্চিম ধাংমারি, দাকোপ (সুন্দরবন)",
   "address": "পশ্চিম ধাংমারি, দাকোপ (সুন্দরবন)",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৬০০–৮,০০০",
+  "priceMin": 2600,
+  "priceMax": 8000,
   "phone": "01765-986595",
   "tel": "+8801765986595",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A7%80%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%A7%E0%A6%BE%E0%A6%82%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%BF%2C%20%E0%A6%A6%E0%A6%BE%E0%A6%95%E0%A7%8B%E0%A6%AA%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল অ্যাম্বাসেডর",
@@ -4172,15 +4417,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "কেডি ঘোষ রোড, হেলাতলা, খুলনা",
   "address": "কেডি ঘোষ রোড, হেলাতলা, খুলনা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৯৫০–৩,০৭৫",
+  "priceMin": 950,
+  "priceMax": 3075,
   "phone": "01976-338800",
   "tel": "+8801976338800",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%87%E0%A6%A1%E0%A6%B0%20%E0%A6%95%E0%A7%87%E0%A6%A1%E0%A6%BF%20%E0%A6%98%E0%A7%8B%E0%A6%B7%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B9%E0%A7%87%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A6%BE%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ক্যাসল সালাম",
@@ -4189,15 +4435,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "কেডিএ অ্যাভিনিউ, খুলনা শহর",
   "address": "কেডিএ অ্যাভিনিউ, খুলনা শহর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,১০৯–৬০,৬০৭",
+  "priceMin": 2109,
+  "priceMax": 60607,
   "phone": "01833-321168",
   "tel": "+8801833321168",
   "page": "https://www.facebook.com/CastleSalam/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%20%E0%A6%95%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%8F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AD%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%89%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল গ্রিন সিটি",
@@ -4214,7 +4461,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%A5%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মিলেনিয়াম",
@@ -4231,7 +4479,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%20%E0%A6%AE%E0%A6%9C%E0%A6%BF%E0%A6%A6%20%E0%A6%B8%E0%A6%B0%E0%A6%A3%E0%A6%BF%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রয়েল ইন্টারন্যাশনাল",
@@ -4248,7 +4497,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%95%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%8F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AD%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "ক্রাউন কমফোর্টিয়া হোটেল",
@@ -4257,15 +4507,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "নাজির শংকরপুর রোড, যশোর",
   "address": "নাজির শংকরপুর রোড, যশোর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,৫০০–৯,৫০০",
+  "priceMin": 6500,
+  "priceMax": 9500,
   "phone": "01711-755772",
   "tel": "+8801711755772",
   "page": "https://crowncomfortiahotel.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%95%E0%A6%AE%E0%A6%AB%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%BF%E0%A6%B0%20%E0%A6%B6%E0%A6%82%E0%A6%95%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "জ্যোতি হোটেল",
@@ -4282,7 +4533,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A7%8D%E0%A6%AF%E0%A7%8B%E0%A6%A4%E0%A6%BF%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%B0%E0%A7%87%E0%A6%B2%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পর্যটন মোটেল বেনাপোল",
@@ -4291,15 +4543,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "বেনাপোল, শার্শা",
   "address": "বেনাপোল, শার্শা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,৫০০–৩,৮০০",
+  "priceMin": 1500,
+  "priceMax": 3800,
   "phone": "01991-139032",
   "tel": "+8801991139032",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B2%20%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B2%2C%20%E0%A6%B6%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B6%E0%A6%BE%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "বিকে সিটি হোটেল অ্যান্ড রিসোর্ট",
@@ -4308,15 +4561,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "রাজারহাট মোড়, যশোর",
   "address": "রাজারহাট মোড়, যশোর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,০০০–১৫,০০০",
+  "priceMin": 5000,
+  "priceMax": 15000,
   "phone": "01322-889960",
   "tel": "+8801322889960",
   "page": "https://www.facebook.com/bkcityhotelresort/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%BF%E0%A6%95%E0%A7%87%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল অরিয়ন ইন্টারন্যাশনাল",
@@ -4325,15 +4579,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "রেল রোড, যশোর শহর",
   "address": "রেল রোড, যশোর শহর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৭,০০০–১৮,০০০",
+  "priceMin": 7000,
+  "priceMax": 18000,
   "phone": "01981-333444",
   "tel": "+8801981333444",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল আরএস ইন্টারন্যাশনাল",
@@ -4350,7 +4605,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B0%E0%A6%8F%E0%A6%B8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শামস ইন্টারন্যাশনাল",
@@ -4367,7 +4623,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%AE%E0%A6%B8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%86%E0%A6%B0%E0%A6%8F%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সানমুন ইন্টারন্যাশনাল",
@@ -4384,7 +4641,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%A8%E0%A6%AE%E0%A7%81%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সিটি প্লাজা ইন্টারন্যাশনাল",
@@ -4401,7 +4659,8 @@ const HOTELS = [
   "page": "https://hotelcityplazabd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%9F%E0%A6%96%E0%A7%8B%E0%A6%B2%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হাসান ইন্টারন্যাশনাল",
@@ -4418,7 +4677,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/Hotelhasaninternational/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A6%AA%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%BF%2C%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "দেশা টার্ক (DESHA TARC)",
@@ -4435,7 +4695,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A6%BE%20%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A6%BE%20%E0%A6%9F%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%89%E0%A6%AA%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "দেশা টাওয়ার, উপজেলা মোড়, কুষ্টিয়া সদর। । আধুনিক ভবন, ব্যাংকুয়েট হল আর ছাদে রেস্তোরাঁ আছে।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নূর ইন্টারন্যাশনাল",
@@ -4452,7 +4713,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A7%82%E0%A6%B0%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%95%E0%A6%AE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B8%2C%20%E0%A6%89%E0%A6%AA%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E2%80%93%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%20%28%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AB%E0%A7%87%E0%A6%B2%E0%A6%B8%20%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%B6%E0%A7%87%29%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "রাজধানী কমপ্লেক্স, উপজেলা মোড়, কুষ্টিয়া–ঝিনাইদহ মহাসড়ক (রাইফেলস ক্লাবের পাশে)। । এসি রুম, ওয়াইফাই, ফ্রি সকালের নাশতা; চেক-ইন দুপুর ১২টা। শহরের সবচেয়ে পরিচিত ভালো হোটেলগুলোর এক",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রাতুল আবাসিক",
@@ -4469,7 +4731,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%A4%E0%A7%81%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AE%E0%A6%9C%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রিভার ভিউ",
@@ -4486,7 +4749,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A7%A7%E0%A7%AA%20%E0%A6%86%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "১৪ আর.এ. খান চৌধুরী রোড, গড়াই নদীর পাড়ে। । নদীর দৃশ্যসহ রুম আর নিজস্ব রেস্তোরাঁ আছে।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রিভারভিউ আবাসিক",
@@ -4503,7 +4767,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AA%E0%A6%BE%E0%A6%81%E0%A6%9A%20%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শাপলা আবাসিক",
@@ -4520,7 +4785,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%AA%E0%A6%B2%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AA%E0%A6%BE%E0%A6%81%E0%A6%9A%20%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হলিডে ইন্টারন্যাশনাল",
@@ -4537,7 +4803,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%96%E0%A6%BE%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A6%B8%E0%A7%81%E0%A6%9C%E0%A7%8D%E0%A6%9C%E0%A7%8B%E0%A6%B9%E0%A6%BE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "আকাশলীনা ইকো পার্ক রিসোর্ট",
@@ -4554,7 +4821,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A6%B2%E0%A7%80%E0%A6%A8%E0%A6%BE%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%A8%E0%A7%80%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মোজাফফর গার্ডেন অ্যান্ড রিসোর্ট",
@@ -4563,15 +4831,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "সাতক্ষীরা সদর",
   "address": "",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫০০–১০,০০০",
+  "priceMin": 500,
+  "priceMax": 10000,
   "phone": "01719-769009",
   "tel": "+8801719769009",
   "page": "https://www.facebook.com/mozaffargardenresort/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%8B%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল টাইগার প্লাস",
@@ -4588,7 +4857,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%97%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B8%20%E0%A6%A4%E0%A7%81%E0%A6%AB%E0%A6%BE%E0%A6%A8%20%E0%A6%95%E0%A7%8B%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A6%BF%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্যারাডাইস",
@@ -4605,7 +4875,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%E2%80%93%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রয়েল প্যালেস",
@@ -4622,7 +4893,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%AC%E0%A6%A1%E0%A6%BC%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%85%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%A3%E0%A7%80%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95%20%E0%A6%B2%E0%A7%87%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A7%87%2C%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সাতক্ষীরা গ্র্যান্ড প্যালেস",
@@ -4639,7 +4911,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%8F%E0%A6%B8%E0%A6%8F%E0%A6%B8%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%2C%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A6%B2%20%E0%A6%B8%E0%A6%B0%E0%A6%A3%E0%A6%BF%2C%20%E0%A6%AA%E0%A6%B2%E0%A6%BE%E0%A6%B6%E0%A6%AA%E0%A7%8B%E0%A6%B2%2C%20%E0%A6%9C%E0%A6%9C%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%AA%E0%A6%B0%E0%A7%80%E0%A6%A4%E0%A7%87%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "দ্য ফরেস্ট রিট্রিট সুন্দরবন",
@@ -4656,7 +4929,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/p/The-Forest-Retreat-Sundarban-61559089434871",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%AB%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%9F%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "পর্যটন মোটেল ও ইয়ুথ ইন বাগেরহাট",
@@ -4665,15 +4939,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "রণবিজয়পুর, বাগেরহাট শহর",
   "address": "রণবিজয়পুর, বাগেরহাট শহর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,৮০০–৫,০০০",
+  "priceMin": 1800,
+  "priceMax": 5000,
   "phone": "01991-139827",
   "tel": "+8801991139827",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%93%20%E0%A6%87%E0%A6%AF%E0%A6%BC%E0%A7%81%E0%A6%A5%20%E0%A6%87%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B0%E0%A6%A3%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "রেইনবো ইকো রিসোর্ট",
@@ -4682,15 +4957,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "মোংলা (সুন্দরবন)",
   "address": "",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,৯৫৭–৮,৯৫৭",
+  "priceMin": 8957,
+  "priceMax": 8957,
   "phone": "01722-350826",
   "tel": "+8801722350826",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%87%E0%A6%87%E0%A6%A8%E0%A6%AC%E0%A7%8B%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 2
  },
  {
   "name": "সুন্দরবন প্যালেস হোটেল",
@@ -4699,15 +4975,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "অগ্রণী ব্যাংক রোড, মোংলা",
   "address": "অগ্রণী ব্যাংক রোড, মোংলা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮০০–২,০০০",
+  "priceMin": 800,
+  "priceMax": 2000,
   "phone": "01977-718777",
   "tel": "+8801977718777",
   "page": "https://www.facebook.com/sundarbanpalacehotel/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%A3%E0%A7%80%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হেরিটেজ স্টে বাগেরহাট",
@@ -4724,7 +5001,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/HeritageStayBagerhat",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%96%E0%A6%BE%E0%A6%A8%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%80%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আমিন ইন্টারন্যাশনাল",
@@ -4733,15 +5011,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "শেখ আব্দুল হাই রোড, মোংলা",
   "address": "শেখ আব্দুল হাই রোড, মোংলা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮০০–২,০০০",
+  "priceMin": 800,
+  "priceMax": 2000,
   "phone": "01912-656007",
   "tel": "+8801912656007",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AE%E0%A6%BF%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B6%E0%A7%87%E0%A6%96%20%E0%A6%86%E0%A6%AC%E0%A7%8D%E0%A6%A6%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%87%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল পশুর (পর্যটন করপোরেশন)",
@@ -4750,15 +5029,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "মংলা বন্দর এলাকা, মোংলা",
   "address": "মংলা বন্দর এলাকা, মোংলা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৩,৮০০",
+  "priceMin": 2500,
+  "priceMax": 3800,
   "phone": "01773-044470",
   "tel": "+8801773044470",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%B6%E0%A7%81%E0%A6%B0%20%E0%A6%AE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%2C%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হাবিব ইন্টারন্যাশনাল",
@@ -4767,15 +5047,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "মাদ্রাসা রোড, মোংলা",
   "address": "মাদ্রাসা রোড, মোংলা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮০০–২,০০০",
+  "priceMin": 800,
+  "priceMax": 2000,
   "phone": "01711-281658",
   "tel": "+8801711281658",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%AC%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "কুটুম আবাসিক হোটেল",
@@ -4784,15 +5065,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "এইচএসএস রোড, ঝিনাইদহ শহর",
   "address": "এইচএসএস রোড, ঝিনাইদহ শহর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫০০–৮০০",
+  "priceMin": 500,
+  "priceMax": 800,
   "phone": "",
   "tel": "",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%81%E0%A6%9F%E0%A7%81%E0%A6%AE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%87%E0%A6%9A%E0%A6%8F%E0%A6%B8%E0%A6%8F%E0%A6%B8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "তাজ আবাসিক হোটেল",
@@ -4809,7 +5091,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A4%E0%A6%BE%E0%A6%9C%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AE%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%95%E0%A7%8B%E0%A6%9F%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আজিজ ইন্টারন্যাশনাল",
@@ -4826,7 +5109,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%9C%E0%A6%BF%E0%A6%9C%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%8F%E0%A6%87%E0%A6%9A%E0%A6%8F%E0%A6%B8%E0%A6%8F%E0%A6%B8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ড্রিম ইন ইন্টারন্যাশনাল",
@@ -4835,15 +5119,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "লেভেল-০৪, মকবুল হোসেন প্লাজা, ২৫০ এইচ",
   "address": "এইচএসএস রোড, ঝিনাইদহ শহর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৭০০–২,০০০",
+  "priceMin": 700,
+  "priceMax": 2000,
   "phone": "+8801729878797",
   "tel": "+8801729878797",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%87%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B2%E0%A7%87%E0%A6%AD%E0%A7%87%E0%A6%B2-%E0%A7%A6%E0%A7%AA%2C%20%E0%A6%AE%E0%A6%95%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A7%8B%E0%A6%B8%E0%A7%87%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%2C%20%E0%A7%A8%E0%A7%AB%E0%A7%A6%20%E0%A6%8F%E0%A6%87%E0%A6%9A%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20Bangladesh",
   "note": "লেভেল-০৪, মকবুল হোসেন প্লাজা, ২৫০ এইচ.এস.এস. রোড, ঝিনাইদহ ৭৩০০। । শহরের মাঝখানে, সদর থানার পাশে; পরিবার নিয়ে থাকার জন্য ভালো বলে পরিচিত।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রেডিয়েশন",
@@ -4860,7 +5145,8 @@ const HOTELS = [
   "page": "http://hotelradiationinn.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A7%A8%E0%A7%AB%E0%A7%A6%20%E0%A6%8F%E0%A6%87%E0%A6%9A%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20Bangladesh",
   "note": "২৫০ এইচ.এস.এস. রোড, ঝিনাইদহ ৭৩০০। । শহরের ভেতরে, নিজস্ব ওয়েবসাইট আছে (hotelradiationinn.com)।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গ্রিন প্যালেস গেস্ট হাউস",
@@ -4877,7 +5163,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ছায়াবীথি (জেলা পরিষদ)",
@@ -4894,7 +5181,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9B%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AC%E0%A7%80%E0%A6%A5%E0%A6%BF%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ঈগল",
@@ -4911,7 +5199,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%88%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল চলন্তিকা",
@@ -4928,7 +5217,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A6%B2%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%95%E0%A6%BE%20%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6%20%E0%A6%86%E0%A6%A4%E0%A6%B0%20%E0%A6%86%E0%A6%B2%E0%A7%80%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "সৈয়দ আতর আলী রোড, মাগুরা। ।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল যমুনা",
@@ -4945,7 +5235,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AF%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%AD%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%AA%E0%A6%BE%E0%A6%B6%E0%A7%87%2C%20%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%8B%E0%A6%A1%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%B6%E0%A7%87%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE%20Bangladesh",
   "note": "ভাইনার মোড়ের পশ্চিম পাশে, বিশ্বরোডের পাশে, মাগুরা। ফোন/হোয়াটসঅ্যাপ: 01979-966218। নন-এসি, সিঙ্গেল, ডাবল, ট্রিপল আর গ্রুপ রুম আছে; ফ্রি ওয়াই-ফাই, ২৪ ঘণ্টা রুম সার্ভিস আর সিসিটিভি",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "অরুণিমা রিসোর্ট গলফ ক্লাব",
@@ -4954,15 +5245,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "পানিপাড়া, নারাগাতি, কালিয়া",
   "address": "পানিপাড়া, নড়াগাতি, কালিয়া",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,৫০০–৬,০০০",
+  "priceMin": 1500,
+  "priceMax": 6000,
   "phone": "01958-339133",
   "tel": "+8801958339133",
   "page": "https://arunimaresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%85%E0%A6%B0%E0%A7%81%E0%A6%A3%E0%A6%BF%E0%A6%AE%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%AB%20%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AC%20%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%A4%E0%A6%BF%2C%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "পানিপাড়া, নারাগাতি, কালিয়া। । গলফ কোর্স, কটেজ, সুইমিং পুল আর নৌকার ব্যবস্থা আছে; শহর থেকে প্রায় ৩৫ কিমি দূরে, প্রকৃতির ভেতরে থাকতে চাইলে ভালো। ভাড়া ফোনে যাচাই করে নিন।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "চিত্রা রিসোর্ট",
@@ -4979,7 +5271,8 @@ const HOTELS = [
   "page": "https://chitraresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%87%2C%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "চিত্রা নদীর পাড়ে, নড়াইল সদর। । নদীর পাড়ে কাঠের ভিলা, সুইমিং পুল, নৌকা ভ্রমণ আর সবুজ পরিবেশের জন্য পরিচিত প্রিমিয়াম রিসোর্ট; ডে-আউট প্যাকেজ ৳৫০০–১,৮০০। রাতের ভাড়া ফোনে যাচাই কর",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নিরিবিলি পিকনিক স্পট আবাসিক হোটেল",
@@ -4996,7 +5289,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A6%BF%20%E0%A6%AA%E0%A6%BF%E0%A6%95%E0%A6%A8%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%9F%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%B2%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "মডার্ন আবাসিক হোটেল",
@@ -5013,7 +5307,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%A1%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল চিত্রা রেসিডেনশিয়াল",
@@ -5030,7 +5325,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A7%A7%E0%A7%A7%E0%A7%AE%2C%20%E0%A6%AD%E0%A7%81%E0%A6%81%E0%A6%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AE%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%BF%E0%A6%B2%2C%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%B6%E0%A7%87%2C%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh",
   "note": "১১৮, ভুঁইয়া মঞ্জিল, আলাদতপুর মসজিদের পাশে, নড়াইল শহর। । এসি/নন-এসি রুম, ২৪ ঘণ্টা রুম সার্ভিস।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "খান আবাসিক হোটেল",
@@ -5047,7 +5343,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%96%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "মিজান আবাসিক হোটেল",
@@ -5064,7 +5361,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ভিআইপি রেসিডেন্সিয়াল",
@@ -5081,7 +5379,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AD%E0%A6%BF%E0%A6%86%E0%A6%87%E0%A6%AA%E0%A6%BF%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A6%A4%E0%A6%B2%E0%A6%BE%2C%20%E0%A6%86%E0%A6%AC%E0%A7%81%20%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%A6%20%E0%A6%9F%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A7%87%E0%A6%AE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh",
   "note": "বাদুরতলা, আবু খালিদ টাওয়ার, শহীদ আবুল কাশেম সড়ক, চুয়াডাঙ্গা। । বুকিং সাইটে ভাড়া ৳১,২০০/রাত বলে দেওয়া আছে।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শহীদ প্যালেস",
@@ -5098,7 +5397,8 @@ const HOTELS = [
   "page": "https://hotelshahidpalace.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A7%A7%E0%A7%A8%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A7%87%E0%A6%AE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%28%E0%A6%B8%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%AC%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A6%BE%20%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%89%E0%A6%B2%E0%A7%8D%E0%A6%9F%E0%A7%8B%20%E0%A6%A6%E0%A6%BF%E0%A6%95%E0%A7%87%29%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh",
   "note": "১২ শহীদ আবুল কাশেম সড়ক, চুয়াডাঙ্গা (সরকারি বালিকা বিদ্যালয়ের উল্টো দিকে)। । শহরের সবচেয়ে বড় আধুনিক হোটেল — ৩৯টি রুম, রেস্টুরেন্ট, হেলথ ক্লাব, কনভেনশন সেন্টার আছে। নিজস্ব ওয়েব",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সুন্দরবন",
@@ -5115,7 +5415,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%20%E0%A7%A6%E0%A7%AE%20%E0%A6%AE%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh",
   "note": "০৮ মুক্তি পাড়া সড়ক, চুয়াডাঙ্গা। । সাধারণ মানের আবাসিক হোটেল।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সুরমা",
@@ -5132,7 +5433,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%B0%E0%A6%AE%E0%A6%BE%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সোনার বাংলা",
@@ -5149,7 +5451,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পর্যটন মোটেল মুজিবনগর",
@@ -5158,15 +5461,16 @@ const HOTELS = [
   "division": "খুলনা",
   "area": "মুজিবনগর স্মৃতি কমপ্লেক্স, মুজিবনগর",
   "address": "মুজিবনগর স্মৃতি কমপ্লেক্স, মুজিবনগর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮০০–৩,০০০",
+  "priceMin": 800,
+  "priceMax": 3000,
   "phone": "01715-282416",
   "tel": "+8801715282416",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A6%97%E0%A6%B0%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A6%97%E0%A6%B0%20%E0%A6%B8%E0%A7%8D%E0%A6%AE%E0%A7%83%E0%A6%A4%E0%A6%BF%20%E0%A6%95%E0%A6%AE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B8%2C%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A6%97%E0%A6%B0%20%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ফিন টাওয়ার অ্যান্ড রেসিডেন্সিয়াল হোটেল",
@@ -5183,7 +5487,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AB%E0%A6%BF%E0%A6%A8%20%E0%A6%9F%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E2%80%93%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "চুয়াডাঙ্গা–মেহেরপুর মহাসড়ক, মেহেরপুর শহর। ।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "রনি আবাসিক হোটেল",
@@ -5200,7 +5505,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%A8%E0%A6%BF%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%2C%20%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সূর্যোদয় জেলা পরিষদ ডাক বাংলো",
@@ -5217,7 +5523,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A7%8B%E0%A6%A6%E0%A6%AF%E0%A6%BC%20%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%B7%E0%A6%A6%20%E0%A6%A1%E0%A6%BE%E0%A6%95%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A7%8B%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A6%97%E0%A6%B0%20%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল জাহাঙ্গীর ইন",
@@ -5234,7 +5541,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%80%E0%A6%B0%20%E0%A6%87%E0%A6%A8%20%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%8B%E0%A6%A8%E0%A7%8B%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%2C%20%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "পুরোনো বাসস্ট্যান্ড এলাকা, মেহেরপুর শহর। । শহরের সবচেয়ে পরিচিত হোটেল; এসি ও নন-এসি রুম আছে।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ওয়ারিসান রেসিডেন্সিয়াল হোটেল",
@@ -5251,7 +5559,8 @@ const HOTELS = [
   "page": "https://www.hotelwarisanbd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A6%BE%E0%A6%A8%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A7%87%E0%A6%AC%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "কাজী ক্যাসল হোটেল",
@@ -5260,15 +5569,16 @@ const HOTELS = [
   "division": "রাজশাহী",
   "area": "ভদ্রা মোড়",
   "address": "ভদ্রা মোড়, রাজশাহী",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,০০০–৮,৫০০",
+  "priceMin": 5000,
+  "priceMax": 8500,
   "phone": "০১৭৪৬-৫৫৯৯২০",
   "tel": "+8801746559920",
   "page": "https://www.facebook.com/KaziCastleBD",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A7%80%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%B2%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AD%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গ্র্যান্ড রিভার ভিউ, রাজশাহী কোর্ট এলাকা",
@@ -5285,7 +5595,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%20%E0%A6%AD%E0%A6%BF%E0%A6%89%2C%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "বাংলাদেশ পর্যটন করপোরেশন মোটেল, কোর্ট এলাকা",
@@ -5302,7 +5613,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%20%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%95%E0%A6%B0%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%2C%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "যাত্রা ফ্ল্যাগশিপ রাজশাহী সিটি সেন্টার",
@@ -5319,7 +5631,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AF%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%AB%E0%A7%8D%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%97%E0%A6%B6%E0%A6%BF%E0%A6%AA%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A6%A6%E0%A7%8D%E0%A6%AE%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "রয়্যাল রাজ হোটেল অ্যান্ড কন্ডোমিনিয়াম",
@@ -5328,15 +5641,16 @@ const HOTELS = [
   "division": "রাজশাহী",
   "area": "গণকপাড়া",
   "address": "২৬/২৭ গণকপাড়া, রানী বাজার মোড়, রাজশাহী",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,০০০–১৫,০০০",
+  "priceMin": 6000,
+  "priceMax": 15000,
   "phone": "০১৩২১-২৩১৭৫৫",
   "tel": "+8801321231755",
   "page": "https://www.facebook.com/royalrajhotel",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%8B%E0%A6%AE%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%20%E0%A6%97%E0%A6%A3%E0%A6%95%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল এক্স রাজশাহী",
@@ -5353,7 +5667,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/HotelXRajshahi",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নাইস ইন্টারন্যাশনাল, গণকপাড়া (সাহেব বাজার)",
@@ -5370,7 +5685,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%2C%20%E0%A6%97%E0%A6%A3%E0%A6%95%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A7%87%E0%A6%AC%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নিউ স্টার আবাসিক",
@@ -5387,7 +5703,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A7%87%E0%A6%AC%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মুক্তা ইন্টারন্যাশনাল, বাটার মোড়",
@@ -5404,7 +5721,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A7%87%E0%A6%AC%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মুন আবাসিক",
@@ -5421,7 +5739,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%A8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A7%87%E0%A6%AC%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সুকর্ণ ইন্টারন্যাশনাল",
@@ -5438,7 +5757,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A3%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A7%87%E0%A6%AC%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সেঞ্চুরি",
@@ -5455,7 +5775,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%87%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A7%81%E0%A6%B0%E0%A6%BF%20%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AE%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হক ইন্টারন্যাশনাল",
@@ -5472,7 +5793,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%95%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A7%87%E0%A6%AC%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "অ্যানেক্স স্যুটস",
@@ -5489,7 +5811,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/pages/category/Hotel/Annex-Suites-1636772826396122/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B8%20%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%9F%E0%A6%B8%20%E0%A6%9C%E0%A6%B2%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "উড বার্ন হোটেল",
@@ -5506,7 +5829,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%89%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%AE%E0%A6%BE%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পর্যটন মোটেল বগুড়া",
@@ -5515,15 +5839,16 @@ const HOTELS = [
   "division": "রাজশাহী",
   "area": "বনানী",
   "address": "বনানী, শেরপুর রোড, বগুড়া",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,০০০–৫,৫০০",
+  "priceMin": 2000,
+  "priceMax": 5500,
   "phone": "০১৯৯১-১৩৯৬২১",
   "tel": "+8801991139621",
   "page": "https://hotels.gov.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "মোমো ইন পার্ক অ্যান্ড রিসোর্ট",
@@ -5540,7 +5865,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%8B%E0%A6%AE%E0%A7%8B%20%E0%A6%87%E0%A6%A8%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%93%E0%A6%A6%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%E2%80%93%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "নওদাপাড়া, ঢাকা–রংপুর রোড। । উত্তরবঙ্গের প্রথম ফাইভ স্টার হোটেল হিসেবে পরিচিত; সুইমিং পুল, পার্ক, রেস্টুরেন্ট আছে। ভাড়া প্রায় ৳৬,০০০–১২,০০০/রাত (দম্পতির প্যাকেজ অফারে ৳৬,০০০-এর আ",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 5
  },
  {
   "name": "রোচাস হোটেল অ্যান্ড রিসোর্ট",
@@ -5557,7 +5883,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%8B%E0%A6%9A%E0%A6%BE%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "শ্যামলী রয়্যাল ইন",
@@ -5574,7 +5901,8 @@ const HOTELS = [
   "page": "https://m.facebook.com/shyamolyroyalinn/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A6%B2%E0%A7%80%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%20%E0%A6%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%AE%E0%A6%BE%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "হোটেল ক্যাসল সোয়াদ",
@@ -5591,7 +5919,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%B2%20%E0%A6%B8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%20%E0%A6%AC%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ক্লাউডস",
@@ -5608,7 +5937,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%A1%E0%A6%B8%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%E0%A7%87%E0%A6%B0%20%E0%A6%AD%E0%A7%87%E0%A6%A4%E0%A6%B0%E0%A7%87%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "শেরপুর রোড, শহরের ভেতরে। । বাজেট হোটেল; ভাড়া প্রায় ৳১,৮০০–২,৭০০/রাত।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "হোটেল নাজ গার্ডেন",
@@ -5625,7 +5955,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BE%E0%A6%9C%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%AA%E0%A6%BE%E0%A6%B8%2C%20%E0%A6%B6%E0%A6%BF%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "সিটি বাইপাস, শিলিমপুর। । ৪ তারকা মানের হোটেল; সুইমিং পুল, রেস্টুরেন্ট, জিম আছে। ভাড়া প্রায় ৳৩,২০০–৪,৫০০/রাত (ডাবল এসি রুম)।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মেট্রো ইন",
@@ -5642,7 +5973,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%87%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A7%8B%20%E0%A6%87%E0%A6%A8%20%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A7%80%20%E0%A6%A8%E0%A6%9C%E0%A6%B0%E0%A7%81%E0%A6%B2%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল লা ভিলা",
@@ -5659,7 +5991,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/hotellavillabogra",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B2%E0%A6%BE%20%E0%A6%AD%E0%A6%BF%E0%A6%B2%E0%A6%BE%20%E0%A6%86%E0%A6%B2%E0%A6%A4%E0%A6%BE%E0%A6%AB%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A7%87%E0%A6%B8%E0%A6%BE%20%E0%A6%B2%E0%A7%87%E0%A6%A8%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল লিন ভ্যালি",
@@ -5676,7 +6009,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/hotellynnvalley",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B2%E0%A6%BF%E0%A6%A8%20%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%BF%20%E0%A6%9C%E0%A6%B2%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সিয়েস্তা",
@@ -5693,7 +6027,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%20%E0%A6%AB%E0%A7%81%E0%A6%B2%E0%A6%A6%E0%A6%BF%E0%A6%98%E0%A7%80%2C%20%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%AC%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "এনবি লন্ডন প্যালেস",
@@ -5710,7 +6045,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%A8%E0%A6%AC%E0%A6%BF%20%E0%A6%B2%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "এমডি আবাসিক হোটেল",
@@ -5727,7 +6063,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%AE%E0%A6%A1%E0%A6%BF%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%88%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%A6%E0%A7%80%20%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ঐশী মহল হোটেল অ্যান্ড রিসোর্ট",
@@ -5744,7 +6081,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/oishemahal",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%90%E0%A6%B6%E0%A7%80%20%E0%A6%AE%E0%A6%B9%E0%A6%B2%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A6%E0%A6%BE%E0%A6%B6%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%88%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%A6%E0%A7%80%20%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "পাকশী রিসোর্ট",
@@ -5761,7 +6099,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%B6%E0%A7%80%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%B6%E0%A7%80%2C%20%E0%A6%88%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%A6%E0%A7%80%20%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "রত্নদ্বীপ রিসোর্ট",
@@ -5778,7 +6117,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%A4%E0%A7%8D%E0%A6%A8%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%E2%80%93%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "বিলাসবহুল রিসোর্ট, রুম ৳৫,০০০ থেকে শুরু; ",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "রূপকথা ইকো রিসোর্ট",
@@ -5795,7 +6135,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%82%E0%A6%AA%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "শহরের বাইরে নিরিবিলি রিসোর্ট, কটেজ প্রায় ৳৪,৮০০–৫,৪০০; ",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "হোটেল প্রবাসী ইন্টারন্যাশনাল",
@@ -5812,7 +6153,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%80%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A7%82%E0%A6%AA%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "এসি রুম প্রায় ৳১,০০০–২,৫০০; ",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শাপলা",
@@ -5829,7 +6171,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%AA%E0%A6%B2%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%A6%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%A6%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%20%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "বাজেট হোটেল; ",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শিলটন",
@@ -5846,7 +6189,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BF%E0%A6%B2%E0%A6%9F%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%9F%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%3B%20%E0%A6%AB%E0%A7%8B%E0%A6%A8%3A%20%E0%A7%A6%E0%A7%A7%E0%A7%AD%E0%A7%A7%E0%A7%A8-%E0%A7%AA%E0%A7%A9%E0%A7%A9%E0%A7%A8%E0%A7%AA%E0%A7%AF%20%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "বাজেট হোটেল; ",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "চৌধুরী রেসিডেন্স",
@@ -5863,7 +6207,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9A%E0%A7%8C%E0%A6%A7%E0%A7%81%E0%A6%B0%E0%A7%80%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "যমুনা বিলাস",
@@ -5880,7 +6225,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AF%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A6%BE%E0%A6%B8%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সোয়া রিসোর্ট",
@@ -5889,15 +6235,16 @@ const HOTELS = [
   "division": "রাজশাহী",
   "area": "কাদাই",
   "address": "কাদাই, বনবাড়িয়া, সিরাজগঞ্জ সদর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–৬,৫০০",
+  "priceMin": 3000,
+  "priceMax": 6500,
   "phone": "০১৩৩৪-৯৪৮৮২০",
   "tel": "+8801334948820",
   "page": "https://www.soaaresortbd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%87%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল অনিক আবাসিক",
@@ -5914,7 +6261,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A6%A8%E0%A6%BF%E0%A6%95%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আলিশান (আবাসিক), স্টেশন রোড",
@@ -5931,7 +6279,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%A8%20%2C%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল পূবালী আবাসিক",
@@ -5948,7 +6297,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%82%E0%A6%AC%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সেঞ্চুরি ইন",
@@ -5965,7 +6315,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%87%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A7%81%E0%A6%B0%E0%A6%BF%20%E0%A6%87%E0%A6%A8%20%E0%A6%8F%E0%A6%B8%20%E0%A6%8F%E0%A6%B8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পাহাড়পুর প্রত্নতত্ত্ব রেস্ট হাউস",
@@ -5982,7 +6333,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A7%8D%E0%A6%A8%E0%A6%A4%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%AC%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পাহাড়পুর হোমস্টে",
@@ -5999,7 +6351,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/Paharpurhomestay",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B9%E0%A7%8B%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%20%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%AC%E0%A6%A6%E0%A6%B2%E0%A6%97%E0%A6%BE%E0%A6%9B%E0%A7%80%20%E0%A6%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "মল্লিকা ইন",
@@ -6016,7 +6369,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A6%BE%20%E0%A6%87%E0%A6%A8%20%E0%A6%AC%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "মোটেল চিস্তিয়া",
@@ -6033,7 +6387,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল অবকাশ",
@@ -6050,7 +6405,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A6%AC%E0%A6%95%E0%A6%BE%E0%A6%B6%20%E0%A6%AA%E0%A6%BE%E0%A6%B0-%E0%A6%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81%20%E0%A6%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্লাবন",
@@ -6067,7 +6423,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A6%A8%20%E0%A6%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল যমুনা",
@@ -6084,7 +6441,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AF%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%AA%E0%A6%BE%E0%A6%B0-%E0%A6%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81%20%E0%A6%A8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%81%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "উত্তরা মোটেল আবাসিক",
@@ -6101,7 +6459,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%A8%E0%A6%BE%E0%A6%9F%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%9F%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "বনপাড়া আবাসিক হোটেল",
@@ -6118,7 +6477,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%A8%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%AC%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%A8%E0%A6%BE%E0%A6%9F%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আরোশ রেসিডেন্সিয়াল",
@@ -6135,7 +6495,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B0%E0%A7%8B%E0%A6%B6%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%A8%E0%A6%BE%E0%A6%9F%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%9F%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্রিন্স",
@@ -6152,7 +6513,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%A8%E0%A6%BE%E0%A6%9F%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%9F%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ভি.আই.পি, বড় হরিশপুর (বাস টার্মিনালের কাছে)",
@@ -6169,7 +6531,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AD%E0%A6%BF.%E0%A6%86%E0%A6%87.%E0%A6%AA%E0%A6%BF%2C%20%E0%A6%AC%E0%A6%A1%E0%A6%BC%20%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%A8%E0%A6%BE%E0%A6%9F%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রুখসানা, শহর",
@@ -6186,7 +6549,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%81%E0%A6%96%E0%A6%B8%E0%A6%BE%E0%A6%A8%E0%A6%BE%2C%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%9F%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ম্যাঙ্গো গার্ডেন রিট্রিট",
@@ -6203,7 +6567,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%8B%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%9F%20%E0%A6%A6%E0%A6%BE%E0%A6%A6%E0%A6%A8%E0%A6%9A%E0%A6%95%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%AA%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল আল নাহিদ, শান্তি মোড়/আরামবাগ",
@@ -6220,7 +6585,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2%20%E0%A6%A8%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%A6%2C%20%E0%A6%B6%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC/%E0%A6%86%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%AC%E0%A6%BE%E0%A6%97%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%AA%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল-হেরা ইন্টারন্যাশনাল, সোনার মোড়",
@@ -6237,7 +6603,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2-%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%2C%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%AA%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল জমজম, বড় ইন্দারা মোড়",
@@ -6254,7 +6621,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%AE%E0%A6%9C%E0%A6%AE%2C%20%E0%A6%AC%E0%A6%A1%E0%A6%BC%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%AC%E0%A6%A1%E0%A6%BC%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%AA%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মোসলেমা",
@@ -6271,7 +6639,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%8B%E0%A6%B8%E0%A6%B2%E0%A7%87%E0%A6%AE%E0%A6%BE%20%E0%A6%89%E0%A6%A6%E0%A6%AF%E0%A6%BC%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%AA%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রোজ, স্টেশন রোড/মহানন্দা বাসস্ট্যান্ড",
@@ -6288,7 +6657,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%9C%2C%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1/%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%AA%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল স্কাই ভিউ ইন, বড় ইন্দারা মোড়",
@@ -6305,7 +6675,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%87%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%87%E0%A6%A8%2C%20%E0%A6%AC%E0%A6%A1%E0%A6%BC%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%AA%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল স্বপ্নপুরী, আরামবাগ মোড়",
@@ -6322,7 +6693,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%AC%E0%A6%AA%E0%A7%8D%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%80%2C%20%E0%A6%86%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%AC%E0%A6%BE%E0%A6%97%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%AA%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "জাকস রিসোর্স সেন্টার",
@@ -6339,7 +6711,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/jcloudbd",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A6%BE%E0%A6%95%E0%A6%B8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%B8%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%AC%E0%A7%81%E0%A6%9C%E0%A6%A8%E0%A6%97%E0%A6%B0%20%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল জাহানারা ইন্টারন্যাশনাল",
@@ -6356,7 +6729,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্যারাডাইস ইন্টারন্যাশনাল",
@@ -6373,7 +6747,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রেড রক",
@@ -6390,7 +6765,8 @@ const HOTELS = [
   "page": "https://www.hotelredrock.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%87%E0%A6%A1%20%E0%A6%B0%E0%A6%95%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শাপলা",
@@ -6407,7 +6783,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%AA%E0%A6%B2%E0%A6%BE%20%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "রোজ ইন্টারন্যাশনাল আবাসিক হোটেল",
@@ -6424,7 +6801,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%8B%E0%A6%9C%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%A0%20%E0%A6%AA%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আলি",
@@ -6441,7 +6819,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2%E0%A6%BF%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ইমপেরিয়াল আবাসিক",
@@ -6458,7 +6837,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%87%E0%A6%AE%E0%A6%AA%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%87%E0%A6%AE%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A4%20%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল এরিনা আবাসিক",
@@ -6467,15 +6847,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "সদর রোড, বরিশাল",
   "address": "সদর রোড, বরিশাল",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,৫০০–২,৭০০",
+  "priceMin": 1500,
+  "priceMax": 2700,
   "phone": "০১৭২৪-৪৪৪৪৮৮",
   "tel": "01724-444488",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল এ্যথেনা ইন্টারন্যাশনাল আবাসিক",
@@ -6484,15 +6865,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "কাঠ পট্টি রোড, বরিশাল",
   "address": "কাঠ পট্টি রোড, বরিশাল",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,১০০–১,৫০০",
+  "priceMin": 1100,
+  "priceMax": 1500,
   "phone": "০১৭১২-২৬১৬৩৩",
   "tel": "01712-261633",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A7%8D%E0%A6%AF%E0%A6%A5%E0%A7%87%E0%A6%A8%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A6%BE%E0%A6%A0%20%E0%A6%AA%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্র্যান্ড দরবার",
@@ -6501,15 +6883,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "বাংলা বাজার রোড, বরিশাল",
   "address": "দয়াল টাওয়ার (৫ম তলা), বাংলা বাজার রোড, আলেকান্দা, বরিশাল-৮২০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৫,০০০",
+  "priceMin": 2500,
+  "priceMax": 5000,
   "phone": "০১৩৩৯-২১৬৮১৬",
   "tel": "01339-216816",
   "page": "https://www.hotelgranddarbar.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্র্যান্ড পার্ক বরিশাল",
@@ -6518,15 +6901,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "বেলস পার্ক/ব্যান্ড রোড, চাঁদমারী",
   "address": "",
-  "price": "বুকিং সাইটে প্রায় ৪৫–৬৯ ডলার/রাত",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৯,৩৫০–২২,৯৫০",
+  "priceMin": 9350,
+  "priceMax": 22950,
   "phone": "01777-735173",
   "tel": "+8801777735173",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A7%87%E0%A6%B2%E0%A6%B8%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95/%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল জিলানী আবাসিক",
@@ -6543,7 +6927,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%BF%E0%A6%B2%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3%20%E0%A6%9A%E0%A6%95%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল পার্ক (আবাসিক)",
@@ -6560,7 +6945,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%8F%E0%A6%A8%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A4%20%E0%A6%B0%E0%A6%B9%E0%A6%AE%E0%A6%BE%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্যারাডাইস আবাসিক",
@@ -6577,7 +6963,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রোজ হ্যাভেন",
@@ -6594,7 +6981,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%9C%20%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AD%E0%A7%87%E0%A6%A8%20%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রোদেলা আবাসিক",
@@ -6603,15 +6991,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "ফল পট্টি রোড, বরিশাল",
   "address": "ফল পট্টি রোড, বরিশাল",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,৫০০–১,৮৭৫",
+  "priceMin": 1500,
+  "priceMax": 1875,
   "phone": "০১৭১১-৩৩৩০৮১",
   "tel": "01711-333081",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A6%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AB%E0%A6%B2%20%E0%A6%AA%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল শামস আবাসিক",
@@ -6628,7 +7017,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%AE%E0%A6%B8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সেডোনা",
@@ -6637,15 +7027,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "সদর রোড",
   "address": "",
-  "price": "ফোনে যাচাই করে নিন",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,০০০–৫,০০০",
+  "priceMin": 2000,
+  "priceMax": 5000,
   "phone": "01705-293878",
   "tel": "+8801705293878",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%87%E0%A6%A1%E0%A7%8B%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ওশান ভিউ হোটেল অ্যান্ড কনভেনশন",
@@ -6662,7 +7053,8 @@ const HOTELS = [
   "page": "https://oceanviewkuakata.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%B6%E0%A6%BE%E0%A6%A8%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A6%A8%E0%A6%AD%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%87%E0%A6%A8%20%E0%A6%AE%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%BE%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%9F%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%AA%E0%A6%B0%E0%A7%80%E0%A6%A4%E0%A7%87%2C%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "কুয়াকাটা গেস্ট হাউজ",
@@ -6679,7 +7071,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "কুয়াকাটা গ্র্যান্ড হোটেল অ্যান্ড সি রিসোর্ট",
@@ -6696,7 +7089,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A7%81%E0%A6%B2%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%2C%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A7%87%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "সাবিরুল ওয়ে, সৈকতের কাছে। , +8801709646371। সৈকতের সবচেয়ে বড় হোটেলগুলোর একটি, সুইমিং পুল আছে; ভাড়া ৳৪,৮০০ থেকে শুরু।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 5
  },
  {
   "name": "গাজী বোডিং",
@@ -6713,7 +7107,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%20%E0%A6%AC%E0%A7%8B%E0%A6%A1%E0%A6%BF%E0%A6%82%20%E0%A6%97%E0%A7%8B%E0%A6%B0%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ডি মোর কুয়াকাটা হোটেল অ্যান্ড রিসোর্ট",
@@ -6730,7 +7125,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/Dmorekuakata",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A6%BF%20%E0%A6%AE%E0%A7%8B%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A7%87%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A7%80%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "পর্যটন হলিডে হোমস্ কুয়াকাটা",
@@ -6747,7 +7143,8 @@ const HOTELS = [
   "page": "https://hotels.gov.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%B9%E0%A7%8B%E0%A6%AE%E0%A6%B8%E0%A7%8D%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "বনরূপা কুয়াকাটা হোটেল",
@@ -6764,7 +7161,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%E0%A6%B0%E0%A7%82%E0%A6%AA%E0%A6%BE%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A7%E0%A6%BE%E0%A6%A8%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "বেস্ট সাউদার্ন হোটেল",
@@ -6781,7 +7179,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%89%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A7%81%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "রেইনবো ইন রেসিডেনশিয়াল",
@@ -6798,7 +7197,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%87%E0%A6%87%E0%A6%A8%E0%A6%AC%E0%A7%8B%20%E0%A6%87%E0%A6%A8%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%9C%E0%A7%80%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সমুদ্র বাড়ি রিসোর্ট",
@@ -6815,7 +7215,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/Somudrabariresortkuakata/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%AE%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সাগর কন্যা রিসোর্ট লিমিটেড",
@@ -6824,15 +7225,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "কুয়াকাটা পর্যটন এলাকা, কলাপাড়া",
   "address": "পশ্চিম বেড়িবাঁধ রোড, কুয়াকাটা, কলাপাড়া",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,৫০০–১,৮০০",
+  "priceMin": 1500,
+  "priceMax": 1800,
   "phone": "০১৭২১-০৭৩৭৬৩",
   "tel": "01721-073763",
   "page": "https://www.facebook.com/sagorkonnaresortltd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A6%B0%20%E0%A6%95%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সিকদার রিসোর্ট অ্যান্ড ভিলাস",
@@ -6849,7 +7251,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/SikderResortOfficialPage/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%95%E0%A6%A6%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AD%E0%A6%BF%E0%A6%B2%E0%A6%BE%E0%A6%B8%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%AA%E0%A6%B0%E0%A7%80%E0%A6%A4%E0%A7%87%2C%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "স্বপ্নরাজ্য পার্ক অ্যান্ড রিসোর্ট",
@@ -6866,7 +7269,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8D%E0%A6%AC%E0%A6%AA%E0%A7%8D%E0%A6%A8%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A7%8D%E0%A6%AF%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AD%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল কুয়াকাটা ইন ইন্টারন্যাশনাল",
@@ -6883,7 +7287,8 @@ const HOTELS = [
   "page": "https://www.hotelkuakatainn.com.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%87%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল খান প্যালেস",
@@ -6900,7 +7305,8 @@ const HOTELS = [
   "page": "https://hotelkhanpalace.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%96%E0%A6%BE%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%20%E0%A6%A8%E0%A6%82%20%E0%A7%A6%E0%A7%A9%2C%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্রেভার ইন",
@@ -6909,15 +7315,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "ফোন: +8801313451201",
   "address": "",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–৭,৫০০",
+  "priceMin": 4000,
+  "priceMax": 7500,
   "phone": "+8801313451201",
   "tel": "+8801313451201",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%AD%E0%A6%BE%E0%A6%B0%20%E0%A6%87%E0%A6%A8%20%E0%A6%AB%E0%A7%8B%E0%A6%A8%3A%20%2B8801313451201%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "। মাঝারি মানের হোটেল।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নীলাঞ্জনা",
@@ -6926,15 +7333,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "রাখাইন মহিলা মার্কেটের উল্টোদিকে, রাখাইন মহিলা মার্কেট রোড",
   "address": "",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮৫০–৩,০০০",
+  "priceMin": 850,
+  "priceMax": 3000,
   "phone": "+8801712927904",
   "tel": "+8801712927904",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%BE%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%A8%E0%A6%BE%20%E0%A6%B0%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%87%E0%A6%A8%20%E0%A6%AE%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%BE%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%9F%E0%A7%87%E0%A6%B0%20%E0%A6%89%E0%A6%B2%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%A6%E0%A6%BF%E0%A6%95%E0%A7%87%2C%20%E0%A6%B0%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%87%E0%A6%A8%20%E0%A6%AE%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%BE%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "রাখাইন মহিলা মার্কেটের উল্টোদিকে, রাখাইন মহিলা মার্কেট রোড। । বাজেট হোটেল।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল বনানী প্যালেস",
@@ -6951,7 +7359,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল বিচ পার্ক",
@@ -6968,7 +7377,8 @@ const HOTELS = [
   "page": "https://beachparkkuakata.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%87%E0%A6%A8%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রোজ গার্ডেন",
@@ -6977,15 +7387,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "কুয়াকাটা",
   "address": "কুয়াকাটা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,০০০–২,৫০০",
+  "priceMin": 1000,
+  "priceMax": 2500,
   "phone": "০১৭২৭-০৩০২৬১",
   "tel": "01727-030261",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%9C%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সাফারি ইন্টারন্যাশনাল পটুয়াখালী",
@@ -7002,7 +7413,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%AB%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A7%80%20%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "হোটেল সি কুইন",
@@ -7011,15 +7423,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "ফোন: +8801720172894",
   "address": "",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,৫০০–৪,০০০",
+  "priceMin": 1500,
+  "priceMax": 4000,
   "phone": "+8801720172894",
   "tel": "+8801720172894",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%20%E0%A6%95%E0%A7%81%E0%A6%87%E0%A6%A8%20%E0%A6%AB%E0%A7%8B%E0%A6%A8%3A%20%2B8801720172894%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "। বাজেট হোটেল।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সি ক্রাউন ইন",
@@ -7036,7 +7449,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/hotelseacrowninn/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%20%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A7%81%E0%A6%B2%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%2C%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সী প্যালেস",
@@ -7053,7 +7467,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%80%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%95%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হিলটন পটুয়াখালী",
@@ -7070,7 +7485,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/pages/Hotel%20Hilton%20Patuakhali/1504818606477140",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%9F%E0%A6%A8%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%AA%E0%A6%9F%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "ইবনে ওয়াসী আবাসিক হোটেল",
@@ -7087,7 +7503,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%AC%E0%A6%A8%E0%A7%87%20%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B8%E0%A7%80%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%AE%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "জেলা পরিষদ ডাকবাংলো মনপুরা",
@@ -7104,7 +7521,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%B7%E0%A6%A6%20%E0%A6%A1%E0%A6%BE%E0%A6%95%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A7%8B%20%E0%A6%AE%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%B9%E0%A6%BE%E0%A6%9C%E0%A6%BF%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%AE%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "দ্য প্যাপিলন হোটেল",
@@ -7121,7 +7539,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%BF%E0%A6%B2%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%89%E0%A6%95%E0%A6%BF%E0%A6%B2%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "বন বিভাগের রেস্ট হাউজ",
@@ -7138,7 +7557,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%20%E0%A6%AC%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%9A%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%95%E0%A6%B0%E0%A6%BF-%E0%A6%AE%E0%A7%81%E0%A6%95%E0%A6%B0%E0%A6%BF%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হানিফ আবাসিক",
@@ -7155,7 +7575,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AB%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%AE%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল এশিয়া ইন্টারন্যাশনাল",
@@ -7172,7 +7593,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%B6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "হোটেল গ্র্যান্ড হলিডেস",
@@ -7189,7 +7611,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%B8%20%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%9C%E0%A6%A8%E0%A6%AA%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%BF%2C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল বে আইল্যান্ড",
@@ -7206,7 +7629,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A7%87%20%E0%A6%86%E0%A6%87%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A3%E0%A6%AB%E0%A7%81%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%AE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B8%2C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "হোটেল মারুফ ইন্টারন্যাশনাল",
@@ -7223,7 +7647,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%81%E0%A6%AB%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AB%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%9A%E0%A6%B0%E0%A6%AB%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%20%E0%A6%AD%E0%A7%8B%E0%A6%B2%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "জেলা পরিষদের ডাক বাংলো পাথরঘাটা",
@@ -7240,7 +7665,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%B7%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%A1%E0%A6%BE%E0%A6%95%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A7%8B%20%E0%A6%AA%E0%A6%BE%E0%A6%A5%E0%A6%B0%E0%A6%98%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A6%BE%E0%A6%A5%E0%A6%B0%E0%A6%98%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "বরগুনা রেস্ট হাউস",
@@ -7257,7 +7683,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আলম আবাসিক",
@@ -7274,7 +7701,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2%E0%A6%AE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল তাজবিন",
@@ -7283,15 +7711,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "সদর রোড, বরগুনা",
   "address": "সদর রোড, বরগুনা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬০০–১,৫০০",
+  "priceMin": 600,
+  "priceMax": 1500,
   "phone": "০৪৪৮-৬২৫০৩",
   "tel": "0448-62503",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%BF%E0%A6%A8%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ফাল্গুনী আবাসিক",
@@ -7308,7 +7737,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AB%E0%A6%BE%E0%A6%B2%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A7%80%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AC%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A6%BE%20%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল বে অব বেঙ্গল",
@@ -7317,15 +7747,16 @@ const HOTELS = [
   "division": "বরিশাল",
   "area": "সদর রোড, বরগুনা",
   "address": "সদর রোড, বরগুনা",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬০০–১,৫০০",
+  "priceMin": 600,
+  "priceMax": 1500,
   "phone": "০১৭১২-২৩৪৩৩২",
   "tel": "01712-234332",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A7%87%20%E0%A6%85%E0%A6%AC%20%E0%A6%AC%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সোনালী",
@@ -7342,7 +7773,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%AA%E0%A6%BE%E0%A6%A5%E0%A6%B0%E0%A6%98%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল গালিব",
@@ -7359,7 +7791,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2%20%E0%A6%97%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AC%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%2C%20%E0%A6%A8%E0%A7%87%E0%A6%9B%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%AA%E0%A6%BF%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল মদীনা",
@@ -7376,7 +7809,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2%20%E0%A6%AE%E0%A6%A6%E0%A7%80%E0%A6%A8%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%2C%20%E0%A6%A8%E0%A7%87%E0%A6%9B%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%AA%E0%A6%BF%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল-আমিন",
@@ -7393,7 +7827,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2-%E0%A6%86%E0%A6%AE%E0%A6%BF%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%2C%20%E0%A6%AA%E0%A6%BF%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AA%E0%A6%BF%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ইফতি",
@@ -7410,7 +7845,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%87%E0%A6%AB%E0%A6%A4%E0%A6%BF%20%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%2C%20%E0%A6%A8%E0%A7%87%E0%A6%9B%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%28%E0%A6%B8%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%82%E0%A6%AA%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A7%80%29%20%E0%A6%AA%E0%A6%BF%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রজনী",
@@ -7427,7 +7863,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%9C%E0%A6%A8%E0%A7%80%20%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AC%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AA%E0%A6%BF%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AA%E0%A6%BF%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শাহ নেওয়াজ",
@@ -7444,7 +7881,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%A8%E0%A7%87%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%9C%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%2C%20%E0%A6%A8%E0%A7%87%E0%A6%9B%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%AA%E0%A6%BF%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "আরাফাত বোডিং",
@@ -7461,7 +7899,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%B0%E0%A6%BE%E0%A6%AB%E0%A6%BE%E0%A6%A4%20%E0%A6%AC%E0%A7%8B%E0%A6%A1%E0%A6%BF%E0%A6%82%20%E0%A6%9D%E0%A6%BE%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BF%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9D%E0%A6%BE%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "জেলা পরিষদ ডাকবাংলো কাঠালিয়া",
@@ -7478,7 +7917,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%B7%E0%A6%A6%20%E0%A6%A1%E0%A6%BE%E0%A6%95%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A7%8B%20%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%89%E0%A6%AA%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%B7%E0%A6%A6%20%E0%A6%9A%E0%A6%A4%E0%A7%8D%E0%A6%AC%E0%A6%B0%2C%20%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%9D%E0%A6%BE%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ধানসিঁড়ি রেস্ট হাউস",
@@ -7495,7 +7935,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9D%E0%A6%BE%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BF%20%E0%A6%9D%E0%A6%BE%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হালিমা বোডিং",
@@ -7512,7 +7953,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BE%20%E0%A6%AC%E0%A7%8B%E0%A6%A1%E0%A6%BF%E0%A6%82%20%E0%A6%9D%E0%A6%BE%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BF%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%9D%E0%A6%BE%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রাসেল",
@@ -7529,7 +7971,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A7%87%E0%A6%B2%20%E0%A6%89%E0%A6%AA%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%B7%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%9F%2C%20%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%9D%E0%A6%BE%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A0%E0%A6%BF%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গ্র্যান্ড প্যালেস হোটেল অ্যান্ড রিসোর্টস",
@@ -7546,7 +7989,8 @@ const HOTELS = [
   "page": "https://grandpalacebd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%B8%20%E0%A6%9C%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%9C%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গ্র্যান্ড মোস্তফা হোটেল আবাবিল",
@@ -7555,15 +7999,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "দরগাহ গেট, সিলেট",
   "address": "দরগাহ গেট, সিলেট",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,০০০–১৭,০০০",
+  "priceMin": 6000,
+  "priceMax": 17000,
   "phone": "০১৯৫৬-৯৯৯৫৫৫",
   "tel": "+8801956999555",
   "page": "http://www.hotelgrandmostafa.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AE%E0%A7%8B%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%AB%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B2%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%B9%20%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 4
  },
  {
   "name": "গ্র্যান্ড সিলেট হোটেল অ্যান্ড রিসোর্ট",
@@ -7572,15 +8017,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "এয়ারপোর্ট রোড, খাদিমনগর, সিলেট",
   "address": "এয়ারপোর্ট রোড, খাদিমনগর, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৬,৩২৩ থেকে",
+  "priceMin": 6323,
   "priceMax": null,
   "phone": "০১৩১৩-২০৪০২০",
   "tel": "+8801313204020",
   "page": "https://grandsylhet.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%8F%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%96%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 5
  },
  {
   "name": "জাফলং গ্রিন রিসোর্ট",
@@ -7597,7 +8043,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%2C%20%E0%A6%97%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "জৈন্তা হিল রিসোর্ট",
@@ -7606,15 +8053,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "জাফলং, সিলেট",
   "address": "আলুবাগান, জৈন্তাপুর, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳২,৫০০ থেকে",
+  "priceMin": 2500,
   "priceMax": null,
   "phone": "০১৭৫৫-০৪৫০৫১",
   "tel": "+8801755045051",
   "page": "https://jaintahill.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A7%88%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%BE%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নাজিমগড় রিসোর্টস (সিলেট সিটি)",
@@ -7623,15 +8071,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "খাদিমনগর, সিলেট",
   "address": "খাদিমনগর, সিলেট",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১৪,৫০০–৩৫,০০০",
+  "priceMin": 14500,
+  "priceMax": 35000,
   "phone": "০১৭৪৭-২০০১০০",
   "tel": "+8801747200100",
   "page": "https://www.nazimgarh.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%BF%E0%A6%AE%E0%A6%97%E0%A6%A1%E0%A6%BC%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%B8%20%E0%A6%96%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নাজিমগড় লালাখাল",
@@ -7640,15 +8089,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "লালাখাল, জৈন্তাপুর, সিলেট",
   "address": "লালাখাল, জৈন্তাপুর, সিলেট",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১২,৫০০–৪৪,০০০",
+  "priceMin": 12500,
+  "priceMax": 44000,
   "phone": "০১৮৪১-০০১২০০",
   "tel": "+8801841001200",
   "page": "https://www.nazimgarh.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%BF%E0%A6%AE%E0%A6%97%E0%A6%A1%E0%A6%BC%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%2C%20%E0%A6%9C%E0%A7%88%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নির্ভানা ইন",
@@ -7657,15 +8107,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "মির্জাজাঙ্গাল, সিলেট",
   "address": "মির্জাজাঙ্গাল, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৪,০০০ থেকে",
+  "priceMin": 4000,
   "priceMax": null,
   "phone": "০১৭৩০-০৮৩৭৯০",
   "tel": "+8801730083790",
   "page": "http://www.nirvanainn.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%87%E0%A6%A8%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%B2%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পানসী ইন",
@@ -7674,15 +8125,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "উত্তর জেল রোড, সিলেট",
   "address": "উত্তর জেল রোড, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৩,৪৫৯ থেকে",
+  "priceMin": 3459,
   "priceMax": null,
   "phone": "০১৭১০-৮০৯৩৩৭",
   "tel": "+8801710809337",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A6%B8%E0%A7%80%20%E0%A6%87%E0%A6%A8%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%20%E0%A6%9C%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "বটমহিল প্যালেস হোটেল",
@@ -7691,15 +8143,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "দরগাহ গেট, সিলেট",
   "address": "দরগাহ গেট, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৩,৩০৮ থেকে",
+  "priceMin": 3308,
   "priceMax": null,
   "phone": "০১৭৬২-৯৬৬৫৪২",
   "tel": "+8801762966542",
   "page": "https://www.facebook.com/BottomhillPalace-1908772076073386/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%9F%E0%A6%AE%E0%A6%B9%E0%A6%BF%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%B9%20%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "ব্রিটানিয়া হোটেল",
@@ -7708,15 +8161,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "শাহজালাল রোড, আম্বরখানা, সিলেট",
   "address": "শাহজালাল রোড, আম্বরখানা, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৩,৩০০ থেকে",
+  "priceMin": 3300,
   "priceMax": null,
   "phone": "০১৯১৯-৬১৬১৫১",
   "tel": "+8801919616151",
   "page": "https://britanniahotelsylhet.net/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%86%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%96%E0%A6%BE%E0%A6%A8%E0%A6%BE%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "রোজ ভিউ হোটেল",
@@ -7725,15 +8179,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "শাহজালাল উপশহর, সিলেট",
   "address": "শাহজালাল উপশহর, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৬,১১৭ থেকে",
+  "priceMin": 6117,
   "priceMax": null,
   "phone": "০১৯৭৭-২০০৭০১",
   "tel": "+8801977200701",
   "page": "https://www.roseviewhotel.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%8B%E0%A6%9C%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2%20%E0%A6%89%E0%A6%AA%E0%A6%B6%E0%A6%B9%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 5
  },
  {
   "name": "লা ভিস্তা হোটেল",
@@ -7742,15 +8197,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "ভিআইপি রোড, লামাবাজার, সিলেট",
   "address": "ভিআইপি রোড, লামাবাজার, সিলেট",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৯৯০–৩,৫৭০",
+  "priceMin": 2990,
+  "priceMax": 3570,
   "phone": "০১৯৩৩-০০৯৯৭৭",
   "tel": "+8801933009977",
   "page": "https://lavistahotelbd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B2%E0%A6%BE%20%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AD%E0%A6%BF%E0%A6%86%E0%A6%87%E0%A6%AA%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "শুকতারা ন্যাচার রিট্রিট",
@@ -7759,15 +8215,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "খাদিমনগর, সিলেট",
   "address": "খাদিমনগর, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৩,২০০ থেকে",
+  "priceMin": 3200,
   "priceMax": null,
   "phone": "০১৭৬৪-৫৪৩৫৩৫",
   "tel": "+8801764543535",
   "page": "https://shuktararetreat.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A7%81%E0%A6%95%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BE%20%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9A%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%9F%20%E0%A6%96%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল ক্রিস্টাল রোজ",
@@ -7776,15 +8233,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "ইলেকট্রিক সাপ্লাই রোড, আম্বরখানা, সিলেট",
   "address": "ইলেকট্রিক সাপ্লাই রোড, আম্বরখানা, সিলেট",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৫০০–২৫,০০০",
+  "priceMin": 3500,
+  "priceMax": 25000,
   "phone": "০১৮৯৬-১৫১২০২",
   "tel": "+8801896151202",
   "page": "https://www.facebook.com/crystalrosehotelsylhet/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%9C%20%E0%A6%87%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%86%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%96%E0%A6%BE%E0%A6%A8%E0%A6%BE%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্র্যান্ড সুরমা",
@@ -7793,15 +8251,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "মেন্দিবাগ, সিলেট",
   "address": "মেন্দিবাগ, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৪,২৮২ থেকে",
+  "priceMin": 4282,
   "priceMax": null,
   "phone": "০১৭০৭-১৮০১৫২",
   "tel": "+8801707180152",
   "page": "https://www.facebook.com/grandsurmahotel/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%81%E0%A6%B0%E0%A6%AE%E0%A6%BE%20%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%97%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল জাফলং ইন",
@@ -7810,15 +8269,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "জাফলং, সিলেট",
   "address": "",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,২১০–৫,৩৫০",
+  "priceMin": 3210,
+  "priceMax": 5350,
   "phone": "০১৭৬৫-৬৮৬৩৬৩",
   "tel": "+8801765686363",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%20%E0%A6%87%E0%A6%A8%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল জাফলং পয়েন্ট",
@@ -7835,7 +8295,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ডালাস",
@@ -7852,7 +8313,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/hoteldallassylhet/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A1%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B8%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%20%E0%A6%9C%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল নূরজাহান গ্র্যান্ড",
@@ -7861,15 +8323,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "দরগাহ গেট, সিলেট",
   "address": "দরগাহ গেট, সিলেট",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৫০০–১৫,০০০",
+  "priceMin": 3500,
+  "priceMax": 15000,
   "phone": "০১৯৩০-১১১৬৬৬",
   "tel": "+8801930111666",
   "page": "https://noorjahangrand.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A7%82%E0%A6%B0%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A8%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%B9%20%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 4
  },
  {
   "name": "হোটেল ভ্যালি গার্ডেন",
@@ -7878,15 +8341,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "সোবহানীঘাট, বিশ্বরোড, সিলেট",
   "address": "সোবহানীঘাট, বিশ্বরোড, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৩,৫০০ থেকে",
+  "priceMin": 3500,
   "priceMax": null,
   "phone": "০১৯৩৮-৮৪৪৫০০",
   "tel": "+8801938844500",
   "page": "https://www.hotelvalleygarden.com",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%BF%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B8%E0%A7%8B%E0%A6%AC%E0%A6%B9%E0%A6%BE%E0%A6%A8%E0%A7%80%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল সুপ্রিম",
@@ -7895,15 +8359,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "তামাবিল রোড, মিরাবাজার, সিলেট",
   "address": "তামাবিল রোড, মিরাবাজার, সিলেট",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৩,৫০০",
+  "priceMin": 2500,
+  "priceMax": 3500,
   "phone": "০১৭১১-১৯৭০১২",
   "tel": "+8801711197012",
   "page": "http://www.hotelsupreme.net/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল স্টার প্যাসিফিক",
@@ -7912,15 +8377,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "পূর্ব দরগাহ গেট, সিলেট",
   "address": "৯৮২ পূর্ব দরগাহ গেট, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৫,৯১৩ থেকে",
+  "priceMin": 5913,
   "priceMax": null,
   "phone": "০১৯৩৭-৭৭৬৬৪৪",
   "tel": "+8801937776644",
   "page": "https://www.hotelstarpacific.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%AB%E0%A6%BF%E0%A6%95%20%E0%A6%AA%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AC%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%B9%20%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গ্রিন লিফ গেস্ট হাউস",
@@ -7929,15 +8395,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "কলেজ রোড, শ্রীমঙ্গল",
   "address": "কলেজ রোড, শ্রীমঙ্গল",
-  "price": "",
-  "priceMin": null,
+  "price": "৳১,৪৭২ থেকে",
+  "priceMin": 1472,
   "priceMax": null,
   "phone": "০১৭১১-২৪০৮০১",
   "tel": "+8801711240801",
   "page": "https://www.facebook.com/sreemangal.greenleaf",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%B2%E0%A6%BF%E0%A6%AB%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গ্র্যান্ড মুবিন রিসোর্ট",
@@ -7946,15 +8413,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "রাধানগর, শ্রীমঙ্গল",
   "address": "রাধানগর, শ্রীমঙ্গল",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৪,০০০",
+  "priceMin": 2500,
+  "priceMax": 4000,
   "phone": "০১৭১৭-৭০৮০১০",
   "tel": "+8801717708010",
   "page": "https://grandmobinresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AE%E0%A7%81%E0%A6%AC%E0%A6%BF%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "গ্র্যান্ড সুলতান টি রিসোর্ট অ্যান্ড গলফ",
@@ -7971,7 +8439,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%81%E0%A6%B2%E0%A6%A4%E0%A6%BE%E0%A6%A8%20%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%97%E0%A6%B2%E0%A6%AB%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "শ্রীমঙ্গলের সবচেয়ে বিলাসবহুল রিসোর্ট।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 5
  },
  {
   "name": "গ্র্যান্ড সেলিম রিসোর্ট",
@@ -7980,15 +8449,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "শ্রীমঙ্গল",
   "address": "রামনগর মণিপুরীপাড়া, শ্রীমঙ্গল",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,১০০–৬,১০০",
+  "priceMin": 3100,
+  "priceMax": 6100,
   "phone": "০১৬৭৮-১৭৩১৮৫",
   "tel": "+8801678173185",
   "page": "https://grandselimresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%87%E0%A6%B2%E0%A6%BF%E0%A6%AE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "চাঁদের বাড়ি ইকো রিসোর্ট",
@@ -7997,15 +8467,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "রাধানগর, শ্রীমঙ্গল",
   "address": "রাধানগর, শ্রীমঙ্গল",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৩,১৩৮ থেকে",
+  "priceMin": 3138,
   "priceMax": null,
   "phone": "০১৭৪৩-৪২৪৪১২",
   "tel": "+8801743424412",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "টি ভিলা লাক্সারি রিসোর্ট",
@@ -8014,15 +8485,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "মৌলভীবাজার রোড, শ্রীমঙ্গল",
   "address": "মাজদিহী, ভৈরবগঞ্জ বাজার, শ্রীমঙ্গল",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,০০০–৭,০০০",
+  "priceMin": 6000,
+  "priceMax": 7000,
   "phone": "০১৭১৬-৮৩৩৬৩৩",
   "tel": "+8801716833633",
   "page": "http://teavillaresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9F%E0%A6%BF%20%E0%A6%AD%E0%A6%BF%E0%A6%B2%E0%A6%BE%20%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "টি রিসোর্ট অ্যান্ড মিউজিয়াম",
@@ -8039,7 +8511,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AE%E0%A6%BF%E0%A6%89%E0%A6%9C%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%20%E0%A6%AD%E0%A6%BE%E0%A6%A8%E0%A7%81%E0%A6%97%E0%A6%BE%E0%A6%9B%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "বাংলাদেশ চা বোর্ডের রিসোর্ট, চা বাগানের ভেতরে।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "টি হেভেন রিসোর্ট",
@@ -8056,7 +8529,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9F%E0%A6%BF%20%E0%A6%B9%E0%A7%87%E0%A6%AD%E0%A7%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%B8%E0%A7%81%E0%A6%B0%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "চা বাগানের পাশে মাঝারি বাজেটের রিসোর্ট।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ডি'মোর শ্রীমঙ্গল হোটেল অ্যান্ড রিসোর্ট",
@@ -8065,15 +8539,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "রাধানগর, শ্রীমঙ্গল",
   "address": "দলুছড়া, লাউয়াছড়া রোড, শ্রীমঙ্গল",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,৫০০–৫,৬১৫",
+  "priceMin": 4500,
+  "priceMax": 5615,
   "phone": "০১৩২৯-৭২৩০৩০",
   "tel": "+8801329723030",
   "page": "https://www.hoteldmore.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A6%BF%27%E0%A6%AE%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "দহলিজ শ্রীমঙ্গল",
@@ -8090,7 +8565,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%9C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "দুসাই রিসোর্ট অ্যান্ড স্পা",
@@ -8107,7 +8583,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%81%E0%A6%B8%E0%A6%BE%E0%A6%87%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%BE%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%2C%20%E0%A6%97%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B8%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "পাহাড়ি ঢালে বিলাসবহুল রিসোর্ট।",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নভেম ইকো রিসোর্ট",
@@ -8124,7 +8601,8 @@ const HOTELS = [
   "page": "https://novemecoresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%AD%E0%A7%87%E0%A6%AE%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A6%BF%E0%A6%B7%E0%A6%BE%E0%A6%AE%E0%A6%A8%E0%A6%BF%2C%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নিসর্গ নিরব ইকো কটেজ",
@@ -8133,15 +8611,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "রাধানগর, শ্রীমঙ্গল",
   "address": "রাধানগর, শ্রীমঙ্গল",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৫,২৯৪ থেকে",
+  "priceMin": 5294,
   "priceMax": null,
   "phone": "০১৭৬৬-৫৫৭৭৮০",
   "tel": "+8801766557780",
   "page": "https://www.facebook.com/nishorgoecocottage/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%97%20%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%AC%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 2
  },
  {
   "name": "প্যারাগন হোটেল অ্যান্ড রিসোর্ট",
@@ -8158,7 +8637,8 @@ const HOTELS = [
   "page": "https://paragonresortbd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%97%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বন্ধুর বাড়ি রিসোর্ট",
@@ -8175,7 +8655,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%81%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বালিশিরা রিসোর্ট",
@@ -8192,7 +8673,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/BalishiraResort/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%B6%E0%A6%BF%E0%A6%B0%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "রানিং স্ট্রিম গেস্ট হাউস",
@@ -8209,7 +8691,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "লিচিবাড়ি ইকো রিসোর্ট",
@@ -8218,15 +8701,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "রাধানগর, শ্রীমঙ্গল",
   "address": "জেরিন রোড, রাধানগর, শ্রীমঙ্গল",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–৬,৮০০",
+  "priceMin": 4000,
+  "priceMax": 6800,
   "phone": "০১৭১৬-৯৩৯৫৪০",
   "tel": "+8801716939540",
   "page": "https://www.litchibariresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B2%E0%A6%BF%E0%A6%9A%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "লেমন গার্ডেন রিসোর্ট",
@@ -8243,7 +8727,8 @@ const HOTELS = [
   "page": "https://lemongardenresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B2%E0%A7%87%E0%A6%AE%E0%A6%A8%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%9B%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "শান্তি বাড়ি ইকো রিসোর্ট",
@@ -8252,15 +8737,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "রাধানগর, শ্রীমঙ্গল",
   "address": "রাধানগর, শ্রীমঙ্গল",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৩,৫০০ থেকে",
+  "priceMin": 3500,
   "priceMax": null,
   "phone": "০১৭১৬-১৮৯২৮৮",
   "tel": "+8801716189288",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "শ্রীমঙ্গল ইন হোটেল অ্যান্ড রেস্টুরেন্ট",
@@ -8277,7 +8763,8 @@ const HOTELS = [
   "page": "https://sreemangalinn.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%87%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মহসিন প্লাজা",
@@ -8294,7 +8781,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%B9%E0%A6%B8%E0%A6%BF%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%20%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "বাজেট হোটেল, শহরের ভেতরে।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মেরিনা",
@@ -8311,7 +8799,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A6%BE%20%E0%A6%AB%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%AE%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "বাজেট হোটেল।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "দ্য প্যালেস লাক্সারি রিসোর্ট",
@@ -8320,15 +8809,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "পুটিজুরী, বাহুবল, হবিগঞ্জ",
   "address": "",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১৩,০০০–১৫০,০০০",
+  "priceMin": 13000,
+  "priceMax": 150000,
   "phone": "01910-001000",
   "tel": "+8801910001000",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A7%81%E0%A6%9F%E0%A6%BF%E0%A6%9C%E0%A7%81%E0%A6%B0%E0%A7%80%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A7%81%E0%A6%AC%E0%A6%B2%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 5
  },
  {
   "name": "ফয়েজাবাদ হিলস টি রিসোর্ট",
@@ -8345,7 +8835,8 @@ const HOTELS = [
   "page": "https://amtalinr.wixsite.com/faizabadhtr",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AB%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%9C%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%B8%20%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AB%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%9C%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A7%81%E0%A6%AC%E0%A6%B2%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "রেমা-কালেঙ্গা ইকো রিসোর্ট",
@@ -8362,7 +8853,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%87%E0%A6%AE%E0%A6%BE-%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%87%E0%A6%AE%E0%A6%BE-%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%2C%20%E0%A6%9A%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A7%81%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হাইওয়ে ইন",
@@ -8379,7 +8871,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%87%E0%A6%A8%20%E0%A6%AE%E0%A6%BE%E0%A6%A7%E0%A6%AC%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল অ্যাভালন",
@@ -8396,7 +8889,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AD%E0%A6%BE%E0%A6%B2%E0%A6%A8%20%E0%A6%9F%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%B9%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "হোটেল আল জামিল",
@@ -8413,7 +8907,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%B2%20%E0%A6%95%E0%A6%AE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B8%2C%20%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%E0%A6%A4%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A7%87%2C%20%E0%A6%AA%E0%A7%8C%E0%A6%B0%E0%A6%B8%E0%A6%AD%E0%A6%BE%20%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%B6%E0%A7%87%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্র্যান্ড নুরিয়া (রেসিডেন্সিয়াল)",
@@ -8430,7 +8925,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%A8%E0%A7%81%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%BF%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%B0%20%E0%A6%86%E0%A6%B2%E0%A7%80%20%E0%A6%9F%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%2C%20%E0%A7%A9%E0%A6%AF%E0%A6%BC%20%E0%A6%A4%E0%A6%B2%E0%A6%BE%2C%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "হোটেল নবাব আবাসিক",
@@ -8447,7 +8943,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%AC%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল পার্ক",
@@ -8464,7 +8961,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%95%E0%A7%83%E0%A6%B7%E0%A7%8D%E0%A6%A3%20%E0%A6%AE%E0%A6%BF%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল বনানী",
@@ -8481,7 +8979,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%9F%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%B9%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সম্রাট",
@@ -8498,7 +8997,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%9F%20%E0%A6%86%E0%A6%B6%E0%A6%B0%E0%A6%BE%E0%A6%AB%20%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A8%20%E0%A6%95%E0%A6%AE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B8%2C%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সোনারতরী",
@@ -8515,7 +9015,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%A4%E0%A6%B0%E0%A7%80%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B9%E0%A6%AC%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "কুহেলিকা (হাউসবোট)",
@@ -8524,15 +9025,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "টাঙ্গুয়ার হাওর, আনোয়ারপুর ঘাট, সুনামগঞ্জ",
   "address": "টাঙ্গুয়ার হাওর, আনোয়ারপুর ঘাট, সুনামগঞ্জ",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "জনপ্রতি ৳৯,০০০–১৪,০০০",
+  "priceMin": 9000,
+  "priceMax": 14000,
   "phone": "০১৩৪৩-৪১১৭৯২",
   "tel": "+8801343411792",
   "page": "https://www.kuhelikaboat.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%81%E0%A6%B9%E0%A7%87%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A6%BE%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%2C%20%E0%A6%86%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "দ্য পিস প্যালেস লাক্সারি হোটেল",
@@ -8541,15 +9043,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "পুরনো বাসস্ট্যান্ড রোড, সুনামগঞ্জ",
   "address": "পুরনো বাসস্ট্যান্ড রোড, সুনামগঞ্জ",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৪,১৫০ থেকে",
+  "priceMin": 4150,
   "priceMax": null,
   "phone": "০১৩৩৪-৯২৬৮৬৮",
   "tel": "+8801334926868",
   "page": "https://www.facebook.com/thepeacepalacehotel/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%AA%E0%A6%BF%E0%A6%B8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%A8%E0%A7%8B%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "বজরা (হাউসবোট)",
@@ -8566,7 +9069,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/bojra21/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%9C%E0%A6%B0%E0%A6%BE%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বনাঞ্জলী (হাউসবোট)",
@@ -8583,7 +9087,8 @@ const HOTELS = [
   "page": "https://bonanjoli.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%B2%E0%A7%80%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বনেদি (হাউসবোট)",
@@ -8600,7 +9105,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%E0%A7%87%E0%A6%A6%E0%A6%BF%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ব্ল্যাক পার্ল (হাউসবোট)",
@@ -8617,7 +9123,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/BlackPearlHouseBoat",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%8D%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B2%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মুন অব টাঙ্গুয়া (হাউসবোট)",
@@ -8634,7 +9141,8 @@ const HOTELS = [
   "page": "https://www.moonoftangua.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%81%E0%A6%A8%20%E0%A6%85%E0%A6%AC%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%2C%20%E0%A6%86%E0%A6%A8%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হাওর বিলাস গেস্ট হাউস",
@@ -8651,7 +9159,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/haorbilash/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A6%BE%E0%A6%B8%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%B9%E0%A6%BE%E0%A6%9C%E0%A6%BF%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হিজল রিসোর্ট অ্যান্ড রেস্টুরেন্ট",
@@ -8668,7 +9177,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BF%E0%A6%9C%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A7%87%E0%A6%B0%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%B2%E0%A7%87%E0%A6%95%2C%20%E0%A6%A4%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল গ্র্যান্ড সুনামগঞ্জ",
@@ -8677,15 +9187,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "পুরনো বাসস্ট্যান্ড, সুনামগঞ্জ",
   "address": "পুরনো বাসস্ট্যান্ড, সুনামগঞ্জ",
-  "price": "",
-  "priceMin": null,
+  "price": "৳১,৮০০ থেকে",
+  "priceMin": 1800,
   "priceMax": null,
   "phone": "০১৭১২-৯৪২৫০৭",
   "tel": "+8801712942507",
   "page": "https://hotelgrandsunamganj.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%A8%E0%A7%8B%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নূরানী",
@@ -8702,7 +9213,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A7%82%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%A8%E0%A7%8B%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রয়েল ইন",
@@ -8719,7 +9231,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%87%E0%A6%A8%20%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%A8%E0%A7%8B%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%2C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "আরডিআরএস গেস্ট হাউস",
@@ -8736,7 +9249,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%B0%E0%A6%A1%E0%A6%BF%E0%A6%86%E0%A6%B0%E0%A6%8F%E0%A6%B8%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গ্র্যান্ড প্যালেস হোটেল",
@@ -8753,7 +9267,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%BF.%E0%A6%8F%E0%A6%B2.%20%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "শহরের সবচেয়ে বিলাসবহুল হোটেল, রুম ভাড়া প্রায় ৳১০,০০০ থেকে শুরু। ",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ড্রিম প্যালেস",
@@ -8762,15 +9277,16 @@ const HOTELS = [
   "division": "রংপুর",
   "area": "রংপুর শহর",
   "address": "রংপুর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৫০০–৩,৫০০",
+  "priceMin": 3500,
+  "priceMax": 3500,
   "phone": "০১৭১৮-৪০৯৬৫১",
   "tel": "+8801718409651",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পর্যটন মোটেল রংপুর",
@@ -8779,15 +9295,16 @@ const HOTELS = [
   "division": "রংপুর",
   "area": "রংপুর শহর",
   "address": "আর কে রোড, রংপুর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৯০০–৫,৫০০",
+  "priceMin": 2900,
+  "priceMax": 5500,
   "phone": "০১৯৯১-১৩৯০১৭",
   "tel": "+8801991139017",
   "page": "https://hotels.gov.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল কাসপিয়া (কাসপিয়া দ্য হোম)",
@@ -8804,7 +9321,8 @@ const HOTELS = [
   "page": "http://caspiathehome.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গোল্ডেন টাওয়ার",
@@ -8821,7 +9339,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%9F%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল চাঁদিমা আবাসিক",
@@ -8838,7 +9357,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6%E0%A6%BF%E0%A6%AE%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নর্থ ভিউ",
@@ -8855,7 +9375,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%B0%E0%A7%8D%E0%A6%A5%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%AA%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%B0%E0%A6%BE%20%E0%A6%9A%E0%A6%A4%E0%A7%8D%E0%A6%AC%E0%A6%B0%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "নন-এসি সিঙ্গেল প্রায় ৳১,১০০, এসি সিঙ্গেল প্রায় ৳১,৮০০, টুইন/ডিলাক্স প্রায় ৳২,০০০–৩,০০০। ",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল পার্ক",
@@ -8872,7 +9393,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ফ্রেন্ডস আবাসিক",
@@ -8889,7 +9411,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%B8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রাজ আবাসিক",
@@ -8906,7 +9429,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শাহ্‌ আমানত",
@@ -8923,7 +9447,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%8D%E2%80%8C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%A4%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সান আবাসিক",
@@ -8940,7 +9465,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "চঞ্চল রিসোর্ট",
@@ -8957,7 +9483,8 @@ const HOTELS = [
   "page": "https://www.chanchalresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9A%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A6%B2%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নিউ হোটেল",
@@ -8974,7 +9501,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পর্যটন মোটেল দিনাজপুর",
@@ -8991,7 +9519,8 @@ const HOTELS = [
   "page": "https://hotels.gov.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আফিয়া ইন্টারন্যাশনাল",
@@ -9008,7 +9537,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AB%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল রশীদ",
@@ -9025,7 +9555,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2%20%E0%A6%B0%E0%A6%B6%E0%A7%80%E0%A6%A6%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ইউনিক আবাসিক",
@@ -9042,7 +9573,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%95%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্র্যান্ড নূর",
@@ -9051,15 +9583,16 @@ const HOTELS = [
   "division": "রংপুর",
   "area": "দিনাজপুর শহর",
   "address": "নূর টাওয়ার, লিলি মোড়, মুন্সিপাড়া, দিনাজপুর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৮,০০০",
+  "priceMin": 2500,
+  "priceMax": 8000,
   "phone": "০১৭৯৯-১১১৮০১",
   "tel": "+8801799111801",
   "page": "https://hotelgrandnoor.com.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%A8%E0%A7%82%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ডায়মন্ড",
@@ -9076,7 +9609,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A1%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সুলতান",
@@ -9093,7 +9627,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/Hotel.Sultan.Dinajpur/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%B2%E0%A6%A4%E0%A6%BE%E0%A6%A8%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হ্যাপি ট্রি",
@@ -9110,7 +9645,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%BF%20%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ইএসডিএফ গেস্ট হাউস",
@@ -9127,7 +9663,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%8F%E0%A6%B8%E0%A6%A1%E0%A6%BF%E0%A6%8F%E0%A6%AB%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%A8%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "জামান ইন হোটেল অ্যান্ড স্যুটস",
@@ -9144,7 +9681,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/zamaninn.kurigram",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%A8%20%E0%A6%87%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%9F%E0%A6%B8%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "জেলা পরিষদ ডাকবাংলো কুড়িগ্রাম",
@@ -9161,7 +9699,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%B7%E0%A6%A6%20%E0%A6%A1%E0%A6%BE%E0%A6%95%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A7%8B%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল জুমেরাহ প্যালেস",
@@ -9178,7 +9717,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BE%E0%A6%B9%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রয়্যাল প্যালেস",
@@ -9195,7 +9735,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল স্মৃতি",
@@ -9212,7 +9753,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/profile.php?id=100084481166496",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%AE%E0%A7%83%E0%A6%A4%E0%A6%BF%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "এসকেএস ইন রিসোর্ট",
@@ -9229,7 +9771,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%B8%E0%A6%95%E0%A7%87%E0%A6%8F%E0%A6%B8%20%E0%A6%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল অভি ইন্টারন্যাশনাল",
@@ -9246,7 +9789,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A6%AD%E0%A6%BF%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল-রহমান",
@@ -9263,7 +9807,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2-%E0%A6%B0%E0%A6%B9%E0%A6%AE%E0%A6%BE%E0%A6%A8%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল-সাইফুল",
@@ -9280,7 +9825,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2-%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নর্থ বেঙ্গল",
@@ -9297,7 +9843,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%B0%E0%A7%8D%E0%A6%A5%20%E0%A6%AC%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মন্ডল আবাসিক",
@@ -9314,7 +9861,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/p/Mondol-Abashik-100090873543209/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "খান হোটেল অ্যান্ড রেস্টুরেন্ট",
@@ -9323,15 +9871,16 @@ const HOTELS = [
   "division": "রংপুর",
   "area": "লালমনিরহাট শহর",
   "address": "কালীবাড়ি রোড, লালমনিরহাট",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–২,৫০০",
+  "priceMin": 2500,
+  "priceMax": 2500,
   "phone": "০১৮১৩-৬২৯৮৬৯",
   "tel": "+8801813629869",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%96%E0%A6%BE%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "নর্থ বেঙ্গল গেস্ট হাউস",
@@ -9348,7 +9897,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%B0%E0%A7%8D%E0%A6%A5%20%E0%A6%AC%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আলসাদ",
@@ -9365,7 +9915,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2%E0%A6%B8%E0%A6%BE%E0%A6%A6%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ডালিয়া আবাসিক",
@@ -9382,7 +9933,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A1%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মুসকান",
@@ -9399,7 +9951,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/muskanhotelkaliganj",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%B8%E0%A6%95%E0%A6%BE%E0%A6%A8%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ইকু হেরিটেজ হোটেল অ্যান্ড রিসোর্ট",
@@ -9416,7 +9969,8 @@ const HOTELS = [
   "page": "https://www.equeheritageresort.com",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%95%E0%A7%81%20%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%AB%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "এস আই বি এল হোটেল",
@@ -9433,7 +9987,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%B8%20%E0%A6%86%E0%A6%87%20%E0%A6%AC%E0%A6%BF%20%E0%A6%8F%E0%A6%B2%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%AB%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ডিয়াজ হোটেল অ্যান্ড রিসোর্টস",
@@ -9450,7 +10005,8 @@ const HOTELS = [
   "page": "http://www.diazhotel.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%9C%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%B8%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%BE%20%E0%A6%87%E0%A6%AA%E0%A6%BF%E0%A6%9C%E0%A7%87%E0%A6%A1%2C%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%AB%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%AB%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ড্রিম প্লাস হোটেল অ্যান্ড রিসোর্ট",
@@ -9467,7 +10023,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%AB%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল আমজাদিয়া ইন্টারন্যাশনাল",
@@ -9484,7 +10041,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AE%E0%A6%9C%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%AB%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল দুলু ইন্টারন্যাশনাল",
@@ -9501,7 +10059,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A6%E0%A7%81%E0%A6%B2%E0%A7%81%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%AB%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্রিন্স",
@@ -9518,7 +10077,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%AB%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "কাজী ব্রাদার্স আবাসিক হোটেল",
@@ -9535,7 +10095,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A7%80%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ডাহুক টি রিসোর্ট",
@@ -9544,15 +10105,16 @@ const HOTELS = [
   "division": "রংপুর",
   "area": "তেঁতুলিয়া",
   "address": "ডাহুক ব্রিজের কাছে, বুড়াবুড়ি, তেঁতুলিয়া",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬০০–৩,৫০০",
+  "priceMin": 600,
+  "priceMax": 3500,
   "phone": "০১৩১৫-১৩৩৮৬৬",
   "tel": "+8801315133866",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A6%BE%E0%A6%B9%E0%A7%81%E0%A6%95%20%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "তেঁতুলিয়া স্কয়ার আবাসিক হোটেল",
@@ -9569,7 +10131,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সেন্ট্রাল গেস্ট হাউস",
@@ -9578,15 +10141,16 @@ const HOTELS = [
   "division": "রংপুর",
   "area": "পঞ্চগড় শহর",
   "address": "সিনেমা হল রোড, পঞ্চগড় সদর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬০০–১,৫০০",
+  "priceMin": 600,
+  "priceMax": 1500,
   "phone": "০১৭০৫-৮৫৮৫৮৮",
   "tel": "+8801705858588",
   "page": "https://www.centralguesthousepg.com",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B2%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল এইচ কে প্যালেস",
@@ -9603,7 +10167,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%87%E0%A6%9A%20%E0%A6%95%E0%A7%87%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল এস আলম",
@@ -9620,7 +10185,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%B8%20%E0%A6%86%E0%A6%B2%E0%A6%AE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল কাঞ্চনজঙ্ঘা",
@@ -9637,7 +10203,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%A8%E0%A6%9C%E0%A6%99%E0%A7%8D%E0%A6%98%E0%A6%BE%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ধানসিঁড়ি ইন্টারন্যাশনাল আবাসিক",
@@ -9654,7 +10221,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মৌচাক আবাসিক",
@@ -9663,15 +10231,16 @@ const HOTELS = [
   "division": "রংপুর",
   "area": "পঞ্চগড় শহর",
   "address": "পঞ্চগড় শহর",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬০০–১,৬০০",
+  "priceMin": 600,
+  "priceMax": 1600,
   "phone": "০১৭৩৭-৩৪৮০৬৬",
   "tel": "+8801737348066",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%9A%E0%A6%BE%E0%A6%95%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সীমান্তের পাড়",
@@ -9680,15 +10249,16 @@ const HOTELS = [
   "division": "রংপুর",
   "area": "তেঁতুলিয়া",
   "address": "বিহারীপাড়া, তেঁতুলিয়া",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫০০–১,২০০",
+  "priceMin": 500,
+  "priceMax": 1200,
   "phone": "০১৭৫০-৪৫৫২৬৭",
   "tel": "+8801750455267",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%80%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ইএসডিএফ গেস্ট হাউস ঠাকুরগাঁও",
@@ -9705,7 +10275,8 @@ const HOTELS = [
   "page": "https://www.esdf.org.bd/guest-house-thakurgaon/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%8F%E0%A6%B8%E0%A6%A1%E0%A6%BF%E0%A6%8F%E0%A6%AB%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সোনার বাংলা রিসোর্ট",
@@ -9722,7 +10293,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল অ্যাড্রেস ইন",
@@ -9739,7 +10311,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/addressinn",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B8%20%E0%A6%87%E0%A6%A8%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল-আমীন ইন্টারন্যাশনাল",
@@ -9756,7 +10329,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2-%E0%A6%86%E0%A6%AE%E0%A7%80%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্রাইম ইন",
@@ -9773,7 +10347,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AE%20%E0%A6%87%E0%A6%A8%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সালাম ইন্টারন্যাশনাল",
@@ -9790,7 +10365,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ইস্টার্ন হেরিটেজ রিসোর্ট",
@@ -9807,7 +10383,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8%20%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A7%A9%E0%A7%A9%E0%A7%AB/%E0%A7%A7%20%E0%A6%A2%E0%A7%8B%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "ঈশা খাঁ হোটেল",
@@ -9824,7 +10401,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%88%E0%A6%B6%E0%A6%BE%20%E0%A6%96%E0%A6%BE%E0%A6%81%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গ্রীনস্কেপ ইকো রিসোর্ট",
@@ -9841,7 +10419,8 @@ const HOTELS = [
   "page": "https://www.greenscaperesort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%A8%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%AA%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A7%87%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%AC%E0%A6%A1%E0%A6%BC%20%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "নিরালা রেস্ট হাউজ",
@@ -9858,7 +10437,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%B2%E0%A6%BE%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A7%AC%E0%A7%AD%20%E0%A6%9B%E0%A7%8B%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সিলভার ক্যাসল রিসোর্ট",
@@ -9875,7 +10455,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A6%AD%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A6%BE/%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%B9%E0%A6%B0%2C%20%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%B0%20%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%87%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল আমীর ইন্টারন্যাশনাল",
@@ -9892,7 +10473,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AE%E0%A7%80%E0%A6%B0%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A7%AA%E0%A7%AC/%E0%A6%8F%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%28%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A6%BE%20%E0%A6%B6%E0%A6%AA%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%29%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আল হেরা",
@@ -9909,7 +10491,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2%20%E0%A6%B9%E0%A7%87%E0%A6%B0%E0%A6%BE%20%E0%A7%A9%E0%A7%AC/%E0%A6%AC%E0%A6%BF%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%95%E0%A6%AA%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%BF%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল উত্তরা",
@@ -9926,7 +10509,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%BE%20%E0%A6%97%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল খাঁন ইন্টারন্যাশনাল",
@@ -9943,7 +10527,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%96%E0%A6%BE%E0%A6%81%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A7%A9%E0%A7%A9/%E0%A6%8F%20%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নাইট স্টার রেসিডেন্সিয়াল",
@@ -9960,7 +10545,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%9F%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A7%A9%E0%A7%A9%E0%A7%AA%20%E0%A6%9A%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%AE%E0%A7%87%E0%A6%87%E0%A6%A8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9A%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মুস্তাফিজ ইন্টারন্যাশনাল",
@@ -9977,7 +10563,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AB%E0%A6%BF%E0%A6%9C%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A7%AC/%E0%A7%A9%28%E0%A6%AC%E0%A6%BF%29%20%E0%A6%97%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B8%20%E0%A6%97%E0%A7%81%E0%A6%B9%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%28%E0%A6%9F%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%B9%E0%A6%B2%20%E0%A6%93%20%E0%A6%AB%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A7%87%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%9D%E0%A7%87%29%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রিভার প্যালেস",
@@ -9994,7 +10581,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A7%A9%E0%A7%A9%E0%A7%AE%20%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%A2%E0%A7%8B%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%96%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%B9%E0%A6%B0%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল লে মারিয়ান",
@@ -10011,7 +10599,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B2%E0%A7%87%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8%20%E0%A6%A6%E0%A6%BF%E0%A6%98%E0%A6%BE%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%2C%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%AA%E0%A6%BE%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%B2%2C%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গ্র্যান্ড দেলোয়ার",
@@ -10028,7 +10617,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%A6%E0%A7%87%E0%A6%B2%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A6%B9%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গ্র্যান্ড সেফির",
@@ -10045,7 +10635,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/HotelGrandSafeer",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%87%E0%A6%AB%E0%A6%BF%E0%A6%B0%20%E0%A6%B0%E0%A6%B9%E0%A6%BF%E0%A6%AE%E0%A6%BE%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%2C%20%E0%A6%A4%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A6%BE%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল তাজমহল",
@@ -10062,7 +10653,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A6%BE%E0%A6%9C%E0%A6%AE%E0%A6%B9%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রওশন ইন্টারন্যাশনাল",
@@ -10079,7 +10671,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/HotelRowshonInt/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%93%E0%A6%B6%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A6%93%E0%A6%B6%E0%A6%A8%20%E0%A6%86%E0%A6%B0%E0%A6%BE%20%E0%A6%95%E0%A6%AE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B8%2C%20%E0%A6%AE%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%A4%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A6%BE%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রায়ান ইন্টারন্যাশনাল (রেসিডেন্সিয়াল)",
@@ -10088,15 +10681,16 @@ const HOTELS = [
   "division": "ময়মনসিংহ",
   "area": "সকাল বাজার, মেডিকেল রোড, জামালপুর শহর",
   "address": "",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৮০০–২,৮০০",
+  "priceMin": 2800,
+  "priceMax": 2800,
   "phone": "01735-544650",
   "tel": "+8801735544650",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%95%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%AE%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "সকাল বাজার, মেডিকেল রোড, জামালপুর শহর। । শহরের সবচেয়ে পরিচিত ভালো হোটেলগুলোর একটি; ফ্রি ব্রেকফাস্ট, ওয়াইফাই আর ২৪ ঘণ্টা খাবারের সুবিধা আছে। ডিলাক্স রুমের ভাড়া ২,৮০০ টাকা থেকে শু",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শাহজামাল",
@@ -10113,7 +10707,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "জামালপুর শহর। । সাধারণ মানের আবাসিক হোটেল, শহরের ভেতরে থাকায় যাতায়াত সুবিধাজনক।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শেখ রিপন ইন্টারন্যাশনাল",
@@ -10130,7 +10725,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A7%87%E0%A6%96%20%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "জামালপুর শহর। । সাধারণ মানের আবাসিক হোটেল।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সজিব",
@@ -10147,7 +10743,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%AC%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল স্টার ইন্টারন্যাশনাল",
@@ -10164,7 +10761,8 @@ const HOTELS = [
   "page": "https://hotelstarjamalpur.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%98%E0%A6%BE%E0%A6%9F%2C%20%E0%A6%AE%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ওয়াইএমসিএ রেস্ট হাউজ",
@@ -10181,7 +10779,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%8F%E0%A6%AE%E0%A6%B8%E0%A6%BF%E0%A6%8F%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BF%E0%A6%B0%E0%A6%BF%2C%20%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ওয়াইডব্লিউসিএ রেস্ট হাউজ",
@@ -10198,7 +10797,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%A1%E0%A6%AC%E0%A7%8D%E0%A6%B2%E0%A6%BF%E0%A6%89%E0%A6%B8%E0%A6%BF%E0%A6%8F%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BF%E0%A6%B0%E0%A6%BF%2C%20%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ক্ষুদ্র নৃ-গোষ্ঠী কালচারাল একাডেমী রেস্ট হাউজ",
@@ -10215,7 +10815,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%B0%20%E0%A6%A8%E0%A7%83-%E0%A6%97%E0%A7%8B%E0%A6%B7%E0%A7%8D%E0%A6%A0%E0%A7%80%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%9A%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%B2%20%E0%A6%8F%E0%A6%95%E0%A6%BE%E0%A6%A1%E0%A7%87%E0%A6%AE%E0%A7%80%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BF%E0%A6%B0%E0%A6%BF%2C%20%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সূসং আবাসিক হোটেল",
@@ -10232,7 +10833,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%82%E0%A6%B8%E0%A6%82%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%B8%E0%A6%82%20%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "স্বর্ণা গেস্ট হাউজ",
@@ -10249,7 +10851,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A3%E0%A6%BE%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BF%E0%A6%B0%E0%A6%BF%2C%20%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গুলশান",
@@ -10266,7 +10869,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A6%B6%E0%A6%BE%E0%A6%A8%20%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নিরালা",
@@ -10283,7 +10887,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%B2%E0%A6%BE%20%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল পুষ্প",
@@ -10300,7 +10905,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%AA%20%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মদিনা",
@@ -10317,7 +10923,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A6%BE%20%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শাহজাহান",
@@ -10334,7 +10941,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A8%20%E0%A6%A4%E0%A7%87%E0%A6%B0%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "আরাফাত গেস্ট হাউজ",
@@ -10351,7 +10959,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%B0%E0%A6%BE%E0%A6%AB%E0%A6%BE%E0%A6%A4%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%2C%20%E0%A6%AC%E0%A6%9F%E0%A6%A4%E0%A6%B2%E0%A6%BE%2C%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "কাকলী গেস্ট হাউজ",
@@ -10368,7 +10977,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A6%BE%E0%A6%95%E0%A6%B2%E0%A7%80%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%AC%E0%A7%81%E0%A6%B2%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "বনরাণী ফরেস্ট রিসোর্ট",
@@ -10385,7 +10995,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%E0%A6%B0%E0%A6%BE%E0%A6%A3%E0%A7%80%20%E0%A6%AB%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BF%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%2C%20%E0%A6%97%E0%A6%9C%E0%A6%A8%E0%A7%80%2C%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%97%E0%A6%BE%E0%A6%A4%E0%A7%80%2C%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বর্ণালী গেস্ট হাউজ",
@@ -10402,7 +11013,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A3%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%AC%E0%A7%81%E0%A6%B2%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "মায়াবী রেস্ট হাউজ",
@@ -10419,7 +11031,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AC%E0%A7%80%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C%20%E0%A6%89%E0%A6%AA%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%A1%E0%A6%BE%E0%A6%95%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A7%8B%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A6%A8%E0%A7%87%2C%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%97%E0%A6%BE%E0%A6%A4%E0%A7%80%2C%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল আয়সার ইন",
@@ -10436,7 +11049,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AF%E0%A6%BC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%87%E0%A6%A8%20%E0%A6%B0%E0%A6%98%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%A5%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%A5%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল বাগান বাড়ী",
@@ -10453,7 +11067,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80%20%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%9F%2C%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সম্পদ",
@@ -10470,7 +11085,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%A6%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "শেরপুর শহর। । শহরের সবচেয়ে পরিচিত মাঝারি মানের হোটেলগুলোর একটি।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সাঈদ",
@@ -10487,7 +11103,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%88%E0%A6%A6%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh",
   "note": "শেরপুর শহর। । সাধারণ মানের আবাসিক হোটেল।",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "দ্য সি প্রিন্সেস হোটেল (The Sea Princess Hotel)",
@@ -10496,15 +11113,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সুগন্ধা, কলাতলী",
   "address": "সি ইন পয়েন্ট, সুগন্ধা, কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৯,০০০–১৪,০০০",
+  "priceMin": 9000,
+  "priceMax": 14000,
   "phone": "০১৭৮০-৯২৯০৫৯",
   "tel": "+8801780929059",
   "page": "https://seaprincesshotel.com/contact/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%B8%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 4
  },
  {
   "name": "গ্র্যান্ড বিচ রিসোর্ট (Grand Beach Resort)",
@@ -10513,15 +11131,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "ব্লক এ, প্লট ২৭, কলাতলী রোড, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৪,৫০০",
+  "priceMin": 2500,
+  "priceMax": 4500,
   "phone": "০১৭২০-৩৫৫৯৯১",
   "tel": "+8801720355991",
   "page": "https://grandbeachresortcox.com/contact",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল কল্লোল (Hotel Kollol by J&Z Group)",
@@ -10530,15 +11149,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "লাবনী পয়েন্ট",
   "address": "লাবনী বিচ পয়েন্ট, হোটেল-মোটেল জোন, সি বিচ রোড, কক্সবাজার-৪৭০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,৫০০–১৩,০০০",
+  "priceMin": 4500,
+  "priceMax": 13000,
   "phone": "০১৮৮৬-৭৭৭৭১১",
   "tel": "+8801886777711",
   "page": "https://hotelkollolbd.com/about-us/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A7%8B%E0%A6%B2%20%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A6%A8%E0%A7%80%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল এলাফ ইন্টারন্যাশনাল (Hotel Elaf International)",
@@ -10547,15 +11167,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সুগন্ধা পয়েন্ট, কলাতলী",
   "address": "প্লট ৫২, ব্লক বি, সুগন্ধা পয়েন্ট, কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–৬,০০০",
+  "priceMin": 4000,
+  "priceMax": 6000,
   "phone": "০১৭২৬-০০০০৭৭",
   "tel": "+8801726000077",
   "page": "https://www.facebook.com/adminelafinternational/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%AB%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "লাগুনা বিচ হোটেল অ্যান্ড রিসোর্ট (Laguna Beach Hotel & Resort)",
@@ -10564,15 +11185,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সুগন্ধা পয়েন্ট, কলাতলী",
   "address": "প্লট ৩৯, ব্লক বি, সুগন্ধা পয়েন্ট, কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–৫,৭০০",
+  "priceMin": 3000,
+  "priceMax": 5700,
   "phone": "০১৮৮৯-৩৩৪৪৩৪",
   "tel": "+8801889334434",
   "page": "https://www.facebook.com/lagunabeachhotelofficial",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B2%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল রেয়াদা ইন্টারন্যাশনাল (Hotel Reyadha International)",
@@ -10581,15 +11203,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সুগন্ধা পয়েন্ট, কলাতলী",
   "address": "প্লট ৩৭, ব্লক বি, সুগন্ধা পয়েন্ট, কলাতলী রোড, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–৬,০০০",
+  "priceMin": 3000,
+  "priceMax": 6000,
   "phone": "০১৭১১-৭৯৬৫৭৬",
   "tel": "+8801711796576",
   "page": "https://reyadhainternational.com/executive-honeymoon-suite/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল কক্সস হিলটন (Hotel Cox's Hilton)",
@@ -10598,15 +11221,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সুগন্ধা পয়েন্ট, কলাতলী",
   "address": "ব্লক বি, প্লট ২৫, সুগন্ধা পয়েন্ট, কলাতলী রোড, কক্সবাজার-৪৭০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৫০০–৪,৫০০",
+  "priceMin": 2500,
+  "priceMax": 4500,
   "phone": "০১৩২২-৮৮৯৮৯৮",
   "tel": "+8801322889898",
   "page": "https://hotelcoxshilton.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%B8%20%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%9F%E0%A6%A8%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "গ্রেস কক্স স্মার্ট হোটেল (Grace Cox Smart Hotel)",
@@ -10615,15 +11239,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "প্লট ২২, ব্লক সি, কলাতলী সি বিচ রোড, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–৯,০০০",
+  "priceMin": 4000,
+  "priceMax": 9000,
   "phone": "০১৭০০-৭০৭৭৮৮",
   "tel": "+8801700707788",
   "page": "https://hotelgracecox.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%20%E0%A6%B8%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "উইন্ডি টেরেস হোটেল (Windy Terrace Hotel)",
@@ -10632,15 +11257,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "প্লট ৩৯-৪০, ব্লক সি, কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–৮,০০০",
+  "priceMin": 3000,
+  "priceMax": 8000,
   "phone": "০১৭৫২-৩৬০৬৭৫",
   "tel": "+8801752360675",
   "page": "https://www.windyterrace.com/contact",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%89%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BF%20%E0%A6%9F%E0%A7%87%E0%A6%B0%E0%A7%87%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "গ্রিন নেচার রিসোর্ট অ্যান্ড সুইটস (Green Nature Resort and Suites)",
@@ -10649,15 +11275,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সুগন্ধা",
   "address": "হোল্ডিং ১৫৭/এ, সুগন্ধা বিচ পয়েন্ট রোড, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–৮,০০০",
+  "priceMin": 4000,
+  "priceMax": 8000,
   "phone": "০১৮৮৯-৬৪১১১১",
   "tel": "+8801889641111",
   "page": "https://greennaturecoxsbazar.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A8%E0%A7%87%E0%A6%9A%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%81%E0%A6%87%E0%A6%9F%E0%A6%B8%20%E0%A6%B8%E0%A7%81%E0%A6%97%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BE%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 4
  },
  {
   "name": "রয়েল বিচ রিসোর্ট (Royal Beach Resort)",
@@ -10666,15 +11293,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী",
   "address": "প্লট বি-৬৪, পিডব্লিউডি হোটেল জোন, কলাতলী, কক্সবাজার-৪৭০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–৯,০০০",
+  "priceMin": 4000,
+  "priceMax": 9000,
   "phone": "০১৭০৮-৭৭৭৭৭২",
   "tel": "+8801708777772",
   "page": "https://www.royalbeachbd.com/write_us/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "হোটেল সি ক্রাউন (Hotel Sea Crown)",
@@ -10683,15 +11311,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "মেরিন ড্রাইভ, কলাতলী",
   "address": "মেরিন ড্রাইভ, কলাতলী নিউ বিচ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,০০০–৯,০০০",
+  "priceMin": 5000,
+  "priceMax": 9000,
   "phone": "০১৮১৭-০৮৯৪২০",
   "tel": "+8801817089420",
   "page": "https://hotelseacrownbd.com/contact/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%20%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AD%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল সুইট সাদাফ (Hotel Suite Sadaf)",
@@ -10700,15 +11329,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "মেরিন ড্রাইভ, কলাতলী",
   "address": "মেরিন ড্রাইভ রোড, দক্ষিণ কলাতলী, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–৭,০০০",
+  "priceMin": 4000,
+  "priceMax": 7000,
   "phone": "০১৮৪৪-০১০২২১",
   "tel": "+8801844010221",
   "page": "https://suitesadaf.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%AB%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AD%2C%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "ডিভাইন ইকো রিসোর্ট (Divine Eco Resort)",
@@ -10717,15 +11347,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "কলাতলী বিচ পয়েন্ট",
   "address": "হোটেল-মোটেল জোন-২, কলাতলী বিচ পয়েন্ট, কক্সবাজার-৪৭০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,০০০–৯,০০০",
+  "priceMin": 6000,
+  "priceMax": 9000,
   "phone": "০১৯৫৮-০৫৪৪১১",
   "tel": "+8801958054411",
   "page": "https://divineecoresort.net/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%87%E0%A6%A8%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B2%E0%A6%BE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "মারমেইড ইকো রিসোর্ট (Mermaid Eco Resort)",
@@ -10734,15 +11365,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "পেঁচারদ্বীপ, মেরিন ড্রাইভ, রামু",
   "address": "পেঁচারদ্বীপ, মেরিন ড্রাইভ রোড, কক্সবাজার-৪৭৩০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,০০০–১৬,০০০",
+  "priceMin": 8000,
+  "priceMax": 16000,
   "phone": "০১৮৪১-৪১৬৪৬৪",
   "tel": "+8801841416464",
   "page": "https://mermaidecoresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%AE%E0%A7%87%E0%A6%87%E0%A6%A1%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A7%87%E0%A6%81%E0%A6%9A%E0%A6%BE%E0%A6%B0%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA%2C%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AD%2C%20%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "ইনানী বিচ রিসোর্ট অ্যান্ড স্পা (Inani Beach Resort & Spa)",
@@ -10751,15 +11383,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "ইনানী, জালিয়া পালং",
   "address": "ইনানী বিচ, জালিয়া পালং, কক্সবাজার-৪৭৫০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–৯,০০০",
+  "priceMin": 4000,
+  "priceMax": 9000,
   "phone": "০১৮৯৬-১৪৮৮৮৮",
   "tel": "+8801896148888",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%BE%20%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%BE%E0%A6%B2%E0%A6%82%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "ফ্যান্টাসি হোটেল অ্যান্ড রিসোর্ট (Fantasy Hotel & Resort)",
@@ -10768,15 +11401,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সেন্টমার্টিন, টেকনাফ",
   "address": "দেলপাড়া, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার-৪৭৬২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,০০০–১৮,০০০",
+  "priceMin": 6000,
+  "priceMax": 18000,
   "phone": "০১৮৪৪-৪৮৮০৮১",
   "tel": "+8801844488081",
   "page": "https://www.hotelfantasy.com.bd/en/contact",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AB%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B8%E0%A6%BF%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%2C%20%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%A8%E0%A6%BE%E0%A6%AB%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সান অ্যান্ড স্যান্ড টুইন বিচ রিসোর্ট (Sun & Sand Twin Beach Resort)",
@@ -10785,15 +11419,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সেন্টমার্টিন, টেকনাফ",
   "address": "মেরিন পার্কের পাশে, গোলাচিপা, সেন্টমার্টিন দ্বীপ, টেকনাফ-৪৭৬০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,০০০–১৫,০০০",
+  "priceMin": 8000,
+  "priceMax": 15000,
   "phone": "০১৮৮০-০৮৮৯০৫",
   "tel": "+8801880088905",
   "page": "https://www.snstwinbeach.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%A8%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%9F%E0%A7%81%E0%A6%87%E0%A6%A8%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%2C%20%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%A8%E0%A6%BE%E0%A6%AB%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ড্রিমার্স প্যারাডাইস বিচ রিসোর্ট (Dreamers' Paradise Beach Resort)",
@@ -10802,15 +11437,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "সেন্টমার্টিন, টেকনাফ",
   "address": "পোস্ট অফিস রোড, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার-৪৭৬২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৯,০০০–১৫,০০০",
+  "priceMin": 9000,
+  "priceMax": 15000,
   "phone": "০১৯১৭-৮৮৮৯৭৪",
   "tel": "+8801917888974",
   "page": "https://dreamersparadiseresort.com/contact",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%2C%20%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%A8%E0%A6%BE%E0%A6%AB%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "টি ভ্যালি গ্রীন রিসোর্ট (Tea Valley Green Resort)",
@@ -10827,7 +11463,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9F%E0%A6%BF%20%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%BF%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ইকো মহানন্দা কটেজ (Eco Mahananda Cottage)",
@@ -10844,7 +11481,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "দোয়েল আবাসিক হোটেল (Doyel Abasik Hotel)",
@@ -10861,7 +11499,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "আয়াত আবাসিক হোটেল (Ayat Abasik Hotel)",
@@ -10878,7 +11517,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A4%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "দতসী আবাসিক হোটেল (Dotsi Abasik Hotel)",
@@ -10895,7 +11535,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A6%A4%E0%A6%B8%E0%A7%80%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "মাসুদ হোম স্টে (Masud Home Stay)",
@@ -10912,7 +11553,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BE%E0%A6%B8%E0%A7%81%E0%A6%A6%20%E0%A6%B9%E0%A7%8B%E0%A6%AE%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "মেঘকুঞ্জ রিসোর্ট (Meghkunjo Resort)",
@@ -10929,7 +11571,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%95%E0%A7%81%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ডাকবাংলো মেঘালয় রিসোর্ট (Dakbungalow Meghaloy Resort)",
@@ -10946,7 +11589,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A6%BE%E0%A6%95%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A7%8B%20%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A4%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল অগ্রদূত প্যালেস (Hotel Ogradut Palace)",
@@ -10955,15 +11599,16 @@ const HOTELS = [
   "division": "রংপুর",
   "area": "পঞ্চগড় সদর",
   "address": "পঞ্চগড় বাজার সংলগ্ন, ঢাকা–রংপুর মহাসড়ক, পঞ্চগড়",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫০০–২,৭০০",
+  "priceMin": 500,
+  "priceMax": 2700,
   "phone": "০১৭৮০-৯১৬৩৬৪",
   "tel": "+8801780916364",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%A6%E0%A7%82%E0%A6%A4%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ইসলাম (Hotel Islam)",
@@ -10980,7 +11625,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%AA%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%97%E0%A6%A1%E0%A6%BC%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল অভি আবাসিক (Hotel Ovi Residential)",
@@ -10997,7 +11643,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A6%AD%E0%A6%BF%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%96%E0%A6%BE%E0%A6%A8%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%80%20%E0%A6%AE%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "জারীফ হোটেল (Jarif Hotel)",
@@ -11014,7 +11661,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%AB%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%96%E0%A6%BE%E0%A6%A8%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%80%20%E0%A6%AE%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মোহনা (Hotel Mohona)",
@@ -11031,7 +11679,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মমতাজ (Hotel Momotaj)",
@@ -11048,7 +11697,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%AE%E0%A6%A4%E0%A6%BE%E0%A6%9C%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "আয়েশা হোটেল অ্যান্ড রেস্টুরেন্ট (Ayesha Hotel and Restaurant)",
@@ -11065,7 +11715,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B6%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল রহমত (Hotel Rahmot)",
@@ -11082,7 +11733,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%B9%E0%A6%AE%E0%A6%A4%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শুকতারা (Hotel Shuktara)",
@@ -11099,7 +11751,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A7%81%E0%A6%95%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল হাজী শেখ আব্দুস সালাম ইন্টারন্যাশনাল আবাসিক (Hotel Haji Sheikh Abdus Salam International)",
@@ -11116,7 +11769,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%9C%E0%A7%80%20%E0%A6%B6%E0%A7%87%E0%A6%96%20%E0%A6%86%E0%A6%AC%E0%A7%8D%E0%A6%A6%E0%A7%81%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "বান্দর হোটেল আবাসিক (Bandar Hotel Residential)",
@@ -11133,7 +11787,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "শাহীন হোটেল রেসিডেন্সিয়াল (Shahin Hotel Residential)",
@@ -11150,7 +11805,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সিঙ্গাপুর আবাসিক (Hotel Singapore Residential)",
@@ -11167,7 +11823,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ব্যাংকক আবাসিক (Hotel Bangkok Residential)",
@@ -11184,7 +11841,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95%E0%A6%95%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পত্রস্নান ইকো রিসোর্ট (Patrasnan Eco Resort)",
@@ -11193,15 +11851,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "শ্রীমঙ্গল",
   "address": "বিষামণি রোড, মহাজিরাবাদ, শ্রীমঙ্গল, মৌলভীবাজার",
-  "price": "",
-  "priceMin": null,
+  "price": "৳২,০০০ থেকে",
+  "priceMin": 2000,
   "priceMax": null,
   "phone": "০১৭৮৪-৬৭৫১৬৬",
   "tel": "+8801784675166",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%B8%E0%A7%8D%E0%A6%A8%E0%A6%BE%E0%A6%A8%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "তামিম রিসোর্ট (Tamim Resort)",
@@ -11210,15 +11869,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "শ্রীমঙ্গল",
   "address": "ঢাকা-মৌলভীবাজার মহাসড়ক, শ্রীমঙ্গল, মৌলভীবাজার 3210",
-  "price": "",
-  "priceMin": null,
+  "price": "৳২,৩০৫ থেকে",
+  "priceMin": 2305,
   "priceMax": null,
   "phone": "০১৭২৮-২২৪১১১",
   "tel": "+8801728224111",
   "page": "https://www.facebook.com/tamimresortbd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "এসকেডি আমার বাড়ি রিসোর্ট (SKD Amar Bari Resort)",
@@ -11227,15 +11887,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "রাধানগর, শ্রীমঙ্গল",
   "address": "রাধানগর, শ্রীমঙ্গল, মৌলভীবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৭৫০–৭,৫০০",
+  "priceMin": 3750,
+  "priceMax": 7500,
   "phone": "০১৭১১-২৫৩৪৪৭, ০১৩১৮-৩০৩০৮০, ০১৩১৮-৩০৩০৮২",
   "tel": "+8801711253447",
   "page": "https://www.facebook.com/skdamarbariresort",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%B8%E0%A6%95%E0%A7%87%E0%A6%A1%E0%A6%BF%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "রেইনফরেস্ট রিসোর্ট (Rainforest Resort)",
@@ -11252,7 +11913,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%87%E0%A6%87%E0%A6%A8%E0%A6%AB%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "টিলাগাঁও ইকো ভিলেজ (Tilagaon Eco Village)",
@@ -11261,15 +11923,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "কমলগঞ্জ",
   "address": "টিলাগাঁও, ভানুগাছ, কমলগঞ্জ, মৌলভীবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৫,৬০০–১৪,০০০",
+  "priceMin": 5600,
+  "priceMax": 14000,
   "phone": "০১৮৯৬-১৭৮১৫১, ০১৭১৫-৬৬২২০৭",
   "tel": "+8801896178151",
   "page": "https://www.tilagaonecovillage.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9F%E0%A6%BF%E0%A6%B2%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%AD%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9C%20%E0%A6%95%E0%A6%AE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সুইস ভ্যালি রিসোর্ট (Swiss Valley Resort)",
@@ -11286,7 +11949,8 @@ const HOTELS = [
   "page": "https://www.swissvalleysn.com/contact/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%81%E0%A6%87%E0%A6%B8%20%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B6%E0%A6%AE%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%95%E0%A6%AE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ওয়াটারলিলি রিসোর্ট (Waterlily Resort)",
@@ -11295,15 +11959,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "শ্রীমঙ্গল",
   "address": "সেন্ট্রাল রোড / উত্তরসুর পাওয়ার গ্রিড রোড, শ্রীমঙ্গল, মৌলভীবাজার 3210",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৭,০০০–১৫,০০০",
+  "priceMin": 7000,
+  "priceMax": 15000,
   "phone": "০১৭১২-১৮০১৫০, ০১৬০১-৩০৩০৫৪",
   "tel": "+8801712180150",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%B2%E0%A6%BF%E0%A6%B2%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বনসাই ইকো ভিলেজ (Bonsai Eco Village)",
@@ -11312,15 +11977,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "শ্রীমঙ্গল",
   "address": "জেরিন রোড, দিলবরনগর ব্রিজ, দিলবরনগর, শ্রীমঙ্গল, মৌলভীবাজার 3210",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০৯৫–৭,০৩৫",
+  "priceMin": 4095,
+  "priceMax": 7035,
   "phone": "০১৮০৬-৯৭৩০০০",
   "tel": "+8801806973000",
   "page": "https://www.facebook.com/Bonsaiecovillage/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%E0%A6%B8%E0%A6%BE%E0%A6%87%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%AD%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "অরণ্যের দিন রাত্রি (Oronner Din Ratri)",
@@ -11337,7 +12003,8 @@ const HOTELS = [
   "page": "https://oronnerdinratri.com/pages/contact-us/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%85%E0%A6%B0%E0%A6%A3%E0%A7%8D%E0%A6%AF%E0%A7%87%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%20%E0%A6%B0%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বনবীথী ইকো রিসোর্ট (Banabithi Eco Resort)",
@@ -11346,15 +12013,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "রাধানগর, শ্রীমঙ্গল",
   "address": "বিষামণি (হাই স্কুলের পাশে), রাধানগর, শ্রীমঙ্গল, মৌলভীবাজার",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৭,০০০ থেকে",
+  "priceMin": 7000,
   "priceMax": null,
   "phone": "০১৩৪৬-৫৯২৩৮৯",
   "tel": "+8801346592389",
   "page": "https://www.facebook.com/banabithiecoresortbd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A6%A8%E0%A6%AC%E0%A7%80%E0%A6%A5%E0%A7%80%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A6%BE%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল তাজ মেট্রো (Hotel Taj Metro)",
@@ -11371,7 +12039,8 @@ const HOTELS = [
   "page": "https://hoteltajmetro.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A6%BE%E0%A6%9C%20%E0%A6%AE%E0%A7%87%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A7%8B%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "রেস্ট ইন হোটেল অ্যান্ড রেস্টুরেন্ট (Rest Inn Hotel & Restaurant)",
@@ -11380,15 +12049,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "মৌলভীবাজার শহর",
   "address": "এস.আর. প্লাজা, ১৫১/৩ এম. সাইফুর রহমান রোড, মৌলভীবাজার 3200",
-  "price": "",
-  "priceMin": null,
+  "price": "৳১,৫০০ থেকে",
+  "priceMin": 1500,
   "priceMax": null,
   "phone": "০১৭১৯-৩৩৩৫৫৫",
   "tel": "+8801719333555",
   "page": "http://www.restinnhotelbd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "অরণ্যনিবাস ইকো রিসোর্ট (Aronnonibash Eco Resort)",
@@ -11397,15 +12067,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "কমলগঞ্জ",
   "address": "বনগাঁও, কমলগঞ্জ, মৌলভীবাজার 3220",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৪৯৯–৪,৯৩৭",
+  "priceMin": 2499,
+  "priceMax": 4937,
   "phone": "০১৩২৪-৭২৫১৯৯",
   "tel": "+8801324725199",
   "page": "https://aronnonibash.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%85%E0%A6%B0%E0%A6%A3%E0%A7%8D%E0%A6%AF%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B8%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%AE%E0%A6%B2%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 2
  },
  {
   "name": "হোটেল ম্যাগপাই (Hotel Magpie)",
@@ -11422,7 +12093,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%97%E0%A6%AA%E0%A6%BE%E0%A6%87%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ইকবাল মঞ্জিল সার্ভিসড অ্যাপার্টমেন্ট (Iqbal Manzil Serviced Apartment)",
@@ -11439,7 +12111,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%87%E0%A6%95%E0%A6%AC%E0%A6%BE%E0%A6%B2%20%E0%A6%AE%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%BF%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A6%A1%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শামিম আবাসিক (Hotel Shamim Residential)",
@@ -11456,7 +12129,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "বেনাপোল ইম্পেরিয়াল স্যুট (Benapole Imperial Suite)",
@@ -11473,7 +12147,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B2%20%E0%A6%87%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%9F%20%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B2%2C%20%E0%A6%B6%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B6%E0%A6%BE%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ডিভাইন সেন্টার লিমিটেড (Divine Centre Ltd)",
@@ -11490,7 +12165,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%87%E0%A6%A8%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%9A%E0%A7%8C%E0%A6%97%E0%A6%BE%E0%A6%9B%E0%A6%BE%2C%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "উইন্ডসর হোটেল অ্যান্ড রিসোর্টস (Windsor Hotel & Resorts)",
@@ -11499,15 +12175,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "সিলেট শহর / এয়ারপোর্ট রোড",
   "address": "বড়শালা, এয়ারপোর্ট রোড, সিলেট ৩১০০",
-  "price": "",
-  "priceMin": null,
+  "price": "৳১১,০০০ থেকে",
+  "priceMin": 11000,
   "priceMax": null,
   "phone": "০১৩৩৪-৯২৪৪২২",
   "tel": "+8801334924422",
   "page": "https://windsorbd.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%89%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%B8%E0%A6%B0%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%B8%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%8F%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "এক্সেলসিয়র সিলেট হোটেল অ্যান্ড রিসোর্ট (Excelsior Sylhet Hotel & Resort)",
@@ -11524,7 +12201,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/excelsiorsylhethotelresort",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B2%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%96%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0%20/%20%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল মিরা গার্ডেন (Hotel Mira Garden)",
@@ -11533,15 +12211,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "সিলেট শহর / মিরাবাজার",
   "address": "মিরা টাওয়ার, মিরাবাজার, সিলেট ৩১০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–১১,০০০",
+  "priceMin": 3000,
+  "priceMax": 11000,
   "phone": "০১৯৩৮-১১২২৪৪",
   "tel": "+8801938112244",
   "page": "http://www.hotelmiragarden.com.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মেট্রো ইন্টারন্যাশনাল (Hotel Metro International)",
@@ -11558,7 +12237,8 @@ const HOTELS = [
   "page": "https://www.hotelmetrobd.net/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A7%87%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A7%8B%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল গার্ডেন ইন (Hotel Garden Inn)",
@@ -11575,7 +12255,8 @@ const HOTELS = [
   "page": "http://www.hotelgardeninn.net/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2%20%E0%A6%89%E0%A6%AA%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হিলটাউন হোটেল (Hiltown Hotel)",
@@ -11584,15 +12265,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "সিলেট শহর / তালতলা",
   "address": "ভিআইপি রোড, তেলিহাওর, তালতলা, সিলেট ৩১০০",
-  "price": "",
-  "priceMin": null,
+  "price": "৳২,৫৮৩ থেকে",
+  "priceMin": 2583,
   "priceMax": null,
   "phone": "০১৭৫৮-৩৬৬০৫১",
   "tel": "+8801758366051",
   "page": "https://hiltownhotel.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BF%E0%A6%B2%E0%A6%9F%E0%A6%BE%E0%A6%89%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "সিলেট রিজেন্সি লিমিটেড (Sylhet Regency Ltd)",
@@ -11609,7 +12291,8 @@ const HOTELS = [
   "page": "https://sylhetregency.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B0%E0%A6%BF%E0%A6%9C%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%86%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%96%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল কমফোর্ট ইন সিলেট (Hotel Comfort-Inn Sylhet)",
@@ -11626,7 +12309,8 @@ const HOTELS = [
   "page": "https://hotelcomfortinnsylhet.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%AE%E0%A6%AB%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%20%E0%A6%97%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "রিচমন্ড হোটেল সিলেট (Richmond Hotel Sylhet)",
@@ -11635,15 +12319,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "সিলেট শহর / জিন্দাবাজার",
   "address": "১০ম ও ১১তম তলা, আল-হামরা শপিং সিটি, হযরত শাহজালাল রোড, জিন্দাবাজার, সিলেট",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,৮০০–৪,৫০০",
+  "priceMin": 1800,
+  "priceMax": 4500,
   "phone": "০১৭২১-৫০৯৫৯৮",
   "tel": "+8801721509598",
   "page": "https://richmondhotelsylhet.com/contact",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%BF%E0%A6%9A%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%9C%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ফরচুন গার্ডেন (Hotel Fortune Garden)",
@@ -11652,15 +12337,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "সিলেট শহর / নাইওরপুল",
   "address": "২৯/এ, বঙ্গবীর রোড, নাইওরপুল, সিলেট ৩১০০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳২,৭০০–৭,৪০০",
+  "priceMin": 2700,
+  "priceMax": 7400,
   "phone": "০১৭০৫-৪৪৪১১১",
   "tel": "+8801705444111",
   "page": "https://www.facebook.com/hotelfortunegarden/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AB%E0%A6%B0%E0%A6%9A%E0%A7%81%E0%A6%A8%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%93%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 3
  },
  {
   "name": "হোটেল হলি সিটি লিমিটেড (Hotel Holy City Ltd)",
@@ -11669,15 +12355,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "সিলেট শহর / দরগা গেট",
   "address": "রশীদ এম্পোরিয়াম (২য় তলা), পূর্ব দরগা গেট, সিলেট ৩১০০",
-  "price": "",
-  "priceMin": null,
+  "price": "৳৩,০০০ থেকে",
+  "priceMin": 3000,
   "priceMax": null,
   "phone": "০১৬৪৪-১৬৭১৬৩",
   "tel": "+8801644167163",
   "page": "https://www.hotelholycitysylhet.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%20%E0%A6%97%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": 2
  },
  {
   "name": "হোটেল সাউথ সিটি (Hotel South City)",
@@ -11694,7 +12381,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%89%E0%A6%A5%20%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20/%20%E0%A6%95%E0%A6%A6%E0%A6%AE%E0%A6%A4%E0%A6%B2%E0%A7%80%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "পর্যটন মোটেল জাফলং (Parjatan Motel Jaflong)",
@@ -11703,15 +12391,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "জাফলং",
   "address": "গুচ্ছগ্রাম, জাফলং, সিলেট",
-  "price": "",
-  "priceMin": null,
+  "price": "৳১,৮০০ থেকে",
+  "priceMin": 1800,
   "priceMax": null,
   "phone": "০১৯৯১-১৩৯০২৯",
   "tel": "+8801991139029",
   "page": "https://hotels.gov.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%9F%E0%A6%A8%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল শাহ আমিন (Shah Amin Hotel)",
@@ -11728,7 +12417,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AE%E0%A6%BF%E0%A6%A8%20%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%B2%E0%A6%82%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল মিজান রেসিডেনশিয়াল (Hotel Mizan Residential)",
@@ -11745,7 +12435,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%A8%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল প্যালেস (Hotel Palace)",
@@ -11762,7 +12453,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল ওমর (Hotel Omar Residential)",
@@ -11779,7 +12471,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%93%E0%A6%AE%E0%A6%B0%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল সারপিনিয়া (Hotel Sarpinia)",
@@ -11796,7 +12489,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "হোটেল নীলাদ্রি গেস্ট হাউস (Hotel Niladri Guest House)",
@@ -11813,7 +12507,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%97%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%B2%E0%A7%87%E0%A6%95%2C%20%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A7%87%E0%A6%B0%E0%A6%98%E0%A6%BE%E0%A6%9F%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "দ্য ক্যাপ্টেন হাউসবোট (The Captain Houseboat)",
@@ -11822,15 +12517,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "টাঙ্গুয়ার হাওর",
   "address": "পশ্চিম বাজার রোড, সুনামগঞ্জ থেকে ছাড়ে",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "জনপ্রতি ৳৭,৫০০–১৪,৫০০",
+  "priceMin": 7500,
+  "priceMax": 14500,
   "phone": "০১৬০১-৩৫১১১৩",
   "tel": "+8801601351113",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AF%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%A8%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%E0%A6%AC%E0%A7%8B%E0%A6%9F%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "হাউসবোটে প্রশাসনের নিষেধাজ্ঞা থাকতে পারে — বুকিংয়ের আগে প্রশাসনের নির্দেশ যাচাই করুন",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সিন্দাবাদ তরী হাউসবোট (Sindabad Tori)",
@@ -11839,15 +12535,16 @@ const HOTELS = [
   "division": "সিলেট",
   "area": "টাঙ্গুয়ার হাওর",
   "address": "আনোয়ারপুর ঘাট/তাহিরপুর ঘাট থেকে ছাড়ে",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "জনপ্রতি ৳৮,০০০–১২,৫০০",
+  "priceMin": 8000,
+  "priceMax": 12500,
   "phone": "০১৮৯৬-১৭৮১৫০",
   "tel": "+8801896178150",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%A4%E0%A6%B0%E0%A7%80%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%E0%A6%AC%E0%A7%8B%E0%A6%9F%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "হাউসবোটে প্রশাসনের নিষেধাজ্ঞা থাকতে পারে — বুকিংয়ের আগে প্রশাসনের নির্দেশ যাচাই করুন",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হাওরযাত্রিক হাউসবোট (Haorjatrik)",
@@ -11864,7 +12561,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%E0%A6%AF%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%E0%A6%AC%E0%A7%8B%E0%A6%9F%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%2C%20%E0%A6%A4%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "বুকিং এজেন্সির নম্বর; হাউসবোটে নিষেধাজ্ঞা থাকতে পারে — আগে প্রশাসনের নির্দেশ যাচাই করুন",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নোঙর হাউসবোট (Nongor)",
@@ -11881,7 +12579,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A7%8B%E0%A6%99%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%E0%A6%AC%E0%A7%8B%E0%A6%9F%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%2C%20%E0%A6%A4%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "বুকিং এজেন্সির নম্বর; হাউসবোটে নিষেধাজ্ঞা থাকতে পারে — আগে প্রশাসনের নির্দেশ যাচাই করুন",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "রূপকথা হাউসবোট (Rupkotha)",
@@ -11898,7 +12597,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%82%E0%A6%AA%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%B8%E0%A6%AC%E0%A7%8B%E0%A6%9F%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%B0%2C%20%E0%A6%A4%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh",
   "note": "বুকিং এজেন্সির নম্বর; হাউসবোটে নিষেধাজ্ঞা থাকতে পারে — আগে প্রশাসনের নির্দেশ যাচাই করুন",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল সি কুইন (Hotel Sea Queen)",
@@ -11907,15 +12607,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "ঝাউতলা",
   "address": "মেইন রোড, ঝাউতলা, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১,০০০–৫,০০০",
+  "priceMin": 1000,
+  "priceMax": 5000,
   "phone": "০১৮১৯-৩২১৮৮৮",
   "tel": "+8801819321888",
   "page": "https://www.hotelseaqueen.net/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%20%E0%A6%95%E0%A7%81%E0%A6%87%E0%A6%A8%20%E0%A6%9D%E0%A6%BE%E0%A6%89%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ডেরা রিসোর্ট অ্যান্ড স্পা, ইনানী (DERA Resort & Spa, Inani)",
@@ -11924,15 +12625,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "ইনানী, মেরিন ড্রাইভ",
   "address": "ইনানী, মেরিন ড্রাইভ, উখিয়া, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৬,৫০০–১৫,০০০",
+  "priceMin": 6500,
+  "priceMax": 15000,
   "phone": "০১৮৯৬-০০১১১২",
   "tel": "+8801896001112",
   "page": "https://www.deraresort.com/about-us/contact-us",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A7%87%E0%A6%B0%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A7%80%2C%20%E0%A6%AE%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%A8%20%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AD%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "কোরাল হেজ বিচ রিসোর্ট (Coral Haze Beach Resort)",
@@ -11949,7 +12651,8 @@ const HOTELS = [
   "page": "https://coralhazestmartin.com/contact",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A6%BE%E0%A6%B2%20%E0%A6%B9%E0%A7%87%E0%A6%9C%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সীমানা পেরিয়ে রিসোর্ট (Shimana Periye Resort)",
@@ -11958,15 +12661,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "পশ্চিম সৈকত, সেন্টমার্টিন",
   "address": "সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার ৪৭৬২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৬০০–৮,০০০",
+  "priceMin": 3600,
+  "priceMax": 8000,
   "phone": "01911-121292",
   "tel": "+8801911121292",
   "page": "https://www.facebook.com/shemanapereyeresort",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%80%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%AA%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 2
  },
  {
   "name": "গোধূলি ইকো রিসোর্ট (Godhuli Eco Resort)",
@@ -11983,7 +12687,8 @@ const HOTELS = [
   "page": "https://www.godhuliecoresort.com/book",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8B%E0%A6%A7%E0%A7%82%E0%A6%B2%E0%A6%BF%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%9C%E0%A6%B0%E0%A7%81%E0%A6%B2%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "দ্বীপান্তর বিচ রিসোর্ট (Dwipantor Beach Resort)",
@@ -11992,15 +12697,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "গলাচিপা, পশ্চিম সৈকত, সেন্টমার্টিন",
   "address": "গলাচিপা, পশ্চিম সৈকত, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার ৪৭৬০",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,০০০–১৪,০০০",
+  "priceMin": 8000,
+  "priceMax": 14000,
   "phone": "01886-363232",
   "tel": "+8801886363232",
   "page": "https://dwipantorbeachresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "নোঙর ইকো বিচ রিসোর্ট (Nongoor Eco Beach Resort)",
@@ -12017,7 +12723,8 @@ const HOTELS = [
   "page": "https://www.nongoor.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A7%8B%E0%A6%99%E0%A6%B0%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "লুইপাজ রিসোর্ট (LuiPaz Resort)",
@@ -12034,7 +12741,8 @@ const HOTELS = [
   "page": "https://luipazresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B2%E0%A7%81%E0%A6%87%E0%A6%AA%E0%A6%BE%E0%A6%9C%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 3
  },
  {
   "name": "স্যান্ড ক্যাসল বিচ রিসোর্ট (Sand Castle Beach Resort)",
@@ -12051,7 +12759,8 @@ const HOTELS = [
   "page": "http://www.sandcastle.com.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%B2%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 2
  },
  {
   "name": "মারমেইড রিসোর্ট (Mermaid Resort)",
@@ -12060,15 +12769,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "উত্তর সৈকত, সেন্টমার্টিন",
   "address": "মারমেইড রোড, উত্তর সৈকত, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৫০০–৭,৫০০",
+  "priceMin": 3500,
+  "priceMax": 7500,
   "phone": "01819-077914",
   "tel": "+8801819077914",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%AE%E0%A7%87%E0%A6%87%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "মিউজিক ইকো রিসোর্ট (Music Eco Resort)",
@@ -12085,7 +12795,8 @@ const HOTELS = [
   "page": "https://www.musicecoresort.com.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BF%E0%A6%89%E0%A6%9C%E0%A6%BF%E0%A6%95%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3%20%E0%A6%A6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A6%BE%E0%A6%A5%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সিনবাদ এক্সপেরিয়েন্স রিসোর্ট (Sinbad Experience Resort & Beyond)",
@@ -12094,15 +12805,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "দক্ষিণ সৈকত, সেন্টমার্টিন",
   "address": "দক্ষিণ সৈকত (ছেঁড়া দ্বীপের কাছে), সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,০০০–১২,৫০০",
+  "priceMin": 4000,
+  "priceMax": 12500,
   "phone": "01713-856177",
   "tel": "+8801713856177",
   "page": "https://www.sinbadresortgroup.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%A8%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AA%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল রয়্যাল বিচ (Hotel Royal Beach & Restaurant)",
@@ -12119,7 +12831,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সানসেট সেরেনিটি রিসোর্ট (Sunset Serenity Resort)",
@@ -12136,7 +12849,8 @@ const HOTELS = [
   "page": "http://sunsetserenity.net/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%A8%E0%A6%B8%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%B8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "বেলা ভিস্তা রিসোর্ট (Bela Vista Resort)",
@@ -12145,15 +12859,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "দক্ষিণপাড়া, পশ্চিম সৈকত, সেন্টমার্টিন",
   "address": "পশ্চিম সৈকত, দক্ষিণপাড়া, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳১০,৫০০–১৫,০০০",
+  "priceMin": 10500,
+  "priceMax": 15000,
   "phone": "01715-554749",
   "tel": "+8801715554749",
   "page": "https://www.facebook.com/belavista.saintmartin",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "কোরাল ভিউ রিসোর্ট (Coral View Resort)",
@@ -12162,15 +12877,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "গলাচিপা, সেন্টমার্টিন",
   "address": "বাংলাদেশ নৌবাহিনী ফরোয়ার্ড বেস, গলাচিপা, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার ৪৭৬২",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৪,৫০০–৯,০০০",
+  "priceMin": 4500,
+  "priceMax": 9000,
   "phone": "01796-446653",
   "tel": "+8801796446653",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A6%BE%E0%A6%B2%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ব্লু লেগুন রিসোর্ট (Blue Lagoon Resort)",
@@ -12187,7 +12903,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/BlueLagoonResortBD/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%8D%E0%A6%B2%E0%A7%81%20%E0%A6%B2%E0%A7%87%E0%A6%97%E0%A7%81%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3-%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%95%E0%A7%8B%E0%A6%A3%2C%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "পান্না রিসোর্ট (Panna Resort)",
@@ -12204,7 +12921,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/pannaresortbd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সিটিবি রিসোর্ট (CTB Resort)",
@@ -12213,15 +12931,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "পশ্চিম পাড়া, সেন্টমার্টিন",
   "address": "পশ্চিম পাড়া, সিটিবি বিচ রোড, সেন্ট মার্টিন দ্বীপ, টেকনাফ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–৪,০০০",
+  "priceMin": 3000,
+  "priceMax": 4000,
   "phone": "01787-022220",
   "tel": "+8801787022220",
   "page": "https://www.facebook.com/ctb.resorts",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%E0%A6%AC%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সি ভিউ রিসোর্ট অ্যান্ড স্পোর্টস (Sea View Resort & Sports)",
@@ -12230,15 +12949,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "জালিয়াপাড়া, সেন্টমার্টিন",
   "address": "জালিয়াপাড়া, সি ভিউ রিসোর্ট রোড, সেন্ট মার্টিন দ্বীপ, টেকনাফ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,৫০০–৬,৫০০",
+  "priceMin": 3500,
+  "priceMax": 6500,
   "phone": "01840-477957",
   "tel": "+8801840477957",
   "page": "https://www.facebook.com/seaview.com.bd/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BF%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%B8%20%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল সি ইন (Hotel Sea Inn)",
@@ -12247,15 +12967,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "মাঝের পাড়া, বাজার এলাকা, সেন্টমার্টিন",
   "address": "মাঝের পাড়া, হাই স্কুলের পাশে, সেন্ট মার্টিন দ্বীপ, টেকনাফ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৩,০০০–৩,৬০০",
+  "priceMin": 3000,
+  "priceMax": 3600,
   "phone": "01764-190586",
   "tel": "+8801764190586",
   "page": "https://www.facebook.com/seainnhotel",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%20%E0%A6%87%E0%A6%A8%20%E0%A6%AE%E0%A6%BE%E0%A6%9D%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "ডায়মন্ড সি রিসোর্ট (Diamond Sea Resort)",
@@ -12272,7 +12993,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/diamondsearesorts",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%A1%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হোটেল স্যান্ড শোর (Hotel Sand Shore)",
@@ -12289,7 +13011,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/hotelsandshore44/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%8F%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%2C%20%E0%A6%9C%E0%A7%87%E0%A6%9F%E0%A6%BF%20%E0%A6%98%E0%A6%BE%E0%A6%9F%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A7%87%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  },
  {
   "name": "সমুদ্র কানন রিসোর্ট (Somudra Kanan Resort)",
@@ -12306,7 +13029,8 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%AE%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%A8%E0%A7%87%E0%A6%AD%E0%A6%BF%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "সূর্যস্নান টুইন বিচ রিসোর্ট (Shurjosnan Twin Beach Resort)",
@@ -12315,15 +13039,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "গলাচিপা, সেন্টমার্টিন",
   "address": "গলাচিপা, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৭,৬০০–১২,৫০০",
+  "priceMin": 7600,
+  "priceMax": 12500,
   "phone": "01896-178155",
   "tel": "+8801896178155",
   "page": "https://www.facebook.com/profile.php?id=100086736371966",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%B8%E0%A7%8D%E0%A6%A8%E0%A6%BE%E0%A6%A8%20%E0%A6%9F%E0%A7%81%E0%A6%87%E0%A6%A8%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "ফ্যামিলি টাইম বিচ রিসোর্ট (Family Time Beach Resort)",
@@ -12340,7 +13065,8 @@ const HOTELS = [
   "page": "http://www.familytimeresort.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AB%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A6%BF%20%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "এল মারেনা ইকো রিসোর্ট (El Marena Eco Resort)",
@@ -12357,7 +13083,8 @@ const HOTELS = [
   "page": "https://elmarena.com/",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A6%BE%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%9B%E0%A7%87%E0%A6%81%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A7%87%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "পৌষী বাংলো ইকো রিসোর্ট (Powshe Banglo Eco Resort)",
@@ -12374,7 +13101,8 @@ const HOTELS = [
   "page": "https://powshebangloecoresort.com/index.html?pkg=niketon",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%AA%E0%A7%8C%E0%A6%B7%E0%A7%80%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A7%8B%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%20%E0%A6%9F%E0%A7%81%E0%A6%87%E0%A6%A8%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "কিংশুক ইকো রিসোর্ট (Kingshuk Eco Resort)",
@@ -12391,7 +13119,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/Kingshukecoresot",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A6%BF%E0%A6%82%E0%A6%B6%E0%A7%81%E0%A6%95%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%2C%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": 2
  },
  {
   "name": "চন্দ্রালয় বিচ রিসোর্ট (Chondraloy Beach Resort)",
@@ -12400,15 +13129,16 @@ const HOTELS = [
   "division": "চট্টগ্রাম",
   "area": "পশ্চিম বিচ, গলাচিপা, সেন্টমার্টিন",
   "address": "পশ্চিম বিচ, গলাচিপা, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার",
-  "price": "",
-  "priceMin": null,
-  "priceMax": null,
+  "price": "৳৮,০০০–১২,০০০",
+  "priceMin": 8000,
+  "priceMax": 12000,
   "phone": "01777-500506",
   "tel": "+8801777500506",
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%2C%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হেভেন বিচ রিসোর্ট (Heaven Beach Resort)",
@@ -12425,7 +13155,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/heavenbeachresort",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%87%E0%A6%AD%E0%A7%87%E0%A6%A8%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%9C%E0%A7%87%E0%A6%9F%E0%A6%BF%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A6%BF%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "রিসোর্ট"
+  "type": "রিসোর্ট",
+  "star": null
  },
  {
   "name": "হানিমুন ইকো কটেজ (Honeymoon Eco Cottage)",
@@ -12442,7 +13173,8 @@ const HOTELS = [
   "page": "https://www.facebook.com/Honeymoonecocottage",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AE%E0%A7%81%E0%A6%A8%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "কটেজ"
+  "type": "কটেজ",
+  "star": null
  },
  {
   "name": "হোটেল সোনালী (Hotel Sonali)",
@@ -12459,6 +13191,7 @@ const HOTELS = [
   "page": "",
   "maps": "https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0%20Bangladesh",
   "note": "",
-  "type": "হোটেল"
+  "type": "হোটেল",
+  "star": null
  }
 ];

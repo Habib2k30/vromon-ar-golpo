@@ -26,6 +26,7 @@ draft: false
 - **ধরন:** রিসোর্ট
 - **এলাকা:** বুড়িগোয়ালিনী, শ্যামনগর (সুন্দরবন)
 - **ঠিকানা:** বুড়িগোয়ালিনী, শ্যামনগর (সুন্দরবন)
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801301106527">01301-106527</a> (+8801301106527)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A6%B2%E0%A7%80%E0%A6%A8%E0%A6%BE%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%97%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%A8%E0%A7%80%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0%20%28%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8%29%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh)
 
@@ -33,6 +34,7 @@ draft: false
 
 - **ধরন:** রিসোর্ট
 - **এলাকা:** সাতক্ষীরা সদর
+- **আনুমানিক ভাড়া:** ৳৫০০–১০,০০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801719769009">01719-769009</a> (+8801719769009)
 - **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/mozaffargardenresort/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%8B%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh)
 
@@ -41,6 +43,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** তুফান কোম্পানি মোড়, সাতক্ষীরা শহর
 - **ঠিকানা:** তুফান কোম্পানি মোড়, সাতক্ষীরা শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801799184844">01799-184844</a> (+8801799184844)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%97%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B8%20%E0%A6%A4%E0%A7%81%E0%A6%AB%E0%A6%BE%E0%A6%A8%20%E0%A6%95%E0%A7%8B%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A6%BF%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh)
 
@@ -48,6 +51,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** সাতক্ষীরা–কালীগঞ্জ সড়ক
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801758179899">+8801758179899</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%A1%E0%A6%BE%E0%A6%87%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%E2%80%93%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh)
 
@@ -55,6 +59,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** বড় বাজার রোড, অগ্রণী ব্যাংক লেনের কাছে, সাতক্ষীরা
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801308990088">+8801308990088</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%AC%E0%A6%A1%E0%A6%BC%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%85%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%A3%E0%A7%80%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95%20%E0%A6%B2%E0%A7%87%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A7%87%2C%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh)
 
@@ -62,6 +67,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** এসএস প্লাজা, শহীদ কাজল সরণি, পলাশপোল, জজ কোর্টের বিপরীতে
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801713840036">+8801713840036</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%8F%E0%A6%B8%E0%A6%8F%E0%A6%B8%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A6%BE%2C%20%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%20%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A6%B2%20%E0%A6%B8%E0%A6%B0%E0%A6%A3%E0%A6%BF%2C%20%E0%A6%AA%E0%A6%B2%E0%A6%BE%E0%A6%B6%E0%A6%AA%E0%A7%8B%E0%A6%B2%2C%20%E0%A6%9C%E0%A6%9C%20%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%AA%E0%A6%B0%E0%A7%80%E0%A6%A4%E0%A7%87%20%E0%A6%B8%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80%E0%A6%B0%E0%A6%BE%20Bangladesh)
 

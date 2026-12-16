@@ -24,6 +24,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** দেশা টাওয়ার, উপজেলা মোড়, কুষ্টিয়া সদর
 - **ঠিকানা:** উপজেলা মোড়, কুষ্টিয়া শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801720510330">+8801720510330</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A6%BE%20%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%20%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A6%BE%20%E0%A6%9F%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%89%E0%A6%AA%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh)
 
@@ -32,6 +33,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** রাজধানী কমপ্লেক্স, উপজেলা মোড়, কুষ্টিয়া–ঝিনাইদহ মহাসড়ক (রাইফেলস ক্লাবের পাশে)
 - **ঠিকানা:** উপজেলা মোড়, কুষ্টিয়া শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801778897792">+8801778897792</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A7%82%E0%A6%B0%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A7%80%20%E0%A6%95%E0%A6%AE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A7%8D%E0%A6%B8%2C%20%E0%A6%89%E0%A6%AA%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E2%80%93%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%20%28%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AB%E0%A7%87%E0%A6%B2%E0%A6%B8%20%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%B6%E0%A7%87%29%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh)
 
@@ -40,6 +42,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** মজমপুর, কুষ্টিয়া শহর
 - **ঠিকানা:** মজমপুর, কুষ্টিয়া শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801915457143">01915-457143</a> (+8801915457143)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%A4%E0%A7%81%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AE%E0%A6%9C%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh)
 
@@ -47,6 +50,7 @@ draft: false
 
 - **ধরন:** হোটেল
 - **এলাকা:** ১৪ আর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801764300076">+8801764300076</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%20%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A7%A7%E0%A7%AA%20%E0%A6%86%E0%A6%B0%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh)
 
@@ -55,6 +59,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** পাঁচ রাস্তার মোড়, কুষ্টিয়া
 - **ঠিকানা:** পাঁচ রাস্তার মোড়, কুষ্টিয়া
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801711693990">01711-693990</a> (+8801711693990)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A6%AD%E0%A6%BF%E0%A6%89%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AA%E0%A6%BE%E0%A6%81%E0%A6%9A%20%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh)
 
@@ -63,6 +68,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** পাঁচ রাস্তার মোড়, কুষ্টিয়া
 - **ঠিকানা:** পাঁচ রাস্তার মোড়, কুষ্টিয়া
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801711982412">01711-982412</a> (+8801711982412)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B6%E0%A6%BE%E0%A6%AA%E0%A6%B2%E0%A6%BE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%AA%E0%A6%BE%E0%A6%81%E0%A6%9A%20%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%A1%E0%A6%BC%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh)
 
@@ -71,6 +77,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** খান বাহাদুর সামসুজ্জোহা সড়ক, কুষ্টিয়া
 - **ঠিকানা:** খান বাহাদুর সামসুজ্জোহা সড়ক, কুষ্টিয়া
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801784310320">01784-310320</a> (+8801784310320)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B9%E0%A6%B2%E0%A6%BF%E0%A6%A1%E0%A7%87%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%96%E0%A6%BE%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A6%B8%E0%A7%81%E0%A6%9C%E0%A7%8D%E0%A6%9C%E0%A7%8B%E0%A6%B9%E0%A6%BE%20%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95%2C%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%95%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20Bangladesh)
 

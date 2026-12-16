@@ -24,6 +24,7 @@ draft: false
 - **ধরন:** রিসোর্ট
 - **এলাকা:** পানিপাড়া, নারাগাতি, কালিয়া
 - **ঠিকানা:** পানিপাড়া, নড়াগাতি, কালিয়া
+- **আনুমানিক ভাড়া:** ৳১,৫০০–৬,০০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801958339133">01958-339133</a> (+8801958339133)
 - **লিংক:** [ওয়েবসাইট](https://arunimaresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%85%E0%A6%B0%E0%A7%81%E0%A6%A3%E0%A6%BF%E0%A6%AE%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%AB%20%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AC%20%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%A4%E0%A6%BF%2C%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh)
 
@@ -32,7 +33,7 @@ draft: false
 - **ধরন:** রিসোর্ট
 - **এলাকা:** চিত্রা নদীর পাড়ে, নড়াইল সদর
 - **ঠিকানা:** চিত্রা নদীর পাড়, নড়াইল সদর
-- **আনুমানিক ভাড়া:** ৳৫০০–১,৮০০ (প্রতি রাত)
+- **আনুমানিক ভাড়া:** ৳৫০০–১,৮০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801978573573">01978-573573</a> (+8801978573573)
 - **লিংক:** [ওয়েবসাইট](https://chitraresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%87%2C%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh)
 
@@ -41,19 +42,21 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** রামপুর, লোহাগড়া
 - **ঠিকানা:** রামপুর, লোহাগড়া
-- **আনুমানিক ভাড়া:** ৳১,০০০–৫,০০০ (প্রতি রাত)
+- **আনুমানিক ভাড়া:** ৳১,০০০–৫,০০০ (প্রতি রাত) — যাচাই করে নিন
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A6%BF%20%E0%A6%AA%E0%A6%BF%E0%A6%95%E0%A6%A8%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%9F%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%B2%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh)
 
 ### ৪. মডার্ন আবাসিক হোটেল {#hotel-4}
 
 - **ধরন:** হোটেল
 - **এলাকা:** নড়াইল শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%A1%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh)
 
 ### ৫. হোটেল চিত্রা রেসিডেনশিয়াল {#hotel-5}
 
 - **ধরন:** হোটেল
 - **এলাকা:** ১১৮, ভুঁইয়া মঞ্জিল, আলাদতপুর মসজিদের পাশে, নড়াইল শহর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801787187070">+8801787187070</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A6%BF%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A7%A7%E0%A7%A7%E0%A7%AE%2C%20%E0%A6%AD%E0%A7%81%E0%A6%81%E0%A6%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AE%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%BF%E0%A6%B2%2C%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%B6%E0%A7%87%2C%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh)
 

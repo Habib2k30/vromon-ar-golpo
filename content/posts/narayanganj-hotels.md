@@ -24,6 +24,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** নতুন চাষাঢ়া, জামতলা
 - **ঠিকানা:** নতুন চাষাঢ়া, জামতলা, নারায়ণগঞ্জ
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%9F%E0%A6%BF%E0%A6%AD%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B8%20%E0%A6%A8%E0%A6%A4%E0%A7%81%E0%A6%A8%20%E0%A6%9A%E0%A6%BE%E0%A6%B7%E0%A6%BE%E0%A6%A2%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%A4%E0%A6%B2%E0%A6%BE%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
 ### ২. নারায়ণগঞ্জ ক্লাব লিমিটেড (Narayanganj Club Ltd) {#narayanganj-club-ltd}
@@ -31,6 +32,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** মিশন পাড়া
 - **ঠিকানা:** ৯৫, বঙ্গবন্ধু রোড, নারায়ণগঞ্জ ১৪০০
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801730578073">০১৭৩০-৫৭৮০৭৩</a> (+8801730578073)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AC%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%AE%E0%A6%BF%E0%A6%B6%E0%A6%A8%20%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
@@ -39,6 +41,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** ২ নং গেট, নারায়ণগঞ্জ সদর
 - **ঠিকানা:** ২ নং গেট, নারায়ণগঞ্জ
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801916712938">০১৯১৬-৭১২৯৩৮</a> (+8801916712938)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A7%A8%20%E0%A6%A8%E0%A6%82%20%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
@@ -47,15 +50,17 @@ draft: false
 - **ধরন:** রিসোর্ট
 - **এলাকা:** মদনপুর, বন্দর
 - **ঠিকানা:** মদনপুর, আন্ধিরপাড়, বন্দর, নারায়ণগঞ্জ ১৪১২
+- **আনুমানিক ভাড়া:** ৳৫,০০০–৭,০০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801908809889">০১৯০৮-৮০৯৮৮৯</a> (+8801908809889)
 - **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/ShairaGardenResorts) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%B0%E0%A6%BE%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%B8%20%E0%A6%AE%E0%A6%A6%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
-### ৫. সোনারগাঁও রয়েল রিসোর্ট (Sonargaon Royal Resort) {#sonargaon-royal-resort}
+### ৫. সোনারগাঁও রয়েল রিসোর্ট (Sonargaon Royal Resort) ★★★ {#sonargaon-royal-resort}
 
 - **ধরন:** রিসোর্ট
+- **তারকা মান:** ★★★ (৩ তারকা)
 - **এলাকা:** সোনারগাঁও
 - **ঠিকানা:** খাসনগর, দীঘিরপাড়, সোনারগাঁও, নারায়ণগঞ্জ ১৪১০
-- **আনুমানিক ভাড়া:** ৳৫,৫০০ (প্রতি রাত)
+- **আনুমানিক ভাড়া:** ৳৫,৫০০ (প্রতি রাত) — যাচাই করে নিন
 - **ফোন নম্বর:** <a href="tel:+8801709371680">০১৭০৯-৩৭১৬৮০</a> (+8801709371680)
 - **লিংক:** [ওয়েবসাইট](http://sonargaonroyalresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%81%E0%A6%93%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
@@ -64,6 +69,7 @@ draft: false
 - **ধরন:** হোটেল
 - **এলাকা:** নারায়ণগঞ্জ সদর
 - **ঠিকানা:** নারায়ণগঞ্জ সদর
+- **আনুমানিক ভাড়া:** ভাড়া জানতে কল করুন
 - **ফোন নম্বর:** <a href="tel:+8801819279041">০১৮১৯-২৭৯০৪১</a> (+8801819279041)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%BF%E0%A6%89%20%E0%A6%85%E0%A6%A4%E0%A6%BF%E0%A6%A5%E0%A6%BF%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%B8%E0%A6%A6%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
