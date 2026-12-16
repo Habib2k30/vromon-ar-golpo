@@ -141,13 +141,31 @@ def inline(text):
     text = html.escape(text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'(?<!\*)\*([^*\n]+)\*(?!\*)', r'<em>\1</em>', text)
-    # মার্কডাউন লিংক — URL-এ #anchor ও বন্ধনী থাকলেও চলবে
+    # মার্কডাউন লিংক/ছবি — relative, trailing slash, #anchor, বন্ধনী,
+    # স্পেসওয়ালা URL, <angle> URL ও ঐচ্ছিক "title" সবই চলবে
+    def parse_dest(raw):
+        raw = raw.strip()
+        title = ""
+        m = re.match(r'^(?:<|&lt;)([^>]+?)(?:>|&gt;)(?:\s+&quot;(.*?)&quot;)?$', raw)
+        if m:
+            return m.group(1).strip().replace(" ", "%20"), (m.group(2) or "")
+        m = re.match(r'^(\S+)\s+&quot;(.*?)&quot;$', raw)
+        if m:
+            return m.group(1), m.group(2)
+        # স্পেসওয়ালা URL (যেমন Commons ফাইলের নাম) — %20 করে দিই
+        return raw.replace(" ", "%20"), title
+    def md_img(m):
+        alt, url = m.group(1), parse_dest(m.group(2))[0]
+        return f'<img src="{url}" alt="{alt}" loading="lazy">'
+    text = re.sub(r'!\[([^\]]*)\]\(((?:[^()]|\([^()]*\))+)\)', md_img, text)
     def md_link(m):
-        label, url = m.group(1), m.group(2)
+        label = m.group(1)
+        url, title = parse_dest(m.group(2))
+        t = f' title="{title}"' if title else ""
         if url.startswith(("http://", "https://")):
-            return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
-        return f'<a href="{url}">{label}</a>'
-    text = re.sub(r'\[([^\]]+)\]\(((?:[^()\s]|\([^()]*\))+)\)', md_link, text)
+            return f'<a href="{url}"{t} target="_blank" rel="noopener">{label}</a>'
+        return f'<a href="{url}"{t}>{label}</a>'
+    text = re.sub(r'\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)', md_link, text)
     text = text.replace("<strong>বাংলাদেশের সেরা ১০টি ভ্রমণ স্থান</strong>",
                         f'<a href="{TOP10}"><strong>বাংলাদেশের সেরা ১০টি ভ্রমণ স্থান</strong></a>')
     for i, a in enumerate(anchors):
