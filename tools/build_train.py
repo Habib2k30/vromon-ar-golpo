@@ -200,6 +200,86 @@ def stop_chips_html(route, name):
             f'<p class="stop-chips">{"".join(chips)}</p>{note_html}'
             '<p class="tc-stops-note">স্টপেজ ট্রেনভেদে বদলাতে পারে — টিকিট কাটার আগে অফিসিয়াল ই-টিকিটে যাচাই করে নিন।</p></div>')
 
+def label_minutes(label):
+    t = parse_times(label.replace("প্রায় ", ""))
+    return t[0] if t else None
+
+def known_times(text):
+    """যাওয়া/ফেরা লেখা থেকে যেসব স্টেশনের সময় আমাদের যাচাই করা ডেটায় আছে।
+    মাঝের স্টেশনের সময় বানানো হয় না — না থাকলে কার্ডে 'সময় যাচাই করুন'।"""
+    out = {}
+    for seg in text.split("→"):
+        seg = seg.strip()
+        m = re.search(r"(ভোর|সকাল|দুপুর|বিকেল|সন্ধ্যা|রাত)\s*(প্রায়\s*)?([০-৯]+:[০-৯]+)", seg)
+        if not m:
+            continue
+        station = seg[:m.start()].strip(" ,")
+        station = re.sub(r"\(.*\)", "", station).strip()
+        if station:
+            out[station] = (m.group(1) + " " + (m.group(2) or "") + m.group(3)).strip()
+    return out
+
+def route_line_html(route, name, go):
+    """ক্লিকে খোলা রুট লাইন: স্টেশনের পর স্টেশন, জানা সময়, বিরতি ও পথের সময়।
+    বিরতির মিনিট ও মাঝের স্টেশনের সময় যাচাই করা সূত্রে না পেলে বানানো হয় না।"""
+    stops = STOP_OVERRIDES.get(name) or STOP_LIST.get(route["slug"], [route["frm"], route["to"]])
+    known = known_times(go)
+    # নামের ভিন্ন রূপ মেলানো (ঢাকা কমলাপুর/সিরাজগঞ্জ বাজার ইত্যাদি)
+    alias = {"ঢাকা": ["ঢাকা", "ঢাকা কমলাপুর"], "সিরাজগঞ্জ বাজার": ["সিরাজগঞ্জ বাজার", "সিরাজগঞ্জ"]}
+    rows = []
+    for i, s in enumerate(stops):
+        label = ""
+        for key in alias.get(s, [s]):
+            if key in known:
+                label = known[key]
+                break
+        if i == 0:
+            when = f"ছাড়ে {label}" if label else "ছাড়ার সময় যাচাই করুন"
+            halt = "শুরুর স্টেশন"
+        elif i == len(stops) - 1:
+            when = f"পৌঁছায় {label}" if label else "পৌঁছানোর সময় যাচাই করুন"
+            halt = "শেষ স্টেশন"
+        else:
+            when = label if label else "সময় যাচাই করুন"
+            halt = "বিরতি কত মিনিট — যাচাই করুন"
+        cls = "rl-stop start" if i == 0 else ("rl-stop end" if i == len(stops) - 1 else "rl-stop")
+        rows.append(
+            f'<li class="{cls}"><span class="rl-dot" aria-hidden="true"></span>'
+            f'<span class="rl-name">{esc(s)}</span>'
+            f'<span class="rl-when">{esc(when)}</span>'
+            f'<span class="rl-halt">{esc(halt)}</span></li>')
+        if i < len(stops) - 1:
+            nxt = stops[i + 1]
+            nxt_label = ""
+            for key in alias.get(nxt, [nxt]):
+                if key in known:
+                    nxt_label = known[key]
+                    break
+            seg = ""
+            if label and nxt_label:
+                a, b = label_minutes(label), label_minutes(nxt_label)
+                if a is not None and b is not None:
+                    d = b - a
+                    if d <= 0:
+                        d += 24 * 60
+                    h, mnt = divmod(d, 60)
+                    seg = f"⏱️ {esc(s)} → {esc(nxt)}: প্রায় {to_bn(h)} ঘণ্টা" + (f" {to_bn(mnt)} মিনিট" if mnt else "")
+            if not seg:
+                seg = f"⏱️ {esc(s)} → {esc(nxt)}: কতক্ষণ লাগে — সময় যাচাই করুন"
+            rows.append(f'<li class="rl-seg" aria-hidden="false"><span>{seg}</span></li>')
+    return ('<details class="tc-route"><summary>🚉 রুট লাইন দেখুন — কোন স্টেশনের পর কোন স্টেশন, '
+            'কতক্ষণ থামে, এক স্টেশন থেকে আরেক স্টেশনে কতক্ষণ</summary>'
+            '<div class="tc-route-body">'
+            '<p class="rl-dir">যাওয়া পথে (প্রধান স্টপেজ অনুযায়ী)</p>'
+            f'<ol class="route-line">{"".join(rows)}</ol>'
+            '<p class="tc-stops-note">মাঝের স্টেশনে পৌঁছানো/ছাড়ার সময় ও বিরতির মিনিট '
+            'অফিসিয়াল টাইম টেবিল-৫৪-এর পূর্ণ কপি হাতে না পাওয়ায় বানিয়ে দেওয়া হয়নি — '
+            'যেখানে আমাদের যাচাই করা তথ্যে সময় আছে শুধু সেখানেই সময় দেওয়া হয়েছে। '
+            'বাকিগুলো টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" '
+            'target="_blank" rel="noopener">eticket.railway.gov.bd</a> বা Rail Sheba অ্যাপে '
+            'আপনার স্টেশন দিয়ে যাচাই করে নিন।</p>'
+            '</div></details>')
+
 ROUTE_ICON = {"dhaka-chattogram":"🏙️","dhaka-coxs-bazar":"🏖️","dhaka-sylhet":"🍃",
  "chattogram-sylhet":"⛰️","dhaka-rajshahi":"🥭","dhaka-khulna-benapole":"🌉",
  "dhaka-rangpur-panchagarh":"🌾","dhaka-lalmonirhat-kurigram":"🚜",
@@ -314,6 +394,7 @@ def train_cards(route):
 </div>
 <p class="tc-badges">{off_badge}{cls_chips}</p>
 {stop_chips_html(route, name)}
+{route_line_html(route, name, go)}
 <details class="tc-detail"><summary>বিস্তারিত — শ্রেণি ও ভাড়া</summary>
 <div class="tc-detail-body">
 <p><strong>কোন স্টেশন থেকে ছাড়ে:</strong> {esc('ঢাকা কমলাপুর' if route['frm']=='ঢাকা' else route['frm'])} <small>(বিমানবন্দর স্টেশন থেকেও ওঠা যায় এমন ট্রেনে টিকিটে শুরুর স্টেশন মিলিয়ে নিন)</small></p>
@@ -400,14 +481,14 @@ def main():
 <div class="train-filter-row">
 <label>কোথা থেকে
 <select id="trainFrom"><option value="">সব স্টেশন</option>{opts}</select></label>
+<button type="button" id="trainSwap" class="train-swap" aria-label="শুরুর ও গন্তব্য স্টেশন অদলবদল করুন" title="অদলবদল">⇄</button>
 <label>কোথায় যাবেন
 <select id="trainTo"><option value="">সব স্টেশন</option>{opts}</select></label>
-<button type="button" id="trainSwap" class="train-swap" aria-label="শুরুর ও গন্তব্য স্টেশন অদলবদল করুন" title="অদলবদল">⇄</button>
 <button type="button" id="trainReset" class="train-reset">সব দেখুন</button>
 </div>
 <div class="train-route-chips" aria-label="রুট অনুযায়ী দেখুন">{chips}</div>
 <p class="train-count" id="trainCount" aria-live="polite"></p>
-<p class="train-filter-hint">💡 স্টেশন বাছলেই নিচে শুধু ওই পথের ট্রেন দেখাবে। মাঝের স্টেশন (কুমিল্লা, শ্রীমঙ্গল, যশোর, বগুড়া…) দিয়েও খোঁজা যায়।</p>
+<p class="train-filter-hint">💡 স্টেশন বাছলেই নিচে শুধু ওই পথের ট্রেন দেখাবে। মাঝের স্টেশন (কুমিল্লা, শ্রীমঙ্গল, যশোর, বগুড়া…) দিয়েও খোঁজা যায়। প্রথমে ট্রেনের নামের তালিকা আসবে — ট্রেনের নামে ক্লিক করলেই রুট লাইনে কোন স্টেশনের পর কোন স্টেশন, বিরতি ও পথের সময় দেখাবে।</p>
 </div>
 <p class="note">⚠️ নিচের সময় ও ভাড়া বাংলাদেশ রেলওয়ের টাইম টেবিল-৫৪ (১০ মার্চ ২০২৫ থেকে কার্যকর) ও পরবর্তী অফিসিয়াল পরিবর্তন অনুযায়ী সাজানো, তবে <strong>সবই আনুমানিক</strong> — রেলওয়ে যেকোনো সময় সময়সূচী ও ভাড়া বদলাতে পারে। টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><strong>eticket.railway.gov.bd</strong></a> ওয়েবসাইট বা Rail Sheba অ্যাপে আপনার যাত্রার তারিখ দিয়ে সর্বশেষ সময়, বন্ধের দিন ও ভাড়া যাচাই করে নিন।</p>
 {chr(10).join(sections)}
@@ -485,12 +566,12 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bh"><link rel="stylesheet" href="css/district.min.css?v=20261216bh"><link rel="stylesheet" href="css/train.min.css?v=20261216aq">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bh"><link rel="stylesheet" href="css/district.min.css?v=20261216bh"><link rel="stylesheet" href="css/train.min.css?v=20261216bk">
 </head><body>
 {header("", "train")}
 <main>{main_html}</main>
 {footer("")}
-<script src="js/train.js?v=20261216aq" defer></script>
+<script src="js/train.js?v=20261216bk" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")

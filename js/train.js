@@ -199,3 +199,17 @@
     });
   }
 })();
+
+// ট্রেনের নামে ক্লিক করলেই রুট লাইন খুলবে/বন্ধ হবে
+(function () {
+  document.querySelectorAll(".train-card").forEach(function (card) {
+    var head = card.querySelector(".tc-head h3");
+    var route = card.querySelector(".tc-route");
+    if (!head || !route) return;
+    head.setAttribute("title", "ক্লিক করলে রুট লাইন দেখাবে");
+    head.addEventListener("click", function () {
+      route.open = !route.open;
+      if (route.open) route.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+})();
