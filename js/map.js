@@ -3,6 +3,7 @@
 (function () {
   var svg = document.getElementById("bdMap");
   var panel = document.getElementById("mapPanel");
+  var sidePanel = document.getElementById("mapSidePanel");
   if (!svg || !panel) return;
 
   // জেলা সদরের আনুমানিক স্থানাঙ্ক (lat/lng)
@@ -172,96 +173,41 @@
   svg.appendChild(pinsLayer);
   var shapeBySlug = {}, pinBySlug = {}, pinParts = {};
 
-  // ===== জুম পপআপ: জেলায় ক্লিক করলে পপআপে সেই জেলা জুম হয়ে খোলে =====
-  // পেছনের ব্যাকড্রপ মাত্র ৩০% কালো (rgba(0,0,0,.30)), তাই পুরো মানচিত্র পেছনে দেখা যায়।
-  var HOME_VB = [0, 0, 460, 652];
-  var ASPECT = HOME_VB[2] / HOME_VB[3];
-  var popup = document.getElementById("mapPopup");
-  var popupMap = document.getElementById("mapPopupMap");
-  var popupBody = document.getElementById("mapPopupBody");
-  var popupClose = document.getElementById("mapPopupClose");
-  var popupOpen = false;
-  var lastTrigger = null;
-
-  // জেলার চারপাশে প্যাডিংসহ জুম viewBox (মানচিত্রের aspect ratio ঠিক রেখে)
-  function districtVB(dist) {
-    var bb = shapeBySlug[dist.slug].getBBox();
-    var w = Math.max(bb.width, bb.height * ASPECT) * 1.45;
-    w = Math.max(115, Math.min(w, 240)); // খুব ছোট জেলায় অতিরিক্ত জুম নয়
-    var h = w / ASPECT;
-    var x = bb.x + bb.width / 2 - w / 2;
-    var y = bb.y + bb.height / 2 - h / 2;
-    x = Math.max(0, Math.min(x, HOME_VB[2] - w));
-    y = Math.max(0, Math.min(y, HOME_VB[3] - h));
-    return [x, y, w, h];
+  // ===== সাইড প্যানেল: জেলায় ক্লিক করলে ছবিসহ তথ্য ম্যাপের পাশে খোলে =====
+  var zoomCtl = window.attachMapZoom ? window.attachMapZoom(svg) : null;
+  window.__bdMapZoom = zoomCtl;
+  function escHtml(t){return String(t||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function districtPhoto(dist){
+    var pins = window.PLACE_PINS || [];
+    var mine = pins.filter(function(q){return q.district===dist.name && q.img;});
+    mine.sort(function(a,b){return (b.pop?1:0)-(a.pop?1:0);});
+    return mine.length ? mine[0] : null;
   }
-
-  function openPopup(dist, html) {
-    if (!popup || !popupMap || !popupBody) return;
-    // মূল মানচিত্রের ক্লোন পপআপে জুম করে বসানো হয় — মূল মানচিত্র আগের মতোই থাকে
-    var clone = svg.cloneNode(true);
-    clone.removeAttribute("id");
-    clone.removeAttribute("tabindex");
-    clone.setAttribute("class", "bd-map map-popup-svg zoomed");
-    clone.setAttribute("role", "img");
-    clone.setAttribute("aria-label", dist.name + " জেলা জুম করা মানচিত্র");
-    var vb = districtVB(dist);
-    var zoom = HOME_VB[2] / vb[2];
-    clone.setAttribute("viewBox", vb.map(function (n) { return n.toFixed(2); }).join(" "));
-    clone.style.setProperty("--map-zoom", zoom.toFixed(3));
-    // পিন/লেবেল যাতে জুমেও একই মাপে পড়া যায় (counter-scale); আশেপাশের জেলা হালকা থাকে
-    var pins = clone.querySelectorAll(".map-pin");
-    for (var i = 0; i < pins.length; i++) {
-      var pin = pins[i];
-      pin.removeAttribute("tabindex");
-      pin.removeAttribute("role");
-      pin.removeAttribute("aria-label");
-      pin.setAttribute("aria-hidden", "true");
-      pin.classList.remove("hover");
-      var dot = pin.querySelector(".pin-dot");
-      var hit = pin.querySelector(".pin-hit");
-      var label = pin.querySelector(".pin-label");
-      if (dot) dot.setAttribute("r", (4.6 / zoom).toFixed(2));
-      if (hit) hit.setAttribute("r", (11 / zoom).toFixed(2));
-      if (dot && label) label.setAttribute("y", (Number(dot.getAttribute("cy")) - 7 / zoom).toFixed(2));
-    }
-    var hoverShapes = clone.querySelectorAll(".district-shape.hover");
-    for (var j = 0; j < hoverShapes.length; j++) hoverShapes[j].classList.remove("hover");
-    popupMap.innerHTML = "";
-    popupMap.appendChild(clone);
-    popupBody.innerHTML = html.replace("<h3>", '<h3 id="mapPopupTitle">');
-    lastTrigger = pinBySlug[dist.slug] || document.activeElement;
-    popup.hidden = false;
-    popupOpen = true;
-    document.body.classList.add("map-popup-open");
-    if (popupClose) popupClose.focus({ preventScroll: true });
-  }
-
-  function closePopup() {
-    if (!popup || !popupOpen) return;
-    popup.hidden = true;
-    popupOpen = false;
-    document.body.classList.remove("map-popup-open");
-    if (lastTrigger && lastTrigger.focus) lastTrigger.focus({ preventScroll: true });
-    lastTrigger = null;
-  }
-
-  if (popup) {
-    if (popupClose) popupClose.addEventListener("click", closePopup);
-    // ব্যাকড্রপে (কার্ডের বাইরে) ক্লিক করলে বন্ধ
-    popup.addEventListener("click", function (e) { if (e.target === popup) closePopup(); });
-    document.addEventListener("keydown", function (e) {
-      if (!popupOpen) return;
-      if (e.key === "Escape") { closePopup(); return; }
-      if (e.key !== "Tab") return;
-      // ফোকাস পপআপের ভেতরেই ঘোরে (focus trap)
-      var focusables = popup.querySelectorAll("button, a[href]");
-      if (!focusables.length) return;
-      var first = focusables[0], last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  function openSidePanel(html){
+    if(!sidePanel) return;
+    sidePanel.innerHTML = html;
+    sidePanel.hidden = false;
+    sidePanel.scrollTop = 0;
+    var close = sidePanel.querySelector(".map-side-close");
+    if(close) close.addEventListener("click", closeSidePanel);
+    var share = sidePanel.querySelector("[data-share]");
+    if(share) share.addEventListener("click", function(){
+      var url = share.getAttribute("data-share");
+      var title = share.getAttribute("data-share-title") || document.title;
+      if(navigator.share){ navigator.share({title:title, url:url}).catch(function(){}); }
+      else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ share.textContent="✓ লিংক কপি হয়েছে"; }); }
     });
   }
+  function closeSidePanel(){
+    if(sidePanel) sidePanel.hidden = true;
+    if(selected && shapeBySlug[selected]) shapeBySlug[selected].classList.remove("active");
+    if(selected && pinBySlug[selected]) pinBySlug[selected].classList.remove("active");
+    selected = null;
+  }
+  window.__closeMapSidePanel = closeSidePanel;
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape" && sidePanel && !sidePanel.hidden) closeSidePanel();
+  });
 
   var selected = null;
   function setHover(dist, on) {
@@ -282,24 +228,36 @@
     if (!indexed && HOTEL_SLUGS.indexOf(dist.slug) !== -1) {
       posts.push({ title: dist.name + " হোটেল ও রিসোর্ট", url: "posts/" + dist.slug + "-hotels" });
     }
-    var html = '<p class="kicker">' + dist.div + ' বিভাগ</p>' +
-      '<h3>' + dist.name + ' জেলা</h3>' +
-      '<p class="map-panel-text">' + dist.name + ' জেলার দর্শনীয় স্থান, যাতায়াত, থাকা-খাওয়া আর খরচের হিসাবসহ পূর্ণাঙ্গ গাইড পড়ুন।</p>';
+    var photo = districtPhoto(dist);
+    var guideUrl = "districts/" + dist.slug;
+    var absGuide = new URL(guideUrl, location.href).href;
+    var html =
+      '<button type="button" class="map-side-close" aria-label="বন্ধ করুন">✕</button>' +
+      (photo
+        ? '<img class="map-side-img" src="' + escHtml(photo.img) + '" alt="' + escHtml(photo.name) + ', ' + escHtml(dist.name) + '" loading="lazy" decoding="async" onerror="this.remove()">'
+        : '<div class="map-side-img map-side-img-fallback" aria-hidden="true">🗺️</div>') +
+      '<div class="map-side-body">' +
+      '<p class="kicker">' + escHtml(dist.div) + ' বিভাগ</p>' +
+      '<h3>' + escHtml(dist.name) + ' জেলা</h3>' +
+      '<p class="map-side-meta">📍 ' + escHtml(dist.name) + ' · ' + escHtml(dist.div) + ' বিভাগ</p>' +
+      '<div class="map-side-actions">' +
+      '<a class="map-side-btn primary" href="' + guideUrl + '">🧭 জেলা গাইড</a>' +
+      (HOTEL_SLUGS.indexOf(dist.slug) !== -1
+        ? '<a class="map-side-btn" href="posts/' + dist.slug + '-hotels">🏨 হোটেল</a>' : "") +
+      '<button type="button" class="map-side-btn" data-share="' + escHtml(absGuide) +
+        '" data-share-title="' + escHtml(dist.name) + ' জেলা গাইড — ভ্রমণ আর গল্প">↗ শেয়ার</button>' +
+      '</div>' +
+      '<p class="map-panel-text">' + escHtml(dist.name) +
+      ' জেলার দর্শনীয় স্থান, যাতায়াত, থাকা-খাওয়া আর খরচের হিসাবসহ পূর্ণাঙ্গ গাইড পড়ুন।</p>';
     if (posts.length) {
       html += '<p class="map-posts-title">এই জেলার পোস্ট</p><ul class="map-posts">' +
         posts.map(function (p) {
-          return '<li><a href="' + p.url + '">' + p.title + ' →</a></li>';
+          return '<li><a href="' + escHtml(p.url) + '">' + escHtml(p.title) + ' →</a></li>';
         }).join("") + '</ul>';
     }
-    html += '<div class="map-panel-btns">' +
-      '<a class="btn btn-primary" href="districts/' + dist.slug + '">জেলা গাইড পড়ুন →</a>' +
-      '<a class="btn btn-outline" href="districts/' + dist.slug + '">যাতায়াত ও খরচ গাইডে দেখুন</a>';
-    if (HOTEL_SLUGS.indexOf(dist.slug) !== -1) {
-      html += '<a class="btn btn-outline" href="posts/' + dist.slug + '-hotels">হোটেল ও রিসোর্ট</a>';
-    }
     html += '</div>';
-    panel.innerHTML = html;
-    openPopup(dist, html);
+    openSidePanel(html);
+    if (zoomCtl) zoomCtl.focusPoint(Number(X(dist.lng)), Number(Y(dist.lat)), 2.6);
   }
 
   DISTRICTS.forEach(function (dist) {

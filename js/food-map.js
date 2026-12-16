@@ -36,16 +36,17 @@
     labels.setAttribute("class", "food-map-labels");
     svg.appendChild(shapes); svg.appendChild(labels);
     svgBox.appendChild(svg);
+    var zoomCtl = window.attachMapZoom ? window.attachMapZoom(svg) : null;
 
-    // পপআপ (মোবাইলে নিচ থেকে ওঠা কার্ড)
+    // সাইড প্যানেল (ডেস্কটপে ম্যাপের পাশে, মোবাইলে নিচ থেকে ওঠা শিট)
     var backdrop = document.createElement("div");
-    backdrop.className = "food-map-backdrop";
+    backdrop.className = "food-map-backdrop map-side-panel";
     backdrop.hidden = true;
     backdrop.innerHTML =
-      '<div class="food-map-popup" role="dialog" aria-modal="true" aria-labelledby="foodMapPopupTitle">' +
+      '<div class="food-map-popup" role="dialog" aria-labelledby="foodMapPopupTitle">' +
       '<button type="button" class="food-map-popup-close" aria-label="বন্ধ করুন">✕</button>' +
       '<div class="food-map-popup-body"></div></div>';
-    root.appendChild(backdrop);
+    (svgBox.parentNode || root).appendChild(backdrop);
     var popupBody = backdrop.querySelector(".food-map-popup-body");
     var closeBtn = backdrop.querySelector(".food-map-popup-close");
     var lastFocus = null, selected = null;
@@ -69,14 +70,20 @@
         "<p><strong>💰 দাম</strong><span>দাম জায়গাভেদে বদলায় — কেনার আগে দোকানে যাচাই করে নিন</span></p></div>" +
         '<div class="food-map-popup-actions">' +
         '<a class="food-map-btn" href="districts/' + esc(f.slug) + '">' + esc(f.district) + " জেলা গাইড পড়ুন →</a>" +
-        '<a class="food-map-btn ghost" href="' + esc(foodLink) + '">সব জেলার বিখ্যাত খাবার →</a></div>';
+        '<a class="food-map-btn ghost" href="' + esc(foodLink) + '">সব জেলার বিখ্যাত খাবার →</a>' +
+        '<button type="button" class="food-map-btn ghost" data-food-share>↗ শেয়ার</button></div>';
+      var shb = popupBody.querySelector("[data-food-share]");
+      if (shb) shb.addEventListener("click", function () {
+        var url = new URL(foodLink, location.href).href;
+        if (navigator.share) navigator.share({ title: f.food + " — " + f.district + " | ভ্রমণ আর গল্প", url: url }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { shb.textContent = "✓ লিংক কপি হয়েছে"; });
+      });
       backdrop.hidden = false;
-      document.body.style.overflow = "hidden";
-      closeBtn.focus();
+      backdrop.scrollTop = 0;
+      if (zoomCtl && f.x != null) zoomCtl.focusPoint(f.x, f.y, 2.6);
     }
     function closePopup() {
       backdrop.hidden = true;
-      document.body.style.overflow = "";
       if (selected) { selected.classList.remove("selected"); selected = null; }
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
@@ -109,6 +116,11 @@
       label.setAttribute("class", "food-map-emoji");
       label.textContent = f.emoji;
       labels.appendChild(label);
+      var dlab = document.createElementNS(NS, "text");
+      dlab.setAttribute("x", f.x); dlab.setAttribute("y", f.y + 11);
+      dlab.setAttribute("class", "food-map-dlabel");
+      dlab.textContent = f.district;
+      labels.appendChild(dlab);
       if (f.gi) {
         var star = document.createElementNS(NS, "text");
         star.setAttribute("x", f.x + 7); star.setAttribute("y", f.y - 7);

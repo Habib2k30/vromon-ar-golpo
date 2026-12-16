@@ -620,7 +620,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261216al"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216ao"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -719,7 +719,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261216al"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216ao"><link rel="stylesheet" href="../css/district.min.css?v=20261216z">
 </head><body>
 {HEADER}
 <main>

@@ -163,7 +163,24 @@ VISAS = [("arrival","অন-অ্যারাইভাল"),("evisa","ই-ভ�
 
 # দেশের বিস্তারিত পোস্ট (content/posts/<slug>.md) — পোস্ট তৈরি হলে এখানে slug যোগ করুন,
 # কার্ডে "বিস্তারিত পোস্ট" বাটন ও পপআপে লিংক নিজে নিজে আসবে।
-POST_LINKS = {"ভারত": "india-travel-guide"}
+POST_LINKS = {
+    "ভারত": "india-travel-guide",
+    "নেপাল": "nepal-travel-guide",
+    "ভুটান": "bhutan-travel-guide",
+    "থাইল্যান্ড": "thailand-travel-guide",
+    "মালয়েশিয়া": "malaysia-travel-guide",
+    "সিঙ্গাপুর": "singapore-travel-guide",
+    "ইন্দোনেশিয়া (বালি)": "bali-travel-guide",
+    "মালদ্বীপ": "maldives-travel-guide",
+    "শ্রীলঙ্কা": "sri-lanka-travel-guide",
+    "সংযুক্ত আরব আমিরাত (দুবাই)": "dubai-travel-guide",
+    "সৌদি আরব": "saudi-arabia-travel-guide",
+    "তুরস্ক": "turkey-travel-guide",
+    "ভিয়েতনাম": "vietnam-travel-guide",
+    "চীন": "china-travel-guide",
+    "জাপান": "japan-travel-guide",
+    "মিশর": "egypt-travel-guide",
+}
 
 def world_posts_html(world_posts):
     if world_posts:
@@ -357,7 +374,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216al"><link rel="stylesheet" href="css/world.min.css?v=20261216am">
+<link rel="stylesheet" href="css/style.min.css?v=20261216ao"><link rel="stylesheet" href="css/world.min.css?v=20261216am">
 </head><body>
 {header("", "world")}
 <main>{main_html}</main>

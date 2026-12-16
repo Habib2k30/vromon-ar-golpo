@@ -141,9 +141,9 @@ def food_map_shell(food_link="food"):
         <div class="food-map-results" hidden></div>
       </div>
       <div class="food-map-chips" role="group" aria-label="বিভাগ বাছুন">{''.join(chips)}</div>
-      <p class="food-map-count" aria-live="polite"></p>
+      <p class="food-map-count sr-only" aria-live="polite"></p>
       <div class="food-map-box"><div class="food-map-svgbox"></div></div>
-      <p class="food-map-note">👆 যেকোনো জেলায় চাপ দিলে সেই জেলার বিখ্যাত খাবার, কেন বিখ্যাত আর কোথায় পাবেন — পপআপে খুলবে। ★ চিহ্ন মানে জিআই (ভৌগোলিক নির্দেশক) স্বীকৃত পণ্য। দাম ও মৌসুম জায়গাভেদে বদলাতে পারে — কেনার আগে যাচাই করে নিন।</p>
+      <p class="food-map-note map-note-mini">জেলায় ক্লিক করলে বিখ্যাত খাবার খুলবে · ★ = জিআই পণ্য · দাম যাচাই করে নিন</p>
     </div>'''
 
 def inject_home_food_map():
@@ -169,7 +169,7 @@ def inject_home_food_map():
 <!-- /FOOD MAP -->
   '''
     loader = f'''<!-- FOOD MAP LOADER --><script>
-(function(){{var done=false;function load(){{if(done)return;done=true;["js/food-data.js?v={CACHE_V}","js/food-map.js?v={CACHE_V}"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
+(function(){{var done=false;function load(){{if(done)return;done=true;["js/food-data.js?v={CACHE_V}","js/map-zoom.js?v=20261216an","js/food-map.js?v=20261216an"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
 var sec=document.getElementById("food-map");
 if(sec){{sec.addEventListener("focusin",load);sec.addEventListener("pointerdown",load);}}
 if("IntersectionObserver" in window&&sec){{var io=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{io.disconnect();load();}}}},{{rootMargin:"700px"}});io.observe(sec);}}else{{load();}}}})();
@@ -296,7 +296,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 (function(){{
 var bc=document.getElementById('foodViewCards'),bm=document.getElementById('foodViewMap'),
 grid=document.getElementById('foodGrid'),sec=document.getElementById('foodMapSection'),loaded=false;
-function loadMap(){{if(loaded)return;loaded=true;["js/food-data.js?v=20261216ak","js/food-map.js?v=20261216ak"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
+function loadMap(){{if(loaded)return;loaded=true;["js/food-data.js?v=20261216ak","js/map-zoom.js?v=20261216an","js/food-map.js?v=20261216an"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
 function show(map){{grid.hidden=map;sec.hidden=!map;
 bc.classList.toggle('active',!map);bm.classList.toggle('active',map);
 bc.setAttribute('aria-selected',String(!map));bm.setAttribute('aria-selected',String(map));
@@ -328,7 +328,7 @@ if(location.hash==='#map')show(true);
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216al"><link rel="stylesheet" href="css/food.min.css?v=20261216ad">
+<link rel="stylesheet" href="css/style.min.css?v=20261216ao"><link rel="stylesheet" href="css/food.min.css?v=20261216ad">
 </head><body>
 {header("", "food")}
 <main>{main_html}</main>

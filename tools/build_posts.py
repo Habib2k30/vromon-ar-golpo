@@ -270,7 +270,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216al"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216ao"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -1022,7 +1022,8 @@ def place_map_home(posts):
             name = re.split(r"\s+[—–-]\s+", p["title"])[0].strip()
             name = re.sub(r",\s*" + re.escape(district) + r"$", "", name).strip()
             img, _ = post_card_image(p)
-            pins.append({"slug": p["slug"], "name": name, "district": district,
+            pins.append({"slug": p["slug"], "name": name, "title": p["title"],
+                         "district": district,
                          "div": DISTRICT_DIVISION.get(district, ""), "cat": cat,
                          "img": img, "desc": p.get("description", ""),
                          "pop": p.get("popular", "").lower() == "true",
@@ -1052,12 +1053,12 @@ def place_map_home(posts):
           <button type="button" id="tripPlanBtn" class="trip-plan-btn">🧳 আমার ট্রিপ প্ল্যান (<span id="tripPlanCount">০</span>)</button>
         </div>
         <div class="place-chips" id="placeChips">{''.join(chips)}</div>
-        <p class="place-map-count" id="placeMapCount" aria-live="polite"></p>
-        <p class="place-map-note">পিনের অবস্থান আনুমানিক — জেলার মাঝামাঝি ছড়িয়ে বসানো, জায়গাটির হুবহু অবস্থান নয়। যাওয়ার আগে গাইডে বিস্তারিত দেখে নিন।</p>
+        <p class="place-map-count sr-only" id="placeMapCount" aria-live="polite"></p>
+        <p class="place-map-note map-note-mini">পিনের অবস্থান আনুমানিক — যাওয়ার আগে গাইডে যাচাই করুন।</p>
       </div>
 <!-- /PLACE MAP UI -->
       """
-    card = """<!-- PLACE CARD --><div class="place-card" id="placeCard" hidden></div><!-- /PLACE CARD -->"""
+    card = """<!-- PLACE CARD --><div class="place-card map-side-panel" id="placeCard" hidden></div><!-- /PLACE CARD -->"""
     modal = """<!-- TRIP PLAN MODAL -->
       <div class="trip-plan-backdrop" id="tripPlanModal" hidden>
         <div class="trip-plan-modal" role="dialog" aria-modal="true" aria-labelledby="tripPlanTitle">
@@ -1080,13 +1081,14 @@ def place_map_home(posts):
     text = re.sub(r"<!-- PLACE CARD -->.*?<!-- /PLACE CARD -->", "", text, flags=re.S)
     text = re.sub(r"<!-- TRIP PLAN MODAL -->.*?<!-- /TRIP PLAN MODAL -->\n\s*", "", text, flags=re.S)
     text = text.replace('<div class="map-wrap">', toolbar + '<div class="map-wrap">', 1)
-    text = text.replace("</svg>", "</svg>\n          " + card, 1)
+    text = re.sub(r'(<svg id="bdMap"[^>]*></svg>)', r"\1\n          " + card, text, count=1)
     text = text.replace("<!-- ===== POPULAR GUIDES ===== -->",
                         modal + "<!-- ===== POPULAR GUIDES ===== -->", 1)
     # ম্যাপের lazy-load তালিকায় পিনের ডেটা + লজিক (ম্যাপের কাছাকাছি গেলেই লোড)
     text = re.sub(r'\["js/posts-index\.js[^]]*\]',
-                  '["js/posts-index.js?v=20261216c","js/map.js?v=20261216f",'
-                  '"js/place-pins-data.js?v=20261216ah","js/place-map.js?v=20261216ai"]',
+                  '["js/posts-index.js?v=20261216c","js/map-zoom.js?v=20261216an",'
+                  '"js/map.js?v=20261216an","js/place-pins-data.js?v=20261216ao",'
+                  '"js/place-map.js?v=20261216ao"]',
                   text, count=1)
     idx.write_text(text, encoding="utf-8")
     print(f"place pins: {len(pins)} pins, " +

@@ -90,6 +90,9 @@
       cx: p.x, cy: p.y, r: p.pop ? 4.1 : 3.2, "class": "place-pin-dot",
       fill: CAT_COLOR[p.cat] || "#e85d04"
     }));
+    var lab = el("text", { x: p.x, y: p.y - 6, "class": "place-pin-label", "text-anchor": "middle" });
+    lab.textContent = p.name;
+    g.appendChild(lab);
     g.addEventListener("click", function () { select(p, true); });
     g.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(p, true); }
@@ -146,26 +149,43 @@
     }).slice(0, 4);
     card.innerHTML =
       '<button type="button" class="place-card-close" aria-label="বন্ধ করুন">✕</button>' +
-      (p.img ? '<img class="place-card-img" src="' + esc(p.img) + '" alt="' + esc(p.name) +
-        '" loading="lazy" decoding="async" onerror="this.remove()">' : "") +
+      (p.img ? '<a href="posts/' + esc(p.slug) + '" aria-label="' + esc(p.title || p.name) +
+        '"><img class="place-card-img" src="' + esc(p.img) + '" alt="' + esc(p.name) +
+        '" loading="lazy" decoding="async" onerror="this.remove()"></a>' : "") +
       '<div class="place-card-body">' +
-      '<h3>' + esc(p.name) + (p.pop ? ' <span class="place-card-star" title="জনপ্রিয়">⭐</span>' : "") + "</h3>" +
+      '<p class="place-card-kicker">✍️ ভ্রমণ পোস্ট' +
+        (p.pop ? ' <span class="place-card-star" title="জনপ্রিয়">⭐ জনপ্রিয়</span>' : "") + "</p>" +
+      '<h3><a href="posts/' + esc(p.slug) + '">' + esc(p.title || p.name) + "</a></h3>" +
       '<p class="place-card-meta">📍 ' + esc(p.district) + " · " + esc(p.div) + " বিভাগ · " +
         (CAT_ICON[p.cat] || "") + " " + esc(p.cat) + "</p>" +
       (p.desc ? '<p class="place-card-desc">' + esc(p.desc) + "</p>" : "") +
+      '<a class="btn btn-primary place-card-read" href="posts/' + esc(p.slug) +
+        '">📖 সম্পূর্ণ পোস্ট পড়ুন →</a>' +
       '<div class="place-card-btns">' +
-      '<a class="btn btn-primary" href="posts/' + esc(p.slug) + '">বিস্তারিত গাইড →</a>' +
       '<a class="btn btn-ghost" href="' + esc(p.hotel) + '">🏨 হোটেল</a>' +
       planBtnHtml(p) +
+      '<button type="button" class="place-card-share" data-share>↗ শেয়ার</button>' +
       "</div>" +
       (nearby.length
-        ? '<p class="place-card-nearby-title">কাছের জায়গা (' + esc(p.district) + ")</p>" +
-          '<div class="place-card-nearby">' + nearby.map(function (q) {
-            return '<button type="button" data-near="' + esc(q.slug) + '">' + esc(q.name) + "</button>";
+        ? '<p class="place-card-nearby-title">একই জেলার আরও ভ্রমণ পোস্ট (' + esc(p.district) + ")</p>" +
+          '<div class="place-card-related">' + nearby.map(function (q) {
+            return '<button type="button" class="place-related-card" data-near="' + esc(q.slug) + '">' +
+              (q.img ? '<img src="' + esc(q.img) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "") +
+              '<span><strong>' + esc(q.title || q.name) + "</strong>" +
+              "<small>📍 " + esc(q.district) + " · " + (CAT_ICON[q.cat] || "") + " " + esc(q.cat) +
+              "</small></span></button>";
           }).join("") + "</div>"
         : "") +
       "</div>";
     card.hidden = false;
+    card.scrollTop = 0;
+    if (window.__bdMapZoom) window.__bdMapZoom.focusPoint(p.x, p.y, 3);
+    var sh = card.querySelector("[data-share]");
+    if (sh) sh.addEventListener("click", function () {
+      var url = new URL("posts/" + p.slug, location.href).href;
+      if (navigator.share) navigator.share({ title: p.name + " — ভ্রমণ আর গল্প", url: url }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { sh.textContent = "✓ লিংক কপি হয়েছে"; });
+    });
     card.querySelector(".place-card-close").addEventListener("click", closeCard);
     var pb = card.querySelector("[data-plan]");
     if (pb) pb.addEventListener("click", function () {
@@ -176,9 +196,7 @@
     card.querySelectorAll("[data-near]").forEach(function (b) {
       b.addEventListener("click", function () { select(bySlug[b.getAttribute("data-near")], false); });
     });
-    if (focusCard && window.innerWidth < 760) {
-      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
+
   }
   function bindPlanBtn(p) {
     var pb = card.querySelector("[data-plan]");
@@ -278,6 +296,7 @@
         savedPanel = null;
       }
     }
+    if (window.__closeMapSidePanel) window.__closeMapSidePanel();
     if (places) applyFilter(); else closeCard();
   }
   btnDistrict.addEventListener("click", function () { setMode(false); });
