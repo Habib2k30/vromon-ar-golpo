@@ -167,9 +167,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .btn-fb{background:#1877f2;color:#fff}.btn-yt{background:#d92d20;color:#fff}.btn-tt{background:#161823;color:#fff}
 .community-btns .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 
-/* Footer — কমলা ব্যাকগ্রাউন্ড, কালো লেখা, স্বচ্ছ লোগো */
-.site-footer{position:relative;background:linear-gradient(180deg,#ff9a3d 0%,#f97316 55%,#ea6a0a 100%);color:#141414;padding:64px 0 0;margin-top:0}
-.site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#141414,#7c2d12,#141414)}
+/* Footer — হালকা কমলা আভা, পেছনে কক্সবাজার সৈকতের ছবি মাত্র ১০% opacity-তে
+   (ছবি: Wikimedia Commons, হিরোতেও ব্যবহৃত ও ক্রেডিট দেওয়া), কালো লেখা, স্বচ্ছ লোগো */
+.site-footer{position:relative;overflow:hidden;background:linear-gradient(180deg,#fffaf3 0%,#fff3e4 55%,#ffe9d2 100%);color:#141414;padding:64px 0 0;margin-top:0}
+.site-footer::after{content:"";position:absolute;inset:0;background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1600") center/cover no-repeat;opacity:.10;pointer-events:none}
+.site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;z-index:2;background:linear-gradient(90deg,#f6c177,#e85d04,#f6c177)}
+.site-footer>.container{position:relative;z-index:1}
 .footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.25fr;gap:40px;padding-bottom:44px}
 .footer-logo{display:inline-block;background:transparent;padding:0;transition:transform .2s}
 .footer-logo:hover{transform:translateY(-2px)}
@@ -178,19 +181,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .footer-about p{color:#241105}
 .footer-about strong{color:#000}
 .footer-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.footer-chips span{border:1px solid rgba(20,20,20,.55);color:#141414;border-radius:999px;padding:4px 12px;font-size:.86rem;font-weight:700;background:rgba(255,255,255,.22)}
+.footer-chips span{border:1px solid rgba(194,65,12,.45);color:#141414;border-radius:999px;padding:4px 12px;font-size:.86rem;font-weight:700;background:rgba(255,255,255,.65)}
 .site-footer h3{color:#000;margin-bottom:18px;font-size:1.05rem;position:relative;padding-bottom:10px}
-.site-footer h3::after{content:"";position:absolute;left:0;bottom:0;width:38px;height:3px;border-radius:3px;background:linear-gradient(90deg,#141414,#7c2d12)}
+.site-footer h3::after{content:"";position:absolute;left:0;bottom:0;width:38px;height:3px;border-radius:3px;background:linear-gradient(90deg,#e85d04,#ffb703)}
 .site-footer nav{display:grid;gap:4px;align-content:start}
 .site-footer nav a{color:#1d0e02;font-weight:600;padding:5px 0 5px 16px;position:relative;transition:color .18s,transform .18s}
-.site-footer nav a::before{content:"›";position:absolute;left:0;color:#000;font-weight:800}
-.site-footer nav a:hover{color:#fff;text-decoration:underline;transform:translateX(3px)}
-.footer-social a.social-btn{display:flex;align-items:center;gap:11px;padding:10px 14px 10px 10px;margin-bottom:10px;border:1px solid rgba(20,20,20,.45);border-radius:14px;background:rgba(255,255,255,.25);color:#141414;font-weight:600;line-height:1.45}
+.site-footer nav a::before{content:"›";position:absolute;left:0;color:#e85d04;font-weight:800}
+.site-footer nav a:hover{color:#c2410c;text-decoration:underline;transform:translateX(3px)}
+.footer-social a.social-btn{display:flex;align-items:center;gap:11px;padding:10px 14px 10px 10px;margin-bottom:10px;border:1px solid rgba(194,65,12,.35);border-radius:14px;background:rgba(255,255,255,.7);color:#141414;font-weight:600;line-height:1.45}
 .footer-social a.social-btn::before{content:none}
-.footer-social a.social-btn:hover{background:rgba(255,255,255,.45);border-color:#141414;color:#000;transform:translateY(-2px)}
+.footer-social a.social-btn:hover{background:#fff;border-color:#e85d04;color:#000;transform:translateY(-2px)}
 .social-ico{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1rem;box-shadow:0 6px 14px rgba(0,0,0,.3)}
 .ico-fb{background:#1877f2}.ico-yt{background:#d92d20;font-size:.8rem}.ico-tt{background:#111;border:1px solid rgba(255,255,255,.35)}
-.footer-bottom{border-top:1px solid rgba(20,20,20,.35);padding:20px 0 26px;text-align:center;font-size:.93rem;display:grid;gap:7px;color:#241105}
+.footer-bottom{border-top:1px solid rgba(194,65,12,.28);padding:20px 0 26px;text-align:center;font-size:.93rem;display:grid;gap:7px;color:#241105}
 .footer-copy{color:#000;font-weight:800}
 .mobile-nav{display:none}
 
@@ -200,7 +203,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .card-grid{grid-template-columns:repeat(2,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:520px){.pin-label{font-size:9px}}
+@media(max-width:520px){.pin-label{font-size:calc(9px / var(--map-zoom,1))}}
 @media(max-width:820px){
   .menu-btn{display:block}
   .main-nav{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:14px 5%;gap:2px;border-bottom:1px solid var(--line);display:none;box-shadow:var(--shadow)}
@@ -230,19 +233,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 /* ===== Bangladesh map ===== */
 #map{background:#fff}
 .map-wrap{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:28px;align-items:start}
-.map-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
-#bdMap{display:block;width:100%;height:auto}
-.district-shape{fill:#fff7ed;stroke:#e85d04;stroke-width:1;stroke-linejoin:round;fill-rule:evenodd;cursor:pointer;transition:fill .15s}
+.map-box{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+#bdMap{display:block;width:100%;height:auto;touch-action:manipulation;outline:none}
+#bdMap:focus-visible{outline:2px solid #e85d04;outline-offset:2px;border-radius:8px}
+.map-reset{position:absolute;top:10px;left:10px;z-index:2;min-height:40px;padding:8px 14px;border:1.5px solid #e85d04;border-radius:999px;background:#fff;color:#c2410c;font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(20,12,4,.14)}
+.map-reset:hover{background:#e85d04;color:#fff}
+.map-reset:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}
+.district-shape{fill:#fff7ed;stroke:#e85d04;stroke-width:calc(1px / var(--map-zoom,1));stroke-linejoin:round;fill-rule:evenodd;cursor:pointer;transition:fill .15s}
 .district-shape.hover{fill:#ffd9bd}
 .district-shape.active{fill:#e85d04}
 .map-pin{cursor:pointer;outline:none}
 .pin-hit{fill:transparent}
-.pin-dot{fill:#e85d04;stroke:#fff;stroke-width:1.2}
-.pin-label{font-family:"Hind Siliguri",sans-serif;font-size:10.5px;font-weight:600;fill:#1a1a1a;paint-order:stroke;stroke:#fff;stroke-width:2.6px;pointer-events:none}
+.pin-dot{fill:#e85d04;stroke:#fff;stroke-width:calc(1.2px / var(--map-zoom,1))}
+.pin-label{font-family:"Hind Siliguri",sans-serif;font-size:calc(10.5px / var(--map-zoom,1));font-weight:600;fill:#1a1a1a;paint-order:stroke;stroke:#fff;stroke-width:calc(2.6px / var(--map-zoom,1));pointer-events:none}
+#bdMap.zoomed .pin-label{opacity:.55}
+#bdMap.zoomed .map-pin.active .pin-label,#bdMap.zoomed .map-pin.hover .pin-label{opacity:1}
 .map-pin:hover .pin-dot,.map-pin.hover .pin-dot,.map-pin:focus-visible .pin-dot{fill:#1a1a1a}
-.map-pin:hover .pin-label,.map-pin.hover .pin-label,.map-pin:focus-visible .pin-label{font-size:14px;font-weight:700;fill:#e85d04}
-.map-pin.active .pin-label{font-size:14px;font-weight:700;fill:#fff;stroke:#e85d04}
-.map-pin.active .pin-dot{fill:#fff;stroke:#1a1a1a;stroke-width:2}
+.map-pin:hover .pin-label,.map-pin.hover .pin-label,.map-pin:focus-visible .pin-label{font-size:calc(14px / var(--map-zoom,1));font-weight:700;fill:#e85d04}
+.map-pin.active .pin-label{font-size:calc(14px / var(--map-zoom,1));font-weight:700;fill:#fff;stroke:#e85d04}
+.map-pin.active .pin-dot{fill:#fff;stroke:#1a1a1a;stroke-width:calc(2px / var(--map-zoom,1))}
 .map-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;position:sticky;top:86px}
 .map-panel h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;font-size:1.55rem;color:#1a1a1a;margin-bottom:8px}
 .map-panel-text{color:var(--muted)}
@@ -397,9 +406,10 @@ img{height:auto}
   .footer-grid{gap:26px}
   /* ম্যাপ: লেবেল বড় ও সীমানা স্পষ্ট (সাদা জমি, অরেঞ্জ সীমানা অপরিবর্তিত);
      জেলার আকৃতিতেই ট্যাপ করা যায়, তাই ট্যাপ-টার্গেট বড় */
-  .pin-label{font-size:13px;stroke-width:3px}
-  .map-pin.active .pin-label{font-size:15px}
-  .district-shape{stroke-width:1.3}
+  .pin-label{font-size:calc(13px / var(--map-zoom,1));stroke-width:calc(3px / var(--map-zoom,1))}
+  .map-pin.active .pin-label{font-size:calc(15px / var(--map-zoom,1))}
+  .district-shape{stroke-width:calc(1.3px / var(--map-zoom,1))}
+  .map-reset{min-height:44px;font-size:.95rem}
 }
 
 /* ===== কার্ডের ছবি (জনপ্রিয়/সর্বশেষ/পোস্ট/হোটেল/জেলা) ===== */

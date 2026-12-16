@@ -409,7 +409,7 @@ def footer(p=""):
 <nav aria-label="টুলস মেনু"><h3>টুলস</h3>
 <a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}train">ট্রেনের তথ্য</a><a href="{p}calculator">ভ্রমণ বাজেট ক্যালকুলেটর</a>
 <a href="{p}about">আমার সম্পর্কে</a><a href="{p}contact">যোগাযোগ</a>
-<a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a></nav>
+<a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a></nav>
 <nav class="footer-social" aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
 <a class="social-btn" href="{FB}" target="_blank" rel="noopener"><span class="social-ico ico-fb" aria-hidden="true">f</span>ফেসবুক গ্রুপ — ভ্রমণ আর গল্প</a>
 <a class="social-btn" href="{YT}" target="_blank" rel="noopener"><span class="social-ico ico-yt" aria-hidden="true">▶</span>ইউটিউব — Habib - The Bangladeshi Traveler</a>

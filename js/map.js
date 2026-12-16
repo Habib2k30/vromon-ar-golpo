@@ -170,7 +170,80 @@
   var pinsLayer = el("g", { "class": "map-pins" });
   svg.appendChild(shapesLayer);
   svg.appendChild(pinsLayer);
-  var shapeBySlug = {}, pinBySlug = {};
+  var shapeBySlug = {}, pinBySlug = {}, pinParts = {};
+
+  // ===== জুম: ক্লিক করা জেলায় viewBox স্মুথভাবে জুম হয় =====
+  var HOME_VB = [0, 0, 460, 652];
+  var ASPECT = HOME_VB[2] / HOME_VB[3];
+  var currentVB = HOME_VB.slice();
+  var zoomAnim = null;
+  var resetBtn = document.getElementById("mapReset");
+  var defaultPanelHTML = panel.innerHTML;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function applyVB(vb) {
+    currentVB = vb;
+    svg.setAttribute("viewBox", vb.map(function (n) { return n.toFixed(2); }).join(" "));
+    var zoom = HOME_VB[2] / vb[2];
+    svg.style.setProperty("--map-zoom", zoom.toFixed(3));
+    // পিন/লেবেল যাতে জুমেও একই মাপে পড়া যায় (counter-scale)
+    for (var slug in pinParts) {
+      var p = pinParts[slug];
+      p.dot.setAttribute("r", (4.6 / zoom).toFixed(2));
+      p.hit.setAttribute("r", (11 / zoom).toFixed(2));
+      p.label.setAttribute("y", (p.cy - 7 / zoom).toFixed(2));
+    }
+    svg.classList.toggle("zoomed", zoom > 1.05);
+    if (resetBtn) resetBtn.hidden = zoom <= 1.05;
+  }
+
+  function animateVB(target) {
+    if (zoomAnim) cancelAnimationFrame(zoomAnim);
+    if (reduceMotion.matches) { applyVB(target.slice()); return; }
+    var from = currentVB.slice();
+    var start = null, DURATION = 650;
+    function step(ts) {
+      if (!start) start = ts;
+      var t = Math.min((ts - start) / DURATION, 1);
+      var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // easeInOutCubic
+      applyVB(from.map(function (v, i) { return v + (target[i] - v) * e; }));
+      if (t < 1) zoomAnim = requestAnimationFrame(step);
+      else zoomAnim = null;
+    }
+    zoomAnim = requestAnimationFrame(step);
+  }
+
+  function zoomToDistrict(dist) {
+    var bb = shapeBySlug[dist.slug].getBBox();
+    // জেলার চারপাশে প্যাডিংসহ, মানচিত্রের aspect ratio ঠিক রেখে (লেআউট লাফাবে না)
+    var w = Math.max(bb.width, bb.height * ASPECT) * 1.45;
+    w = Math.max(115, Math.min(w, 240)); // খুব ছোট জেলায় অতিরিক্ত জুম নয়
+    var h = w / ASPECT;
+    var x = bb.x + bb.width / 2 - w / 2;
+    var y = bb.y + bb.height / 2 - h / 2;
+    x = Math.max(0, Math.min(x, HOME_VB[2] - w));
+    y = Math.max(0, Math.min(y, HOME_VB[3] - h));
+    animateVB([x, y, w, h]);
+    svg.setAttribute("aria-label", dist.name + " জেলায় জুম করা হয়েছে — অন্য জেলায় ক্লিক করলে সেখানে জুম হবে");
+  }
+
+  function resetMap() {
+    if (selected) {
+      shapeBySlug[selected].classList.remove("active");
+      pinBySlug[selected].classList.remove("active");
+      selected = null;
+    }
+    panel.innerHTML = defaultPanelHTML;
+    svg.setAttribute("aria-label", "বাংলাদেশের মানচিত্র — জেলায় ক্লিক করুন, সেই জেলায় জুম হবে");
+    animateVB(HOME_VB.slice());
+  }
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    resetMap();
+    svg.focus({ preventScroll: true });
+  });
+  svg.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && currentVB[2] < HOME_VB[2] - 1) resetMap();
+  });
 
   var selected = null;
   function setHover(dist, on) {
@@ -185,6 +258,7 @@
     selected = dist.slug;
     shapeBySlug[selected].classList.add("active");
     pinBySlug[selected].classList.add("active");
+    zoomToDistrict(dist);
     // অ্যাডমিন পোস্ট ইনডেক্স (build_posts.py তৈরি করে) থাকলে সেটাই, নাহলে হার্ডকোড তালিকা
     var indexed = (window.POSTS_INDEX && window.POSTS_INDEX[dist.slug]) || null;
     var posts = indexed ? indexed.slice() : (POSTS[dist.slug] || []).slice();
@@ -233,13 +307,16 @@
     title.textContent = dist.name;
     g.appendChild(title);
     // মোবাইলে সহজে ট্যাপ করার জন্য বড় অদৃশ্য হিট এরিয়া
-    g.appendChild(el("circle", { cx: X(dist.lng), cy: Y(dist.lat), r: 11, "class": "pin-hit" }));
-    g.appendChild(el("circle", { cx: X(dist.lng), cy: Y(dist.lat), r: 4.6, "class": "pin-dot" }));
+    var hit = el("circle", { cx: X(dist.lng), cy: Y(dist.lat), r: 11, "class": "pin-hit" });
+    var dot = el("circle", { cx: X(dist.lng), cy: Y(dist.lat), r: 4.6, "class": "pin-dot" });
+    g.appendChild(hit);
+    g.appendChild(dot);
     var label = el("text", {
       x: X(dist.lng), y: (Y(dist.lat) - 7), "class": "pin-label", "text-anchor": "middle"
     });
     label.textContent = dist.name;
     g.appendChild(label);
+    pinParts[dist.slug] = { hit: hit, dot: dot, label: label, cy: Number(Y(dist.lat)) };
     g.addEventListener("click", function () { showDistrict(dist); });
     g.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showDistrict(dist); }
@@ -251,4 +328,5 @@
     pinsLayer.appendChild(g);
     pinBySlug[dist.slug] = g;
   });
+  applyVB(HOME_VB.slice());
 })();
