@@ -18,17 +18,23 @@
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 
   var profile = lsGet("vrg-profile", {});           // {displayName, district, stats}
-  var visited = lsGet("vrg-visited-districts", []); // [district slug]
-  var visitedC = lsGet("vrg-visited-countries", []);// [country slug]
+  function uniqStrings(v){var out=[];(Array.isArray(v)?v:[]).forEach(function(s){if(typeof s==="string"&&s&&out.indexOf(s)===-1)out.push(s);});return out;}
+  var COUNTRY_SLUGS=["india","nepal","bhutan","thailand","malaysia","singapore","bali","maldives","sri-lanka","dubai","saudi-arabia","turkey","vietnam","china","japan","egypt"];
+  var visited = uniqStrings(lsGet("vrg-visited-districts", [])); // [district slug]
+  var visitedC = uniqStrings(lsGet("vrg-visited-countries", [])).filter(function(s){return COUNTRY_SLUGS.indexOf(s)!==-1;});
   var visitedPhotos = lsGet("vrg-visited-photos", {}); // {slug: dataURL jpeg}
   if (!visitedPhotos || typeof visitedPhotos !== "object" || Array.isArray(visitedPhotos)) visitedPhotos = {};
   var user = null, districts = null;                // food-data থেকে
 
   function stats() {
     var s = profile.stats || {};
-    var places = +s.places || 0, food = +s.food || 0,
-        reviews = +s.reviews || 0, photos = +s.photos || 0;
-    var points = (+s.points) || (places * 10 + food * 10 + reviews * 5 + photos * 2);
+    var contribPlaces = +s.places || 0, food = +s.food || 0,
+        reviews = +s.reviews || 0, contribPhotos = +s.photos || 0;
+    var ownPhotos = Object.keys(visitedPhotos).filter(function(k){return visited.indexOf(k)!==-1;}).length;
+    var places = visited.length + contribPlaces;
+    var photos = ownPhotos + contribPhotos;
+    var points = visited.length*10 + visitedC.length*20 + ownPhotos*5 + plan().length*2 +
+      contribPlaces*10 + food*10 + reviews*5 + contribPhotos*2 + (+s.points||0);
     return { points: points, places: places, food: food, reviews: reviews, photos: photos };
   }
   function displayName() {
@@ -43,10 +49,12 @@
     var headImg = document.getElementById("profilePhoto");
     var src = (user && user.photoURL) || (headImg && !headImg.hidden ? headImg.src : "");
     if (img) {
+      img.referrerPolicy = "no-referrer";
+      img.onerror = function(){ img.hidden=true; if(fb) fb.hidden=false; };
       if (src) { if (img.src !== src) img.src = src; img.hidden = false; if (fb) fb.hidden = true; }
       else { img.hidden = true; if (fb) fb.hidden = false; }
     }
-    renderCardIdentity();
+    setText("cardName", displayName());
   }
   function plan() { var p = lsGet("vrg-trip-plan", []); return Array.isArray(p) ? p : []; }
 
@@ -98,9 +106,10 @@
   }
   function renderMaps() {
     loadDistricts().then(function () {
-      mapSvg(document.getElementById("bdMapMini"));
-      mapSvg(document.getElementById("contribMap"));
-      renderVisitedPicker();
+      var valid={}; districts.forEach(function(d){valid[d.slug]=1;});
+      var cleaned=visited.filter(function(s){return valid[s];});
+      if(cleaned.length!==visited.length){visited=cleaned;lsSet("vrg-visited-districts",visited);}
+      renderVisitedPicker(); renderAll();
     }).catch(function () {});
   }
 
@@ -113,6 +122,7 @@
       return '<label class="visited-chip"><input type="checkbox" value="' + esc(d.slug) + '"' +
         (visited.indexOf(d.slug) !== -1 ? " checked" : "") + "> " + esc(d.district) + "</label>";
     }).join("");
+    if(box.dataset.listener) return; box.dataset.listener="1";
     box.addEventListener("change", function (e) {
       var slug = e.target.value;
       if (e.target.checked && visited.indexOf(slug) === -1) visited.push(slug);
@@ -264,11 +274,11 @@
   }
   function renderCountryPicker() {
     var box = document.getElementById("countryPicker");
-    if (!box || box.dataset.done) return;
-    box.dataset.done = "1";
+    if (!box) return;
     box.querySelectorAll("input[type=checkbox]").forEach(function (cb) {
       cb.checked = visitedC.indexOf(cb.value) !== -1;
     });
+    if (box.dataset.listener) return; box.dataset.listener = "1";
     box.addEventListener("change", function (e) {
       var slug = e.target.value;
       if (e.target.checked && visitedC.indexOf(slug) === -1) visitedC.push(slug);
@@ -278,11 +288,11 @@
       renderAll();
     });
   }
-  function saveCloud() {
+  function saveCloud(includeIdentity) {
     if (window.VRGAuth && window.VRGAuth.user()) {
-      return window.VRGAuth.saveProfile({ displayName: profile.displayName || "",
-        district: profile.district || "", visited: visited, visitedCountries: visitedC,
-        visitedPhotos: visitedPhotos });
+      var data={ visited: visited, visitedCountries: visitedC, visitedPhotos: visitedPhotos };
+      if(includeIdentity){ data.displayName=profile.displayName||""; data.district=profile.district||""; }
+      return window.VRGAuth.saveProfile(data);
     }
     return Promise.resolve(false);
   }
@@ -302,7 +312,7 @@
       nameEl.value = profile.displayName || (user && user.displayName) ||
         (headName && headName !== "ভ্রমণপ্রেমী" && headName !== "ভ্রমণকারী" ? headName.trim() : "");
     }
-    if (distEl && profile.district) distEl.value = profile.district;
+    if (distEl) distEl.value = profile.district || "";
   }
 
   // ---------- সেভ করা জায়গা (ট্রিপ প্ল্যান) ----------
@@ -321,8 +331,8 @@
         '<a href="posts/' + esc(slug) + '">' + esc(name) + "</a></li>";
     }).join("") + "</ol>" +
     '<p class="profile-empty">জায়গার পুরো নাম ও ছবি হোমপেজের ম্যাপের ট্রিপ প্ল্যানে দেখতে পাবেন।</p>';
-    // পিন ডেটা পেলে আসল নাম বসানো
     if (window.PLACE_PINS) fillSavedNames(list);
+    else if(!window.__vrgPinsLoading){window.__vrgPinsLoading=1;var el=document.createElement("script");el.src="js/place-pins-data.js?v=20261216bd";el.onload=function(){fillSavedNames(plan());};document.body.appendChild(el);}
   }
   function fillSavedNames(list) {
     var by = {};
@@ -386,7 +396,7 @@
       var localOk = lsSet("vrg-profile", profile);
       renderAll();
       if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "সেভ হচ্ছে…"; }
-      saveCloud().then(function (cloudOk) {
+      saveCloud(true).then(function (cloudOk) {
         if (cloudOk) say("✅ প্রোফাইল সেভ হয়েছে" + (district ? " — " + district + " জেলা" : "") + "।");
         else if (localOk) say("✅ এই ব্রাউজারে সেভ হয়েছে। অ্যাকাউন্টে সিঙ্ক হয়নি — ইন্টারনেট/লগইন দেখে আবার সেভ করুন।");
         else say("সেভ করা যায়নি — ব্রাউজারে জায়গা নেই বা সেটিংসে সমস্যা। অন্য ব্রাউজারে চেষ্টা করুন।", false);
@@ -526,7 +536,9 @@
       if (!btn) return;
       btn.addEventListener("click", function () {
         btn.disabled = true;
-        drawCard().then(fn).catch(function () {}).then(function () { btn.disabled = false; });
+        drawCard().then(fn).then(function(){toast("✅ খোঁজদাতা কার্ড তৈরি হয়েছে।");})
+          .catch(function(){toast("কার্ড তৈরি করা যায়নি — আবার চেষ্টা করুন।",false);})
+          .then(function () { btn.disabled = false; });
       });
     }
     busy(dl, function (cv) {
@@ -538,6 +550,7 @@
     busy(sh, function (cv) {
       return new Promise(function (res) {
         cv.toBlob(function (blob) {
+          if(!blob){res();throw new Error("card-blob");}
           var file = new File([blob], "vromon-ar-golpo-card.png", { type: "image/png" });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             navigator.share({ files: [file], title: "আমার খোঁজদাতা কার্ড — ভ্রমণ আর গল্প" })
@@ -593,8 +606,9 @@
     if (!panel) return;
     var admin = !!(window.VRGAuth && window.VRGAuth.isAdmin && window.VRGAuth.isAdmin(u));
     panel.hidden = !admin;
-    if (!admin || panel.dataset.done) return;
-    panel.dataset.done = "1";
+    if (!admin) { panel.dataset.done=""; return; }
+    if (panel.dataset.done === (u && u.uid)) return;
+    panel.dataset.done = (u && u.uid) || "1";
     // ইউজার সংখ্যা + দেশ অনুযায়ী
     window.VRGAuth.loadAllUsers().then(function (users) {
       setText("adminUserCount", num(users.length));
@@ -650,14 +664,14 @@
     }
     loadPosts();
     var search = document.getElementById("adminPostSearch");
-    if (search) search.addEventListener("input", function () {
+    if (search && !search.dataset.listener) { search.dataset.listener="1"; search.addEventListener("input", function () {
       var q = search.value.trim().toLowerCase();
       var all = window.ADMIN_POSTS || [];
       renderPosts(!q ? all : all.filter(function (x) {
         return (x.title + " " + x.slug + " " + (x.category || "") + " " + (x.district || ""))
           .toLowerCase().indexOf(q) !== -1;
       }));
-    });
+    }); }
   }
 
 
@@ -704,8 +718,7 @@
         if (u) {
           window.VRGAuth.loadProfile().then(function (d) {
             if (!d) return;
-            if (d.displayName) profile.displayName = d.displayName;
-            if (d.district) profile.district = d.district;
+            if (d._exists) { if(d.displayName) profile.displayName=d.displayName; profile.district=d.district||""; }
             if (d.stats) profile.stats = d.stats;
             if (d.visited && d.visited.length) {
               d.visited.forEach(function (s) { if (visited.indexOf(s) === -1) visited.push(s); });
@@ -739,8 +752,6 @@
             lsSet("vrg-profile", profile);
             var box = document.getElementById("visitedPicker");
             if (box) { box.dataset.done = ""; box.innerHTML = ""; }
-            var cbox = document.getElementById("countryPicker");
-            if (cbox) cbox.dataset.done = "";
             renderCountryPicker(); renderAll(); renderMaps(); prefillEdit();
           });
         }

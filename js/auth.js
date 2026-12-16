@@ -123,14 +123,15 @@
         localPlan().forEach(function (s) { if (merged.indexOf(s) === -1) merged.push(s); });
         saveLocalPlan(merged);
         var loc = approxCountry();
-        return m.fsMod.setDoc(ref, {
+        var syncData={
           plan: merged,
-          name: user.displayName || "",
           email: user.email || "",
           country: loc.country, timezone: loc.timezone, language: loc.language,
           history: localHistory(),
           updatedAt: m.fsMod.serverTimestamp()
-        }, { merge: true });
+        };
+        if(user.displayName) syncData.name=user.displayName;
+        return m.fsMod.setDoc(ref, syncData, { merge: true });
       });
     }).catch(function () { /* অফলাইন হলে লোকাল প্ল্যানই থাকবে */ });
   }
@@ -225,7 +226,7 @@
         return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
       }).then(function (snap) {
         var d = snap.exists() ? snap.data() : {};
-        var out = { displayName: d.displayName || "", district: d.district || "",
+        var out = { _exists: snap.exists(), displayName: d.displayName || d.name || "", district: d.district || "",
                     history: Array.isArray(d.history) ? d.history : [],
                     visited: Array.isArray(d.visited) ? d.visited : [],
                     visitedCountries: Array.isArray(d.visitedCountries) ? d.visitedCountries : [],
@@ -240,6 +241,7 @@
       if (!configured || !user) return Promise.reject(new Error("not-configured"));
       var uid = user.uid;
       return loadSdk().then(function (m) {
+        if(!auth.currentUser) throw {code:"auth/requires-recent-login"};
         return m.fsMod.deleteDoc(m.fsMod.doc(db, "users", uid)).catch(function () {})
           .then(function () { return m.authMod.deleteUser(auth.currentUser); });
       });
@@ -258,14 +260,17 @@
         });
       }
       var payload = {
-        displayName: typeof data.displayName === "string" ? data.displayName : "",
-        name: typeof data.displayName === "string" ? data.displayName : "",
-        district: typeof data.district === "string" ? data.district : "",
         email: user.email || "",
         visited: strList(data.visited),
         visitedCountries: strList(data.visitedCountries),
         visitedPhotos: photos
       };
+      if(Object.prototype.hasOwnProperty.call(data,"displayName") && typeof data.displayName==="string"){
+        payload.displayName=data.displayName; payload.name=data.displayName;
+      }
+      if(Object.prototype.hasOwnProperty.call(data,"district") && typeof data.district==="string"){
+        payload.district=data.district;
+      }
       return loadSdk().then(function (m) {
         payload.updatedAt = m.fsMod.serverTimestamp();
         return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid), payload, { merge: true });
@@ -404,7 +409,12 @@
         .then(function () { resetBtn.disabled = false; });
     });
     var outBtn = document.getElementById("googleSignOutBtn");
-    if (outBtn) outBtn.addEventListener("click", function () { window.VRGAuth.signOut(); });
+    if (outBtn) outBtn.addEventListener("click", function () {
+      outBtn.disabled=true;
+      window.VRGAuth.signOut().then(function(){say("সাইন আউট হয়েছে।");})
+        .catch(function(){say("সাইন আউট হয়নি — আবার চেষ্টা করুন।");})
+        .then(function(){outBtn.disabled=false;});
+    });
     window.VRGAuth.onUser(function (u) {
       if (signedOut) signedOut.hidden = !!u;
       if (signedIn) signedIn.hidden = !u;
@@ -412,8 +422,10 @@
       var img = document.getElementById("profilePhoto");
       var name = document.getElementById("profileName");
       var email = document.getElementById("profileEmail");
-      if (img) { if (u.photoURL) { img.src = u.photoURL; img.hidden = false; } else img.hidden = true; }
-      if (name) name.textContent = u.displayName || "ভ্রমণকারী";
+      if (img) { img.referrerPolicy="no-referrer"; img.onerror=function(){img.hidden=true;};
+        if (u.photoURL) { img.src = u.photoURL; img.hidden = false; } else img.hidden = true; }
+      var savedName=""; try{savedName=(JSON.parse(localStorage.getItem("vrg-profile")||"{}").displayName)||"";}catch(e){}
+      if (name) name.textContent = savedName || u.displayName || (u.email?u.email.split("@")[0]:"ভ্রমণকারী");
       if (email) email.textContent = u.email || "";
       var planEl = document.getElementById("profilePlanCount");
       if (planEl) {

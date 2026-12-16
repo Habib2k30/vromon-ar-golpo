@@ -332,7 +332,7 @@ if(location.hash==='#map')show(true);
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bb"><link rel="stylesheet" href="css/food.min.css?v=20261216ad">
+<link rel="stylesheet" href="css/style.min.css?v=20261216bd"><link rel="stylesheet" href="css/food.min.css?v=20261216ad">
 </head><body>
 {header("", "food")}
 <main>{main_html}</main>

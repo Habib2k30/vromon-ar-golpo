@@ -1565,3 +1565,28 @@ body{top:0!important}
 @media(max-width:640px){
   .hero-search .search-results{max-height:min(62vh,520px)}
 }
+
+/* প্রোফাইল মোবাইল ফিক্স */
+.contrib-name,.profile-user h3{overflow-wrap:anywhere}
+[data-profile-panel][hidden]{display:none!important}
+@media(max-width:640px){
+.profile-user{flex-wrap:wrap}
+.profile-user img{width:58px;height:58px}
+.profile-edit-btn{width:100%}
+.profile-tabs button{flex:1;padding:11px 6px;font-size:.96rem}
+.stats-row{grid-template-columns:repeat(2,1fr)}
+.stats-row .stat-box:first-child{grid-column:1/-1}
+.admin-stats{grid-template-columns:1fr 1fr}
+.admin-stats .stat-box:first-child{grid-column:auto}
+.contrib-card{padding:18px 14px}
+.contrib-card-head{flex-wrap:wrap;gap:4px 12px;justify-content:center;text-align:center}
+.contrib-card-body{gap:10px}
+.contrib-photo{width:92px;height:92px;font-size:2.4rem}
+.contrib-map{max-width:128px}
+.contrib-name{font-size:1.35rem}
+.profile-actions .btn{flex:1 1 160px;justify-content:center;text-align:center}
+.visited-photo-grid{grid-template-columns:1fr 1fr}
+.saved-list li{align-items:flex-start}
+.admin-panel{padding:16px 14px}
+.profile-toast{bottom:92px;border-radius:18px}
+}

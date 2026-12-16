@@ -341,7 +341,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bb"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216bd"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216z">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -927,7 +927,7 @@ def profile_page():
 </div>
 <div id="profileSignedIn" hidden>
 <div class="profile-user">
-<img id="profilePhoto" alt="আপনার ছবি" width="76" height="76" hidden>
+<img id="profilePhoto" referrerpolicy="no-referrer" alt="আপনার ছবি" width="76" height="76" hidden>
 <div class="profile-user-info"><h3 id="profileName">ভ্রমণপ্রেমী</h3>
 <p id="profileDistrictLine"></p><p id="profileEmail"></p></div>
 <button type="button" class="btn btn-outline profile-edit-btn" id="profileEditBtn">✏️ এডিট করুন</button>
@@ -982,12 +982,12 @@ def profile_page():
 <div class="stat-box"><strong id="statReviews">০</strong><span>রিভিউ</span></div>
 <div class="stat-box"><strong id="statPhotos">০</strong><span>ছবি</span></div>
 </div>
-<p class="profile-empty">অবদানের সংখ্যা আপনার পাঠানো তথ্য প্রকাশ হলে বাড়বে। <a href="submit">📩 আপনার এলাকার তথ্য পাঠান →</a></p>
+<p class="profile-empty">পয়েন্ট আসে ঘোরা জেলা (১০), ঘোরা দেশ (২০), নিজের ছবি (৫) ও ট্রিপ প্ল্যানের জায়গা (২) থেকে; পাঠানো তথ্য প্রকাশ হলে অবদানের সংখ্যাও বাড়বে। <a href="submit">📩 আপনার এলাকার তথ্য পাঠান →</a></p>
 <h3 class="profile-sec-title">🧭 আপনার খোঁজদাতা কার্ড</h3>
 <div class="contrib-card">
 <div class="contrib-card-head"><span class="contrib-logo">ভ্রমণ আর গল্প</span><span class="contrib-card-title">খোঁজদাতা কার্ড</span></div>
 <div class="contrib-card-body">
-<div class="contrib-photo"><img id="cardPhotoImg" alt="আমার ছবি" hidden><span id="cardPhotoFallback" aria-hidden="true">🧭</span></div>
+<div class="contrib-photo"><img id="cardPhotoImg" referrerpolicy="no-referrer" alt="আমার ছবি" hidden><span id="cardPhotoFallback" aria-hidden="true">🧭</span></div>
 <svg id="contribMap" class="profile-map contrib-map" role="img" aria-label="বাংলাদেশের ম্যাপ — ঘোরা জেলা কমলা"></svg>
 </div>
 <p class="contrib-role">ভ্রমণপ্রেমী</p>
@@ -1037,7 +1037,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/profile.js?v=20261216ba" defer></script>"""
+<script src="js/profile.js?v=20261216bd" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(
