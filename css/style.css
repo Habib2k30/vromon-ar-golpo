@@ -569,6 +569,18 @@ body.map-popup-open{overflow:hidden}
 }
 /* বাসের রোড স্ট্রিপ ফুটারের একদম ওপরে — orange লাইন নেই */
 .site-footer{padding-top:0}
+/* রোডের পেছনে কোনো ব্যাকগ্রাউন্ড ব্যান্ড নয় — স্ট্রিপ স্বচ্ছ, পেজের সাদা ব্যাকগ্রাউন্ডের সঙ্গে মেশে;
+   ফুটারের হালকা গ্রেডিয়েন্ট+ছবি শুরু হয় রোড স্ট্রিপের নিচ থেকে (কলাম এলাকায়) */
+.site-footer{background:linear-gradient(180deg,transparent 0,transparent 132px,#ffffff 132px,#fff7ed 55%,#ffeedd 100%);overflow:visible}
+.site-footer::after{top:132px}
+.site-footer>.footer-route{background:transparent;overflow:visible;position:relative;z-index:2;padding-top:22px;padding-bottom:26px}
+.footer-route-track{overflow:visible}
+.route-stop.active{z-index:5}
+@media(max-width:640px){
+  .site-footer{background:linear-gradient(180deg,transparent 0,transparent 120px,#ffffff 120px,#fff7ed 55%,#ffeedd 100%)}
+  .site-footer::after{top:120px}
+  .site-footer>.footer-route{padding-top:18px;padding-bottom:22px}
+}
 
 /* ===== 'পড়ে দেখুন' স্ট্রিপ (পোস্ট তালিকায় প্রতি ৬ কার্ডের পর) =====
    অনুভূমিক স্ক্রলযোগ্য ছোট কার্ড: বামে ক্যাটাগরি+শিরোনাম+পড়ুন পিল,
