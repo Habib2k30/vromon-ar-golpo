@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "খুলনা"
 date: 2026-12-16
 description: "সুন্দরবন করমজল: হরিণ ও কুমির প্রজনন কেন্দ্র, মংলা থেকে নৌকা, বন বিভাগের অনুমতি, বন্ধের মৌসুম, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Deers_of_Sundarbans_17.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Deers_of_Sundarbans_17.jpg?width=900"
 cover_credit: "করমজলে চিত্রা হরিণ, সুন্দরবন — ছবি: Fabian Roudra Baroi, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি। **প্রতি বছর ১ জুন থেকে ৩১ আগস্ট সুন্দরবনে পর্যটক প্রবেশ সাধারণত বন্ধ থাকে** বলে জানা যায় — যাওয়ার আগে বন বিভাগের সর্বশেষ নোটিশ মিলিয়ে নিন
 - **আনুমানিক খরচ:** ঢাকা থেকে একদিনের ট্রিপে জনপ্রতি প্রায় ৳২,০৫০–৩,৩৭০ (বিস্তারিত নিচে)
 
-![করমজলে চিত্রা হরিণ, সুন্দরবন](https://commons.wikimedia.org/wiki/Special:FilePath/Deers_of_Sundarbans_17.jpg?width=1200)
+![করমজলে চিত্রা হরিণ, সুন্দরবন](https://commons.wikimedia.org/wiki/Special:FilePath/Deers_of_Sundarbans_17.jpg?width=900)
 *ছবি: Fabian Roudra Baroi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Deers_of_Sundarbans_17.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -64,7 +64,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** হাঁটাপথ ছেড়ে কাদায় নামবেন না, দল ও গাইডের সঙ্গে থাকুন; একবার ব্যবহারের প্লাস্টিক বনে ফেলবেন না।
 
-![সুন্দরবনের ম্যানগ্রোভ বন](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans02.jpg?width=1200)
+![সুন্দরবনের ম্যানগ্রোভ বন](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans02.jpg?width=900)
 *ছবি: Proshikok, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sundarbans02.jpg)*
 
 ### ৩. পশুর নদীর নৌভ্রমণ

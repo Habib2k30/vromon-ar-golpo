@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নেত্রকোণা"
 date: 2026-12-16
 description: "সুসং দুর্গাপুর নেত্রকোণা: সোমেশ্বরী নদী, হাজং-গারো সংস্কৃতি, সুসং রাজবাড়ি, রানীখং মিশন, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Someshwari_River,_Durgapur,_Netrokona_1.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Someshwari_River,_Durgapur,_Netrokona_1.jpg?width=900"
 cover_credit: "সোমেশ্বরী নদী, দুর্গাপুর, নেত্রকোণা — ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 3.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি; বর্ষায় নদীতে হঠাৎ ঢল নামতে পারে
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,২০০–৩,৮০০ (বিস্তারিত নিচে)
 
-![সোমেশ্বরী নদী, দুর্গাপুর, নেত্রকোণা](https://commons.wikimedia.org/wiki/Special:FilePath/Someshwari_River,_Durgapur,_Netrokona_1.jpg?width=1200)
+![সোমেশ্বরী নদী, দুর্গাপুর, নেত্রকোণা](https://commons.wikimedia.org/wiki/Special:FilePath/Someshwari_River,_Durgapur,_Netrokona_1.jpg?width=900)
 *ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Someshwari_River,_Durgapur,_Netrokona_1.jpg)*
 
 ## নেত্রকোণা শহর থেকে যাওয়ার উপায়

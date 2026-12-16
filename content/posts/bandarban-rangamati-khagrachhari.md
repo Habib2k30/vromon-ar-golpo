@@ -3,7 +3,7 @@ title: "পাহাড়ে কোথায় যাবেন — বান�
 category: "ভ্রমণ টিপস"
 date: 2026-11-01
 description: "বান্দরবান, রাঙ্গামাটি নাকি খাগড়াছড়ি: খরচ ও তুলনা"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilachal,_Bandarban_(06).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilachal,_Bandarban_(06).jpg?width=900"
 cover_credit: "নীলাচল থেকে বান্দরবানের পাহাড়ের দৃশ্য — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -24,7 +24,7 @@ draft: false
 - **খরচ (২ দিন ১ রাত, জনপ্রতি):** রাঙ্গামাটি প্রায় ৳৩,৮০০–৫,৮০০; বান্দরবান প্রায় ৳৪,০০০–৬,৪৫০; খাগড়াছড়ি প্রায় ৳৩,৬০০–৭,০০০ (নন-এসি বাস, দলে ভাগ করে জিপ/নৌকা)
 - **সবচেয়ে উপযুক্ত সময়:** নভেম্বর–ফেব্রুয়ারি সবচেয়ে আরামদায়ক; মেঘ আর ঝর্ণার জন্য বর্ষা-শরৎ, তবে সতর্কতা বেশি
 
-![নৌকা থেকে কাপ্তাই লেকের দৃশ্য, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Kaptai_Lake_seen_from_Boat_(02).jpg?width=1200)
+![নৌকা থেকে কাপ্তাই লেকের দৃশ্য, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Kaptai_Lake_seen_from_Boat_(02).jpg?width=900)
 *ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kaptai_Lake_seen_from_Boat_(02).jpg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো
@@ -54,7 +54,7 @@ draft: false
 
 বিস্তারিত গাইডটি এখানে পড়ুন — <a href="bandarban-travel-guide" style="color: blue; text-decoration: underline; font-weight: bold;">বান্দরবান ভ্রমণ গাইড</a>
 
-![নীলাচল থেকে বান্দরবানের পাহাড়ের দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Nilachal,_Bandarban_(06).jpg?width=1200)
+![নীলাচল থেকে বান্দরবানের পাহাড়ের দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Nilachal,_Bandarban_(06).jpg?width=900)
 *ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nilachal,_Bandarban_(06).jpg)*
 
 ### ২. রাঙ্গামাটি — কাপ্তাই লেক আর শান্ত নৌকা ভ্রমণ
@@ -73,7 +73,7 @@ draft: false
 
 বিস্তারিত গাইডটি এখানে পড়ুন — <a href="rangamati-travel-guide" style="color: blue; text-decoration: underline; font-weight: bold;">রাঙ্গামাটি ভ্রমণ গাইড</a>
 
-![শুভলং ঝরনা, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Shuvolong_Waterfall_05.jpg?width=1200)
+![শুভলং ঝরনা, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Shuvolong_Waterfall_05.jpg?width=900)
 *ছবি: Riaz, Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shuvolong_Waterfall_05.jpg)*
 
 ### ৩. খাগড়াছড়ি — গুহা, ঝর্ণা আর শহরকেন্দ্রিক ঘোরাঘুরি
@@ -92,7 +92,7 @@ draft: false
 
 বিস্তারিত গাইডটি এখানে পড়ুন — <a href="khagrachhari-travel-guide" style="color: blue; text-decoration: underline; font-weight: bold;">খাগড়াছড়ি ভ্রমণ গাইড</a>
 
-![আলুটিলা গুহা (মাতাই হাকর), খাগড়াছড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Matai_Hakor_cave_of_Alutila.jpg?width=1200)
+![আলুটিলা গুহা (মাতাই হাকর), খাগড়াছড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Matai_Hakor_cave_of_Alutila.jpg?width=900)
 *ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC BY লাইসেন্স) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Matai_Hakor_cave_of_Alutila.jpg)*
 
 ## এক নজরে তুলনা
@@ -108,7 +108,7 @@ draft: false
 
 সহজ করে বললে — ভ্রমণ আর গল্প-র পাঠকদের জন্য আমাদের পরামর্শ: প্রথমবার পাহাড়ে গেলে বা পরিবার নিয়ে গেলে রাঙ্গামাটি; মেঘ আর উঁচু পাহাড়ই মূল লক্ষ্য হলে এবং প্রশাসনের নির্দেশনা অনুকূলে থাকলে বান্দরবান; আর গুহা-ঝর্ণাসহ একটু ভিন্ন অভিজ্ঞতা চাইলে খাগড়াছড়ি।
 
-![হার্টিকালচার হেরিটেজ পার্কের ঝুলন্ত ব্রিজ, খাগড়াছড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Hanging_Bridge,_Khagrachhari.jpg?width=1200)
+![হার্টিকালচার হেরিটেজ পার্কের ঝুলন্ত ব্রিজ, খাগড়াছড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Hanging_Bridge,_Khagrachhari.jpg?width=900)
 *ছবি: ANKAN GHOSH DASTIDER, Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hanging_Bridge,_Khagrachhari.jpg)*
 
 ## খরচের ধারণা

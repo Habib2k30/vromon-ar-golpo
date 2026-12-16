@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নীলফামারী"
 date: 2026-12-16
 description: "নীলফামারীর নীলসাগর দিঘি: ইতিহাস, পরিযায়ী পাখি, বারুণী মেলা, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilsagor_dighi.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilsagor_dighi.jpg?width=900"
 cover_credit: "নীলফামারীর নীলসাগর দিঘি — ছবি: N M Shariful Islam Sohel, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকালের দিকে পাখি দেখার জন্য সবচেয়ে ভালো
 - **আনুমানিক খরচ:** নীলফামারী শহর থেকে জনপ্রতি প্রায় ৳৩৭০–৬৭০ (যাতায়াত, প্রবেশ ফি ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![নীলফামারীর নীলসাগর দিঘি](https://commons.wikimedia.org/wiki/Special:FilePath/Nilsagor_dighi.jpg?width=1200)
+![নীলফামারীর নীলসাগর দিঘি](https://commons.wikimedia.org/wiki/Special:FilePath/Nilsagor_dighi.jpg?width=900)
 *ছবি: N M Shariful Islam Sohel, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nilsagor_dighi.jpg)*
 
 ## নীলফামারী শহর থেকে যাওয়ার উপায়

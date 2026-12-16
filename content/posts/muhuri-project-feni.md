@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ফেনী"
 date: 2026-12-16
 description: "মুহুরী প্রজেক্ট ফেনী: সোনাগাজীতে তিন নদীর মোহনায় বাঁধ ও জলকপাট, বায়ুবিদ্যুতের পাখা, শীতের পাখি, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/DinggiNaiaka.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/DinggiNaiaka.jpg?width=900"
 cover_credit: "মুহুরী প্রজেক্টের পাশে বায়ু বিদ্যুৎ কেন্দ্র, সোনাগাজী, ফেনী — ছবি: Nibid Anowar, Wikimedia Commons"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, বিকেলের দিকে
 - **আনুমানিক খরচ:** ঢাকা থেকে একদিনে জনপ্রতি প্রায় ৳১,৫০০–২,৫০০ (যাতায়াত ও খাওয়াসহ)
 
-![মুহুরী প্রজেক্টের পাশে বায়ু বিদ্যুৎ কেন্দ্র, সোনাগাজী](https://commons.wikimedia.org/wiki/Special:FilePath/DinggiNaiaka.jpg?width=1200)
+![মুহুরী প্রজেক্টের পাশে বায়ু বিদ্যুৎ কেন্দ্র, সোনাগাজী](https://commons.wikimedia.org/wiki/Special:FilePath/DinggiNaiaka.jpg?width=900)
 *মুহুরী প্রজেক্টের পাশে বায়ু বিদ্যুৎ কেন্দ্র, সোনাগাজী — ছবি: Nibid Anowar, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:DinggiNaiaka.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

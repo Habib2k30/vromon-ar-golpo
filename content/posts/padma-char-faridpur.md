@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ফরিদপুর"
 date: 2026-12-04
 description: "ফরিদপুরের ধলার মোড় ও সিঅ্যান্ডবি ঘাট থেকে পদ্মার চর: নৌকা-ট্রলারে চরে যাওয়া, সূর্যাস্ত, কিভাবে যাবেন, সতর্কতা ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_in_Dhalar_Morr_of_Faridpur_Sadar_Upazila.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_in_Dhalar_Morr_of_Faridpur_Sadar_Upazila.jpg?width=900"
 cover_credit: "ফরিদপুরের ধলার মোড়ে পদ্মা নদী — ছবি: Sakib8785, Wikimedia Commons (CC BY)"
 popular: false
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, বিকেল থেকে সূর্যাস্ত পর্যন্ত
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,০৬০–১,৭০০ (বাস, স্থানীয় যাতায়াত, নৌকা ও খাবারসহ; বিস্তারিত নিচে)
 
-![ফরিদপুরের ধলার মোড়ে পদ্মা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_in_Dhalar_Morr_of_Faridpur_Sadar_Upazila.jpg?width=1200)
+![ফরিদপুরের ধলার মোড়ে পদ্মা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_in_Dhalar_Morr_of_Faridpur_Sadar_Upazila.jpg?width=900)
 *ছবি: Sakib8785, Wikimedia Commons (CC BY) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_River_in_Dhalar_Morr_of_Faridpur_Sadar_Upazila.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -80,7 +80,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** এগুলো মানুষের বসতি, পর্যটনকেন্দ্র নয় — স্থানীয়দের বিরক্ত করবেন না, ছবি তোলার আগে অনুমতি নিন। সঙ্গে পানি ও হালকা খাবার রাখুন, নগদ টাকা রাখুন। নৌকায় লাইফ জ্যাকেট আছে কিনা দেখে নিন।
 
-![ফরিদপুর সদর উপজেলায় পদ্মার চর](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Char_of_Faridpur_Sadar_Upazila.jpg?width=1200)
+![ফরিদপুর সদর উপজেলায় পদ্মার চর](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Char_of_Faridpur_Sadar_Upazila.jpg?width=900)
 *ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_Char_of_Faridpur_Sadar_Upazila.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নড়াইল"
 date: 2026-12-16
 description: "নড়াইল জমিদার বাড়ি ও হাটবাড়িয়া জমিদার বাড়ির ধ্বংসাবশেষ: ইতিহাস, বাঁধাঘাট, ঢাকা থেকে যাওয়ার উপায়, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/হাটবাড়িয়া_জমিদার_বাড়ি.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/হাটবাড়িয়া_জমিদার_বাড়ি.jpg?width=900"
 cover_credit: "হাটবাড়িয়া জমিদার বাড়ির দৃশ্য, নড়াইল — ছবি: Md. Sayeem Sarower, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকাল বা বিকেলের আলোয়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳১,০৪০–২,১০০ (বিস্তারিত নিচে)
 
-![হাটবাড়িয়া জমিদার বাড়ির দৃশ্য, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/হাটবাড়িয়া_জমিদার_বাড়ি.jpg?width=1200)
+![হাটবাড়িয়া জমিদার বাড়ির দৃশ্য, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/হাটবাড়িয়া_জমিদার_বাড়ি.jpg?width=900)
 *ছবি: Md. Sayeem Sarower, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:হাটবাড়িয়া_জমিদার_বাড়ি.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -81,7 +81,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** সিঁড়ির কিছু অংশ ভাঙা ও পিচ্ছিল থাকতে পারে — সাবধানে নামুন।
 
-![চিত্রা নদীর তীরে বাঁধা ঘাট, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/চিত্রা_নদীর_তীরে_বাঁধা_ঘাট,_নড়াইল.jpg?width=1200)
+![চিত্রা নদীর তীরে বাঁধা ঘাট, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/চিত্রা_নদীর_তীরে_বাঁধা_ঘাট,_নড়াইল.jpg?width=900)
 *ছবি: Mamunkhl, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:চিত্রা_নদীর_তীরে_বাঁধা_ঘাট,_নড়াইল.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

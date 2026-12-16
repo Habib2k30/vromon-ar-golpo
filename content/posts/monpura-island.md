@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ভোলা"
 date: 2026-12-16
 description: "মনপুরা দ্বীপ ভোলা: দখিনা হাওয়া সৈকত, ম্যানগ্রোভ বন, হরিণ, সদরঘাট থেকে সরাসরি লঞ্চে যাওয়ার উপায়, থাকা ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/River_Erosion_Padma_River_Bangladesh_Monpura_Dec_2009.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/River_Erosion_Padma_River_Bangladesh_Monpura_Dec_2009.jpg?width=900"
 cover_credit: "মনপুরায় মেঘনার ভাঙন (২০০৯ সালের ছবি), ভোলা — ছবি: Afzal Hossain Noman, Wikimedia Commons (কপিরাইটধারীর অনুমতিতে কৃতিত্বসহ ব্যবহারযোগ্য)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি — নদী শান্ত থাকে
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,২০০–৩,৯০০ (ডেকের লঞ্চে; বিস্তারিত নিচে)
 
-![মনপুরায় মেঘনার ভাঙন, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/River_Erosion_Padma_River_Bangladesh_Monpura_Dec_2009.jpg?width=1200)
+![মনপুরায় মেঘনার ভাঙন, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/River_Erosion_Padma_River_Bangladesh_Monpura_Dec_2009.jpg?width=900)
 *মনপুরায় মেঘনার ভাঙন (২০০৯ সালের ছবি) — ছবি: Afzal Hossain Noman, Wikimedia Commons (কপিরাইটধারীর অনুমতিতে কৃতিত্বসহ ব্যবহারযোগ্য) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:River_Erosion_Padma_River_Bangladesh_Monpura_Dec_2009.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -91,7 +91,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ল্যান্ডিং স্টেশনের অবস্থা ও যাতায়াতের নিয়ম স্থানীয়ভাবে জেনে নিন; ভাঙনপ্রবণ পাড়ের একদম ধারে যাবেন না।
 
-![ভোলায় ফেরি থেকে মেঘনা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Meghna_River_view_from_ferry,_Bhola_District,_Bangladesh.jpg?width=1200)
+![ভোলায় ফেরি থেকে মেঘনা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Meghna_River_view_from_ferry,_Bhola_District,_Bangladesh.jpg?width=900)
 *ভোলায় ফেরি থেকে মেঘনা নদীর দৃশ্য — ছবি: Jubayer Islam Tawhid, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Meghna_River_view_from_ferry,_Bhola_District,_Bangladesh.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

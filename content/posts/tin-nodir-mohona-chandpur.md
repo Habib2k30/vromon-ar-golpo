@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চাঁদপুর"
 date: 2026-12-15
 description: "তিন নদীর মোহনা চাঁদপুর: পদ্মা-মেঘনা-ডাকাতিয়ার মিলন, বড় স্টেশন মোলহেড, সূর্যাস্ত, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Boro%20Station.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Boro%20Station.jpg?width=900"
 cover_credit: "বড় স্টেশন মোলহেড থেকে তিন নদীর মোহনা, চাঁদপুর — ছবি: DelwarHossain, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চের বিকেল থেকে সন্ধ্যা
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳১,০০০–১,৯০০
 
-![বড় স্টেশন মোলহেড থেকে তিন নদীর মোহনা, চাঁদপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Boro%20Station.jpg?width=1200)
+![বড় স্টেশন মোলহেড থেকে তিন নদীর মোহনা, চাঁদপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Boro%20Station.jpg?width=900)
 *বড় স্টেশন মোলহেড থেকে তিন নদীর মোহনা, চাঁদপুর — ছবি: DelwarHossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandpur%20Boro%20Station.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঝিনাইদহ"
 date: 2026-12-16
 description: "ঝিনাইদহের কালীগঞ্জের বারোবাজার: পঞ্চদশ শতকের সুলতানি আমলের মসজিদ, দিঘি ও মাজারের প্রত্ন এলাকা — ইতিহাস, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jhenaidah_GolakataMosque_20Mar14_IMG_7001.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jhenaidah_GolakataMosque_20Mar14_IMG_7001.jpg?width=900"
 cover_credit: "বারোবাজারের গলাকাটা মসজিদ, ঝিনাইদহ — ছবি: Kazi Rashed Abdallah, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, শীতের সকাল বা বিকেল
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳১,৬০০–২,৭০০ (বিস্তারিত নিচে)
 
-![বারোবাজারের গলাকাটা মসজিদ, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/Jhenaidah_GolakataMosque_20Mar14_IMG_7001.jpg?width=1200)
+![বারোবাজারের গলাকাটা মসজিদ, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/Jhenaidah_GolakataMosque_20Mar14_IMG_7001.jpg?width=900)
 *ছবি: Kazi Rashed Abdallah, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jhenaidah_GolakataMosque_20Mar14_IMG_7001.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -67,7 +67,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** দেয়ালে হাত দিয়ে ঘষা বা ইট-টেরাকোটা খুলে নেওয়া একদমই করবেন না; এগুলো জাতীয় সম্পদ।
 
-![জোড়বাংলা মসজিদ, বারোবাজার, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/Jor_Bangla_Mosque.jpg?width=1200)
+![জোড়বাংলা মসজিদ, বারোবাজার, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/Jor_Bangla_Mosque.jpg?width=900)
 *ছবি: Moon Taha Noor Jui, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jor_Bangla_Mosque.jpg)*
 
 ### ৩. গোরার মসজিদ

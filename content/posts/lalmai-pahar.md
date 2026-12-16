@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কুমিল্লা"
 date: 2026-12-15
 description: "লালমাই পাহাড় কুমিল্লা: লাল মাটির নিচু পাহাড়শ্রেণি, চণ্ডীমুড়া মন্দির, ময়নামতির প্রত্নস্থল, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalmai%2C_comilla_%285%29.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalmai%2C_comilla_%285%29.jpg?width=900"
 cover_credit: "কুমিল্লার লালমাই পাহাড়ের লাল মাটির ঢাল — ছবি: Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকাল বা বিকেল
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳৯০০–১,৯০০
 
-![কুমিল্লার লালমাই পাহাড়ের লাল মাটির ঢাল](https://commons.wikimedia.org/wiki/Special:FilePath/Lalmai%2C_comilla_%285%29.jpg?width=1200)
+![কুমিল্লার লালমাই পাহাড়ের লাল মাটির ঢাল](https://commons.wikimedia.org/wiki/Special:FilePath/Lalmai%2C_comilla_%285%29.jpg?width=900)
 *কুমিল্লার লালমাই পাহাড়ের লাল মাটির ঢাল — ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalmai%2C_comilla_%285%29.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

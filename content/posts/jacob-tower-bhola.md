@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ভোলা"
 date: 2026-12-16
 description: "জ্যাকব টাওয়ার চরফ্যাশন ভোলা: ২২৫ ফুট ওয়াচ টাওয়ার, ইতিহাস, টিকিট, সদরঘাট থেকে লঞ্চে যাওয়ার উপায়, থাকা ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jakob_Watch_Tower.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jakob_Watch_Tower.jpg?width=900"
 cover_credit: "জ্যাকব টাওয়ার, চরফ্যাশন, ভোলা — ছবি: Syfullah Nabil, Wikimedia Commons (CC BY 4.0)"
 popular: false
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, বিকেলের দিকে সূর্যাস্তের আলোয়
 - **আনুমানিক খরচ:** ঢাকা থেকে ১ রাত থেকে ঘুরলে জনপ্রতি প্রায় ৳১,৯০০–৩,৮০০ (ডেকের লঞ্চে; বিস্তারিত নিচে)
 
-![জ্যাকব টাওয়ার, চরফ্যাশন, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Jakob_Watch_Tower.jpg?width=1200)
+![জ্যাকব টাওয়ার, চরফ্যাশন, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Jakob_Watch_Tower.jpg?width=900)
 *ছবি: Syfullah Nabil, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jakob_Watch_Tower.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -66,7 +66,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** শিশু পার্কের প্রবেশ ফি আলাদা প্রায় ৳২০ বলে জানা যায়; ফেরার লঞ্চের সময় মাথায় রেখে ঘুরুন।
 
-![চরফ্যাশন এলাকার স্যাটেলাইট ছবি, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Charfasson,_Bangladesh.jpg?width=1200)
+![চরফ্যাশন এলাকার স্যাটেলাইট ছবি, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Charfasson,_Bangladesh.jpg?width=900)
 *চরফ্যাশন এলাকার স্যাটেলাইট ছবি — ছবি: Axelspace Corp., Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Charfasson,_Bangladesh.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

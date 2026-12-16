@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নেত্রকোণা"
 date: 2026-12-16
 description: "বিরিশিরি চীনামাটির পাহাড় নেত্রকোণা: বিজয়পুরের সাদা-গোলাপি টিলা ও নীল হ্রদ, কিভাবে যাবেন, নিরাপত্তা, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hill_of_China_clay,_Bijoypur,_Netrokona.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hill_of_China_clay,_Bijoypur,_Netrokona.jpg?width=900"
 cover_credit: "বিজয়পুরের চীনামাটির পাহাড়, দুর্গাপুর, নেত্রকোণা — ছবি: কুপি বাতি, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, শুকনো মৌসুমে; বর্ষায় টিলা পিচ্ছিল হয়
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,২০০–৩,৮০০ (বিস্তারিত নিচে)
 
-![বিজয়পুরের চীনামাটির পাহাড়, নেত্রকোণা](https://commons.wikimedia.org/wiki/Special:FilePath/Hill_of_China_clay,_Bijoypur,_Netrokona.jpg?width=1200)
+![বিজয়পুরের চীনামাটির পাহাড়, নেত্রকোণা](https://commons.wikimedia.org/wiki/Special:FilePath/Hill_of_China_clay,_Bijoypur,_Netrokona.jpg?width=900)
 *ছবি: কুপি বাতি, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hill_of_China_clay,_Bijoypur,_Netrokona.jpg)*
 
 ## নেত্রকোণা শহর থেকে যাওয়ার উপায়

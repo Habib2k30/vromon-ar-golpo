@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "দিনাজপুর"
 date: 2026-12-16
 description: "রামসাগর দিনাজপুর: দেশের বড় মানবসৃষ্ট দিঘির ইতিহাস, জাতীয় উদ্যান, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Fishing_in_Ramsagor.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Fishing_in_Ramsagor.jpg?width=900"
 cover_credit: "দিনাজপুরের রামসাগর দিঘি — ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকাল বা বিকেল; শীতের সকালে কুয়াশার মধ্যে দিঘির দৃশ্য বিশেষ সুন্দর
 - **আনুমানিক খরচ:** দিনাজপুর শহর থেকে ঘুরে এলে জনপ্রতি প্রায় ৳২৫০–৬০০ (বিস্তারিত নিচে)
 
-![রামসাগর দিঘি, দিনাজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Fishing_in_Ramsagor.jpg?width=1200)
+![রামসাগর দিঘি, দিনাজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Fishing_in_Ramsagor.jpg?width=900)
 *ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Fishing_in_Ramsagor.jpg)*
 
 ## দিনাজপুর শহর থেকে যাওয়ার উপায়

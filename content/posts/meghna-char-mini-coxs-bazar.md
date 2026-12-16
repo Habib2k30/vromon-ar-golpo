@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চাঁদপুর"
 date: 2026-12-16
 description: "মেঘনা চর চাঁদপুর: মিনি কক্সবাজার নামে পরিচিত বালুচর, ট্রলারে যাওয়া, নিরাপত্তা সতর্কতা, কিভাবে যাবেন ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mini_Cox%27s_Bazar_Chandpur.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mini_Cox%27s_Bazar_Chandpur.jpg?width=900"
 cover_credit: "চাঁদপুরের মেঘনা চর (মিনি কক্সবাজার), ২০১৯ — ছবি: Wikimedia Commons"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি; বর্ষায় চর ডুবে যেতে পারে ও ঝুঁকি বাড়ে
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳১,২০০–২,৩০০ (ট্রলার ভাগ করে)
 
-![চাঁদপুরের মেঘনা চর (মিনি কক্সবাজার), ২০১৯](https://commons.wikimedia.org/wiki/Special:FilePath/Mini_Cox%27s_Bazar_Chandpur.jpg?width=1200)
+![চাঁদপুরের মেঘনা চর (মিনি কক্সবাজার), ২০১৯](https://commons.wikimedia.org/wiki/Special:FilePath/Mini_Cox%27s_Bazar_Chandpur.jpg?width=900)
 *চাঁদপুরের মেঘনা চর (মিনি কক্সবাজার), ২০১৯ — ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mini_Cox%27s_Bazar_Chandpur.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

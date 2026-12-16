@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নোয়াখালী"
 date: 2026-12-16
 description: "নিঝুম দ্বীপ নোয়াখালী: হাতিয়া হয়ে লঞ্চ-ট্রলারে যাওয়ার উপায়, চিত্রা হরিণ, কেওড়া বন, থাকা, আনুমানিক খরচ, সেরা সময় ও নিরাপত্তা টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(03).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(03).jpg?width=900"
 cover_credit: "নিঝুম দ্বীপের বন ও প্রকৃতি, নোয়াখালী — ছবি: সাইফুল আপু (Md Saiful Islam Khan), Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি; মোটামুটি অক্টোবর থেকে এপ্রিলের মাঝামাঝি পর্যন্ত যাওয়া যায় বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে ডেকে গেলে জনপ্রতি প্রায় ৳৪,০০০–৬,৫০০ (২ দিন, যাতায়াত-থাকা-খাওয়াসহ; বিস্তারিত নিচে)
 
-![নিঝুম দ্বীপের বন ও প্রকৃতি](https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(03).jpg?width=1200)
+![নিঝুম দ্বীপের বন ও প্রকৃতি](https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(03).jpg?width=900)
 *ছবি: সাইফুল আপু (Md Saiful Islam Khan), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nijhum_Dwip_(03).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -52,7 +52,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** হরিণের পেছনে দৌড়াবেন না, খাবার দেবেন না, জোরে শব্দ করবেন না। নৌকায় লাইফ জ্যাকেট ব্যবহার করুন।
 
-![নিঝুম দ্বীপের কেওড়া বন ও সৈকত](https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(05).jpg?width=1200)
+![নিঝুম দ্বীপের কেওড়া বন ও সৈকত](https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(05).jpg?width=900)
 *ছবি: সাইফুল আপু (Md Saiful Islam Khan), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nijhum_Dwip_(05).jpg)*
 
 ### ২. নামার বাজার সৈকত

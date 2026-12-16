@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "টাঙ্গাইল"
 date: 2026-12-05
 description: "যমুনা সেতু টাঙ্গাইল: পূর্ব পাড়ের যমুনা রিসোর্ট এলাকা, নদীর পাড়ে সূর্যাস্ত, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge).jpg?width=900"
 cover_credit: "যমুনা নদীর ওপর যমুনা বহুমুখী সেতু — ছবি: Mahbub Shaheed, Wikimedia Commons (CC BY-SA 2.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, বিকেল ও সূর্যাস্তের সময়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,০০০–২,২০০, রিসোর্টে থাকা-খাওয়া ছাড়া (বিস্তারিত নিচে)
 
-![যমুনা নদীর ওপর যমুনা বহুমুখী সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge).jpg?width=1200)
+![যমুনা নদীর ওপর যমুনা বহুমুখী সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge).jpg?width=900)
 *ছবি: Mahbub Shaheed, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangabandhu_Bridge_(Jamuna_Multi-purpose_Bridge).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -75,7 +75,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** এটি সিরাজগঞ্জ জেলায় পড়ে; সেতু পার হতে যানবাহন লাগবে, হেঁটে পার হওয়া যায় না। প্রবেশ ফি থাকলে গেটে যাচাই করুন।
 
-![যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা](https://commons.wikimedia.org/wiki/Special:FilePath/Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg?width=1200)
+![যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা](https://commons.wikimedia.org/wiki/Special:FilePath/Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg?width=900)
 *ছবি: Ashraful Islam Shimul, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

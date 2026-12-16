@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মেহেরপুর"
 date: 2026-12-16
 description: "আমঝুপি নীলকুঠি মেহেরপুর: কাজলা নদীর পাড়ে ব্রিটিশ নীলকরদের কুঠির ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Amjhupi_Kuthi.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Amjhupi_Kuthi.jpg?width=900"
 cover_credit: "আমঝুপি নীলকুঠি, মেহেরপুর — ছবি: Masum-al-hasan, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকাল বা বিকেল
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳৩,২০০–৫,৫০০ (বিস্তারিত নিচে)
 
-![আমঝুপি নীলকুঠি, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Amjhupi_Kuthi.jpg?width=1200)
+![আমঝুপি নীলকুঠি, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Amjhupi_Kuthi.jpg?width=900)
 *ছবি: Masum-al-hasan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Amjhupi_Kuthi.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -67,7 +67,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ভাঙা ভবনের ভেতরে ঢুকবেন না; বাগান ব্যক্তিগত জমি হতে পারে, অনুমতি ছাড়া গাছ থেকে আম পাড়বেন না।
 
-![আমঝুপি নীলকুঠির আমবাগান, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Mango_Garden_in_Amjhupi_Neelkuthi_.jpg?width=1200)
+![আমঝুপি নীলকুঠির আমবাগান, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Mango_Garden_in_Amjhupi_Neelkuthi_.jpg?width=900)
 *ছবি: Salim Khandoker, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mango_Garden_in_Amjhupi_Neelkuthi_.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

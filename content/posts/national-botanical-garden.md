@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-08
 description: "জাতীয় উদ্ভিদ উদ্যান মিরপুর ঢাকা: ইতিহাস, গাছপালা ও লেক, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/National_Botanical_Garden_(26).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/National_Botanical_Garden_(26).jpg?width=900"
 cover_credit: "মিরপুরের জাতীয় উদ্ভিদ উদ্যান, ঢাকা — ছবি: Yahya, Wikimedia Commons (CC BY-SA)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকালের দিকে; প্রতিদিন খোলা থাকে বলে জানা যায়
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২৩০–৫৩০ (ঢাকার ভেতর থেকে যাতায়াত, প্রবেশ ফি ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![জাতীয় উদ্ভিদ উদ্যান, মিরপুর ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/National_Botanical_Garden_(26).jpg?width=1200)
+![জাতীয় উদ্ভিদ উদ্যান, মিরপুর ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/National_Botanical_Garden_(26).jpg?width=900)
 *ছবি: Yahya, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:National_Botanical_Garden_(26).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** আরামদায়ক জুতা পরুন, উদ্যান অনেক বড় — কয়েক কিলোমিটার হাঁটা হয়ে যেতে পারে। মূল পথে থাকুন, নির্জন কোণে একা যাওয়া এড়িয়ে চলুন।
 
-![জাতীয় উদ্ভিদ উদ্যানের সবুজ, মিরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/National_Botanical_Garden_(23).jpg?width=1200)
+![জাতীয় উদ্ভিদ উদ্যানের সবুজ, মিরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/National_Botanical_Garden_(23).jpg?width=900)
 *ছবি: Yahya, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:National_Botanical_Garden_(23).jpg)*
 
 ### ২. লেক, সেতু ও পদ্ম-শাপলার পুকুর

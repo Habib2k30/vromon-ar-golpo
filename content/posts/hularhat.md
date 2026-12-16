@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পিরোজপুর"
 date: 2026-12-16
 description: "হুলারহাট পিরোজপুর: শত বছরের লঞ্চ টার্মিনাল, কালীগঙ্গা নদীর ঘাট, ঢাকা থেকে লঞ্চ ও বাসে যাওয়ার উপায়, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sadarghat_river_port_Bangladesh.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sadarghat_river_port_Bangladesh.jpg?width=900"
 cover_credit: "ঢাকার সদরঘাট লঞ্চ টার্মিনাল — এখান থেকেই হুলারহাটের লঞ্চ ছাড়ে (হুলারহাটের নিজস্ব ছবি নয়) — ছবি: Shafiul Islam Shaikot, Wikimedia Commons (CC BY 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ আরামদায়ক; লঞ্চ ছাড়া-পৌঁছানোর সময় মিলিয়ে গেলে ঘাট সবচেয়ে জীবন্ত দেখা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতের পিরোজপুর সফরে জনপ্রতি প্রায় ৳২,৫০০–৪,২০০ (২ জন এক রুম ভাগ করে নিলে; বিস্তারিত নিচে)
 
-![ঢাকার সদরঘাট লঞ্চ টার্মিনাল, যেখান থেকে হুলারহাটের লঞ্চ ছাড়ে](https://commons.wikimedia.org/wiki/Special:FilePath/Sadarghat_river_port_Bangladesh.jpg?width=1200)
+![ঢাকার সদরঘাট লঞ্চ টার্মিনাল, যেখান থেকে হুলারহাটের লঞ্চ ছাড়ে](https://commons.wikimedia.org/wiki/Special:FilePath/Sadarghat_river_port_Bangladesh.jpg?width=900)
 *ছবিটি ঢাকার সদরঘাটের, হুলারহাটের নয় — ছবি: Shafiul Islam Shaikot, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sadarghat_river_port_Bangladesh.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

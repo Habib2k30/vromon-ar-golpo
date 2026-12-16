@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সিলেট"
 date: 2026-12-16
 description: "হযরত শাহজালাল মাজার সিলেট: ইতিহাস, দরগা মসজিদ, জালালি কবুতর, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Hazrat_Shah_Jalal_Sylhet_Bangladesh_42.JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Hazrat_Shah_Jalal_Sylhet_Bangladesh_42.JPG?width=900"
 cover_credit: "হযরত শাহজালাল মাজার, সিলেট — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY-SA 3.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** সারা বছরই যাওয়া যায়; ভিড় এড়াতে সকালের দিকে যাওয়া ভালো, ওরসের সময় প্রচণ্ড ভিড় হয়
 - **আনুমানিক খরচ:** সিলেট শহরের ভেতর থেকে জনপ্রতি প্রায় ৳৩০০–৭০০ (যাতায়াত ও খাবারসহ; বিস্তারিত নিচে)
 
-![হযরত শাহজালাল মাজার, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Hazrat_Shah_Jalal_Sylhet_Bangladesh_42.JPG?width=1200)
+![হযরত শাহজালাল মাজার, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Hazrat_Shah_Jalal_Sylhet_Bangladesh_42.JPG?width=900)
 *ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shrine_of_Hazrat_Shah_Jalal_Sylhet_Bangladesh_42.JPG)*
 
 ## সিলেট থেকে যাওয়ার উপায়

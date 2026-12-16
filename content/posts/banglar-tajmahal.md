@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নারায়ণগঞ্জ"
 date: 2026-12-12
 description: "বাংলার তাজমহল সোনারগাঁও নারায়ণগঞ্জ: আগ্রার তাজমহলের আদলে গড়া স্থাপনা, ইতিহাস, ঢাকা থেকে কিভাবে যাবেন, প্রবেশ ফি ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Banglar_TajMahal.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Banglar_TajMahal.jpg?width=900"
 cover_credit: "বাংলার তাজমহল, সোনারগাঁও, নারায়ণগঞ্জ — ছবি: Armanaziz, Wikimedia Commons (CC লাইসেন্স)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকাল বা বিকেল; প্রতিদিন খোলা থাকে বলে জানা যায়, নির্দিষ্ট বন্ধের দিন নেই
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৫৫০–৯০০ (যাতায়াত, প্রবেশ ফি ও খাবারসহ; বিস্তারিত নিচে)
 
-![বাংলার তাজমহল, সোনারগাঁও, নারায়ণগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Banglar_TajMahal.jpg?width=1200)
+![বাংলার তাজমহল, সোনারগাঁও, নারায়ণগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Banglar_TajMahal.jpg?width=900)
 *ছবি: Armanaziz, Wikimedia Commons (CC লাইসেন্স) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Banglar_TajMahal.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -69,7 +69,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** জলাধারের পানিতে নামবেন না; শিশুদের পাড়ে সাবধানে রাখুন।
 
-![বাংলার তাজমহলের মূল ভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Banglar_Taj.jpg?width=1200)
+![বাংলার তাজমহলের মূল ভবন](https://commons.wikimedia.org/wiki/Special:FilePath/Banglar_Taj.jpg?width=900)
 *ছবি: Mahbub Hossain Shaheed (mahosha), Wikimedia Commons (CC লাইসেন্স) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Banglar_Taj.jpg)*
 
 ### ৩. পিরামিড অংশ

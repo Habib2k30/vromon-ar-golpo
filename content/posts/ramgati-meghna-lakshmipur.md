@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "লক্ষ্মীপুর"
 date: 2026-12-16
 description: "রামগতি মেঘনা নদী লক্ষ্মীপুর: চর আলেকজান্ডারের মেঘনা পাড় ও বাঁধ, সূর্যাস্ত, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও নৌকার নিরাপত্তা টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Meghna%20Beach%2036.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Meghna%20Beach%2036.jpg?width=900"
 cover_credit: "আলেকজান্ডার মেঘনা বীচ, রামগতি, লক্ষ্মীপুর — ছবি: Redmin, Wikimedia Commons (CC BY 4.0)"
 popular: true
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, বিকেলের দিকে
 - **আনুমানিক খরচ:** ঢাকা থেকে একদিনে জনপ্রতি প্রায় ৳১,৮০০–২,৮০০ (যাতায়াত ও খাওয়াসহ)
 
-![আলেকজান্ডার মেঘনা বীচ, রামগতি](https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Meghna%20Beach%2036.jpg?width=1200)
+![আলেকজান্ডার মেঘনা বীচ, রামগতি](https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Meghna%20Beach%2036.jpg?width=900)
 *ছবি: Redmin, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Alexander%20Meghna%20Beach%2036.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

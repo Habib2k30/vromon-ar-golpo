@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পটুয়াখালী"
 date: 2026-12-16
 description: "ফাতরার বন (ফাতরার চর) কুয়াকাটা: টেংরাগিরি অভয়ারণ্যের ম্যানগ্রোভ, নৌকা ও বন বিভাগের অনুমতি, ঢাকা থেকে যাতায়াত, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Patarar_Chor(kuakata).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Patarar_Chor(kuakata).jpg?width=900"
 cover_credit: "ফাতরার চর, কুয়াকাটা — ছবি: Mizan601, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, দিনের বেলায়; অন্ধকার হওয়ার আগেই ফিরতে হয়
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতের কুয়াকাটা ট্রিপে ফাতরার বনসহ জনপ্রতি প্রায় ৳৩,৯০০–৬,৪০০ (নন-এসি বাসে; বিস্তারিত নিচে)
 
-![ফাতরার চর, কুয়াকাটা](https://commons.wikimedia.org/wiki/Special:FilePath/Patarar_Chor(kuakata).jpg?width=1200)
+![ফাতরার চর, কুয়াকাটা](https://commons.wikimedia.org/wiki/Special:FilePath/Patarar_Chor(kuakata).jpg?width=900)
 *ছবি: Mizan601, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Patarar_Chor(kuakata).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

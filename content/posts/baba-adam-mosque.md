@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মুন্সীগঞ্জ"
 date: 2026-12-07
 description: "বাবা আদম মসজিদ মুন্সীগঞ্জ: ১৪৮৩ সালের সুলতানি আমলের ছয় গম্বুজের মসজিদের ইতিহাস, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Adam%27s_Mosque-07.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Adam%27s_Mosque-07.jpg?width=900"
 cover_credit: "রামপালে ১৪৮৩ সালের বাবা আদম মসজিদ — ছবি: SabbirAbeir (md sabbir), Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, নামাজের সময় বাদে দিনের বেলা
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৫০০–১,০০০ (বাস, স্থানীয় যাতায়াত ও খাবারসহ; বিস্তারিত নিচে)
 
-![বাবা আদম মসজিদ, মুন্সীগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Adam%27s_Mosque-07.jpg?width=1200)
+![বাবা আদম মসজিদ, মুন্সীগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Adam%27s_Mosque-07.jpg?width=900)
 *ছবি: SabbirAbeir (md sabbir), Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baba_Adam%27s_Mosque-07.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** চালু মসজিদ — শালীন পোশাক পরে যান, জুতা খুলে ঢুকুন, নামাজের সময় বিরক্ত করবেন না।
 
-![বাবা আদম মসজিদের আরেক দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Adam%27s_Mosque-06.jpg?width=1200)
+![বাবা আদম মসজিদের আরেক দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Adam%27s_Mosque-06.jpg?width=900)
 *ছবি: SabbirAbeir (md sabbir), Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baba_Adam%27s_Mosque-06.jpg)*
 
 ### ২. কালো পাথরের স্তম্ভ ও শিলালিপি

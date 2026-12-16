@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "যশোর"
 date: 2026-12-15
 description: "গদখালী ফুলের বাগান যশোর: বাংলাদেশের ফুলের রাজধানী, ভোরের পাইকারি ফুলের বাজার, পানিসারার ফুলের ক্ষেত, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Harvesting_Marigold_Flowers.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Harvesting_Marigold_Flowers.jpg?width=900"
 cover_credit: "গদখালী, ঝিকরগাছায় গাঁদা ফুল তোলা — ছবি: Muhammad Amdad Hossain, Wikimedia Commons"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** ডিসেম্বর–ফেব্রুয়ারি, ভোরবেলা — পাইকারি বাজার সকাল ৯টার আগেই প্রায় শেষ হয়ে যায় বলে জানা যায়
 - **আনুমানিক খরচ:** যশোর শহর থেকে জনপ্রতি প্রায় ৳৬০০–১,৩০০ (বিস্তারিত নিচে)
 
-![গদখালীতে গাঁদা ফুল তোলা, ঝিকরগাছা, যশোর](https://commons.wikimedia.org/wiki/Special:FilePath/Harvesting_Marigold_Flowers.jpg?width=1200)
+![গদখালীতে গাঁদা ফুল তোলা, ঝিকরগাছা, যশোর](https://commons.wikimedia.org/wiki/Special:FilePath/Harvesting_Marigold_Flowers.jpg?width=900)
 *ছবি: Muhammad Amdad Hossain, Wikimedia Commons — [ছবির উৎস ও লাইসেন্স](https://commons.wikimedia.org/wiki/File:Harvesting_Marigold_Flowers.jpg)*
 
 ## যশোর থেকে যাওয়ার উপায়
@@ -63,7 +63,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ক্ষেত কৃষকের কর্মক্ষেত্র ও জীবিকা — ঢোকার ও ছবি তোলার আগে মালিকের অনুমতি নিন, ফুল ছোঁবেন বা ছিঁড়বেন না, নির্ধারিত পথ ধরে হাঁটুন।
 
-![যশোরের ফুল (প্রতীকী ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/Pansy%20flowers%2C%20Jessore%2C%20Bangladesh.jpg?width=1200)
+![যশোরের ফুল (প্রতীকী ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/Pansy%20flowers%2C%20Jessore%2C%20Bangladesh.jpg?width=900)
 *ছবি: Tanvir Rahat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Pansy%20flowers%2C%20Jessore%2C%20Bangladesh.jpg)*
 
 ### ৩. ফুলের মৌসুমি রূপ

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চাঁদপুর"
 date: 2026-12-15
 description: "চাঁদপুর ইলিশ মাছঘাট: বড় স্টেশনের আড়ত, ভোরের বেচাকেনা, ইলিশ কেনার টিপস, নিষেধাজ্ঞা, কিভাবে যাবেন ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Safe%20mother%20hilsa%20fish.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Safe%20mother%20hilsa%20fish.jpg?width=900"
 cover_credit: "চাঁদপুরে মা ইলিশ — ছবি: DelwarHossain, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **খেয়াল রাখুন:** প্রতি বছর অক্টোবরে মা ইলিশ রক্ষায় প্রায় ২২ দিনের নিষেধাজ্ঞা থাকে বলে জানা যায় — সেই বছরের তারিখ জেনে নিন
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳১,০০০–১,৯০০ (ইলিশ কেনা ছাড়া)
 
-![চাঁদপুরে মা ইলিশ](https://commons.wikimedia.org/wiki/Special:FilePath/Safe%20mother%20hilsa%20fish.jpg?width=1200)
+![চাঁদপুরে মা ইলিশ](https://commons.wikimedia.org/wiki/Special:FilePath/Safe%20mother%20hilsa%20fish.jpg?width=900)
 *চাঁদপুরে মা ইলিশ — ছবি: DelwarHossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Safe%20mother%20hilsa%20fish.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

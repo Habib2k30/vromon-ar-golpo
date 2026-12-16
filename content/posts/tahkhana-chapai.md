@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চাঁপাইনবাবগঞ্জ"
 date: 2026-12-16
 description: "শিবগঞ্জের তাহখানা কমপ্লেক্স চাঁপাইনবাবগঞ্জ: শাহ সুজার ঠান্ডা প্রাসাদ, শাহ নিয়ামতউল্লাহর মসজিদ ও মাজার, দিঘি, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shah_Niamatullah_Wali_Mosque_2024_05.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shah_Niamatullah_Wali_Mosque_2024_05.jpg?width=900"
 cover_credit: "তাহখানা কমপ্লেক্সের শাহ নিয়ামতউল্লাহ ওয়ালী মসজিদ — ছবি: Rangan Datta Wiki, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে
 - **আনুমানিক খরচ:** চাঁপাইনবাবগঞ্জ শহর থেকে দিনে ঘুরে এলে জনপ্রতি প্রায় ৳৬২০–১,২৫০ (বিস্তারিত নিচে)
 
-![তাহখানা কমপ্লেক্সের শাহ নিয়ামতউল্লাহ ওয়ালী মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Shah_Niamatullah_Wali_Mosque_2024_05.jpg?width=1200)
+![তাহখানা কমপ্লেক্সের শাহ নিয়ামতউল্লাহ ওয়ালী মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Shah_Niamatullah_Wali_Mosque_2024_05.jpg?width=900)
 *ছবি: Rangan Datta Wiki, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shah_Niamatullah_Wali_Mosque_2024_05.jpg)*
 
 ## চাঁপাইনবাবগঞ্জ থেকে যাওয়ার উপায়

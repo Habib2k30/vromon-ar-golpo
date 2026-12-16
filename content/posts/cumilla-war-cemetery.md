@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কুমিল্লা"
 date: 2026-12-16
 description: "কুমিল্লা ওয়ার সেমেট্রি: ময়নামতিতে দ্বিতীয় বিশ্বযুদ্ধের ৭৩৬টি সমাধি, খোলার সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/WW2_Cemetery_Moinamoti_002.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/WW2_Cemetery_Moinamoti_002.jpg?width=900"
 cover_credit: "ময়নামতি ওয়ার সেমেট্রি, কুমিল্লা — ছবি: জারির, Wikimedia Commons (CC BY-SA 3.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **খোলার সময়:** সাধারণত সকাল থেকে বিকেল, মাঝে দুপুরের বিরতি; দুই ঈদে বন্ধ বলে জানা যায় — গেটে মিলিয়ে নিন
 - **আনুমানিক খরচ:** প্রবেশ সাধারণত বিনামূল্যে; ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳৯০০–১,৮০০
 
-![ময়নামতি ওয়ার সেমেট্রি, কুমিল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/WW2_Cemetery_Moinamoti_002.jpg?width=1200)
+![ময়নামতি ওয়ার সেমেট্রি, কুমিল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/WW2_Cemetery_Moinamoti_002.jpg?width=900)
 *ময়নামতি ওয়ার সেমেট্রি, কুমিল্লা — ছবি: জারির, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:WW2_Cemetery_Moinamoti_002.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

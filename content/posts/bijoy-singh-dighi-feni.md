@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ফেনী"
 date: 2026-12-15
 description: "বিজয় সিংহ দীঘি ফেনী: শহরের পাশে প্রায় ৩৭ একরের ঐতিহাসিক দীঘি, খনন নিয়ে প্রচলিত মত, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=900"
 cover_credit: "বিজয় সিংহ দীঘি, ফেনী — ছবি: ওসমানগনী, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, বিকেলের দিকে
 - **আনুমানিক খরচ:** ফেনী শহর থেকে গেলে জনপ্রতি প্রায় ৳১৫০–৪০০ (যাতায়াত ও হালকা খাবারসহ)
 
-![বিজয় সিংহ দীঘি, ফেনী](https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=1200)
+![বিজয় সিংহ দীঘি, ফেনী](https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=900)
 *বিজয় সিংহ দীঘি, ফেনী — ছবি: ওসমানগনী, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কক্সবাজার"
 date: 2026-12-16
 description: "কক্সবাজার সমুদ্র সৈকত: লাবণী, সুগন্ধা ও কলাতলী পয়েন্ট, সূর্যাস্ত, সাঁতারের সতর্কতা, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%E2%80%99s_Bazar_banner.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%E2%80%99s_Bazar_banner.jpg?width=900"
 cover_credit: "কক্সবাজার সমুদ্র সৈকত — ছবি: Imran Ahmed, Wikimedia Commons (CC BY-SA 3.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ; ভোরে হাঁটা আর বিকেলে সূর্যাস্ত
 - **আনুমানিক খরচ:** শহরে থেকে সৈকতে জনপ্রতি প্রায় ৳৭০০–১,৮০০ (বিস্তারিত নিচে)
 
-![কক্সবাজার সমুদ্র সৈকত](https://commons.wikimedia.org/wiki/Special:FilePath/Cox%E2%80%99s_Bazar_banner.jpg?width=1200)
+![কক্সবাজার সমুদ্র সৈকত](https://commons.wikimedia.org/wiki/Special:FilePath/Cox%E2%80%99s_Bazar_banner.jpg?width=900)
 *ছবি: Imran Ahmed (ক্রপ: Jjtkk), Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cox%E2%80%99s_Bazar_banner.jpg)*
 
 ## কক্সবাজার যাওয়ার উপায়

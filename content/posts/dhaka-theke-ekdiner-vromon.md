@@ -4,7 +4,7 @@ category: "ভ্রমণ টিপস"
 district: "ঢাকা"
 date: 2026-11-02
 description: "ঢাকা থেকে একদিনের ভ্রমণ: কাছের ৬ জায়গা, খরচ ও রুট"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Banglar_Taj.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Banglar_Taj.jpg?width=900"
 cover_credit: "বাংলার তাজমহল, সোনারগাঁও, নারায়ণগঞ্জ — ছবি: Mahbub Hossain Shaheed (mahosha), Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সবচেয়ে উপযুক্ত সময়:** অক্টোবর–মার্চ
 - **খেয়াল রাখুন:** কয়েকটি জায়গার সাপ্তাহিক বন্ধের দিন আছে — রওনা হওয়ার আগে নিচের তালিকা দেখে নিন
 
-![পানাম নগরের পুরনো বণিক বাড়ির সারি, সোনারগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/পানাম_নগর_03.jpg?width=1200)
+![পানাম নগরের পুরনো বণিক বাড়ির সারি, সোনারগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/পানাম_নগর_03.jpg?width=900)
 *ছবি: Rayhan Ahmed, Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:পানাম_নগর_03.jpg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো
@@ -54,7 +54,7 @@ draft: false
 
 সোনারগাঁও নিয়ে বিস্তারিত গাইডটি এখানে পড়ুন — <a href="sonargaon-travel-guide" style="color: blue; text-decoration: underline; font-weight: bold;">সোনারগাঁও ও পানাম নগর ভ্রমণ গাইড</a>
 
-![বাংলার তাজমহল, সোনারগাঁও, নারায়ণগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Banglar_Taj.jpg?width=1200)
+![বাংলার তাজমহল, সোনারগাঁও, নারায়ণগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Banglar_Taj.jpg?width=900)
 *ছবি: Mahbub Hossain Shaheed (mahosha), Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Banglar_Taj.jpg)*
 
 ### ২. নারায়ণগঞ্জের দুর্গ — হাজীগঞ্জ ও সোনাকান্দা
@@ -69,7 +69,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** সাপ্তাহিক বন্ধের কথা জানা যায় না। নভেম্বর–ফেব্রুয়ারি সবচেয়ে আরামদায়ক সময়। দুর্গের দেয়ালে ওঠার সময় সাবধান থাকুন, আর নদীর পাড়ে সন্ধ্যার পর বেশি দেরি করবেন না।
 
-![হাজীগঞ্জ দুর্গ, শীতলক্ষ্যা নদীর পশ্চিম পাড়ে মুঘল আমলের নদী-দুর্গ, নারায়ণগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Hajiganj-fort1.jpg?width=1200)
+![হাজীগঞ্জ দুর্গ, শীতলক্ষ্যা নদীর পশ্চিম পাড়ে মুঘল আমলের নদী-দুর্গ, নারায়ণগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Hajiganj-fort1.jpg?width=900)
 *ছবি: Siplusinha, Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hajiganj-fort1.jpg)*
 
 ### ৩. মাওয়া ও পদ্মা সেতু এলাকা, মুন্সীগঞ্জ
@@ -86,7 +86,7 @@ draft: false
 
 মুন্সীগঞ্জ নিয়ে বিস্তারিত গাইডটি এখানে পড়ুন — <a href="munshiganj-travel-guide" style="color: blue; text-decoration: underline; font-weight: bold;">মুন্সীগঞ্জ ভ্রমণ গাইড</a>
 
-![পদ্মা সেতুর আকাশ থেকে তোলা দৃশ্য, মাওয়া, মুন্সীগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/The_padma_bridge_04.jpg?width=1200)
+![পদ্মা সেতুর আকাশ থেকে তোলা দৃশ্য, মাওয়া, মুন্সীগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/The_padma_bridge_04.jpg?width=900)
 *ছবি: Azim Khan Ronnie, Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_padma_bridge_04.jpg)*
 
 ### ৪. গাজীপুর — সাফারি পার্ক ও ভাওয়াল জাতীয় উদ্যান
@@ -103,7 +103,7 @@ draft: false
 
 গাজীপুর নিয়ে বিস্তারিত গাইডটি এখানে পড়ুন — <a href="gazipur-travel-guide" style="color: blue; text-decoration: underline; font-weight: bold;">গাজীপুর ভ্রমণ গাইড</a>
 
-![গাজীপুর সাফারি পার্কে উটপাখি](https://commons.wikimedia.org/wiki/Special:FilePath/Ostrich_Eyes.jpg?width=1200)
+![গাজীপুর সাফারি পার্কে উটপাখি](https://commons.wikimedia.org/wiki/Special:FilePath/Ostrich_Eyes.jpg?width=900)
 *ছবি: Azim Khan Ronnie, Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ostrich_Eyes.jpg)*
 
 ### ৫. বালিয়াটি জমিদার বাড়ি, মানিকগঞ্জ
@@ -120,7 +120,7 @@ draft: false
 
 মানিকগঞ্জ নিয়ে বিস্তারিত গাইডটি এখানে পড়ুন — <a href="manikganj-travel-guide" style="color: blue; text-decoration: underline; font-weight: bold;">মানিকগঞ্জ ভ্রমণ গাইড</a>
 
-![বালিয়াটি জমিদার বাড়ি, সাটুরিয়া, মানিকগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Baaliati_Palace.jpg?width=1200)
+![বালিয়াটি জমিদার বাড়ি, সাটুরিয়া, মানিকগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Baaliati_Palace.jpg?width=900)
 *ছবি: Showrov1007, Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baaliati_Palace.jpg)*
 
 ### ৬. ময়নামতি, কুমিল্লা
@@ -137,7 +137,7 @@ draft: false
 
 কুমিল্লা নিয়ে বিস্তারিত গাইডটি এখানে পড়ুন — <a href="cumilla-travel-guide" style="color: blue; text-decoration: underline; font-weight: bold;">কুমিল্লা ভ্রমণ গাইড</a>
 
-![শালবন বিহারের ধ্বংসাবশেষ, ময়নামতি, কুমিল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/Comilla_Maynamoti_Bihar.jpg?width=1200)
+![শালবন বিহারের ধ্বংসাবশেষ, ময়নামতি, কুমিল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/Comilla_Maynamoti_Bihar.jpg?width=900)
 *ছবি: Avijit Roy, Wikimedia Commons (CC লাইসেন্স, Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Comilla_Maynamoti_Bihar.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

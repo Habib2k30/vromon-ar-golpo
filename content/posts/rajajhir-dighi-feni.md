@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ফেনী"
 date: 2026-12-16
 description: "রাজাঝির দীঘি ফেনী: শহরের জিরো পয়েন্টে প্রায় ১০.৩২ একরের ঐতিহাসিক দীঘি, রাজকন্যার লোককথা, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=900"
 cover_credit: "ফেনীর বিজয় সিংহ দীঘি (প্রতীকী ছবি; রাজাঝির দীঘির যাচাই করা Wikimedia Commons ছবি পাওয়া যায়নি) — ছবি: ওসমানগনী, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকাল বা বিকেল
 - **আনুমানিক খরচ:** ফেনী শহর থেকে গেলে জনপ্রতি প্রায় ৳১০০–৩০০ (যাতায়াত ও হালকা খাবারসহ)
 
-![ফেনীর বিজয় সিংহ দীঘি (প্রতীকী ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=1200)
+![ফেনীর বিজয় সিংহ দীঘি (প্রতীকী ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg?width=900)
 *ফেনীর বিজয় সিংহ দীঘি (প্রতীকী ছবি; রাজাঝির দীঘির যাচাই করা Wikimedia Commons ছবি পাওয়া যায়নি) — ছবি: ওসমানগনী, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:ফেনীর_বিজয়_সিংহ_দীঘি_এলাকা.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

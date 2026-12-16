@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ফরিদপুর"
 date: 2026-12-06
 description: "ফরিদপুরের মধুখালীতে মথুরাপুর দেউল: বারো কোণবিশিষ্ট পোড়ামাটির রহস্যময় মঠের ইতিহাস, টেরাকোটা, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mothurapur_1.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mothurapur_1.jpg?width=900"
 cover_credit: "মধুখালীর মথুরাপুর দেউল — ছবি: Rakibul Islam Biswas, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকাল বা বিকেলের নরম আলোয়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,২৫০–২,০৫০ (বাস, স্থানীয় যাতায়াত ও খাবারসহ; বিস্তারিত নিচে)
 
-![মধুখালীর মথুরাপুর দেউল](https://commons.wikimedia.org/wiki/Special:FilePath/Mothurapur_1.jpg?width=1200)
+![মধুখালীর মথুরাপুর দেউল](https://commons.wikimedia.org/wiki/Special:FilePath/Mothurapur_1.jpg?width=900)
 *ছবি: Rakibul Islam Biswas, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mothurapur_1.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -81,7 +81,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** গ্রামের দিকে খাবারের দোকান কম — সঙ্গে পানি ও হালকা খাবার রাখুন; ফেরার যানবাহনের সময় আগে জেনে নিন।
 
-![ভাঙার পাতরাইল মসজিদ — ফরিদপুর জেলার আরেক প্রাচীন ঐতিহ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Faridpur_PatrailMoshjid_MG_2971.jpg?width=1200)
+![ভাঙার পাতরাইল মসজিদ — ফরিদপুর জেলার আরেক প্রাচীন ঐতিহ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Faridpur_PatrailMoshjid_MG_2971.jpg?width=900)
 *ছবি: Kazi Rashed Abdallah, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Faridpur_PatrailMoshjid_MG_2971.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

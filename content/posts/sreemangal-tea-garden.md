@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মৌলভীবাজার"
 date: 2026-12-16
 description: "শ্রীমঙ্গলের চা বাগান: চায়ের রাজধানী, ভানুগাছ রোড, চা গবেষণা ইনস্টিটিউট, সাত রং চা, কিভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tea_Gardens_of_Sreemangal_02.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tea_Gardens_of_Sreemangal_02.jpg?width=900"
 cover_credit: "শ্রীমঙ্গলের চা বাগান — ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, ভোরে বা বিকেলে; বর্ষায় বাগান সবচেয়ে সবুজ থাকে
 - **আনুমানিক খরচ:** শ্রীমঙ্গলে থেকে চা বাগান ঘোরা জনপ্রতি প্রায় ৳৫৫০–১,১০০ (যাতায়াতের ভাগ, চা ও খাবারসহ; বিস্তারিত নিচে)
 
-![শ্রীমঙ্গলের চা বাগান](https://commons.wikimedia.org/wiki/Special:FilePath/Tea_Gardens_of_Sreemangal_02.jpg?width=1200)
+![শ্রীমঙ্গলের চা বাগান](https://commons.wikimedia.org/wiki/Special:FilePath/Tea_Gardens_of_Sreemangal_02.jpg?width=900)
 *ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tea_Gardens_of_Sreemangal_02.jpg)*
 
 ## শ্রীমঙ্গল/মৌলভীবাজার থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** **অনুমতি ছাড়া বাগানের ভেতরে ঢুকবেন না, চা পাতা ছিঁড়বেন না, গাছের সারির ভেতর দিয়ে হাঁটবেন না।** শ্রমিকদের ছবি তুলতে হলে আগে অনুমতি নিন।
 
-![শ্রীমঙ্গলের চা বাগানের রাস্তা](https://commons.wikimedia.org/wiki/Special:FilePath/Tea_gardens_in_Sreemangal_01.jpg?width=1200)
+![শ্রীমঙ্গলের চা বাগানের রাস্তা](https://commons.wikimedia.org/wiki/Special:FilePath/Tea_gardens_in_Sreemangal_01.jpg?width=900)
 *ছবি: Kritzolina, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tea_gardens_in_Sreemangal_01.jpg)*
 
 ### ২. বাংলাদেশ চা গবেষণা ইনস্টিটিউট এলাকা
@@ -82,7 +82,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** দাম স্তর অনুযায়ী বদলায় — অর্ডারের আগে দাম জেনে নিন। চা নাড়াচাড়া না করে স্তর ধরে ধীরে খেলেই স্বাদের পার্থক্য বোঝা যায়।
 
-![সাত রং চা, শ্রীমঙ্গল](https://commons.wikimedia.org/wiki/Special:FilePath/7_Color_Layer_Tea.jpg?width=1200)
+![সাত রং চা, শ্রীমঙ্গল](https://commons.wikimedia.org/wiki/Special:FilePath/7_Color_Layer_Tea.jpg?width=900)
 *ছবি: Sufe, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:7_Color_Layer_Tea.jpg)*
 
 ### ৪. চা বাগানের আশেপাশের জীবন ও মণিপুরি পাড়া

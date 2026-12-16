@@ -17,35 +17,35 @@ DIV_POSTS_END = "<!-- division-posts:end -->"
 # slug, নাম, tagline, emoji, hero ছবি (Commons), ছবির ক্রেডিট, পরিচিতি
 DIVISIONS = [
     ("dhaka", "ঢাকা", "রাজধানী ও আশপাশের ঐতিহ্য", "🏙️",
-     "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan%20Manzil-Front%20View.jpg?width=1600",
+     "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan%20Manzil-Front%20View.jpg?width=1200",
      "ঢাকার আহসান মঞ্জিল — ছবি: Mahbub Hossain Shaheed, CC BY-SA 4.0 (Wikimedia Commons)",
      "রাজধানী ঢাকা আর তার চারপাশের বারোটি জেলা — মোগল আমলের লালবাগ কেল্লা, আহসান মঞ্জিল, সোনারগাঁওয়ের পানাম নগর, টাঙ্গাইলের মহেরা জমিদার বাড়ি আর কিশোরগঞ্জের হাওর। ঐতিহ্য, নদী আর হাওরের মিশেলে এই বিভাগেই সবচেয়ে বেশি জেলা।"),
     ("chattogram", "চট্টগ্রাম", "সমুদ্র, পাহাড় আর দ্বীপ", "🏖️",
-     "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1600",
+     "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1200",
      "কক্সবাজার সমুদ্র সৈকত — ছবি: Md Faysal Ahmed, CC0 (Wikimedia Commons)",
      "বিশ্বের দীর্ঘতম সমুদ্র সৈকত কক্সবাজার, প্রবাল দ্বীপ সেন্ট মার্টিন, বান্দরবান-রাঙ্গামাটি-খাগড়াছড়ির পাহাড় আর বন্দরনগরী চট্টগ্রাম — সমুদ্র, পাহাড় আর দ্বীপ এক বিভাগেই। বাংলাদেশের সবচেয়ে জনপ্রিয় ভ্রমণ এলাকাগুলো এখানেই।"),
     ("khulna", "খুলনা", "সুন্দরবন ও নদীর দেশ", "🐅",
-     "https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=1600",
+     "https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=1200",
      "সুন্দরবন — ছবি: Kingshuk Mondal, CC BY 4.0 (Wikimedia Commons)",
      "বিশ্বের বৃহত্তম ম্যানগ্রোভ বন সুন্দরবন, বাগেরহাটের ষাট গম্বুজ মসজিদ, কুষ্টিয়ার লালন আখড়া আর যশোরের ফুলের রাজ্য গদখালী — নদী, বন আর ইতিহাসের বিভাগ খুলনা।"),
     ("rajshahi", "রাজশাহী", "আম, রেশম আর প্রাচীন নগরী", "🥭",
-     "https://commons.wikimedia.org/wiki/Special:FilePath/Shiva%20temple%20at%20Puthia%2C%20Rajshahi.JPG?width=1600",
+     "https://commons.wikimedia.org/wiki/Special:FilePath/Shiva%20temple%20at%20Puthia%2C%20Rajshahi.JPG?width=1200",
      "পুঠিয়ার শিব মন্দির, রাজশাহী — ছবি: Tanweer Morshed, CC BY-SA 4.0 (Wikimedia Commons)",
      "আমের রাজধানী রাজশাহী, পুঠিয়ার প্রাচীন মন্দির নগরী, বগুড়ার মহাস্থানগড় আর নওগাঁর পাহাড়পুর বৌদ্ধ বিহার — উত্তরবঙ্গের প্রাচীন ইতিহাস আর পদ্মার পাড়ের শান্ত শহরগুলো এই বিভাগে।"),
     ("barishal", "বরিশাল", "নদী-খালের ভেনিস", "⛵",
-     "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%20%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0%20%E0%A6%B8%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4.JPG?width=1600",
+     "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%20%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0%20%E0%A6%B8%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4.JPG?width=1200",
      "সন্ধ্যা নদীতে সূর্যাস্ত, বরিশাল — ছবি: Nazmulhuqrussell, CC BY-SA 4.0 (Wikimedia Commons)",
      "নদী-খালের জাল ছড়ানো বরিশাল, সাগরকন্যা কুয়াকাটা, ভোলার চর কুকরি-মুকরি আর পিরোজপুরের পেয়ারা বাগান — দক্ষিণের এই বিভাগে ভ্রমণ মানেই নদী আর সাগরের গল্প।"),
     ("sylhet", "সিলেট", "চা বাগান ও হাওরের দেশ", "🍵",
-     "https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=1600",
+     "https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=1200",
      "শ্রীমঙ্গলের চা বাগান — ছবি: Kritzolina, CC BY-SA 4.0 (Wikimedia Commons)",
      "সবুজ চা বাগান, জাফলংয়ের পাথর-নদী, সুনামগঞ্জের টাঙ্গুয়ার হাওর আর শ্রীমঙ্গলের লাউয়াছড়া বন — পাহাড়, ঝর্ণা আর হাওরের বিভাগ সিলেট।"),
     ("rangpur", "রংপুর", "উত্তরের শান্ত জনপদ", "🌾",
-     "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=1600",
+     "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=1200",
      "রংপুরের তাজহাট জমিদার বাড়ি — ছবি: Davidbstanley (Wikimedia Commons)",
      "তাজহাট জমিদার বাড়ি, দিনাজপুরের কান্তজিউ মন্দির, পঞ্চগড়ের তেঁতুলিয়া থেকে কাঞ্চনজঙ্ঘার দৃশ্য আর তিস্তা-ব্রহ্মপুত্রের চর — উত্তরের শান্ত, সবুজ জনপদ রংপুর বিভাগ।"),
     ("mymensingh", "ময়মনসিংহ", "ব্রহ্মপুত্র ও গারো পাহাড়", "🏞️",
-     "https://commons.wikimedia.org/wiki/Special:FilePath/Shoshi_Lodge_(%E0%A6%B6%E0%A6%B6%E0%A7%80_%E0%A6%B2%E0%A6%9C).jpg?width=1600",
+     "https://commons.wikimedia.org/wiki/Special:FilePath/Shoshi_Lodge_(%E0%A6%B6%E0%A6%B6%E0%A7%80_%E0%A6%B2%E0%A6%9C).jpg?width=1200",
      "ময়মনসিংহের শশী লজ — ছবি: Farruk Ahmed Bhuiyan (Wikimedia Commons)",
      "ব্রহ্মপুত্রের পাড়ের ময়মনসিংহ শহর, নেত্রকোণার বিরিশিরি আর সোমেশ্বরী নদী, শেরপুরের গারো পাহাড় — নদী, পাহাড় আর জমিদার বাড়ির বিভাগ ময়মনসিংহ।"),
 ]
@@ -96,7 +96,7 @@ def _post_card(post, district_name, district_slug):
                else "this.remove()")
     thumb = (f'<a class="guide-thumb" href="../posts/{post["slug"]}">'
              + (f'<img src="{html.escape(img)}" alt="{html.escape(post["title"])}" '
-                f'loading="lazy" onerror="{onerror}">' if img else "")
+                f'loading="lazy" decoding="async" onerror="{onerror}">' if img else "")
              + f'<span class="place">{html.escape(district_name)}</span>'
              + "</a>")
     chips = (f'<span class="chip chip-cat">{html.escape(post["category"])}</span>'
@@ -130,7 +130,7 @@ def division_content_section(div_name, posts_by_district=None):
                 categories.append(post["category"])
         url, _credit = district_card_image(dslug)
         thumb = (f'<span class="district-thumb"><img src="{html.escape(url)}" alt="{html.escape(dname)}" '
-                 f'loading="lazy" onerror="this.parentNode.classList.add(\'no-img\');this.remove()"></span>'
+                 f'loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'no-img\');this.remove()"></span>'
                  if url else '<span class="district-thumb no-img"></span>')
         district_cards.append(
             f'<a class="district-card" href="../districts/{dslug}">{thumb}'
@@ -211,13 +211,13 @@ def division_page(div, posts_by_district):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="stylesheet" href="../css/style.css?v=20261216r"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216s"><link rel="stylesheet" href="../css/district.min.css?v=20261216s">
 <link rel="icon" href="../images/logo.png">
 </head><body>
 {header("../", "districts")}
 <main>
 <section class="district-hero division-hero" style="background:{DIV_COLOR[name]}">
-<img class="division-hero-photo" src="{html.escape(hero)}" alt="{html.escape(name)} বিভাগ" onerror="this.remove()">
+<img class="division-hero-photo" src="{html.escape(hero)}" alt="{html.escape(name)} বিভাগ" fetchpriority="high" decoding="async" onerror="this.remove()">
 <div class="container">
 <p class="breadcrumb"><a href="../">হোম</a> › <a href="./">বিভাগ</a> › {name} বিভাগ</p>
 <h1>{emoji} {name} বিভাগ</h1>
@@ -242,8 +242,8 @@ def divisions_index(posts_by_district):
         total = sum(len(posts_by_district.get(dn, [])) for _ds, dn in districts)
         cards.append(
             f'<a class="division-card" href="{slug}">'
-            f'<img class="division-photo" src="{html.escape(card_img_url(hero, 800))}" '
-            f'alt="{html.escape(name)} বিভাগ" loading="lazy" onerror="this.remove()">'
+            f'<img class="division-photo" src="{html.escape(card_img_url(hero, 640))}" '
+            f'alt="{html.escape(name)} বিভাগ" loading="lazy" decoding="async" onerror="this.remove()">'
             f'<span class="emoji">{emoji}</span><h3>{name} বিভাগ</h3><p>{html.escape(tagline)}</p>'
             f'<p class="count">{_bn(len(districts))}টি জেলা · {_bn(total)}টি পোস্ট →</p>'
             f'</a>')
@@ -264,7 +264,7 @@ def divisions_index(posts_by_district):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="stylesheet" href="../css/style.css?v=20261216r"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216s"><link rel="stylesheet" href="../css/district.min.css?v=20261216s">
 <link rel="icon" href="../images/logo.png">
 </head><body>
 {header("../", "districts")}

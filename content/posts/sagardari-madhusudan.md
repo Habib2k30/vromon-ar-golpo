@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "যশোর"
 date: 2026-12-16
 description: "সাগরদাঁড়ি মধুপল্লী যশোর: মাইকেল মধুসূদন দত্তের জন্মভিটা ও জাদুঘর, কপোতাক্ষ নদ, মধুমেলা, কিভাবে যাবেন, প্রবেশ ফি ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Back_Side_View_of_Michael_Madhusudan_Dutt%27s_House.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Back_Side_View_of_Michael_Madhusudan_Dutt%27s_House.jpg?width=900"
 cover_credit: "মাইকেল মধুসূদন দত্তের বাড়ি, সাগরদাঁড়ি, যশোর — ছবি: Munir Uddin Shamim, Wikimedia Commons (CC BY-SA 3.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি; জানুয়ারির শেষ সপ্তাহে জন্মবার্ষিকীতে মধুমেলা হয় বলে জানা যায়
 - **আনুমানিক খরচ:** যশোর শহর থেকে জনপ্রতি প্রায় ৳৭১০–১,৪৫০ (বিস্তারিত নিচে)
 
-![মাইকেল মধুসূদন দত্তের বাড়ি, সাগরদাঁড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Back_Side_View_of_Michael_Madhusudan_Dutt%27s_House.jpg?width=1200)
+![মাইকেল মধুসূদন দত্তের বাড়ি, সাগরদাঁড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Back_Side_View_of_Michael_Madhusudan_Dutt%27s_House.jpg?width=900)
 *ছবি: Munir Uddin Shamim, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Back_Side_View_of_Michael_Madhusudan_Dutt%27s_House.jpg)*
 
 ## যশোর থেকে যাওয়ার উপায়
@@ -75,7 +75,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নদীর ধারে সাবধানে চলুন, বর্ষায় পাড় পিচ্ছিল হতে পারে।
 
-![যশোরের ফুল (প্রতীকী ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/Pansy%20flowers%2C%20Jessore%2C%20Bangladesh.jpg?width=1200)
+![যশোরের ফুল (প্রতীকী ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/Pansy%20flowers%2C%20Jessore%2C%20Bangladesh.jpg?width=900)
 *ছবি: Tanvir Rahat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Pansy%20flowers%2C%20Jessore%2C%20Bangladesh.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

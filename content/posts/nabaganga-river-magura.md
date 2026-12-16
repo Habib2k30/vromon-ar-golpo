@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মাগুরা"
 date: 2026-12-16
 description: "মাগুরা শহরের পাশ দিয়ে বয়ে যাওয়া নবগঙ্গা নদী: ঘাট ও নোমানী ময়দান দিক, নৌকার অভিজ্ঞতা, আঠারখাদা সিদ্ধেশ্বরী মঠ, ঢাকা থেকে যাওয়ার উপায় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nabaganga_River.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nabaganga_River.jpg?width=900"
 cover_credit: "নবগঙ্গা নদী — ছবি: Yahya, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** শীতের সকাল বা বিকেলের সূর্যাস্তের সময়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳১,৩৬০–২,৩৫০, নৌকা নিলে বাড়তি (বিস্তারিত নিচে)
 
-![নবগঙ্গা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Nabaganga_River.jpg?width=1200)
+![নবগঙ্গা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Nabaganga_River.jpg?width=900)
 *ছবি: Yahya, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nabaganga_River.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -91,7 +91,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** প্লাস্টিক বা ময়লা নদীতে ফেলবেন না; স্থানীয় জেলে ও নৌকার মাঝিদের সঙ্গে সম্মানজনক আচরণ করুন।
 
-![মাগুরা জেলার আরেক পরিচিত নদী গড়াইয়ের ওপর গড়াই সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Gorai_Bridge_38.jpg?width=1200)
+![মাগুরা জেলার আরেক পরিচিত নদী গড়াইয়ের ওপর গড়াই সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Gorai_Bridge_38.jpg?width=900)
 *ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gorai_Bridge_38.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

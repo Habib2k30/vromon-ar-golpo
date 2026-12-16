@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কক্সবাজার"
 date: 2026-12-16
 description: "সেন্ট মার্টিন দ্বীপ: প্রবাল দ্বীপ, সরকার ঘোষিত মৌসুম, QR ট্রাভেল পাস, জাহাজের টিকিট, পরিবেশ ফি ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jetty_at_St._Martin_island.JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jetty_at_St._Martin_island.JPG?width=900"
 cover_credit: "সেন্ট মার্টিন দ্বীপের জেটি — ছবি: Rafio aumi, Wikimedia Commons (CC0 1.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **কতক্ষণ লাগবে:** জাহাজে একপথেই কয়েক ঘণ্টা; রাত্রিযাপনের অনুমতি মৌসুমভেদে বদলাতে পারে
 - **আনুমানিক খরচ:** জাহাজসহ জনপ্রতি প্রায় ৳৫,০০০–৬,৪০০ থেকে শুরু (রাত্রিযাপন ছাড়া; বিস্তারিত নিচে)
 
-![সেন্ট মার্টিন দ্বীপের জেটি](https://commons.wikimedia.org/wiki/Special:FilePath/Jetty_at_St._Martin_island.JPG?width=1200)
+![সেন্ট মার্টিন দ্বীপের জেটি](https://commons.wikimedia.org/wiki/Special:FilePath/Jetty_at_St._Martin_island.JPG?width=900)
 *ছবি: Rafio aumi, Wikimedia Commons (CC0 1.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jetty_at_St._Martin_island.JPG)*
 
 ## সেন্ট মার্টিন যাওয়ার উপায় ও নিয়ম

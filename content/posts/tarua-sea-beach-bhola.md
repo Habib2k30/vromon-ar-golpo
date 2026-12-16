@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ভোলা"
 date: 2026-12-16
 description: "তারুয়া সমুদ্র সৈকত ভোলা: ঢালচরের নির্জন সৈকত, লাল কাঁকড়া, ম্যানগ্রোভ বন, সদরঘাট থেকে লঞ্চে যাওয়ার উপায়, থাকা ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Taruaseabeachare_by_abdul_mannan.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Taruaseabeachare_by_abdul_mannan.jpg?width=900"
 cover_credit: "তারুয়া সমুদ্র সৈকত, ঢালচর, ভোলা — ছবি: ABDULLAH MANNAN, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি — নদী ও সাগর তুলনামূলক শান্ত থাকে
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,৭০০–৫,৫০০ (ডেকের লঞ্চে, ট্রলার ভাগাভাগি করে; বিস্তারিত নিচে)
 
-![তারুয়া সমুদ্র সৈকত, ঢালচর, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Taruaseabeachare_by_abdul_mannan.jpg?width=1200)
+![তারুয়া সমুদ্র সৈকত, ঢালচর, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Taruaseabeachare_by_abdul_mannan.jpg?width=900)
 *ছবি: ABDULLAH MANNAN, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Taruaseabeachare_by_abdul_mannan.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

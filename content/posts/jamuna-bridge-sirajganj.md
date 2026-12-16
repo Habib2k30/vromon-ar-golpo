@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সিরাজগঞ্জ"
 date: 2026-12-16
 description: "সিরাজগঞ্জের দিক থেকে যমুনা সেতু: ইতিহাস, ইকো পার্ক ও নদীর পাড় থেকে দেখার উপায়, পথচারী নিষেধাজ্ঞা, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg?width=900"
 cover_credit: "সিরাজগঞ্জের দিক থেকে সকালে যমুনা সেতু — ছবি: George achik, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, ভোরে বা বিকেলে
 - **আনুমানিক খরচ:** সিরাজগঞ্জ শহর থেকে দিনে ঘুরে এলে জনপ্রতি প্রায় ৳৫০০–১,১০০ (বিস্তারিত নিচে)
 
-![সিরাজগঞ্জের দিক থেকে সকালে যমুনা সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg?width=1200)
+![সিরাজগঞ্জের দিক থেকে সকালে যমুনা সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg?width=900)
 *ছবি: George achik, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jomuna%20Brige%20Morning%20time%2C%20In%20Shirajgonj%2C%20Bangladesh.jpg)*
 
 ## সিরাজগঞ্জ থেকে যাওয়ার উপায়
@@ -68,7 +68,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** পার্কের খোলার সময়, প্রবেশ বা নৌকার ব্যবস্থা থাকলে তার নিয়ম বদলাতে পারে — গিয়ে স্থানীয়ভাবে জেনে নিন; নৌকায় উঠলে লাইফ জ্যাকেট আছে কিনা দেখে নিন, খারাপ আবহাওয়ায় নৌকায় উঠবেন না।
 
-![যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা](https://commons.wikimedia.org/wiki/Special:FilePath/Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg?width=1200)
+![যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা](https://commons.wikimedia.org/wiki/Special:FilePath/Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg?width=900)
 *ছবি: Ashraful Islam Shimul, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg)*
 
 ### ৩. যমুনা নদী ও চরের দৃশ্য

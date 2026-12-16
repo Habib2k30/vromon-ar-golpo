@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চুয়াডাঙ্গা"
 date: 2026-12-16
 description: "ঘোলদাড়ি শাহী মসজিদ আলমডাঙ্গা চুয়াডাঙ্গা: তিন গম্বুজের পুরোনো মসজিদের ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mathabhanga_Bridge.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mathabhanga_Bridge.jpg?width=900"
 cover_credit: "চুয়াডাঙ্গা শহরে মাথাভাঙ্গা নদীর ওপর সেতু (ঘোলদাড়ি যাওয়ার পথের জেলা শহর) — ছবি: Fardin Ahmed Shovon, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকালের দিকে; নামাজের সময় বাদে
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳৩,৬০০–৬,৮০০ (বিস্তারিত নিচে)
 
-![চুয়াডাঙ্গা শহরে মাথাভাঙ্গা নদীর ওপর সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Mathabhanga_Bridge.jpg?width=1200)
+![চুয়াডাঙ্গা শহরে মাথাভাঙ্গা নদীর ওপর সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Mathabhanga_Bridge.jpg?width=900)
 *ছবি: Fardin Ahmed Shovon, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mathabhanga_Bridge.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -67,7 +67,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** গ্রামের ভেতরে পথ চিনতে স্থানীয়দের জিজ্ঞেস করুন; ফেরার যানবাহনের সময় আগেই জেনে নিন।
 
-![ঠাকুরপুর জামে মসজিদ, চুয়াডাঙ্গা — একই জেলার আরেকটি পুরোনো মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%87_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg?width=1200)
+![ঠাকুরপুর জামে মসজিদ, চুয়াডাঙ্গা — একই জেলার আরেকটি পুরোনো মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%87_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg?width=900)
 *ছবি: Prince Jihad, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A7%87_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

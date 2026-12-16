@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "টাঙ্গাইল"
 date: 2026-12-03
 description: "মহেরা জমিদার বাড়ি টাঙ্গাইল: চারটি লজ, ইতিহাস, প্রবেশ ফি, ঢাকা থেকে যাওয়ার উপায় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_Of_Ananda_Lodge_At_Mohera_Jamidar_Bari.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_Of_Ananda_Lodge_At_Mohera_Jamidar_Bari.jpg?width=900"
 cover_credit: "মহেরা জমিদার বাড়ির আনন্দ লজ — ছবি: Anik Sarker, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি; সাধারণত সকাল থেকে বিকেল পর্যন্ত খোলা থাকে বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৮৮০–১,৮০০ (বিস্তারিত নিচে)
 
-![মহেরা জমিদার বাড়ির আনন্দ লজ](https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_Of_Ananda_Lodge_At_Mohera_Jamidar_Bari.jpg?width=1200)
+![মহেরা জমিদার বাড়ির আনন্দ লজ](https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_Of_Ananda_Lodge_At_Mohera_Jamidar_Bari.jpg?width=900)
 *ছবি: Anik Sarker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Front_View_Of_Ananda_Lodge_At_Mohera_Jamidar_Bari.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -75,7 +75,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** পুকুরে নামবেন না, শিশুদের চোখে চোখে রাখুন, ময়লা নির্দিষ্ট জায়গায় ফেলুন।
 
-![মহেরা জমিদার বাড়ির পাশড়া পুকুর](https://commons.wikimedia.org/wiki/Special:FilePath/Mohera_Zamindar_Bari_Pashra_Pond_03.jpg?width=1200)
+![মহেরা জমিদার বাড়ির পাশড়া পুকুর](https://commons.wikimedia.org/wiki/Special:FilePath/Mohera_Zamindar_Bari_Pashra_Pond_03.jpg?width=900)
 *ছবি: Anik Sarker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mohera_Zamindar_Bari_Pashra_Pond_03.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পটুয়াখালী"
 date: 2026-12-16
 description: "কুয়াকাটা সমুদ্র সৈকত পটুয়াখালী: একই সৈকতে সূর্যোদয় ও সূর্যাস্ত, ঢাকা থেকে বাস-লঞ্চ, থাকা, খাবার, আনুমানিক খরচ ও সেরা সময়ের তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_at_Kuakata_beach.JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_at_Kuakata_beach.JPG?width=900"
 cover_credit: "কুয়াকাটা সৈকতে সূর্যোদয়, পটুয়াখালী — ছবি: Happiest persoN, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, বিশেষ করে নভেম্বর–ফেব্রুয়ারি
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,৭০০–৬,১০০ (নন-এসি বাসে; বিস্তারিত নিচে)
 
-![কুয়াকাটা সৈকতে সূর্যোদয়, পটুয়াখালী](https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_at_Kuakata_beach.JPG?width=1200)
+![কুয়াকাটা সৈকতে সূর্যোদয়, পটুয়াখালী](https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_at_Kuakata_beach.JPG?width=900)
 *ছবি: Happiest persoN, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunrise_at_Kuakata_beach.JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** সমুদ্রে বেশি দূরে নামবেন না — ভাটার সময় স্রোত শক্ত হতে পারে। সাঁতারের জন্য স্থানীয়দের পরামর্শ ও সতর্ক সংকেত মেনে চলুন।
 
-![কুয়াকাটা সৈকতে সূর্যাস্ত](https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=1200)
+![কুয়াকাটা সৈকতে সূর্যাস্ত](https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=900)
 *ছবি: S.H. Tanim, Wikimedia Commons (CC BY 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunset!_Their_best_moment_together.jpg)*
 
 ### ২. পূর্ব প্রান্তে সূর্যোদয় — গঙ্গামতি ও লাল কাঁকড়ার চর

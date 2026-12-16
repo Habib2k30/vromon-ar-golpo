@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "হবিগঞ্জ"
 date: 2026-12-16
 description: "রেমা-কালেঙ্গা বন্যপ্রাণী অভয়ারণ্য হবিগঞ্জ: বড় প্রাকৃতিক বন, ট্রেইল, পাখি ও উল্লুক, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rema-Kalenga_Wildlife_Sanctuary.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rema-Kalenga_Wildlife_Sanctuary.jpg?width=900"
 cover_credit: "রেমা-কালেঙ্গা বন্যপ্রাণী অভয়ারণ্যের বন বিভাগের রেস্ট হাউস — ছবি: Sanjida Showmi Shithi, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, ভোরে বা সকালে
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,৫০০–২,৮০০ (যাতায়াত, প্রবেশ ফি, গাইডের ভাগ ও খাবারসহ; বিস্তারিত নিচে)
 
-![রেমা-কালেঙ্গা বন্যপ্রাণী অভয়ারণ্যের বন বিভাগের রেস্ট হাউস, হবিগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Rema-Kalenga_Wildlife_Sanctuary.jpg?width=1200)
+![রেমা-কালেঙ্গা বন্যপ্রাণী অভয়ারণ্যের বন বিভাগের রেস্ট হাউস, হবিগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Rema-Kalenga_Wildlife_Sanctuary.jpg?width=900)
 *ছবি: Sanjida Showmi Shithi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rema-Kalenga_Wildlife_Sanctuary.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

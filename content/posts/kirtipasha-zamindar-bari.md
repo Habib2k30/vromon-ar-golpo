@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঝালকাঠি"
 date: 2026-12-16
 description: "ঝালকাঠির কীর্তিপাশা জমিদার বাড়ি: ইতিহাস, নাটমন্দির, দুর্গা মন্দির, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচের সব তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kirtipasa%20Land%20lord%27s%20Home%20(3).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kirtipasa%20Land%20lord%27s%20Home%20(3).jpg?width=900"
 cover_credit: "কীর্তিপাশা জমিদার বাড়ি, ঝালকাঠি — ছবি: Dr. Emdadul Hoque Mamun, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকাল বা বিকেল
 - **আনুমানিক খরচ:** ঢাকা থেকে ১ রাত থেকে ঘুরলে জনপ্রতি প্রায় ৳১,৬৮০–৩,৫২০ (বিস্তারিত নিচে); প্রবেশ ফি সাধারণত লাগে না বলে জানা যায়
 
-![কীর্তিপাশা জমিদার বাড়ি, ঝালকাঠি](https://commons.wikimedia.org/wiki/Special:FilePath/Kirtipasa%20Land%20lord%27s%20Home%20(3).jpg?width=1200)
+![কীর্তিপাশা জমিদার বাড়ি, ঝালকাঠি](https://commons.wikimedia.org/wiki/Special:FilePath/Kirtipasa%20Land%20lord%27s%20Home%20(3).jpg?width=900)
 *ছবি: Dr. Emdadul Hoque Mamun, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kirtipasa%20Land%20lord%27s%20Home%20(3).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "যশোর"
 date: 2026-12-16
 description: "বেনাপোল স্থলবন্দর যশোর: দেশের ব্যস্ততম স্থলসীমান্ত, ওপারে পেট্রাপোল, কিভাবে যাবেন, ভ্রমণ কর ও ফি, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A6%AA%E0%A7%8B%E0%A6%B2_%E0%A6%B8%E0%A7%80%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A6%AA%E0%A7%8B%E0%A6%B2_%E0%A6%B8%E0%A7%80%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4.jpg?width=900"
 cover_credit: "বেনাপোল সীমান্ত, যশোর — ছবি: Prince ovy, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** সারা বছর; অক্টোবর–মার্চ আবহাওয়া আরামদায়ক
 - **আনুমানিক খরচ:** যশোর শহর থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳৫৫০–১,০০০ (সীমান্ত পারের কর-ফি আলাদা; বিস্তারিত নিচে)
 
-![বেনাপোল সীমান্ত, যশোর](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A6%AA%E0%A7%8B%E0%A6%B2_%E0%A6%B8%E0%A7%80%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4.jpg?width=1200)
+![বেনাপোল সীমান্ত, যশোর](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A6%AA%E0%A7%8B%E0%A6%B2_%E0%A6%B8%E0%A7%80%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4.jpg?width=900)
 *ছবি: Prince ovy, Wikimedia Commons — [ছবির উৎস ও লাইসেন্স](https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A6%AA%E0%A7%8B%E0%A6%B2_%E0%A6%B8%E0%A7%80%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4.jpg)*
 
 ## যশোর থেকে যাওয়ার উপায়
@@ -51,7 +51,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** শুধু জনসাধারণের জন্য উন্মুক্ত এলাকায় ঘুরুন; সীমাবদ্ধ এলাকায় ঢোকার চেষ্টা করবেন না।
 
-![পেট্রাপোল সীমান্তে বাংলাদেশ অংশ](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Enclosure_at_Petrapole.JPG?width=1200)
+![পেট্রাপোল সীমান্তে বাংলাদেশ অংশ](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Enclosure_at_Petrapole.JPG?width=900)
 *ছবি: Partho72, Wikimedia Commons — [ছবির উৎস ও লাইসেন্স](https://commons.wikimedia.org/wiki/File:Bangladesh_Enclosure_at_Petrapole.JPG)*
 
 ### ২. যাত্রী টার্মিনাল ও ইমিগ্রেশন এলাকা (বাইরে থেকে)

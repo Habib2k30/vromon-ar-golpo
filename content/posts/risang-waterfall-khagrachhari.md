@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "খাগড়াছড়ি"
 date: 2026-12-16
 description: "রিসাং ঝর্ণা খাগড়াছড়ি: আলুটিলার কাছে অবস্থান, সিঁড়ি বেয়ে নামা, পানি বেশি থাকার সময়, প্রবেশ ফি ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Risang%20Waterfall%2C%20Khagrachhari.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Risang%20Waterfall%2C%20Khagrachhari.jpg?width=900"
 cover_credit: "রিসাং ঝর্ণা, খাগড়াছড়ি — ছবি: ANKAN GHOSH DASTIDER, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** বর্ষা ও বর্ষার পর; শীতে পানি কম
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,২০০–৪,৯০০
 
-![রিসাং ঝর্ণা, খাগড়াছড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Risang%20Waterfall%2C%20Khagrachhari.jpg?width=1200)
+![রিসাং ঝর্ণা, খাগড়াছড়ি](https://commons.wikimedia.org/wiki/Special:FilePath/Risang%20Waterfall%2C%20Khagrachhari.jpg?width=900)
 *রিসাং ঝর্ণা, খাগড়াছড়ি — ছবি: ANKAN GHOSH DASTIDER, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Risang_Waterfall,_Khagrachhari.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

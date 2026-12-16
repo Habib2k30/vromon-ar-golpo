@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "খুলনা"
 date: 2026-12-16
 description: "গল্লামারি স্মৃতিসৌধ খুলনা: ১৯৭১ সালের বধ্যভূমির ইতিহাস, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gollamari_Sritisoudho.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gollamari_Sritisoudho.jpg?width=900"
 cover_credit: "খুলনার গল্লামারি স্মৃতিসৌধ — ছবি: Sumon Mallick, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, সকাল বা বিকেল; ১৪ ডিসেম্বর শহীদ বুদ্ধিজীবী দিবস ও ১৬ ডিসেম্বর বিজয় দিবসে এখানে শ্রদ্ধা জানানোর আয়োজন হয় বলে জানা যায়
 - **আনুমানিক খরচ:** খুলনা শহর থেকে জনপ্রতি প্রায় ৳৩০০–৬৫০ (বিস্তারিত নিচে)
 
-![গল্লামারি স্মৃতিসৌধ, খুলনা](https://commons.wikimedia.org/wiki/Special:FilePath/Gollamari_Sritisoudho.jpg?width=1200)
+![গল্লামারি স্মৃতিসৌধ, খুলনা](https://commons.wikimedia.org/wiki/Special:FilePath/Gollamari_Sritisoudho.jpg?width=900)
 *ছবি: Sumon Mallick, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gollamari_Sritisoudho.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -62,7 +62,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** সেতু ও সড়কে যানবাহন চলাচল করে — নিরাপদ জায়গা থেকে দেখুন, রাস্তায় দাঁড়িয়ে ছবি তুলবেন না।
 
-![খুলনার রূপসা সেতু — গল্লামারির সঙ্গে একই দিনে ঘোরা যায়](https://commons.wikimedia.org/wiki/Special:FilePath/Rupsha_bridge.jpg?width=1200)
+![খুলনার রূপসা সেতু — গল্লামারির সঙ্গে একই দিনে ঘোরা যায়](https://commons.wikimedia.org/wiki/Special:FilePath/Rupsha_bridge.jpg?width=900)
 *ছবি: Balaram Mahalder, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rupsha_bridge.jpg)*
 
 ### ৩. খুলনা বিশ্ববিদ্যালয় এলাকা (বাইরে থেকে)

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-02
 description: "জাতীয় সংসদ ভবন ঢাকা: লুই কানের স্থাপত্য, ইতিহাস, কিভাবে যাবেন, ভেতরে ঢোকার নিয়ম, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jatiya_Sangsad_Bhaban,_Dhaka,_Bangladesh.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jatiya_Sangsad_Bhaban,_Dhaka,_Bangladesh.jpg?width=900"
 cover_credit: "ঢাকার জাতীয় সংসদ ভবন — ছবি: Subarashitours, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকাল বা বিকেল; বাইরের চত্বরে হাঁটতে কোনো টিকিট লাগে না বলে জানা যায়
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২০০–৫০০ (ঢাকার ভেতর থেকে যাতায়াত ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![জাতীয় সংসদ ভবন, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Jatiya_Sangsad_Bhaban,_Dhaka,_Bangladesh.jpg?width=1200)
+![জাতীয় সংসদ ভবন, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Jatiya_Sangsad_Bhaban,_Dhaka,_Bangladesh.jpg?width=900)
 *ছবি: Subarashitours, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jatiya_Sangsad_Bhaban,_Dhaka,_Bangladesh.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ভেতরে ঢোকার চেষ্টা করবেন না; অনুমতি ছাড়া মূল ভবনের দিকে এগিয়ে যাওয়া বা নিষিদ্ধ জায়গায় ছবি তোলা থেকে বিরত থাকুন।
 
-![জাতীয় সংসদ ভবন, শেরেবাংলা নগর](https://commons.wikimedia.org/wiki/Special:FilePath/Sangshad_3.jpg?width=1200)
+![জাতীয় সংসদ ভবন, শেরেবাংলা নগর](https://commons.wikimedia.org/wiki/Special:FilePath/Sangshad_3.jpg?width=900)
 *ছবি: Rossi101, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sangshad_3.jpg)*
 
 ### ২. মানিক মিয়া এভিনিউ ও সবুজ চত্বর

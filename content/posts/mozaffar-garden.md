@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সাতক্ষীরা"
 date: 2026-12-16
 description: "মোজাফফর গার্ডেন অ্যান্ড রিসোর্ট সাতক্ষীরা (মন্টু মিয়ার বাগানবাড়ি): লেক, চিড়িয়াখানা, পিকনিক স্পট, কিভাবে যাবেন, প্রবেশ ফি ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nalta_Sharif_1.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nalta_Sharif_1.jpg?width=900"
 cover_credit: "নলতা শরীফ, কালীগঞ্জ, সাতক্ষীরা (জেলার প্রতীকী ছবি) — ছবি: Asadsatkhira, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, শীতের পিকনিক মৌসুমে; ছুটির দিনে ভিড় বেশি হয়
 - **আনুমানিক খরচ:** সাতক্ষীরা শহর থেকে জনপ্রতি প্রায় ৳৬৫০–১,৪৫০ (বিস্তারিত নিচে)
 
-![নলতা শরীফ, কালীগঞ্জ, সাতক্ষীরা — জেলার প্রতীকী ছবি](https://commons.wikimedia.org/wiki/Special:FilePath/Nalta_Sharif_1.jpg?width=1200)
+![নলতা শরীফ, কালীগঞ্জ, সাতক্ষীরা — জেলার প্রতীকী ছবি](https://commons.wikimedia.org/wiki/Special:FilePath/Nalta_Sharif_1.jpg?width=900)
 *ছবি: Asadsatkhira, Wikimedia Commons — [ছবির উৎস ও লাইসেন্স](https://commons.wikimedia.org/wiki/File:Nalta_Sharif_1.jpg)*
 
 ## সাতক্ষীরা থেকে যাওয়ার উপায়
@@ -63,7 +63,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** প্রাণীকে খাবার দেবেন না বা খাঁচায় হাত দেবেন না; নিজের চোখে দেখে সংগ্রহের মান সম্পর্কে ধারণা নিন।
 
-![তেঁতুলিয়া জামে মসজিদ, তালা, সাতক্ষীরা — জেলার প্রতীকী ছবি](https://commons.wikimedia.org/wiki/Special:FilePath/Tetulia_Jame_Mosque.jpg?width=1200)
+![তেঁতুলিয়া জামে মসজিদ, তালা, সাতক্ষীরা — জেলার প্রতীকী ছবি](https://commons.wikimedia.org/wiki/Special:FilePath/Tetulia_Jame_Mosque.jpg?width=900)
 *ছবি: Emmy Chakma, Wikimedia Commons — [ছবির উৎস ও লাইসেন্স](https://commons.wikimedia.org/wiki/File:Tetulia_Jame_Mosque.jpg)*
 
 ### ৩. পিকনিক স্পট ও শিশু পার্ক

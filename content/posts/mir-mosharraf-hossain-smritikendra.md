@@ -30,7 +30,7 @@ draft: false
 
 রাজবাড়ী শহর থেকে বালিয়াকান্দি হয়ে পদমদী যেতে হয় — বালিয়াকান্দি থেকে ইজি-বাইক/অটোতে স্মৃতিকেন্দ্রে যাওয়া যায়, ভাড়া ওঠার আগেই ঠিক করে নিন। বালিয়াকান্দির দিকের জায়গাগুলো ছড়িয়ে-ছিটিয়ে আছে, তাই ওই দিনের জন্য অটো/সিএনজি রিজার্ভ করে নিলে সময় বাঁচে। ভ্রমণ আর গল্প-এর পরামর্শ: একই দিনে কাছাকাছি নলিয়া জোড় বাংলা মন্দির ও সমাধিনগর মঠও দেখে নিন। রাজবাড়ীর বাকি পরিকল্পনা পাবেন আমাদের [রাজবাড়ী জেলা গাইডে](../districts/rajbari)।
 
-![রাজবাড়ী রেলওয়ে স্টেশন](https://commons.wikimedia.org/wiki/Special:FilePath/Rajbari_Railway_Station.jpg?width=1200)
+![রাজবাড়ী রেলওয়ে স্টেশন](https://commons.wikimedia.org/wiki/Special:FilePath/Rajbari_Railway_Station.jpg?width=900)
 *ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rajbari_Railway_Station.jpg)*
 
 ## কোন সময়ে গেলে সবচেয়ে ভালো

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঝিনাইদহ"
 date: 2026-12-16
 description: "ঝিনাইদহ শহরের কাছে মুরারীদহে নবগঙ্গা নদীর তীরে মিয়ার দালান: ১২২৯–১২৩৬ বঙ্গাব্দে তৈরি পুরোনো জমিদার বাড়ির ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nabaganga_River.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nabaganga_River.jpg?width=900"
 cover_credit: "মিয়ার দালানের পাশ দিয়ে বয়ে যাওয়া নবগঙ্গা নদী, ঝিনাইদহ — ছবি: Yahya, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** শীতের সকাল বা বিকেল
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳১,৪০০–২,৩০০; ঝিনাইদহ শহরে থাকলে খরচ অনেক কম (বিস্তারিত নিচে)
 
-![মিয়ার দালানের পাশ দিয়ে বয়ে যাওয়া নবগঙ্গা নদী, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/Nabaganga_River.jpg?width=1200)
+![মিয়ার দালানের পাশ দিয়ে বয়ে যাওয়া নবগঙ্গা নদী, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/Nabaganga_River.jpg?width=900)
 *ছবি: Yahya, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nabaganga_River.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -79,7 +79,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নদীর পাড়ে সাবধানে হাঁটুন, অজানা পানিতে নামবেন না; গ্রামের মানুষের ব্যক্তিগত জায়গায় অনুমতি ছাড়া ঢুকবেন না।
 
-![একই জেলায় ঘোরা যায় নলডাঙ্গা মন্দির, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/নলডাঙ্গ_মন্দির.jpg?width=1200)
+![একই জেলায় ঘোরা যায় নলডাঙ্গা মন্দির, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/নলডাঙ্গ_মন্দির.jpg?width=900)
 *ছবি: Sagor Bosu, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A8%E0%A6%B2%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চাঁপাইনবাবগঞ্জ"
 date: 2026-12-16
 description: "শিবগঞ্জের ছোট সোনা মসজিদ চাঁপাইনবাবগঞ্জ: সুলতানি আমলের ইতিহাস, ১৫ গম্বুজ, পাথরের কারুকাজ, বীরশ্রেষ্ঠের সমাধি, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Choto_Sona_Mosque_-_wide_view.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Choto_Sona_Mosque_-_wide_view.jpg?width=900"
 cover_credit: "ছোট সোনা মসজিদ, শিবগঞ্জ — ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে
 - **আনুমানিক খরচ:** চাঁপাইনবাবগঞ্জ শহর থেকে দিনে ঘুরে এলে জনপ্রতি প্রায় ৳৬২০–১,২৫০ (বিস্তারিত নিচে)
 
-![ছোট সোনা মসজিদ, শিবগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Choto_Sona_Mosque_-_wide_view.jpg?width=1200)
+![ছোট সোনা মসজিদ, শিবগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Choto_Sona_Mosque_-_wide_view.jpg?width=900)
 *ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Choto_Sona_Mosque_-_wide_view.jpg)*
 
 ## চাঁপাইনবাবগঞ্জ থেকে যাওয়ার উপায়

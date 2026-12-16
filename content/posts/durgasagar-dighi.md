@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বরিশাল"
 date: 2026-12-16
 description: "দুর্গাসাগর দীঘি বরিশাল: মাধবপাশার ইতিহাস, মাঝখানের দ্বীপ, অতিথি পাখি, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Durga_Sagor_Dighi_at_Madhabpasha,_Barisal.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Durga_Sagor_Dighi_at_Madhabpasha,_Barisal.jpg?width=900"
 cover_credit: "মাধবপাশায় দুর্গাসাগর দীঘি, বরিশাল — ছবি: Mamunurrashidkazi, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকাল বা বিকেল; অতিথি পাখি দেখতে শীতকাল
 - **আনুমানিক খরচ:** বরিশাল শহর থেকে গিয়ে ঘুরে আসা জনপ্রতি প্রায় ৳৩০০–৭৫০ (বিস্তারিত নিচে)
 
-![দুর্গাসাগর দীঘি, মাধবপাশা, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Durga_Sagor_Dighi_at_Madhabpasha,_Barisal.jpg?width=1200)
+![দুর্গাসাগর দীঘি, মাধবপাশা, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Durga_Sagor_Dighi_at_Madhabpasha,_Barisal.jpg?width=900)
 *ছবি: Mamunurrashidkazi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Durga_Sagor_Dighi_at_Madhabpasha,_Barisal.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -56,7 +56,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** দীঘিতে নামা বা সাঁতার কাটা থেকে বিরত থাকুন; পাড়ের কিনারায় সাবধানে চলুন, শিশুদের চোখে চোখে রাখুন।
 
-![দুর্গাসাগর, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/দুর্গাসাগর.JPG?width=1200)
+![দুর্গাসাগর, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/দুর্গাসাগর.JPG?width=900)
 *ছবি: Gmmasum91, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:দুর্গাসাগর.JPG)*
 
 ### ২. পাড়, ঘাট ও গাছের সারি

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "শরীয়তপুর"
 date: 2026-12-13
 description: "রুদ্রকর মঠ শরীয়তপুর সদর: বাবুবাড়ি মঠের ইতিহাস, জমিদার বাড়ি, পুকুরপাড়, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rudrakar_Moth_45.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rudrakar_Moth_45.jpg?width=900"
 cover_credit: "রুদ্রকর মঠ, শরীয়তপুর সদর — ছবি: Radman Siddiki, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–ফেব্রুয়ারি, সকাল বা বিকেল
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳৯০০–২,১০০ (বিস্তারিত নিচে)
 
-![রুদ্রকর মঠ, শরীয়তপুর সদর](https://commons.wikimedia.org/wiki/Special:FilePath/Rudrakar_Moth_45.jpg?width=1200)
+![রুদ্রকর মঠ, শরীয়তপুর সদর](https://commons.wikimedia.org/wiki/Special:FilePath/Rudrakar_Moth_45.jpg?width=900)
 *ছবি: Radman Siddiki, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rudrakar_Moth_45.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

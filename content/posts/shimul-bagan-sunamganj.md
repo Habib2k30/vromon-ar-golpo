@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সুনামগঞ্জ"
 date: 2026-12-16
 description: "শিমুল বাগান তাহিরপুর সুনামগঞ্জ: ফাল্গুনে লাল শিমুল ফুল, কিভাবে যাবেন, সেরা সময়, প্রবেশ ফি, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%E0%A6%B2_%E0%A6%86%E0%A6%AC%E0%A7%87%E0%A6%A6%E0%A7%80%E0%A6%A8_%E0%A6%B6%E0%A6%BF%E0%A6%AE%E0%A7%81%E0%A6%B2_%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%A8,_%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%E0%A6%B2_%E0%A6%86%E0%A6%AC%E0%A7%87%E0%A6%A6%E0%A7%80%E0%A6%A8_%E0%A6%B6%E0%A6%BF%E0%A6%AE%E0%A7%81%E0%A6%B2_%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%A8,_%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C.jpg?width=900"
 cover_credit: "তাহিরপুরের জয়নাল আবেদীন শিমুল বাগান — ছবি: Mohammad Nur Alom, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **সেরা সময়:** ফেব্রুয়ারির মাঝামাঝি থেকে মার্চের মাঝামাঝি (ফাল্গুন), ফুল সবচেয়ে ঘন থাকে সাধারণত ফেব্রুয়ারির শেষের দিকে
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,৩০০–৫,১০০ (বিস্তারিত নিচে)
 
-![জয়নাল আবেদীন শিমুল বাগান, তাহিরপুর, সুনামগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%E0%A6%B2_%E0%A6%86%E0%A6%AC%E0%A7%87%E0%A6%A6%E0%A7%80%E0%A6%A8_%E0%A6%B6%E0%A6%BF%E0%A6%AE%E0%A7%81%E0%A6%B2_%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%A8,_%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C.jpg?width=1200)
+![জয়নাল আবেদীন শিমুল বাগান, তাহিরপুর, সুনামগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%E0%A6%B2_%E0%A6%86%E0%A6%AC%E0%A7%87%E0%A6%A6%E0%A7%80%E0%A6%A8_%E0%A6%B6%E0%A6%BF%E0%A6%AE%E0%A7%81%E0%A6%B2_%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%A8,_%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C.jpg?width=900)
 *ছবি: Mohammad Nur Alom, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%E0%A6%B2_%E0%A6%86%E0%A6%AC%E0%A7%87%E0%A6%A6%E0%A7%80%E0%A6%A8_%E0%A6%B6%E0%A6%BF%E0%A6%AE%E0%A7%81%E0%A6%B2_%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%A8,_%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

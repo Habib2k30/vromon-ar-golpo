@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চুয়াডাঙ্গা"
 date: 2026-12-16
 description: "দর্শনা সীমান্ত চুয়াডাঙ্গা: কেরু অ্যান্ড কোং, দর্শনা রেলস্টেশন, ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Darsana_Distillery_at_Carew_%26_Co.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Darsana_Distillery_at_Carew_%26_Co.jpg?width=900"
 cover_credit: "দর্শনায় কেরু অ্যান্ড কোং-র ডিস্টিলারি, চুয়াডাঙ্গা — ছবি: Masum-al-hasan, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি; নভেম্বর–মার্চ আখ মাড়াইয়ের মৌসুমে কারখানা এলাকা সবচেয়ে কর্মমুখর থাকে বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳৩,৬০০–৬,৮০০ (বিস্তারিত নিচে)
 
-![দর্শনায় কেরু অ্যান্ড কোং-র ডিস্টিলারি, চুয়াডাঙ্গা](https://commons.wikimedia.org/wiki/Special:FilePath/Darsana_Distillery_at_Carew_%26_Co.jpg?width=1200)
+![দর্শনায় কেরু অ্যান্ড কোং-র ডিস্টিলারি, চুয়াডাঙ্গা](https://commons.wikimedia.org/wiki/Special:FilePath/Darsana_Distillery_at_Carew_%26_Co.jpg?width=900)
 *ছবি: Masum-al-hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Darsana_Distillery_at_Carew_%26_Co.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -67,7 +67,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** সীমান্ত এলাকা — অনুমতি ছাড়া সীমান্ত স্থাপনা বা নিরাপত্তা চৌকির ছবি তুলবেন না, সীমান্তের দিকে অযথা এগোবেন না। রেললাইন পার হওয়ার সময় সতর্ক থাকুন।
 
-![চুয়াডাঙ্গা রেলওয়ে স্টেশন](https://commons.wikimedia.org/wiki/Special:FilePath/Chuadanga_Railway_Station_01.jpg?width=1200)
+![চুয়াডাঙ্গা রেলওয়ে স্টেশন](https://commons.wikimedia.org/wiki/Special:FilePath/Chuadanga_Railway_Station_01.jpg?width=900)
 *ছবি: Fardin Ahmed Shovon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chuadanga_Railway_Station_01.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

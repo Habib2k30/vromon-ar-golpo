@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "গাজীপুর"
 date: 2026-12-06
 description: "গাজীপুর সাফারি পার্ক: সাবেক বঙ্গবন্ধু সাফারি পার্কের বর্তমান নাম, কোর সাফারি, ঢাকা থেকে কিভাবে যাবেন, টিকিট, বন্ধের দিন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_in_Bangabandhu_Sheikh_Mujib_Safari_Park.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_in_Bangabandhu_Sheikh_Mujib_Safari_Park.jpg?width=900"
 cover_credit: "গাজীপুর সাফারি পার্কে বাঘ — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকালের দিকে; **মঙ্গলবার বন্ধ** থাকে বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৬৫০–১,০৫০ (যাতায়াত, প্রবেশ ও কোর সাফারির টিকিট, খাবারসহ; বিস্তারিত নিচে)
 
-![গাজীপুর সাফারি পার্কে বাঘ](https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_in_Bangabandhu_Sheikh_Mujib_Safari_Park.jpg?width=1200)
+![গাজীপুর সাফারি পার্কে বাঘ](https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_in_Bangabandhu_Sheikh_Mujib_Safari_Park.jpg?width=900)
 *ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tiger_in_Bangabandhu_Sheikh_Mujib_Safari_Park.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** বাসের জানালা খুলবেন না, প্রাণীকে খাবার দেবেন না, চালক ও গাইডের নির্দেশ মেনে চলুন। কোর সাফারির টিকিট প্রবেশ টিকিটের থেকে আলাদা।
 
-![গাজীপুর সাফারি পার্কের প্রবেশ গেট](https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Safari_Park_Entrance.jpg?width=1200)
+![গাজীপুর সাফারি পার্কের প্রবেশ গেট](https://commons.wikimedia.org/wiki/Special:FilePath/Bangabandhu_Safari_Park_Entrance.jpg?width=900)
 *ছবি: Ali Haidar Khan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangabandhu_Safari_Park_Entrance.jpg)*
 
 ### ২. সাফারি কিংডম ও পাখিশালা

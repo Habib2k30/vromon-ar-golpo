@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নরসিংদী"
 date: 2026-12-08
 description: "উয়ারী-বটেশ্বর নরসিংদী: প্রাচীন দুর্গনগরীর ইতিহাস ও খনন, খোলা আকাশের জাদুঘর, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Wari-Bateswar_Open_Air_Museum_01.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Wari-Bateswar_Open_Air_Museum_01.jpg?width=900"
 cover_credit: "উয়ারী-বটেশ্বর খোলা আকাশের জাদুঘর — ছবি: Tasmin Tripty, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৮০০–১,৬০০ (বাস, স্থানীয় যাতায়াত ও খাবারসহ; বিস্তারিত নিচে)
 
-![উয়ারী-বটেশ্বর খোলা আকাশের জাদুঘর](https://commons.wikimedia.org/wiki/Special:FilePath/Wari-Bateswar_Open_Air_Museum_01.jpg?width=1200)
+![উয়ারী-বটেশ্বর খোলা আকাশের জাদুঘর](https://commons.wikimedia.org/wiki/Special:FilePath/Wari-Bateswar_Open_Air_Museum_01.jpg?width=900)
 *ছবি: Tasmin Tripty, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Wari-Bateswar_Open_Air_Museum_01.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** কোনো নিদর্শন ছোঁবেন না, মাটি খুঁড়বেন না, কিছু তুলে নেবেন না — এটি সংরক্ষিত প্রত্নস্থল।
 
-![উয়ারী-বটেশ্বরে খননে পাওয়া প্রাচীন রাস্তার স্তর](https://commons.wikimedia.org/wiki/Special:FilePath/Wari-Boteshwar_Excavation_057.jpg?width=1200)
+![উয়ারী-বটেশ্বরে খননে পাওয়া প্রাচীন রাস্তার স্তর](https://commons.wikimedia.org/wiki/Special:FilePath/Wari-Boteshwar_Excavation_057.jpg?width=900)
 *ছবি: omarshehab, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Wari-Boteshwar_Excavation_057.jpg)*
 
 ### ২. খোলা আকাশের জাদুঘর

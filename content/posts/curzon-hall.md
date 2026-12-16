@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-06
 description: "কার্জন হল ঢাকা: লাল ইটের ঐতিহাসিক ভবন, ভাষা আন্দোলনের স্মৃতি, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Curjon_Hall.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Curjon_Hall.jpg?width=900"
 cover_credit: "কার্জন হল, ঢাকা বিশ্ববিদ্যালয় — ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকাল বা বিকেল; বিশ্ববিদ্যালয়ের ছুটির দিনে ক্যাম্পাস তুলনামূলক ফাঁকা থাকে
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২০০–৫০০ (প্রবেশ ফি নেই বলে জানা যায়; বিস্তারিত নিচে)
 
-![কার্জন হল, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Curjon_Hall.jpg?width=1200)
+![কার্জন হল, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Curjon_Hall.jpg?width=900)
 *ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Curjon_Hall.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -67,7 +67,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** অনুমতি ছাড়া ভেতরে ঢুকবেন না; দায়িত্বরতদের নির্দেশনা মেনে চলুন।
 
-![কার্জন হলের কেন্দ্রীয় হলঘরের ভেতর](https://commons.wikimedia.org/wiki/Special:FilePath/Inside_the_central_hallroom_of_Curzon_Hall,_Dhaka_University,_Dhaka_1.jpg?width=1200)
+![কার্জন হলের কেন্দ্রীয় হলঘরের ভেতর](https://commons.wikimedia.org/wiki/Special:FilePath/Inside_the_central_hallroom_of_Curzon_Hall,_Dhaka_University,_Dhaka_1.jpg?width=900)
 *ছবি: Ifteebd10, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Inside_the_central_hallroom_of_Curzon_Hall,_Dhaka_University,_Dhaka_1.jpg)*
 
 ### 3. বাগান ও ক্যাম্পাস

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কুমিল্লা"
 date: 2026-12-16
 description: "ধর্মসাগর দীঘি কুমিল্লা: ১৪৫৮ সালের ঐতিহাসিক দীঘি, নজরুল স্মৃতিকেন্দ্র, পাড়ে হাঁটা, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dharmasagar_(2).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dharmasagar_(2).jpg?width=900"
 cover_credit: "কুমিল্লা শহরের ধর্মসাগর দীঘি — ছবি: Ferdous, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **কতক্ষণ লাগবে:** ১–২ ঘণ্টা
 - **আনুমানিক খরচ:** শহরের ভেতর থেকে জনপ্রতি প্রায় ৳১০০–৪০০; ঢাকা থেকে দিনে গিয়ে ফিরলে প্রায় ৳৯০০–১,৭০০
 
-![কুমিল্লা শহরের ধর্মসাগর দীঘি](https://commons.wikimedia.org/wiki/Special:FilePath/Dharmasagar_(2).jpg?width=1200)
+![কুমিল্লা শহরের ধর্মসাগর দীঘি](https://commons.wikimedia.org/wiki/Special:FilePath/Dharmasagar_(2).jpg?width=900)
 *কুমিল্লা শহরের ধর্মসাগর দীঘি — ছবি: Ferdous, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dharmasagar_(2).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

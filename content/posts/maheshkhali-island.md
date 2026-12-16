@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কক্সবাজার"
 date: 2026-12-16
 description: "মহেশখালী দ্বীপ কক্সবাজার: দেশের একমাত্র পাহাড়ি দ্বীপ, আদিনাথ মন্দির, পান বরজ, লবণের মাঠ, যাওয়ার উপায় ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Adinath_temple_2.JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Adinath_temple_2.JPG?width=900"
 cover_credit: "মহেশখালীর আদিনাথ মন্দির — ছবি: Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** সকালে গিয়ে বিকেলে ফেরা; শুকনো মৌসুমে সবচেয়ে ভালো
 - **আনুমানিক খরচ:** শহর থেকে গিয়ে জনপ্রতি প্রায় ৳৮০০–১,৯০০ (বিস্তারিত নিচে)
 
-![আদিনাথ মন্দির, মহেশখালী দ্বীপ](https://commons.wikimedia.org/wiki/Special:FilePath/Adinath_temple_2.JPG?width=1200)
+![আদিনাথ মন্দির, মহেশখালী দ্বীপ](https://commons.wikimedia.org/wiki/Special:FilePath/Adinath_temple_2.JPG?width=900)
 *ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Adinath_temple_2.JPG)*
 
 ## কক্সবাজার থেকে যাওয়ার উপায়

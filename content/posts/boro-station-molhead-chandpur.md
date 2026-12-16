@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চাঁদপুর"
 date: 2026-12-16
 description: "বড় স্টেশন মোলহেড চাঁদপুর: মোহনার বাঁধানো প্রান্ত, ইলিশ ভাস্কর্য, রক্তধারা, সূর্যাস্ত, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Lanch%20Ghat.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Lanch%20Ghat.jpg?width=900"
 cover_credit: "চাঁদপুর লঞ্চঘাট (মোলহেডের কাছের এলাকা) — ছবি: AsikBinRahim, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চের বিকেল থেকে সন্ধ্যা
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳১,০০০–১,৯০০
 
-![চাঁদপুর লঞ্চঘাট (মোলহেডের কাছের এলাকা)](https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Lanch%20Ghat.jpg?width=1200)
+![চাঁদপুর লঞ্চঘাট (মোলহেডের কাছের এলাকা)](https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur%20Lanch%20Ghat.jpg?width=900)
 *চাঁদপুর লঞ্চঘাট (মোলহেডের কাছের এলাকা) — ছবি: AsikBinRahim, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandpur%20Lanch%20Ghat.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নাটোর"
 date: 2026-12-16
 description: "নাটোরের উত্তরা গণভবন (দিঘাপতিয়া রাজবাড়ি): ইতিহাস, জাদুঘর, কিভাবে যাবেন, টিকিট, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Natore_Uttara_GanoBhaban1_(Prime_Minister's_Residence).JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Natore_Uttara_GanoBhaban1_(Prime_Minister's_Residence).JPG?width=900"
 cover_credit: "উত্তরা গণভবন, নাটোর — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (পাবলিক ডোমেইন)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; সরকারি সফর বা বিশেষ অনুষ্ঠান থাকলে দর্শনার্থীদের প্রবেশ বন্ধ থাকতে পারে
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,৩২০–২,৪০০ (বিস্তারিত নিচে)
 
-![উত্তরা গণভবন, নাটোর](https://commons.wikimedia.org/wiki/Special:FilePath/Natore_Uttara_GanoBhaban1_(Prime_Minister's_Residence).JPG?width=1200)
+![উত্তরা গণভবন, নাটোর](https://commons.wikimedia.org/wiki/Special:FilePath/Natore_Uttara_GanoBhaban1_(Prime_Minister's_Residence).JPG?width=900)
 *ছবিটি আমাদের নিজের তোলা নয় — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore_Uttara_GanoBhaban1_(Prime_Minister%27s_Residence).JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

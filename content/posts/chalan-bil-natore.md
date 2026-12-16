@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নাটোর"
 date: 2026-12-16
 description: "চলনবিল: বাংলাদেশের সবচেয়ে বড় বিল, নাটোরের সিংড়া-গুরুদাসপুর থেকে যাওয়ার উপায়, নৌকা, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chalan_Beel_by_by_Farsad_4.JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chalan_Beel_by_by_Farsad_4.JPG?width=900"
 cover_credit: "চলনবিল — ছবি: Mahmudul Karim Farsad, Wikimedia Commons (CC BY-SA 3.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** পানির রূপ দেখতে বর্ষা ও বর্ষা-পরবর্তী সময় (মোটামুটি জুলাই–অক্টোবর); পাখি ও ফসলের মাঠ দেখতে শীত (নভেম্বর–ফেব্রুয়ারি)
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,৬০০–৩,২০০ (বিস্তারিত নিচে)
 
-![চলনবিল](https://commons.wikimedia.org/wiki/Special:FilePath/Chalan_Beel_by_by_Farsad_4.JPG?width=1200)
+![চলনবিল](https://commons.wikimedia.org/wiki/Special:FilePath/Chalan_Beel_by_by_Farsad_4.JPG?width=900)
 *ছবিটি আমাদের নিজের তোলা নয় — ছবি: Mahmudul Karim Farsad, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chalan_Beel_by_by_Farsad_4.JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

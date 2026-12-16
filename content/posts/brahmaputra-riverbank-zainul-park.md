@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ময়মনসিংহ"
 date: 2026-12-16
 description: "ময়মনসিংহের ব্রহ্মপুত্র নদের পাড় ও জয়নুল আবেদিন পার্ক: নৌকা ভ্রমণ, সূর্যাস্ত, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267).jpeg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267).jpeg?width=900"
 cover_credit: "জয়নুল আবেদিন পার্ক ও ব্রহ্মপুত্র নদ, ময়মনসিংহ — ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চের বিকেল; বর্ষায় নদ ভরা থাকলেও স্রোত বেশি থাকে
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳১,০০০–২,০০০, নৌকা ভ্রমণ ছাড়া (বিস্তারিত নিচে)
 
-![জয়নুল আবেদিন পার্ক ও ব্রহ্মপুত্র নদ, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267).jpeg?width=1200)
+![জয়নুল আবেদিন পার্ক ও ব্রহ্মপুত্র নদ, ময়মনসিংহ](https://commons.wikimedia.org/wiki/Special:FilePath/Zainul_Abedin_Park_Mymensingh_(146352267).jpeg?width=900)
 *ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Zainul_Abedin_Park_Mymensingh_(146352267).jpeg)*
 
 ## ময়মনসিংহ শহর থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সিলেট"
 date: 2026-12-16
 description: "রাতারগুল সোয়াম্প ফরেস্ট সিলেট: বাংলাদেশের একমাত্র জলাবন, নৌকা ভ্রমণ, প্রবেশ ফি, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ratargul_Swamp_Forest,_Sylhet..jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ratargul_Swamp_Forest,_Sylhet..jpg?width=900"
 cover_credit: "রাতারগুল সোয়াম্প ফরেস্ট, সিলেট — ছবি: Sumon Mallick, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** জুন–সেপ্টেম্বর বর্ষায় বন পানিতে ডুবে থাকে, তখনই আসল রূপ; শীতে পানি নেমে গেলে চরিত্র বদলে যায়
 - **আনুমানিক খরচ:** সিলেট থেকে দলবেঁধে গেলে জনপ্রতি প্রায় ৳৮৫০–১,৩৫০ (বিস্তারিত নিচে)
 
-![রাতারগুল সোয়াম্প ফরেস্ট, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Ratargul_Swamp_Forest,_Sylhet..jpg?width=1200)
+![রাতারগুল সোয়াম্প ফরেস্ট, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Ratargul_Swamp_Forest,_Sylhet..jpg?width=900)
 *ছবি: Sumon Mallick, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ratargul_Swamp_Forest,_Sylhet..jpg)*
 
 ## সিলেট থেকে যাওয়ার উপায়

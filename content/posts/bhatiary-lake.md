@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চট্টগ্রাম"
 date: 2026-12-16
 description: "ভাটিয়ারি লেক সীতাকুণ্ড চট্টগ্রাম: পাহাড়ঘেরা লেক, আঁকাবাঁকা পাহাড়ি সড়ক, সূর্যাস্ত, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Boat_Riding_Point,_Bhatiari_Lake_(01).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Boat_Riding_Point,_Bhatiari_Lake_(01).jpg?width=900"
 cover_credit: "ভাটিয়ারি লেক, সীতাকুণ্ড — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, শুকনো মৌসুমে
 - **আনুমানিক খরচ:** শহর থেকে গিয়ে জনপ্রতি প্রায় ৳৬০০–১,৭০০ (বিস্তারিত নিচে)
 
-![ভাটিয়ারি লেক, সীতাকুণ্ড, চট্টগ্রাম](https://commons.wikimedia.org/wiki/Special:FilePath/Boat_Riding_Point,_Bhatiari_Lake_(01).jpg?width=1200)
+![ভাটিয়ারি লেক, সীতাকুণ্ড, চট্টগ্রাম](https://commons.wikimedia.org/wiki/Special:FilePath/Boat_Riding_Point,_Bhatiari_Lake_(01).jpg?width=900)
 *ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boat_Riding_Point,_Bhatiari_Lake_(01).jpg)*
 
 ## চট্টগ্রাম থেকে যাওয়ার উপায়

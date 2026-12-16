@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "খাগড়াছড়ি"
 date: 2026-12-15
 description: "আলুটিলা গুহা খাগড়াছড়ি: মাতাই হাকর গুহার দৈর্ঘ্য, টর্চ ভাড়া, প্রবেশ ফি, যাওয়ার উপায়, সেরা সময় ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cave%20painting.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cave%20painting.jpg?width=900"
 cover_credit: "আলুটিলা গুহার প্রবেশমুখ — ছবি: Swarup Biswas, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **কতক্ষণ:** গুহা পার হতে ১৫–৩০ মিনিট; পুরো এলাকা ১–১.৫ ঘণ্টা
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,২০০–৪,৯০০
 
-![আলুটিলা গুহার প্রবেশমুখ](https://commons.wikimedia.org/wiki/Special:FilePath/Cave%20painting.jpg?width=1200)
+![আলুটিলা গুহার প্রবেশমুখ](https://commons.wikimedia.org/wiki/Special:FilePath/Cave%20painting.jpg?width=900)
 *আলুটিলা গুহার প্রবেশমুখ — ছবি: Swarup Biswas, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cave_painting.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

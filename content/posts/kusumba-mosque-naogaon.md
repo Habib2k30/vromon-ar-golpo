@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নওগাঁ"
 date: 2026-12-16
 description: "কুসুম্বা মসজিদ নওগাঁ: পাঁচ টাকার নোটের কালো পাথরের মসজিদ, ইতিহাস, কুসুম্বা দিঘি, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kusumba_Mosque%2C_Naogaon.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kusumba_Mosque%2C_Naogaon.jpg?width=900"
 cover_credit: "কুসুম্বা মসজিদ, মান্দা, নওগাঁ — ছবি: Asm sultan, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, বিকেলের আলোয়; এটি সচল মসজিদ, নামাজের সময় ঘোরাঘুরি এড়িয়ে চলুন
 - **আনুমানিক খরচ:** নওগাঁ শহর থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳৫৬০–৮৬০ (বিস্তারিত নিচে)
 
-![কুসুম্বা মসজিদ, মান্দা, নওগাঁ](https://commons.wikimedia.org/wiki/Special:FilePath/Kusumba_Mosque%2C_Naogaon.jpg?width=1200)
+![কুসুম্বা মসজিদ, মান্দা, নওগাঁ](https://commons.wikimedia.org/wiki/Special:FilePath/Kusumba_Mosque%2C_Naogaon.jpg?width=900)
 *ছবিটি আমাদের নিজের তোলা নয় — ছবি: Asm sultan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kusumba_Mosque,_Naogaon.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

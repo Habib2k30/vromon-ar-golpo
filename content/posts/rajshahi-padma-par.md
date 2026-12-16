@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "রাজশাহী"
 date: 2026-12-16
 description: "রাজশাহী পদ্মা পাড়: টি-বাঁধ, আই-বাঁধ, পদ্মা গার্ডেন, বড় কুঠি, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River%2C_Rajshahi_(03).JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River%2C_Rajshahi_(03).JPG?width=900"
 cover_credit: "রাজশাহীতে পদ্মা নদী — ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চের বিকেল; বর্ষায় নদী ভরা থাকলেও স্রোত ও পানির স্তর দেখে সতর্ক থাকতে হয়
 - **আনুমানিক খরচ:** শহরের ভেতর থেকে এসে জনপ্রতি প্রায় ৳৩০০–৭০০ (যাতায়াত, ঐচ্ছিক নৌকা ভ্রমণ ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![রাজশাহীতে পদ্মা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River%2C_Rajshahi_(03).JPG?width=1200)
+![রাজশাহীতে পদ্মা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River%2C_Rajshahi_(03).JPG?width=900)
 *ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_River,_Rajshahi_(03).JPG)*
 
 ## রাজশাহী শহর থেকে যাওয়ার উপায়

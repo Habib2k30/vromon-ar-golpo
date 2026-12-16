@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বগুড়া"
 date: 2026-12-16
 description: "মহাস্থানগড় বগুড়া: প্রাচীন পুণ্ড্রনগরের ইতিহাস, দুর্গ, জাদুঘর, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Walls_of_Mahasthangarh.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Walls_of_Mahasthangarh.jpg?width=900"
 cover_credit: "মহাস্থানগড়ের প্রাচীন প্রাচীর, বগুড়া — ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC BY 4.0)"
 popular: true
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে একদিনের ট্রিপে জনপ্রতি প্রায় ৳১,৮৩০–২,৫৩০ (নন-এসি বাসে; বিস্তারিত নিচে)
 - **বিশেষ তথ্য:** জায়গাটি ইউনেস্কোর সম্ভাব্য তালিকায় (Tentative List) আছে — বিশ্ব ঐতিহ্যের মূল তালিকায় এখনো ওঠেনি
 
-![মহাস্থানগড়ের প্রাচীন প্রাচীর, বগুড়া](https://commons.wikimedia.org/wiki/Special:FilePath/Walls_of_Mahasthangarh.jpg?width=1200)
+![মহাস্থানগড়ের প্রাচীন প্রাচীর, বগুড়া](https://commons.wikimedia.org/wiki/Special:FilePath/Walls_of_Mahasthangarh.jpg?width=900)
 *ছবিটি আমাদের নিজের তোলা নয় — ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Walls_of_Mahasthangarh.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

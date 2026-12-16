@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বান্দরবান"
 date: 2026-12-16
 description: "নীলাচল বান্দরবান: শহর থেকে দূরত্ব, সূর্যাস্তের সেরা সময়, প্রবেশ ফি, যাওয়ার উপায় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilachal%2C%20Bandarban%20%2806%29.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilachal%2C%20Bandarban%20%2806%29.jpg?width=900"
 cover_credit: "নীলাচল, বান্দরবান — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -22,7 +22,7 @@ draft: false
 - **প্রবেশ ফি:** জনপ্রতি প্রায় ৳৩০–৫০ বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,৫০০–৫,২০০
 
-![নীলাচল, বান্দরবান](https://commons.wikimedia.org/wiki/Special:FilePath/Nilachal%2C%20Bandarban%20%2806%29.jpg?width=1200)
+![নীলাচল, বান্দরবান](https://commons.wikimedia.org/wiki/Special:FilePath/Nilachal%2C%20Bandarban%20%2806%29.jpg?width=900)
 *নীলাচল, বান্দরবান — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nilachal,_Bandarban_(06).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

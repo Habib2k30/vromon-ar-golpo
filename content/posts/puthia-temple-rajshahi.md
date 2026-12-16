@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "রাজশাহী"
 date: 2026-12-16
 description: "পুঠিয়া মন্দির কমপ্লেক্স রাজশাহী: বড় শিব মন্দির, পঞ্চরত্ন গোবিন্দ মন্দির, রাজবাড়ি, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/SHIB_mondir2-3.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/SHIB_mondir2-3.jpg?width=900"
 cover_credit: "পুঠিয়ার ভুবনেশ্বর শিব মন্দির — ছবি: Mohammad Raiyan Tamzid, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে
 - **আনুমানিক খরচ:** রাজশাহী শহর থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳৩৫০–৭০০ (যাতায়াত, খাবার ও অন্যান্যসহ; বিস্তারিত নিচে)
 
-![পুঠিয়ার ভুবনেশ্বর শিব মন্দির](https://commons.wikimedia.org/wiki/Special:FilePath/SHIB_mondir2-3.jpg?width=1200)
+![পুঠিয়ার ভুবনেশ্বর শিব মন্দির](https://commons.wikimedia.org/wiki/Special:FilePath/SHIB_mondir2-3.jpg?width=900)
 *ছবি: Mohammad Raiyan Tamzid, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:SHIB_mondir2-3.jpg)*
 
 ## রাজশাহী শহর থেকে যাওয়ার উপায়

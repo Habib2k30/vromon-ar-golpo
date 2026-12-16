@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বগুড়া"
 date: 2026-12-16
 description: "বেহুলার বাসর ঘর গোকুল মেধ বগুড়া: লোককাহিনি বনাম প্রত্নতত্ত্ব, ১৭২টি কক্ষের ঢিবি, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gokul_Medh_06.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gokul_Medh_06.jpg?width=900"
 cover_credit: "গোকুল মেধ, বেহুলার বাসর ঘর হিসেবে পরিচিত প্রাচীন ঢিবি, বগুড়া — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; প্রত্নতত্ত্ব অধিদপ্তরের অন্যান্য স্থানের মতো রবিবার বন্ধ থাকতে পারে বলে জানা যায় — যাওয়ার আগে মিলিয়ে নিন
 - **আনুমানিক খরচ:** ঢাকা থেকে একদিনের ট্রিপে জনপ্রতি প্রায় ৳১,৮০০–২,৬০০ (নন-এসি বাসে; বিস্তারিত নিচে)
 
-![গোকুল মেধ, বেহুলার বাসর ঘর হিসেবে পরিচিত প্রাচীন ঢিবি](https://commons.wikimedia.org/wiki/Special:FilePath/Gokul_Medh_06.jpg?width=1200)
+![গোকুল মেধ, বেহুলার বাসর ঘর হিসেবে পরিচিত প্রাচীন ঢিবি](https://commons.wikimedia.org/wiki/Special:FilePath/Gokul_Medh_06.jpg?width=900)
 *ছবিটি আমাদের নিজের তোলা নয় — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gokul_Medh_06.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

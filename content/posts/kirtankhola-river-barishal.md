@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বরিশাল"
 date: 2026-12-16
 description: "কীর্তনখোলা নদী বরিশাল: লঞ্চঘাট ও নদীবন্দর, বরিশাল বিশ্ববিদ্যালয় এলাকা, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kirtonkhola_River_Barisal_9.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kirtonkhola_River_Barisal_9.jpg?width=900"
 cover_credit: "কীর্তনখোলা নদী, বরিশাল — ছবি: শাহাদাত সায়েম, Wikimedia Commons (CC BY-SA)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ; ভোরে লঞ্চঘাটের দৃশ্য, বিকেলে নদীর পাড়
 - **আনুমানিক খরচ:** শহরের ভেতর থেকে ঘুরে আসা জনপ্রতি প্রায় ৳৪০০–১,০০০ (বিস্তারিত নিচে)
 
-![কীর্তনখোলা নদী, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Kirtonkhola_River_Barisal_9.jpg?width=1200)
+![কীর্তনখোলা নদী, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Kirtonkhola_River_Barisal_9.jpg?width=900)
 *ছবি: শাহাদাত সায়েম, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kirtonkhola_River_Barisal_9.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নদীর পানিতে নামবেন না; নৌকায় উঠলে লাইফ জ্যাকেট ব্যবহার করুন এবং আবহাওয়া খারাপ থাকলে নৌভ্রমণ এড়িয়ে চলুন।
 
-![বরিশাল নদীবন্দর, কীর্তনখোলা নদীর তীরে](https://commons.wikimedia.org/wiki/Special:FilePath/Barisal_River_Port,_Bangladesh.jpg?width=1200)
+![বরিশাল নদীবন্দর, কীর্তনখোলা নদীর তীরে](https://commons.wikimedia.org/wiki/Special:FilePath/Barisal_River_Port,_Bangladesh.jpg?width=900)
 *ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Barisal_River_Port,_Bangladesh.jpg)*
 
 ### ২. বরিশাল লঞ্চঘাট ও নদীবন্দর
@@ -82,7 +82,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** এটি শিক্ষাপ্রতিষ্ঠান — গেটে অনুমতি ও নিয়ম জেনে ঢুকুন, ক্লাস চলাকালে শব্দ করবেন না, ছবি তোলার ক্ষেত্রে শিক্ষার্থীদের গোপনীয়তাকে সম্মান করুন।
 
-![বরিশাল বিশ্ববিদ্যালয় ক্যাম্পাস](https://commons.wikimedia.org/wiki/Special:FilePath/Barishal_University_Campus_Front.jpg?width=1200)
+![বরিশাল বিশ্ববিদ্যালয় ক্যাম্পাস](https://commons.wikimedia.org/wiki/Special:FilePath/Barishal_University_Campus_Front.jpg?width=900)
 *ছবি: Rihan Raihan, Wikimedia Commons (CC BY) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Barishal_University_Campus_Front.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

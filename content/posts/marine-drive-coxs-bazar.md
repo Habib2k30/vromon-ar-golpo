@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কক্সবাজার"
 date: 2026-12-16
 description: "মেরিন ড্রাইভ কক্সবাজার: কলাতলী থেকে টেকনাফ প্রায় ৮০ কিলোমিটার সড়ক, হিমছড়ি, ইনানী, গাড়ি ভাড়া ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox's_Bazar.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox's_Bazar.jpg?width=900"
 cover_credit: "কক্সবাজারের মেরিন ড্রাইভ — ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, শুকনো মৌসুমের সকাল
 - **আনুমানিক খরচ:** গাড়ি ভাগ করে জনপ্রতি প্রায় ৳১,২০০–৩,০০০ (বিস্তারিত নিচে)
 
-![মেরিন ড্রাইভ, কক্সবাজার](https://commons.wikimedia.org/wiki/Special:FilePath/Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox's_Bazar.jpg?width=1200)
+![মেরিন ড্রাইভ, কক্সবাজার](https://commons.wikimedia.org/wiki/Special:FilePath/Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox's_Bazar.jpg?width=900)
 *ছবি: Rocky Masum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Marine_Drive_beside_the_Teknaf_wildlife_sanctuary,_Cox's_Bazar.jpg)*
 
 ## মেরিন ড্রাইভে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "গাইবান্ধা"
 date: 2026-12-16
 description: "গাইবান্ধার বালাসী ঘাট: রেল-ফেরির ইতিহাস, যমুনার চরে নৌকা, সূর্যাস্ত, কিভাবে যাবেন, খরচ ও সতর্কতা।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Balashighat.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Balashighat.jpg?width=900"
 cover_credit: "বালাসী ঘাটে নদী পারাপারের ঘোড়ার গাড়ি — ছবি: Emon Monzurul, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, বিকেল থেকে সূর্যাস্ত পর্যন্ত
 - **আনুমানিক খরচ:** গাইবান্ধা শহর থেকে জনপ্রতি প্রায় ৳৪৫০–১,০০০ (যাতায়াত, নৌকা ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![বালাসী ঘাটে নদী পারাপারের ঘোড়ার গাড়ি, গাইবান্ধা](https://commons.wikimedia.org/wiki/Special:FilePath/Balashighat.jpg?width=1200)
+![বালাসী ঘাটে নদী পারাপারের ঘোড়ার গাড়ি, গাইবান্ধা](https://commons.wikimedia.org/wiki/Special:FilePath/Balashighat.jpg?width=900)
 *ছবি: Emon Monzurul, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Balashighat.jpg)*
 
 ## গাইবান্ধা শহর থেকে যাওয়ার উপায়

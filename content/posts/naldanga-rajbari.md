@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঝিনাইদহ"
 date: 2026-12-16
 description: "ঝিনাইদহের কালীগঞ্জের নলডাঙ্গা: বেগবতী নদীর তীরে ১৬৫৬ সাল থেকে গড়ে ওঠা প্রাচীন মন্দির কমপ্লেক্স — ইতিহাস, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/নলডাঙ্গ_মন্দির.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/নলডাঙ্গ_মন্দির.jpg?width=900"
 cover_credit: "নলডাঙ্গা মন্দির, ঝিনাইদহ — ছবি: Sagor Bosu, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি শান্তভাবে ঘোরার জন্য; পূজার মৌসুমে উৎসবের আমেজ, তবে ভিড় বেশি
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳১,৬০০–২,৭০০ (বিস্তারিত নিচে)
 
-![নলডাঙ্গা মন্দির, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/নলডাঙ্গ_মন্দির.jpg?width=1200)
+![নলডাঙ্গা মন্দির, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/নলডাঙ্গ_মন্দির.jpg?width=900)
 *ছবি: Sagor Bosu, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A8%E0%A6%B2%E0%A6%A1%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -79,7 +79,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** প্রাঙ্গণে ময়লা ফেলবেন না, মন্দিরের গায়ে নাম লিখবেন না। আলাদা প্রবেশ ফির নির্ভরযোগ্য তথ্য যাচাই হয়নি — স্থানীয়ভাবে জেনে নিন। কাছেই একই নামে আধুনিক বেসরকারি রিসোর্ট-পিকনিক স্পট আছে, সেটি ঐতিহাসিক মন্দির কমপ্লেক্স নয় — গুলিয়ে ফেলবেন না।
 
-![একই দিনে ঘোরা যায় কাছের বারোবাজারের জোড়বাংলা মসজিদের টেরাকোটা, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/Bor_Bangla_Mosque_beautifulTerracotta.jpg?width=1200)
+![একই দিনে ঘোরা যায় কাছের বারোবাজারের জোড়বাংলা মসজিদের টেরাকোটা, ঝিনাইদহ](https://commons.wikimedia.org/wiki/Special:FilePath/Bor_Bangla_Mosque_beautifulTerracotta.jpg?width=900)
 *ছবি: Moon Taha Noor Jui, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bor_Bangla_Mosque_beautifulTerracotta.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

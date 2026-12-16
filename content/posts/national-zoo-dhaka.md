@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-10
 description: "বাংলাদেশ জাতীয় চিড়িয়াখানা মিরপুর ঢাকা: ইতিহাস, বাঘ-সিংহসহ প্রাণী, কিভাবে যাবেন, টিকিট, বন্ধের দিন ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Zoo_in_2014.09.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Zoo_in_2014.09.jpg?width=900"
 cover_credit: "মিরপুরের বাংলাদেশ জাতীয় চিড়িয়াখানা, ঢাকা — ছবি: CAPTAIN RAJU, Wikimedia Commons (CC0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; **রবিবার সাপ্তাহিক বন্ধ** (রবিবার সরকারি ছুটি হলে খোলা থাকতে পারে)
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২৫০–৫৫০ (ঢাকার ভেতর থেকে যাতায়াত, টিকিট ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![বাংলাদেশ জাতীয় চিড়িয়াখানা, মিরপুর ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Zoo_in_2014.09.jpg?width=1200)
+![বাংলাদেশ জাতীয় চিড়িয়াখানা, মিরপুর ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Zoo_in_2014.09.jpg?width=900)
 *ছবি: CAPTAIN RAJU, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_National_Zoo_in_2014.09.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -69,7 +69,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** এলাকা অনেক বড় — মানচিত্র দেখে রুট ঠিক করে এগোন, নাহলে একই জায়গায় ঘুরপাক খেতে পারেন। পানি সঙ্গে রাখুন।
 
-![জাতীয় চিড়িয়াখানার বানর, মিরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Zoo.jpg?width=1200)
+![জাতীয় চিড়িয়াখানার বানর, মিরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Zoo.jpg?width=900)
 *ছবি: Jubair Bin Iqbal, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_National_Zoo.jpg)*
 
 ### ৩. পাখির খাঁচা ও লেকের অতিথি পাখি

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ভোলা"
 date: 2026-12-16
 description: "চর কুকরি-মুকরি ভোলা: বন্যপ্রাণী অভয়ারণ্য, ম্যানগ্রোভ বন, হরিণ, সদরঘাট থেকে লঞ্চে যাওয়ার উপায়, থাকা ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Beach_at_Char_Kukri-Mukri_Wildlife_Sanctuary5.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Beach_at_Char_Kukri-Mukri_Wildlife_Sanctuary5.jpg?width=900"
 cover_credit: "চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্যের সৈকত, ভোলা — ছবি: HAHoque, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি — নদী শান্ত থাকে, অতিথি পাখি থাকে
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,৪০০–৫,৭০০ (ডেকের লঞ্চে; বিস্তারিত নিচে)
 
-![চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্যের সৈকত, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Beach_at_Char_Kukri-Mukri_Wildlife_Sanctuary5.jpg?width=1200)
+![চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্যের সৈকত, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Beach_at_Char_Kukri-Mukri_Wildlife_Sanctuary5.jpg?width=900)
 *ছবি: HAHoque, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Beach_at_Char_Kukri-Mukri_Wildlife_Sanctuary5.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** অভয়ারণ্যে বনভোজন ও আগুন জ্বালানো নিষেধ; প্লাস্টিক ফেলে আসবেন না। জোয়ারের সময় বনের অনেক অংশ পানিতে ডুবে যায় — স্থানীয় গাইড বা মাঝির পরামর্শ ছাড়া বনের গভীরে একা যাবেন না।
 
-![চর কুকরি-মুকরির ম্যানগ্রোভ বন, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Char_Kukri-Mukri_Wildlife_Sanctuary.jpg?width=1200)
+![চর কুকরি-মুকরির ম্যানগ্রোভ বন, ভোলা](https://commons.wikimedia.org/wiki/Special:FilePath/Char_Kukri-Mukri_Wildlife_Sanctuary.jpg?width=900)
 *ছবি: HAHoque, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Char_Kukri-Mukri_Wildlife_Sanctuary.jpg)*
 
 ### ২. খালে নৌকা ভ্রমণ ও নারকেলবাগান

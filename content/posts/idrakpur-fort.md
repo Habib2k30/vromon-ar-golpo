@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মুন্সীগঞ্জ"
 date: 2026-12-05
 description: "ইদ্রাকপুর কেল্লা মুন্সীগঞ্জ: মীর জুমলার মোগল নদীদুর্গের ইতিহাস, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Leftover_of_Idrakpur_Fort.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Leftover_of_Idrakpur_Fort.jpg?width=900"
 cover_credit: "মুন্সীগঞ্জ শহরে মোগল আমলের ইদ্রাকপুর কেল্লা — ছবি: Navid Mehedi Al Arefin, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৫০০–১,০০০ (বাস, স্থানীয় যাতায়াত ও খাবারসহ; বিস্তারিত নিচে)
 
-![ইদ্রাকপুর কেল্লা, মুন্সীগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/The_Leftover_of_Idrakpur_Fort.jpg?width=1200)
+![ইদ্রাকপুর কেল্লা, মুন্সীগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/The_Leftover_of_Idrakpur_Fort.jpg?width=900)
 *ছবি: Navid Mehedi Al Arefin, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_Leftover_of_Idrakpur_Fort.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** প্রাচীরের ওপরে ওঠা বা দেয়ালে লেখা থেকে বিরত থাকুন।
 
-![ইদ্রাকপুর কেল্লার প্রাচীর](https://commons.wikimedia.org/wiki/Special:FilePath/Indrak_pur_fort.jpg?width=1200)
+![ইদ্রাকপুর কেল্লার প্রাচীর](https://commons.wikimedia.org/wiki/Special:FilePath/Indrak_pur_fort.jpg?width=900)
 *ছবি: SabbirAbeir (md sabbir), Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Indrak_pur_fort.jpg)*
 
 ### ২. বিশাল গোল মঞ্চ

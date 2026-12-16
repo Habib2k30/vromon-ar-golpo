@@ -105,7 +105,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.css?v=20261216r"><link rel="stylesheet" href="{prefix}css/district.css">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261216s"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261216s">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main>{main_html}</main>
@@ -154,7 +154,7 @@ def read_strip(pool, prefix, strip_no, per_strip=6):
     for p in picks:
         img, onerror = post_card_image(p)
         thumb = (f'<span class="read-mini-thumb">'
-                 + (f'<img src="{html.escape(img)}" alt="" loading="lazy" onerror="{onerror}">' if img else "")
+                 + (f'<img src="{html.escape(img)}" alt="" loading="lazy" decoding="async" onerror="{onerror}">' if img else "")
                  + '</span>')
         cards.append(f"""
 <a class="read-mini" href="{prefix}{p['slug']}">
@@ -185,7 +185,7 @@ def post_cards(items, prefix="", strip_pool=None):
         img, onerror = post_card_image(p)
         place = p.get("district") or p["category"]
         thumb = (f'<a class="guide-thumb" href="{prefix}{p["slug"]}">'
-                 + (f'<img src="{html.escape(img)}" alt="{html.escape(p["title"])}" loading="lazy" onerror="{onerror}">' if img else "")
+                 + (f'<img src="{html.escape(img)}" alt="{html.escape(p["title"])}" loading="lazy" decoding="async" onerror="{onerror}">' if img else "")
                  + f'<span class="place">{html.escape(place)}</span>'
                  + '</a>')
         out.append(f"""
@@ -247,7 +247,7 @@ def main():
         cover_html = ""
         if p.get("cover"):
             credit = html.escape(strip_md_links(p.get("cover_credit", "")))
-            cover_html = (f'<figure class="guide-cover"><img src="{html.escape(p["cover"])}" alt="{html.escape(p["title"])}" '
+            cover_html = (f'<figure class="guide-cover"><img src="{html.escape(p["cover"])}" alt="{html.escape(p["title"])}" fetchpriority="high" decoding="async" '
                           f'onerror="this.closest(\'figure\').remove()">'
                           + (f"<figcaption><span>{credit}</span></figcaption>" if credit else "") + "</figure>")
         cat_slug = CATEGORY_SLUG.get(p["category"], "travel-tips")
@@ -353,14 +353,14 @@ def main():
 <p>হোটেলের নাম, জেলা, এলাকা, ভাড়া আর ফোন নম্বর আমাদের ফেসবুক গ্রুপে পাঠান — যাচাই করে তালিকায় যোগ করা হবে।</p>
 <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
 </div></section>
-<script src="js/hotels-data.js"></script>
-<script src="js/hotels.js"></script>"""
+<script src="js/hotels-data.js" defer></script>
+<script src="js/hotels.js" defer></script>"""
     (ROOT / "hotels.html").write_text(
         shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
               "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",
               main_html, prefix="", current="hotels",
               canonical="https://habib2k30.github.io/vromon-ar-golpo/hotels",
-              extra_css='<link rel="stylesheet" href="css/hotels.css">', og_type="website",
+              extra_css='<link rel="stylesheet" href="css/hotels.min.css?v=20261216s">', og_type="website",
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
                        "name": "হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
                        "description": "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়া।",
@@ -384,8 +384,8 @@ def main():
 <h2 style="margin:36px 0 18px">আরও জনপ্রিয় পোস্ট</h2>
 {post_cards(popular, prefix="posts/") if popular else '<p class="empty-note">শীঘ্রই আরও জনপ্রিয় পোস্ট যোগ হবে।</p>'}
 </div></section>
-<script src="js/guides-data.js?v=20261216g"></script>
-<script src="js/popular.js?v=20261216g"></script>"""
+<script src="js/guides-data.js?v=20261216s" defer></script>
+<script src="js/popular.js?v=20261216s" defer></script>"""
     (ROOT / "popular.html").write_text(
         shell("জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
               "ভ্রমণ আর গল্পের জনপ্রিয় ভ্রমণ গাইড — কক্সবাজার, শ্রীমঙ্গল, সুন্দরবন, কুয়াকাটা, বান্দরবান, সিলেটসহ পাঠকদের পছন্দের গাইড।",

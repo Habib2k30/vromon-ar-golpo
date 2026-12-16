@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বরিশাল"
 date: 2026-12-16
 description: "লাকুটিয়া জমিদার বাড়ি বরিশাল: রায়চৌধুরী পরিবারের ইতিহাস, দোতলা প্রাসাদ ও শিব মন্দির, সংস্কারের খবর, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lakhutia_Zamindar_Bari.png?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lakhutia_Zamindar_Bari.png?width=900"
 cover_credit: "লাকুটিয়া জমিদার বাড়ি, বরিশাল — ছবি: Lakhutia, Wikimedia Commons (CC BY-SA)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকাল বা বিকেল
 - **আনুমানিক খরচ:** বরিশাল শহর থেকে গিয়ে ঘুরে আসা জনপ্রতি প্রায় ৳৩০০–৮০০ (বিস্তারিত নিচে)
 
-![লাকুটিয়া জমিদার বাড়ি, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Lakhutia_Zamindar_Bari.png?width=1200)
+![লাকুটিয়া জমিদার বাড়ি, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Lakhutia_Zamindar_Bari.png?width=900)
 *ছবি: Lakhutia, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lakhutia_Zamindar_Bari.png)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -67,7 +67,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ধর্মীয় স্থান হিসেবে শ্রদ্ধাশীল আচরণ করুন; মন্দিরের গায়ে ওঠা বা ক্ষতি করা থেকে বিরত থাকুন।
 
-![লাকুটিয়ার শিব মন্দির, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Lakhutia_Shiva_Temples.png?width=1200)
+![লাকুটিয়ার শিব মন্দির, বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Lakhutia_Shiva_Temples.png?width=900)
 *ছবি: Lakhutia, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lakhutia_Shiva_Temples.png)*
 
 ### ৩. বাবুর পুকুর ও প্রাঙ্গণ

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চট্টগ্রাম"
 date: 2026-12-16
 description: "ফয়'স লেক চট্টগ্রাম: পাহাড়ঘেরা হ্রদ, নৌকা ভ্রমণ, বিনোদন পার্ক, প্রবেশ ফি, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Foy's_Lake_(11).JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Foy's_Lake_(11).JPG?width=900"
 cover_credit: "চট্টগ্রামের ফয়'স লেক — ছবি: Azim Al Jabber, Wikimedia Commons (CC BY-SA 3.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকাল বা বিকেল
 - **আনুমানিক খরচ:** শহর থেকে গিয়ে জনপ্রতি প্রায় ৳৯০০–১,৯০০ (বিস্তারিত নিচে)
 
-![ফয়'স লেক, চট্টগ্রাম](https://commons.wikimedia.org/wiki/Special:FilePath/Foy's_Lake_(11).JPG?width=1200)
+![ফয়'স লেক, চট্টগ্রাম](https://commons.wikimedia.org/wiki/Special:FilePath/Foy's_Lake_(11).JPG?width=900)
 *ছবি: Azim Al Jabber, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Foy's_Lake_(11).JPG)*
 
 ## চট্টগ্রাম থেকে যাওয়ার উপায়

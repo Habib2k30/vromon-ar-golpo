@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নরসিংদী"
 date: 2026-12-09
 description: "ড্রিম হলিডে পার্ক নরসিংদী: প্রবেশ টিকিট ও রাইডের আনুমানিক দাম, ওয়াটার পার্ক, ঢাকা থেকে যাওয়ার উপায়, খরচ ও টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_of_Narsingdi_District_(06).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_of_Narsingdi_District_(06).jpg?width=900"
 cover_credit: "নরসিংদী জেলার সবুজ ভূদৃশ্য — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ; সপ্তাহে সাত দিনই খোলা থাকে বলে জানা যায়, সাধারণত সকাল ১০টা থেকে সন্ধ্যা পর্যন্ত
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,২০০–২,৫০০ (বাস, প্রবেশ টিকিট, কয়েকটি রাইড ও খাবারসহ; বিস্তারিত নিচে)
 
-![নরসিংদী জেলার সবুজ ভূদৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_of_Narsingdi_District_(06).jpg?width=1200)
+![নরসিংদী জেলার সবুজ ভূদৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_of_Narsingdi_District_(06).jpg?width=900)
 *ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Landscape_of_Narsingdi_District_(06).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -66,7 +66,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** বাড়তি পোশাক ও তোয়ালে নিন; মূল্যবান জিনিস লকারে রাখুন, পানিতে বাচ্চাদের চোখে চোখে রাখুন।
 
-![নরসিংদীতে মেঘনা নদীতে নৌকা](https://commons.wikimedia.org/wiki/Special:FilePath/Meghna_River_with_a_boat,_Narsingdi.jpg?width=1200)
+![নরসিংদীতে মেঘনা নদীতে নৌকা](https://commons.wikimedia.org/wiki/Special:FilePath/Meghna_River_with_a_boat,_Narsingdi.jpg?width=900)
 *ছবি: Ifteebd10, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Meghna_River_with_a_boat,_Narsingdi.jpg)*
 
 ### ৩. সাফারি পার্ক ও পিকনিক স্পট

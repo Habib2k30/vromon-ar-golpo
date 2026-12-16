@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পটুয়াখালী"
 date: 2026-12-16
 description: "গঙ্গামতি বন ও লাল কাঁকড়ার চর কুয়াকাটা পটুয়াখালী: সূর্যোদয়ের সেরা জায়গা, ম্যানগ্রোভ ও ঝাউবন, ঢাকা থেকে যাতায়াত, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove_Forest_in_Kuakata_Sea_Beach_Patuakhali_Bangladesh_(4).JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove_Forest_in_Kuakata_Sea_Beach_Patuakhali_Bangladesh_(4).JPG?width=900"
 cover_credit: "কুয়াকাটা সৈকতের ম্যানগ্রোভ বন, পটুয়াখালী — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, ভোরে সূর্যোদয়ের আগে পৌঁছে
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতের কুয়াকাটা ট্রিপে জনপ্রতি প্রায় ৳৩,৭০০–৬,১০০ (নন-এসি বাসে; বিস্তারিত নিচে)
 
-![কুয়াকাটা সৈকতের ম্যানগ্রোভ বন, পটুয়াখালী](https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove_Forest_in_Kuakata_Sea_Beach_Patuakhali_Bangladesh_(4).JPG?width=1200)
+![কুয়াকাটা সৈকতের ম্যানগ্রোভ বন, পটুয়াখালী](https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove_Forest_in_Kuakata_Sea_Beach_Patuakhali_Bangladesh_(4).JPG?width=900)
 *ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mangrove_Forest_in_Kuakata_Sea_Beach_Patuakhali_Bangladesh_(4).JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

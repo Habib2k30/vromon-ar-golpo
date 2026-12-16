@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "হবিগঞ্জ"
 date: 2026-12-16
 description: "সাতছড়ি জাতীয় উদ্যান হবিগঞ্জ: উল্লুক ও পাখির বন, ট্রেইল, টিপরাপাড়া, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chestnut-headed_Bee-eater_after_splashing_on_water_surface.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chestnut-headed_Bee-eater_after_splashing_on_water_surface.jpg?width=900"
 cover_credit: "সাতছড়ি জাতীয় উদ্যানে খয়রামাথা সুইচোরা পাখি — ছবি: Princepauljoy, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, ভোরে বা সকালে — পথ শুকনো থাকে, পাখি ও উল্লুক দেখার সুযোগ বেশি
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,৩০০–২,৪০০ (যাতায়াত, প্রবেশ ফি, গাইডের ভাগ ও খাবারসহ; বিস্তারিত নিচে)
 
-![সাতছড়ি জাতীয় উদ্যানে খয়রামাথা সুইচোরা পাখি, হবিগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Chestnut-headed_Bee-eater_after_splashing_on_water_surface.jpg?width=1200)
+![সাতছড়ি জাতীয় উদ্যানে খয়রামাথা সুইচোরা পাখি, হবিগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Chestnut-headed_Bee-eater_after_splashing_on_water_surface.jpg?width=900)
 *ছবি: Princepauljoy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chestnut-headed_Bee-eater_after_splashing_on_water_surface.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

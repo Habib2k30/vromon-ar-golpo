@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মৌলভীবাজার"
 date: 2026-12-16
 description: "মাধবকুণ্ড জলপ্রপাত: পাথারিয়া পাহাড় থেকে ঝরা জলপ্রপাত, ইকোপার্ক, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Madhabkunda_waterfall_(12).JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Madhabkunda_waterfall_(12).JPG?width=900"
 cover_credit: "মাধবকুণ্ড জলপ্রপাত, বড়লেখা — ছবি: Nhasive, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** বর্ষা ও বর্ষার পরপরই (আনুমানিক জুন–সেপ্টেম্বর) পানি সবচেয়ে বেশি থাকে; শীতে ধারা সরু হয়ে যায়
 - **আনুমানিক খরচ:** মৌলভীবাজার/শ্রীমঙ্গল থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳৯০০–১,৫৫০ (যাতায়াতের ভাগ, প্রবেশ ফি ও খাবারসহ; বিস্তারিত নিচে)
 
-![মাধবকুণ্ড জলপ্রপাত, মৌলভীবাজার](https://commons.wikimedia.org/wiki/Special:FilePath/Madhabkunda_waterfall_(12).JPG?width=1200)
+![মাধবকুণ্ড জলপ্রপাত, মৌলভীবাজার](https://commons.wikimedia.org/wiki/Special:FilePath/Madhabkunda_waterfall_(12).JPG?width=900)
 *ছবি: Nhasive, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madhabkunda_waterfall_(12).JPG)*
 
 ## শ্রীমঙ্গল/মৌলভীবাজার থেকে যাওয়ার উপায়

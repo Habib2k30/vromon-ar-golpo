@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সাতক্ষীরা"
 date: 2026-12-15
 description: "দেবহাটা টাউন শ্রীপুর জমিদার বাড়ি সাতক্ষীরা: ইছামতী তীরের পুরোনো জমিদার এলাকা, ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Debhata_in_Khulna_division_(Bangladesh).svg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Debhata_in_Khulna_division_(Bangladesh).svg?width=900"
 cover_credit: "দেবহাটা উপজেলার অবস্থান মানচিত্র, সাতক্ষীরা — ছবি: C1MM, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, দিনের আলোয়
 - **আনুমানিক খরচ:** সাতক্ষীরা শহর থেকে জনপ্রতি প্রায় ৳৬০০–১,২০০ (বিস্তারিত নিচে)
 
-![দেবহাটা উপজেলার অবস্থান মানচিত্র, সাতক্ষীরা](https://commons.wikimedia.org/wiki/Special:FilePath/Debhata_in_Khulna_division_(Bangladesh).svg?width=1200)
+![দেবহাটা উপজেলার অবস্থান মানচিত্র, সাতক্ষীরা](https://commons.wikimedia.org/wiki/Special:FilePath/Debhata_in_Khulna_division_(Bangladesh).svg?width=900)
 *ছবি: C1MM, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Debhata_in_Khulna_division_(Bangladesh).svg)*
 
 ## সাতক্ষীরা থেকে যাওয়ার উপায়
@@ -75,7 +75,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** এটি সীমান্ত এলাকা — নিষিদ্ধ জায়গায় যাবেন না, সীমান্তরক্ষী বা কর্তৃপক্ষের নির্দেশ মেনে চলুন, সংবেদনশীল স্থাপনার ছবি তুলবেন না।
 
-![সুন্দরবন পশ্চিম বন্যপ্রাণ অভয়ারণ্য, সাতক্ষীরা — জেলার প্রতীকী ছবি](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_west.jpg?width=1200)
+![সুন্দরবন পশ্চিম বন্যপ্রাণ অভয়ারণ্য, সাতক্ষীরা — জেলার প্রতীকী ছবি](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_west.jpg?width=900)
 *ছবি: Rawnak Jahan Khan Ranon, Wikimedia Commons — [ছবির উৎস ও লাইসেন্স](https://commons.wikimedia.org/wiki/File:Sundarbans_west.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মানিকগঞ্জ"
 date: 2026-12-03
 description: "আরিচা ঘাট মানিকগঞ্জ: যমুনা নদী ও ফেরিঘাট, ঢাকা থেকে যাওয়ার উপায়, নৌকা ভ্রমণ, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Aricha_Ghat_Manikganj_Bangladesh.JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Aricha_Ghat_Manikganj_Bangladesh.JPG?width=900"
 cover_credit: "মানিকগঞ্জের আরিচা ঘাটে ফেরি ও যমুনা নদী — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, বিকেল থেকে সূর্যাস্ত পর্যন্ত
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৭০০–১,৫০০ (বাস, নৌকা ও খাবারসহ; বিস্তারিত নিচে)
 
-![আরিচা ঘাটে ফেরি ও যমুনা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Aricha_Ghat_Manikganj_Bangladesh.JPG?width=1200)
+![আরিচা ঘাটে ফেরি ও যমুনা নদী](https://commons.wikimedia.org/wiki/Special:FilePath/Aricha_Ghat_Manikganj_Bangladesh.JPG?width=900)
 *ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Aricha_Ghat_Manikganj_Bangladesh.JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -67,7 +67,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ওঠার আগেই ভাড়া ও সময় ঠিক করুন — ছোট নৌকা ভাড়া মোটামুটি ৳৩০০–৫০০ থেকে শুরু হতে পারে বলে জানা যায়। লাইফ জ্যাকেট চেয়ে নিন, উত্তাল নদীতে নামবেন না।
 
-![নদীতে নৌকা](https://commons.wikimedia.org/wiki/Special:FilePath/Boats_Bangladesh.JPG?width=1200)
+![নদীতে নৌকা](https://commons.wikimedia.org/wiki/Special:FilePath/Boats_Bangladesh.JPG?width=900)
 *ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boats_Bangladesh.JPG)*
 
 ### ৩. ঘাটের বাজার ও চরের দৃশ্য

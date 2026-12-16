@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "খুলনা"
 date: 2026-12-15
 description: "রূপসা সেতু খুলনা: খান জাহান আলী সেতুর ইতিহাস, দৈর্ঘ্য, সূর্যাস্তের দৃশ্য, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Khan_Jahan_Ali_Bridge(Rupsha_Bridge).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Khan_Jahan_Ali_Bridge(Rupsha_Bridge).jpg?width=900"
 cover_credit: "খুলনার রূপসা সেতু (খান জাহান আলী সেতু) — ছবি: Leonkazi007, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** বিকেল থেকে সূর্যাস্ত পর্যন্ত, অক্টোবর–মার্চ
 - **আনুমানিক খরচ:** খুলনা শহর থেকে জনপ্রতি প্রায় ৳৩০০–৭০০ (বিস্তারিত নিচে)
 
-![রূপসা সেতু, খুলনা](https://commons.wikimedia.org/wiki/Special:FilePath/Khan_Jahan_Ali_Bridge(Rupsha_Bridge).jpg?width=1200)
+![রূপসা সেতু, খুলনা](https://commons.wikimedia.org/wiki/Special:FilePath/Khan_Jahan_Ali_Bridge(Rupsha_Bridge).jpg?width=900)
 *ছবি: Leonkazi007, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Khan_Jahan_Ali_Bridge(Rupsha_Bridge).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -51,7 +51,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** এটি ব্যস্ত মহাসড়কের সেতু — যানবাহনের রাস্তায় দাঁড়িয়ে ছবি তুলবেন না, নিরাপদ জায়গা থেকে দেখুন; সেতুতে হাঁটার নিয়ম থাকলে তা মেনে চলুন।
 
-![রূপসা নদীর ওপর খান জাহান আলী সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Rupsha_bridge.jpg?width=1200)
+![রূপসা নদীর ওপর খান জাহান আলী সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Rupsha_bridge.jpg?width=900)
 *ছবি: Balaram Mahalder, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rupsha_bridge.jpg)*
 
 ### ২. রূপসা নদীর পাড় ও ঘাট

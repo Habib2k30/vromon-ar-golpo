@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "রাঙ্গামাটি"
 date: 2026-12-16
 description: "শুভলং ঝর্ণা রাঙ্গামাটি: কাপ্তাই লেক দিয়ে নৌকায় যাওয়ার উপায়, নৌকা ভাড়া, পানি বেশি থাকার সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shuvolong_waterfall%2C_Rangamati_.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shuvolong_waterfall%2C_Rangamati_.jpg?width=900"
 cover_credit: "শুভলং ঝর্ণা, রাঙ্গামাটি — ছবি: Salim_Khandoker, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** জুন–অক্টোবর পানি বেশি; শীতে কম
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,৪০০–৫,০০০ (দল বেঁধে)
 
-![শুভলং ঝর্ণা, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Shuvolong_waterfall%2C_Rangamati_.jpg?width=1200)
+![শুভলং ঝর্ণা, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Shuvolong_waterfall%2C_Rangamati_.jpg?width=900)
 *শুভলং ঝর্ণা, রাঙ্গামাটি — ছবি: Salim_Khandoker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shuvolong_waterfall,_Rangamati_.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

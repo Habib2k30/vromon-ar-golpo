@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কিশোরগঞ্জ"
 date: 2026-12-07
 description: "পাগলা মসজিদ কিশোরগঞ্জ: নরসুন্দার তীরের বিখ্যাত মসজিদের ইতিহাস, দানবাক্সের গল্প, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Pagla_Masjid,_2nd_and_3rd_floors_and_3_domes_of_mosque,_Kishorganj..jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Pagla_Masjid,_2nd_and_3rd_floors_and_3_domes_of_mosque,_Kishorganj..jpg?width=900"
 cover_credit: "কিশোরগঞ্জের পাগলা মসজিদের তিন গম্বুজ — ছবি: Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** সারা বছর; সকাল বা বিকেল, নামাজের ভিড়ের বাইরে
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,০০০–১,৯০০ (বিস্তারিত নিচে)
 
-![কিশোরগঞ্জের পাগলা মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Pagla_Masjid,_2nd_and_3rd_floors_and_3_domes_of_mosque,_Kishorganj..jpg?width=1200)
+![কিশোরগঞ্জের পাগলা মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Pagla_Masjid,_2nd_and_3rd_floors_and_3_domes_of_mosque,_Kishorganj..jpg?width=900)
 *ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Pagla_Masjid,_2nd_and_3rd_floors_and_3_domes_of_mosque,_Kishorganj..jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -75,7 +75,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নদীর ধারে সাবধানে চলুন, পানিতে নামবেন না।
 
-![নরসুন্দা নদীর তীরে পাগলা মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE_%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0_%E0%A6%A4%E0%A7%80%E0%A6%B0%E0%A7%87_%E0%A6%AA%E0%A6%BE%E0%A6%97%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6_01.jpg?width=1200)
+![নরসুন্দা নদীর তীরে পাগলা মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE_%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0_%E0%A6%A4%E0%A7%80%E0%A6%B0%E0%A7%87_%E0%A6%AA%E0%A6%BE%E0%A6%97%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6_01.jpg?width=900)
 *ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE_%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0_%E0%A6%A4%E0%A7%80%E0%A6%B0%E0%A7%87_%E0%A6%AA%E0%A6%BE%E0%A6%97%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6_01.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

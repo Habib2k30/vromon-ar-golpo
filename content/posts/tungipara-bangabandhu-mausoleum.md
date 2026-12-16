@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "গোপালগঞ্জ"
 date: 2026-12-08
 description: "গোপালগঞ্জের টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ কমপ্লেক্স: ইতিহাস, জাদুঘর ও পাঠাগার, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg?width=900"
 cover_credit: "টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ — ছবি: Shek Hasan, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; ১৭ মার্চ ও ১৫ আগস্টসহ জাতীয় দিবসে বিশেষ অনুষ্ঠান ও প্রচুর ভিড় হয়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,২০০–২,০০০ (বাস, স্থানীয় যাতায়াত ও খাবারসহ; প্রবেশে টিকিট লাগে না বলে জানা যায়)
 
-![টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ](https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg?width=1200)
+![টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ](https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg?width=900)
 *ছবি: Shek Hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -81,7 +81,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** মসজিদে ঢুকলে জুতা খুলুন, নামাজের সময় বিরক্ত করবেন না; বাড়ির ভেতরে ঢোকার অনুমতি আছে কিনা জেনে নিন।
 
-![বাংলাদেশের মানচিত্রে গোপালগঞ্জ জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gopalganj_District_locator_map.svg?width=1200)
+![বাংলাদেশের মানচিত্রে গোপালগঞ্জ জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gopalganj_District_locator_map.svg?width=900)
 *ছবি: Nafsadh, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gopalganj_District_locator_map.svg)*
 
 ## কী খাবেন, কোথায় খাবেন

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "রাঙ্গামাটি"
 date: 2026-12-16
 description: "রাঙ্গামাটি ঝুলন্ত সেতু: পর্যটন কমপ্লেক্সে অবস্থান, টিকিটের দাম, পানি বাড়লে বন্ধ থাকার তথ্য, যাওয়ার উপায় ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rangamati_Hanging_Bridge_View.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rangamati_Hanging_Bridge_View.jpg?width=900"
 cover_credit: "রাঙ্গামাটির ঝুলন্ত সেতু — ছবি: Md. Asifur Rahaman, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ; বর্ষায় পানি বাড়লে বন্ধ থাকতে পারে
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,৪০০–৪,৯০০
 
-![রাঙ্গামাটির ঝুলন্ত সেতু, কাপ্তাই লেক](https://commons.wikimedia.org/wiki/Special:FilePath/Rangamati_Hanging_Bridge_View.jpg?width=1200)
+![রাঙ্গামাটির ঝুলন্ত সেতু, কাপ্তাই লেক](https://commons.wikimedia.org/wiki/Special:FilePath/Rangamati_Hanging_Bridge_View.jpg?width=900)
 *রাঙ্গামাটির ঝুলন্ত সেতু — ছবি: Md. Asifur Rahaman, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rangamati_Hanging_Bridge_View.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

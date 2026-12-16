@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মেহেরপুর"
 date: 2026-12-16
 description: "মুজিবনগর স্মৃতিসৌধ মেহেরপুর: ১৯৭১ সালের ১৭ এপ্রিলের শপথ, ২৩টি স্তম্ভ, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও সব তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Historic_Mujibnagar_Memorial,_Meherpur.ঐতিহাসিক_মেহেরপুর,_মুজিবনগর_স্মৃতিসৌধ।.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Historic_Mujibnagar_Memorial,_Meherpur.ঐতিহাসিক_মেহেরপুর,_মুজিবনগর_স্মৃতিসৌধ।.jpg?width=900"
 cover_credit: "মুজিবনগর স্মৃতিসৌধ, মেহেরপুর — ছবি: Ashikul Islam Anik, Wikimedia Commons"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, সকালের দিকে; ১৭ এপ্রিল মুজিবনগর দিবসে প্রচণ্ড ভিড় হয়
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳৩,২০০–৫,৫০০ (বিস্তারিত নিচে)
 
-![মুজিবনগর স্মৃতিসৌধ, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Historic_Mujibnagar_Memorial,_Meherpur.ঐতিহাসিক_মেহেরপুর,_মুজিবনগর_স্মৃতিসৌধ।.jpg?width=1200)
+![মুজিবনগর স্মৃতিসৌধ, মেহেরপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Historic_Mujibnagar_Memorial,_Meherpur.ঐতিহাসিক_মেহেরপুর,_মুজিবনগর_স্মৃতিসৌধ।.jpg?width=900)
 *ছবি: Ashikul Islam Anik, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Historic_Mujibnagar_Memorial,_Meherpur.ঐতিহাসিক_মেহেরপুর,_মুজিবনগর_স্মৃতিসৌধ।.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -67,7 +67,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** খোলা মাঠে রোদ বেশি থাকে — টুপি ও পানি সঙ্গে রাখুন, ময়লা নির্দিষ্ট জায়গায় ফেলুন।
 
-![মুজিবনগর স্মৃতিসৌধের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Mujibnagar_Memorial_march_2023.jpg?width=1200)
+![মুজিবনগর স্মৃতিসৌধের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Mujibnagar_Memorial_march_2023.jpg?width=900)
 *ছবি: Md. Rayan Alam Rifat, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mujibnagar_Memorial_march_2023.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "রাঙ্গামাটি"
 date: 2026-12-15
 description: "রাজবন বিহার রাঙ্গামাটি: কাপ্তাই লেকের ধারে বৌদ্ধ বিহার, দর্শনের সময়, পোশাকের নিয়ম, যাওয়ার উপায় ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rangamati_Rajban_Bihar_Buddhist_Temple.JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rangamati_Rajban_Bihar_Buddhist_Temple.JPG?width=900"
 cover_credit: "রাজবন বিহার, রাঙ্গামাটি — ছবি: Hasib, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **কতক্ষণ:** ৪৫ মিনিট–১ ঘণ্টা
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,৪০০–৪,৯০০
 
-![রাজবন বিহার, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Rangamati_Rajban_Bihar_Buddhist_Temple.JPG?width=1200)
+![রাজবন বিহার, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Rangamati_Rajban_Bihar_Buddhist_Temple.JPG?width=900)
 *রাজবন বিহার, রাঙ্গামাটি — ছবি: Hasib, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rangamati_Rajban_Bihar_Buddhist_Temple.JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

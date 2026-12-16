@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মৌলভীবাজার"
 date: 2026-12-16
 description: "হামহাম জলপ্রপাত: রাজকান্দি সংরক্ষিত বনে ট্রেকিং, কলাবনপাড়া থেকে পথ, গাইড, আনুমানিক খরচ, সেরা সময় ও নিরাপত্তা টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/HamHam_falls_sylhet.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/HamHam_falls_sylhet.jpg?width=900"
 cover_credit: "হামহাম জলপ্রপাত, রাজকান্দি বন — ছবি: Asikul Islam Himel, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **সেরা সময়:** বর্ষা ও বর্ষার পরপরই (আনুমানিক জুলাই–সেপ্টেম্বর) পানি বেশি থাকে, তবে পথ তখন সবচেয়ে পিচ্ছিল; শীতে হাঁটা সহজ কিন্তু ধারা সরু
 - **আনুমানিক খরচ:** শ্রীমঙ্গল থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳৮৫০–১,৬০০ (যাতায়াত ও গাইডের ভাগ, খাবারসহ; বিস্তারিত নিচে)
 
-![হামহাম জলপ্রপাত, কমলগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/HamHam_falls_sylhet.jpg?width=1200)
+![হামহাম জলপ্রপাত, কমলগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/HamHam_falls_sylhet.jpg?width=900)
 *ছবি: Asikul Islam Himel, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:HamHam_falls_sylhet.jpg)*
 
 ## শ্রীমঙ্গল/মৌলভীবাজার থেকে যাওয়ার উপায়

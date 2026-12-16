@@ -170,7 +170,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 /* Footer — হালকা কমলা আভা, পেছনে কক্সবাজার সৈকতের ছবি মাত্র ১০% opacity-তে
    (ছবি: Wikimedia Commons, হিরোতেও ব্যবহৃত ও ক্রেডিট দেওয়া), কালো লেখা, স্বচ্ছ লোগো */
 .site-footer{position:relative;overflow:hidden;background:linear-gradient(180deg,#fffaf3 0%,#fff3e4 55%,#ffe9d2 100%);color:#141414;padding:64px 0 0;margin-top:0}
-.site-footer::after{content:"";position:absolute;inset:0;background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1600") center/cover no-repeat;opacity:.10;pointer-events:none}
+.site-footer::after{content:"";position:absolute;inset:0;background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1080") center/cover no-repeat;opacity:.10;pointer-events:none}
 .site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;z-index:2;background:linear-gradient(90deg,#f6c177,#e85d04,#f6c177)}
 .site-footer>.container{position:relative;z-index:1}
 .footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.25fr;gap:40px;padding-bottom:44px}
@@ -464,13 +464,13 @@ img{height:auto}
    ~১২% opacity-তে, অরেঞ্জ অ্যাকসেন্ট, কালো লেখা, transparent লোগো।
    ছবি: Wikimedia Commons (হিরো/ফুটারে আগেই ব্যবহৃত ও ক্রেডিট দেওয়া)। */
 .topbar{position:relative;overflow:hidden;background:linear-gradient(180deg,#fffaf3,#fff3e4);color:#141414;border-bottom:1px solid #ffe3c7}
-.topbar::before{content:"";position:absolute;inset:0;background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1600") center 38%/cover no-repeat;opacity:.12;pointer-events:none}
+.topbar::before{content:"";position:absolute;inset:0;background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1080") center 38%/cover no-repeat;opacity:.12;pointer-events:none}
 .topbar-inner{position:relative;z-index:1}
 .topbar-text{color:#141414}
 .topbar-social a{color:#1a1a1a}
 .topbar-social a:hover{color:var(--accent)}
 .site-header{overflow:visible;background:linear-gradient(180deg,#fffaf3 0%,#fff7ed 60%,#ffffff 100%);border-bottom:1px solid #ffd9bd;box-shadow:0 2px 14px rgba(232,93,4,.07)}
-.site-header::before{content:"";position:absolute;inset:0;background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1600") center 42%/cover no-repeat;opacity:.12;pointer-events:none}
+.site-header::before{content:"";position:absolute;inset:0;background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1080") center 42%/cover no-repeat;opacity:.12;pointer-events:none}
 .header-inner{position:relative;z-index:1}
 .main-nav{color:#141414}
 .main-nav a:hover,.main-nav a.active{color:var(--accent)}
@@ -640,3 +640,7 @@ body.map-popup-open{overflow:hidden}
   .footer-social a.social-btn{width:100%;padding:13px 14px}
   .footer-social .social-text strong{font-size:1.02rem}
 }
+
+/* Mobile speed: skip off-screen card rendering (no visual change) */
+.post-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
+.read-strip{content-visibility:auto;contain-intrinsic-size:auto 220px}

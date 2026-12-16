@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কিশোরগঞ্জ"
 date: 2026-12-06
 description: "নিকলী হাওর কিশোরগঞ্জ: বর্ষায় নৌকা ভ্রমণ, ছাতিরচর, ঢাকা থেকে যাওয়ার উপায়, নৌকার আনুমানিক খরচ ও নিরাপত্তা টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nikli_Haor_Ayon_1.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nikli_Haor_Ayon_1.jpg?width=900"
 cover_credit: "নিকলী হাওরের বিকেলের দৃশ্য — ছবি: Nafis Fuad Ayon, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** জুলাই–অক্টোবর, হাওরে পানি থাকলে; শুকনো মৌসুমে (ডিসেম্বর–মার্চ) নৌকা ভ্রমণের পানি থাকে না বললেই চলে
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,৩৬০–২,৬৪০, দলগত নৌকা ভাগ করে নিলে (বিস্তারিত নিচে)
 
-![নিকলী হাওরের বিকেলের দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Nikli_Haor_Ayon_1.jpg?width=1200)
+![নিকলী হাওরের বিকেলের দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Nikli_Haor_Ayon_1.jpg?width=900)
 *ছবি: Nafis Fuad Ayon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nikli_Haor_Ayon_1.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

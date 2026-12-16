@@ -2,14 +2,14 @@
 const bn = n => Math.round(n).toLocaleString("bn-BD");
 
 const divisions = [
-  { name: "ঢাকা", slug: "dhaka", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan%20Manzil-Front%20View.jpg?width=800", credit: "ছবি: Mahbub Hossain Shaheed, CC BY-SA 4.0", emoji: "🏙️", tagline: "রাজধানী ও আশপাশের ঐতিহ্য", color: "linear-gradient(150deg,#1a1a1a,#333333)" },
-  { name: "চট্টগ্রাম", slug: "chattogram", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=800", credit: "ছবি: Md Faysal Ahmed, CC0", emoji: "🏖️", tagline: "সমুদ্র, পাহাড় আর দ্বীপ", color: "linear-gradient(150deg,#7c2d12,#c2410c)" },
-  { name: "খুলনা", slug: "khulna", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=800", credit: "ছবি: Kingshuk Mondal, CC BY 4.0", emoji: "🐅", tagline: "সুন্দরবন ও নদীর দেশ", color: "linear-gradient(150deg,#262626,#404040)" },
-  { name: "রাজশাহী", slug: "rajshahi", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Shiva%20temple%20at%20Puthia%2C%20Rajshahi.JPG?width=800", credit: "ছবি: Tanweer Morshed, CC BY-SA 4.0", emoji: "🥭", tagline: "আম, রেশম আর প্রাচীন নগরী", color: "linear-gradient(150deg,#9a3412,#ea580c)" },
-  { name: "বরিশাল", slug: "barishal", img: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%20%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0%20%E0%A6%B8%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4.JPG?width=800", credit: "ছবি: Nazmulhuqrussell, CC BY-SA 4.0", emoji: "⛵", tagline: "নদী-খালের ভেনিস", color: "linear-gradient(150deg,#171717,#2e2e2e)" },
-  { name: "সিলেট", slug: "sylhet", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=800", credit: "ছবি: Kritzolina, CC BY-SA 4.0", emoji: "🍵", tagline: "চা বাগান ও হাওরের দেশ", color: "linear-gradient(150deg,#83350a,#d97706)" },
-  { name: "রংপুর", slug: "rangpur", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=800", credit: "", emoji: "🌾", tagline: "উত্তরের শান্ত জনপদ", color: "linear-gradient(150deg,#1f2937,#374151)" },
-  { name: "ময়মনসিংহ", slug: "mymensingh", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Birishiri_Durgapur_Netrokona.jpg?width=800", credit: "", emoji: "🏞️", tagline: "ব্রহ্মপুত্র ও গারো পাহাড়", color: "linear-gradient(150deg,#7c2d12,#b45309)" }
+  { name: "ঢাকা", slug: "dhaka", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan%20Manzil-Front%20View.jpg?width=640", credit: "ছবি: Mahbub Hossain Shaheed, CC BY-SA 4.0", emoji: "🏙️", tagline: "রাজধানী ও আশপাশের ঐতিহ্য", color: "linear-gradient(150deg,#1a1a1a,#333333)" },
+  { name: "চট্টগ্রাম", slug: "chattogram", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=640", credit: "ছবি: Md Faysal Ahmed, CC0", emoji: "🏖️", tagline: "সমুদ্র, পাহাড় আর দ্বীপ", color: "linear-gradient(150deg,#7c2d12,#c2410c)" },
+  { name: "খুলনা", slug: "khulna", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=640", credit: "ছবি: Kingshuk Mondal, CC BY 4.0", emoji: "🐅", tagline: "সুন্দরবন ও নদীর দেশ", color: "linear-gradient(150deg,#262626,#404040)" },
+  { name: "রাজশাহী", slug: "rajshahi", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Shiva%20temple%20at%20Puthia%2C%20Rajshahi.JPG?width=640", credit: "ছবি: Tanweer Morshed, CC BY-SA 4.0", emoji: "🥭", tagline: "আম, রেশম আর প্রাচীন নগরী", color: "linear-gradient(150deg,#9a3412,#ea580c)" },
+  { name: "বরিশাল", slug: "barishal", img: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%20%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0%20%E0%A6%B8%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4.JPG?width=640", credit: "ছবি: Nazmulhuqrussell, CC BY-SA 4.0", emoji: "⛵", tagline: "নদী-খালের ভেনিস", color: "linear-gradient(150deg,#171717,#2e2e2e)" },
+  { name: "সিলেট", slug: "sylhet", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=640", credit: "ছবি: Kritzolina, CC BY-SA 4.0", emoji: "🍵", tagline: "চা বাগান ও হাওরের দেশ", color: "linear-gradient(150deg,#83350a,#d97706)" },
+  { name: "রংপুর", slug: "rangpur", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=640", credit: "", emoji: "🌾", tagline: "উত্তরের শান্ত জনপদ", color: "linear-gradient(150deg,#1f2937,#374151)" },
+  { name: "ময়মনসিংহ", slug: "mymensingh", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Birishiri_Durgapur_Netrokona.jpg?width=640", credit: "", emoji: "🏞️", tagline: "ব্রহ্মপুত্র ও গারো পাহাড়", color: "linear-gradient(150deg,#7c2d12,#b45309)" }
 ];
 
 const districts = {
@@ -96,7 +96,7 @@ const districtUrl = name => `districts/${slugMap[name]}`;
 // --- Division cards ---
 document.getElementById("divisionGrid").innerHTML = divisions.map(d => `
   <a class="division-card" style="background:${d.color}" href="divisions/${d.slug}">
-    ${d.img ? `<img class="division-photo" src="${d.img}" alt="${d.name} বিভাগ" loading="lazy" onerror="this.remove()">` : ""}
+    ${d.img ? `<img class="division-photo" src="${d.img}" alt="${d.name} বিভাগ" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
     <span class="emoji">${d.emoji}</span>
     <h3>${d.name} বিভাগ</h3>
     <p>${d.tagline}</p>
@@ -142,14 +142,15 @@ document.querySelectorAll("[data-search]").forEach(btn =>
 (function(){
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const photos = [
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1600","কক্সবাজার সমুদ্র সৈকত — ছবি: Md Faysal Ahmed, CC0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=1600","শ্রীমঙ্গলের চা বাগান — ছবি: Kritzolina, CC BY-SA 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=1600","সুন্দরবন — ছবি: Kingshuk Mondal, CC BY 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Hill%20Resort%2C%20Nilgiri%2C%20Bandarban%20%289812%29.jpg?width=1600","নীলগিরি, বান্দরবান — ছবি: মোহীন রিয়াদ, CC BY-SA 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong%20Sylhet.jpg?width=1600","জাফলং, সিলেট — ছবি: Abdul Momin, CC BY-SA 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=1600","কুয়াকাটায় সূর্যাস্ত"]
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1080","কক্সবাজার সমুদ্র সৈকত — ছবি: Md Faysal Ahmed, CC0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=1080","শ্রীমঙ্গলের চা বাগান — ছবি: Kritzolina, CC BY-SA 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=1080","সুন্দরবন — ছবি: Kingshuk Mondal, CC BY 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Hill%20Resort%2C%20Nilgiri%2C%20Bandarban%20%289812%29.jpg?width=1080","নীলগিরি, বান্দরবান — ছবি: মোহীন রিয়াদ, CC BY-SA 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong%20Sylhet.jpg?width=1080","জাফলং, সিলেট — ছবি: Abdul Momin, CC BY-SA 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=1080","কুয়াকাটায় সূর্যাস্ত"]
   ];
   const layers=[document.getElementById("heroPhotoA"),document.getElementById("heroPhotoB")];
+  if(layers[0]){layers[0].fetchPriority="high";layers[0].decoding="async";} if(layers[1])layers[1].decoding="async";
   const credit=document.getElementById("heroCredit");
   if(layers[0]){
     let cur=Math.floor(Math.random()*photos.length), front=0;

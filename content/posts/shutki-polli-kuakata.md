@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পটুয়াখালী"
 date: 2026-12-16
 description: "কুয়াকাটার শুঁটকি পল্লী পটুয়াখালী: শীতের মৌসুমে মাছ শুকানোর কর্মযজ্ঞ, আলীপুর-মহিপুর মৎস্য বন্দর, ঢাকা থেকে যাতায়াত, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dried_fish_at_Cox%27s_Bazar.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dried_fish_at_Cox%27s_Bazar.jpg?width=900"
 cover_credit: "শুঁটকি মাছের দোকান (প্রতীকী ছবি, কক্সবাজার) — ছবি: RockyMasum, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, সকালের দিকে
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতের কুয়াকাটা ট্রিপে জনপ্রতি প্রায় ৳৩,৫০০–৫,৭০০ (নন-এসি বাসে; বিস্তারিত নিচে)
 
-![শুঁটকি মাছের দোকান (প্রতীকী ছবি, কক্সবাজার)](https://commons.wikimedia.org/wiki/Special:FilePath/Dried_fish_at_Cox%27s_Bazar.jpg?width=1200)
+![শুঁটকি মাছের দোকান (প্রতীকী ছবি, কক্সবাজার)](https://commons.wikimedia.org/wiki/Special:FilePath/Dried_fish_at_Cox%27s_Bazar.jpg?width=900)
 *প্রতীকী ছবি: কক্সবাজারের শুঁটকির দোকান — ছবি: RockyMasum, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dried_fish_at_Cox%27s_Bazar.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

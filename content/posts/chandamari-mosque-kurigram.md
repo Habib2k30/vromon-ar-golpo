@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কুড়িগ্রাম"
 date: 2026-12-16
 description: "রাজারহাটের চান্দামারী মণ্ডলপাড়া জামে মসজিদ: শতাব্দীপ্রাচীন তিন গম্বুজের ইতিহাস, কিভাবে যাবেন, খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandamari_mosqu1.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandamari_mosqu1.jpg?width=900"
 cover_credit: "রাজারহাটের চান্দামারী মণ্ডলপাড়া জামে মসজিদ — ছবি: Antor Habib, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকাল বা বিকেল, নামাজের সময় এড়িয়ে
 - **আনুমানিক খরচ:** কুড়িগ্রাম শহর থেকে জনপ্রতি প্রায় ৳৩৫০–৭০০ (যাতায়াত ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![রাজারহাটের চান্দামারী মণ্ডলপাড়া জামে মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Chandamari_mosqu1.jpg?width=1200)
+![রাজারহাটের চান্দামারী মণ্ডলপাড়া জামে মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/Chandamari_mosqu1.jpg?width=900)
 *ছবি: Antor Habib, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandamari_mosqu1.jpg)*
 
 ## কুড়িগ্রাম শহর থেকে যাওয়ার উপায়

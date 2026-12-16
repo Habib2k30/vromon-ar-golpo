@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-10
 description: "তারা মসজিদ ঢাকা: চিনি টিকরির তারা নকশা, ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার সব তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tara_Masjid.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tara_Masjid.jpg?width=900"
 cover_credit: "ঢাকার তারা মসজিদ — ছবি: Mehnaz Ahmed, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** দিনের বেলা, নামাজের সময় বাদে; সকালের আলোয় রং সবচেয়ে ঝলমলে
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২০০–৫০০ (প্রবেশ সাধারণত ফ্রি বলে জানা যায়; বিস্তারিত নিচে)
 
-![তারা মসজিদ, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Tara_Masjid.jpg?width=1200)
+![তারা মসজিদ, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Tara_Masjid.jpg?width=900)
 *ছবি: Mehnaz Ahmed, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tara_Masjid.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -67,7 +67,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** কাছ থেকে দেখুন, কিন্তু ছুঁয়ে দেখবেন না।
 
-![তারা মসজিদের ভেতরের অংশ](https://commons.wikimedia.org/wiki/Special:FilePath/Inside_Tara_Mosque.jpg?width=1200)
+![তারা মসজিদের ভেতরের অংশ](https://commons.wikimedia.org/wiki/Special:FilePath/Inside_Tara_Mosque.jpg?width=900)
 *ছবি: Sajeed29, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Inside_Tara_Mosque.jpg)*
 
 ### 3. নামাজের হল ও মিহরাব

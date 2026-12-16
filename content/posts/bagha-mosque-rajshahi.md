@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "রাজশাহী"
 date: 2026-12-16
 description: "বাঘা মসজিদ রাজশাহী: ১৫২৩ সালের দশ গম্বুজের পোড়ামাটির মসজিদ, ইতিহাস, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bagha_Mosque%2C_Rajshahi%2C_Bangladesh_03.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bagha_Mosque%2C_Rajshahi%2C_Bangladesh_03.jpg?width=900"
 cover_credit: "রাজশাহীর বাঘা মসজিদ — ছবি: Afifa Afrin, Wikimedia Commons (CC BY-SA 3.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; নামাজের সময় বাদ দিয়ে যান
 - **আনুমানিক খরচ:** রাজশাহী শহর থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳৪০০–৮০০ (যাতায়াত, খাবার ও অন্যান্যসহ; বিস্তারিত নিচে)
 
-![বাঘা মসজিদ, রাজশাহী](https://commons.wikimedia.org/wiki/Special:FilePath/Bagha_Mosque%2C_Rajshahi%2C_Bangladesh_03.jpg?width=1200)
+![বাঘা মসজিদ, রাজশাহী](https://commons.wikimedia.org/wiki/Special:FilePath/Bagha_Mosque%2C_Rajshahi%2C_Bangladesh_03.jpg?width=900)
 *ছবি: Afifa Afrin, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bagha_Mosque,_Rajshahi,_Bangladesh_03.jpg)*
 
 ## রাজশাহী শহর থেকে যাওয়ার উপায়

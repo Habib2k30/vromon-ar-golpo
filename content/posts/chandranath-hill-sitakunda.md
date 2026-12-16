@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চট্টগ্রাম"
 date: 2026-12-16
 description: "চন্দ্রনাথ পাহাড় সীতাকুণ্ড: চন্দ্রনাথ মন্দির, শক্তিপীঠ, সিঁড়ি বেয়ে ওঠা, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sitakunda06.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sitakunda06.jpg?width=900"
 cover_credit: "সীতাকুণ্ডের চন্দ্রনাথ মন্দির — ছবি: Muhammad Noman, Wikimedia Commons (CC BY-SA 3.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, ভোরে বা সকালে ওঠা শুরু করুন
 - **আনুমানিক খরচ:** চট্টগ্রাম শহর থেকে গিয়ে জনপ্রতি প্রায় ৳৫০০–১,২০০ (বিস্তারিত নিচে)
 
-![চন্দ্রনাথ মন্দির, সীতাকুণ্ড](https://commons.wikimedia.org/wiki/Special:FilePath/Sitakunda06.jpg?width=1200)
+![চন্দ্রনাথ মন্দির, সীতাকুণ্ড](https://commons.wikimedia.org/wiki/Special:FilePath/Sitakunda06.jpg?width=900)
 *ছবি: Muhammad Noman, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sitakunda06.jpg)*
 
 ## চট্টগ্রাম থেকে যাওয়ার উপায়

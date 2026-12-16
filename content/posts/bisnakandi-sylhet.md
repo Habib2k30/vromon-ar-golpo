@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সিলেট"
 date: 2026-12-16
 description: "বিছনাকান্দি সিলেট: পাথরের বিছানা, পিয়াইন নদী, হাদারপার থেকে নৌকা, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_-_Bichanakandi,_Sylhet.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_-_Bichanakandi,_Sylhet.jpg?width=900"
 cover_credit: "বিছনাকান্দি, সিলেট — ছবি: Pannabd123, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** জুন–অক্টোবর পানি থাকলে সবচেয়ে সুন্দর; শীতের শেষে পানি খুব কমে গেলে যাওয়া তেমন সার্থক হয় না বলে জানা যায়
 - **আনুমানিক খরচ:** সিলেট থেকে দলবেঁধে গেলে জনপ্রতি প্রায় ৳৮০০–১,৩৫০ (বিস্তারিত নিচে)
 
-![বিছনাকান্দি, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_-_Bichanakandi,_Sylhet.jpg?width=1200)
+![বিছনাকান্দি, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_-_Bichanakandi,_Sylhet.jpg?width=900)
 *ছবি: Pannabd123, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Landscape_-_Bichanakandi,_Sylhet.jpg)*
 
 ## সিলেট থেকে যাওয়ার উপায়

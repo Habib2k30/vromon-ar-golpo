@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-08
 description: "সদরঘাট ও বুড়িগঙ্গা ঢাকা: লঞ্চ টার্মিনাল, নদীর ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার সব তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Eid_homecoming_at_Sadarghat.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Eid_homecoming_at_Sadarghat.jpg?width=900"
 cover_credit: "সদরঘাট লঞ্চ টার্মিনাল, ঢাকা — ছবি: LensWithSharif, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** বিকেল থেকে সন্ধ্যা — লঞ্চ ছাড়ার ব্যস্ততা ও নদীর আলো দুটোই পাবেন; ঈদের আগে প্রচণ্ড ভিড় হয়
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২১০–৫১০ (টার্মিনালে ঢোকার টিকিটসহ; বিস্তারিত নিচে)
 
-![সদরঘাট লঞ্চ টার্মিনাল, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Eid_homecoming_at_Sadarghat.jpg?width=1200)
+![সদরঘাট লঞ্চ টার্মিনাল, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Eid_homecoming_at_Sadarghat.jpg?width=900)
 *ছবি: LensWithSharif, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Eid_homecoming_at_Sadarghat.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** পন্টুনে সাবধানে হাঁটুন, লঞ্চে উঠতে হলে টিকিট ও নিরাপত্তা নির্দেশনা মেনে চলুন; অপরিচিতের দেওয়া খাবার খাবেন না।
 
-![সন্ধ্যায় সদরঘাট লঞ্চ টার্মিনাল](https://commons.wikimedia.org/wiki/Special:FilePath/Sadarghat_Launch_Terminal,_Dhaka,_Bangladesh.jpg?width=1200)
+![সন্ধ্যায় সদরঘাট লঞ্চ টার্মিনাল](https://commons.wikimedia.org/wiki/Special:FilePath/Sadarghat_Launch_Terminal,_Dhaka,_Bangladesh.jpg?width=900)
 *ছবি: Tanvir Rahat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sadarghat_Launch_Terminal,_Dhaka,_Bangladesh.jpg)*
 
 ### 2. ছোট নৌকায় বুড়িগঙ্গা পারাপার ও ঘোরা

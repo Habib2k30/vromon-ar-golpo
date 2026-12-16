@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চুয়াডাঙ্গা"
 date: 2026-12-16
 description: "কার্পাসডাঙ্গা নজরুল স্মৃতি চুয়াডাঙ্গা: আটচালা ঘরে নজরুলের ১৯২৬-২৭ সালের অবস্থান, ইতিহাস, কিভাবে যাবেন, খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nazrul.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nazrul.jpg?width=900"
 cover_credit: "১৯২৬ সালে কাজী নজরুল ইসলাম (চট্টগ্রামে তোলা) — অজ্ঞাত আলোকচিত্রী, নজরুল ইনস্টিটিউট, Wikimedia Commons (পাবলিক ডোমেইন)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি; নজরুল জন্মবার্ষিকীর অনুষ্ঠানেও এখানে আয়োজন হয় বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳৩,৬০০–৬,৮০০ (বিস্তারিত নিচে)
 
-![১৯২৬ সালে কাজী নজরুল ইসলাম](https://commons.wikimedia.org/wiki/Special:FilePath/Nazrul.jpg?width=1200)
+![১৯২৬ সালে কাজী নজরুল ইসলাম](https://commons.wikimedia.org/wiki/Special:FilePath/Nazrul.jpg?width=900)
 *ছবি: অজ্ঞাত আলোকচিত্রী, নজরুল ইনস্টিটিউট, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nazrul.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -79,7 +79,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ধ্বংসাবশেষ ভাঙা অবস্থায় আছে — ভেতরে ঢুকবেন না, দেয়ালের কাছে দাঁড়াবেন না, বাইরে থেকে দেখাই নিরাপদ।
 
-![চুয়াডাঙ্গা রেলওয়ে স্টেশন — কার্পাসডাঙ্গা যাওয়ার পথের জেলা শহর](https://commons.wikimedia.org/wiki/Special:FilePath/Chuadanga_Railway_Station_01.jpg?width=1200)
+![চুয়াডাঙ্গা রেলওয়ে স্টেশন — কার্পাসডাঙ্গা যাওয়ার পথের জেলা শহর](https://commons.wikimedia.org/wiki/Special:FilePath/Chuadanga_Railway_Station_01.jpg?width=900)
 *ছবি: Fardin Ahmed Shovon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chuadanga_Railway_Station_01.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

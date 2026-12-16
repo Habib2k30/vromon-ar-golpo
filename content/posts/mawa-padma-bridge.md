@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মুন্সীগঞ্জ"
 date: 2026-12-06
 description: "মাওয়া ও পদ্মা সেতু মুন্সীগঞ্জ: ৬.১৫ কিমি সেতুর তথ্য, ঢাকা থেকে যাওয়ার উপায়, ইলিশ খাওয়া, আনুমানিক খরচ, সেরা সময় ও টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Multipurpose_Bridge.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Multipurpose_Bridge.jpg?width=900"
 cover_credit: "মাওয়া প্রান্ত থেকে পদ্মা সেতু — ছবি: Jubair Bin Iqbal, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, বিকেল থেকে সন্ধ্যা
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৮০০–১,৮০০ (বাস, ইলিশ খাওয়া ও স্থানীয় যাতায়াতসহ; বিস্তারিত নিচে)
 
-![মাওয়া প্রান্ত থেকে পদ্মা সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Multipurpose_Bridge.jpg?width=1200)
+![মাওয়া প্রান্ত থেকে পদ্মা সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Padma_Multipurpose_Bridge.jpg?width=900)
 *ছবি: Jubair Bin Iqbal, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Padma_Multipurpose_Bridge.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** সেতুর সড়কে দাঁড়ানো বা চলন্ত যানবাহনের মাঝে ছবি তোলা বিপজ্জনক ও নিষিদ্ধ — নিরাপদ জায়গা থেকেই দেখুন।
 
-![ওপর থেকে পদ্মা সেতুর দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/The_padma_bridge_04.jpg?width=1200)
+![ওপর থেকে পদ্মা সেতুর দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/The_padma_bridge_04.jpg?width=900)
 *ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_padma_bridge_04.jpg)*
 
 ### ২. পদ্মার পাড় ও নৌকা
@@ -70,7 +70,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নৌকায় উঠলে ভাড়া আগেই ঠিক করুন ও লাইফ জ্যাকেট পরুন; উত্তাল নদীতে নামবেন না, পাড়ের কিনারায় সাবধানে চলুন।
 
-![মাওয়া ঘাটে ফেরি](https://commons.wikimedia.org/wiki/Special:FilePath/Ferry_in_Mawa_Ghat_Munshiganj_Bangladesh_(2).JPG?width=1200)
+![মাওয়া ঘাটে ফেরি](https://commons.wikimedia.org/wiki/Special:FilePath/Ferry_in_Mawa_Ghat_Munshiganj_Bangladesh_(2).JPG?width=900)
 *ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ferry_in_Mawa_Ghat_Munshiganj_Bangladesh_(2).JPG)*
 
 ### ৩. ঘাটের হোটেল ও ইলিশ

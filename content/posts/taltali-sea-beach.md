@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বরগুনা"
 date: 2026-12-16
 description: "শুভ সন্ধ্যা সমুদ্র সৈকত, তালতলী বরগুনা: ঢাকা থেকে যাওয়ার উপায়, ঝাউবন ও সূর্যাস্ত, ভাঙনের বর্তমান অবস্থা, থাকা, খাবার ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/নিদ্রার_চর_২.webp?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/নিদ্রার_চর_২.webp?width=900"
 cover_credit: "কাছের নিদ্রার চর, তালতলী (শুভ সন্ধ্যা সৈকতের ছবি নয়) — ছবি: রিফাত আর, Wikimedia Commons (CC0)"
 popular: true
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, বিকেল থেকে সূর্যাস্ত পর্যন্ত
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,৮২০–৫,০০০ (নিচে হিসাব দেওয়া আছে)
 
-![নিদ্রার চর, তালতলী](https://commons.wikimedia.org/wiki/Special:FilePath/নিদ্রার_চর_২.webp?width=1200)
+![নিদ্রার চর, তালতলী](https://commons.wikimedia.org/wiki/Special:FilePath/নিদ্রার_চর_২.webp?width=900)
 *কাছের নিদ্রার চর, তালতলী (শুভ সন্ধ্যা সৈকতের ছবি নয়) — ছবি: রিফাত আর, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:নিদ্রার_চর_২.webp)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

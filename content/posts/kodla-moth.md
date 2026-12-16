@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বাগেরহাট"
 date: 2026-12-16
 description: "কোদলা মঠ বাগেরহাট: সপ্তদশ শতকের শিখর আকৃতির মঠ, ইতিহাস ও কিংবদন্তি, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kodla_Moth_Front_View.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kodla_Moth_Front_View.jpg?width=900"
 cover_credit: "বাগেরহাটের কোদলা মঠ — ছবি: Iftesam, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, সকালের দিকে
 - **আনুমানিক খরচ:** ঢাকা থেকে একদিনের ট্রিপে জনপ্রতি প্রায় ৳১,৫০০–২,৩০০ (বিস্তারিত নিচে)
 
-![কোদলা মঠ, বাগেরহাট](https://commons.wikimedia.org/wiki/Special:FilePath/Kodla_Moth_Front_View.jpg?width=1200)
+![কোদলা মঠ, বাগেরহাট](https://commons.wikimedia.org/wiki/Special:FilePath/Kodla_Moth_Front_View.jpg?width=900)
 *ছবি: Iftesam, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kodla_Moth_Front_View.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -62,7 +62,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** গ্রামের মানুষের প্রতি শ্রদ্ধাশীল থাকুন, অনুমতি ছাড়া কারও বাড়ির ভেতরে যাবেন না বা ছবি তুলবেন না; ময়লা ফেলবেন না।
 
-![বাগেরহাটের ষাট গম্বুজ মসজিদ — কোদলা মঠের সঙ্গে একই দিনে ঘোরা যায়](https://commons.wikimedia.org/wiki/Special:FilePath/Sixty_Dome_Mosque_(10).jpg?width=1200)
+![বাগেরহাটের ষাট গম্বুজ মসজিদ — কোদলা মঠের সঙ্গে একই দিনে ঘোরা যায়](https://commons.wikimedia.org/wiki/Special:FilePath/Sixty_Dome_Mosque_(10).jpg?width=900)
 *ছবি: Maun Sarwar, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sixty_Dome_Mosque_(10).jpg)*
 
 ### ৩. একই দিনে বাগেরহাটের মসজিদ নগরী

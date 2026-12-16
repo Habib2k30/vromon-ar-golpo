@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "যশোর"
 date: 2026-12-15
 description: "চাঁচড়া শিব মন্দির যশোর: ১৬৯৬ সালের আটচালা টেরাকোটা মন্দির, রাজা মনোহর রায়, শিবসাগর দীঘি, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BE%E0%A6%9A%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%B6%E0%A6%BF%E0%A6%AC_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BE%E0%A6%9A%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%B6%E0%A6%BF%E0%A6%AC_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg?width=900"
 cover_credit: "চাঁচড়া শিব মন্দির, যশোর — ছবি: Reaid Hossain, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকাল বা বিকেলের নরম আলোয়; শিবরাত্রিতে ভিড় বাড়ে
 - **আনুমানিক খরচ:** যশোর শহর থেকে জনপ্রতি প্রায় ৳৩০০–৭০০ (বিস্তারিত নিচে)
 
-![চাঁচড়া শিব মন্দির, যশোর](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BE%E0%A6%9A%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%B6%E0%A6%BF%E0%A6%AC_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg?width=1200)
+![চাঁচড়া শিব মন্দির, যশোর](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BE%E0%A6%9A%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%B6%E0%A6%BF%E0%A6%AC_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg?width=900)
 *ছবি: Reaid Hossain, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9A%E0%A6%BE%E0%A6%9A%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%B6%E0%A6%BF%E0%A6%AC_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg)*
 
 ## যশোর থেকে যাওয়ার উপায়
@@ -51,7 +51,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** চালু মন্দির — শালীন পোশাক পরুন, জুতা খুলে ঢুকুন, পূজার সময় বিরক্ত করবেন না; দেয়ালের কারুকাজে হাত দেবেন না।
 
-![চাঁচড়া শিব মন্দিরের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Chanchra_Shib_Mondir.jpg?width=1200)
+![চাঁচড়া শিব মন্দিরের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Chanchra_Shib_Mondir.jpg?width=900)
 *ছবি: S Tarik, Wikimedia Commons — [ছবির উৎস ও লাইসেন্স](https://commons.wikimedia.org/wiki/File:Chanchra_Shib_Mondir.jpg)*
 
 ### ২. শিবসাগর দীঘি

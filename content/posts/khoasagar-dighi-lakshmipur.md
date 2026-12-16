@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "লক্ষ্মীপুর"
 date: 2026-12-16
 description: "খোয়াসাগর দীঘি লক্ষ্মীপুর: দালাল বাজার জমিদার বাড়ির সামনে প্রায় ২২ একরের দীঘি, কুয়াশা থেকে নামের গল্প, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dalal%20Bazar%20Jomidar%20Bari%2002.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dalal%20Bazar%20Jomidar%20Bari%2002.jpg?width=900"
 cover_credit: "খোয়াসাগর দীঘির পাশের দালাল বাজার জমিদার বাড়ি (প্রতীকী ছবি; দীঘির যাচাই করা Wikimedia Commons ছবি পাওয়া যায়নি) — ছবি: Redmin, Wikimedia Commons (CC BY 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, শীতের ভোর ও বিকেল
 - **আনুমানিক খরচ:** লক্ষ্মীপুর শহর থেকে গেলে জনপ্রতি প্রায় ৳২০০–৫০০ (যাতায়াত ও হালকা খাবারসহ)
 
-![দালাল বাজার জমিদার বাড়ি (প্রতীকী ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/Dalal%20Bazar%20Jomidar%20Bari%2002.jpg?width=1200)
+![দালাল বাজার জমিদার বাড়ি (প্রতীকী ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/Dalal%20Bazar%20Jomidar%20Bari%2002.jpg?width=900)
 *খোয়াসাগর দীঘির পাশের দালাল বাজার জমিদার বাড়ি (প্রতীকী ছবি; দীঘির যাচাই করা Wikimedia Commons ছবি পাওয়া যায়নি) — ছবি: Redmin, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dalal%20Bazar%20Jomidar%20Bari%2002.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

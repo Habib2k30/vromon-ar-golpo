@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "রাঙ্গামাটি"
 date: 2026-12-15
 description: "কাপ্তাই লেক রাঙ্গামাটি: নৌকা ভাড়া, ঘাট, ঝুলন্ত সেতু-শুভলং-রাজবন বিহার রুট, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kaptai_lake_view.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kaptai_lake_view.jpg?width=900"
 cover_credit: "কাপ্তাই লেক, রাঙ্গামাটি — ছবি: Nasif jamil, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ; ঝর্ণা দেখতে বর্ষা ও বর্ষার পর
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,৪০০–৪,৯০০
 
-![কাপ্তাই লেক, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Kaptai_lake_view.jpg?width=1200)
+![কাপ্তাই লেক, রাঙ্গামাটি](https://commons.wikimedia.org/wiki/Special:FilePath/Kaptai_lake_view.jpg?width=900)
 *কাপ্তাই লেক, রাঙ্গামাটি — ছবি: Nasif jamil, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kaptai_lake_view.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

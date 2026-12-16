@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সুনামগঞ্জ"
 date: 2026-12-16
 description: "বারিক্কা টিলা বা বারেক টিলা, তাহিরপুর, সুনামগঞ্জ: যাদুকাটা নদী ও মেঘালয়ের পাহাড়ের দৃশ্য, কিভাবে যাবেন, সেরা সময়, আনুমানিক খরচ ও তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jadukata_river,_Bangladesh.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jadukata_river,_Bangladesh.jpg?width=900"
 cover_credit: "বারিক্কা টিলার পাশ দিয়ে বয়ে যাওয়া যাদুকাটা নদী — ছবি: Asikul Islam Himel, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** বর্ষায় (জুন–সেপ্টেম্বর) নদী পানিতে ভরা ও পাহাড় ঘন সবুজ থাকে; শীতে (নভেম্বর–ফেব্রুয়ারি) পানি স্বচ্ছ, আবহাওয়া আরামদায়ক
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,২৫০–৫,০৫০ (বিস্তারিত নিচে)
 
-![বারিক্কা টিলার পাশ দিয়ে বয়ে যাওয়া যাদুকাটা নদী, সুনামগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Jadukata_river,_Bangladesh.jpg?width=1200)
+![বারিক্কা টিলার পাশ দিয়ে বয়ে যাওয়া যাদুকাটা নদী, সুনামগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Jadukata_river,_Bangladesh.jpg?width=900)
 *ছবি: Asikul Islam Himel, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jadukata_river,_Bangladesh.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-04
 description: "হাতিরঝিল ঢাকা: নামের ইতিহাস, লেক ও সেতু, নৌকা-ওয়াটার ট্যাক্সি, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hatirjheel_(07).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hatirjheel_(07).jpg?width=900"
 cover_credit: "ঢাকার হাতিরঝিল — ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 3.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** বিকেল থেকে সন্ধ্যা; প্রবেশে টিকিট লাগে না
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২০০–৫০০ (ঢাকার ভেতর থেকে যাতায়াত, নৌকা ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![হাতিরঝিল, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Hatirjheel_(07).jpg?width=1200)
+![হাতিরঝিল, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Hatirjheel_(07).jpg?width=900)
 *ছবি: Nahid Sultan, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hatirjheel_(07).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** সেতুর ওপর গাড়ি চলাচলের রাস্তায় দাঁড়িয়ে ছবি তুলবেন না; হাঁটার পথ ও ভিউ ডেক ব্যবহার করুন।
 
-![হাতিরঝিলের হাঁটার পথ, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Hatirjheel,_Dhaka.jpg?width=1200)
+![হাতিরঝিলের হাঁটার পথ, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Hatirjheel,_Dhaka.jpg?width=900)
 *ছবি: Salim_Khandoker, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Hatirjheel,_Dhaka.jpg)*
 
 ### ২. লেকের ধারের হাঁটার পথ

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "টাঙ্গাইল"
 date: 2026-12-02
 description: "আতিয়া মসজিদ টাঙ্গাইল: ১৬০৯–১১ সালের মোগল আমলের মসজিদের ইতিহাস, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg?width=900"
 cover_credit: "টাঙ্গাইলের আতিয়া মসজিদ — ছবি: Babul abdul malek, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৯০০–১,৭০০ (বিস্তারিত নিচে)
 
-![টাঙ্গাইলের আতিয়া মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg?width=1200)
+![টাঙ্গাইলের আতিয়া মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg?width=900)
 *ছবি: Babul abdul malek, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -51,7 +51,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** চালু মসজিদ — শালীন পোশাক পরুন, জুতা খুলে ঢুকুন, নামাজের সময় ছবি তোলা ও জোরে কথা বলা থেকে বিরত থাকুন।
 
-![আতিয়া মসজিদের প্রবেশদ্বার](https://commons.wikimedia.org/wiki/Special:FilePath/Atia_Mosque_Entrance_2.jpg?width=1200)
+![আতিয়া মসজিদের প্রবেশদ্বার](https://commons.wikimedia.org/wiki/Special:FilePath/Atia_Mosque_Entrance_2.jpg?width=900)
 *ছবি: Anik Sarker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Atia_Mosque_Entrance_2.jpg)*
 
 ### ২. বাবা আদম কাশ্মীরীর মাজার

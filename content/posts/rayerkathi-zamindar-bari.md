@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পিরোজপুর"
 date: 2026-12-16
 description: "রায়েরকাঠি জমিদার বাড়ি পিরোজপুর: সাড়ে তিনশ বছরের পুরনো জমিদারি কমপ্লেক্স, কালী মন্দির ও শিবলিঙ্গ, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rayerkathi_Jomidar_Bari_02.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rayerkathi_Jomidar_Bari_02.jpg?width=900"
 cover_credit: "পিরোজপুরের রায়েরকাঠি জমিদার বাড়ি — ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, দিনের বেলা; শিবরাত্রির সময় মন্দির চত্বরে মেলা বসে বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতের পিরোজপুর সফরে জনপ্রতি প্রায় ৳২,৪৬০–৪,১০০ (২ জন এক রুম ভাগ করে নিলে; প্রবেশ ফি নেই বলে জানা যায়, বিস্তারিত নিচে)
 
-![রায়েরকাঠি জমিদার বাড়ি, পিরোজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Rayerkathi_Jomidar_Bari_02.jpg?width=1200)
+![রায়েরকাঠি জমিদার বাড়ি, পিরোজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Rayerkathi_Jomidar_Bari_02.jpg?width=900)
 *ছবি: Radman Siddiki, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rayerkathi_Jomidar_Bari_02.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বরগুনা"
 date: 2026-12-16
 description: "হরিণঘাটা বন ও ইকোপার্ক, পাথরঘাটা বরগুনা: ঢাকা থেকে যাওয়ার উপায়, প্রবেশ, ফুট ট্রেইলের বর্তমান অবস্থা, থাকা, খাবার ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove_Forest_in_Barguna,_Bangladesh_(2).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove_Forest_in_Barguna,_Bangladesh_(2).jpg?width=900"
 cover_credit: "বরগুনার ম্যানগ্রোভ বন — ছবি: Saad Faruque, Wikimedia Commons (CC BY-SA 2.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকালের দিকে — হরিণ দেখার সম্ভাবনা তখন তুলনামূলক বেশি থাকে বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতে জনপ্রতি প্রায় ৳২,৮৪০–৫,০৪০ (নিচে হিসাব দেওয়া আছে)
 
-![বরগুনার ম্যানগ্রোভ বন](https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove_Forest_in_Barguna,_Bangladesh_(2).jpg?width=1200)
+![বরগুনার ম্যানগ্রোভ বন](https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove_Forest_in_Barguna,_Bangladesh_(2).jpg?width=900)
 *বরগুনার ম্যানগ্রোভ বন — ছবি: Saad Faruque, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mangrove_Forest_in_Barguna,_Bangladesh_(2).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

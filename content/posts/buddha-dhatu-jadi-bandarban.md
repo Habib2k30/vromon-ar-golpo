@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বান্দরবান"
 date: 2026-12-15
 description: "স্বর্ণ মন্দির বুদ্ধ ধাতু জাদি বান্দরবান: অবস্থান, খোলার সময়, পোশাকের নিয়ম, যাওয়ার উপায় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Buddha%20Dhatu%20Jadi%2006.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Buddha%20Dhatu%20Jadi%2006.jpg?width=900"
 cover_credit: "বুদ্ধ ধাতু জাদি (স্বর্ণমন্দির), বান্দরবান — ছবি: আজিমরনি, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -22,7 +22,7 @@ draft: false
 - **প্রবেশ ফি:** প্রায় ৳২০ বা কোনো কোনো সূত্রে ফ্রি — গেটে যাচাই করুন
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,৫০০–৫,২০০
 
-![বুদ্ধ ধাতু জাদি (স্বর্ণ মন্দির), বান্দরবান](https://commons.wikimedia.org/wiki/Special:FilePath/Buddha%20Dhatu%20Jadi%2006.jpg?width=1200)
+![বুদ্ধ ধাতু জাদি (স্বর্ণ মন্দির), বান্দরবান](https://commons.wikimedia.org/wiki/Special:FilePath/Buddha%20Dhatu%20Jadi%2006.jpg?width=900)
 *বুদ্ধ ধাতু জাদি (স্বর্ণমন্দির), বান্দরবান — ছবি: আজিমরনি, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Buddha_Dhatu_Jadi_06.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

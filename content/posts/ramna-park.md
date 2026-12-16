@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-12
 description: "রমনা পার্ক ঢাকা: ইতিহাস, লেক ও রমনা বটমূল, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Romna_Park4.JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Romna_Park4.JPG?width=900"
 cover_credit: "ঢাকার রমনা পার্কের লেক — ছবি: Hameem Shakhawat, Wikimedia Commons (CC BY-SA 3.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** ভোরে বা বিকেলে; প্রবেশে টিকিট লাগে না বলে জানা যায়
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২০০–৫০০ (ঢাকার ভেতর থেকে যাতায়াত ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![রমনা পার্কের লেক, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Romna_Park4.JPG?width=1200)
+![রমনা পার্কের লেক, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Romna_Park4.JPG?width=900)
 *ছবি: Hameem Shakhawat, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Romna_Park4.JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** পানিতে নামবেন না, লেকে ময়লা ফেলবেন না; শিশুদের ধারের দিকে চোখে চোখে রাখুন।
 
-![রমনা পার্ক, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Romna_Park2.JPG?width=1200)
+![রমনা পার্ক, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Romna_Park2.JPG?width=900)
 *ছবি: Hameem Shakhawat, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Romna_Park2.JPG)*
 
 ### ২. রমনা বটমূল

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "দিনাজপুর"
 date: 2026-12-16
 description: "নয়াবাদ মসজিদ দিনাজপুর: কান্তজিউ মন্দিরের কারিগরদের গল্প, ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nayabad_Mosque_Font_views.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nayabad_Mosque_Font_views.jpg?width=900"
 cover_credit: "দিনাজপুরের নয়াবাদ মসজিদ — ছবি: Jahangir Alam Onuchcha, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; নামাজের সময় বাদে
 - **আনুমানিক খরচ:** দিনাজপুর শহর থেকে কান্তজিউসহ ঘুরে এলে জনপ্রতি প্রায় ৳৩০০–৭০০ (বিস্তারিত নিচে)
 
-![নয়াবাদ মসজিদ, দিনাজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Nayabad_Mosque_Font_views.jpg?width=1200)
+![নয়াবাদ মসজিদ, দিনাজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Nayabad_Mosque_Font_views.jpg?width=900)
 *ছবি: Jahangir Alam Onuchcha, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nayabad_Mosque_Font_views.jpg)*
 
 ## দিনাজপুর শহর থেকে যাওয়ার উপায়

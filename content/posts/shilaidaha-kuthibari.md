@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "কুষ্টিয়া"
 date: 2026-12-16
 description: "কুষ্টিয়ার শিলাইদহ রবীন্দ্র কুঠিবাড়ি: রবীন্দ্রনাথের জমিদারি জীবন, জাদুঘর, খোলার সময়, প্রবেশ ফি, যাওয়ার উপায় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shilaidaha_Kuthibari_Bangladesh_(7).JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shilaidaha_Kuthibari_Bangladesh_(7).JPG?width=900"
 cover_credit: "শিলাইদহ রবীন্দ্র কুঠিবাড়ি, কুমারখালী, কুষ্টিয়া — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকালের দিকে; **রবিবার বন্ধ, সোমবার দুপুরের পর থেকে খোলে** বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳১,৫৭০–২,৩৩০ (বিস্তারিত নিচে)
 
-![শিলাইদহ রবীন্দ্র কুঠিবাড়ি, কুমারখালী, কুষ্টিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Shilaidaha_Kuthibari_Bangladesh_(7).JPG?width=1200)
+![শিলাইদহ রবীন্দ্র কুঠিবাড়ি, কুমারখালী, কুষ্টিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Shilaidaha_Kuthibari_Bangladesh_(7).JPG?width=900)
 *ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shilaidaha_Kuthibari_Bangladesh_(7).JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ভেতরে ছবি তোলার নিয়ম গেটে জিজ্ঞেস করে নিন; নিদর্শনে হাত দেবেন না। প্রবেশ ফি প্রাপ্তবয়স্কদের জন্য আনুমানিক ৳২০–৩০ বলে জানা যায়, সূত্রভেদে ভিন্ন — গেটে মিলিয়ে নিন।
 
-![শিলাইদহ কুঠিবাড়ি, কুষ্টিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Tagore_Kuthibari.jpg?width=1200)
+![শিলাইদহ কুঠিবাড়ি, কুষ্টিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Tagore_Kuthibari.jpg?width=900)
 *ছবি: Armanaziz, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tagore_Kuthibari.jpg)*
 
 ### ২. বাগান ও পুকুর
@@ -96,7 +96,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ভবনের সব অংশ দর্শনার্থীদের জন্য খোলা নাও থাকতে পারে — গিয়ে জেনে নিন, নিষিদ্ধ জায়গায় ঢুকবেন না।
 
-![শিলাইদহ রবীন্দ্র কুঠিবাড়ির আরেকটি দৃশ্য, কুষ্টিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Shilaidaha_Kuthibari_Bangladesh.JPG?width=1200)
+![শিলাইদহ রবীন্দ্র কুঠিবাড়ির আরেকটি দৃশ্য, কুষ্টিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Shilaidaha_Kuthibari_Bangladesh.JPG?width=900)
 *ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shilaidaha_Kuthibari_Bangladesh.JPG)*
 
 ## কী খাবেন, কোথায় খাবেন

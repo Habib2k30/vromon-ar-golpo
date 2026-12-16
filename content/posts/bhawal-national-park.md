@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "গাজীপুর"
 date: 2026-12-02
 description: "ভাওয়াল জাতীয় উদ্যান গাজীপুর: শালবন, ইতিহাস, ঢাকা থেকে কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_Road_of_Bhawal_Nationa_Park,_Gazipur.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_Road_of_Bhawal_Nationa_Park,_Gazipur.jpg?width=900"
 cover_credit: "ভাওয়াল জাতীয় উদ্যানের শালবনের ভেতর দিয়ে রাস্তা — ছবি: Shimul Mohammad, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, সকালের দিকে; সপ্তাহে কোনো নির্দিষ্ট বন্ধের দিন আছে বলে জানা যায় না, তবে যাওয়ার আগে মিলিয়ে নিন
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৩৭০–৭২০ (যাতায়াত, প্রবেশ ফি ও খাবারসহ; বিস্তারিত নিচে)
 
-![ভাওয়াল জাতীয় উদ্যানের শালবনের ভেতর দিয়ে রাস্তা](https://commons.wikimedia.org/wiki/Special:FilePath/A_Road_of_Bhawal_Nationa_Park,_Gazipur.jpg?width=1200)
+![ভাওয়াল জাতীয় উদ্যানের শালবনের ভেতর দিয়ে রাস্তা](https://commons.wikimedia.org/wiki/Special:FilePath/A_Road_of_Bhawal_Nationa_Park,_Gazipur.jpg?width=900)
 *ছবি: Shimul Mohammad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_Road_of_Bhawal_Nationa_Park,_Gazipur.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নির্ধারিত পথ ছেড়ে গভীর বনে একা ঢুকবেন না; পানি সঙ্গে রাখুন, ময়লা নির্দিষ্ট জায়গায় ফেলুন। বন্য প্রাণীকে খাবার দেবেন না।
 
-![ভাওয়াল জাতীয় উদ্যানের শালবন](https://commons.wikimedia.org/wiki/Special:FilePath/Sal_forest_at_Bhawal_National_Park.jpg?width=1200)
+![ভাওয়াল জাতীয় উদ্যানের শালবন](https://commons.wikimedia.org/wiki/Special:FilePath/Sal_forest_at_Bhawal_National_Park.jpg?width=900)
 *ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sal_forest_at_Bhawal_National_Park.jpg)*
 
 ### ২. লেক ও পিকনিক এলাকা

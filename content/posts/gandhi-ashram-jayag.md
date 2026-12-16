@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নোয়াখালী"
 date: 2026-12-16
 description: "গান্ধী আশ্রম জয়াগ নোয়াখালী: ১৯৪৬-৪৭ সালে মহাত্মা গান্ধীর শান্তি মিশনের ইতিহাস, গান্ধী স্মৃতি জাদুঘর, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gandhi_Memorial_Museum,_Bangladesh_06.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gandhi_Memorial_Museum,_Bangladesh_06.jpg?width=900"
 cover_credit: "গান্ধী স্মৃতি জাদুঘর, জয়াগ, নোয়াখালী — ছবি: রাদমান সিদ্দিকী, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে
 - **আনুমানিক খরচ:** মাইজদী থেকে গেলে জনপ্রতি প্রায় ৳৩০০–৭০০ (যাতায়াত ও হালকা খাবারসহ)
 
-![গান্ধী স্মৃতি জাদুঘর, জয়াগ](https://commons.wikimedia.org/wiki/Special:FilePath/Gandhi_Memorial_Museum,_Bangladesh_06.jpg?width=1200)
+![গান্ধী স্মৃতি জাদুঘর, জয়াগ](https://commons.wikimedia.org/wiki/Special:FilePath/Gandhi_Memorial_Museum,_Bangladesh_06.jpg?width=900)
 *ছবি: রাদমান সিদ্দিকী, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gandhi_Memorial_Museum,_Bangladesh_06.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পাবনা"
 date: 2026-12-16
 description: "পাবনা শহরের জোড় বাংলা (গোপীনাথ) মন্দির: জোড়-বাংলা স্থাপত্য, টেরাকোটা, ইতিহাস, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A7%8B%E0%A6%A1%E0%A6%BC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.1.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A7%8B%E0%A6%A1%E0%A6%BC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.1.jpg?width=900"
 cover_credit: "জোড় বাংলা মন্দির, পাবনা — ছবি: Md. Sarwar Ul Islam Fakir, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,৩০০–২,৪০০ (প্রবেশ ফি থাকলে আলাদা; বিস্তারিত নিচে)
 - **বর্তমান অবস্থা:** এখানে এখন নিয়মিত পূজা হয় না বলে জানা যায়; ১৯১০ সালে গোপীনাথের মূর্তি স্থানীয় কালী মন্দিরে সরিয়ে নেওয়া হয়েছিল বলে সূত্রে উল্লেখ আছে
 
-![জোড় বাংলা মন্দির, পাবনা](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A7%8B%E0%A6%A1%E0%A6%BC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.1.jpg?width=1200)
+![জোড় বাংলা মন্দির, পাবনা](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A7%8B%E0%A6%A1%E0%A6%BC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.1.jpg?width=900)
 *ছবিটি আমাদের নিজের তোলা নয় — ছবি: Md. Sarwar Ul Islam Fakir, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A7%8B%E0%A6%A1%E0%A6%BC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.1.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

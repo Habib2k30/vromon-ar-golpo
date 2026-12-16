@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পাবনা"
 date: 2026-12-16
 description: "পাবনার পাকশীতে পদ্মার ওপর শত বছরের পুরোনো হার্ডিঞ্জ রেলসেতু ও লালন শাহ সেতু: ইতিহাস, কোথা থেকে দেখবেন, যাওয়ার উপায় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalon_Shah_Bridge_and_Hardinge_Bridge,_Pakshi,_Pabna.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalon_Shah_Bridge_and_Hardinge_Bridge,_Pakshi,_Pabna.jpg?width=900"
 cover_credit: "হার্ডিঞ্জ ব্রিজ ও লালন শাহ সেতু, পাকশী — ছবি: 9182hasib, Wikimedia Commons (CC0)"
 popular: true
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,৬০০–৩,১০০ (বিস্তারিত নিচে)
 - **সতর্কতা:** এটি চালু রেলসেতু — **সেতুর ওপর দিয়ে হাঁটা বা রেললাইনে ওঠা অত্যন্ত বিপজ্জনক ও নিষিদ্ধ; পাড় থেকে বা নিরাপদ দূরত্ব থেকে দেখুন**
 
-![হার্ডিঞ্জ ব্রিজ ও লালন শাহ সেতু, পাকশী](https://commons.wikimedia.org/wiki/Special:FilePath/Lalon_Shah_Bridge_and_Hardinge_Bridge,_Pakshi,_Pabna.jpg?width=1200)
+![হার্ডিঞ্জ ব্রিজ ও লালন শাহ সেতু, পাকশী](https://commons.wikimedia.org/wiki/Special:FilePath/Lalon_Shah_Bridge_and_Hardinge_Bridge,_Pakshi,_Pabna.jpg?width=900)
 *ছবিটি আমাদের নিজের তোলা নয় — ছবি: 9182hasib, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalon_Shah_Bridge_and_Hardinge_Bridge,_Pakshi,_Pabna.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

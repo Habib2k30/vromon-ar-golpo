@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সুনামগঞ্জ"
 date: 2026-12-16
 description: "টাঙ্গুয়ার হাওর সুনামগঞ্জ: হাউসবোটে নিষেধাজ্ঞা ও সর্বশেষ নিয়ম, কিভাবে যাবেন, সেরা সময়, আনুমানিক খরচ, নিরাপত্তা ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tanguar%20haor,%20Bangladesh%2001.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tanguar%20haor,%20Bangladesh%2001.jpg?width=900"
 cover_credit: "সুনামগঞ্জের টাঙ্গুয়ার হাওর — ছবি: Abdul Momin, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -22,7 +22,7 @@ draft: false
 - **সেরা সময়:** পানির রূপ দেখতে জুন–সেপ্টেম্বর (বর্ষা); অতিথি পাখি দেখতে ডিসেম্বর–ফেব্রুয়ারি
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৬,০০০–১০,৩০০ (অনুমতিপ্রাপ্ত রুটে নিবন্ধিত নৌকার প্যাকেজ ধরে; বিস্তারিত নিচে) — **নিষেধাজ্ঞা থাকলে এই খরচের হিসাব প্রযোজ্য নয়, আগে অনুমতি যাচাই করুন**
 
-![টাঙ্গুয়ার হাওর, সুনামগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Tanguar%20haor,%20Bangladesh%2001.jpg?width=1200)
+![টাঙ্গুয়ার হাওর, সুনামগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Tanguar%20haor,%20Bangladesh%2001.jpg?width=900)
 *ছবি: Abdul Momin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tanguar_haor,_Bangladesh_01.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নৌকায় উঠলেই লাইফ জ্যাকেট পরে নিন এবং পুরো সময় পরে থাকুন; শিশুদের বসিয়ে রাখুন। উচ্চ শব্দে গান-বাজনা, একবার ব্যবহারের প্লাস্টিক আর পানিতে ময়লা ফেলা নিষিদ্ধ বলে নির্দেশনায় জানা যায় — হাওর পরিষ্কার রাখুন।
 
-![টাঙ্গুয়ার হাওরে নৌকায় যাত্রী](https://commons.wikimedia.org/wiki/Special:FilePath/People_crossing_Tanguar_Haor_in_a_boat.jpg?width=1200)
+![টাঙ্গুয়ার হাওরে নৌকায় যাত্রী](https://commons.wikimedia.org/wiki/Special:FilePath/People_crossing_Tanguar_Haor_in_a_boat.jpg?width=900)
 *ছবি: Ahnaf Tahmid Manan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:People_crossing_Tanguar_Haor_in_a_boat.jpg)*
 
 ### ২. শীতের অতিথি পাখি

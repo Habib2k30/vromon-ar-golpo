@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মানিকগঞ্জ"
 date: 2026-12-02
 description: "বালিয়াটি জমিদার বাড়ি মানিকগঞ্জ: ইতিহাস, প্রাসাদ ও জাদুঘর, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Jamindar_Bari_(140699635).jpeg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Jamindar_Bari_(140699635).jpeg?width=900"
 cover_credit: "মানিকগঞ্জের সাটুরিয়ায় বালিয়াটি জমিদার বাড়ি — ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; **রবিবার বন্ধ থাকে বলে জানা যায়**, যাওয়ার আগে মিলিয়ে নিন
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৬০০–১,২০০ (বাস, স্থানীয় যাতায়াত, প্রবেশ ফি ও খাবারসহ; বিস্তারিত নিচে)
 
-![বালিয়াটি জমিদার বাড়ি, মানিকগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Jamindar_Bari_(140699635).jpeg?width=1200)
+![বালিয়াটি জমিদার বাড়ি, মানিকগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Jamindar_Bari_(140699635).jpeg?width=900)
 *ছবি: Topu Saha, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Jamindar_Bari_(140699635).jpeg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** পুরোনো ভবন — দেয়ালে লিখবেন না, নিষিদ্ধ অংশে উঠবেন না।
 
-![বালিয়াটি প্রাসাদের সম্মুখভাগ](https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Palace_2.jpg?width=1200)
+![বালিয়াটি প্রাসাদের সম্মুখভাগ](https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Palace_2.jpg?width=900)
 *ছবি: Nahid Sultan, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baliati_Palace_2.jpg)*
 
 ### ২. রংমহল জাদুঘর

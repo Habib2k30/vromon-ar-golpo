@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নড়াইল"
 date: 2026-12-16
 description: "নড়াইলের চিত্রা নদী: বাঁধাঘাট, নৌকা ভ্রমণ, নৌকা বাইচ, ঢাকা থেকে যাওয়ার উপায়, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/River_Chitra.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/River_Chitra.jpg?width=900"
 cover_credit: "নড়াইলে চিত্রা নদী — ছবি: Jubair1985, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, বিকেলের দিকে; নৌকা বাইচ সাধারণত সুলতানের জন্মবার্ষিকী ঘিরে আগস্টের দিকে হয় বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফিরলে জনপ্রতি প্রায় ৳১,১৪০–২,৩০০ (বিস্তারিত নিচে)
 
-![চিত্রা নদী, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/River_Chitra.jpg?width=1200)
+![চিত্রা নদী, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/River_Chitra.jpg?width=900)
 *ছবি: Jubair1985, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:River_Chitra.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ঘাটের সিঁড়ি পুরোনো ও কিছু জায়গায় ভাঙা থাকতে পারে — সাবধানে নামুন, পিচ্ছিল জায়গায় পা দেবেন না।
 
-![চিত্রা নদীর তীরে বাঁধা ঘাট, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/চিত্রা_নদীর_তীরে_বাঁধা_ঘাট,_নড়াইল.jpg?width=1200)
+![চিত্রা নদীর তীরে বাঁধা ঘাট, নড়াইল](https://commons.wikimedia.org/wiki/Special:FilePath/চিত্রা_নদীর_তীরে_বাঁধা_ঘাট,_নড়াইল.jpg?width=900)
 *ছবি: Mamunkhl, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:চিত্রা_নদীর_তীরে_বাঁধা_ঘাট,_নড়াইল.jpg)*
 
 ### ২. নৌকা ভ্রমণ

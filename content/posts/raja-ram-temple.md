@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মাদারীপুর"
 date: 2026-12-13
 description: "মাদারীপুরের রাজৈরের খালিয়ায় রাজারাম মন্দির: পোড়ামাটির কারুকাজে রামায়ণ-মহাভারত, জোড়া বাংলা মন্দিরের ইতিহাস, কিভাবে যাবেন ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Madaripur_RajaramMondir_19Feb16_MG_2664.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Madaripur_RajaramMondir_19Feb16_MG_2664.jpg?width=900"
 cover_credit: "খালিয়ার রাজারাম মন্দির, রাজৈর, মাদারীপুর — ছবি: Kazi Rashed Abdallah, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের আলোয়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,২৫০–২,০০০ (বাস, স্থানীয় যাতায়াত ও খাবারসহ; বিস্তারিত নিচে)
 
-![খালিয়ার রাজারাম মন্দির, রাজৈর, মাদারীপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Madaripur_RajaramMondir_19Feb16_MG_2664.jpg?width=1200)
+![খালিয়ার রাজারাম মন্দির, রাজৈর, মাদারীপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Madaripur_RajaramMondir_19Feb16_MG_2664.jpg?width=900)
 *ছবি: Kazi Rashed Abdallah, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Madaripur_RajaramMondir_19Feb16_MG_2664.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -81,7 +81,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** গ্রামে খাবারের দোকান কম — শহর থেকে খেয়ে বেরোন, সঙ্গে পানি রাখুন। মানুষের ছবি তোলার আগে অনুমতি নিন।
 
-![মাদারীপুরে মেঘলা আকাশে সূর্যাস্ত](https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_in_Madaripur.jpg?width=1200)
+![মাদারীপুরে মেঘলা আকাশে সূর্যাস্ত](https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_in_Madaripur.jpg?width=900)
 *ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunset_in_Madaripur.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

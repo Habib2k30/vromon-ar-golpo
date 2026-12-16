@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বাগেরহাট"
 date: 2026-12-16
 description: "ষাট গম্বুজ মসজিদ বাগেরহাট: খান জাহান আলীর ইতিহাস, ৮১ গম্বুজ ও ৬০ স্তম্ভ, ইউনেস্কো বিশ্ব ঐতিহ্য, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sixty_Dome_Mosque_(10).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sixty_Dome_Mosque_(10).jpg?width=900"
 cover_credit: "বাগেরহাটের ষাট গম্বুজ মসজিদ — ছবি: Maun Sarwar, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, সকালের দিকে
 - **আনুমানিক খরচ:** ঢাকা থেকে একদিনের ট্রিপে জনপ্রতি প্রায় ৳১,৪০০–২,১০০ (বিস্তারিত নিচে)
 
-![ষাট গম্বুজ মসজিদ, বাগেরহাট](https://commons.wikimedia.org/wiki/Special:FilePath/Sixty_Dome_Mosque_(10).jpg?width=1200)
+![ষাট গম্বুজ মসজিদ, বাগেরহাট](https://commons.wikimedia.org/wiki/Special:FilePath/Sixty_Dome_Mosque_(10).jpg?width=900)
 *ছবি: Maun Sarwar, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sixty_Dome_Mosque_(10).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -51,7 +51,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** চালু মসজিদ — শালীন পোশাক পরুন, জুতা খুলে ঢুকুন, নামাজের সময় বিরক্ত করবেন না; দেয়ালে হাত দেওয়া বা লেখা থেকে বিরত থাকুন।
 
-![ষাট গম্বুজ মসজিদের বাইরের দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Shat_Gambuj_Mosque_(5).jpg?width=1200)
+![ষাট গম্বুজ মসজিদের বাইরের দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Shat_Gambuj_Mosque_(5).jpg?width=900)
 *ছবি: Nasir Khan Saikat, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shat_Gambuj_Mosque_(5).jpg)*
 
 ### ২. ঘোড়া দিঘি ও মসজিদ চত্বর
@@ -78,7 +78,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** জাদুঘরের খোলার সময় ও টিকিটের নিয়ম গেটে মিলিয়ে নিন; সাপ্তাহিক বন্ধ থাকতে পারে।
 
-![ষাট গম্বুজ মসজিদের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Sixty_Dome_Mosque-24.jpg?width=1200)
+![ষাট গম্বুজ মসজিদের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Sixty_Dome_Mosque-24.jpg?width=900)
 *ছবি: Yasin.bd, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sixty_Dome_Mosque-24.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

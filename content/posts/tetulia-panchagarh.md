@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পঞ্চগড়"
 date: 2026-12-16
 description: "তেঁতুলিয়া পঞ্চগড়: কাঞ্চনজঙ্ঘা দেখা, মহানন্দা নদী, ডাকবাংলো, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda_from_Tetulia.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda_from_Tetulia.jpg?width=900"
 cover_credit: "তেঁতুলিয়ায় মহানন্দা নদী, পেছনে কাঞ্চনজঙ্ঘা — ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবরের মাঝামাঝি থেকে নভেম্বর, ভোর থেকে সকাল ৮–৯টার মধ্যে; আকাশ পরিষ্কার থাকা জরুরি, দেখা পাওয়া নিশ্চিত নয়
 - **আনুমানিক খরচ:** পঞ্চগড় শহর থেকে এসে ১ রাত থাকলে জনপ্রতি প্রায় ৳১,৫০০–৩,৫০০ (বিস্তারিত নিচে)
 
-![তেঁতুলিয়ায় মহানন্দা নদী, পেছনে কাঞ্চনজঙ্ঘা](https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda_from_Tetulia.jpg?width=1200)
+![তেঁতুলিয়ায় মহানন্দা নদী, পেছনে কাঞ্চনজঙ্ঘা](https://commons.wikimedia.org/wiki/Special:FilePath/Mahananda_from_Tetulia.jpg?width=900)
 *ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahananda_from_Tetulia.jpg)*
 
 ## পঞ্চগড় শহর থেকে যাওয়ার উপায়

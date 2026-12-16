@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "জয়পুরহাট"
 date: 2026-12-16
 description: "জয়পুরহাটের পাঁচবিবির পাথরঘাটা প্রত্নতাত্ত্বিক এলাকা: তুলসীগঙ্গা নদীর পাড়ের ঢিবি, নিমাই শাহের মাজার, গির্জা, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_besides_Small_mound_on_the_Eastern_bank_of_River_Tulshiganga_2.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_besides_Small_mound_on_the_Eastern_bank_of_River_Tulshiganga_2.jpg?width=900"
 cover_credit: "তুলসীগঙ্গা নদীর পূর্ব পাড়ে ঢিবির পাশের মাজার এলাকা, পাথরঘাটা — ছবি: Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি, শুকনো আবহাওয়ায়
 - **আনুমানিক খরচ:** জয়পুরহাট শহর থেকে দিনে ঘুরে এলে জনপ্রতি প্রায় ৳৪০০–১,০০০ (বিস্তারিত নিচে)
 
-![তুলসীগঙ্গা নদীর পূর্ব পাড়ে ঢিবির পাশের মাজার এলাকা, পাথরঘাটা](https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_besides_Small_mound_on_the_Eastern_bank_of_River_Tulshiganga_2.jpg?width=1200)
+![তুলসীগঙ্গা নদীর পূর্ব পাড়ে ঢিবির পাশের মাজার এলাকা, পাথরঘাটা](https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_besides_Small_mound_on_the_Eastern_bank_of_River_Tulshiganga_2.jpg?width=900)
 *ছবি: Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Shrine_besides_Small_mound_on_the_Eastern_bank_of_River_Tulshiganga_2.jpg)*
 
 ## জয়পুরহাট থেকে যাওয়ার উপায়

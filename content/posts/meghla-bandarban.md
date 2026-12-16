@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বান্দরবান"
 date: 2026-12-16
 description: "মেঘলা পর্যটন কেন্দ্র বান্দরবান: লেক, ঝুলন্ত সেতু, নৌকা, প্রবেশ ফি, যাওয়ার উপায় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Meghla%20Hanging%20Bridge%20I%2C%20Bandarban%20%289668%29.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Meghla%20Hanging%20Bridge%20I%2C%20Bandarban%20%289668%29.jpg?width=900"
 cover_credit: "মেঘলা পর্যটন কমপ্লেক্সের ঝুলন্ত সেতু — ছবি: মোহীন রিয়াদ, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -22,7 +22,7 @@ draft: false
 - **প্রবেশ ফি:** জনপ্রতি প্রায় ৳৩০–৫০ বলে জানা যায়, নৌকা আলাদা
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,৫০০–৫,২০০
 
-![মেঘলা পর্যটন কমপ্লেক্সের ঝুলন্ত সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Meghla%20Hanging%20Bridge%20I%2C%20Bandarban%20%289668%29.jpg?width=1200)
+![মেঘলা পর্যটন কমপ্লেক্সের ঝুলন্ত সেতু](https://commons.wikimedia.org/wiki/Special:FilePath/Meghla%20Hanging%20Bridge%20I%2C%20Bandarban%20%289668%29.jpg?width=900)
 *মেঘলা পর্যটন কমপ্লেক্সের ঝুলন্ত সেতু — ছবি: মোহীন রিয়াদ, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Meghla_Hanging_Bridge_I,_Bandarban_(9668).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

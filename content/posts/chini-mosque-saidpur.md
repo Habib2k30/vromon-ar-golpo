@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নীলফামারী"
 date: 2026-12-16
 description: "সৈয়দপুরের চিনি মসজিদ: চিনিটিকরি কাজের ইতিহাস, কিভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg?width=900"
 cover_credit: "সৈয়দপুরের চিনি মসজিদ — ছবি: Sunny Mahfuj, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** সকাল বা বিকেল, নামাজের সময় এড়িয়ে; রোদে চিনামাটির টুকরো সবচেয়ে ঝলমল করে
 - **আনুমানিক খরচ:** সৈয়দপুর শহর থেকে জনপ্রতি প্রায় ৳৩০০–৫৫০ (যাতায়াত ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![সৈয়দপুরের চিনি মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg?width=1200)
+![সৈয়দপুরের চিনি মসজিদ](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg?width=900)
 *ছবি: Sunny Mahfuj, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg)*
 
 ## নীলফামারী শহর থেকে যাওয়ার উপায়

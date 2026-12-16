@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মাগুরা"
 date: 2026-12-16
 description: "মাগুরার মহম্মদপুরে রাজা সীতারাম রায়ের সপ্তদশ শতকের রাজধানীর ধ্বংসাবশেষ: কাছারিবাড়ি, দোলমঞ্চ, তোষাখানা, রামসাগর — ইতিহাস, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sitaram01.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sitaram01.jpg?width=900"
 cover_credit: "রাজা সীতারাম রায়ের প্রাসাদের ধ্বংসাবশেষ, মহম্মদপুর, মাগুরা — ছবি: Tanmoy kairy, Wikimedia Commons"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, শীতের সকাল
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳১,৩৬০–২,৪০০ (বিস্তারিত নিচে)
 
-![রাজা সীতারাম রায়ের প্রাসাদের ধ্বংসাবশেষ, মহম্মদপুর, মাগুরা](https://commons.wikimedia.org/wiki/Special:FilePath/Sitaram01.jpg?width=1200)
+![রাজা সীতারাম রায়ের প্রাসাদের ধ্বংসাবশেষ, মহম্মদপুর, মাগুরা](https://commons.wikimedia.org/wiki/Special:FilePath/Sitaram01.jpg?width=900)
 *ছবি: Tanmoy kairy, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sitaram01.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -91,7 +91,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** দিঘির পাড়ে সাবধানে হাঁটুন, অজানা পানিতে নামবেন না।
 
-![মাগুরায় ঢোকার পথে গড়াই সেতু — মহম্মদপুর যাওয়ার পথে জেলার পরিচিত নদীদৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Gorai_Bridge_38.jpg?width=1200)
+![মাগুরায় ঢোকার পথে গড়াই সেতু — মহম্মদপুর যাওয়ার পথে জেলার পরিচিত নদীদৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Gorai_Bridge_38.jpg?width=900)
 *ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Gorai_Bridge_38.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

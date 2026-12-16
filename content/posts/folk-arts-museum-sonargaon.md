@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নারায়ণগঞ্জ"
 date: 2026-12-10
 description: "বাংলাদেশ লোক ও কারুশিল্প জাদুঘর সোনারগাঁও: বড় সর্দার বাড়ি, নকশি কাঁথা ও লোকশিল্প, ঢাকা থেকে কিভাবে যাবেন, টিকিট, বন্ধের দিন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_-_%E0%A7%A7%E0%A7%A7%E0%A7%A6.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_-_%E0%A7%A7%E0%A7%A7%E0%A7%A6.jpg?width=900"
 cover_credit: "বড় সর্দার বাড়ি, লোক ও কারুশিল্প জাদুঘর প্রাঙ্গণ, সোনারগাঁও — ছবি: Rayhan9d, Wikimedia Commons (CC লাইসেন্স)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ; **বৃহস্পতিবার বন্ধ** থাকে বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৫০০–৭৫০ (যাতায়াত, টিকিট ও খাবারসহ; বিস্তারিত নিচে)
 
-![বড় সর্দার বাড়ি, লোক ও কারুশিল্প জাদুঘর প্রাঙ্গণ, সোনারগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_-_%E0%A7%A7%E0%A7%A7%E0%A7%A6.jpg?width=1200)
+![বড় সর্দার বাড়ি, লোক ও কারুশিল্প জাদুঘর প্রাঙ্গণ, সোনারগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_-_%E0%A7%A7%E0%A7%A7%E0%A7%A6.jpg?width=900)
 *ছবি: Rayhan9d, Wikimedia Commons (CC লাইসেন্স) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_-_%E0%A7%A7%E0%A7%A7%E0%A7%A6.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -69,7 +69,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** বড় সর্দার বাড়ির জন্য মূল গেটের টিকিটের বাইরে আলাদা টিকিট লাগে — কাউন্টারে জেনে নিন।
 
-![সর্দার বাড়ি এলাকা, সোনারগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/Boro_Sardar_Bari_-_11.jpg?width=1200)
+![সর্দার বাড়ি এলাকা, সোনারগাঁও](https://commons.wikimedia.org/wiki/Special:FilePath/Boro_Sardar_Bari_-_11.jpg?width=900)
 *ছবি: Salim Khandoker, Wikimedia Commons (CC লাইসেন্স) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boro_Sardar_Bari_-_11.jpg)*
 
 ### ৩. লেক, বাগান ও কারুশিল্পের দোকান

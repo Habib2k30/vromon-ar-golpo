@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বাগেরহাট"
 date: 2026-12-15
 description: "মোংলা থেকে সুন্দরবন: করমজল ও হারবাড়িয়া দিনের ট্রিপ, বন বিভাগের অনুমতি, বন্ধের মৌসুম, আনুমানিক খরচ ও সতর্কতা।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ship_in_Mongla_Port.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ship_in_Mongla_Port.jpg?width=900"
 cover_credit: "মোংলা বন্দরে জাহাজ — ছবি: Abdullah Al Noman, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি। **প্রতি বছর ১ জুন থেকে ৩১ আগস্ট সুন্দরবনে পর্যটক প্রবেশ সাধারণত বন্ধ থাকে** বলে জানা যায় — যাওয়ার আগে বন বিভাগের নোটিশ মিলিয়ে নিন
 - **আনুমানিক খরচ:** ঢাকা থেকে একদিনের ট্রিপে জনপ্রতি প্রায় ৳২,৯০০–৪,৮০০ (বিস্তারিত নিচে)
 
-![মোংলা বন্দরে জাহাজ](https://commons.wikimedia.org/wiki/Special:FilePath/Ship_in_Mongla_Port.jpg?width=1200)
+![মোংলা বন্দরে জাহাজ](https://commons.wikimedia.org/wiki/Special:FilePath/Ship_in_Mongla_Port.jpg?width=900)
 *ছবি: Abdullah Al Noman, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ship_in_Mongla_Port.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -64,7 +64,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** প্রাণীদের খাবার দেবেন না, হাঁটাপথ ছেড়ে কাদায় নামবেন না; টিকিট ও অনুমতি আগেই নিশ্চিত করুন।
 
-![করমজলে চিত্রা হরিণ, সুন্দরবন](https://commons.wikimedia.org/wiki/Special:FilePath/Deers_of_Sundarbans_17.jpg?width=1200)
+![করমজলে চিত্রা হরিণ, সুন্দরবন](https://commons.wikimedia.org/wiki/Special:FilePath/Deers_of_Sundarbans_17.jpg?width=900)
 *ছবি: Fabian Roudra Baroi, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Deers_of_Sundarbans_17.jpg)*
 
 ### ৩. হারবাড়িয়া ম্যানগ্রোভ ট্রেইল
@@ -79,7 +79,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** দল ও গাইড ছেড়ে একা হাঁটবেন না, শব্দ করবেন না; একবার ব্যবহারের প্লাস্টিক বনে ফেলবেন না, নদীতে নামা সম্পূর্ণ নিষেধ।
 
-![সুন্দরবনের ম্যানগ্রোভ বন](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans02.jpg?width=1200)
+![সুন্দরবনের ম্যানগ্রোভ বন](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans02.jpg?width=900)
 *ছবি: Proshikok, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sundarbans02.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

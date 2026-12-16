@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঝালকাঠি"
 date: 2026-12-16
 description: "ঝালকাঠির গাবখান সেতু ও গাবখান চ্যানেল: ইতিহাস, দৈর্ঘ্য, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচের সব তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Jhalokati_District_locator_map.svg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Jhalokati_District_locator_map.svg?width=900"
 cover_credit: "বাংলাদেশের মানচিত্রে ঝালকাঠি জেলার অবস্থান — মানচিত্র: Nafsadh, Wikimedia Commons (CC0)"
 popular: false
 draft: false

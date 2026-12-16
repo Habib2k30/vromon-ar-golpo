@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সিলেট"
 date: 2026-12-16
 description: "লালাখাল সিলেট: নীল-সবুজ সারি নদী, সারিঘাট থেকে নৌকা, চা বাগান, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Sunset_at_Lalakhal.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Sunset_at_Lalakhal.jpg?width=900"
 cover_credit: "লালাখাল, সিলেট — ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, বিশেষ করে নভেম্বর–মার্চে পানির রং সবচেয়ে স্পষ্ট থাকে বলে জানা যায়
 - **আনুমানিক খরচ:** সিলেট থেকে দলবেঁধে গেলে জনপ্রতি প্রায় ৳৭৫০–১,৩৫০ (বিস্তারিত নিচে)
 
-![লালাখাল, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Sunset_at_Lalakhal.jpg?width=1200)
+![লালাখাল, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Sunset_at_Lalakhal.jpg?width=900)
 *ছবি: Wikimedia Commons (লেখক ও লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Golden_Sunset_at_Lalakhal.jpg)*
 
 ## সিলেট থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "গোপালগঞ্জ"
 date: 2026-12-10
 description: "গোপালগঞ্জ সদরের উলপুর জমিদার বাড়ি: একশ শরিকের বাড়ির ইতিহাস, টিকে থাকা দোতলা ভবন ও দিঘি, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gopalganj_District_locator_map.svg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gopalganj_District_locator_map.svg?width=900"
 cover_credit: "বাংলাদেশের মানচিত্রে গোপালগঞ্জ জেলার অবস্থান (উলপুর জমিদার বাড়ির মুক্ত লাইসেন্সের ছবি পাওয়া যায়নি) — ছবি: Nafsadh, Wikimedia Commons"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকাল বা বিকেল
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳১,৩৫০–২,২০০ (বাস, স্থানীয় যাতায়াত ও খাবারসহ; বিস্তারিত নিচে)
 
-![বাংলাদেশের মানচিত্রে গোপালগঞ্জ জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gopalganj_District_locator_map.svg?width=1200)
+![বাংলাদেশের মানচিত্রে গোপালগঞ্জ জেলার অবস্থান](https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gopalganj_District_locator_map.svg?width=900)
 *ছবি: Nafsadh, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gopalganj_District_locator_map.svg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -81,7 +81,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** মানুষের ছবি তোলার আগে অনুমতি নিন; কারো বাড়ির উঠোনে অনুমতি ছাড়া ঢুকবেন না।
 
-![টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ — একই ভ্রমণে দেখে নেওয়ার মতো জায়গা](https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg?width=1200)
+![টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ — একই ভ্রমণে দেখে নেওয়ার মতো জায়গা](https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg?width=900)
 *ছবি: Shek Hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

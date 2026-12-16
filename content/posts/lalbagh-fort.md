@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-15
 description: "লালবাগ কেল্লা ঢাকা: ইতিহাস, পরী বিবির সমাধি, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ, সেরা সময় ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalbagh_Fort_01.JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalbagh_Fort_01.JPG?width=900"
 cover_credit: "ঢাকার লালবাগ কেল্লা — ছবি: Md. Shafiqul Islam (Kobi), Wikimedia Commons (CC BY-SA 3.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; **রবিবার পূর্ণদিবস বন্ধ, সোমবার শুধু দুপুরের পর থেকে খোলে** বলে জানা যায়
 - **আনুমানিক খরচ:** শুধু কেল্লা ঘোরা জনপ্রতি প্রায় ৳২০০–৫০০ (ঢাকার ভেতর থেকে যাতায়াত, প্রবেশ ফি ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![লালবাগ কেল্লা, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Lalbagh_Fort_01.JPG?width=1200)
+![লালবাগ কেল্লা, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Lalbagh_Fort_01.JPG?width=900)
 *ছবি: Md. Shafiqul Islam (Kobi), Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalbagh_Fort_01.JPG)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -57,7 +57,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** এটি সমাধিস্থল — ভেতরে শ্রদ্ধাশীল আচরণ করুন, জোরে কথা বলবেন না।
 
-![পরী বিবির সমাধি, লালবাগ কেল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Pari_Bibi_-_Western_Facade_-_Lalbagh_Fort_Complex_-_Dhaka_2015-05-31_2719.JPG?width=1200)
+![পরী বিবির সমাধি, লালবাগ কেল্লা](https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Pari_Bibi_-_Western_Facade_-_Lalbagh_Fort_Complex_-_Dhaka_2015-05-31_2719.JPG?width=900)
 *ছবি: Biswarup Ganguly, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tomb_of_Pari_Bibi_-_Western_Facade_-_Lalbagh_Fort_Complex_-_Dhaka_2015-05-31_2719.JPG)*
 
 ### ২. কেল্লা মসজিদ

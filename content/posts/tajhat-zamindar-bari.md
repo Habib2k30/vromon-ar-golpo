@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "রংপুর"
 date: 2026-12-16
 description: "তাজহাট জমিদার বাড়ি রংপুর: ইতিহাস, রংপুর জাদুঘর, কিভাবে যাবেন, প্রবেশ ফি, আনুমানিক খরচ ও সেরা সময়ের সব তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=900"
 cover_credit: "রংপুরের তাজহাট জমিদার বাড়ি — ছবি: David Stanley, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; জাদুঘর **রবিবার পূর্ণদিবস বন্ধ, সোমবার শুধু দুপুরের পর থেকে খোলে** বলে জানা যায়
 - **আনুমানিক খরচ:** রংপুর শহর থেকে ঘুরে এলে জনপ্রতি প্রায় ৳২০০–৫০০ (বিস্তারিত নিচে)
 
-![তাজহাট জমিদার বাড়ি, রংপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=1200)
+![তাজহাট জমিদার বাড়ি, রংপুর](https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=900)
 *ছবি: David Stanley, Wikimedia Commons (লাইসেন্সের বিবরণ ছবির উৎস পাতায় দেখুন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tajhat_Jamidar_Palace.jpg)*
 
 ## রংপুর শহর থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সুনামগঞ্জ"
 date: 2026-12-16
 description: "নীলাদ্রি লেক বা শহীদ সিরাজ লেক, টেকেরঘাট, তাহিরপুর, সুনামগঞ্জ: ইতিহাস, কিভাবে যাবেন, সেরা সময়, আনুমানিক খরচ ও নিরাপত্তা তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_blue_lake_of_niladri.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_blue_lake_of_niladri.jpg?width=900"
 cover_credit: "টেকেরঘাটের নীলাদ্রি লেক — ছবি: Emonjnu, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** সারা বছরই যাওয়া যায়; বর্ষায় পানি বেশি ও রং গাঢ় থাকে, শুষ্ক মৌসুমে সড়কপথে যাওয়া সহজ
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাত জনপ্রতি প্রায় ৳৩,৩৫০–৫,৩৫০ (বিস্তারিত নিচে)
 
-![নীলাদ্রি লেক, টেকেরঘাট, সুনামগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/The_blue_lake_of_niladri.jpg?width=1200)
+![নীলাদ্রি লেক, টেকেরঘাট, সুনামগঞ্জ](https://commons.wikimedia.org/wiki/Special:FilePath/The_blue_lake_of_niladri.jpg?width=900)
 *ছবি: Emonjnu, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_blue_lake_of_niladri.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -53,7 +53,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** লেকের পানি কিনারার কাছেও গভীর বলে জানা যায় — সাঁতার না জানলে পানিতে নামবেন না; সাঁতার জানলেও কিনারার কাছেই থাকুন, একা নামবেন না। টিলার ঢালে বৃষ্টির পর পিচ্ছিল হতে পারে, সাবধানে হাঁটুন।
 
-![নীলাদ্রি লেকের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Niladri_Lake_(139046231).jpg?width=1200)
+![নীলাদ্রি লেকের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Niladri_Lake_(139046231).jpg?width=900)
 *ছবি: Abu Hasan Mehedi, Wikimedia Commons (CC BY 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Niladri_Lake_(139046231).jpg)*
 
 ### ২. লেকে ছোট নৌকা বা কায়াক

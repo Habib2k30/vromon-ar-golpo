@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "চট্টগ্রাম"
 date: 2026-12-16
 description: "পতেঙ্গা সমুদ্র সৈকত চট্টগ্রাম: কর্ণফুলীর মোহনা, সূর্যাস্ত, জাহাজ, কিভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Patenga_sea_beach_(29).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Patenga_sea_beach_(29).jpg?width=900"
 cover_credit: "চট্টগ্রামের পতেঙ্গা সমুদ্র সৈকত — ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, শুকনো ও আরামদায়ক আবহাওয়ায়
 - **আনুমানিক খরচ:** শহর থেকে গিয়ে জনপ্রতি প্রায় ৳৪০০–১,১০০ (বিস্তারিত নিচে)
 
-![পতেঙ্গা সমুদ্র সৈকত, চট্টগ্রাম](https://commons.wikimedia.org/wiki/Special:FilePath/Patenga_sea_beach_(29).jpg?width=1200)
+![পতেঙ্গা সমুদ্র সৈকত, চট্টগ্রাম](https://commons.wikimedia.org/wiki/Special:FilePath/Patenga_sea_beach_(29).jpg?width=900)
 *ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Patenga_sea_beach_(29).jpg)*
 
 ## চট্টগ্রাম থেকে যাওয়ার উপায়

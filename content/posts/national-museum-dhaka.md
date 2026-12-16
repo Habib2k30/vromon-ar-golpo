@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-04
 description: "বাংলাদেশ জাতীয় জাদুঘর শাহবাগ: গ্যালারি, ইতিহাস, কিভাবে যাবেন, প্রবেশ ফি, বন্ধের দিন, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Museum_(01).jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Museum_(01).jpg?width=900"
 cover_credit: "বাংলাদেশ জাতীয় জাদুঘর, শাহবাগ — ছবি: Motiur Rahman Oni, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** সকালের দিকে; **বৃহস্পতিবার বন্ধ** বলে জানা যায়, শুক্রবার শুধু বিকেলে খোলে
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২৪০–৫৪০ (ঢাকার ভেতর থেকে যাতায়াত, প্রবেশ ফি ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![বাংলাদেশ জাতীয় জাদুঘর, শাহবাগ](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Museum_(01).jpg?width=1200)
+![বাংলাদেশ জাতীয় জাদুঘর, শাহবাগ](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Museum_(01).jpg?width=900)
 *ছবি: Motiur Rahman Oni, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_National_Museum_(01).jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -67,7 +67,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** শিশুদের নিয়ে গেলে এই গ্যালারি তাদের খুব ভালো লাগে; জিনিসপত্র ছুঁতে দেবেন না।
 
-![জাতীয় জাদুঘর ভবনের দক্ষিণ দিক](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Museum_southern_side_(01).jpg?width=1200)
+![জাতীয় জাদুঘর ভবনের দক্ষিণ দিক](https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_National_Museum_southern_side_(01).jpg?width=900)
 *ছবি: Asufdc, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_National_Museum_southern_side_(01).jpg)*
 
 ### 3. মুক্তিযুদ্ধ ও সমসাময়িক ইতিহাসের গ্যালারি

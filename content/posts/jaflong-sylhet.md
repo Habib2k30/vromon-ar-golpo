@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সিলেট"
 date: 2026-12-16
 description: "জাফলং সিলেট: পিয়াইন নদী, জিরো পয়েন্ট, মায়াবী ঝরনা, খাসিয়া পল্লি, কিভাবে যাবেন, নৌকা ভাড়া, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong_Sylhet_Bangladesh_(5).JPG?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong_Sylhet_Bangladesh_(5).JPG?width=900"
 cover_credit: "জাফলং, সিলেট — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ পানি স্বচ্ছ ও আবহাওয়া আরামদায়ক থাকে; বর্ষায় নদী উত্তাল হয়
 - **আনুমানিক খরচ:** সিলেট থেকে দলবেঁধে গেলে জনপ্রতি প্রায় ৳৭০০–১,৪৫০ (বিস্তারিত নিচে)
 
-![জাফলং, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong_Sylhet_Bangladesh_(5).JPG?width=1200)
+![জাফলং, সিলেট](https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong_Sylhet_Bangladesh_(5).JPG?width=900)
 *ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jaflong_Sylhet_Bangladesh_(5).JPG)*
 
 ## সিলেট থেকে যাওয়ার উপায়

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "সাতক্ষীরা"
 date: 2026-12-15
 description: "কলাগাছিয়া ইকো ট্যুরিজম কেন্দ্র সাতক্ষীরা: সুন্দরবনের পশ্চিম অংশে কাঠের ট্রেইল, ওয়াচ টাওয়ার, বন বিভাগের পারমিট, বন্ধের সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_west.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_west.jpg?width=900"
 cover_credit: "সুন্দরবন পশ্চিম বন্যপ্রাণ অভয়ারণ্য, সাতক্ষীরা — ছবি: Rawnak Jahan Khan Ranon, Wikimedia Commons"
 popular: true
 draft: false
@@ -19,7 +19,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–ফেব্রুয়ারি; **প্রতি বছর ১ জুন–৩১ আগস্ট সুন্দরবনে পর্যটক প্রবেশ বন্ধ থাকে** বলে বন বিভাগের ঘোষণায় জানা যায়
 - **আনুমানিক খরচ:** সাতক্ষীরা শহর থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳১,০০০–১,৭০০ (দল বেঁধে ট্রলার ভাগ করে নিলে; বিস্তারিত নিচে)
 
-![সুন্দরবন পশ্চিম বন্যপ্রাণ অভয়ারণ্য, সাতক্ষীরা](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_west.jpg?width=1200)
+![সুন্দরবন পশ্চিম বন্যপ্রাণ অভয়ারণ্য, সাতক্ষীরা](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans_west.jpg?width=900)
 *ছবি: Rawnak Jahan Khan Ranon, Wikimedia Commons — [ছবির উৎস ও লাইসেন্স](https://commons.wikimedia.org/wiki/File:Sundarbans_west.jpg)*
 
 ## সাতক্ষীরা থেকে যাওয়ার উপায়
@@ -52,7 +52,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** বানরকে খাবার দেবেন না, ব্যাগ ও খাবার সাবধানে রাখুন; ট্রেইলের বাইরে বনে নামবেন না।
 
-![সুন্দরবনের ম্যানগ্রোভ বন](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans02.jpg?width=1200)
+![সুন্দরবনের ম্যানগ্রোভ বন](https://commons.wikimedia.org/wiki/Special:FilePath/Sundarbans02.jpg?width=900)
 *ছবি: Proshikok, Wikimedia Commons (পাবলিক ডোমেইন) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sundarbans02.jpg)*
 
 ### ২. ওয়াচ টাওয়ার
@@ -79,7 +79,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** নৌকায় লাইফ জ্যাকেট পরুন, বনে প্লাস্টিক বা ময়লা ফেলবেন না, জোরে শব্দ করবেন না।
 
-![সুন্দরবনের বনভূমি (প্রতীকী ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/Sunderbans_059.jpg?width=1200)
+![সুন্দরবনের বনভূমি (প্রতীকী ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/Sunderbans_059.jpg?width=900)
 *ছবি: Peter Andersen, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunderbans_059.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

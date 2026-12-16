@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পিরোজপুর"
 date: 2026-12-16
 description: "কুড়িয়ানা পেয়ারা বাগান পিরোজপুর: আটঘর-কুড়িয়ানা ভাসমান পেয়ারা বাজার, পেয়ারার মৌসুম, নৌকা ভ্রমণ, কিভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AD%E0%A6%BE%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%A8_%E0%A6%AA%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%BE_%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AD%E0%A6%BE%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%A8_%E0%A6%AA%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%BE_%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0.jpg?width=900"
 cover_credit: "পিরোজপুরের ভাসমান পেয়ারা বাজার — ছবি: Anindita Roy, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** পেয়ারার মৌসুমে, মোটামুটি **জুলাইয়ের মাঝামাঝি থেকে সেপ্টেম্বরের মাঝামাঝি**; আগস্টে হাট সবচেয়ে জমজমাট থাকে বলে জানা যায়। বাজার সকালের — ভোরে পৌঁছানোই সবচেয়ে নিরাপদ, দুপুরের আগেই বেচাকেনা কমে আসে
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতের সফরে জনপ্রতি প্রায় ৳২,৮৫০–৪,৭০০ (২ জন এক রুম ও নৌকা ভাগ করে নিলে; বিস্তারিত নিচে)
 
-![কুড়িয়ানা পেয়ারা বাগান এলাকার ভাসমান পেয়ারা বাজার, পিরোজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AD%E0%A6%BE%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%A8_%E0%A6%AA%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%BE_%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0.jpg?width=1200)
+![কুড়িয়ানা পেয়ারা বাগান এলাকার ভাসমান পেয়ারা বাজার, পিরোজপুর](https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AD%E0%A6%BE%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%A8_%E0%A6%AA%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%BE_%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0.jpg?width=900)
 *ছবি: Anindita Roy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%AD%E0%A6%BE%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%A8_%E0%A6%AA%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%BE_%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

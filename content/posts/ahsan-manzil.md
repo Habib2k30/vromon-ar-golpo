@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "ঢাকা"
 date: 2026-12-14
 description: "আহসান মঞ্জিল ঢাকা: গোলাপি প্রাসাদের ইতিহাস, নবাব পরিবার, কিভাবে যাবেন, প্রবেশ ফি, বন্ধের দিন, আনুমানিক খরচ ও দেখার তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan_Manzil_01.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan_Manzil_01.jpg?width=900"
 cover_credit: "ঢাকার আহসান মঞ্জিল — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; **বৃহস্পতিবার বন্ধ** বলে জানা যায়, শুক্রবার শুধু বিকেলে খোলে
 - **আনুমানিক খরচ:** জনপ্রতি প্রায় ৳২৪০–৫৪০ (ঢাকার ভেতর থেকে যাতায়াত, প্রবেশ ফি ও হালকা খাবারসহ; বিস্তারিত নিচে)
 
-![আহসান মঞ্জিল, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan_Manzil_01.jpg?width=1200)
+![আহসান মঞ্জিল, ঢাকা](https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan_Manzil_01.jpg?width=900)
 *ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ahsan_Manzil_01.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** ভবনের দেয়ালে হাত দেওয়া বা নিষিদ্ধ জায়গায় যাওয়া থেকে বিরত থাকুন।
 
-![আহসান মঞ্জিলের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan_Manzil_016.jpg?width=1200)
+![আহসান মঞ্জিলের আরেকটি দৃশ্য](https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan_Manzil_016.jpg?width=900)
 *ছবি: Ranadipam Basu, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ahsan_Manzil_016.jpg)*
 
 ### 2. জাদুঘরের গ্যালারি

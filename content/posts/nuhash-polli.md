@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "গাজীপুর"
 date: 2026-12-04
 description: "নুহাশ পল্লী গাজীপুর: হুমায়ূন আহমেদের বাগানবাড়ি, লীলাবতী দিঘি, সমাধি, ঢাকা থেকে কিভাবে যাবেন, প্রবেশ ফি ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Humayun_Ahmed_at_Nuhash_Polli_.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Humayun_Ahmed_at_Nuhash_Polli_.jpg?width=900"
 cover_credit: "নুহাশ পল্লীতে হুমায়ূন আহমেদের আবক্ষ মূর্তি — ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চের আরামদায়ক আবহাওয়া; তবে ডিসেম্বর–মার্চ পিকনিকের মৌসুমে সাধারণ দর্শনার্থীর প্রবেশ সীমিত হতে পারে বলে জানা যায় — যাওয়ার আগে খোঁজ নিন
 - **আনুমানিক খরচ:** ঢাকা থেকে দিনে গিয়ে দিনে ফিরলে জনপ্রতি প্রায় ৳৭০০–১,০৫০ (যাতায়াত, প্রবেশ ফি ও খাবারসহ; বিস্তারিত নিচে)
 
-![নুহাশ পল্লীতে হুমায়ূন আহমেদের আবক্ষ মূর্তি](https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Humayun_Ahmed_at_Nuhash_Polli_.jpg?width=1200)
+![নুহাশ পল্লীতে হুমায়ূন আহমেদের আবক্ষ মূর্তি](https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Humayun_Ahmed_at_Nuhash_Polli_.jpg?width=900)
 *ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bust_of_Humayun_Ahmed_at_Nuhash_Polli_.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -81,7 +81,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** এটি সমাধিস্থল — শান্তভাবে দাঁড়ান, উচ্চস্বরে কথা বলবেন না, ছবি তোলার সময় সম্মান বজায় রাখুন।
 
-![নুহাশ পল্লীতে হুমায়ূন আহমেদের সমাধি](https://commons.wikimedia.org/wiki/Special:FilePath/Grave_of_Humayun_Ahmed_.jpg?width=1200)
+![নুহাশ পল্লীতে হুমায়ূন আহমেদের সমাধি](https://commons.wikimedia.org/wiki/Special:FilePath/Grave_of_Humayun_Ahmed_.jpg?width=900)
 *ছবি: Salim Khandoker, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Grave_of_Humayun_Ahmed_.jpg)*
 
 ### ৪. ভাস্কর্য, লিচু বাগান ও ঔষধি গাছের বাগান

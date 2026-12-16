@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পটুয়াখালী"
 date: 2026-12-16
 description: "লেবুর চর কুয়াকাটা পটুয়াখালী: সূর্যাস্তের শান্ত চর, লাল কাঁকড়া ও ফাতরার বনের দৃশ্য, ঢাকা থেকে যাতায়াত, আনুমানিক খরচ ও সেরা সময়ের তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=900"
 cover_credit: "কুয়াকাটা সৈকতে সূর্যাস্ত — ছবি: S.H. Tanim, Wikimedia Commons (CC BY 2.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, বিকেলে সূর্যাস্তের আগের এক ঘণ্টা
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতের কুয়াকাটা ট্রিপে জনপ্রতি প্রায় ৳৩,৬০০–৫,৯০০ (নন-এসি বাসে; বিস্তারিত নিচে)
 
-![কুয়াকাটা সৈকতে সূর্যাস্ত](https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=1200)
+![কুয়াকাটা সৈকতে সূর্যাস্ত](https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=900)
 *ছবি: S.H. Tanim, Wikimedia Commons (CC BY 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunset!_Their_best_moment_together.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

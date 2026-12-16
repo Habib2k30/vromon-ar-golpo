@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বরিশাল"
 date: 2026-12-16
 description: "গুঠিয়া মসজিদ বাইতুল আমান বরিশাল: ইতিহাস, ২০ গম্বুজ ও উঁচু মিনার, লেক ও ঈদগাহ, ঢাকা থেকে যাওয়ার উপায়, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Guthia_Mosque_02.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Guthia_Mosque_02.jpg?width=900"
 cover_credit: "গুঠিয়া মসজিদ (বাইতুল আমান জামে মসজিদ), বরিশাল — ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ; বিকেল থেকে সন্ধ্যা — আলোকসজ্জা ও লেকে প্রতিবিম্ব দেখতে
 - **আনুমানিক খরচ:** বরিশাল শহর থেকে গিয়ে ঘুরে আসা জনপ্রতি প্রায় ৳৪০০–৯০০ (বিস্তারিত নিচে)
 
-![গুঠিয়া মসজিদ (বাইতুল আমান), বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Guthia_Mosque_02.jpg?width=1200)
+![গুঠিয়া মসজিদ (বাইতুল আমান), বরিশাল](https://commons.wikimedia.org/wiki/Special:FilePath/Guthia_Mosque_02.jpg?width=900)
 *ছবি: Azim Khan Ronnie, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Guthia_Mosque_02.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -55,7 +55,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** চালু মসজিদ — শালীন পোশাক পরে যান, জুতা খুলে ঢুকুন, নামাজের সময় বিরক্ত করবেন না।
 
-![বাইতুল আমান জামে মসজিদ, গুঠিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Guthia_Mosque_20.jpg?width=1200)
+![বাইতুল আমান জামে মসজিদ, গুঠিয়া](https://commons.wikimedia.org/wiki/Special:FilePath/Guthia_Mosque_20.jpg?width=900)
 *ছবি: Shahriar Amin Fahim247, Wikimedia Commons (CC BY-SA) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Guthia_Mosque_20.jpg)*
 
 ### ২. মিনার

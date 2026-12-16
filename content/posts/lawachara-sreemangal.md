@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "মৌলভীবাজার"
 date: 2026-12-16
 description: "লাউয়াছড়া জাতীয় উদ্যান: উল্লুক, বনের ট্রেইল, শ্রীমঙ্গল থেকে যাওয়ার উপায়, প্রবেশ ফি, গাইড, আনুমানিক খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lawachara_Forest.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lawachara_Forest.jpg?width=900"
 cover_credit: "কুয়াশাচ্ছন্ন লাউয়াছড়া জাতীয় উদ্যান — ছবি: Abdulmominbd, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–ফেব্রুয়ারি, ভোরবেলা; উল্লুকের ডাক শুনতে সকাল সকাল পৌঁছানো ভালো
 - **আনুমানিক খরচ:** শ্রীমঙ্গল থেকে দিনে গিয়ে ফেরা জনপ্রতি প্রায় ৳৫৫০–১,০৫০ (যাতায়াতের ভাগ, প্রবেশ ফি, গাইডের ভাগ ও খাবারসহ; বিস্তারিত নিচে)
 
-![লাউয়াছড়া জাতীয় উদ্যান, শ্রীমঙ্গল](https://commons.wikimedia.org/wiki/Special:FilePath/Lawachara_Forest.jpg?width=1200)
+![লাউয়াছড়া জাতীয় উদ্যান, শ্রীমঙ্গল](https://commons.wikimedia.org/wiki/Special:FilePath/Lawachara_Forest.jpg?width=900)
 *ছবি: Abdulmominbd, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lawachara_Forest.jpg)*
 
 ## শ্রীমঙ্গল/মৌলভীবাজার থেকে যাওয়ার উপায়

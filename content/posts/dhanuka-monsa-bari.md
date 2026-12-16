@@ -75,7 +75,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** বাড়িটি এখনো পারিবারিক সম্পত্তি — ভেতরে ঢোকার আগে উপস্থিত কারো অনুমতি নিন, ছবি তোলার আগেও জিজ্ঞেস করুন।
 
-![কাছাকাছি রুদ্রকর মঠ, শরীয়তপুর সদর](https://commons.wikimedia.org/wiki/Special:FilePath/Rudrakar_Moth_45.jpg?width=1200)
+![কাছাকাছি রুদ্রকর মঠ, শরীয়তপুর সদর](https://commons.wikimedia.org/wiki/Special:FilePath/Rudrakar_Moth_45.jpg?width=900)
 *ছবি: Radman Siddiki, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rudrakar_Moth_45.jpg)*
 
 ## কী খাবেন, কোথায় খাবেন

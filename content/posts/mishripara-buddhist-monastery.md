@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "পটুয়াখালী"
 date: 2026-12-16
 description: "মিশ্রিপাড়া সীমা বৌদ্ধ বিহার কুয়াকাটা পটুয়াখালী: বর্তমানে দর্শনার্থীদের জন্য বন্ধ থাকার খবর, ইতিহাস, বিকল্প কেরানিপাড়া মন্দির, যাতায়াত ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baudha_Temple.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baudha_Temple.jpg?width=900"
 cover_credit: "মিশ্রিপাড়া সীমা বৌদ্ধ বিহারের বুদ্ধমূর্তি, কুয়াকাটা (আগের তোলা ছবি) — ছবি: Koushik Roy, Wikimedia Commons (CC BY-SA 4.0)"
 popular: false
 draft: false
@@ -20,7 +20,7 @@ draft: false
 - **কতক্ষণ লাগবে:** বিহার খোলা থাকলে প্রায় ১ ঘণ্টা; বিকল্প কেরানিপাড়া ঘুরতে ৪৫ মিনিট–১ ঘণ্টা
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতের কুয়াকাটা ট্রিপে জনপ্রতি প্রায় ৳৩,৫০০–৫,৮০০ (নন-এসি বাসে; বিস্তারিত নিচে)
 
-![মিশ্রিপাড়া সীমা বৌদ্ধ বিহারের বুদ্ধমূর্তি, কুয়াকাটা (আগের তোলা ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/Baudha_Temple.jpg?width=1200)
+![মিশ্রিপাড়া সীমা বৌদ্ধ বিহারের বুদ্ধমূর্তি, কুয়াকাটা (আগের তোলা ছবি)](https://commons.wikimedia.org/wiki/Special:FilePath/Baudha_Temple.jpg?width=900)
 *আগের তোলা ছবি — ছবি: Koushik Roy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baudha_Temple.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়

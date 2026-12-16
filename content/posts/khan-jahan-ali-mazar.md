@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "বাগেরহাট"
 date: 2026-12-15
 description: "খান জাহান আলীর মাজার বাগেরহাট: সমাধি ও ঠাকুর দিঘির ইতিহাস, কুমিরের ঐতিহ্য ও বর্তমান অবস্থা, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_of_Tomb_of_Khan_Jahan.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_of_Tomb_of_Khan_Jahan.jpg?width=900"
 cover_credit: "বাগেরহাটে খান জাহান আলীর সমাধি — ছবি: শাওন সরকার, Wikimedia Commons (CC BY-SA 4.0)"
 draft: false
 ---
@@ -20,7 +20,7 @@ draft: false
 - **সেরা সময়:** নভেম্বর–মার্চ, সকাল বা বিকেল; চৈত্র মাসে বার্ষিক মেলা/ওরসে ভিড় বেশি হয় বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে একদিনের ট্রিপে জনপ্রতি প্রায় ৳১,৪০০–২,১০০ (বিস্তারিত নিচে)
 
-![খান জাহান আলীর সমাধি, বাগেরহাট](https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_of_Tomb_of_Khan_Jahan.jpg?width=1200)
+![খান জাহান আলীর সমাধি, বাগেরহাট](https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_of_Tomb_of_Khan_Jahan.jpg?width=900)
 *ছবি: শাওন সরকার, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Front_View_of_Tomb_of_Khan_Jahan.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
@@ -51,7 +51,7 @@ draft: false
 
 **ব্যবহারিক টিপস:** এটি মাজার — শালীন পোশাক পরুন, জুতা খুলে ঢুকুন, নীরবতা ও শ্রদ্ধা বজায় রাখুন; কারও অনুমতি ছাড়া ছবি তুলবেন না।
 
-![খান জাহান আলীর মাজার কমপ্লেক্স](https://commons.wikimedia.org/wiki/Special:FilePath/Burial_Complex_of_Khan_Jahan_Ali.jpg?width=1200)
+![খান জাহান আলীর মাজার কমপ্লেক্স](https://commons.wikimedia.org/wiki/Special:FilePath/Burial_Complex_of_Khan_Jahan_Ali.jpg?width=900)
 *ছবি: Sufe, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Burial_Complex_of_Khan_Jahan_Ali.jpg)*
 
 ### ২. ঠাকুর দিঘি

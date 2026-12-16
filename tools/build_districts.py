@@ -60,7 +60,7 @@ CARD_IMAGE_OVERRIDE = {
  "sherpur": ("Nalitabari Upazila, Bangladesh - panoramio.jpg", "ছবি: Sabbir Sohan, CC BY-SA 3.0"),
 }
 import urllib.parse as _up
-def card_img_url(url, width=800):
+def card_img_url(url, width=480):
     """Special:FilePath URL-কে কার্ডের মাপে আনে, বাংলা/স্পেস এনকোড করে।"""
     if not url: return ""
     base, _, q = url.partition("?")
@@ -74,7 +74,7 @@ def district_card_image(slug):
         if imgs: return card_img_url(imgs[0]), ""
     if slug in CARD_IMAGE_OVERRIDE:
         fname, credit = CARD_IMAGE_OVERRIDE[slug]
-        return "https://commons.wikimedia.org/wiki/Special:FilePath/" + _up.quote(fname) + "?width=800", credit
+        return "https://commons.wikimedia.org/wiki/Special:FilePath/" + _up.quote(fname) + "?width=480", credit
     return "", ""
 def district_card(slug, name, division):
     url, credit = district_card_image(slug)
@@ -149,7 +149,7 @@ def district_posts_section(slug, name, posts_by_district=None):
                    else "this.remove()")
         thumb = (f'<a class="guide-thumb" href="../posts/{post["slug"]}">'
                  + (f'<img src="{html.escape(img)}" alt="{html.escape(post["title"])}" '
-                    f'loading="lazy" onerror="{onerror}">' if img else "")
+                    f'loading="lazy" decoding="async" onerror="{onerror}">' if img else "")
                  + f'<span class="place">{html.escape(name)}</span>'
                  + "</a>")
         chips = f'<span class="chip chip-cat">{html.escape(post["category"])}</span>'
@@ -270,7 +270,7 @@ def inline(text):
         return raw.replace(" ", "%20"), title
     def md_img(m):
         alt, url = m.group(1), parse_dest(m.group(2))[0]
-        return f'<img src="{url}" alt="{alt}" loading="lazy">'
+        return f'<img src="{url}" alt="{alt}" loading="lazy" decoding="async">'
     text = re.sub(r'!\[([^\]]*)\]\(((?:[^()]|\([^()]*\))+)\)', md_img, text)
     def md_link(m):
         label = m.group(1)
@@ -287,12 +287,12 @@ def inline(text):
     return text
 
 def figure(url, alt, credit):
-    src = url + ("&" if "?" in url else "?") + "width=1200"
+    src = url + ("&" if "?" in url else "?") + "width=900"
     fname = url.rstrip("/").split("/")[-1]
     src_link = f' <a href="https://commons.wikimedia.org/wiki/File:{fname}" target="_blank" rel="noopener">উৎস ও লাইসেন্স</a>' if "Special:FilePath" in url else ""
     cap = f"<figcaption>{html.escape(alt)}" + (f"<span>{html.escape(strip_md_links(credit))}{src_link}</span>" if credit or src_link else "") + "</figcaption>"
     return (f'<figure class="guide-figure"><img src="{html.escape(src)}" alt="{html.escape(alt)}" '
-            f'loading="lazy" onerror="this.closest(\'figure\').remove()">{cap}</figure>')
+            f'loading="lazy" decoding="async" onerror="this.closest(\'figure\').remove()">{cap}</figure>')
 
 def parse_draft(path):
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -531,7 +531,7 @@ def footer(p=""):
 <span class="route-stop" style="--x:66.666%"><span class="route-stop-name">ফেনী</span><span class="route-stop-sign">🚏</span></span>
 <span class="route-stop" style="--x:100%"><span class="route-stop-name">কক্সবাজার</span><span class="route-stop-sign">🚏</span></span>
 <span class="route-bus">🚌</span></div></div><div class="container footer-grid">
-<div class="footer-about"><a class="footer-logo" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img src="{p}images/logo-transparent.png" alt="ভ্রমণ আর গল্প" width="305" height="75" loading="lazy"></a>
+<div class="footer-about"><a class="footer-logo" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img src="{p}images/logo-transparent.png" alt="ভ্রমণ আর গল্প" width="305" height="75" loading="lazy" decoding="async"></a>
 <p class="footer-tagline">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</p>
 <p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p>
 <p class="footer-chips"><span>৬৪ জেলার গাইড</span><span>৮ বিভাগ</span><span>হোটেলের ফোন নম্বরসহ</span></p></div>
@@ -554,7 +554,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a href="{p}calculator"><span>🧮</span>ক্যালকুলেটর</a></nav>
-<script src="{p}js/menu.js"></script><script src="{p}js/tips.js?v=20261216e" defer></script><script src="{p}js/footer-bus.js?v=20261216q" defer></script>'''
+<script src="{p}js/menu.js" defer></script><script src="{p}js/tips.js?v=20261216e" defer></script><script src="{p}js/footer-bus.js?v=20261216q" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -562,10 +562,10 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     cover_html = ""
     if cover:
         url, alt, credit = cover
-        src = url + ("&" if "?" in url else "?") + "width=1600"
+        src = url + ("&" if "?" in url else "?") + "width=1200"
         fname = url.rstrip("/").split("/")[-1]
         src_link = f' <a href="https://commons.wikimedia.org/wiki/File:{fname}" target="_blank" rel="noopener">উৎস ও লাইসেন্স</a>' if "Special:FilePath" in url else ""
-        cover_html = (f'<figure class="guide-cover"><img src="{html.escape(src)}" alt="{html.escape(alt)}" '
+        cover_html = (f'<figure class="guide-cover"><img src="{html.escape(src)}" alt="{html.escape(alt)}" fetchpriority="high" decoding="async" '
                       f'onerror="this.closest(\'figure\').remove()">'
                       f'<figcaption>{html.escape(alt)}<span>{html.escape(strip_md_links(credit))}{src_link}</span></figcaption></figure>')
     toc_html = ""
@@ -592,7 +592,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])])}
-<link rel="stylesheet" href="../css/style.css?v=20261216r"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216s"><link rel="stylesheet" href="../css/district.min.css?v=20261216s">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -691,7 +691,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.css?v=20261216r"><link rel="stylesheet" href="../css/district.css">
+<link rel="stylesheet" href="../css/style.min.css?v=20261216s"><link rel="stylesheet" href="../css/district.min.css?v=20261216s">
 </head><body>
 {HEADER}
 <main>

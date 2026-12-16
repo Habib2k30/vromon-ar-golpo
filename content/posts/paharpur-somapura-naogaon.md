@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নওগাঁ"
 date: 2026-12-16
 description: "পাহাড়পুর সোমপুর মহাবিহার নওগাঁ: ইউনেস্কো বিশ্ব ঐতিহ্য, ১৭৭টি ভিক্ষু কক্ষ, টেরাকোটা ফলক, কিভাবে যাবেন, খরচ ও সেরা সময়।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Paharpur_Buddhist_Bihar.jpg?width=1200"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Paharpur_Buddhist_Bihar.jpg?width=900"
 cover_credit: "পাহাড়পুর সোমপুর মহাবিহারের কেন্দ্রীয় মন্দির, নওগাঁ — ছবি: Abdulmominbd, Wikimedia Commons (CC BY-SA 4.0)"
 popular: true
 draft: false
@@ -21,7 +21,7 @@ draft: false
 - **সেরা সময়:** অক্টোবর–মার্চ, সকালের দিকে; **রবিবার বন্ধ, সোমবার শুধু দুপুরের পর থেকে খোলে** বলে জানা যায়
 - **আনুমানিক খরচ:** ঢাকা থেকে ২ দিন ১ রাতের ট্রিপে জনপ্রতি প্রায় ৳২,৯৩০–৪,৭৮০ (নন-এসি বাস, হোটেল ভাগ করে নিলে; বিস্তারিত নিচে)
 
-![পাহাড়পুর সোমপুর মহাবিহারের কেন্দ্রীয় মন্দির](https://commons.wikimedia.org/wiki/Special:FilePath/Paharpur_Buddhist_Bihar.jpg?width=1200)
+![পাহাড়পুর সোমপুর মহাবিহারের কেন্দ্রীয় মন্দির](https://commons.wikimedia.org/wiki/Special:FilePath/Paharpur_Buddhist_Bihar.jpg?width=900)
 *ছবিটি আমাদের নিজের তোলা নয় — ছবি: Abdulmominbd, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Paharpur_Buddhist_Bihar.jpg)*
 
 ## ঢাকা থেকে যাওয়ার উপায়
