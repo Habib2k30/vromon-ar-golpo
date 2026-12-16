@@ -1,0 +1,42 @@
+# ভ্রমণ আর গল্প — অ্যাডমিন ড্যাশবোর্ডের সেটিংস
+# ⚠️ আপলোডের সময় নিচের repo-তে নিজের GitHub username/repo বসাতে হবে।
+backend:
+  name: github
+  repo: Habib2k30/vromon-ar-golpo
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+locale: bn
+site_url: https://vromonrgolpo.blogspot.com
+display_url: https://vromonrgolpo.blogspot.com
+
+collections:
+  - name: posts
+    label: "পোস্ট"
+    label_singular: "পোস্ট"
+    folder: "content/posts"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{category}} ({{date}})"
+    fields:
+      - { label: "শিরোনাম", name: "title", widget: "string" }
+      - label: "ক্যাটাগরি"
+        name: "category"
+        widget: "select"
+        options:
+          - "জেলা গাইড"
+          - "হোটেল ও রিসোর্ট"
+          - "ট্রেনের তথ্য"
+          - "ট্রিপ প্ল্যানার"
+          - "ভ্রমণ টিপস"
+          - "ঘোষণা"
+        default: "ভ্রমণ টিপস"
+      - { label: "জেলা (যদি থাকে)", name: "district", widget: "string", required: false }
+      - { label: "তারিখ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "সংক্ষিপ্ত বর্ণনা (SEO)", name: "description", widget: "text", required: false }
+      - { label: "কভার ছবি", name: "cover", widget: "image", required: false }
+      - { label: "ছবির ক্রেডিট ও লাইসেন্স", name: "cover_credit", widget: "string", required: false,
+          hint: "নিজের ছবি হলে 'ছবি: আহসান হাবিব ইমন' লিখুন। অন্যের ছবি শুধু ফ্রি লাইসেন্সের হলে লেখক ও লাইসেন্স লিখুন — কপিরাইটযুক্ত ছবি দেবেন না।" }
+      - { label: "ড্রাফট (প্রকাশ না করে রাখুন)", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "মূল লেখা", name: "body", widget: "markdown" }

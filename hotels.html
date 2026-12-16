@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>হোটেল ও রিসোর্ট — বাংলাদেশের জেলা অনুযায়ী তালিকা | ভ্রমণ আর গল্প</title>
+<meta name="description" content="বাংলাদেশের জেলা অনুযায়ী হোটেল ও রিসোর্টের তালিকা — এলাকা, আনুমানিক ভাড়া ও ফোন নম্বরসহ। বাজেট অনুযায়ী খুঁজুন, সরাসরি ফোনে বুকিং করুন।">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hotels.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230b3d2e'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='%23f5b942'>ভ</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ভ্রমণ আর গল্প — হোম">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="22" fill="#0b3d2e"/><path d="M8 32 L18 16 L25 26 L30 19 L40 32 Z" fill="#f5b942"/><circle cx="34" cy="13" r="4" fill="#ff7a45"/></svg>
+      </span>
+      <span class="brand-text"><strong>ভ্রমণ আর গল্প</strong><small>বাংলাদেশ ঘুরুন, গল্প জমান</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">
+      <a href="index.html#divisions">বিভাগ</a>
+      <a href="districts/index.html">৬৪ জেলা</a>
+      <a href="index.html#popular">জনপ্রিয় গাইড</a>
+      <a href="hotels.html" aria-current="page">হোটেল ও রিসোর্ট</a>
+      <a href="index.html#tools">ট্রিপ প্ল্যানার</a>
+      <a href="index.html#calculator">বাজেট ক্যালকুলেটর</a>
+      <a class="nav-cta" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hotels-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">হোম</a> › হোটেল ও রিসোর্ট</p>
+      <h1>🏨 হোটেল ও রিসোর্ট</h1>
+      <p class="hotels-hero-sub">জেলা অনুযায়ী থাকার জায়গা খুঁজুন — এলাকা, আনুমানিক ভাড়া আর ফোন নম্বরসহ। পছন্দের হোটেলে সরাসরি ফোন করে বুকিং নিশ্চিত করুন।</p>
+      <ul class="hero-stats hotels-stats">
+        <li><strong id="statHotels">—</strong><span>হোটেল ও রিসোর্ট</span></li>
+        <li><strong id="statDistricts">—</strong><span>জেলায় তালিকা</span></li>
+        <li><strong id="statResorts">—</strong><span>রিসোর্ট</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section hotels-section">
+    <div class="container">
+      <div class="hotel-filters">
+        <div class="filter-search">
+          <label class="sr-only" for="hotelSearch">হোটেল, জেলা বা এলাকা খুঁজুন</label>
+          <input id="hotelSearch" type="search" placeholder="🔍 হোটেল, জেলা বা এলাকার নাম লিখুন…" autocomplete="off">
+        </div>
+        <div class="filter-controls">
+          <label>বিভাগ
+            <select id="divisionSelect"><option value="">সব বিভাগ</option></select>
+          </label>
+          <label>জেলা
+            <select id="districtSelect"><option value="">সব জেলা</option></select>
+          </label>
+          <label>ধরন
+            <select id="typeSelect">
+              <option value="">হোটেল ও রিসোর্ট</option>
+              <option value="হোটেল">শুধু হোটেল</option>
+              <option value="রিসোর্ট">শুধু রিসোর্ট</option>
+            </select>
+          </label>
+          <label>বাজেট (প্রতি রাত)
+            <select id="budgetSelect">
+              <option value="">সব বাজেট</option>
+              <option value="0-2000">৳২,০০০ পর্যন্ত</option>
+              <option value="2000-5000">৳২,০০০–৫,০০০</option>
+              <option value="5000-999999">৳৫,০০০-এর বেশি</option>
+            </select>
+          </label>
+          <label>সাজান
+            <select id="sortSelect">
+              <option value="default">জেলা অনুযায়ী</option>
+              <option value="priceAsc">ভাড়া: কম থেকে বেশি</option>
+              <option value="priceDesc">ভাড়া: বেশি থেকে কম</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <p class="hotel-count" id="hotelCount" aria-live="polite"></p>
+      <div class="hotel-grid" id="hotelGrid"></div>
+      <p class="empty-note" id="hotelEmpty" hidden>এই শর্তে কোনো হোটেল পাওয়া যায়নি। ফিল্টার বদলে আবার দেখুন, অথবা জেলার গাইডে থাকার তথ্য দেখুন।</p>
+
+      <div class="hotel-note">
+        <h2>বুকিংয়ের আগে মনে রাখুন</h2>
+        <ul>
+          <li>ভাড়াগুলো আনুমানিক — মৌসুম, সাপ্তাহিক ছুটি ও রুমের ধরন অনুযায়ী বদলাতে পারে। বুকিংয়ের আগে ফোনে ভাড়া ও সুবিধা যাচাই করে নিন।</li>
+          <li>অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিশ্চিত হোন। ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাতে সতর্ক থাকুন।</li>
+          <li>শীতের মৌসুম ও লম্বা ছুটিতে জনপ্রিয় জায়গার হোটেল আগেই ভরে যায় — আগেভাগে বুকিং করুন।</li>
+        </ul>
+      </div>
+
+      <div class="hotel-cta">
+        <h2>আপনার হোটেল বা রিসোর্ট তালিকায় যোগ করতে চান?</h2>
+        <p>হোটেলের নাম, জেলা, এলাকা, ভাড়া আর ফোন নম্বর আমাদের ফেসবুক গ্রুপে পাঠান — যাচাই করে তালিকায় যোগ করা হবে।</p>
+        <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand">ভ্রমণ আর গল্প</p>
+      <p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p>
+    </div>
+    <nav aria-label="ফুটার মেনু">
+      <h3>গাইড</h3>
+      <a href="index.html#divisions">বিভাগসমূহ</a>
+      <a href="districts/index.html">৬৪ জেলা</a>
+      <a href="index.html#popular">জনপ্রিয় গাইড</a>
+    </nav>
+    <nav aria-label="টুলস মেনু">
+      <h3>টুলস</h3>
+      <a href="hotels.html">হোটেল ও রিসোর্ট</a>
+      <a href="index.html#tools">ট্রিপ প্ল্যানার</a>
+      <a href="index.html#calculator">বাজেট ক্যালকুলেটর</a>
+    </nav>
+    <nav aria-label="যুক্ত থাকুন">
+      <h3>যুক্ত থাকুন</h3>
+      <a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপ</a>
+      <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">ইউটিউব চ্যানেল</a>
+      <a href="https://www.tiktok.com/@bangladeshitravelerhabib" target="_blank" rel="noopener">টিকটক</a>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
+    <p>© সর্বস্বত্ব সংরক্ষিত । এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
+  </div>
+</footer>
+
+<nav class="mobile-nav" aria-label="মোবাইল মেনু">
+  <a href="index.html"><span>🏠</span>হোম</a>
+  <a href="districts/index.html"><span>📍</span>জেলা</a>
+  <a href="hotels.html"><span>🏨</span>হোটেল</a>
+  <a href="index.html#tools"><span>🧭</span>প্ল্যানার</a>
+  <a href="index.html#calculator"><span>🧮</span>বাজেট</a>
+</nav>
+
+<script src="js/hotels-data.js"></script>
+<script src="js/hotels.js"></script>
+</body>
+</html>

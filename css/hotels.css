@@ -1,0 +1,44 @@
+/* হোটেল ও রিসোর্ট পেজ */
+.hotels-hero{background:linear-gradient(150deg,#073325,#0e5c43 60%,#12805c);color:#fff;padding:56px 0 48px}
+.breadcrumb{opacity:.9;font-size:.95rem;margin-bottom:14px}
+.breadcrumb a{text-decoration:underline}
+.hotels-hero h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:800}
+.hotels-hero-sub{max-width:720px;margin-top:14px;font-size:1.08rem;color:#eaf5ee}
+.hotels-stats{justify-content:flex-start;margin-top:34px}
+.hotels-section{padding-top:44px}
+.hotel-filters{background:var(--sand);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:16px;margin-bottom:26px}
+.filter-search input{width:100%;font:inherit;font-size:1.05rem;padding:14px 20px;border:1.5px solid var(--line);border-radius:999px;outline:0;background:#fff}
+.filter-search input:focus{border-color:var(--green-500)}
+.filter-controls{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.filter-controls label{display:grid;gap:6px;font-weight:600;color:var(--green-800);font-size:.95rem}
+.filter-controls select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:0;width:100%}
+.filter-controls select:focus{border-color:var(--green-500)}
+.hotel-count{font-weight:700;color:var(--green-700);margin-bottom:18px}
+.hotel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hotel-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.hotel-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.hotel-card-top{padding:20px 22px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hotel-emoji{font-size:2.2rem;line-height:1}
+.hotel-type{background:var(--sand);border:1px solid var(--line);color:var(--green-700);padding:3px 13px;border-radius:999px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.hotel-type.resort{background:#e7f6ec;border-color:#bfe6cc;color:#166534}
+.hotel-card-body{padding:14px 22px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hotel-card-body h3{font-size:1.18rem;color:var(--green-800);line-height:1.45}
+.hotel-place{color:var(--muted);font-size:.96rem}
+.hotel-place a{color:var(--green-600);font-weight:700}
+.hotel-note-text{color:var(--muted);font-size:.94rem;flex:1}
+.hotel-price{font-weight:700;color:var(--green-700);font-size:1.05rem}
+.hotel-price small{display:block;color:var(--muted);font-weight:500;font-size:.85rem}
+.hotel-actions{display:flex;gap:10px;padding:0 22px 22px}
+.hotel-actions a{flex:1;text-align:center;padding:11px 8px;border-radius:999px;font-weight:700;transition:.2s}
+.btn-call{background:var(--orange);color:#fff}
+.btn-call:hover{background:#f0642f}
+.btn-guide{border:1.5px solid var(--green-600);color:var(--green-700)}
+.btn-guide:hover{background:var(--green-700);color:#fff}
+.hotel-note{background:#fff7e0;border:1px solid #f0dfae;border-radius:var(--radius);padding:26px 30px;margin-top:44px}
+.hotel-note h2{color:#7a5c00;font-size:1.35rem;margin-bottom:12px}
+.hotel-note ul{margin-left:20px;display:grid;gap:8px;color:#5c4a12}
+.hotel-cta{background:linear-gradient(150deg,#fff3d6,var(--sand));border:1px solid var(--line);border-radius:var(--radius);padding:34px;text-align:center;margin-top:24px}
+.hotel-cta h2{color:var(--green-700);font-size:1.5rem;margin-bottom:10px}
+.hotel-cta p{color:var(--muted);margin-bottom:20px}
+@media(max-width:1024px){.hotel-grid{grid-template-columns:repeat(2,1fr)}.filter-controls{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.hotel-grid{grid-template-columns:1fr}.filter-controls{grid-template-columns:1fr 1fr}}
