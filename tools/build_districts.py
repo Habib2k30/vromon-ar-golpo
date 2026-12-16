@@ -325,6 +325,16 @@ ORG = {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "
                   "https://www.youtube.com/@HabibTheBangladeshiTraveler",
                   "https://www.tiktok.com/@bangladeshitravelerhabib"]}
 
+GA4_ID = "G-DL2311BN92"  # Google Analytics 4 (Vromon R Golpo)
+GA4_SNIPPET = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DL2311BN92"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DL2311BN92');
+</script>"""
+
 def seo_tags(title, desc, url, og_type="website", jsonld=None):
     """OG + Twitter + robots + JSON-LD ট্যাগ (সব পেজে একই নিয়মে)।"""
     import json as _json
@@ -346,6 +356,7 @@ def seo_tags(title, desc, url, og_type="website", jsonld=None):
     if jsonld:
         tags.append('<script type="application/ld+json">'
                     + _json.dumps(jsonld, ensure_ascii=False) + "</script>")
+    tags.append(GA4_SNIPPET)
     return "\n".join(tags)
 
 def breadcrumb_ld(items):
