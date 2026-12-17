@@ -509,12 +509,12 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217co"><link rel="stylesheet" href="css/district.min.css?v=20261217co"><link rel="stylesheet" href="css/bus.min.css?v=20261217co">
+<link rel="stylesheet" href="css/style.min.css?v=20261217cp"><link rel="stylesheet" href="css/district.min.css?v=20261217cp"><link rel="stylesheet" href="css/bus.min.css?v=20261217cp">
 </head><body>
 {header("", "bus")}
 <main>{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261217co" defer></script><script src="js/trilingual-search.js?v=20261217co" defer></script><script src="js/bus.js?v=20261217co" defer></script>
+<script src="js/aliases.js?v=20261217cp" defer></script><script src="js/trilingual-search.js?v=20261217cp" defer></script><script src="js/bus.js?v=20261217cp" defer></script>
 </body></html>'''
     (ROOT / "bus.html").write_text(page, encoding="utf-8")
     print(f"bus.html built: {len(ROUTES)} routes, {len(OPERATORS)} operators")

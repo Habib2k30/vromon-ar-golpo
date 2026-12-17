@@ -94,8 +94,12 @@ if(page){
   for(var m=0;m<12;m++){
     var first=new Date(2026,m,1),days=new Date(2026,m+1,0).getDate(),items=H.filter(function(h){return parse(h.date).getMonth()===m;});
     var distinctDays={};items.forEach(function(h){distinctDays[h.date]=1;});var dayCount=Object.keys(distinctDays).length;
+    var sticky="";
+    if(today.getFullYear()===2026&&today.getMonth()===m&&n1){var dd=diff(n1.d);
+      sticky='<aside class="hol-sticky-note" aria-label="পরের সরকারি ছুটির কাউন্টডাউন"><span>📌 পরের ছুটি</span><strong>'+
+        (dd===0?"আজই ছুটি!":dd===1?"আগামীকাল":bn(dd)+" দিন পরে")+'</strong><small>'+esc(n1.h.name)+'<br>'+bn(n1.d.getDate())+' '+MONTHS[n1.d.getMonth()]+'</small></aside>';}
     html+='<section class="hol-month'+(today.getFullYear()===2026&&today.getMonth()===m?' is-current':'')+'" aria-label="'+MONTHS[m]+' '+bn(2026)+' ক্যালেন্ডার">'+
-      '<div class="hol-spiral" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+monthArt(m)+
+      '<div class="hol-spiral" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+monthArt(m)+sticky+
       '<header><h3>'+MONTHS[m]+' <small>'+bn(2026)+'</small></h3><span>'+(dayCount?bn(dayCount)+' দিন ছুটি':'ছুটি নেই')+'</span></header><div class="hol-month-body">'+
       '<div class="hol-week" aria-hidden="true">'+weekHeads.map(function(w,i){return '<span'+(i>=5?' class="is-weekend"':'')+'>'+w+'</span>';}).join("")+'</div><div class="hol-days">';
     for(var b=0;b<first.getDay();b++)html+='<span class="hol-day is-blank" aria-hidden="true"></span>';
