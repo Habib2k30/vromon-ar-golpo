@@ -225,8 +225,10 @@ def build_search_index(posts):
                 phones.append(h.get("phone", "") + " " + h.get("tel", ""))
             if phones:
                 body = body + " " + norm_text(" ".join(phones))
+        cover, _ = post_card_image(p)
         docs.append([p["title"], f"posts/{p['slug']}", p.get("district", ""), p["category"],
-                     p.get("description", ""), body])
+                     p.get("description", ""), body, "", cover, p.get("date", ""),
+                     max(1, round(len(body.split()) / 180))])
     slug_to_bn = {v: k for k, v in DISTRICT_SLUG.items()}
     for f in sorted((ROOT / "districts").glob("*.html")):
         if f.name == "index.html":
@@ -240,8 +242,12 @@ def build_search_index(posts):
         text = re.sub(r"<script.*?</script>", " ", art_m.group(1), flags=re.S)
         text = html.unescape(re.sub(r"<[^>]+>", " ", text))
         title = html.unescape(title_m.group(1)).split(" | ")[0] if title_m else f.stem
+        cover_m = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+        body_text = norm_text(text)
         docs.append([title, f"districts/{f.stem}", slug_to_bn.get(f.stem, ""), "জেলা গাইড",
-                     html.unescape(desc_m.group(1)) if desc_m else "", norm_text(text)])
+                     html.unescape(desc_m.group(1)) if desc_m else "", body_text, "",
+                     html.unescape(cover_m.group(1)) if cover_m else "", "",
+                     max(1, round(len(body_text.split()) / 180))])
     # ট্রেন পেজ — স্টেশন ও ট্রেনের নাম লিখে খুঁজলেও যেন আসে
     train_page = ROOT / "train.html"
     if train_page.exists():
@@ -254,7 +260,10 @@ def build_search_index(posts):
                      "ট্রেনের তথ্য",
                      "আন্তঃনগর ট্রেনের সময়সূচী, স্টেশন, ভাড়া ও অনলাইন টিকিট — কমলাপুর, বিমানবন্দর, চট্টগ্রাম, কক্সবাজার, সিলেট, পঞ্চগড়সহ সব রুট।",
                      norm_text(text + " " + trains + " " + " ".join(stations)),
-                     "|".join(stations)])
+                     "|".join(stations),
+                     (re.search(r'<meta property="og:image" content="([^"]+)"', page).group(1)
+                      if re.search(r'<meta property="og:image" content="([^"]+)"', page) else ""),
+                     "", max(1, round(len(norm_text(text).split()) / 180))])
     # বাস পেজ — রুট, অপারেটর ও কাউন্টার নম্বর লিখে খুঁজলেও যেন আসে
     bus_page = ROOT / "bus.html"
     if bus_page.exists():
@@ -266,10 +275,15 @@ def build_search_index(posts):
                      "বাসের তথ্য",
                      "ঢাকা থেকে কক্সবাজার, চট্টগ্রাম, সিলেট, খুলনা, কুয়াকাটা, বান্দরবানসহ সারা দেশের বাসের রুট, অপারেটর, আনুমানিক ভাড়া, ছাড়ার সময় ও কাউন্টার নম্বর।",
                      norm_text(text + " " + " ".join(places)),
-                     "|".join(places)])
+                     "|".join(places),
+                     (re.search(r'<meta property="og:image" content="([^"]+)"', page).group(1)
+                      if re.search(r'<meta property="og:image" content="([^"]+)"', page) else ""),
+                     "", max(1, round(len(norm_text(text).split()) / 180))])
     for d in docs:
         extra = d[6] if len(d) > 6 else ""
-        d[6:] = [doc_aliases(norm_text(d[0] + " " + d[2] + " " + d[4]) + " " + d[5]), extra]
+        cover, date, minutes = (d[7], d[8], d[9]) if len(d) > 9 else ("", "", 1)
+        d[6:] = [doc_aliases(norm_text(d[0] + " " + d[2] + " " + d[4]) + " " + d[5]), extra,
+                 cover, date, minutes]
     vocab = collections.Counter(w for d in docs for w in d[5].split())
     words = [w for w, _ in vocab.most_common()]
     ids = {w: i for i, w in enumerate(words)}
@@ -281,7 +295,7 @@ def build_search_index(posts):
             if not n:
                 return s
     index = {"v": " ".join(words),
-             "d": [[d[0], d[1], d[2], d[3], d[4], d[6], d[7]] for d in docs],
+             "d": [[d[0], d[1], d[2], d[3], d[4], d[6], d[7], d[8], d[9], d[10]] for d in docs],
              "b": [" ".join(b36(ids[w]) for w in d[5].split()) for d in docs]}
     (ROOT / "js" / "search-index.js").write_text(
         "// ফুল-টেক্সট সার্চ ইনডেক্স — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না" + chr(10)
@@ -300,7 +314,7 @@ def search_box(prefix="../"):
             'placeholder="🔍 যেকোনো শব্দ লিখুন — জায়গা, হোটেল, Cox\'s Bazar, হাউসবোট…">'
             '<button type="submit">খুঁজুন</button>'
             '<div class="search-results" hidden></div></form>'
-            f'<script src="{prefix}js/search.js?v=20261217by" defer></script>')
+            f'<script src="{prefix}js/search.js?v=20261217ca" defer></script>')
 
 def hotels_by_district():
     groups = {}
@@ -385,12 +399,12 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261217by"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261217by">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261217ca"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261217ca">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer(prefix)}
-<script src="{prefix}js/toc.js?v=20261217by" defer></script>
+<script src="{prefix}js/toc.js?v=20261217ca" defer></script>
 </body></html>"""
 
 def hotel_info_box(p):
@@ -573,7 +587,7 @@ def post_cards(items, prefix="", strip_pool=None):
             parts.append(read_strip(strip_pool, prefix, strip_no))
             strip_no += 1
     script_prefix = "../" if prefix == "" else ""
-    parts.append(f'<script src="{script_prefix}js/read-strip.js?v=20261217by" defer></script>')
+    parts.append(f'<script src="{script_prefix}js/read-strip.js?v=20261217ca" defer></script>')
     return "".join(parts)
 
 def _clean_district(name):
@@ -742,6 +756,47 @@ def latest_strip_home(posts):
     print(f"latest strip: {min(5,len(posts))} posts below hero stats")
 
 
+
+def search_page():
+    """সার্চ রেজাল্ট পেজ (/search?q=) — হোমপেজ/হেডার সার্চ সাবমিটে এখানে আসে।
+    সব মিলে যাওয়া পোস্ট কার্ডে, ধরন অনুযায়ী ফিল্টার পিলসহ (js/search-page.js)।
+    কাঠামো সাধারণ সার্চ পেজের মতো, সাজ নিজস্ব সাদা/কমলা/কালো।"""
+    main_html = hero('<a href="./">হোম</a> › সার্চ', '<span id="searchHeading">সার্চ করুন</span>',
+                     "জায়গা, হোটেল, ট্রেন, বাস বা যেকোনো শব্দ — বাংলা, English বা Banglish-এ খুঁজুন।") + """
+<section class="section search-page-section"><div class="container">
+<form class="post-search search-page-form" id="searchPageForm" data-site-search data-base="" role="search" action="search" method="get">
+<label class="sr-only" for="searchPageInput">সাইটে খুঁজুন</label>
+<input id="searchPageInput" name="q" type="search" autocomplete="off" placeholder="🔍 কোথায় যেতে চান? জায়গা, হোটেল, ট্রেন, বাস…">
+<button type="submit">খুঁজুন</button>
+<div class="search-results" hidden></div></form>
+<p class="search-page-count" id="searchCount" aria-live="polite">খুঁজছি… এক মুহূর্ত</p>
+<div class="search-type-pills" id="searchTypePills" role="group" aria-label="ধরন অনুযায়ী ফিল্টার"></div>
+<div class="card-grid search-card-grid" id="searchGrid"></div>
+<button type="button" class="search-more-btn" id="searchMore" hidden>আরও ফলাফল দেখুন ↓</button>
+<div id="searchRelated"></div>
+<div class="search-popular" id="searchPopular" hidden>
+<h2>জনপ্রিয় খোঁজ</h2>
+<div class="search-popular-pills">
+<a href="search?q=কক্সবাজার">ঢাকা → কক্সবাজার</a><a href="search?q=শ্রীমঙ্গল">ঢাকা → শ্রীমঙ্গল</a>
+<a href="search?q=সুন্দরবন">ঢাকা → সুন্দরবন</a><a href="search?q=কুয়াকাটা">ঢাকা → কুয়াকাটা</a>
+<a href="search?q=বান্দরবান">ঢাকা → বান্দরবান</a><a href="search?q=ঝিনাইদহ">ঝিনাইদহ</a>
+<a href="search?q=হোটেল">হোটেল</a><a href="search?q=ট্রেন">ট্রেন</a>
+</div></div>
+</div></section>
+<script src="js/search.js?v=20261217ca" defer></script>
+<script src="js/search-page.js?v=20261217ca" defer></script>"""
+    (ROOT / "search.html").write_text(
+        shell("সার্চ — জায়গা, হোটেল, ট্রেন ও বাস খুঁজুন",
+              "ভ্রমণ আর গল্পে খুঁজুন — জেলা গাইড, দর্শনীয় স্থান, হোটেলের ফোন নম্বর, ট্রেন ও বাসের তথ্য বাংলা, English বা Banglish-এ।",
+              main_html, prefix="", current="",
+              canonical=SITE + "/search", og_type="website",
+              jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
+                       "name": "সার্চ — ভ্রমণ আর গল্প", "url": SITE + "/search",
+                       "inLanguage": "bn", "publisher": ORG},
+                      breadcrumb_ld([("হোম", SITE + "/"), ("সার্চ", SITE + "/search")])]),
+        encoding="utf-8")
+    print("search page: /search?q=")
+
 def famous_page(posts):
     """বিখ্যাত দর্শনীয় স্থান পেজ (/famous) — জনপ্রিয় চিহ্নিত দর্শনীয় স্থান
     পোস্ট থেকে নিজে নিজে তৈরি; অ্যাডমিনে নতুন জনপ্রিয় দর্শনীয় পোস্ট
@@ -803,7 +858,7 @@ def famous_page(posts):
 <span class="famous-banner-btns"><a class="btn btn-primary" href="popular">⭐ জনপ্রিয় গাইড</a>
 <a class="btn btn-outline" href="posts/category-sightseeing-place">সব দর্শনীয় স্থান →</a></span></div>
 </div></section>
-<script src="js/aliases.js?v=20261217by" defer></script><script src="js/trilingual-search.js?v=20261217by" defer></script><script src="js/famous.js?v=20261217by" defer></script>"""
+<script src="js/aliases.js?v=20261217ca" defer></script><script src="js/trilingual-search.js?v=20261217ca" defer></script><script src="js/famous.js?v=20261217ca" defer></script>"""
     desc = (f"বাংলাদেশের বিখ্যাত দর্শনীয় স্থান — {bn_num(len(famous))}টি জনপ্রিয় জায়গা "
             f"{bn_num(len(districts))} জেলা জুড়ে: কক্সবাজার, সুন্দরবন, সাজেক, শ্রীমঙ্গল, "
             "জাফলং, কুয়াকাটাসহ। বিভাগ ও জেলা অনুযায়ী খুঁজুন, বিস্তারিত গাইড পড়ুন।")
@@ -908,7 +963,7 @@ def explore_page(posts):
 <a class="btn btn-outline" href="train">🚆 ট্রেন</a>
 <a class="btn btn-outline" href="bus">🚌 বাস খুঁজুন</a></span></div>
 </div></section>
-<script src="js/aliases.js?v=20261217by" defer></script><script src="js/trilingual-search.js?v=20261217by" defer></script><script src="js/explore.js?v=20261217by" defer></script>"""
+<script src="js/aliases.js?v=20261217ca" defer></script><script src="js/trilingual-search.js?v=20261217ca" defer></script><script src="js/explore.js?v=20261217ca" defer></script>"""
     desc = (f"বাংলাদেশ ভ্রমণের সব গাইড এক পেজে — {bn_num(len(posts))}টি পোস্ট: "
             f"{bn_num(cat_counts['দর্শনীয় স্থান'])}টি দর্শনীয় স্থান, ৬৪ জেলার গাইড ও হোটেল। "
             "নাম, বিভাগ ও ক্যাটাগরি অনুযায়ী খুঁজে নতুন জায়গা আবিষ্কার করুন।")
@@ -1006,7 +1061,7 @@ def submit_page():
 <li>প্রকাশ হলে কৃতিত্বে আপনার দেওয়া নাম থাকবে।</li>
 </ul></div>
 </div></section>
-<script src="js/submit.js?v=20261217by" defer></script>"""
+<script src="js/submit.js?v=20261217ca" defer></script>"""
     desc = ("আপনার এলাকার দর্শনীয় স্থান, বিখ্যাত খাবার কোথায় পাওয়া যায়, হোটেল বা "
             "ভ্রমণ তথ্য ছবিসহ ভ্রমণ আর গল্পে পাঠান। যাচাইয়ের পর আপনার নামে "
             "কৃতিত্বসহ ওয়েবসাইটে প্রকাশ করা হবে।")
@@ -1284,7 +1339,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/aliases.js?v=20261217by" defer></script><script src="js/trilingual-search.js?v=20261217by" defer></script><script src="js/profile.js?v=20261217by" defer></script><script src="js/post-editor.js?v=20261217by" defer></script>"""
+<script src="js/aliases.js?v=20261217ca" defer></script><script src="js/trilingual-search.js?v=20261217ca" defer></script><script src="js/profile.js?v=20261217ca" defer></script><script src="js/post-editor.js?v=20261217ca" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(
@@ -1465,7 +1520,7 @@ def monthly_home(posts):
     anchor = "<!-- ===== MAP ===== -->"
     if anchor in text:
         text = text.replace(anchor, section + "\n" + anchor, 1)
-    script = '<script src="js/monthly.js?v=20261217by" defer></script>'
+    script = '<script src="js/monthly.js?v=20261217ca" defer></script>'
     text = re.sub(r'<script src="js/monthly\.js[^"]*" defer></script>', "", text)
     text = text.replace('<script src="js/main.js', script + '\n<script src="js/main.js', 1)
     idx.write_text(text, encoding="utf-8")
@@ -1608,13 +1663,87 @@ def place_map_home(posts):
                         modal + "<!-- ===== POPULAR GUIDES ===== -->", 1)
     # ম্যাপের lazy-load তালিকায় পিনের ডেটা + লজিক (ম্যাপের কাছাকাছি গেলেই লোড)
     text = re.sub(r'\["js/posts-index\.js[^]]*\]',
-                  '["js/posts-index.js?v=20261217by","js/map-zoom.js?v=20261217by",'
-                  '"js/map.js?v=20261217by","js/place-pins-data.js?v=20261217by",'
-                  '"js/aliases.js?v=20261217by","js/trilingual-search.js?v=20261217by","js/place-map.js?v=20261217by"]',
+                  '["js/posts-index.js?v=20261217ca","js/map-zoom.js?v=20261217ca",'
+                  '"js/map.js?v=20261217ca","js/place-pins-data.js?v=20261217ca",'
+                  '"js/aliases.js?v=20261217ca","js/trilingual-search.js?v=20261217ca","js/place-map.js?v=20261217ca"]',
                   text, count=1)
     idx.write_text(text, encoding="utf-8")
     print(f"place pins: {len(pins)} pins, " +
           ", ".join(f"{c} {counts[c]}" for c, _i, _k in PLACE_CATEGORIES))
+
+
+def homepage_layout_home():
+    """হোমপেজের নতুন সাজ (নিজস্ব ডিজাইন, সাদা/কমলা/কালো):
+    হিরো -> বর্তমানে জনপ্রিয় -> বিভাগ -> মাসিক সাজেশন -> ভ্রমণ টুলবক্স
+    -> গল্প ও নতুন গাইড -> মানচিত্র ও খাবারের ম্যাপ (নিচে, ভিড় কম)।
+    ম্যাপের পেজ/লিংক আগের মতোই থাকে; শুধু হোমপেজে সেকশনের ক্রম বদলায়।
+    build_posts আবার চালালেও এই ক্রমই থাকে (মার্কারসহ টুলবক্স)।"""
+    idx = ROOT / "index.html"
+    if not idx.exists():
+        return
+    text = idx.read_text(encoding="utf-8")
+    text = text.replace('<section class="hero">', '<section class="hero home-hero">', 1)
+    # আগের টুলবক্স সরিয়ে নতুন করে বসানো হবে
+    text = re.sub(r"<!-- ===== TOOLBOX ===== -->.*?<!-- /TOOLBOX -->\n\s*", "", text, flags=re.S)
+    toolbox = """<!-- ===== TOOLBOX ===== -->
+  <section class="section section-alt" id="toolbox">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">ভ্রমণ টুলবক্স</p>
+          <h2>পথের সব সরঞ্জাম, এক জায়গায়</h2>
+          <p class="section-sub">ট্রেন-বাসের সময়, হোটেলের নম্বর, বাজেটের হিসাব আর বিখ্যাত খাবার — বেরোনোর আগে যা যা লাগে।</p>
+        </div>
+        <a class="text-link" href="explore">সব একসাথে দেখুন →</a>
+      </div>
+      <div class="toolbox-grid">
+        <a class="toolbox-tile" href="train"><span aria-hidden="true">🚆</span><strong>ট্রেনের তথ্য</strong><small>স্টেশন, সময়সূচী ও ভাড়া</small></a>
+        <a class="toolbox-tile" href="bus"><span aria-hidden="true">🚌</span><strong>বাস খুঁজুন</strong><small>রুট, ভাড়া ও কাউন্টার নম্বর</small></a>
+        <a class="toolbox-tile" href="hotels"><span aria-hidden="true">🏨</span><strong>হোটেল ও রিসোর্ট</strong><small>৬৪ জেলার ফোন নম্বর ও ভাড়া</small></a>
+        <a class="toolbox-tile" href="calculator"><span aria-hidden="true">🧮</span><strong>বাজেট ক্যালকুলেটর</strong><small>ভ্রমণের খরচের হিসাব</small></a>
+        <a class="toolbox-tile" href="food"><span aria-hidden="true">🍽️</span><strong>বিখ্যাত খাবার</strong><small>কোন এলাকার কোন খাবার</small></a>
+        <a class="toolbox-tile" href="famous"><span aria-hidden="true">⭐</span><strong>বিখ্যাত স্থান</strong><small>সেরা দর্শনীয় জায়গাগুলো</small></a>
+        <a class="toolbox-tile" href="world"><span aria-hidden="true">🌍</span><strong>বিশ্বভ্রমণ</strong><small>বিশ্ব দেখুন — দেশভিত্তিক গাইড</small></a>
+        <a class="toolbox-tile" href="submit"><span aria-hidden="true">📩</span><strong>আমাদেরকে পাঠান</strong><small>আপনার এলাকার তথ্য ও ছবি</small></a>
+      </div>
+    </div>
+  </section>
+<!-- /TOOLBOX -->
+"""
+    def extract(sec_id):
+        nonlocal text
+        pat = re.compile(
+            r"(?:<!-- ===== [A-Z ]+===== -->\s*)?<section[^>]*\bid=\"" + sec_id +
+            r"\"[^>]*>.*?</section>(?:\s*<!-- /[A-Z ]+-->)?\s*", re.S)
+        m = pat.search(text)
+        if not m:
+            return ""
+        block = m.group(0)
+        text = text[:m.start()] + text[m.end():]
+        return block
+    blocks = {sid: extract(sid) for sid in
+              ("popular", "divisions", "monthly", "latest", "map", "food-map")}
+    if not blocks["popular"] or not blocks["divisions"]:
+        print("homepage layout: sections not found, skipped")
+        return
+    blocks["popular"] = (blocks["popular"]
+        .replace('<p class="kicker">পাঠকদের পছন্দ</p>', '<p class="kicker">জনপ্রিয়</p>')
+        .replace("<h2>জনপ্রিয় ভ্রমণ গাইড</h2>",
+                 "<h2>বর্তমানে জনপ্রিয়</h2>\n          "
+                 '<p class="section-sub">এখন যে গন্তব্যগুলো সবার নজরে — সম্পাদকদের বাছাই করা গাইড।</p>'))
+    blocks["latest"] = (blocks["latest"]
+        .replace('<p class="kicker">নতুন প্রকাশিত</p>', '<p class="kicker">ভ্রমণকাহিনি</p>')
+        .replace("<h2>সর্বশেষ গাইড</h2>",
+                 "<h2>গল্প ও নতুন গাইড</h2>\n          "
+                 '<p class="section-sub">সর্বশেষ প্রকাশিত গাইড আর ভ্রমণের গল্প।</p>'))
+    ordered = (blocks["popular"] + blocks["divisions"] + blocks["monthly"] +
+               toolbox + blocks["latest"] + blocks["map"] + blocks["food-map"])
+    if "</main>" in text:
+        text = text.replace("</main>", ordered + "</main>", 1)
+        # ফাঁকা লাইনের ভিড় কমানো
+        text = re.sub(r"\n{4,}", "\n\n", text)
+        idx.write_text(text, encoding="utf-8")
+        print("homepage layout: hero>popular>divisions>monthly>toolbox>stories>maps")
 
 def main():
     OUT.mkdir(exist_ok=True)
@@ -1747,14 +1876,14 @@ def main():
 <p>হোটেলের নাম, জেলা, এলাকা, ভাড়া আর ফোন নম্বর আমাদের ফেসবুক গ্রুপে পাঠান — যাচাই করে তালিকায় যোগ করা হবে।</p>
 <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
 </div></section>
-<script src="js/aliases.js?v=20261217by" defer></script><script src="js/trilingual-search.js?v=20261217by" defer></script>
-<script src="js/hotels.js?v=20261217by" defer></script>"""
+<script src="js/aliases.js?v=20261217ca" defer></script><script src="js/trilingual-search.js?v=20261217ca" defer></script>
+<script src="js/hotels.js?v=20261217ca" defer></script>"""
     (ROOT / "hotels.html").write_text(
         shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
               "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",
               main_html, prefix="", current="hotels",
               canonical="https://habib2k30.github.io/vromon-ar-golpo/hotels",
-              extra_css='<link rel="stylesheet" href="css/hotels.min.css?v=20261217by">', og_type="website",
+              extra_css='<link rel="stylesheet" href="css/hotels.min.css?v=20261217ca">', og_type="website",
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
                        "name": "হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
                        "description": "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়া।",
@@ -1781,8 +1910,8 @@ def main():
 <p>বাংলাদেশের সবচেয়ে পরিচিত জায়গাগুলো বিভাগ ও জেলা অনুযায়ী সাজানো এক পেজে।</p></div>
 <a class="btn btn-primary" href="famous">বিখ্যাত স্থান দেখুন →</a></div>
 </div></section>
-<script src="js/guides-data.js?v=20261217by" defer></script>
-<script src="js/popular.js?v=20261217by" defer></script>"""
+<script src="js/guides-data.js?v=20261217ca" defer></script>
+<script src="js/popular.js?v=20261217ca" defer></script>"""
     (ROOT / "popular.html").write_text(
         shell("জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
               "ভ্রমণ আর গল্পের জনপ্রিয় ভ্রমণ গাইড — কক্সবাজার, শ্রীমঙ্গল, সুন্দরবন, কুয়াকাটা, বান্দরবান, সিলেটসহ পাঠকদের পছন্দের গাইড।",
@@ -1816,6 +1945,7 @@ def main():
         + "window.POSTS_INDEX = " + json.dumps(index, ensure_ascii=False) + ";" + chr(10), encoding="utf-8")
 
     search_docs = build_search_index(posts)
+    search_page()
 
     # 404 পেজ — GitHub Pages গভীর URL-এও এটি দেখায়, তাই সব লিংক absolute
     _nf = hero('<a href="/vromon-ar-golpo/">হোম</a> › 404', "পেজটি পাওয়া যায়নি (404)",
@@ -1864,6 +1994,7 @@ def main():
     latest_strip_home(posts)
     monthly_home(posts)
     place_map_home(posts)
+    homepage_layout_home()
     print(f"posts built: {len(posts)} (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}, explore {explore_count}; + hotels.html, popular.html, famous.html, explore.html, posts-index, search-index {search_docs} docs, sitemap)")
 
 if __name__ == "__main__":

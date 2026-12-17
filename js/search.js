@@ -234,6 +234,7 @@
         return {
           title: d[0], url: d[1], district: d[2], category: d[3], desc: d[4],
           aliases: d[5] || "", extra: d[6] || "",
+          cover: d[7] || "", date: d[8] || "", minutes: d[9] || 1,
           body: idx.b[i] ? idx.b[i].split(" ").map(wordOf).join(" ") : ""
         };
       });
@@ -396,6 +397,22 @@
     return out;
   }
 
+  // হাইলাইটে query-র বাংলা/বাংলিশ সমার্থকও ধরা হয় (jhenaidah লিখলেও ঝিনাইদহ জ্বলবে)
+  function highlightTokens(query) {
+    var q = norm(query), out = {}, list = [];
+    q.split(" ").filter(Boolean).forEach(function (t) {
+      [t].concat(BANGLISH_NORM[t] || []).forEach(function (x) {
+        if (!out[x]) { out[x] = true; list.push(x); }
+      });
+      var bn = (engTokenToBn && engTokenToBn.get(t)) ||
+               (engCanonToBn && engCanonToBn.get(canonLatin(t))) || [];
+      bn.forEach(function (x) { if (!out[x]) { out[x] = true; list.push(x); } });
+    });
+    ((engPhraseToBn && engPhraseToBn.get(q)) || []).forEach(function (x) {
+      if (!out[x]) { out[x] = true; list.push(x); }
+    });
+    return list;
+  }
   function highlight(text, tokens) {
     var safe = esc(text);
     tokens.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (t) {
@@ -575,7 +592,7 @@
         }).catch(renderError);
         return;
       }
-      var tokens = norm(query).split(" ").filter(Boolean);
+      var tokens = highlightTokens(query);
       var found = search(query);
       if (!found.length) {
         box.innerHTML = '<p class="none">“' + esc(query) + '” দিয়ে কিছু পাওয়া যায়নি। অন্য শব্দ বা জায়গার নাম দিয়ে খুঁজে দেখুন।</p>';
@@ -600,9 +617,8 @@
                 '<a class="search-hit-post" href="' + esc(resultUrl(d, base, query)) + '">পোস্টে দেখুন →</a></span>'
               : '') + '</div>';
         }).join("") + "</div>" +
-        (found.length > show.length
-          ? '<p class="none">আরও ' + bnNum(found.length - show.length) + 'টি আছে — আরও শব্দ যোগ করে খোঁজ ছোট করুন।</p>'
-          : "") +
+        '<a class="search-all-link" href="' + esc(base + "search?q=" + encodeURIComponent(query)) +
+          '">সব ' + bnNum(found.length) + 'টি ফলাফল দেখুন →</a>' +
         (function () {
           var rel = relatedDocs(found, show.length);
           if (!rel.length) return "";
@@ -658,28 +674,28 @@
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var opts = options();
-      var target = (activeIdx >= 0 && opts[activeIdx])
-        ? opts[activeIdx].querySelector("a.search-hit-main")
-        : box.querySelector("a.search-hit-main");
-      if (target) { window.location.href = target.href; return; }
-      render();
+      var query = input.value.trim();
+      if (!query) { input.focus(); return; }
+      // সাবমিটে সার্চ রেজাল্ট পেজে — ওই নামের সব পোস্ট সাজানো কার্ডে আসবে।
+      // (ড্রপডাউন থেকে নির্দিষ্ট পোস্ট বাছলে Enter/ক্লিকে সরাসরি সেই পোস্টেই যাবে।)
+      window.location.href = base + "search?q=" + encodeURIComponent(query);
     });
     document.addEventListener("click", function (e) {
       if (!form.contains(e.target)) closeBox();
-    });
-    // জনপ্রিয় খোঁজের বাটন (হোমপেজ)
-    document.querySelectorAll("[data-search]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        input.value = btn.getAttribute("data-search");
-        input.focus();
-        render();
-      });
     });
   }
 
   function init() {
     document.querySelectorAll("[data-site-search]").forEach(attach);
+    // জনপ্রিয় রুটের পিল (হোমপেজ) — ক্লিকে সরাসরি রেজাল্ট পেজে
+    document.querySelectorAll("[data-search]").forEach(function (btn) {
+      if (btn.dataset.searchBound) return;
+      btn.dataset.searchBound = "1";
+      btn.addEventListener("click", function () {
+        window.location.href = "search?q=" +
+          encodeURIComponent(btn.getAttribute("data-search") || "");
+      });
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
@@ -687,6 +703,9 @@
   // পরীক্ষার জন্য
   window.SiteSearch = { norm: norm, canonLatin: canonLatin, load: loadIndex, search: search,
                         matchedPhones: matchedPhones, relatedDocs: relatedDocs,
+                        highlight: highlight, highlightTokens: highlightTokens,
+                        snippet: snippet, resultUrl: resultUrl, phoneLink: phoneLink,
+                        esc: esc, bnNum: bnNum,
                         version: VERSION,
                         setDocs: function (d) { prepareAll(d); } };
 })();

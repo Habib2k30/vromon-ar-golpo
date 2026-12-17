@@ -1827,3 +1827,46 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
   .hero-search.ticket-search .ticket-submit{flex:1;padding:12px 18px}
 }
 @media(prefers-reduced-motion:reduce){.hero-search.ticket-search .ticket-submit{transition:none}}
+
+/* সার্চ রেজাল্ট পেজ (/search?q=) — নিজস্ব সাদা/কমলা/কালো সাজ */
+.search-page-section{padding-top:34px}
+.search-page-form{max-width:760px;margin-bottom:18px}
+.search-page-count{text-align:center;color:var(--muted);font-weight:600;margin:0 0 16px}
+.search-type-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 26px}
+.search-type-pill{border:1.5px solid #f0c9a8;background:#fff;color:#141414;font:inherit;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:44px;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.search-type-pill span{display:inline-block;background:#fff4ea;color:#c2410c;border-radius:999px;padding:0 8px;margin-left:4px;font-size:.85em}
+.search-type-pill:hover{border-color:#e85d04;transform:translateY(-1px)}
+.search-type-pill.active{background:linear-gradient(135deg,#f97316,#e85d04);border-color:#e85d04;color:#fff}
+.search-type-pill.active span{background:rgba(255,255,255,.25);color:#fff}
+.search-card-grid{align-items:stretch}
+.search-card h3 a{color:inherit;text-decoration:none}
+.search-card h3 a:hover{color:#c2410c}
+.search-card mark,.search-page-section mark{background:#ffe1c2;color:inherit;padding:0 2px;border-radius:3px}
+.search-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.search-card-phones{display:flex;flex-wrap:wrap;gap:8px}
+.search-card-phones a{display:inline-block;padding:7px 14px;border:1px solid #e85d04;border-radius:999px;color:#c2410c;font-weight:700;text-decoration:none}
+.search-more-btn{display:block;margin:30px auto 0;padding:13px 30px;border:0;border-radius:999px;background:linear-gradient(135deg,#f97316,#e85d04);color:#fff;font:inherit;font-weight:800;cursor:pointer;min-height:48px;box-shadow:0 10px 24px rgba(232,93,4,.32)}
+.search-more-btn:hover{filter:brightness(1.05)}
+.search-related-heading{margin:44px 0 18px}
+.search-popular{text-align:center;margin-top:10px}
+.search-popular-pills{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:14px}
+.search-popular-pills a{border:1.5px solid #f0c9a8;background:#fff;color:#141414;font-weight:700;padding:9px 17px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.search-popular-pills a:hover{border-color:#e85d04;color:#c2410c}
+.search-results a.search-all-link{display:block;text-align:center;padding:14px 18px;font-weight:800;color:#c2410c;background:#fff4ea;border-bottom:0}
+@media(max-width:560px){.search-type-pills{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.search-type-pill{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){.search-type-pill{transition:none}}
+
+/* হোমপেজ নতুন সাজ — হিরো, জনপ্রিয়, টুলবক্স, গল্প, ম্যাপ নিচে */
+.home-hero .hero-content{padding-top:64px;padding-bottom:52px}
+.home-hero .hero-badge{box-shadow:0 8px 22px rgba(124,45,18,.14)}
+.section-sub{color:var(--muted);margin-top:6px;max-width:560px}
+.toolbox-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.toolbox-tile{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid #f3e2d3;border-radius:20px;padding:22px 20px;text-decoration:none;color:#141414;box-shadow:0 10px 28px rgba(124,45,18,.08);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.toolbox-tile span{font-size:1.9rem;line-height:1.15}
+.toolbox-tile strong{font-size:1.06rem}
+.toolbox-tile small{color:var(--muted);line-height:1.55}
+.toolbox-tile:hover{transform:translateY(-5px);border-color:#f0c9a8;box-shadow:0 22px 44px rgba(124,45,18,.18)}
+.toolbox-tile:active{transform:scale(.97)}
+@media(max-width:900px){.toolbox-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.home-hero .hero-content{padding-top:42px;padding-bottom:38px}.toolbox-tile{padding:17px 15px}}
+@media(prefers-reduced-motion:reduce){.toolbox-tile{transition:none}}
