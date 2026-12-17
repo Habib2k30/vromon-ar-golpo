@@ -48,6 +48,49 @@
         map3d.style.removeProperty("--tilt-y");
       });
     }
+
+    // খোঁজা এলাকা ম্যাপে হাইলাইট: পালস পিন + লেবেল, ম্যাগনিফায়ার ওপরে
+    function normQ(v) {
+      return String(v || "").toLowerCase().replace(/[\s\-_'’.,]/g, "");
+    }
+    function highlightMap(results) {
+      var box = $("searchMapHighlight"), mag = $("searchMagnifier"),
+          dataEl = $("searchMapDistricts");
+      if (!box || !dataEl) return;
+      var districts = [];
+      try { districts = JSON.parse(dataEl.textContent || "[]"); } catch (e) {}
+      var q = normQ(query), target = null;
+      districts.forEach(function (d) {
+        if (target) return;
+        var names = [d.name, d.slug].concat(d.aliases || []);
+        if (names.some(function (n) {
+          var nn = normQ(n);
+          return nn && (q === nn || q.indexOf(nn) !== -1 || nn.indexOf(q) !== -1);
+        })) target = d;
+      });
+      if (!target && results && results.length) {
+        var topDistrict = "";
+        for (var i = 0; i < results.length; i++) {
+          if (results[i].doc.district) { topDistrict = results[i].doc.district; break; }
+        }
+        districts.forEach(function (d) { if (d.name === topDistrict) target = d; });
+      }
+      if (!target) return;
+      var labelX = Math.max(52, Math.min(408, target.x));
+      var labelY = Math.max(26, target.y - 20);
+      box.innerHTML =
+        '<circle class="search-map-pulse" cx="' + target.x + '" cy="' + target.y + '" r="12"/>' +
+        '<circle class="search-map-pulse search-map-pulse-2" cx="' + target.x + '" cy="' + target.y + '" r="12"/>' +
+        '<circle class="search-map-target" cx="' + target.x + '" cy="' + target.y + '" r="7"/>' +
+        '<text class="search-map-target-label" x="' + labelX + '" y="' + labelY +
+        '" text-anchor="middle">📍 ' + S.esc(target.name) + "</text>";
+      box.removeAttribute("hidden");
+      if (mag) {
+        mag.classList.add("is-target");
+        mag.style.left = (target.x / 460 * 100) + "%";
+        mag.style.top = (target.y / 652 * 100) + "%";
+      }
+    }
     function setStats(total, types, districts) {
       var t = $("searchStatTotal"), ty = $("searchStatTypes"),
           d = $("searchStatDistricts");
@@ -64,6 +107,7 @@
       return;
     }
     heading.textContent = "“" + query + "”";
+    highlightMap(null);
     document.title = "আপনি খুঁজেছেন — " + query + " | ভ্রমণ আর গল্প";
     count.textContent = "খুঁজছি… এক মুহূর্ত";
 
@@ -173,6 +217,7 @@
       });
       setStats(found.length, Object.keys(typeSet).length,
                Object.keys(districtSet).length);
+      highlightMap(found);
       renderPills();
       render();
     }).catch(function () {

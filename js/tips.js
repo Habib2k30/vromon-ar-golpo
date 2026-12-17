@@ -1,8 +1,7 @@
-// টপ বার — বাঁয়ে Asia/Dhaka-র লাইভ বাংলা তারিখ ও সময় থাকে। মাঝখানে
-// “ভ্রমণ আর গল্প -” এর পর একটা ভ্রমণ টিপস শেষ হলে একই জায়গায়
-// তারিখ-সময় আসে, তারপর পরের টিপস — এভাবে পালাক্রমে চলতে থাকে।
-// ভাষা টগল সবার ডানপাশে (মার্কআপ/সিএসএসে)। JS না থাকলে মূল
-// ট্যাগলাইনটাই থাকে।
+// টপ বার — বাঁয়ে আলাদা তারিখ-সময় নেই। মাঝখানে “ভ্রমণ আর গল্প -”
+// এর পর পালাক্রমে ভ্রমণ টিপস, বাংলা সাল, ইংরেজি সাল ও আরবি
+// (হিজরি) সালের তথ্য আসে; বাংলা তথ্যের সঙ্গে চলতি ঋতুও থাকে।
+// সব হিসাব Asia/Dhaka অনুযায়ী। ভাষা টগল সবার ডানপাশে।
 (function () {
   var TIPS = [
     "ট্রেনের টিকিট অগ্রিম কিনুন, ঈদ-ছুটিতে আসন দ্রুত শেষ হয়ে যায়।",
@@ -50,10 +49,7 @@
   ];
 
   var el = document.getElementById("topbarTip");
-  var dateEl = document.getElementById("topbarDate");
-  var timeEl = document.getElementById("topbarTime");
-  var dateTimeEl = document.getElementById("topbarDateTime");
-  if (!el && !dateEl && !timeEl) return;
+  if (!el) return;
 
   var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
   function bnDigits(value) {
@@ -61,30 +57,20 @@
       return BN_DIGITS[Number(d)];
     });
   }
-  function pad2(value) {
-    return (value < 10 ? "0" : "") + value;
-  }
+  function pad2(value) { return (value < 10 ? "0" : "") + value; }
 
-  // ঢাকার তারিখ/সময় — ভিজিটর যেখানেই থাকুন, Asia/Dhaka অনুযায়ী।
-  var dateFmt = null;
   var partsFmt = null;
+  var hijriFmt = null;
   try {
-    dateFmt = new Intl.DateTimeFormat("bn-BD-u-nu-beng", {
-      timeZone: "Asia/Dhaka",
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
     partsFmt = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Dhaka",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hourCycle: "h23"
+      timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit",
+      day: "2-digit", hour: "2-digit", minute: "2-digit",
+      second: "2-digit", hourCycle: "h23"
+    });
+    // Intl-এর islamic ক্যালেন্ডার; বাংলাদেশে চাঁদ দেখার ওপর একদিন
+    // এদিক-ওদিক হতে পারে বলে লেখায় সেই সতর্কতা থাকে।
+    hijriFmt = new Intl.DateTimeFormat("bn-BD-u-ca-islamic-nu-beng", {
+      timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric"
     });
   } catch (e) { /* পুরোনো ব্রাউজারে নিচের UTC+6 হিসাব */ }
 
@@ -97,14 +83,9 @@
       return out;
     }
     var shifted = new Date(now.getTime() + 6 * 60 * 60 * 1000);
-    return {
-      year: shifted.getUTCFullYear(),
-      month: shifted.getUTCMonth() + 1,
-      day: shifted.getUTCDate(),
-      hour: shifted.getUTCHours(),
-      minute: shifted.getUTCMinutes(),
-      second: shifted.getUTCSeconds()
-    };
+    return { year: shifted.getUTCFullYear(), month: shifted.getUTCMonth() + 1,
+      day: shifted.getUTCDate(), hour: shifted.getUTCHours(),
+      minute: shifted.getUTCMinutes(), second: shifted.getUTCSeconds() };
   }
 
   function periodName(hour) {
@@ -116,48 +97,58 @@
     return "রাত";
   }
 
-  var lastDateText = "";
-  var lastTimeText = "";
-  function centerDateTimeText() {
-    return "📅 " + lastDateText + " · " + lastTimeText;
+  var BN_MONTHS = ["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন",
+    "কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
+  var SEASONS = ["গ্রীষ্মকাল","গ্রীষ্মকাল","বর্ষাকাল","বর্ষাকাল","শরৎকাল",
+    "শরৎকাল","হেমন্তকাল","হেমন্তকাল","শীতকাল","শীতকাল","বসন্তকাল","বসন্তকাল"];
+  // বাংলাদেশের সংশোধিত বাংলা পঞ্জিকা: পহেলা বৈশাখ প্রতি বছর
+  // ১৪ এপ্রিল; বৈশাখ-আশ্বিন ৩১ দিন, কার্তিক-মাঘ ৩০ দিন,
+  // ফাল্গুন ২৯ দিন (অধিবর্ষে ৩০), চৈত্র ৩০ দিন।
+  function banglaDate(parts) {
+    var startYear = (parts.month > 4 || (parts.month === 4 && parts.day >= 14))
+      ? parts.year : parts.year - 1;
+    var start = Date.UTC(startYear, 3, 14);
+    var today = Date.UTC(parts.year, parts.month - 1, parts.day);
+    var elapsed = Math.round((today - start) / 86400000);
+    var leap = (startYear + 1) % 4 === 0 &&
+      ((startYear + 1) % 100 !== 0 || (startYear + 1) % 400 === 0);
+    var lengths = [31,31,31,31,31,31,30,30,30,30,leap ? 30 : 29,30];
+    var month = 0;
+    while (elapsed >= lengths[month]) { elapsed -= lengths[month]; month++; }
+    return { day: elapsed + 1, month: month, year: startYear - 593 };
   }
-  function updateDateTime() {
+
+  var EN_MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন",
+    "জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  var WEEKDAYS = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+
+  function infoTexts() {
     var now = new Date();
     var parts = dhakaParts(now);
-    var dateText = dateFmt ? dateFmt.format(now) :
-      bnDigits(parts.day) + "/" + bnDigits(parts.month) + "/" + bnDigits(parts.year);
+    var bn = banglaDate(parts);
+    var weekday = WEEKDAYS[new Date(Date.UTC(parts.year, parts.month - 1, parts.day)).getUTCDay()];
     var hour12 = parts.hour % 12 || 12;
-    var timeText = periodName(parts.hour) + " " + bnDigits(hour12) + ":" +
+    var time = periodName(parts.hour) + " " + bnDigits(hour12) + ":" +
       bnDigits(pad2(parts.minute)) + ":" + bnDigits(pad2(parts.second));
-    lastTimeText = timeText;
-    if (dateText !== lastDateText) lastDateText = dateText;
-    if (dateEl) {
-      dateEl.textContent = dateText;
-      lastDateText = dateText;
+    var hijri = hijriFmt ? hijriFmt.format(now).replace(/\s*যুগ\s*$/, "") : "";
+    var texts = [
+      "📅 বাংলা সাল: " + bnDigits(bn.day) + " " + BN_MONTHS[bn.month] + " " +
+        bnDigits(bn.year) + " বঙ্গাব্দ · এখন " + SEASONS[bn.month],
+      "📅 ইংরেজি সাল: " + weekday + ", " + bnDigits(parts.day) + " " +
+        EN_MONTHS[parts.month - 1] + " " + bnDigits(parts.year) + " খ্রিস্টাব্দ · " + time
+    ];
+    if (hijri) {
+      texts.push("📅 আরবি সাল: " + hijri + " হিজরি (চাঁদ দেখা অনুযায়ী বদলাতে পারে)");
     }
-    if (timeEl) {
-      timeEl.textContent = timeText;
-      timeEl.setAttribute("datetime",
-        parts.year + "-" + pad2(parts.month) + "-" + pad2(parts.day) + "T" +
-        pad2(parts.hour) + ":" + pad2(parts.minute) + ":" + pad2(parts.second) + "+06:00");
-    }
-    if (dateTimeEl) {
-      dateTimeEl.setAttribute("aria-label", "ঢাকার তারিখ ও সময়: " + dateText + ", " + timeText);
-    }
-    // পরের সেকেন্ডের ঠিক শুরুতে আবার আপডেট
-    setTimeout(updateDateTime, 1000 - (Date.now() % 1000) + 20);
+    return texts;
   }
-  if (dateEl || timeEl || el) updateDateTime();
 
-  if (!el) return;
   var reduced = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var timer = null;
   var generation = 0;
-  // দিনের মিনিট অনুযায়ী শুরু, যাতে প্রতিবার একই টিপস দিয়ে শুরু না হয়
   var tipIndex = Math.floor(Date.now() / 60000) % TIPS.length;
 
-  // “ভ্রমণ আর গল্প -” অংশটা স্থির থাকে; শুধু টিপসটা টাইপ/মোছা হয়।
   var typedEl = document.getElementById("topbarTipText");
   if (!typedEl) {
     typedEl = document.createElement("span");
@@ -172,7 +163,6 @@
   el.appendChild(cursorEl);
   el.classList.remove("tip-fade-out");
 
-  // বাংলা যুক্তাক্ষর/কার ভেঙে যাতে না যায়, গ্রাফিম ধরে টাইপ হয়।
   function graphemes(text) {
     if (window.Intl && Intl.Segmenter) {
       try {
@@ -185,28 +175,26 @@
     var out = [];
     Array.from(text).forEach(function (ch) {
       var prev = out[out.length - 1] || "";
-      var joinsPrev = /[\p{M}\u200c\u200d]/u.test(ch) ||
-        /[\u09cd\u200d]$/.test(prev);
+      var joinsPrev = /[\p{M}\u200c\u200d]/u.test(ch) || /[\u09cd\u200d]$/.test(prev);
       if (out.length && joinsPrev) out[out.length - 1] += ch;
       else out.push(ch);
     });
     return out;
   }
 
-  function holdThen(gen, delay, next, refreshDateTime) {
+  function holdThen(gen, delay, next, refreshInfo) {
     var started = Date.now();
     (function wait() {
       if (gen !== generation) return;
-      if (refreshDateTime) {
-        var current = centerDateTimeText();
-        typedEl.textContent = current;
-        el.setAttribute("aria-label", "ভ্রমণ আর গল্প - " + current);
+      if (refreshInfo) {
+        var current = infoTexts()[refreshInfo - 1];
+        if (current) {
+          typedEl.textContent = current;
+          el.setAttribute("aria-label", "ভ্রমণ আর গল্প - " + current);
+        }
       }
       var remaining = delay - (Date.now() - started);
-      if (remaining <= 0) {
-        next();
-        return;
-      }
+      if (remaining <= 0) { next(); return; }
       timer = setTimeout(wait, Math.min(1000, remaining));
     })();
   }
@@ -217,10 +205,7 @@
     typedEl.textContent = "";
     (function step() {
       if (gen !== generation) return;
-      if (i >= parts.length) {
-        onDone(gen);
-        return;
-      }
+      if (i >= parts.length) { onDone(gen); return; }
       var ch = parts[i++];
       typedEl.textContent += ch;
       var delay = 34 + Math.random() * 34;
@@ -230,17 +215,16 @@
     })();
   }
 
-  function showCenterText(text, isDateTime, eraseFirst, onDone) {
+  function showCenterText(text, isInfo, eraseFirst, onDone) {
     var gen = ++generation;
     if (timer) clearTimeout(timer);
-    el.classList.toggle("is-datetime", !!isDateTime);
+    el.classList.toggle("is-datetime", !!isInfo);
     el.setAttribute("aria-label", "ভ্রমণ আর গল্প - " + text);
     if (reduced) {
       typedEl.textContent = text;
       cursorEl.style.display = "none";
-      holdThen(gen, isDateTime ? 5200 : 9000, function () {
-        onDone(gen);
-      }, isDateTime);
+      holdThen(gen, isInfo ? 5200 : 9000, function () { onDone(gen); },
+        isInfo ? isInfo : 0);
       return;
     }
     cursorEl.style.display = "";
@@ -248,7 +232,6 @@
       typeText(text, gen, onDone);
       return;
     }
-    // আগের লেখা দ্রুত মুছে তারপর নতুনটা টাইপ হয়
     var parts = graphemes(typedEl.textContent);
     (function erase() {
       if (gen !== generation) return;
@@ -265,21 +248,24 @@
     })();
   }
 
-  function showDateTime() {
-    showCenterText(centerDateTimeText(), true, true, function (gen) {
-      // তারিখ-সময় কিছুক্ষণ রেখে পরের টিপসে যাওয়া হয়; এই সময়ে
-      // সেকেন্ডও লাইভ আপডেট হতে থাকে।
-      holdThen(gen, reduced ? 0 : 4600, function () {
-        tipIndex = (tipIndex + 1) % TIPS.length;
-        showTip(true);
-      }, true);
+  // টিপস → বাংলা সাল+ঋতু → ইংরেজি সাল → আরবি সাল → পরের টিপস
+  function showInfo(index) {
+    var texts = infoTexts();
+    if (index >= texts.length) {
+      tipIndex = (tipIndex + 1) % TIPS.length;
+      showTip(true);
+      return;
+    }
+    showCenterText(texts[index], index + 1, true, function (gen) {
+      holdThen(gen, reduced ? 0 : 4200, function () {
+        showInfo(index + 1);
+      }, index + 1);
     });
   }
 
   function showTip(eraseFirst) {
-    showCenterText(TIPS[tipIndex], false, eraseFirst, function (gen) {
-      // একটা টিপস শেষ হলেই একই জায়গায় তারিখ-সময় আসে।
-      holdThen(gen, reduced ? 0 : 4600, showDateTime, false);
+    showCenterText(TIPS[tipIndex], 0, eraseFirst, function (gen) {
+      holdThen(gen, reduced ? 0 : 4600, function () { showInfo(0); }, 0);
     });
   }
 

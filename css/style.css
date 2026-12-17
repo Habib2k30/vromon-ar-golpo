@@ -2042,3 +2042,36 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .footer-powered{color:#d6d6d6}.footer-powered a{color:#ffb703}
 .footer-small-links a{color:#fff}
 @media(max-width:640px){.footer-scene svg{height:150px}}
+
+/* টপবার: বাঁয়ের তারিখ-সময় নেই, মাঝখানে টিপস/সাল/ঋতু */
+.topbar-datetime{display:none!important}
+.topbar-inner{justify-content:flex-start}
+.topbar-text{flex:1 1 auto;min-width:0}
+.topbar-social{margin-left:auto}
+@media(max-width:820px){
+ .topbar-social{order:1;margin-left:auto}
+ .topbar .lang-toggle{order:2}
+ .topbar-text{order:3;flex:1 1 100%}
+}
+
+/* সার্চ ম্যাপ: আসল বাংলাদেশ রূপরেখা, ম্যাগনিফায়ার লেবেল ঢাকে না */
+.search-map-outline path{fill:none;stroke:rgba(217,119,6,.45);stroke-width:1.1;stroke-linejoin:round}
+.search-map-pins text{font-size:17px;paint-order:stroke;stroke:#fff7ef;stroke-width:4px}
+.search-magnifier{left:4%;top:0;width:78px;height:78px}
+.search-magnifier-glass{width:58px;height:58px;border-width:6px}
+.search-map-chip-a{left:0;top:40%}
+.search-map-chip-b{right:0;top:60%}
+.search-map-chip-c{left:2%;bottom:5%}
+@media(max-width:560px){.search-magnifier{left:2%;width:64px;height:64px}.search-magnifier-glass{width:48px;height:48px}}
+.search-map-outline path{fill:rgba(255,244,234,.72);stroke:#ea580c;stroke-width:1.35;opacity:.9}
+.search-map-district-dots circle{fill:#c2410c;stroke:#fff;stroke-width:.8;opacity:.85}
+.search-map-pins circle{fill:#e85d04;stroke:#fff;stroke-width:2.4}
+.search-map-pins text{font-size:18px;font-weight:800;fill:#7c2d12;stroke:#fff;stroke-width:5px}
+.search-map-pulse{fill:none;stroke:#e85d04;stroke-width:3;transform-origin:center;transform-box:fill-box;animation:searchPulse 1.8s ease-out infinite}
+.search-map-pulse-2{animation-delay:.9s}
+@keyframes searchPulse{0%{transform:scale(.45);opacity:.95}100%{transform:scale(2.6);opacity:0}}
+.search-map-target{fill:#c2410c;stroke:#fff;stroke-width:3}
+.search-map-target-label{font-size:21px;font-weight:800;fill:#7c2d12;paint-order:stroke;stroke:#fff;stroke-width:6px}
+.search-magnifier.is-target{transform:translate(-50%,-58%) translateZ(46px);animation:searchFloatTarget 4.6s ease-in-out infinite;transition:left .6s ease,top .6s ease}
+@keyframes searchFloatTarget{0%,100%{transform:translate(-50%,-58%) translateZ(46px) rotate(-2deg)}50%{transform:translate(-50%,-66%) translateZ(46px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.search-map-pulse,.search-magnifier.is-target{animation:none}}

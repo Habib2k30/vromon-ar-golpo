@@ -574,7 +574,6 @@ def header(p="", current=""):
           f'<a role="menuitem" href="{p}terms">শর্তাবলী</a>'
           f'</span></span>')
     return f'''<a class="skip-link" href="#main">মূল লেখায় যান</a><div class="topbar"><div class="container topbar-inner">
-<span class="topbar-datetime" id="topbarDateTime"><span class="topbar-date" id="topbarDate">ঢাকার তারিখ লোড হচ্ছে</span><span class="topbar-datetime-sep" aria-hidden="true">|</span><time class="topbar-time" id="topbarTime">--:--:--</time></span>
 <span class="topbar-text" id="topbarTip" aria-label="ভ্রমণ আর গল্প - ভ্রমণ করি, গল্প লিখি, স্মৃতি গড়ি"><strong class="topbar-brand" aria-hidden="true">ভ্রমণ আর গল্প</strong><span class="topbar-tip-sep" aria-hidden="true"> - </span><span class="tip-typed" id="topbarTipText" aria-hidden="true">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span></span>
 <span class="topbar-social">
 <a href="{FB}" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
@@ -637,7 +636,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261217ce" defer></script><script src="{p}js/tips.js?v=20261217ce" defer></script><script src="{p}js/footer-bus.js?v=20261217ce" defer></script><script src="{p}js/lang.js?v=20261217ce" defer></script><script src="{p}js/auth.js?v=20261217ce" defer></script><script src="{p}js/notifications.js?v=20261217ce" defer></script><script src="{p}js/cookie-consent.js?v=20261217ce" defer></script>'''
+<script src="{p}js/menu.js?v=20261217cf" defer></script><script src="{p}js/tips.js?v=20261217cf" defer></script><script src="{p}js/footer-bus.js?v=20261217cf" defer></script><script src="{p}js/lang.js?v=20261217cf" defer></script><script src="{p}js/auth.js?v=20261217cf" defer></script><script src="{p}js/notifications.js?v=20261217cf" defer></script><script src="{p}js/cookie-consent.js?v=20261217cf" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -691,7 +690,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])], image=(cover[0] if cover else None))}
-<link rel="stylesheet" href="../css/style.min.css?v=20261217ce"><link rel="stylesheet" href="../css/district.min.css?v=20261217ce">
+<link rel="stylesheet" href="../css/style.min.css?v=20261217cf"><link rel="stylesheet" href="../css/district.min.css?v=20261217cf">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -726,7 +725,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></section>
 </main>
 {FOOTER}
-<script src="../js/toc.js?v=20261217ce" defer></script>
+<script src="../js/toc.js?v=20261217cf" defer></script>
 </body></html>"""
 
 def summary_article(slug, name):
@@ -809,7 +808,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261217ce"><link rel="stylesheet" href="../css/district.min.css?v=20261217ce">
+<link rel="stylesheet" href="../css/style.min.css?v=20261217cf"><link rel="stylesheet" href="../css/district.min.css?v=20261217cf">
 </head><body>
 {HEADER}
 <main id="main" tabindex="-1">
