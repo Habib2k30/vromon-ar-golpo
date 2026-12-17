@@ -2414,3 +2414,11 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
  .site-footer>.footer-route{padding-top:24px}.footer-route-track{height:88px}.footer-route-line{top:54px;height:28px}.route-bus{top:27px;font-size:34px}.route-stop-sign{width:23px;height:23px;font-size:12px}.footer-scene svg{height:175px}
 }
 @media(prefers-reduced-motion:reduce){.map-preview-card,.map-preview-visual svg,.map-preview-ico,.home-holiday-section .holiday-card,.footer-clouds,.footer-lighthouse-beam{animation:none!important;transition:none!important}.map-preview-route{animation:none}}
+/* homepage preview: real Bangladesh district boundaries */
+.map-preview-visual{height:228px}
+.home-real-map path{stroke-linejoin:round}
+.home-real-map-light{fill:#fff;stroke:#f59e0b;stroke-width:2.6}
+.home-real-map-dark{fill:#292524;stroke:#ffb703;stroke-width:2.6}
+.map-preview-food-plates circle{fill:#fff7ed;stroke:#e85d04;stroke-width:2.5}
+.map-preview-food-plates circle:nth-child(even){fill:#ffb703;stroke:#fff}
+@media(max-width:640px){.map-preview-visual{height:212px}}

@@ -316,7 +316,7 @@ def search_box(prefix="../"):
             'placeholder="🔍 যেকোনো শব্দ লিখুন — জায়গা, হোটেল, Cox\'s Bazar, হাউসবোট…">'
             '<button type="submit">খুঁজুন</button>'
             '<div class="search-results" hidden></div></form>'
-            f'<script src="{prefix}js/search.js?v=20261217cr" defer></script>')
+            f'<script src="{prefix}js/search.js?v=20261217cs" defer></script>')
 
 def hotels_by_district():
     groups = {}
@@ -401,12 +401,12 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <link rel="icon" href="{prefix}images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261217cr"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261217cr">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261217cs"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261217cs">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer(prefix)}
-<script src="{prefix}js/toc.js?v=20261217cr" defer></script>
+<script src="{prefix}js/toc.js?v=20261217cs" defer></script>
 </body></html>"""
 
 def hotel_info_box(p):
@@ -589,7 +589,7 @@ def post_cards(items, prefix="", strip_pool=None):
             parts.append(read_strip(strip_pool, prefix, strip_no))
             strip_no += 1
     script_prefix = "../" if prefix == "" else ""
-    parts.append(f'<script src="{script_prefix}js/read-strip.js?v=20261217cr" defer></script>')
+    parts.append(f'<script src="{script_prefix}js/read-strip.js?v=20261217cs" defer></script>')
     return "".join(parts)
 
 def _clean_district(name):
@@ -848,8 +848,8 @@ def search_page():
 <a href="search?q=হোটেল">হোটেল</a><a href="search?q=ট্রেন">ট্রেন</a>
 </div></div>
 </div></section>
-<script src="js/search.js?v=20261217cr" defer></script>
-<script src="js/search-page.js?v=20261217cr" defer></script>"""
+<script src="js/search.js?v=20261217cs" defer></script>
+<script src="js/search-page.js?v=20261217cs" defer></script>"""
     main_html = main_html.replace("__BD_PATHS__", bd_paths).replace("__BD_DOTS__", bd_dots).replace("__BD_DISTRICTS__", bd_districts)
     (ROOT / "search.html").write_text(
         shell("সার্চ — জায়গা, হোটেল, ট্রেন ও বাস খুঁজুন",
@@ -924,7 +924,7 @@ def famous_page(posts):
 <span class="famous-banner-btns"><a class="btn btn-primary" href="popular">⭐ জনপ্রিয় গাইড</a>
 <a class="btn btn-outline" href="posts/category-sightseeing-place">সব দর্শনীয় স্থান →</a></span></div>
 </div></section>
-<script src="js/aliases.js?v=20261217cr" defer></script><script src="js/trilingual-search.js?v=20261217cr" defer></script><script src="js/famous.js?v=20261217cr" defer></script>"""
+<script src="js/aliases.js?v=20261217cs" defer></script><script src="js/trilingual-search.js?v=20261217cs" defer></script><script src="js/famous.js?v=20261217cs" defer></script>"""
     desc = (f"বাংলাদেশের বিখ্যাত দর্শনীয় স্থান — {bn_num(len(famous))}টি জনপ্রিয় জায়গা "
             f"{bn_num(len(districts))} জেলা জুড়ে: কক্সবাজার, সুন্দরবন, সাজেক, শ্রীমঙ্গল, "
             "জাফলং, কুয়াকাটাসহ। বিভাগ ও জেলা অনুযায়ী খুঁজুন, বিস্তারিত গাইড পড়ুন।")
@@ -1029,7 +1029,7 @@ def explore_page(posts):
 <a class="btn btn-outline" href="train">🚆 ট্রেন</a>
 <a class="btn btn-outline" href="bus">🚌 বাস খুঁজুন</a></span></div>
 </div></section>
-<script src="js/aliases.js?v=20261217cr" defer></script><script src="js/trilingual-search.js?v=20261217cr" defer></script><script src="js/explore.js?v=20261217cr" defer></script>"""
+<script src="js/aliases.js?v=20261217cs" defer></script><script src="js/trilingual-search.js?v=20261217cs" defer></script><script src="js/explore.js?v=20261217cs" defer></script>"""
     desc = (f"বাংলাদেশ ভ্রমণের সব গাইড এক পেজে — {bn_num(len(posts))}টি পোস্ট: "
             f"{bn_num(cat_counts['দর্শনীয় স্থান'])}টি দর্শনীয় স্থান, ৬৪ জেলার গাইড ও হোটেল। "
             "নাম, বিভাগ ও ক্যাটাগরি অনুযায়ী খুঁজে নতুন জায়গা আবিষ্কার করুন।")
@@ -1127,7 +1127,7 @@ def submit_page():
 <li>প্রকাশ হলে কৃতিত্বে আপনার দেওয়া নাম থাকবে।</li>
 </ul></div>
 </div></section>
-<script src="js/submit.js?v=20261217cr" defer></script>"""
+<script src="js/submit.js?v=20261217cs" defer></script>"""
     desc = ("আপনার এলাকার দর্শনীয় স্থান, বিখ্যাত খাবার কোথায় পাওয়া যায়, হোটেল বা "
             "ভ্রমণ তথ্য ছবিসহ ভ্রমণ আর গল্পে পাঠান। যাচাইয়ের পর আপনার নামে "
             "কৃতিত্বসহ ওয়েবসাইটে প্রকাশ করা হবে।")
@@ -1405,7 +1405,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/aliases.js?v=20261217cr" defer></script><script src="js/trilingual-search.js?v=20261217cr" defer></script><script src="js/profile.js?v=20261217cr" defer></script><script src="js/post-editor.js?v=20261217cr" defer></script>"""
+<script src="js/aliases.js?v=20261217cs" defer></script><script src="js/trilingual-search.js?v=20261217cs" defer></script><script src="js/profile.js?v=20261217cs" defer></script><script src="js/post-editor.js?v=20261217cs" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(
@@ -1586,7 +1586,7 @@ def monthly_home(posts):
     anchor = "<!-- ===== MAP ===== -->"
     if anchor in text:
         text = text.replace(anchor, section + "\n" + anchor, 1)
-    script = '<script src="js/monthly.js?v=20261217cr" defer></script>'
+    script = '<script src="js/monthly.js?v=20261217cs" defer></script>'
     text = re.sub(r'<script src="js/monthly\.js[^"]*" defer></script>', "", text)
     text = text.replace('<script src="js/main.js', script + '\n<script src="js/main.js', 1)
     idx.write_text(text, encoding="utf-8")
@@ -1759,13 +1759,13 @@ def place_map_home(posts):
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217cr">
+<link rel="stylesheet" href="css/style.min.css?v=20261217cs">
 </head><body>
 {header("", "map")}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
 <script>if(location.hash==="#places")window.__pendingMapMode=true;</script>
-<script src="js/posts-index.js?v=20261217cr" defer></script><script src="js/map-zoom.js?v=20261217cr" defer></script><script src="js/map.js?v=20261217cr" defer></script><script src="js/place-pins-data.js?v=20261217cr" defer></script><script src="js/aliases.js?v=20261217cr" defer></script><script src="js/trilingual-search.js?v=20261217cr" defer></script><script src="js/place-map.js?v=20261217cr" defer></script>
+<script src="js/posts-index.js?v=20261217cs" defer></script><script src="js/map-zoom.js?v=20261217cs" defer></script><script src="js/map.js?v=20261217cs" defer></script><script src="js/place-pins-data.js?v=20261217cs" defer></script><script src="js/aliases.js?v=20261217cs" defer></script><script src="js/trilingual-search.js?v=20261217cs" defer></script><script src="js/place-map.js?v=20261217cs" defer></script>
 </body></html>"""
     (ROOT / "map.html").write_text(page, encoding="utf-8")
     # sitemap-এ /map ও /food-map নিশ্চিত (sitemap আগেই তৈরি হয়ে যায়)
@@ -1779,6 +1779,31 @@ def place_map_home(posts):
     print(f"map.html built; place pins: {len(pins)} pins, " +
           ", ".join(f"{c} {counts[c]}" for c, _i, _k in PLACE_CATEGORIES))
 
+
+def _real_bd_map_defs():
+    """আসল geoBoundaries জেলা-সীমানা (js/map.js) হালকা সরল করে একবারই
+    <defs>-এ — হোমপেজের দুই ম্যাপ কার্ডই <use> দিয়ে একই আসল ম্যাপ দেখায়।"""
+    import math as _math
+    _js = (ROOT / "js" / "map.js").read_text(encoding="utf-8")
+    _paths = re.findall(r'^    "?[a-z-]+"?:"(M[^"]+)"', _js, re.M)
+    def _dp(pts, tol=2.0):
+        if len(pts) < 3:
+            return pts
+        (ax, ay), (bx, by) = pts[0], pts[-1]
+        dx, dy = bx - ax, by - ay
+        den = _math.hypot(dx, dy) or 1.0
+        dists = [abs(dy * x - dx * y + bx * ay - by * ax) / den for x, y in pts]
+        i = max(range(len(pts)), key=lambda k: dists[k])
+        if dists[i] <= tol:
+            return [pts[0], pts[-1]]
+        return _dp(pts[:i + 1], tol)[:-1] + _dp(pts[i:], tol)
+    out = []
+    for d in _paths[:64]:
+        pts = [(float(x), float(y)) for x, y in re.findall(r"([0-9.]+),([0-9.]+)", d)]
+        q = _dp(pts)
+        out.append('<path d="M' + "L".join(f"{x:.0f},{y:.0f}" for x, y in q) + 'Z"/>')
+    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true">'
+            '<defs><g id="homeBdDistricts">' + "".join(out) + "</g></defs></svg>")
 
 def homepage_layout_home():
     """হোমপেজের সাজ: হিরো -> জনপ্রিয় -> বিভাগ -> মাসিক -> টুলবক্স
@@ -1841,7 +1866,9 @@ def homepage_layout_home():
     pins_file = ROOT / "js" / "place-pins-data.js"
     pin_count = pins_file.read_text(encoding="utf-8").count('"slug":') if pins_file.exists() else 0
     bn_digits = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+    real_map_defs = _real_bd_map_defs()
     previews = f"""<!-- ===== MAP PREVIEWS ===== -->
+  {real_map_defs}
   <section class="section home-map-section" id="map-previews">
     <div class="container">
       <div class="section-head">
@@ -1857,10 +1884,10 @@ def homepage_layout_home():
             <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" focusable="false">
               <defs><linearGradient id="homeMapSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset="1" stop-color="#ffedd5"/></linearGradient></defs>
               <rect width="560" height="220" fill="url(#homeMapSky)"/>
-              <g fill="#fff" stroke="#fdba74" stroke-width="2"><path d="M92 28l82-12 38 48-28 52-78 4-42-42z"/><path d="M174 16l92 8 26 58-52 38-56-4-28-52z"/><path d="M266 24l96-8 54 42-34 62-92-2-48-36z"/><path d="M64 78l42 42-12 58-58-18-8-58z"/><path d="M106 120l78-4 30 58-66 28-54-24z"/><path d="M184 116l56 4 42 52-68 30-66-28z"/><path d="M240 120l52-2 90 2 34 52-82 30-52-30z"/><path d="M382 120l34-62 58 20 10 66-68 28z"/></g>
-              <path class="map-preview-route" d="M92 154Q190 62 282 112T462 76" fill="none" stroke="#e85d04" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
-              <g class="map-preview-pins"><circle cx="92" cy="154" r="13"/><circle cx="282" cy="112" r="13"/><circle cx="462" cy="76" r="13"/><circle cx="92" cy="154" r="5"/><circle cx="282" cy="112" r="5"/><circle cx="462" cy="76" r="5"/></g>
-              <g class="map-preview-labels"><text x="92" y="188">ঢাকা</text><text x="282" y="92">সিলেট</text><text x="462" y="52">কক্সবাজার</text></g>
+              <use href="#homeBdDistricts" class="home-real-map home-real-map-light" transform="translate(196,4) scale(.325)"/>
+              <path class="map-preview-route" d="M273 104Q306 66 320 67Q338 112 324 186" fill="none" stroke="#e85d04" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+              <g class="map-preview-pins"><circle cx="273" cy="104" r="10"/><circle cx="320" cy="67" r="10"/><circle cx="324" cy="186" r="10"/><circle cx="273" cy="104" r="4"/><circle cx="320" cy="67" r="4"/><circle cx="324" cy="186" r="4"/></g>
+              <g class="map-preview-labels"><text x="248" y="100">ঢাকা</text><text x="320" y="48">সিলেট</text><text x="352" y="190">কক্সবাজার</text></g>
             </svg>
             <span class="map-preview-badge">৬৪ জেলা · {str(pin_count).translate(bn_digits)} পিন</span>
           </span>
@@ -1877,11 +1904,10 @@ def homepage_layout_home():
             <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" focusable="false">
               <rect width="560" height="220" fill="#1c1917"/>
               <circle cx="472" cy="34" r="92" fill="#e85d04" opacity=".22"/><circle cx="72" cy="202" r="96" fill="#ffb703" opacity=".16"/>
-              <path d="M54 168Q168 72 282 126T506 62" fill="none" stroke="#ffb703" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
-              <g><circle cx="150" cy="112" r="58" fill="#fff7ed"/><circle cx="150" cy="112" r="43" fill="#ffedd5"/><circle cx="150" cy="112" r="25" fill="#e85d04"/><circle cx="137" cy="99" r="7" fill="#ffb703"/><circle cx="164" cy="121" r="6" fill="#fff"/></g>
-              <g><circle cx="352" cy="92" r="46" fill="#fff7ed"/><circle cx="352" cy="92" r="33" fill="#ffedd5"/><path d="M326 96q26-34 52 0q-26 22-52 0" fill="#c2410c"/><circle cx="352" cy="82" r="7" fill="#ffb703"/></g>
-              <g class="map-preview-pins"><circle cx="54" cy="168" r="12"/><circle cx="282" cy="126" r="12"/><circle cx="506" cy="62" r="12"/><circle cx="54" cy="168" r="4"/><circle cx="282" cy="126" r="4"/><circle cx="506" cy="62" r="4"/></g>
-              <g class="map-preview-food-labels"><text x="150" y="196">জেলার স্বাদ</text><text x="352" y="164">বিখ্যাত খাবার</text></g>
+              <use href="#homeBdDistricts" class="home-real-map home-real-map-dark" transform="translate(196,4) scale(.325)"/>
+              <path class="map-preview-route" d="M273 104Q306 66 320 67Q338 112 324 186" fill="none" stroke="#ffb703" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+              <g class="map-preview-food-plates"><circle cx="273" cy="104" r="17"/><circle cx="273" cy="104" r="10"/><circle cx="320" cy="67" r="15"/><circle cx="320" cy="67" r="8"/><circle cx="324" cy="186" r="15"/><circle cx="324" cy="186" r="8"/></g>
+              <g class="map-preview-food-labels"><text x="240" y="100">ঢাকা</text><text x="320" y="42">সিলেট</text><text x="358" y="190">কক্সবাজার</text></g>
             </svg>
             <span class="map-preview-badge">৬৪ জেলা · ২৭ জিআই পণ্য</span>
           </span>
@@ -1933,9 +1959,9 @@ def homepage_layout_home():
         # ফাঁকা লাইনের ভিড় কমানো
         text = re.sub(r"\n{4,}", "\n\n", text)
         if "js/holidays.js" in text:
-            text = re.sub(r'js/holidays\.js\?v=[^"\']+', 'js/holidays.js?v=20261217cr', text, count=1)
+            text = re.sub(r'js/holidays\.js\?v=[^"\']+', 'js/holidays.js?v=20261217cs', text, count=1)
         else:
-            text = text.replace("</body>", '<script src="js/holidays.js?v=20261217cr" defer></script>\n</body>', 1)
+            text = text.replace("</body>", '<script src="js/holidays.js?v=20261217cs" defer></script>\n</body>', 1)
         idx.write_text(text, encoding="utf-8")
         print("homepage layout: hero>popular>divisions>monthly>toolbox>stories>map-previews>holidays")
 
@@ -2070,14 +2096,14 @@ def main():
 <p>হোটেলের নাম, জেলা, এলাকা, ভাড়া আর ফোন নম্বর আমাদের ফেসবুক গ্রুপে পাঠান — যাচাই করে তালিকায় যোগ করা হবে।</p>
 <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
 </div></section>
-<script src="js/aliases.js?v=20261217cr" defer></script><script src="js/trilingual-search.js?v=20261217cr" defer></script>
-<script src="js/hotels.js?v=20261217cr" defer></script>"""
+<script src="js/aliases.js?v=20261217cs" defer></script><script src="js/trilingual-search.js?v=20261217cs" defer></script>
+<script src="js/hotels.js?v=20261217cs" defer></script>"""
     (ROOT / "hotels.html").write_text(
         shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
               "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",
               main_html, prefix="", current="hotels",
               canonical="https://habib2k30.github.io/vromon-ar-golpo/hotels",
-              extra_css='<link rel="stylesheet" href="css/hotels.min.css?v=20261217cr">', og_type="website",
+              extra_css='<link rel="stylesheet" href="css/hotels.min.css?v=20261217cs">', og_type="website",
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
                        "name": "হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
                        "description": "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়া।",
@@ -2104,8 +2130,8 @@ def main():
 <p>বাংলাদেশের সবচেয়ে পরিচিত জায়গাগুলো বিভাগ ও জেলা অনুযায়ী সাজানো এক পেজে।</p></div>
 <a class="btn btn-primary" href="famous">বিখ্যাত স্থান দেখুন →</a></div>
 </div></section>
-<script src="js/guides-data.js?v=20261217cr" defer></script>
-<script src="js/popular.js?v=20261217cr" defer></script>"""
+<script src="js/guides-data.js?v=20261217cs" defer></script>
+<script src="js/popular.js?v=20261217cs" defer></script>"""
     (ROOT / "popular.html").write_text(
         shell("জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
               "ভ্রমণ আর গল্পের জনপ্রিয় ভ্রমণ গাইড — কক্সবাজার, শ্রীমঙ্গল, সুন্দরবন, কুয়াকাটা, বান্দরবান, সিলেটসহ পাঠকদের পছন্দের গাইড।",
