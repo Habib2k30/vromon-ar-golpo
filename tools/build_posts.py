@@ -1875,7 +1875,7 @@ def homepage_layout_home():
         <div>
           <p class="kicker">ছুটির তালিকা ২০২৬</p>
           <h2>🏖️ সামনের সরকারি ছুটি</h2>
-          <p class="section-sub">পরের ছুটিগুলো আর টানা ছুটির সুযোগ — ভ্রমণের প্ল্যান সাজাতে।</p>
+          <p class="section-sub">পরের ছুটিগুলো আর ৩ দিন বা তার বেশি টানা ছুটির সুযোগ — ভ্রমণের প্ল্যান সাজাতে।</p>
         </div>
         <a class="text-link" href="public-holidays">সব ছুটি দেখুন →</a>
       </div>
@@ -1903,8 +1903,10 @@ def homepage_layout_home():
         text = text.replace("</main>", ordered + "</main>", 1)
         # ফাঁকা লাইনের ভিড় কমানো
         text = re.sub(r"\n{4,}", "\n\n", text)
-        if "js/holidays.js" not in text:
-            text = text.replace("</body>", '<script src="js/holidays.js?v=20261217ck" defer></script>\n</body>', 1)
+        if "js/holidays.js" in text:
+            text = re.sub(r'js/holidays\.js\?v=[^"\']+', 'js/holidays.js?v=20261217cl', text, count=1)
+        else:
+            text = text.replace("</body>", '<script src="js/holidays.js?v=20261217cl" defer></script>\n</body>', 1)
         idx.write_text(text, encoding="utf-8")
         print("homepage layout: hero>popular>divisions>monthly>toolbox>stories>map-previews>holidays")
 

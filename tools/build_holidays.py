@@ -42,7 +42,7 @@ HOLIDAYS = [
 # উপরের তালিকায় ২৭টি এন্ট্রি: ২০ মার্চের নির্বাহী ছুটিটি জুমাতুল বিদার নোটে ধরা
 # হয়েছে, তাই এন্ট্রি ২৭ কিন্তু প্রজ্ঞাপনের হিসাব ১৪+১৪=২৮ দিন।
 SOURCE_URL = "https://www.bb.org.bd/mediaroom/circulars/dos/nov162025dosl20e.pdf"
-CACHE = "20261217ck"
+CACHE = "20261217cl"
 
 JS = r"""
 (function(){
@@ -58,8 +58,9 @@ var today=todayDhaka();
 function diff(d){return Math.round((d-today)/86400000);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function isOff(d,set){var w=d.getDay();return w===5||w===6||set[d.toDateString()];}
-// টানা ছুটি (সরকারি ছুটি + শুক্র/শনি) হিসাব
-function longBreaks(minLen){minLen=minLen||3;
+// টানা ছুটির একই সংজ্ঞা হোমপেজ ও ছুটির পেজে: সরকারি ছুটি + শুক্র/শনি মিলিয়ে কমপক্ষে ৩ দিন
+var LONG_BREAK_MIN_DAYS=3;
+function longBreaks(){var minLen=LONG_BREAK_MIN_DAYS;
   var set={};H.forEach(function(h){set[parse(h.date).toDateString()]=1;});
   var runs=[],start=null;
   for(var i=0;i<370;i++){var d=new Date(2026,0,1+i);
@@ -78,9 +79,10 @@ function card(x){var dd=diff(x.d);
   '<p class="holiday-count">'+(dd===0?"🎉 আজই ছুটি!":dd===1?"আগামীকাল":"আর "+bn(dd)+" দিন বাকি")+'</p></div></article>';}
 // হোমপেজ ছোট সেকশন
 var home=document.getElementById("homeHolidays");
-if(home){var nx=nextHolidays(3),lb=longBreaks(3).filter(function(r){return r.hasHoliday;})[0]||longBreaks(2).filter(function(r){return r.hasHoliday;})[0];
+if(home){var nx=nextHolidays(3),lb=longBreaks().filter(function(r){return r.hasHoliday;})[0];
   home.innerHTML=(nx.length?nx.map(card).join(""):'<p class="holiday-empty">২০২৬ সালের সরকারি ছুটি শেষ — নতুন বছরের তালিকা এলে এখানে আসবে।</p>')+
-  (lb?'<p class="holiday-long">🧳 পরের টানা ছুটি: <strong>'+fmt(lb.start)+' – '+fmt(lb.end)+'</strong> ('+bn(lb.len)+' দিন, সাপ্তাহিক ছুটিসহ)</p>':"");}
+  (lb?'<p class="holiday-long">🧳 পরের টানা ছুটি (৩ দিন বা তার বেশি): <strong>'+fmt(lb.start)+' – '+fmt(lb.end)+'</strong> ('+bn(lb.len)+' দিন, সাপ্তাহিক ছুটিসহ)</p>'
+      :(nx.length?'<p class="holiday-long">🧳 সামনে ৩ দিন বা তার বেশি টানা ছুটি নেই।</p>':""));}
 // ছুটির পেজ: মাসভিত্তিক কার্ড + টানা ছুটি
 var page=document.getElementById("holidayMonths");
 if(page){var html="";
@@ -89,10 +91,10 @@ if(page){var html="";
     (items.length?items.map(function(h){return card({h:h,d:parse(h.date)});}).join(""):'<p class="holiday-empty">এই মাসে সরকারি ছুটি নেই।</p>')+'</section>';}
   page.innerHTML=html;
   var lbEl=document.getElementById("holidayLongBreaks");
-  if(lbEl){var runs=longBreaks(3).filter(function(r){return r.hasHoliday;});
+  if(lbEl){var runs=longBreaks().filter(function(r){return r.hasHoliday;});
     lbEl.innerHTML=runs.length?runs.map(function(r){
       return '<li><strong>'+fmt(r.start)+' – '+fmt(r.end)+'</strong> · টানা '+bn(r.len)+' দিন'+(r.start<=today&&r.end>=today?' <span class="holiday-now">চলছে</span>':"")+'</li>';}).join("")
-      :'<li>সামনে টানা ছুটি নেই।</li>';}
+      :'<li>সামনে ৩ দিন বা তার বেশি টানা ছুটি নেই।</li>';}
   var nxEl=document.getElementById("holidayNext");
   if(nxEl){var n1=nextHolidays(1)[0];
     nxEl.innerHTML=n1?('পরের ছুটি: <strong>'+esc(n1.h.name)+'</strong> — '+fmt(n1.d)+' ('+DAYS[n1.d.getDay()]+'), '+(diff(n1.d)===0?"আজই!":"আর "+bn(diff(n1.d))+" দিন বাকি"))
@@ -129,7 +131,7 @@ def main():
       </div>
       <p class="holiday-next" id="holidayNext" aria-live="polite">পরের ছুটি হিসাব হচ্ছে…</p>
       <div class="holiday-longbox">
-        <h2>🧳 সামনের টানা ছুটি (সাপ্তাহিক ছুটিসহ)</h2>
+        <h2>🧳 সামনের টানা ছুটি (৩ দিন বা তার বেশি, সাপ্তাহিক ছুটিসহ)</h2>
         <ul id="holidayLongBreaks"><li>হিসাব হচ্ছে…</li></ul>
       </div>
       <div id="holidayMonths"></div>
