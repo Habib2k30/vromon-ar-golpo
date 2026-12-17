@@ -643,7 +643,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261217cr" defer></script><script src="{p}js/tips.js?v=20261217cr" defer></script><script src="{p}js/footer-bus.js?v=20261217cr" defer></script><script src="{p}js/lang.js?v=20261217cr" defer></script><script src="{p}js/auth.js?v=20261217cr" defer></script><script src="{p}js/notifications.js?v=20261217cr" defer></script><script src="{p}js/cookie-consent.js?v=20261217cr" defer></script>'''
+<script src="{p}js/menu.js?v=20261217cv" defer></script><script src="{p}js/tips.js?v=20261217cv" defer></script><script src="{p}js/footer-bus.js?v=20261217cv" defer></script><script src="{p}js/lang.js?v=20261217cv" defer></script><script src="{p}js/auth.js?v=20261217cv" defer></script><script src="{p}js/notifications.js?v=20261217cv" defer></script><script src="{p}js/cookie-consent.js?v=20261217cv" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -697,7 +697,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])], image=(cover[0] if cover else None))}
-<link rel="stylesheet" href="../css/style.min.css?v=20261217cr"><link rel="stylesheet" href="../css/district.min.css?v=20261217cr">
+<link rel="stylesheet" href="../css/style.min.css?v=20261217cv"><link rel="stylesheet" href="../css/district.min.css?v=20261217cv">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -732,7 +732,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></section>
 </main>
 {FOOTER}
-<script src="../js/toc.js?v=20261217cr" defer></script>
+<script src="../js/toc.js?v=20261217cv" defer></script>
 </body></html>"""
 
 def summary_article(slug, name):
@@ -815,7 +815,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261217cr"><link rel="stylesheet" href="../css/district.min.css?v=20261217cr">
+<link rel="stylesheet" href="../css/style.min.css?v=20261217cv"><link rel="stylesheet" href="../css/district.min.css?v=20261217cv">
 </head><body>
 {HEADER}
 <main id="main" tabindex="-1">

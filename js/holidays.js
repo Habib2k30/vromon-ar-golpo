@@ -86,7 +86,7 @@ if(page){
       :'<p class="holiday-empty">এ বছর ৩ দিন বা তার বেশি টানা ছুটি নেই।</p>';}
 
   function monthArt(m){
-    var sky='<rect width="400" height="150" fill="#fff1df"/><circle cx="330" cy="38" r="24" fill="#ffb703"/>';
+    var sky='<defs><linearGradient id="holSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset=".55" stop-color="#ffedd5"/><stop offset="1" stop-color="#fed7aa"/></linearGradient></defs><rect width="800" height="160" fill="url(#holSky)"/><circle cx="690" cy="38" r="25" fill="#ffb703"/><circle cx="690" cy="38" r="42" fill="#ffb703" opacity=".18"/><path d="M0 142 Q130 112 260 136 T520 134 T800 128 V160 H0Z" fill="#292524" opacity=".12"/><path d="M28 126 q42-22 84 0M688 126 q42-22 84 0" stroke="#e85d04" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13" fill="none"/>';
     var scenes=[
     '<path d="M0 118 Q90 62 180 112 T400 104 V150 H0Z" fill="#1c1917"/><path d="M42 118l24-58 24 58M292 116l28-70 28 70" stroke="#e85d04" stroke-width="9" fill="none"/>',
     '<path d="M0 128h400v22H0z" fill="#1c1917"/><path d="M150 128V48l18 80M190 128V28l20 100M232 128V55l16 73" fill="#292524"/><circle cx="200" cy="42" r="17" fill="#e85d04"/>',
@@ -100,7 +100,7 @@ if(page){
     '<path d="M92 108q36 30 72 0l-12 24H104zM236 108q36 30 72 0l-12 24h-48z" fill="#1c1917"/><path d="M128 64q20 28 0 44-20-16 0-44M272 64q20 28 0 44-20-16 0-44" fill="#e85d04"/><circle cx="128" cy="92" r="8" fill="#ffb703"/><circle cx="272" cy="92" r="8" fill="#ffb703"/>',
     '<path d="M0 124q100-34 200-8t200-4v38H0z" fill="#1c1917"/><path d="M96 122V58M96 58q42 8 34 44M96 82q-38-2-34 34M304 122V48M304 48q42 8 34 44M304 76q-38-2-34 34" stroke="#e85d04" stroke-width="8" fill="none"/>',
     '<path d="M0 130h400v20H0z" fill="#1c1917"/><path d="M150 130l28-92 16 92M206 130l16-92 28 92" fill="#292524"/><path d="M318 130l28-76 28 76z" fill="#e85d04"/><circle cx="346" cy="42" r="9" fill="#ffb703"/>'];
-    return '<div class="hol-month-art" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" focusable="false">'+sky+scenes[m]+'</svg></div>';
+    return '<div class="hol-month-art" aria-hidden="true"><svg viewBox="0 0 800 160" preserveAspectRatio="xMidYMid meet" focusable="false">'+sky+'<g transform="translate(200 5)">'+scenes[m]+'</g></svg></div>';
   }
   var byDate={};H.forEach(function(h){(byDate[h.date]=byDate[h.date]||[]).push(h);});
   var weekHeads=["রবি","সোম","মঙ্গল","বুধ","বৃহস্পতি","শুক্র","শনি"],html="";
@@ -112,7 +112,7 @@ if(page){
       sticky='<aside class="hol-sticky-note" aria-label="পরের সরকারি ছুটির কাউন্টডাউন"><span>📌 পরের ছুটি</span><strong>'+
         (dd===0?"আজই ছুটি!":dd===1?"আগামীকাল":bn(dd)+" দিন পরে")+'</strong><small>'+esc(n1.h.name)+'<br>'+bn(n1.d.getDate())+' '+MONTHS[n1.d.getMonth()]+' '+bn(n1.d.getFullYear())+'</small></aside>';}
     html+='<section class="hol-month'+(today.getFullYear()===year&&today.getMonth()===m?' is-current':'')+'" aria-label="'+MONTHS[m]+' '+bn(year)+' ক্যালেন্ডার">'+
-      '<div class="hol-spiral" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+monthArt(m)+sticky+
+       '<div class="hol-spiral" aria-hidden="true">'+Array(14).join('<i></i>')+'</div>'+monthArt(m)+sticky+
       '<header><h3>'+MONTHS[m]+' <small>'+bn(year)+'</small></h3><span>'+(dayCount?bn(dayCount)+' দিন ছুটি':'ছুটি নেই')+'</span></header><div class="hol-month-body">'+
       '<div class="hol-week" aria-hidden="true">'+weekHeads.map(function(w,i){return '<span'+(i>=5?' class="is-weekend"':'')+'>'+w+'</span>';}).join("")+'</div><div class="hol-days">';
     for(var b=0;b<first.getDay();b++)html+='<span class="hol-day is-blank" aria-hidden="true"></span>';
