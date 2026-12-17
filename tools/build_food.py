@@ -188,12 +188,12 @@ def build_food_map_page():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217cx"><link rel="stylesheet" href="css/food.min.css?v=20261217cx">
+<link rel="stylesheet" href="css/style.min.css?v=20261217cy"><link rel="stylesheet" href="css/food.min.css?v=20261217cy">
 </head><body>
 {header("", "food-map")}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261217cx" defer></script><script src="js/trilingual-search.js?v=20261217cx" defer></script><script src="js/food-data.js?v={CACHE_V}" defer></script><script src="js/map-zoom.js?v=20261217cx" defer></script><script src="js/food-map.js?v=20261217cx" defer></script>
+<script src="js/aliases.js?v=20261217cy" defer></script><script src="js/trilingual-search.js?v=20261217cy" defer></script><script src="js/food-data.js?v={CACHE_V}" defer></script><script src="js/map-zoom.js?v=20261217cy" defer></script><script src="js/food-map.js?v=20261217cy" defer></script>
 </body></html>'''
     (ROOT / "food-map.html").write_text(page, encoding="utf-8")
     # হোমপেজের পুরোনো বড় খাবার-ম্যাপ সেকশন/লোডার সরানো (প্রিভিউ কার্ড build_posts বসায়)
@@ -264,7 +264,7 @@ def main():
   <a class="food-modal-btn" id="foodModalLink" href="#">জেলা গাইড পড়ুন →</a>
  </div>
 </div>
-<script src="js/aliases.js?v=20261217cx"></script><script src="js/trilingual-search.js?v=20261217cx"></script>
+<script src="js/aliases.js?v=20261217cy"></script><script src="js/trilingual-search.js?v=20261217cy"></script>
 <script>
 (function(){{
 var q=document.getElementById('foodSearch'),grid=document.getElementById('foodGrid'),
@@ -317,7 +317,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 (function(){{
 var bc=document.getElementById('foodViewCards'),bm=document.getElementById('foodViewMap'),
 grid=document.getElementById('foodGrid'),sec=document.getElementById('foodMapSection'),loaded=false;
-function loadMap(){{if(loaded)return;loaded=true;["js/aliases.js?v=20261217cx","js/trilingual-search.js?v=20261217cx","js/food-data.js?v=20261217cx","js/map-zoom.js?v=20261217cx","js/food-map.js?v=20261217cx"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
+function loadMap(){{if(loaded)return;loaded=true;["js/aliases.js?v=20261217cy","js/trilingual-search.js?v=20261217cy","js/food-data.js?v=20261217cy","js/map-zoom.js?v=20261217cy","js/food-map.js?v=20261217cy"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
 function show(map){{grid.hidden=map;sec.hidden=!map;
 bc.classList.toggle('active',!map);bm.classList.toggle('active',map);
 bc.setAttribute('aria-selected',String(!map));bm.setAttribute('aria-selected',String(map));
@@ -349,7 +349,7 @@ if(location.hash==='#map')show(true);
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217cx"><link rel="stylesheet" href="css/food.min.css?v=20261217cx">
+<link rel="stylesheet" href="css/style.min.css?v=20261217cy"><link rel="stylesheet" href="css/food.min.css?v=20261217cy">
 </head><body>
 {header("", "food")}
 <main>{main_html}</main>
