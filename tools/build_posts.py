@@ -1904,9 +1904,9 @@ def homepage_layout_home():
         # ফাঁকা লাইনের ভিড় কমানো
         text = re.sub(r"\n{4,}", "\n\n", text)
         if "js/holidays.js" in text:
-            text = re.sub(r'js/holidays\.js\?v=[^"\']+', 'js/holidays.js?v=20261217cl', text, count=1)
+            text = re.sub(r'js/holidays\.js\?v=[^"\']+', 'js/holidays.js?v=20261217cm', text, count=1)
         else:
-            text = text.replace("</body>", '<script src="js/holidays.js?v=20261217cl" defer></script>\n</body>', 1)
+            text = text.replace("</body>", '<script src="js/holidays.js?v=20261217cm" defer></script>\n</body>', 1)
         idx.write_text(text, encoding="utf-8")
         print("homepage layout: hero>popular>divisions>monthly>toolbox>stories>map-previews>holidays")
 
