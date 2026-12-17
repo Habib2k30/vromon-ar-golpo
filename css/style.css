@@ -2260,3 +2260,42 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 @media(max-width:760px){.hol-page{padding-top:28px}.hol-hero{padding:28px 20px;border-radius:26px}.hol-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.hol-stats div{padding:13px 10px}.hol-stats strong{font-size:1.75rem}.hol-stats span{font-size:.88rem}.hol-stats small{display:none}.hol-block-head{display:block}.hol-block-head>p,.hol-legend{margin-top:12px}.hol-ticket-grid,.hol-calendar-grid{grid-template-columns:1fr}.hol-hang-date{font-size:5.4rem}}
 @media(max-width:460px){.hol-stats{grid-template-columns:1fr}.hol-stats div{display:grid;grid-template-columns:64px 1fr;align-items:center}.hol-stats span{margin:0}.hol-btn{width:100%}.hol-ticket{grid-template-columns:1fr 88px}.hol-ticket::before,.hol-ticket::after{right:76px}.hol-ticket-main{padding:20px}.hol-month{padding:17px}.hol-month-list p{grid-template-columns:72px 1fr}}
 @media(prefers-reduced-motion:reduce){.hol-btn,.hol-hang-wrap{transition:none}.hol-hang-wrap{transform:none}}
+
+/* spiral month calendar cards */
+.hol-month{position:relative;padding:18px 0 0;overflow:visible;border-radius:24px;background:#fff}
+.hol-spiral{position:absolute;z-index:3;top:-13px;left:22px;right:22px;display:flex;justify-content:space-between;pointer-events:none}
+.hol-spiral i{width:13px;height:30px;border:4px solid #292524;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 2px #fff}
+.hol-month-art{height:128px;overflow:hidden;border-radius:23px 23px 0 0;background:#fff1df}
+.hol-month-art svg{display:block;width:100%;height:100%}
+.hol-month>header{margin:0;padding:15px 20px;background:linear-gradient(120deg,#17120e,#3a2415);color:#fff}
+.hol-month>header h3{color:#fff}.hol-month>header h3 small{color:#fed7aa;font-size:.95rem}
+.hol-month>header span{padding:5px 11px;border-radius:999px;background:#e85d04;color:#fff;white-space:nowrap}
+.hol-month-body{padding:18px 20px 20px}
+.hol-day{border-radius:50%;background:transparent}
+.hol-day.is-weekend{background:#fff4ea;color:#c2410c}
+.hol-day.is-holiday{border-radius:50%;background:#fff;color:#c2410c;box-shadow:inset 0 0 0 3px #e85d04}
+.hol-day.is-holiday i{background:#e85d04}
+.hol-day.is-today{box-shadow:inset 0 0 0 3px #17120e}
+.hol-day.is-holiday.is-today{box-shadow:inset 0 0 0 3px #17120e,0 0 0 3px #ffb703}
+.hol-month-list em{display:block;color:#78716c;font-style:normal;font-weight:600;font-size:.88rem}
+@media(max-width:460px){.hol-month{padding-top:16px}.hol-month-art{height:104px}.hol-month-body{padding:15px 14px 17px}.hol-month>header{padding:13px 15px}}
+
+/* one-month page-flip calendar */
+.hol-cal-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:780px;margin:0 auto 22px}
+.hol-cal-controls button{min-height:48px;padding:10px 18px;border:2px solid #17120e;border-radius:999px;background:#fff;color:#17120e;font:inherit;font-weight:800;cursor:pointer}
+.hol-cal-controls button:hover,.hol-cal-controls button:focus-visible{background:#17120e;color:#fff}
+.hol-cal-controls strong{color:#c2410c;text-align:center}
+.hol-calendar-grid{display:block;max-width:780px;margin:0 auto;padding:16px 4px 8px;overflow:hidden;perspective:1400px;touch-action:pan-y;outline-offset:4px}
+.hol-cal-track{display:flex;align-items:flex-start;transition:transform .52s cubic-bezier(.22,.8,.28,1);will-change:transform}
+.hol-cal-track>.hol-month{flex:0 0 100%;min-width:0}
+.hol-cal-track.flip-next{animation:holFlipNext .52s ease}
+.hol-cal-track.flip-prev{animation:holFlipPrev .52s ease}
+@keyframes holFlipNext{0%{filter:brightness(1)}45%{filter:brightness(.94)}100%{filter:brightness(1)}}
+@keyframes holFlipPrev{0%{filter:brightness(1)}45%{filter:brightness(.94)}100%{filter:brightness(1)}}
+.hol-cal-track>.hol-month{transform-origin:left center}
+.hol-cal-track.flip-next>.hol-month{animation:holPageNext .52s ease}
+.hol-cal-track.flip-prev>.hol-month{transform-origin:right center;animation:holPagePrev .52s ease}
+@keyframes holPageNext{0%{rotate:y 0deg}45%{rotate:y -7deg}100%{rotate:y 0deg}}
+@keyframes holPagePrev{0%{rotate:y 0deg}45%{rotate:y 7deg}100%{rotate:y 0deg}}
+@media(max-width:560px){.hol-cal-controls button{padding:9px 12px;font-size:.9rem}.hol-cal-controls strong{font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){.hol-cal-track{transition:none}.hol-cal-track.flip-next,.hol-cal-track.flip-prev,.hol-cal-track.flip-next>.hol-month,.hol-cal-track.flip-prev>.hol-month{animation:none}}

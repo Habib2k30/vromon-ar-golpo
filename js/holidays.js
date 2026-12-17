@@ -1,5 +1,5 @@
 // সরকারি ছুটি ২০২৬ — tools/build_holidays.py দিয়ে তৈরি, হাতে বদলাবেন না
-window.HOLIDAYS_2026 = [{"date": "2026-02-04", "name": "শবে বরাত", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-02-21", "name": "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-03-17", "name": "শবে কদর", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-03-19", "name": "ঈদুল ফিতরের ছুটি (ঈদের আগে)", "type": "নির্বাহী আদেশ", "moon": true, "note": "ঈদুল ফিতর উপলক্ষে মোট ৫ দিনের ছুটির অংশ"}, {"date": "2026-03-20", "name": "জুমাতুল বিদা", "type": "সাধারণ ছুটি", "moon": true, "note": "একই দিনে ঈদুল ফিতরের আগের দিনের নির্বাহী ছুটিও পড়েছে"}, {"date": "2026-03-21", "name": "ঈদুল ফিতর", "type": "সাধারণ ছুটি", "moon": true, "note": ""}, {"date": "2026-03-22", "name": "ঈদুল ফিতরের ছুটি (ঈদের পরে)", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-03-23", "name": "ঈদুল ফিতরের ছুটি (ঈদের পরে)", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-03-26", "name": "স্বাধীনতা ও জাতীয় দিবস", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-04-13", "name": "চৈত্র সংক্রান্তি", "type": "সাধারণ ছুটি", "moon": false, "note": "শুধু রাঙ্গামাটি, খাগড়াছড়ি ও বান্দরবান পার্বত্য জেলায়"}, {"date": "2026-04-14", "name": "পহেলা বৈশাখ (বাংলা নববর্ষ)", "type": "নির্বাহী আদেশ", "moon": false, "note": ""}, {"date": "2026-05-01", "name": "মে দিবস", "type": "সাধারণ ছুটি", "moon": false, "note": "একই দিনে বুদ্ধপূর্ণিমাও"}, {"date": "2026-05-01", "name": "বুদ্ধপূর্ণিমা (বৈশাখী পূর্ণিমা)", "type": "সাধারণ ছুটি", "moon": true, "note": "একই দিনে মে দিবসও"}, {"date": "2026-05-26", "name": "ঈদুল আজহার ছুটি (ঈদের আগে)", "type": "নির্বাহী আদেশ", "moon": true, "note": "ঈদুল আজহা উপলক্ষে মোট ৬ দিনের ছুটির অংশ"}, {"date": "2026-05-27", "name": "ঈদুল আজহার ছুটি (ঈদের আগে)", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-05-28", "name": "ঈদুল আজহা", "type": "সাধারণ ছুটি", "moon": true, "note": ""}, {"date": "2026-05-29", "name": "ঈদুল আজহার ছুটি (ঈদের পরে)", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-05-30", "name": "ঈদুল আজহার ছুটি (ঈদের পরে)", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-05-31", "name": "ঈদুল আজহার ছুটি (ঈদের পরে)", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-06-26", "name": "আশুরা", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-08-05", "name": "জুলাই গণ-অভ্যুত্থান দিবস", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-08-26", "name": "ঈদে মিলাদুন্নবী (সা.)", "type": "সাধারণ ছুটি", "moon": true, "note": ""}, {"date": "2026-09-04", "name": "শ্রীকৃষ্ণের জন্মাষ্টমী", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-10-20", "name": "দুর্গাপূজা (মহানবমী)", "type": "নির্বাহী আদেশ", "moon": false, "note": "দুর্গাপূজায় মোট ২ দিনের ছুটির অংশ"}, {"date": "2026-10-21", "name": "দুর্গাপূজা (বিজয়া দশমী)", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-12-16", "name": "বিজয় দিবস", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-12-25", "name": "যিশুখ্রিস্টের জন্মদিন (বড়দিন)", "type": "সাধারণ ছুটি", "moon": false, "note": ""}];
+window.HOLIDAYS_2026 = [{"date": "2026-02-04", "name": "শবে বরাত", "en": "Shab-e-Barat", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-02-21", "name": "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস", "en": "Language Martyrs' Day", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-03-17", "name": "শবে কদর", "en": "Shab-e-Qadr", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-03-19", "name": "ঈদুল ফিতরের ছুটি (ঈদের আগে)", "en": "Eid-ul-Fitr Holiday", "type": "নির্বাহী আদেশ", "moon": true, "note": "ঈদুল ফিতর উপলক্ষে মোট ৫ দিনের ছুটির অংশ"}, {"date": "2026-03-20", "name": "জুমাতুল বিদা", "en": "Jumatul Bidah", "type": "সাধারণ ছুটি", "moon": true, "note": "একই দিনে ঈদুল ফিতরের আগের দিনের নির্বাহী ছুটিও পড়েছে"}, {"date": "2026-03-21", "name": "ঈদুল ফিতর", "en": "Eid-ul-Fitr", "type": "সাধারণ ছুটি", "moon": true, "note": ""}, {"date": "2026-03-22", "name": "ঈদুল ফিতরের ছুটি (ঈদের পরে)", "en": "Eid-ul-Fitr Holiday", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-03-23", "name": "ঈদুল ফিতরের ছুটি (ঈদের পরে)", "en": "Eid-ul-Fitr Holiday", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-03-26", "name": "স্বাধীনতা ও জাতীয় দিবস", "en": "Independence Day", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-04-13", "name": "চৈত্র সংক্রান্তি", "en": "Chaitra Sankranti", "type": "সাধারণ ছুটি", "moon": false, "note": "শুধু রাঙ্গামাটি, খাগড়াছড়ি ও বান্দরবান পার্বত্য জেলায়"}, {"date": "2026-04-14", "name": "পহেলা বৈশাখ (বাংলা নববর্ষ)", "en": "Bengali New Year", "type": "নির্বাহী আদেশ", "moon": false, "note": ""}, {"date": "2026-05-01", "name": "মে দিবস", "en": "May Day", "type": "সাধারণ ছুটি", "moon": false, "note": "একই দিনে বুদ্ধপূর্ণিমাও"}, {"date": "2026-05-01", "name": "বুদ্ধপূর্ণিমা (বৈশাখী পূর্ণিমা)", "en": "Buddha Purnima", "type": "সাধারণ ছুটি", "moon": true, "note": "একই দিনে মে দিবসও"}, {"date": "2026-05-26", "name": "ঈদুল আজহার ছুটি (ঈদের আগে)", "en": "Eid-ul-Adha Holiday", "type": "নির্বাহী আদেশ", "moon": true, "note": "ঈদুল আজহা উপলক্ষে মোট ৬ দিনের ছুটির অংশ"}, {"date": "2026-05-27", "name": "ঈদুল আজহার ছুটি (ঈদের আগে)", "en": "Eid-ul-Adha Holiday", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-05-28", "name": "ঈদুল আজহা", "en": "Eid-ul-Adha", "type": "সাধারণ ছুটি", "moon": true, "note": ""}, {"date": "2026-05-29", "name": "ঈদুল আজহার ছুটি (ঈদের পরে)", "en": "Eid-ul-Adha Holiday", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-05-30", "name": "ঈদুল আজহার ছুটি (ঈদের পরে)", "en": "Eid-ul-Adha Holiday", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-05-31", "name": "ঈদুল আজহার ছুটি (ঈদের পরে)", "en": "Eid-ul-Adha Holiday", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-06-26", "name": "আশুরা", "en": "Ashura", "type": "নির্বাহী আদেশ", "moon": true, "note": ""}, {"date": "2026-08-05", "name": "জুলাই গণ-অভ্যুত্থান দিবস", "en": "July Mass Uprising Day", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-08-26", "name": "ঈদে মিলাদুন্নবী (সা.)", "en": "Eid-e-Miladunnabi", "type": "সাধারণ ছুটি", "moon": true, "note": ""}, {"date": "2026-09-04", "name": "শ্রীকৃষ্ণের জন্মাষ্টমী", "en": "Janmashtami", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-10-20", "name": "দুর্গাপূজা (মহানবমী)", "en": "Durga Puja (Mahanabami)", "type": "নির্বাহী আদেশ", "moon": false, "note": "দুর্গাপূজায় মোট ২ দিনের ছুটির অংশ"}, {"date": "2026-10-21", "name": "দুর্গাপূজা (বিজয়া দশমী)", "en": "Durga Puja (Bijoya Dashami)", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-12-16", "name": "বিজয় দিবস", "en": "Victory Day", "type": "সাধারণ ছুটি", "moon": false, "note": ""}, {"date": "2026-12-25", "name": "যিশুখ্রিস্টের জন্মদিন (বড়দিন)", "en": "Christmas Day", "type": "সাধারণ ছুটি", "moon": false, "note": ""}];
 
 (function(){
 "use strict";
@@ -71,12 +71,32 @@ if(page){
       '<p>'+fmt(r.start)+' – '+fmt(r.end)+'</p><small>সরকারি ছুটির সঙ্গে শুক্র-শনি মিলিয়ে হিসাব</small></div>'+
       '<div class="hol-ticket-stub"><strong>'+bn(r.len)+'</strong><span>দিন<br>টানা</span></div></article>';}).join("")
       :'<p class="holiday-empty">এ বছর ৩ দিন বা তার বেশি টানা ছুটি নেই।</p>';}
+
+  function monthArt(m){
+    var sky='<rect width="400" height="150" fill="#fff1df"/><circle cx="330" cy="38" r="24" fill="#ffb703"/>';
+    var scenes=[
+    '<path d="M0 118 Q90 62 180 112 T400 104 V150 H0Z" fill="#1c1917"/><path d="M42 118l24-58 24 58M292 116l28-70 28 70" stroke="#e85d04" stroke-width="9" fill="none"/>',
+    '<path d="M0 128h400v22H0z" fill="#1c1917"/><path d="M150 128V48l18 80M190 128V28l20 100M232 128V55l16 73" fill="#292524"/><circle cx="200" cy="42" r="17" fill="#e85d04"/>',
+    '<path d="M0 126h400v24H0z" fill="#1c1917"/><rect x="178" y="24" width="8" height="104" fill="#292524"/><path d="M186 28h92l-22 24 22 24h-92z" fill="#e85d04"/><circle cx="220" cy="52" r="14" fill="#fff"/>',
+    '<circle cx="92" cy="48" r="28" fill="#e85d04"/><path d="M92 76q28 34-8 58M250 30l48 48-48 48-48-48z" fill="#ffb703"/><path d="M0 132q100-28 200 0t200 0v18H0z" fill="#1c1917"/>',
+    '<path d="M92 28a42 42 0 1 0 34 72 52 52 0 1 1-34-72" fill="#ffb703"/><path d="M210 128V76q48-48 96 0v52z" fill="#1c1917"/><rect x="250" y="94" width="16" height="34" rx="8" fill="#fff1df"/>',
+    '<ellipse cx="150" cy="52" rx="76" ry="34" fill="#292524"/><ellipse cx="238" cy="42" rx="62" ry="30" fill="#44403c"/><path d="M92 92l-14 34M160 92l-14 34M228 92l-14 34M296 92l-14 34" stroke="#e85d04" stroke-width="7" stroke-linecap="round"/><path d="M0 140q100-20 200 0t200 0v10H0z" fill="#1c1917"/>',
+    '<path d="M0 112q50-18 100 0t100 0 100 0 100 0v38H0z" fill="#1c1917"/><path d="M120 104q80 28 160 0l-24 22H146z" fill="#e85d04"/><rect x="196" y="42" width="7" height="62" fill="#292524"/><path d="M203 46l62 48h-62z" fill="#fff"/>',
+    '<circle cx="200" cy="72" r="38" fill="#e85d04"/><path d="M200 8v24M200 112v24M136 72h24M240 72h24M155 27l17 17M228 100l17 17M245 27l-17 17M172 100l-17 17" stroke="#ffb703" stroke-width="9" stroke-linecap="round"/><path d="M0 136h400v14H0z" fill="#1c1917"/>',
+    '<path d="M200 132q-74-64-34-112 44 42 34 112M200 132q74-64 34-112-44 42-34 112M200 132V28" stroke="#1c1917" stroke-width="10" fill="none"/><circle cx="200" cy="54" r="18" fill="#e85d04"/><path d="M0 138h400v12H0z" fill="#292524"/>',
+    '<path d="M92 108q36 30 72 0l-12 24H104zM236 108q36 30 72 0l-12 24h-48z" fill="#1c1917"/><path d="M128 64q20 28 0 44-20-16 0-44M272 64q20 28 0 44-20-16 0-44" fill="#e85d04"/><circle cx="128" cy="92" r="8" fill="#ffb703"/><circle cx="272" cy="92" r="8" fill="#ffb703"/>',
+    '<path d="M0 124q100-34 200-8t200-4v38H0z" fill="#1c1917"/><path d="M96 122V58M96 58q42 8 34 44M96 82q-38-2-34 34M304 122V48M304 48q42 8 34 44M304 76q-38-2-34 34" stroke="#e85d04" stroke-width="8" fill="none"/>',
+    '<path d="M0 130h400v20H0z" fill="#1c1917"/><path d="M150 130l28-92 16 92M206 130l16-92 28 92" fill="#292524"/><path d="M318 130l28-76 28 76z" fill="#e85d04"/><circle cx="346" cy="42" r="9" fill="#ffb703"/>'];
+    return '<div class="hol-month-art" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" focusable="false">'+sky+scenes[m]+'</svg></div>';
+  }
   var byDate={};H.forEach(function(h){(byDate[h.date]=byDate[h.date]||[]).push(h);});
   var weekHeads=["রবি","সোম","মঙ্গল","বুধ","বৃহস্পতি","শুক্র","শনি"],html="";
   for(var m=0;m<12;m++){
     var first=new Date(2026,m,1),days=new Date(2026,m+1,0).getDate(),items=H.filter(function(h){return parse(h.date).getMonth()===m;});
+    var distinctDays={};items.forEach(function(h){distinctDays[h.date]=1;});var dayCount=Object.keys(distinctDays).length;
     html+='<section class="hol-month'+(today.getFullYear()===2026&&today.getMonth()===m?' is-current':'')+'" aria-label="'+MONTHS[m]+' '+bn(2026)+' ক্যালেন্ডার">'+
-      '<header><h3>'+MONTHS[m]+'</h3><span>'+(items.length?bn(items.length)+'টি ছুটির এন্ট্রি':'ছুটি নেই')+'</span></header>'+
+      '<div class="hol-spiral" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+monthArt(m)+
+      '<header><h3>'+MONTHS[m]+' <small>'+bn(2026)+'</small></h3><span>'+(dayCount?bn(dayCount)+' দিন ছুটি':'ছুটি নেই')+'</span></header><div class="hol-month-body">'+
       '<div class="hol-week" aria-hidden="true">'+weekHeads.map(function(w,i){return '<span'+(i>=5?' class="is-weekend"':'')+'>'+w+'</span>';}).join("")+'</div><div class="hol-days">';
     for(var b=0;b<first.getDay();b++)html+='<span class="hol-day is-blank" aria-hidden="true"></span>';
     for(var day=1;day<=days;day++){var d=new Date(2026,m,day),key="2026-"+String(m+1).padStart(2,"0")+"-"+String(day).padStart(2,"0"),hs=byDate[key]||[];
@@ -84,8 +104,30 @@ if(page){
       var label=fmt(d)+", "+DAYS[d.getDay()]+(hs.length?": "+hs.map(function(h){return h.name;}).join(", "):"");
       html+='<span class="'+cls+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+bn(day)+(hs.length?'<i aria-hidden="true"></i>':"")+'</span>';}
     html+='</div><div class="hol-month-list">'+(items.length?items.map(function(h){var d=parse(h.date);
-      return '<p><strong>'+bn(d.getDate())+' '+MONTHS[m]+'</strong><span>'+esc(h.name)+(h.moon?' 🌙':'')+'<small>'+DAYS[d.getDay()]+' · '+esc(h.type)+(h.note?' · '+esc(h.note):'')+'</small></span></p>';}).join("")
-      :'<p class="holiday-empty">এই মাসে সরকারি ছুটি নেই — শুক্র-শনিই ভরসা।</p>')+'</div></section>';}
-  page.innerHTML=html;
+      return '<p><strong>'+bn(d.getDate())+' '+MONTHS[m]+'</strong><span>'+esc(h.name)+(h.moon?' 🌙':'')+(h.en?' <em>'+esc(h.en)+'</em>':'')+'<small>'+DAYS[d.getDay()]+' · '+esc(h.type)+(h.note?' · '+esc(h.note):'')+'</small></span></p>';}).join("")
+      :'<p class="holiday-empty">এই মাসে সরকারি ছুটি নেই — শুক্র-শনিই ভরসা।</p>')+'</div></div></section>';}
+  page.innerHTML='<div class="hol-cal-track">'+html+'</div>';
+  var track=page.querySelector(".hol-cal-track"),slides=track.children;
+  var idx=(today.getFullYear()===2026?today.getMonth():0),animating=false;
+  function show(n,dir){
+    idx=(n+12)%12;
+    if(dir&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!animating){
+      animating=true;track.classList.remove("flip-next","flip-prev");void track.offsetWidth;
+      track.classList.add(dir>0?"flip-next":"flip-prev");
+      setTimeout(function(){track.classList.remove("flip-next","flip-prev");animating=false;},520);
+    }
+    track.style.transform="translateX(-"+(idx*100)+"%)";
+    for(var i=0;i<slides.length;i++)slides[i].setAttribute("aria-hidden",i===idx?"false":"true");
+    var lab=document.getElementById("holCalLabel");if(lab)lab.textContent=MONTHS[idx]+" "+bn(2026)+" · "+bn(idx+1)+"/"+bn(12);
+  }
+  var prev=document.getElementById("holCalPrev"),next=document.getElementById("holCalNext");
+  if(prev)prev.addEventListener("click",function(){show(idx-1,-1);});
+  if(next)next.addEventListener("click",function(){show(idx+1,1);});
+  page.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")show(idx-1,-1);if(e.key==="ArrowRight")show(idx+1,1);});
+  var tx=null,ty=null;
+  page.addEventListener("touchstart",function(e){tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;},{passive:true});
+  page.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)show(idx+(dx<0?1:-1),dx<0?1:-1);tx=ty=null;},{passive:true});
+  show(idx,0);
 }
 })();
