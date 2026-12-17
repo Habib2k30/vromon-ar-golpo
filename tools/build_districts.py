@@ -528,7 +528,7 @@ def header(p="", current=""):
     drop=(f'<span class="nav-item has-drop" data-district-menu>'
           f'<a href="{p}districts/"{drop_cur} aria-haspopup="true" aria-expanded="false">সমগ্র বাংলাদেশ <span class="caret" aria-hidden="true">▾</span></a></span>')
     # "ভ্রমণ আর গল্প" ড্রপডাউন (ভ্রমণ পোস্টের আগে): বিখ্যাত স্থান/খাবার/জনপ্রিয় গাইড
-    story_active=" active" if current in ("explore","famous","food","popular","submit") else ""
+    story_active=" active" if current in ("explore","famous","food","popular","submit","map","food-map","public-holidays") else ""
     def story_item(u,ico,t,sub):
         return (f'<a role="menuitem" href="{u}"><span class="story-ico" aria-hidden="true">{ico}</span>'
                 f'<span class="story-txt"><strong>{t}</strong><small>{sub}</small></span>'
@@ -538,8 +538,11 @@ def header(p="", current=""):
            f'<span class="drop-panel story-panel" role="menu">'
            + story_item(p+"explore","🧭","এক্সপ্লোর — সব একসাথে","জায়গা, গাইড, হোটেল, খাবার ও ট্রেন")
            + story_item(p+"famous","⭐","বিখ্যাত দর্শনীয় স্থান","বাংলাদেশের সেরা জায়গাগুলো")
+           + story_item(p+"map","🗺️","মানচিত্রে জেলা খুঁজুন","৬৪ জেলা ও দর্শনীয় স্থানের পিন")
            + story_item(p+"food","🍽️","জেলাভিত্তিক বিখ্যাত খাবার","কোন এলাকার কোন খাবার, কোথায় পাবেন")
+           + story_item(p+"food-map","🍽️","খাবারের ম্যাপ","জেলাভিত্তিক বিখ্যাত খাবার ম্যাপে")
            + story_item(p+"popular","🔥","জনপ্রিয় গাইড","পাঠকদের সবচেয়ে পছন্দের গাইড")
+           + story_item(p+"public-holidays","🏖️","সরকারি ছুটি ২০২৬","পরের ছুটি ও টানা ছুটির হিসাব")
            + story_item(p+"submit","📩","আমাদেরকে পাঠান","আপনার এলাকার তথ্য ও ছবি পাঠান")
            + f'</span></span>')
     # "বিশ্বভ্রমণ" মেনু — সমগ্র বাংলাদেশের পাশে
@@ -561,7 +564,10 @@ def header(p="", current=""):
           f'<a role="menuitem" href="{p}explore">🧭 এক্সপ্লোর</a>'
           f'<a role="menuitem" href="{p}world">🌍 বিশ্বভ্রমণ — বিশ্ব দেখুন</a>'
           f'<a role="menuitem" href="{p}famous">⭐ বিখ্যাত দর্শনীয় স্থান</a>'
+          f'<a role="menuitem" href="{p}map">🗺️ মানচিত্রে জেলা খুঁজুন</a>'
           f'<a role="menuitem" href="{p}food">🍽️ বিখ্যাত খাবার</a>'
+          f'<a role="menuitem" href="{p}food-map">🍽️ খাবারের ম্যাপ</a>'
+          f'<a role="menuitem" href="{p}public-holidays">🏖️ সরকারি ছুটি ২০২৬</a>'
           f'<a role="menuitem" href="{p}submit">📩 আমাদেরকে পাঠান</a>'
           f'<a role="menuitem" href="{p}train">🚆 ট্রেনের তথ্য</a>'
           f'<a role="menuitem" href="{p}bus">🚌 বাস খুঁজুন</a>'
@@ -618,7 +624,7 @@ def footer(p=""):
 <p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong> (Habib - The Bangladeshi Traveler)।</p>
 <p class="footer-chips"><span>৬৪ জেলার গাইড</span><span>৮ বিভাগ</span><span>হোটেলের ফোন নম্বরসহ</span></p></div>
 <nav class="footer-links footer-glass" aria-label="গাইড মেনু"><h3>গাইড</h3>
-<a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}world">বিশ্বভ্রমণ</a></nav>
+<a href="{p}districts/">জেলা গাইড</a><a href="{p}posts/category-sightseeing-place">দর্শনীয় স্থান</a><a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}popular">জনপ্রিয় গাইড</a><a href="{p}world">বিশ্বভ্রমণ</a><a href="{p}map">🗺️ মানচিত্র</a><a href="{p}food-map">🍽️ খাবারের ম্যাপ</a><a href="{p}public-holidays">🏖️ সরকারি ছুটি</a></nav>
 <nav class="footer-links footer-glass" aria-label="টুলস মেনু"><h3>টুলস</h3>
 <a href="{p}train">ট্রেনের তথ্য</a><a href="{p}bus">🚌 বাস খুঁজুন</a><a href="{p}calculator">বাজেট ক্যালকুলেটর</a><a href="{p}submit">📩 আমাদেরকে পাঠান</a><a class="nav-profile" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="{p}contact">যোগাযোগ</a></nav>
 <nav class="footer-social footer-glass" aria-label="যুক্ত থাকুন"><h3>যুক্ত থাকুন</h3>
@@ -636,7 +642,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261217cj" defer></script><script src="{p}js/tips.js?v=20261217cj" defer></script><script src="{p}js/footer-bus.js?v=20261217cj" defer></script><script src="{p}js/lang.js?v=20261217cj" defer></script><script src="{p}js/auth.js?v=20261217cj" defer></script><script src="{p}js/notifications.js?v=20261217cj" defer></script><script src="{p}js/cookie-consent.js?v=20261217cj" defer></script>'''
+<script src="{p}js/menu.js?v=20261217ck" defer></script><script src="{p}js/tips.js?v=20261217ck" defer></script><script src="{p}js/footer-bus.js?v=20261217ck" defer></script><script src="{p}js/lang.js?v=20261217ck" defer></script><script src="{p}js/auth.js?v=20261217ck" defer></script><script src="{p}js/notifications.js?v=20261217ck" defer></script><script src="{p}js/cookie-consent.js?v=20261217ck" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -690,7 +696,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])], image=(cover[0] if cover else None))}
-<link rel="stylesheet" href="../css/style.min.css?v=20261217cj"><link rel="stylesheet" href="../css/district.min.css?v=20261217cj">
+<link rel="stylesheet" href="../css/style.min.css?v=20261217ck"><link rel="stylesheet" href="../css/district.min.css?v=20261217ck">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -725,7 +731,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></section>
 </main>
 {FOOTER}
-<script src="../js/toc.js?v=20261217cj" defer></script>
+<script src="../js/toc.js?v=20261217ck" defer></script>
 </body></html>"""
 
 def summary_article(slug, name):
@@ -808,7 +814,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261217cj"><link rel="stylesheet" href="../css/district.min.css?v=20261217cj">
+<link rel="stylesheet" href="../css/style.min.css?v=20261217ck"><link rel="stylesheet" href="../css/district.min.css?v=20261217ck">
 </head><body>
 {HEADER}
 <main id="main" tabindex="-1">

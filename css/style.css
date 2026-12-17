@@ -2152,3 +2152,37 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 @media(max-width:640px){.footer-grid{padding-top:20px}.footer-glass{border-radius:19px;padding:18px}.footer-bottom{margin:0 14px 16px;padding:18px 14px}.footer-scene svg{height:145px}}
 @media(prefers-reduced-motion:reduce){.footer-stars circle,.footer-sun,.footer-sun-halo,.footer-route-dots,.footer-glass{animation:none!important;transition:none!important}.footer-route-spark{display:none}}
 
+
+/* map preview cards (homepage short) + separate map/holiday pages */
+.map-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.map-preview-card{display:flex;flex-direction:column;gap:8px;padding:26px;border:1px solid #ffe3c7;border-radius:22px;background:linear-gradient(145deg,#fff,#fff4ea);color:#1c1917;text-decoration:none;box-shadow:0 14px 34px rgba(232,93,4,.10);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.map-preview-card:hover{transform:translateY(-5px);border-color:#ffb703;box-shadow:0 24px 48px rgba(232,93,4,.18);text-decoration:none}
+.map-preview-ico{font-size:2.2rem;line-height:1}
+.map-preview-card strong{font-size:1.35rem}
+.map-preview-card small{color:#57534e;font-size:.98rem;line-height:1.55}
+.map-preview-cta{margin-top:auto;font-weight:700;color:#c2410c}
+.map-page{padding-top:44px}
+.map-page-links{margin-top:18px;font-weight:600}
+.holiday-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.holiday-grid .holiday-long{grid-column:1/-1;margin:0;padding:14px 18px;border-radius:16px;background:#1c1917;color:#fff}
+.holiday-card{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid #ffe3c7;border-radius:18px;background:#fff;box-shadow:0 10px 26px rgba(232,93,4,.08)}
+.holiday-card.is-today{border-color:#e85d04;background:#fff4ea}
+.holiday-date{flex:0 0 64px;text-align:center;padding:10px 4px;border-radius:14px;background:linear-gradient(160deg,#e85d04,#c2410c);color:#fff}
+.holiday-date strong{display:block;font-size:1.5rem;line-height:1.1}
+.holiday-date span{font-size:.82rem}
+.holiday-info h3{margin:0 0 4px;font-size:1.02rem}
+.holiday-info p{margin:0;color:#57534e;font-size:.9rem}
+.holiday-info .holiday-count{margin-top:5px;font-weight:700;color:#c2410c}
+.holiday-next{padding:16px 20px;border-radius:18px;background:linear-gradient(120deg,#fff4ea,#ffe3c7);border:1px solid #ffb703;font-size:1.05rem}
+.holiday-longbox{margin:22px 0;padding:20px 22px;border-radius:20px;background:#1c1917;color:#fff}
+.holiday-longbox h2{margin:0 0 10px;color:#ffb703;font-size:1.2rem}
+.holiday-longbox ul{margin:0;padding-left:20px;line-height:1.9}
+.holiday-now{background:#e85d04;color:#fff;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:700}
+.holiday-month{margin:26px 0}
+.holiday-month h2{font-size:1.3rem;margin:0 0 12px}
+.holiday-month .holiday-card{margin-bottom:10px}
+.holiday-empty{color:#78716c}
+.holiday-note{margin-top:28px;padding:20px 22px;border:1px solid #ffe3c7;border-radius:20px;background:#fffaf3;line-height:1.75}
+@media(max-width:900px){.holiday-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.map-preview-grid{grid-template-columns:1fr}.map-preview-card{padding:20px}}
+@media(prefers-reduced-motion:reduce){.map-preview-card{transition:none}}

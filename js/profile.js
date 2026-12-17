@@ -416,7 +416,7 @@
     });
     if (!list.length) {
       box.innerHTML = '<p class="profile-empty">এখনো কোনো জায়গা সেভ করা হয়নি। ' +
-        '<a href="./#map">ম্যাপে পিনে চাপ দিয়ে</a> “+ ট্রিপ প্ল্যানে যোগ করুন” বাটনে পছন্দের জায়গা সাজিয়ে রাখুন।</p>';
+        '<a href="map#places">ম্যাপে পিনে চাপ দিয়ে</a> “+ ট্রিপ প্ল্যানে যোগ করুন” বাটনে পছন্দের জায়গা সাজিয়ে রাখুন।</p>';
       return;
     }
     box.innerHTML = '<ol class="saved-list">' + list.map(function (slug, i) {

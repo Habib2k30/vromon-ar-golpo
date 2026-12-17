@@ -150,45 +150,60 @@ def food_map_shell(food_link="food"):
       <p class="food-map-note map-note-mini">দাম জায়গাভেদে বদলায় — কেনার আগে যাচাই করে নিন</p>
     </div>'''
 
-def inject_home_food_map():
-    """হোমপেজে খাবারের ম্যাপ সেকশন (মার্কারসহ, বারবার চালালেও ডুপ্লিকেট হয় না)।
-    ডেটা+লজিক lazy-load হয় সেকশনের কাছাকাছি স্ক্রল করলেই।"""
-    idx = ROOT / "index.html"
-    if not idx.exists():
-        return
-    section = f'''<!-- ===== FOOD MAP ===== -->
-  <section class="section" id="food-map">
+def build_food_map_page():
+    """আলাদা খাবারের ম্যাপ পেজ (/food-map) — হোমপেজে শুধু ছোট প্রিভিউ কার্ড থাকে।
+    /food পেজের কার্ড/ম্যাপ টগলও আগের মতোই থাকে (food#map)।"""
+    gi_total = sum(1 for f in FOODS if f[8])
+    title = "খাবারের ম্যাপ — ৬৪ জেলার বিখ্যাত খাবার মানচিত্রে"
+    desc = "বাংলাদেশের মানচিত্রে ৬৪ জেলার বিখ্যাত খাবার — জেলায় ক্লিক করলেই কোন খাবার বিখ্যাত, কোথায় পাবেন ও কোন মৌসুমে ভালো, সঙ্গে ২৭টি জিআই পণ্য।"
+    url = SITE + "/food-map"
+    jsonld = [
+        {"@context":"https://schema.org","@type":"CollectionPage","name":title,"url":url,
+         "inLanguage":"bn","publisher":ORG},
+        breadcrumb_ld([("হোম", SITE + "/"), ("বিখ্যাত খাবার", SITE + "/food"), ("খাবারের ম্যাপ", url)]),
+    ]
+    main_html = f'''<section class="section map-page" id="food-map">
     <div class="container">
       <div class="section-head">
         <div>
           <p class="kicker">৬৪ জেলার স্বাদ</p>
-          <h2>🍽️ জেলাভিত্তিক বিখ্যাত খাবার — ম্যাপে দেখুন</h2>
+          <h1>🍽️ জেলাভিত্তিক বিখ্যাত খাবার — ম্যাপে দেখুন</h1>
+          <p class="section-sub">জেলায় ক্লিক করলেই ওই জেলার বিখ্যাত খাবার, কোথায় পাবেন আর মৌসুম খুলবে। খাবারের নাম লিখেও খুঁজতে পারবেন — বাংলা, English বা Banglish।</p>
         </div>
         <a class="text-link" href="food">সব খাবারের তালিকা →</a>
       </div>
     {food_map_shell("food")}
       <noscript><p class="food-map-note">ম্যাপ দেখতে JavaScript চালু করুন, অথবা <a class="text-link" href="food">৬৪ জেলার বিখ্যাত খাবারের তালিকা</a> দেখুন।</p></noscript>
+      <p class="map-page-links"><a href="map">🗺️ মানচিত্রে জেলা ও দর্শনীয় স্থান দেখুন →</a> · <a href="districts/">৬৪ জেলার গাইড →</a></p>
     </div>
-  </section>
-<!-- /FOOD MAP -->
-  '''
-    loader = f'''<!-- FOOD MAP LOADER --><script>
-(function(){{var done=false;function load(){{if(done)return;done=true;["js/aliases.js?v=20261217cj","js/trilingual-search.js?v=20261217cj","js/food-data.js?v={CACHE_V}","js/map-zoom.js?v=20261217cj","js/food-map.js?v=20261217cj"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
-var sec=document.getElementById("food-map");
-if(sec){{sec.addEventListener("focusin",load);sec.addEventListener("pointerdown",load);}}
-if("IntersectionObserver" in window&&sec){{var io=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{io.disconnect();load();}}}},{{rootMargin:"700px"}});io.observe(sec);}}else{{load();}}}})();
-</script><!-- /FOOD MAP LOADER -->
-'''
-    text = idx.read_text(encoding="utf-8")
-    text = re.sub(r"<!-- ===== FOOD MAP ===== -->.*?<!-- /FOOD MAP -->\n\s*", "", text, flags=re.S)
-    text = re.sub(r"<!-- FOOD MAP LOADER -->.*?<!-- /FOOD MAP LOADER -->\n", "", text, flags=re.S)
-    anchor = "<!-- ===== POPULAR GUIDES ===== -->"
-    if anchor in text:
-        text = text.replace(anchor, section + anchor, 1)
-    text = text.replace("</body>", loader + "</body>", 1)
-    idx.write_text(text, encoding="utf-8")
-    print("homepage food map section injected")
-
+  </section>'''
+    page = f'''<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{html.escape(title)} | ভ্রমণ আর গল্প</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="canonical" href="{url}">
+{seo_tags(title, desc, url, "website", jsonld)}
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.min.css?v=20261217ck"><link rel="stylesheet" href="css/food.min.css?v=20261217ck">
+</head><body>
+{header("", "food-map")}
+<main id="main" tabindex="-1">{main_html}</main>
+{footer("")}
+<script src="js/aliases.js?v=20261217ck" defer></script><script src="js/trilingual-search.js?v=20261217ck" defer></script><script src="js/food-data.js?v={CACHE_V}" defer></script><script src="js/map-zoom.js?v=20261217ck" defer></script><script src="js/food-map.js?v=20261217ck" defer></script>
+</body></html>'''
+    (ROOT / "food-map.html").write_text(page, encoding="utf-8")
+    # হোমপেজের পুরোনো বড় খাবার-ম্যাপ সেকশন/লোডার সরানো (প্রিভিউ কার্ড build_posts বসায়)
+    idx = ROOT / "index.html"
+    if idx.exists():
+        text = idx.read_text(encoding="utf-8")
+        text = re.sub(r"<!-- ===== FOOD MAP ===== -->.*?<!-- /FOOD MAP -->\n\s*", "", text, flags=re.S)
+        text = re.sub(r"<!-- FOOD MAP LOADER -->.*?<!-- /FOOD MAP LOADER -->\n", "", text, flags=re.S)
+        idx.write_text(text, encoding="utf-8")
+    print(f"food-map.html built: {len(FOODS)} districts, {gi_total} GI")
 
 def main():
     gi_count = sum(1 for f in FOODS if f[8])
@@ -249,7 +264,7 @@ def main():
   <a class="food-modal-btn" id="foodModalLink" href="#">জেলা গাইড পড়ুন →</a>
  </div>
 </div>
-<script src="js/aliases.js?v=20261217cj"></script><script src="js/trilingual-search.js?v=20261217cj"></script>
+<script src="js/aliases.js?v=20261217ck"></script><script src="js/trilingual-search.js?v=20261217ck"></script>
 <script>
 (function(){{
 var q=document.getElementById('foodSearch'),grid=document.getElementById('foodGrid'),
@@ -302,7 +317,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 (function(){{
 var bc=document.getElementById('foodViewCards'),bm=document.getElementById('foodViewMap'),
 grid=document.getElementById('foodGrid'),sec=document.getElementById('foodMapSection'),loaded=false;
-function loadMap(){{if(loaded)return;loaded=true;["js/aliases.js?v=20261217cj","js/trilingual-search.js?v=20261217cj","js/food-data.js?v=20261217cj","js/map-zoom.js?v=20261217cj","js/food-map.js?v=20261217cj"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
+function loadMap(){{if(loaded)return;loaded=true;["js/aliases.js?v=20261217ck","js/trilingual-search.js?v=20261217ck","js/food-data.js?v=20261217ck","js/map-zoom.js?v=20261217ck","js/food-map.js?v=20261217ck"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
 function show(map){{grid.hidden=map;sec.hidden=!map;
 bc.classList.toggle('active',!map);bm.classList.toggle('active',map);
 bc.setAttribute('aria-selected',String(!map));bm.setAttribute('aria-selected',String(map));
@@ -334,7 +349,7 @@ if(location.hash==='#map')show(true);
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217cj"><link rel="stylesheet" href="css/food.min.css?v=20261217cj">
+<link rel="stylesheet" href="css/style.min.css?v=20261217ck"><link rel="stylesheet" href="css/food.min.css?v=20261217ck">
 </head><body>
 {header("", "food")}
 <main>{main_html}</main>
@@ -343,7 +358,7 @@ if(location.hash==='#map')show(true);
     (ROOT / "food.html").write_text(page, encoding="utf-8")
     print(f"food.html built: {len(FOODS)} foods, {gi_count} GI")
     export_food_data()
-    inject_home_food_map()
+    build_food_map_page()
 
 if __name__ == "__main__":
     main()
