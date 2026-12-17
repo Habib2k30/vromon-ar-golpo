@@ -1,6 +1,7 @@
-// টপ বার — বাঁয়ে Asia/Dhaka-র লাইভ বাংলা তারিখ ও সময়, মাঝখানে
-// “ভ্রমণ আর গল্প -” এর পর একটার পর একটা ভ্রমণ টিপস টাইপিং ভঙ্গিতে,
-// আর ভাষা টগল সবার ডানপাশে (মার্কআপ/সিএসএসে)। JS না থাকলে মূল
+// টপ বার — বাঁয়ে Asia/Dhaka-র লাইভ বাংলা তারিখ ও সময় থাকে। মাঝখানে
+// “ভ্রমণ আর গল্প -” এর পর একটা ভ্রমণ টিপস শেষ হলে একই জায়গায়
+// তারিখ-সময় আসে, তারপর পরের টিপস — এভাবে পালাক্রমে চলতে থাকে।
+// ভাষা টগল সবার ডানপাশে (মার্কআপ/সিএসএসে)। JS না থাকলে মূল
 // ট্যাগলাইনটাই থাকে।
 (function () {
   var TIPS = [
@@ -116,6 +117,10 @@
   }
 
   var lastDateText = "";
+  var lastTimeText = "";
+  function centerDateTimeText() {
+    return "📅 " + lastDateText + " · " + lastTimeText;
+  }
   function updateDateTime() {
     var now = new Date();
     var parts = dhakaParts(now);
@@ -124,7 +129,9 @@
     var hour12 = parts.hour % 12 || 12;
     var timeText = periodName(parts.hour) + " " + bnDigits(hour12) + ":" +
       bnDigits(pad2(parts.minute)) + ":" + bnDigits(pad2(parts.second));
-    if (dateEl && dateText !== lastDateText) {
+    lastTimeText = timeText;
+    if (dateText !== lastDateText) lastDateText = dateText;
+    if (dateEl) {
       dateEl.textContent = dateText;
       lastDateText = dateText;
     }
@@ -140,7 +147,7 @@
     // পরের সেকেন্ডের ঠিক শুরুতে আবার আপডেট
     setTimeout(updateDateTime, 1000 - (Date.now() % 1000) + 20);
   }
-  if (dateEl || timeEl) updateDateTime();
+  if (dateEl || timeEl || el) updateDateTime();
 
   if (!el) return;
   var reduced = window.matchMedia &&
@@ -186,22 +193,32 @@
     return out;
   }
 
-  function scheduleNext(gen, delay) {
-    timer = setTimeout(function () {
+  function holdThen(gen, delay, next, refreshDateTime) {
+    var started = Date.now();
+    (function wait() {
       if (gen !== generation) return;
-      tipIndex = (tipIndex + 1) % TIPS.length;
-      showTip(true);
-    }, delay);
+      if (refreshDateTime) {
+        var current = centerDateTimeText();
+        typedEl.textContent = current;
+        el.setAttribute("aria-label", "ভ্রমণ আর গল্প - " + current);
+      }
+      var remaining = delay - (Date.now() - started);
+      if (remaining <= 0) {
+        next();
+        return;
+      }
+      timer = setTimeout(wait, Math.min(1000, remaining));
+    })();
   }
 
-  function typeText(text, gen) {
+  function typeText(text, gen, onDone) {
     var parts = graphemes(text);
     var i = 0;
     typedEl.textContent = "";
     (function step() {
       if (gen !== generation) return;
       if (i >= parts.length) {
-        scheduleNext(gen, 4600); // পড়ার সময় দিয়ে পরের টিপস
+        onDone(gen);
         return;
       }
       var ch = parts[i++];
@@ -213,30 +230,32 @@
     })();
   }
 
-  function showTip(eraseFirst) {
-    var text = TIPS[tipIndex];
+  function showCenterText(text, isDateTime, eraseFirst, onDone) {
     var gen = ++generation;
     if (timer) clearTimeout(timer);
+    el.classList.toggle("is-datetime", !!isDateTime);
     el.setAttribute("aria-label", "ভ্রমণ আর গল্প - " + text);
     if (reduced) {
       typedEl.textContent = text;
       cursorEl.style.display = "none";
-      scheduleNext(gen, 9000);
+      holdThen(gen, isDateTime ? 5200 : 9000, function () {
+        onDone(gen);
+      }, isDateTime);
       return;
     }
     cursorEl.style.display = "";
     if (!eraseFirst || !typedEl.textContent) {
-      typeText(text, gen);
+      typeText(text, gen, onDone);
       return;
     }
-    // আগের টিপস দ্রুত মুছে তারপর নতুনটা টাইপ হয়
+    // আগের লেখা দ্রুত মুছে তারপর নতুনটা টাইপ হয়
     var parts = graphemes(typedEl.textContent);
     (function erase() {
       if (gen !== generation) return;
       if (!parts.length) {
         typedEl.textContent = "";
         timer = setTimeout(function () {
-          if (gen === generation) typeText(text, gen);
+          if (gen === generation) typeText(text, gen, onDone);
         }, 240);
         return;
       }
@@ -244,6 +263,24 @@
       typedEl.textContent = parts.join("");
       timer = setTimeout(erase, 10);
     })();
+  }
+
+  function showDateTime() {
+    showCenterText(centerDateTimeText(), true, true, function (gen) {
+      // তারিখ-সময় কিছুক্ষণ রেখে পরের টিপসে যাওয়া হয়; এই সময়ে
+      // সেকেন্ডও লাইভ আপডেট হতে থাকে।
+      holdThen(gen, reduced ? 0 : 4600, function () {
+        tipIndex = (tipIndex + 1) % TIPS.length;
+        showTip(true);
+      }, true);
+    });
+  }
+
+  function showTip(eraseFirst) {
+    showCenterText(TIPS[tipIndex], false, eraseFirst, function (gen) {
+      // একটা টিপস শেষ হলেই একই জায়গায় তারিখ-সময় আসে।
+      holdThen(gen, reduced ? 0 : 4600, showDateTime, false);
+    });
   }
 
   showTip(false);

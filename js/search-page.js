@@ -31,13 +31,39 @@
     query = query.trim();
     if (input) input.value = query; // query বাক্সে থেকে যাবে
 
+    // হিরো ম্যাপে হালকা 3D টিল্ট (মাউস নাড়ালে; reduced-motion-এ বন্ধ)
+    var map3d = $("searchMap3d");
+    if (map3d && window.matchMedia &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        window.matchMedia("(hover: hover)").matches) {
+      map3d.addEventListener("mousemove", function (e) {
+        var r = map3d.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        map3d.style.setProperty("--tilt-x", (-y * 7).toFixed(2) + "deg");
+        map3d.style.setProperty("--tilt-y", (x * 10).toFixed(2) + "deg");
+      });
+      map3d.addEventListener("mouseleave", function () {
+        map3d.style.removeProperty("--tilt-x");
+        map3d.style.removeProperty("--tilt-y");
+      });
+    }
+    function setStats(total, types, districts) {
+      var t = $("searchStatTotal"), ty = $("searchStatTypes"),
+          d = $("searchStatDistricts");
+      if (t) t.textContent = S.bnNum(total);
+      if (ty) ty.textContent = S.bnNum(types);
+      if (d) d.textContent = S.bnNum(districts);
+    }
+
     if (!query) {
-      heading.textContent = "সার্চ করুন";
+      heading.textContent = "“কোথায় যাবেন?”";
+      setStats(0, 0, 0);
       count.textContent = "জায়গা, হোটেল, ট্রেন, বাস বা যেকোনো শব্দ লিখে খুঁজুন — বাংলা, English বা Banglish-এ।";
       if (popular) popular.hidden = false;
       return;
     }
-    heading.textContent = "আপনি খুঁজেছেন — " + query;
+    heading.textContent = "“" + query + "”";
     document.title = "আপনি খুঁজেছেন — " + query + " | ভ্রমণ আর গল্প";
     count.textContent = "খুঁজছি… এক মুহূর্ত";
 
@@ -140,6 +166,13 @@
 
     S.load("").then(function () {
       found = S.search(query);
+      var typeSet = {}, districtSet = {};
+      found.forEach(function (r) {
+        typeSet[r.doc.category || "অন্যান্য"] = true;
+        if (r.doc.district) districtSet[r.doc.district] = true;
+      });
+      setStats(found.length, Object.keys(typeSet).length,
+               Object.keys(districtSet).length);
       renderPills();
       render();
     }).catch(function () {
