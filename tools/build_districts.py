@@ -543,7 +543,7 @@ def header(p="", current=""):
            + story_item(p+"food","🍽️","জেলাভিত্তিক বিখ্যাত খাবার","কোন এলাকার কোন খাবার, কোথায় পাবেন")
            + story_item(p+"food-map","🍽️","খাবারের ম্যাপ","জেলাভিত্তিক বিখ্যাত খাবার ম্যাপে")
            + story_item(p+"popular","🔥","জনপ্রিয় গাইড","পাঠকদের সবচেয়ে পছন্দের গাইড")
-           + story_item(p+"public-holidays","🏖️","সরকারি ছুটি ২০২৬","পরের ছুটি ও টানা ছুটির হিসাব")
+           + story_item(p+"public-holidays","🏖️","সরকারি ছুটি","পরের ছুটি ও টানা ছুটির হিসাব")
            + story_item(p+"submit","📩","আমাদেরকে পাঠান","আপনার এলাকার তথ্য ও ছবি পাঠান")
            + f'</span></span>')
     # "বিশ্বভ্রমণ" মেনু — সমগ্র বাংলাদেশের পাশে
@@ -568,7 +568,7 @@ def header(p="", current=""):
           f'<a role="menuitem" href="{p}map">🗺️ মানচিত্রে জেলা খুঁজুন</a>'
           f'<a role="menuitem" href="{p}food">🍽️ বিখ্যাত খাবার</a>'
           f'<a role="menuitem" href="{p}food-map">🍽️ খাবারের ম্যাপ</a>'
-          f'<a role="menuitem" href="{p}public-holidays">🏖️ সরকারি ছুটি ২০২৬</a>'
+          f'<a role="menuitem" href="{p}public-holidays">🏖️ সরকারি ছুটি</a>'
           f'<a role="menuitem" href="{p}submit">📩 আমাদেরকে পাঠান</a>'
           f'<a role="menuitem" href="{p}train">🚆 ট্রেনের তথ্য</a>'
           f'<a role="menuitem" href="{p}bus">🚌 বাস খুঁজুন</a>'
@@ -637,7 +637,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261217cz" defer></script><script src="{p}js/tips.js?v=20261217cz" defer></script><script src="{p}js/footer-bus.js?v=20261217cz" defer></script><script src="{p}js/lang.js?v=20261217cz" defer></script><script src="{p}js/auth.js?v=20261217cz" defer></script><script src="{p}js/notifications.js?v=20261217cz" defer></script><script src="{p}js/cookie-consent.js?v=20261217cz" defer></script>'''
+<script src="{p}js/menu.js?v=20261217da" defer></script><script src="{p}js/tips.js?v=20261217da" defer></script><script src="{p}js/footer-bus.js?v=20261217da" defer></script><script src="{p}js/lang.js?v=20261217da" defer></script><script src="{p}js/auth.js?v=20261217da" defer></script><script src="{p}js/notifications.js?v=20261217da" defer></script><script src="{p}js/cookie-consent.js?v=20261217da" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -691,7 +691,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])], image=(cover[0] if cover else None))}
-<link rel="stylesheet" href="../css/style.min.css?v=20261217cz"><link rel="stylesheet" href="../css/district.min.css?v=20261217cz">
+<link rel="stylesheet" href="../css/style.min.css?v=20261217da"><link rel="stylesheet" href="../css/district.min.css?v=20261217da">
 <link rel="icon" href="../images/logo.png">
 
 </head><body>
@@ -726,7 +726,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></section>
 </main>
 {FOOTER}
-<script src="../js/toc.js?v=20261217cz" defer></script>
+<script src="../js/toc.js?v=20261217da" defer></script>
 </body></html>"""
 
 def summary_article(slug, name):
@@ -809,7 +809,7 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
 <link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261217cz"><link rel="stylesheet" href="../css/district.min.css?v=20261217cz">
+<link rel="stylesheet" href="../css/style.min.css?v=20261217da"><link rel="stylesheet" href="../css/district.min.css?v=20261217da">
 </head><body>
 {HEADER}
 <main id="main" tabindex="-1">
