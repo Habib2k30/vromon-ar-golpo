@@ -2023,3 +2023,22 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 
 /* টিপসের জায়গায় পালাক্রমে তারিখ-সময় এলে একটু জোরালো দেখায় */
 .topbar-text.is-datetime .tip-typed{font-weight:800;letter-spacing:.01em}
+
+/* footer landscape modern */
+.site-footer{background:linear-gradient(180deg,#fff 0,#fff4ea 120px,#141414 121px);color:#fff;padding-top:0}
+.site-footer::after{display:none}
+.footer-scene{line-height:0;margin-top:-6px}
+.footer-scene svg{width:100%;height:clamp(150px,24vw,300px);display:block}
+.footer-grid{padding-top:34px}
+.footer-logo{background:#fff;border-radius:14px;padding:6px 12px}
+.footer-tagline,.site-footer h3{color:#ffb703}
+.footer-about p,.site-footer nav a,.footer-bottom{color:#f5f5f5}
+.footer-about strong,.footer-copy{color:#fff}
+.footer-chips span{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,183,3,.5)}
+.site-footer nav a:hover{color:#ffb703}
+.footer-social a.social-btn{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.18)}
+.footer-social a.social-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+.footer-bottom{border-top-color:rgba(255,255,255,.16)}
+.footer-powered{color:#d6d6d6}.footer-powered a{color:#ffb703}
+.footer-small-links a{color:#fff}
+@media(max-width:640px){.footer-scene svg{height:150px}}
