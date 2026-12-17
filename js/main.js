@@ -248,3 +248,12 @@ if (divisionGridEl) divisionGridEl.innerHTML = divisions.map(d => `
   },{threshold:.4});
   nums.forEach(el=>io.observe(el));
 })();
+
+// --- টিকিট সার্চ কার্ডে আজকের তারিখ (Asia/Dhaka, বাংলায়) ---
+(function(){
+  var el=document.querySelector("[data-ticket-date]");
+  if(!el) return;
+  try{
+    el.textContent=new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+  }catch(e){ el.textContent=""; }
+})();

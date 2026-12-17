@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261216bx">
+<link rel="stylesheet" href="css/style.min.css?v=20261217by">
 <link rel="icon" href="images/logo.png">
 </head>
 <body><a class="skip-link" href="#main">মূল লেখায় যান</a>
@@ -79,26 +79,36 @@
       <h1 id="heroTitle"><span data-type>কোথায় ঘুরতে যাবেন?</span><br><span class="accent" data-type>গল্পটা শুরু হোক এখান থেকে।</span></h1>
       <p class="hero-sub">দর্শনীয় স্থান, যাতায়াত, হোটেল, খাবার আর পুরো খরচের হিসাব — প্রতিটি জেলার গাইড সহজ বাংলায়, এক জায়গায়।</p>
 
-      <form class="hero-search" id="heroSearch" role="search" data-site-search data-base="">
-        <label class="sr-only" for="searchInput">জায়গা, হোটেল বা যেকোনো শব্দ খুঁজুন</label>
-        <input id="searchInput" type="search" placeholder="জায়গা, হোটেল বা যেকোনো শব্দ লিখুন — কক্সবাজার, Cox's Bazar, হাউসবোট…" autocomplete="off">
-        <button type="submit">খুঁজুন</button>
+      <!-- HERO-SEARCH-START -->
+      <form class="hero-search ticket-search" id="heroSearch" role="search" data-site-search data-base="">
+        <div class="ticket-main">
+          <div class="ticket-meta"><span class="ticket-label">🎫 গন্তব্য</span><span class="ticket-date" data-ticket-date></span></div>
+          <label class="sr-only" for="searchInput">জায়গা, হোটেল বা যেকোনো শব্দ খুঁজুন</label>
+          <div class="ticket-input"><span class="ticket-pin" aria-hidden="true">📍</span><input id="searchInput" type="search" placeholder="কোথায় যেতে চান?" autocomplete="off"></div>
+          <p class="ticket-hint">জায়গা, হোটেল বা যেকোনো শব্দ — বাংলা, English বা Banglish-এ লিখুন</p>
+        </div>
+        <div class="ticket-stub">
+          <span class="ticket-barcode" aria-hidden="true"></span>
+          <button type="submit" class="ticket-submit">খুঁজুন <span aria-hidden="true">→</span></button>
+        </div>
         <div class="search-results" id="searchResults" hidden></div>
       </form>
-
-      <div class="hero-tags" aria-label="জনপ্রিয় খোঁজ">
-        <span>জনপ্রিয়:</span>
-        <button data-search="কক্সবাজার">কক্সবাজার</button>
-        <button data-search="শ্রীমঙ্গল">শ্রীমঙ্গল</button>
-        <button data-search="সুন্দরবন">সুন্দরবন</button>
-        <button data-search="কুয়াকাটা">কুয়াকাটা</button>
-        <button data-search="বান্দরবান">বান্দরবান</button>
+      <div class="hero-tags ticket-routes" aria-label="জনপ্রিয় রুট">
+        <span>জনপ্রিয় রুট:</span>
+        <button type="button" data-search="কক্সবাজার">ঢাকা → কক্সবাজার</button>
+        <button type="button" data-search="শ্রীমঙ্গল">ঢাকা → শ্রীমঙ্গল</button>
+        <button type="button" data-search="সুন্দরবন">ঢাকা → সুন্দরবন</button>
+        <button type="button" data-search="কুয়াকাটা">ঢাকা → কুয়াকাটা</button>
+        <button type="button" data-search="বান্দরবান">ঢাকা → বান্দরবান</button>
       </div>
+      <!-- HERO-SEARCH-END -->
 
       <ul class="hero-stats"><li><strong data-count="64">৬৪</strong><span>জেলার গাইড</span></li><li><strong data-count="8">৮</strong><span>বিভাগ</span></li><li><strong data-stat="posts" data-count="427">৪২৭</strong><span>পোস্ট</span></li><li><strong data-count="748">৭৪৮</strong><span>হোটেল ও রিসোর্ট</span></li></ul>
       <!-- LATEST-STRIP-START -->
 <div class="latest-strip" aria-label="সর্বশেষ ৫টি পোস্ট"><div class="latest-strip-head"><span>🆕 সর্বশেষ পোস্ট</span><a href="posts/">সব পোস্ট →</a></div><div class="latest-strip-track"><a class="latest-strip-card" href="posts/moulvibazar-travel-guide"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tea_gardens_in_Sreemangal_01.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></span><span class="latest-strip-body"><span class="latest-strip-meta">জেলা গাইড · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">মৌলভীবাজার ভ্রমণ গাইড: শ্রীমঙ্গলের চা বাগান, লাউয়াছড়া, মাধবকুণ্ড, হামহাম, হাকালুকি হাওর — যাতায়াত ও খরচ</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/sylhet-travel-guide"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Green_City_Sylhet,_Bangladesh.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></span><span class="latest-strip-body"><span class="latest-strip-meta">জেলা গাইড · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">সিলেট ভ্রমণ গাইড: জাফলং, রাতারগুল, বিছনাকান্দি, লালাখাল, সাদা পাথর — যাতায়াত ও খরচ</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/shariatpur-parks"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_Bangladesh_(4).JPG?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></span><span class="latest-strip-body"><span class="latest-strip-meta">দর্শনীয় স্থান · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">শরীয়তপুর জেলার পার্ক ও বিনোদন কেন্দ্র — মডার্ন ফ্যান্টাসি কিংডম, দিগম্বরী দিঘি, আনন্দবাজার বাঁধ ও খরচ</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/madaripur-parks"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shokuni_Lake_01.jpg?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></span><span class="latest-strip-body"><span class="latest-strip-meta">দর্শনীয় স্থান · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">মাদারীপুর জেলার পার্ক ও বিনোদন কেন্দ্র — শকুনি লেক ও ইকো পার্ক, পর্বত বাগান ও খরচ</span><span class="latest-strip-more">পড়ুন →</span></span></a><a class="latest-strip-card" href="posts/rajbari-parks"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Padma_River_Daulatdia_Ghat_Rajbari_Bangladesh_(2).JPG?width=480" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></span><span class="latest-strip-body"><span class="latest-strip-meta">দর্শনীয় স্থান · ১৬ ডিসেম্বর ২০২৬</span><span class="latest-strip-title">রাজবাড়ী জেলার পার্ক ও বিনোদন কেন্দ্র — গোদার বাজার পদ্মার পাড়, গোয়ালন্দ ঘাট ও খরচ</span><span class="latest-strip-more">পড়ুন →</span></span></a></div></div>
 <!-- LATEST-STRIP-END -->
+      
+      
       
       
       
@@ -138,6 +148,8 @@
       <div class="division-grid" id="divisionGrid"></div>
     </div>
   </section>
+
+
 
 
 
@@ -346,6 +358,8 @@
           
           
           
+          
+          
           <aside class="map-side-panel" id="mapSidePanel" hidden aria-live="polite"></aside>
           
           <p class="map-hint">🖱️ হুইলে জুম · ড্র্যাগে সরান · জেলা/পিনে ক্লিক করুন</p>
@@ -459,9 +473,9 @@
 <a href="./"><span>🏠</span>হোম</a><a href="districts/"><span>📍</span>জেলা</a>
 <a href="hotels"><span>🏨</span>হোটেল</a><a href="posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="js/menu.js?v=20261216bx" defer></script><script src="js/tips.js?v=20261216bx" defer></script><script src="js/footer-bus.js?v=20261216bx" defer></script><script src="js/lang.js?v=20261216bx" defer></script><script src="js/auth.js?v=20261216bx" defer></script><script src="js/notifications.js?v=20261216bx" defer></script><script src="js/cookie-consent.js?v=20261216bx" defer></script>
+<script src="js/menu.js?v=20261217by" defer></script><script src="js/tips.js?v=20261217by" defer></script><script src="js/footer-bus.js?v=20261217by" defer></script><script src="js/lang.js?v=20261217by" defer></script><script src="js/auth.js?v=20261217by" defer></script><script src="js/notifications.js?v=20261217by" defer></script><script src="js/cookie-consent.js?v=20261217by" defer></script>
 
-<script src="js/guides-data.js?v=20261216bx" defer></script>
+<script src="js/guides-data.js?v=20261217by" defer></script>
 
 
 
@@ -549,10 +563,12 @@
 
 
 
-<script src="js/monthly.js?v=20261216bx" defer></script>
-<script src="js/main.js?v=20261216bx" defer></script><script src="js/search.js?v=20261216bx" defer></script>
+
+
+<script src="js/monthly.js?v=20261217by" defer></script>
+<script src="js/main.js?v=20261217by" defer></script><script src="js/search.js?v=20261217by" defer></script>
 <script>
-(function(){var done=false;function load(){if(done)return;done=true;["js/posts-index.js?v=20261216bx","js/map-zoom.js?v=20261216bx","js/map.js?v=20261216bx","js/place-pins-data.js?v=20261216bx","js/aliases.js?v=20261216bx","js/trilingual-search.js?v=20261216bx","js/place-map.js?v=20261216bx"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
+(function(){var done=false;function load(){if(done)return;done=true;["js/posts-index.js?v=20261217by","js/map-zoom.js?v=20261217by","js/map.js?v=20261217by","js/place-pins-data.js?v=20261217by","js/aliases.js?v=20261217by","js/trilingual-search.js?v=20261217by","js/place-map.js?v=20261217by"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
 var sec=document.getElementById("map");
 var bd=document.getElementById("mapModeDistrict"),bp=document.getElementById("mapModePlaces");
 function early(places){window.__pendingMapMode=places;if(bd&&bp){bd.classList.toggle("active",!places);bp.classList.toggle("active",places);bd.setAttribute("aria-selected",String(!places));bp.setAttribute("aria-selected",String(places));}load();}
@@ -561,7 +577,7 @@ if(bp)bp.addEventListener("click",function(){early(true);});
 if("IntersectionObserver" in window&&sec){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load();}},{rootMargin:"700px"});io.observe(sec);}else{load();}})();
 </script>
 <!-- FOOD MAP LOADER --><script>
-(function(){var done=false;function load(){if(done)return;done=true;["js/aliases.js?v=20261216bx","js/trilingual-search.js?v=20261216bx","js/food-data.js?v=20261216ap","js/map-zoom.js?v=20261216bx","js/food-map.js?v=20261216bx"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
+(function(){var done=false;function load(){if(done)return;done=true;["js/aliases.js?v=20261217by","js/trilingual-search.js?v=20261217by","js/food-data.js?v=20261216ap","js/map-zoom.js?v=20261217by","js/food-map.js?v=20261217by"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
 var sec=document.getElementById("food-map");
 if(sec){sec.addEventListener("focusin",load);sec.addEventListener("pointerdown",load);}
 if("IntersectionObserver" in window&&sec){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load();}},{rootMargin:"700px"});io.observe(sec);}else{load();}})();

@@ -1800,3 +1800,30 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .header-search{max-width:760px;margin:10px auto;padding:0 12px;position:relative}
 .header-search[hidden]{display:none}
 .sajek-warn{display:block;color:#b91c1c;font-weight:700}
+
+/* হোমপেজ সার্চ: টিকিট-স্টাব কার্ড (সাদা/কমলা/কালো, নিজস্ব সাজ) */
+.hero-search.ticket-search{max-width:760px;display:flex;align-items:stretch;gap:0;padding:0;background:#fff;border:1px solid #f3c49b;border-radius:22px;overflow:visible;text-align:left;color:#141414;box-shadow:0 26px 56px rgba(60,30,5,.28)}
+.hero-search.ticket-search:focus-within{border-color:#e85d04;box-shadow:0 0 0 4px rgba(232,93,4,.2),0 26px 56px rgba(60,30,5,.3)}
+.ticket-main{flex:1;min-width:0;padding:18px 22px 16px}
+.ticket-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.ticket-label{font-size:.8rem;font-weight:800;letter-spacing:.06em;color:#c2410c;text-transform:uppercase}
+.ticket-date{font-size:.82rem;font-weight:700;color:#8a7462;white-space:nowrap}
+.ticket-input{display:flex;align-items:center;gap:10px;border-bottom:2px solid #141414;padding-bottom:6px}
+.ticket-pin{font-size:1.25rem;line-height:1;flex:0 0 auto}
+.hero-search.ticket-search .ticket-input input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:4px 0;font:inherit;font-size:1.3rem;font-weight:700;color:#141414}
+.hero-search.ticket-search .ticket-input input::placeholder{color:#a08b7a;font-weight:600}
+.ticket-hint{margin:9px 0 0;font-size:.86rem;color:#8a7462}
+.ticket-stub{flex:0 0 168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 16px;border-left:2px dashed #f0b98a;background:linear-gradient(180deg,#fff7ed,#fff)}
+.ticket-barcode{width:104px;height:38px;background:repeating-linear-gradient(90deg,#141414 0 2px,transparent 2px 5px,#141414 5px 6px,transparent 6px 10px,#141414 10px 13px,transparent 13px 16px);opacity:.85}
+.hero-search.ticket-search .ticket-submit{border:0;border-radius:999px;padding:12px 26px;min-height:48px;background:linear-gradient(135deg,#f97316,#e85d04 55%,#c2410c);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(232,93,4,.42);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.hero-search.ticket-search .ticket-submit:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(232,93,4,.5)}
+.hero-tags.ticket-routes{margin-top:16px}
+@media(max-width:640px){
+  .hero-search.ticket-search{flex-direction:column;border-radius:20px}
+  .ticket-main{padding:16px 18px 12px}
+  .hero-search.ticket-search .ticket-input input{font-size:1.15rem}
+  .ticket-stub{flex:0 0 auto;flex-direction:row;justify-content:space-between;gap:12px;padding:12px 16px;border-left:0;border-top:2px dashed #f0b98a;border-radius:0 0 20px 20px}
+  .ticket-barcode{width:84px;height:30px}
+  .hero-search.ticket-search .ticket-submit{flex:1;padding:12px 18px}
+}
+@media(prefers-reduced-motion:reduce){.hero-search.ticket-search .ticket-submit{transition:none}}
