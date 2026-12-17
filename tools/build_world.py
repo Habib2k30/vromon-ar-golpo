@@ -309,7 +309,7 @@ def build_world_page(world_posts=None):
   <p id="worldModalPost" hidden><a class="world-post-btn" id="worldModalPostLink" href="#">📖 বিস্তারিত পোস্ট পড়ুন →</a></p>
  </div>
 </div>
-<script src="js/aliases.js?v=20261217cp"></script><script src="js/trilingual-search.js?v=20261217cp"></script>
+<script src="js/aliases.js?v=20261217cr"></script><script src="js/trilingual-search.js?v=20261217cr"></script>
 <script>
 (function(){{
 var q=document.getElementById('worldSearch'),grid=document.getElementById('worldGrid'),
@@ -392,7 +392,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217cp"><link rel="stylesheet" href="css/world.min.css?v=20261217cp">
+<link rel="stylesheet" href="css/style.min.css?v=20261217cr"><link rel="stylesheet" href="css/world.min.css?v=20261217cr">
 </head><body>
 {header("", "world")}
 <main>{main_html}</main>

@@ -2315,3 +2315,102 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .hol-legend i.is-holiday{background:#fff1e8;box-shadow:inset 0 0 0 3px #dc2626}
 .hol-legend i.is-today{background:#17120e;box-shadow:none}
 @media(max-width:560px){.hol-sticky-note{top:30px;right:10px;width:min(158px,48%);padding:20px 10px 10px}.hol-sticky-note strong{font-size:1.28rem}.hol-sticky-note small{font-size:.78rem}}
+
+.hol-year-toggle{display:inline-flex;gap:6px;margin:0 0 18px;padding:6px;border:1px solid #ffe0c2;border-radius:999px;background:#fff}
+.hol-year-toggle button{min-height:44px;padding:8px 22px;border:0;border-radius:999px;background:transparent;color:#1c1917;font:inherit;font-weight:800;cursor:pointer}
+.hol-year-toggle button.is-active{background:linear-gradient(135deg,#e85d04,#c2410c);color:#fff;box-shadow:0 8px 20px rgba(232,93,4,.3)}
+
+/* ===== 2026-12-17 polish: home maps + holidays + footer ===== */
+.home-map-section{position:relative;overflow:hidden;background:radial-gradient(circle at 8% 0,#ffedd5 0,transparent 28%),radial-gradient(circle at 94% 12%,#fff1df 0,transparent 30%),#fff}
+.home-map-section::before,.home-holiday-section::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(232,93,4,.13) 1.2px,transparent 1.3px);background-size:24px 24px;mask-image:linear-gradient(180deg,#000,transparent 58%);pointer-events:none}
+.home-map-section .container,.home-holiday-section .container{position:relative}
+.map-preview-grid{gap:24px;perspective:1200px}
+.map-preview-card{position:relative;overflow:hidden;padding:0;border:1px solid #fed7aa;border-radius:28px;background:#fff;box-shadow:0 22px 52px rgba(124,45,18,.13);transform-style:preserve-3d}
+.map-preview-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.42) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.map-preview-card:hover{transform:translateY(-8px) rotateX(1.2deg);border-color:#fb923c;box-shadow:0 34px 72px rgba(124,45,18,.22)}
+.map-preview-card:hover::after{transform:translateX(120%)}
+.map-preview-card:focus-visible{outline:3px solid #e85d04;outline-offset:4px}
+.map-preview-visual{position:relative;display:block;height:190px;overflow:hidden;background:#fff4ea}
+.map-preview-visual svg{width:100%;height:100%;display:block;transition:transform .65s ease}
+.map-preview-card:hover .map-preview-visual svg{transform:scale(1.045)}
+.map-preview-visual::after{content:"";position:absolute;inset:auto 0 0;height:54px;background:linear-gradient(180deg,transparent,rgba(28,25,23,.16))}
+.map-preview-badge{position:absolute;z-index:2;left:18px;top:16px;padding:7px 13px;border:1px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(28,25,23,.88);color:#fff;font-size:.86rem;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.2);backdrop-filter:blur(8px)}
+.map-preview-pins circle{fill:#e85d04;stroke:#fff;stroke-width:3}
+.map-preview-pins circle:nth-child(n+4){fill:#fff;stroke:none}
+.map-preview-route{animation:mapPreviewRoute 2.6s linear infinite}
+@keyframes mapPreviewRoute{to{stroke-dashoffset:-28}}
+.map-preview-labels text,.map-preview-food-labels text{font-family:"Hind Siliguri",sans-serif;font-size:19px;font-weight:800;text-anchor:middle;paint-order:stroke;stroke-width:5px}
+.map-preview-labels text{fill:#431407;stroke:#fff7ed}
+.map-preview-food-labels text{fill:#fff;stroke:#1c1917}
+.map-preview-body{position:relative;display:flex;flex:1;flex-direction:column;gap:9px;padding:24px 26px 26px;background:linear-gradient(145deg,#fff,#fffaf3)}
+.map-preview-ico{position:absolute;right:24px;top:-28px;width:58px;height:58px;display:grid;place-items:center;border:3px solid #fff;border-radius:19px;background:linear-gradient(145deg,#ffb703,#e85d04);font-size:1.75rem;box-shadow:0 16px 32px rgba(232,93,4,.32);transform:rotate(-4deg);transition:transform .35s ease}
+.map-preview-card:hover .map-preview-ico{transform:rotate(4deg) translateY(-3px) scale(1.05)}
+.map-preview-card strong{font-family:"Noto Serif Bengali",serif;font-size:1.48rem;line-height:1.25;padding-right:62px}
+.map-preview-card small{font-size:1rem}
+.map-preview-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.map-preview-chips i{padding:4px 10px;border:1px solid #fed7aa;border-radius:999px;background:#fff4ea;color:#9a3412;font-size:.8rem;font-style:normal;font-weight:750}
+.map-preview-cta{display:inline-flex;align-items:center;gap:9px;width:max-content;margin-top:auto;padding-top:10px;font-size:1.02rem}
+.map-preview-cta b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#1c1917;color:#ffb703;transition:transform .3s ease,background .3s ease}
+.map-preview-card:hover .map-preview-cta b{transform:translateX(5px);background:#e85d04;color:#fff}
+
+.home-holiday-section{position:relative;overflow:hidden;background:radial-gradient(circle at 92% 0,#fed7aa 0,transparent 30%),linear-gradient(180deg,#fffaf3,#fff4ea 58%,#fffaf3)}
+.home-holiday-section .section-head{align-items:center}
+.home-holiday-section .holiday-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+.home-holiday-section .holiday-card{position:relative;overflow:hidden;min-height:138px;padding:18px;border-color:#fed7aa;border-radius:24px;background:linear-gradient(145deg,#fff,#fffaf3);box-shadow:0 18px 42px rgba(124,45,18,.1);transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease}
+.home-holiday-section .holiday-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#ffb703,#e85d04)}
+.home-holiday-section .holiday-card:hover{transform:translateY(-6px);border-color:#fb923c;box-shadow:0 28px 58px rgba(124,45,18,.18)}
+.home-holiday-section .holiday-card.is-next{border-color:#fb923c;background:linear-gradient(145deg,#fff,#ffedd5)}
+.holiday-next-tag{position:absolute;right:14px;top:12px;padding:3px 10px;border-radius:999px;background:#1c1917;color:#ffb703;font-size:.74rem;font-weight:850}
+.home-holiday-section .holiday-date{flex-basis:76px;padding:12px 5px;border-radius:18px;background:linear-gradient(160deg,#f97316,#c2410c);box-shadow:0 14px 28px rgba(232,93,4,.28)}
+.home-holiday-section .holiday-date strong{font-size:2rem}
+.holiday-date-month{display:block;font-size:.78rem;font-weight:800;opacity:.92}
+.home-holiday-section .holiday-info{padding-right:8px}
+.home-holiday-section .holiday-card.is-next .holiday-info{padding-top:18px}
+.home-holiday-section .holiday-info h3{font-family:"Noto Serif Bengali",serif;font-size:1.12rem;line-height:1.35}
+.home-holiday-section .holiday-count{display:inline-flex;margin-top:9px;padding:4px 11px;border-radius:999px;background:#ffedd5;color:#9a3412}
+.home-holiday-section .holiday-long{position:relative;display:flex;align-items:center;gap:16px;overflow:hidden;padding:18px 22px;border:1px solid rgba(255,183,3,.38);border-radius:24px;background:radial-gradient(circle at 92% 0,rgba(232,93,4,.42),transparent 34%),linear-gradient(120deg,#1c1917,#292524);box-shadow:0 24px 52px rgba(28,25,23,.24)}
+.home-holiday-section .holiday-long::before,.home-holiday-section .holiday-long::after{content:"";position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#fff4ea;transform:translateY(-50%)}
+.home-holiday-section .holiday-long::before{left:-13px}.home-holiday-section .holiday-long::after{right:-13px}
+.holiday-long-ico{flex:0 0 auto;width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#ffb703,#e85d04);font-size:1.55rem;box-shadow:0 14px 28px rgba(232,93,4,.32)}
+.home-holiday-section .holiday-long>span:nth-child(2){display:flex;flex-direction:column;gap:2px;min-width:0}
+.home-holiday-section .holiday-long small{color:#fdba74;font-weight:750}
+.home-holiday-section .holiday-long strong{color:#fff;font-size:1.08rem}
+.holiday-long-days{margin-left:auto;padding-left:20px;border-left:2px dashed rgba(255,183,3,.5);text-align:center;color:#fff;font-weight:800}
+.holiday-long-days b{display:block;color:#ffb703;font-size:1.7rem;line-height:1}
+.holiday-long-days small{display:block;margin-top:3px;color:#e7e5e4;font-size:.74rem}
+.home-holiday-section .holiday-long a{margin-left:auto;color:#ffb703;font-weight:850;white-space:nowrap}
+
+/* footer road + landscape + columns */
+.site-footer>.footer-route{padding-top:30px;background:linear-gradient(180deg,#fff 0,#fff7ed 58%,#ffedd5 100%)}
+.site-footer>.footer-route::before{content:"";position:absolute;left:6%;top:18px;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle,#ffb703 0 28%,rgba(255,183,3,.28) 29% 52%,transparent 53%);opacity:.72}
+.site-footer>.footer-route::after{content:"";position:absolute;right:7%;top:34px;width:150px;height:34px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:-42px 10px 0 -8px rgba(255,255,255,.58),44px 12px 0 -10px rgba(255,255,255,.5)}
+.footer-route-track{height:96px}
+.footer-route-line{top:58px;height:32px;background:linear-gradient(180deg,#44403c,#1c1917 58%,#0c0a09);box-shadow:0 10px 24px rgba(28,25,23,.28),inset 0 2px 0 rgba(255,183,3,.55),inset 0 -2px 0 rgba(255,255,255,.14)}
+.footer-route-line::before{height:4px;background:repeating-linear-gradient(90deg,#fff 0 26px,transparent 26px 46px)}
+.route-stop-name{padding:2px 10px;border-color:rgba(194,65,12,.28);background:rgba(255,255,255,.92);box-shadow:0 7px 18px rgba(124,45,18,.12);font-size:.74rem}
+.route-stop-sign{display:grid;place-items:center;width:27px;height:27px;margin-top:5px;border:2px solid #fff;border-radius:50%;background:#ffedd5;box-shadow:0 7px 16px rgba(124,45,18,.18);font-size:14px}
+.route-bus{top:27px;font-size:40px;filter:drop-shadow(0 8px 7px rgba(28,25,23,.34))}
+.footer-scene{margin-top:0;background:#431407}
+.footer-scene svg{height:clamp(190px,25vw,330px)}
+.footer-clouds{animation:footerCloudDrift 18s ease-in-out infinite alternate}
+@keyframes footerCloudDrift{from{transform:translateX(-18px)}to{transform:translateX(24px)}}
+.footer-place-labels rect{fill:rgba(12,10,9,.72);stroke:rgba(255,183,3,.65);stroke-width:1.5}
+.footer-place-labels circle{fill:#ffb703;stroke:#fff;stroke-width:2.5}
+.footer-lighthouse-beam{animation:footerBeam 5s ease-in-out infinite alternate;transform-origin:1310px 164px}
+@keyframes footerBeam{from{opacity:.08;transform:rotate(-2deg)}to{opacity:.24;transform:rotate(3deg)}}
+.footer-grid{padding-top:38px}
+.footer-glass{border-radius:28px;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.045) 55%,rgba(232,93,4,.08));box-shadow:0 28px 62px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.2)}
+.footer-glass h3{position:relative;padding-bottom:11px;font-family:"Noto Serif Bengali",serif;font-size:1.22rem}
+.footer-glass h3::after{content:"";position:absolute;left:0;bottom:0;width:46px;height:4px;border-radius:4px;background:linear-gradient(90deg,#e85d04,#ffb703)}
+.site-footer nav.footer-links a{transition:transform .25s ease,background .25s ease,color .25s ease}
+.site-footer nav.footer-links a:hover{transform:translateX(5px)}
+.footer-logo{border-radius:18px}
+.footer-bottom{border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(232,93,4,.07));box-shadow:0 24px 52px rgba(0,0,0,.26)}
+
+@media(max-width:900px){.home-holiday-section .holiday-grid{grid-template-columns:1fr}.home-holiday-section .holiday-card{min-height:0}}
+@media(max-width:640px){
+ .map-preview-visual{height:158px}.map-preview-body{padding:22px 20px}.map-preview-card strong{font-size:1.32rem}.map-preview-badge{left:13px;top:12px;font-size:.78rem}
+ .home-holiday-section .holiday-card{padding:16px}.home-holiday-section .holiday-date{flex-basis:66px}.home-holiday-section .holiday-long{align-items:flex-start;padding:17px 19px}.holiday-long-ico{width:44px;height:44px}.holiday-long-days{padding-left:13px}.home-holiday-section .holiday-long a{white-space:normal;text-align:right}
+ .site-footer>.footer-route{padding-top:24px}.footer-route-track{height:88px}.footer-route-line{top:54px;height:28px}.route-bus{top:27px;font-size:34px}.route-stop-sign{width:23px;height:23px;font-size:12px}.footer-scene svg{height:175px}
+}
+@media(prefers-reduced-motion:reduce){.map-preview-card,.map-preview-visual svg,.map-preview-ico,.home-holiday-section .holiday-card,.footer-clouds,.footer-lighthouse-beam{animation:none!important;transition:none!important}.map-preview-route{animation:none}}
