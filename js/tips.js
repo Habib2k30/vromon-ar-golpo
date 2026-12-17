@@ -1,8 +1,7 @@
-// টপ বারে ভ্রমণ টিপস — প্রতি ১০ মিনিটে নতুন টিপস (Asia/Dhaka সময় অনুযায়ী)
-// কোন টিপস দেখাবে তা বর্তমান ১০-মিনিটের স্লট দিয়ে ঠিক হয়, তাই সব
-// ভিজিটর একই সময়ে একই টিপস দেখেন এবং প্রতি ১০ মিনিটে বদলে যায়।
-// টিপসটা কেউ এখনই টাইপ করছে এমনভাবে অক্ষরে অক্ষরে আসে, শেষে
-// ব্লিংকিং কার্সরসহ থেমে থাকে। JS না থাকলে মূল ট্যাগলাইনটাই থাকে।
+// টপ বার — বাঁয়ে Asia/Dhaka-র লাইভ বাংলা তারিখ ও সময়, মাঝখানে
+// “ভ্রমণ আর গল্প -” এর পর একটার পর একটা ভ্রমণ টিপস টাইপিং ভঙ্গিতে,
+// আর ভাষা টগল সবার ডানপাশে (মার্কআপ/সিএসএসে)। JS না থাকলে মূল
+// ট্যাগলাইনটাই থাকে।
 (function () {
   var TIPS = [
     "ট্রেনের টিকিট অগ্রিম কিনুন, ঈদ-ছুটিতে আসন দ্রুত শেষ হয়ে যায়।",
@@ -50,36 +49,121 @@
   ];
 
   var el = document.getElementById("topbarTip");
-  if (!el) return;
+  var dateEl = document.getElementById("topbarDate");
+  var timeEl = document.getElementById("topbarTime");
+  var dateTimeEl = document.getElementById("topbarDateTime");
+  if (!el && !dateEl && !timeEl) return;
 
-  var SLOT_MS = 10 * 60 * 1000; // ১০ মিনিট
-  var DHAKA_OFFSET_MS = 6 * 60 * 60 * 1000; // Asia/Dhaka = UTC+6 (DST নেই)
+  var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+  function bnDigits(value) {
+    return String(value).replace(/[0-9]/g, function (d) {
+      return BN_DIGITS[Number(d)];
+    });
+  }
+  function pad2(value) {
+    return (value < 10 ? "0" : "") + value;
+  }
+
+  // ঢাকার তারিখ/সময় — ভিজিটর যেখানেই থাকুন, Asia/Dhaka অনুযায়ী।
+  var dateFmt = null;
+  var partsFmt = null;
+  try {
+    dateFmt = new Intl.DateTimeFormat("bn-BD-u-nu-beng", {
+      timeZone: "Asia/Dhaka",
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+    partsFmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Dhaka",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    });
+  } catch (e) { /* পুরোনো ব্রাউজারে নিচের UTC+6 হিসাব */ }
+
+  function dhakaParts(now) {
+    if (partsFmt) {
+      var out = {};
+      partsFmt.formatToParts(now).forEach(function (part) {
+        if (part.type !== "literal") out[part.type] = Number(part.value);
+      });
+      return out;
+    }
+    var shifted = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+    return {
+      year: shifted.getUTCFullYear(),
+      month: shifted.getUTCMonth() + 1,
+      day: shifted.getUTCDate(),
+      hour: shifted.getUTCHours(),
+      minute: shifted.getUTCMinutes(),
+      second: shifted.getUTCSeconds()
+    };
+  }
+
+  function periodName(hour) {
+    if (hour >= 4 && hour < 6) return "ভোর";
+    if (hour >= 6 && hour < 12) return "সকাল";
+    if (hour >= 12 && hour < 16) return "দুপুর";
+    if (hour >= 16 && hour < 18) return "বিকাল";
+    if (hour >= 18 && hour < 20) return "সন্ধ্যা";
+    return "রাত";
+  }
+
+  var lastDateText = "";
+  function updateDateTime() {
+    var now = new Date();
+    var parts = dhakaParts(now);
+    var dateText = dateFmt ? dateFmt.format(now) :
+      bnDigits(parts.day) + "/" + bnDigits(parts.month) + "/" + bnDigits(parts.year);
+    var hour12 = parts.hour % 12 || 12;
+    var timeText = periodName(parts.hour) + " " + bnDigits(hour12) + ":" +
+      bnDigits(pad2(parts.minute)) + ":" + bnDigits(pad2(parts.second));
+    if (dateEl && dateText !== lastDateText) {
+      dateEl.textContent = dateText;
+      lastDateText = dateText;
+    }
+    if (timeEl) {
+      timeEl.textContent = timeText;
+      timeEl.setAttribute("datetime",
+        parts.year + "-" + pad2(parts.month) + "-" + pad2(parts.day) + "T" +
+        pad2(parts.hour) + ":" + pad2(parts.minute) + ":" + pad2(parts.second) + "+06:00");
+    }
+    if (dateTimeEl) {
+      dateTimeEl.setAttribute("aria-label", "ঢাকার তারিখ ও সময়: " + dateText + ", " + timeText);
+    }
+    // পরের সেকেন্ডের ঠিক শুরুতে আবার আপডেট
+    setTimeout(updateDateTime, 1000 - (Date.now() % 1000) + 20);
+  }
+  if (dateEl || timeEl) updateDateTime();
+
+  if (!el) return;
   var reduced = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var currentSlot = null;
   var timer = null;
   var generation = 0;
+  // দিনের মিনিট অনুযায়ী শুরু, যাতে প্রতিবার একই টিপস দিয়ে শুরু না হয়
+  var tipIndex = Math.floor(Date.now() / 60000) % TIPS.length;
 
-  // টাইপ করা লেখা + ব্লিংকিং কার্সর; পুরো টিপস aria-label-এ থাকে
-  // যাতে স্ক্রিন রিডার অর্ধেক লেখা না পড়ে।
-  var typedEl = document.createElement("span");
-  typedEl.className = "tip-typed";
-  typedEl.setAttribute("aria-hidden", "true");
+  // “ভ্রমণ আর গল্প -” অংশটা স্থির থাকে; শুধু টিপসটা টাইপ/মোছা হয়।
+  var typedEl = document.getElementById("topbarTipText");
+  if (!typedEl) {
+    typedEl = document.createElement("span");
+    typedEl.className = "tip-typed";
+    typedEl.id = "topbarTipText";
+    typedEl.setAttribute("aria-hidden", "true");
+    el.appendChild(typedEl);
+  }
   var cursorEl = document.createElement("span");
   cursorEl.className = "tip-cursor";
   cursorEl.setAttribute("aria-hidden", "true");
-  el.textContent = "";
-  el.appendChild(typedEl);
   el.appendChild(cursorEl);
   el.classList.remove("tip-fade-out");
-
-  function slotNow() {
-    return Math.floor((Date.now() + DHAKA_OFFSET_MS) / SLOT_MS);
-  }
-  function tipFor(slot) {
-    var i = ((slot % TIPS.length) + TIPS.length) % TIPS.length;
-    return "💡 ভ্রমণ টিপস: " + TIPS[i];
-  }
 
   // বাংলা যুক্তাক্ষর/কার ভেঙে যাতে না যায়, গ্রাফিম ধরে টাইপ হয়।
   function graphemes(text) {
@@ -102,30 +186,42 @@
     return out;
   }
 
+  function scheduleNext(gen, delay) {
+    timer = setTimeout(function () {
+      if (gen !== generation) return;
+      tipIndex = (tipIndex + 1) % TIPS.length;
+      showTip(true);
+    }, delay);
+  }
+
   function typeText(text, gen) {
     var parts = graphemes(text);
     var i = 0;
     typedEl.textContent = "";
     (function step() {
       if (gen !== generation) return;
-      if (i >= parts.length) return; // শেষ — কার্সর ব্লিংক করে থেমে থাকে
+      if (i >= parts.length) {
+        scheduleNext(gen, 4600); // পড়ার সময় দিয়ে পরের টিপস
+        return;
+      }
       var ch = parts[i++];
       typedEl.textContent += ch;
-      var delay = 38 + Math.random() * 38;
-      if (ch === " ") delay = 24;
-      else if (/[।,:;!?—-]/.test(ch)) delay = 190;
+      var delay = 34 + Math.random() * 34;
+      if (ch === " ") delay = 22;
+      else if (/[।,:;!?—-]/.test(ch)) delay = 170;
       timer = setTimeout(step, delay);
     })();
   }
 
-  function show(slot, eraseFirst) {
-    var text = tipFor(slot);
+  function showTip(eraseFirst) {
+    var text = TIPS[tipIndex];
     var gen = ++generation;
     if (timer) clearTimeout(timer);
-    el.setAttribute("aria-label", text);
+    el.setAttribute("aria-label", "ভ্রমণ আর গল্প - " + text);
     if (reduced) {
       typedEl.textContent = text;
       cursorEl.style.display = "none";
+      scheduleNext(gen, 9000);
       return;
     }
     cursorEl.style.display = "";
@@ -141,28 +237,14 @@
         typedEl.textContent = "";
         timer = setTimeout(function () {
           if (gen === generation) typeText(text, gen);
-        }, 260);
+        }, 240);
         return;
       }
       parts.pop();
       typedEl.textContent = parts.join("");
-      timer = setTimeout(erase, 11);
+      timer = setTimeout(erase, 10);
     })();
   }
 
-  currentSlot = slotNow();
-  show(currentSlot, false);
-
-  function checkSlot() {
-    var s = slotNow();
-    if (s !== currentSlot) {
-      currentSlot = s;
-      show(s, true);
-    }
-  }
-  // প্রতি সেকেন্ডে দেখা হয়; ১০-মিনিটের স্লট বদলালেই নতুন টিপস টাইপ হয়
-  setInterval(checkSlot, 1000);
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) checkSlot();
-  });
+  showTip(false);
 })();

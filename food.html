@@ -44,10 +44,11 @@
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217ca"><link rel="stylesheet" href="css/food.min.css?v=20261217ca">
+<link rel="stylesheet" href="css/style.min.css?v=20261217cb"><link rel="stylesheet" href="css/food.min.css?v=20261217cb">
 </head><body>
 <a class="skip-link" href="#main">মূল লেখায় যান</a><div class="topbar"><div class="container topbar-inner">
-<span class="topbar-text" id="topbarTip">🌿 ভ্রমণ আর গল্প — ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span>
+<span class="topbar-datetime" id="topbarDateTime"><span class="topbar-date" id="topbarDate">ঢাকার তারিখ লোড হচ্ছে</span><span class="topbar-datetime-sep" aria-hidden="true">|</span><time class="topbar-time" id="topbarTime">--:--:--</time></span>
+<span class="topbar-text" id="topbarTip" aria-label="ভ্রমণ আর গল্প - ভ্রমণ করি, গল্প লিখি, স্মৃতি গড়ি"><strong class="topbar-brand" aria-hidden="true">ভ্রমণ আর গল্প</strong><span class="topbar-tip-sep" aria-hidden="true"> - </span><span class="tip-typed" id="topbarTipText" aria-hidden="true">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span></span>
 <span class="topbar-social">
 <a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
 <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>
@@ -816,7 +817,7 @@
   <a class="food-modal-btn" id="foodModalLink" href="#">জেলা গাইড পড়ুন →</a>
  </div>
 </div>
-<script src="js/aliases.js?v=20261217ca"></script><script src="js/trilingual-search.js?v=20261217ca"></script>
+<script src="js/aliases.js?v=20261217cb"></script><script src="js/trilingual-search.js?v=20261217cb"></script>
 <script>
 (function(){
 var q=document.getElementById('foodSearch'),grid=document.getElementById('foodGrid'),
@@ -869,7 +870,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidd
 (function(){
 var bc=document.getElementById('foodViewCards'),bm=document.getElementById('foodViewMap'),
 grid=document.getElementById('foodGrid'),sec=document.getElementById('foodMapSection'),loaded=false;
-function loadMap(){if(loaded)return;loaded=true;["js/aliases.js?v=20261217ca","js/trilingual-search.js?v=20261217ca","js/food-data.js?v=20261217ca","js/map-zoom.js?v=20261217ca","js/food-map.js?v=20261217ca"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
+function loadMap(){if(loaded)return;loaded=true;["js/aliases.js?v=20261217cb","js/trilingual-search.js?v=20261217cb","js/food-data.js?v=20261217cb","js/map-zoom.js?v=20261217cb","js/food-map.js?v=20261217cb"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
 function show(map){grid.hidden=map;sec.hidden=!map;
 bc.classList.toggle('active',!map);bm.classList.toggle('active',map);
 bc.setAttribute('aria-selected',String(!map));bm.setAttribute('aria-selected',String(map));
@@ -909,5 +910,5 @@ if(location.hash==='#map')show(true);
 <a href="./"><span>🏠</span>হোম</a><a href="districts/"><span>📍</span>জেলা</a>
 <a href="hotels"><span>🏨</span>হোটেল</a><a href="posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="js/menu.js?v=20261217ca" defer></script><script src="js/tips.js?v=20261217ca" defer></script><script src="js/footer-bus.js?v=20261217ca" defer></script><script src="js/lang.js?v=20261217ca" defer></script><script src="js/auth.js?v=20261217ca" defer></script><script src="js/notifications.js?v=20261217ca" defer></script><script src="js/cookie-consent.js?v=20261217ca" defer></script>
+<script src="js/menu.js?v=20261217cb" defer></script><script src="js/tips.js?v=20261217cb" defer></script><script src="js/footer-bus.js?v=20261217cb" defer></script><script src="js/lang.js?v=20261217cb" defer></script><script src="js/auth.js?v=20261217cb" defer></script><script src="js/notifications.js?v=20261217cb" defer></script><script src="js/cookie-consent.js?v=20261217cb" defer></script>
 </body></html>

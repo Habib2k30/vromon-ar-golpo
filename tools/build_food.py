@@ -173,7 +173,7 @@ def inject_home_food_map():
 <!-- /FOOD MAP -->
   '''
     loader = f'''<!-- FOOD MAP LOADER --><script>
-(function(){{var done=false;function load(){{if(done)return;done=true;["js/aliases.js?v=20261217ca","js/trilingual-search.js?v=20261217ca","js/food-data.js?v={CACHE_V}","js/map-zoom.js?v=20261217ca","js/food-map.js?v=20261217ca"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
+(function(){{var done=false;function load(){{if(done)return;done=true;["js/aliases.js?v=20261217cb","js/trilingual-search.js?v=20261217cb","js/food-data.js?v={CACHE_V}","js/map-zoom.js?v=20261217cb","js/food-map.js?v=20261217cb"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
 var sec=document.getElementById("food-map");
 if(sec){{sec.addEventListener("focusin",load);sec.addEventListener("pointerdown",load);}}
 if("IntersectionObserver" in window&&sec){{var io=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{io.disconnect();load();}}}},{{rootMargin:"700px"}});io.observe(sec);}}else{{load();}}}})();
@@ -249,7 +249,7 @@ def main():
   <a class="food-modal-btn" id="foodModalLink" href="#">জেলা গাইড পড়ুন →</a>
  </div>
 </div>
-<script src="js/aliases.js?v=20261217ca"></script><script src="js/trilingual-search.js?v=20261217ca"></script>
+<script src="js/aliases.js?v=20261217cb"></script><script src="js/trilingual-search.js?v=20261217cb"></script>
 <script>
 (function(){{
 var q=document.getElementById('foodSearch'),grid=document.getElementById('foodGrid'),
@@ -302,7 +302,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 (function(){{
 var bc=document.getElementById('foodViewCards'),bm=document.getElementById('foodViewMap'),
 grid=document.getElementById('foodGrid'),sec=document.getElementById('foodMapSection'),loaded=false;
-function loadMap(){{if(loaded)return;loaded=true;["js/aliases.js?v=20261217ca","js/trilingual-search.js?v=20261217ca","js/food-data.js?v=20261217ca","js/map-zoom.js?v=20261217ca","js/food-map.js?v=20261217ca"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
+function loadMap(){{if(loaded)return;loaded=true;["js/aliases.js?v=20261217cb","js/trilingual-search.js?v=20261217cb","js/food-data.js?v=20261217cb","js/map-zoom.js?v=20261217cb","js/food-map.js?v=20261217cb"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
 function show(map){{grid.hidden=map;sec.hidden=!map;
 bc.classList.toggle('active',!map);bm.classList.toggle('active',map);
 bc.setAttribute('aria-selected',String(!map));bm.setAttribute('aria-selected',String(map));
@@ -334,7 +334,7 @@ if(location.hash==='#map')show(true);
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217ca"><link rel="stylesheet" href="css/food.min.css?v=20261217ca">
+<link rel="stylesheet" href="css/style.min.css?v=20261217cb"><link rel="stylesheet" href="css/food.min.css?v=20261217cb">
 </head><body>
 {header("", "food")}
 <main>{main_html}</main>
