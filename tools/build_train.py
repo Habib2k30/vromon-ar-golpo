@@ -644,12 +644,12 @@ def main():
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217cv"><link rel="stylesheet" href="css/district.min.css?v=20261217cv"><link rel="stylesheet" href="css/train.min.css?v=20261217cv">
+<link rel="stylesheet" href="css/style.min.css?v=20261217cx"><link rel="stylesheet" href="css/district.min.css?v=20261217cx"><link rel="stylesheet" href="css/train.min.css?v=20261217cx">
 </head><body>
 {header("", "train")}
 <main>{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261217cv" defer></script><script src="js/trilingual-search.js?v=20261217cv" defer></script><script src="js/train.js?v=20261217cv" defer></script>
+<script src="js/aliases.js?v=20261217cx" defer></script><script src="js/trilingual-search.js?v=20261217cx" defer></script><script src="js/train.js?v=20261217cx" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")

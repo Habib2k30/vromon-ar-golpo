@@ -5,7 +5,7 @@
 # যাচাই: বাংলাদেশ ব্যাংকের DOS সার্কুলার লেটার ২০ (১৬ নভেম্বর ২০২৫, ওই প্রজ্ঞাপনের
 # ভিত্তিতে) ও জাতীয় সংবাদমাধ্যমের তালিকার সঙ্গে মিলিয়ে নেওয়া। লেখা নিজস্ব।
 # * চাঁদ দেখার ওপর নির্ভরশীল তারিখ বদলাতে পারে।
-import html, json, pathlib, sys
+import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_districts import ROOT, SITE, ORG, header, footer, seo_tags, breadcrumb_ld
 
@@ -89,8 +89,7 @@ EN = {
  "দুর্গাপূজা (বিজয়া দশমী)":"Durga Puja (Bijoya Dashami)", "বিজয় দিবস":"Victory Day",
  "যিশুখ্রিস্টের জন্মদিন (বড়দিন)":"Christmas Day", "জাতীয় বিপ্লব ও সংহতি দিবস":"National Revolution and Solidarity Day",
 }
-SOURCE_URL = "https://www.bb.org.bd/mediaroom/circulars/dos/nov162025dosl20e.pdf"
-CACHE = "20261217cv"
+CACHE = "20261217cx"
 
 JS = r"""
 (function(){
@@ -111,13 +110,29 @@ var LONG_BREAK_MIN_DAYS=3;
 function longBreaks(includePast,list,year){var minLen=LONG_BREAK_MIN_DAYS;list=list||ALL;
   var set={};list.forEach(function(h){set[parse(h.date).toDateString()]=1;});
   var runs=[],start=null;
-  var y0=year||2026;for(var i=0;i<800;i++){var d=new Date(y0,0,1+i);if(d.getFullYear()>y0+1)break;
-    if(isOff(d,set)){if(!start)start=d;}
-    else{if(start){var end=new Date(d-86400000),len=Math.round((end-start)/86400000)+1;
+  var first=year?new Date(year,0,1):new Date(today.getFullYear()-1,11,1);
+  var last=year?new Date(year+1,11,31):new Date(today.getTime()+800*86400000);
+  for(var d=new Date(first);d<=last;d=new Date(d.getTime()+86400000)){
+    if(isOff(d,set)){if(!start)start=new Date(d);}
+    else{if(start){var end=new Date(d.getTime()-86400000),len=Math.round((end-start)/86400000)+1;
       var hasH=false,names=[];for(var j=0;j<len;j++){var dd=new Date(start.getTime()+j*86400000);if(set[dd.toDateString()])hasH=true;
         list.forEach(function(h){if(parse(h.date).toDateString()===dd.toDateString()&&names.indexOf(h.name)<0)names.push(h.name);});}
       if(len>=minLen&&(includePast||end>=today))runs.push({start:start,end:end,len:len,hasHoliday:hasH,names:names});start=null;}}}
   return runs;
+}
+// টিপস: টানা ছুটির ঠিক আগে/পরে ১ দিন ছুটি নিলে মোট কত দিন হয় (হিসাব করে)
+function leaveTip(r){
+  var set={};ALL.forEach(function(h){set[parse(h.date).toDateString()]=1;});
+  function extend(dir){
+    var leave=new Date((dir<0?r.start:r.end).getTime()+dir*86400000);
+    if(leave<today||isOff(leave,set))return null;
+    var added=1,d=new Date(leave.getTime()+dir*86400000);
+    while(isOff(d,set)){added++;d=new Date(d.getTime()+dir*86400000);}
+    return {date:leave,added:added,total:r.len+added};
+  }
+  var opts=[extend(-1),extend(1)].filter(function(x){return x&&x.added>=1&&x.added<=2;});
+  opts.sort(function(a,b){return b.added-a.added;});
+  return opts[0]||null;
 }
 function nextHolidays(n,list){var seen={},out=[];list=list||ALL;
   list.forEach(function(h){var d=parse(h.date);if(d>=today&&!seen[h.date+h.name]){seen[h.date+h.name]=1;out.push({h:h,d:d});}});
@@ -164,18 +179,19 @@ if(page){
     '<span class="hol-count-pill">'+(diff(n1.d)===0?"🎉 আজই ছুটি!":diff(n1.d)===1?"আগামীকালই ছুটি":"আর "+bn(diff(n1.d))+" দিন বাকি")+'</span></div>'
     :'<div class="hol-hang-top"><span>সরকারি ছুটি</span><strong>'+bn(2026)+'</strong></div><div class="hol-hang-body"><strong class="hol-hang-date">✓</strong><h2>এ বছরের ছুটি শেষ</h2><p>নতুন বছরের সরকারি তালিকা এলে এখানে দেখা যাবে।</p></div>';}
   var lbEl=document.getElementById("holidayLongBreaks");
-  if(lbEl){var runs=longBreaks(true,H,year).filter(function(r){return r.hasHoliday;});
-    var nextRun=runs.filter(function(r){return r.end>=today;})[0];
-    lbEl.innerHTML=runs.length?runs.map(function(r){
-      var state=r.end<today?"is-past":(r.start<=today?"is-now":"is-next");
-      var label=r.end<today?"পেরিয়ে গেছে":(r.start<=today?"চলছে":"সামনে আছে");
-      return '<article class="hol-ticket '+state+(r===nextRun?' is-featured':'')+'">'+
+  if(lbEl){var runs=longBreaks(false,ALL).filter(function(r){return r.hasHoliday;}).slice(0,2);
+    lbEl.innerHTML=runs.length?runs.map(function(r,i){
+      var state=r.start<=today?"is-now":"is-next";
+      var label=r.start<=today?"চলছে":(i===0?"পরের টানা ছুটি":"তার পরের টানা ছুটি");
+      var tip=leaveTip(r);
+      return '<article class="hol-ticket '+state+(i===0?' is-featured':'')+'">'+
       '<div class="hol-ticket-main"><span class="hol-ticket-kicker">🧳 টানা ছুটি · '+label+'</span>'+
       '<h3>'+esc(r.names.slice(0,2).join(" ও ")||"সরকারি ছুটি")+'</h3>'+
-      '<p>'+fmt(r.start)+' – '+fmt(r.end)+'</p><small>সরকারি ছুটির সঙ্গে শুক্র-শনি মিলিয়ে হিসাব</small></div>'+
+      '<p>'+fmt(r.start)+' – '+fmt(r.end)+'</p><small>সরকারি ছুটির সঙ্গে শুক্র-শনি মিলিয়ে হিসাব</small>'+
+      (tip?'<p class="hol-ticket-tip">💡 <strong>টিপস:</strong> '+fmt(tip.date)+' ('+DAYS[tip.date.getDay()]+') <strong>১ দিন ছুটি</strong> নিলে টানা <strong>'+bn(tip.total)+' দিন</strong> হবে (+'+bn(tip.added)+' দিন)।</p>':"")+
+      '</div>'+
       '<div class="hol-ticket-stub"><strong>'+bn(r.len)+'</strong><span>দিন<br>টানা</span></div></article>';}).join("")
-      :'<p class="holiday-empty">এ বছর ৩ দিন বা তার বেশি টানা ছুটি নেই।</p>';}
-
+      :'<p class="holiday-empty">সামনে ৩ দিন বা তার বেশি টানা ছুটি নেই।</p>';}
   function monthArt(m){
     var sky='<defs><linearGradient id="holSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset=".55" stop-color="#ffedd5"/><stop offset="1" stop-color="#fed7aa"/></linearGradient></defs><rect width="800" height="160" fill="url(#holSky)"/><circle cx="690" cy="38" r="25" fill="#ffb703"/><circle cx="690" cy="38" r="42" fill="#ffb703" opacity=".18"/><path d="M0 142 Q130 112 260 136 T520 134 T800 128 V160 H0Z" fill="#292524" opacity=".12"/><path d="M28 126 q42-22 84 0M688 126 q42-22 84 0" stroke="#e85d04" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13" fill="none"/>';
     var scenes=[
@@ -244,7 +260,36 @@ if(page){
 })();
 """
 
+SHORT = {
+ "যিশুখ্রিস্টের জন্মদিন (বড়দিন)": "বড়দিন",
+ "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস": "শহীদ দিবস",
+ "স্বাধীনতা ও জাতীয় দিবস": "স্বাধীনতা দিবস",
+ "পহেলা বৈশাখ (বাংলা নববর্ষ)": "পহেলা বৈশাখ",
+ "বুদ্ধপূর্ণিমা (বৈশাখী পূর্ণিমা)": "বুদ্ধপূর্ণিমা",
+ "শ্রীকৃষ্ণের জন্মাষ্টমী": "জন্মাষ্টমী",
+ "জাতীয় বিপ্লব ও সংহতি দিবস": "জাতীয় বিপ্লব ও সংহতি দিবস",
+ "ঈদুল ফিতরের ছুটি (ঈদের আগে)": "ঈদুল ফিতরের ছুটি",
+ "ঈদুল ফিতরের ছুটি (ঈদের পরে)": "ঈদুল ফিতরের ছুটি",
+ "ঈদুল আজহার ছুটি (ঈদের আগে)": "ঈদুল আজহার ছুটি",
+ "ঈদুল আজহার ছুটি (ঈদের পরে)": "ঈদুল আজহার ছুটি",
+}
+
+def sync_tips_data():
+    """টপবারের (js/tips.js) পরের-ছুটি তথ্য এই তালিকা থেকেই বসে।"""
+    rows = [[d, SHORT.get(n, n), 1 if m else 0] for d, n, t, m, note in HOLIDAYS + HOLIDAYS_2027]
+    block = ("// HOLIDAYS-DATA-START (tools/build_holidays.py দিয়ে তৈরি)\n"
+             "  var HOLIDAYS = " + json.dumps(rows, ensure_ascii=False) + ";\n"
+             "  // HOLIDAYS-DATA-END")
+    path = ROOT / "js" / "tips.js"
+    text = path.read_text(encoding="utf-8")
+    text2 = re.sub(r"// HOLIDAYS-DATA-START.*?// HOLIDAYS-DATA-END", block, text, flags=re.S)
+    if text2 == text and block not in text:
+        raise SystemExit("tips.js-এ HOLIDAYS-DATA মার্কার পাওয়া যায়নি")
+    path.write_text(text2, encoding="utf-8")
+
+
 def main():
+    sync_tips_data()
     data = [{"date": d, "name": n, "en": EN.get(n, ""), "type": t, "moon": m, "note": note}
             for d, n, t, m, note in HOLIDAYS + HOLIDAYS_2027]
     (ROOT / "js" / "holidays.js").write_text(
@@ -291,7 +336,7 @@ def main():
       <section class="hol-block" id="holidayLongSection" aria-labelledby="holLongTitle">
         <div class="hol-block-head">
           <div><p class="kicker">ভ্রমণের সুযোগ</p><h2 id="holLongTitle">টানা ছুটির টিকিট</h2></div>
-          <p>সরকারি ছুটির সঙ্গে শুক্র-শনি মিলিয়ে <strong>৩ দিন বা তার বেশি</strong> বিরতিগুলোই এখানে ধরা হয়েছে।</p>
+          <p>সামনের <strong>২টি টানা ছুটি</strong> দেখানো হচ্ছে — সরকারি ছুটির সঙ্গে শুক্র-শনি মিলিয়ে <strong>৩ দিন বা তার বেশি</strong> বিরতি।</p>
         </div>
         <div class="hol-ticket-grid" id="holidayLongBreaks"><p class="holiday-empty">টানা ছুটির হিসাব হচ্ছে…</p></div>
       </section>
@@ -308,8 +353,7 @@ def main():
       </section>
 
       <div class="holiday-note">
-        <p>🌙 চিহ্ন দেওয়া ছুটির তারিখ <strong>চাঁদ দেখার ওপর নির্ভরশীল</strong> — সরকারি ঘোষণায় তারিখ বদলাতে পারে। যেসব প্রতিষ্ঠানের ছুটি নিজস্ব আইনে চলে, তাদের ক্ষেত্রে নিজস্ব নিয়ম প্রযোজ্য হতে পারে। ভ্রমণ বা টিকিট বুকিংয়ের আগে সর্বশেষ সরকারি ঘোষণা যাচাই করে নিন।</p>
-        <p>সূত্র: ২০২৬ — জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন নং ০৫.০০.০০০০.০০০.১৭৫.০৮.০০০৮.২৫-১৭ (৯ নভেম্বর ২০২৫); ওই প্রজ্ঞাপনের ভিত্তিতে <a href="{SOURCE_URL}" target="_blank" rel="noopener">বাংলাদেশ ব্যাংকের ছুটির সার্কুলার (PDF)</a>; ২০২৭ — জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন (৫ নভেম্বর ২০২৬), প্রথম আলোসহ জাতীয় সংবাদমাধ্যমের তালিকার সঙ্গে মিলিয়ে যাচাই করা। ঐচ্ছিক ছুটি এই তালিকায় নেই। একই দিনে দুটি ছুটি পড়লে প্রজ্ঞাপনের মোট হিসাবে দুটিই গোনা হয়; ক্যালেন্ডারে তারিখ একবারই চিহ্নিত।</p>
+        <p>🌙 চিহ্ন দেওয়া ছুটির তারিখ <strong>চাঁদ দেখার ওপর নির্ভরশীল</strong> — সরকারি ঘোষণায় তারিখ বদলাতে পারে। ভ্রমণ বা টিকিট বুকিংয়ের আগে সর্বশেষ সরকারি ঘোষণা যাচাই করে নিন। বিস্তারিত সূত্র <a href="credits#holiday-sources">ওপেন সোর্স ও কৃতজ্ঞতা</a> পেজে দেওয়া আছে।</p>
         <p><a href="popular">🔥 জনপ্রিয় গাইড →</a> · <a href="map">🗺️ মানচিত্রে জেলা খুঁজুন</a> · <a href="train">🚆 ট্রেনের তথ্য</a> · <a href="bus">🚌 বাস খুঁজুন</a></p>
       </div>
     </div>

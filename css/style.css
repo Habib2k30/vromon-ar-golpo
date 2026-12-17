@@ -2232,6 +2232,8 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .hol-ticket h3{margin:8px 0 7px;font-size:1.3rem;line-height:1.45}
 .hol-ticket p{margin:0;font-weight:700;color:#292524}
 .hol-ticket small{display:block;margin-top:7px;color:#78716c;line-height:1.55}
+.hol-ticket-tip{margin-top:13px!important;padding:10px 13px;border:1px dashed #fdba74;border-radius:14px;background:#fff7ed;color:#7c2d12!important;font-weight:600!important;line-height:1.6}
+.hol-ticket-tip strong{color:#c2410c}
 .hol-ticket-stub{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px;border-left:2px dashed #fdba74;background:linear-gradient(160deg,#fff4ea,#ffe3c7);text-align:center;color:#9a3412}
 .hol-ticket-stub strong{font-size:3rem;line-height:1}.hol-ticket-stub span{font-weight:800;line-height:1.35}
 .hol-ticket.is-past{opacity:.58;filter:saturate(.55)}

@@ -20,13 +20,29 @@ var LONG_BREAK_MIN_DAYS=3;
 function longBreaks(includePast,list,year){var minLen=LONG_BREAK_MIN_DAYS;list=list||ALL;
   var set={};list.forEach(function(h){set[parse(h.date).toDateString()]=1;});
   var runs=[],start=null;
-  var y0=year||2026;for(var i=0;i<800;i++){var d=new Date(y0,0,1+i);if(d.getFullYear()>y0+1)break;
-    if(isOff(d,set)){if(!start)start=d;}
-    else{if(start){var end=new Date(d-86400000),len=Math.round((end-start)/86400000)+1;
+  var first=year?new Date(year,0,1):new Date(today.getFullYear()-1,11,1);
+  var last=year?new Date(year+1,11,31):new Date(today.getTime()+800*86400000);
+  for(var d=new Date(first);d<=last;d=new Date(d.getTime()+86400000)){
+    if(isOff(d,set)){if(!start)start=new Date(d);}
+    else{if(start){var end=new Date(d.getTime()-86400000),len=Math.round((end-start)/86400000)+1;
       var hasH=false,names=[];for(var j=0;j<len;j++){var dd=new Date(start.getTime()+j*86400000);if(set[dd.toDateString()])hasH=true;
         list.forEach(function(h){if(parse(h.date).toDateString()===dd.toDateString()&&names.indexOf(h.name)<0)names.push(h.name);});}
       if(len>=minLen&&(includePast||end>=today))runs.push({start:start,end:end,len:len,hasHoliday:hasH,names:names});start=null;}}}
   return runs;
+}
+// টিপস: টানা ছুটির ঠিক আগে/পরে ১ দিন ছুটি নিলে মোট কত দিন হয় (হিসাব করে)
+function leaveTip(r){
+  var set={};ALL.forEach(function(h){set[parse(h.date).toDateString()]=1;});
+  function extend(dir){
+    var leave=new Date((dir<0?r.start:r.end).getTime()+dir*86400000);
+    if(leave<today||isOff(leave,set))return null;
+    var added=1,d=new Date(leave.getTime()+dir*86400000);
+    while(isOff(d,set)){added++;d=new Date(d.getTime()+dir*86400000);}
+    return {date:leave,added:added,total:r.len+added};
+  }
+  var opts=[extend(-1),extend(1)].filter(function(x){return x&&x.added>=1&&x.added<=2;});
+  opts.sort(function(a,b){return b.added-a.added;});
+  return opts[0]||null;
 }
 function nextHolidays(n,list){var seen={},out=[];list=list||ALL;
   list.forEach(function(h){var d=parse(h.date);if(d>=today&&!seen[h.date+h.name]){seen[h.date+h.name]=1;out.push({h:h,d:d});}});
@@ -73,18 +89,19 @@ if(page){
     '<span class="hol-count-pill">'+(diff(n1.d)===0?"🎉 আজই ছুটি!":diff(n1.d)===1?"আগামীকালই ছুটি":"আর "+bn(diff(n1.d))+" দিন বাকি")+'</span></div>'
     :'<div class="hol-hang-top"><span>সরকারি ছুটি</span><strong>'+bn(2026)+'</strong></div><div class="hol-hang-body"><strong class="hol-hang-date">✓</strong><h2>এ বছরের ছুটি শেষ</h2><p>নতুন বছরের সরকারি তালিকা এলে এখানে দেখা যাবে।</p></div>';}
   var lbEl=document.getElementById("holidayLongBreaks");
-  if(lbEl){var runs=longBreaks(true,H,year).filter(function(r){return r.hasHoliday;});
-    var nextRun=runs.filter(function(r){return r.end>=today;})[0];
-    lbEl.innerHTML=runs.length?runs.map(function(r){
-      var state=r.end<today?"is-past":(r.start<=today?"is-now":"is-next");
-      var label=r.end<today?"পেরিয়ে গেছে":(r.start<=today?"চলছে":"সামনে আছে");
-      return '<article class="hol-ticket '+state+(r===nextRun?' is-featured':'')+'">'+
+  if(lbEl){var runs=longBreaks(false,ALL).filter(function(r){return r.hasHoliday;}).slice(0,2);
+    lbEl.innerHTML=runs.length?runs.map(function(r,i){
+      var state=r.start<=today?"is-now":"is-next";
+      var label=r.start<=today?"চলছে":(i===0?"পরের টানা ছুটি":"তার পরের টানা ছুটি");
+      var tip=leaveTip(r);
+      return '<article class="hol-ticket '+state+(i===0?' is-featured':'')+'">'+
       '<div class="hol-ticket-main"><span class="hol-ticket-kicker">🧳 টানা ছুটি · '+label+'</span>'+
       '<h3>'+esc(r.names.slice(0,2).join(" ও ")||"সরকারি ছুটি")+'</h3>'+
-      '<p>'+fmt(r.start)+' – '+fmt(r.end)+'</p><small>সরকারি ছুটির সঙ্গে শুক্র-শনি মিলিয়ে হিসাব</small></div>'+
+      '<p>'+fmt(r.start)+' – '+fmt(r.end)+'</p><small>সরকারি ছুটির সঙ্গে শুক্র-শনি মিলিয়ে হিসাব</small>'+
+      (tip?'<p class="hol-ticket-tip">💡 <strong>টিপস:</strong> '+fmt(tip.date)+' ('+DAYS[tip.date.getDay()]+') <strong>১ দিন ছুটি</strong> নিলে টানা <strong>'+bn(tip.total)+' দিন</strong> হবে (+'+bn(tip.added)+' দিন)।</p>':"")+
+      '</div>'+
       '<div class="hol-ticket-stub"><strong>'+bn(r.len)+'</strong><span>দিন<br>টানা</span></div></article>';}).join("")
-      :'<p class="holiday-empty">এ বছর ৩ দিন বা তার বেশি টানা ছুটি নেই।</p>';}
-
+      :'<p class="holiday-empty">সামনে ৩ দিন বা তার বেশি টানা ছুটি নেই।</p>';}
   function monthArt(m){
     var sky='<defs><linearGradient id="holSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset=".55" stop-color="#ffedd5"/><stop offset="1" stop-color="#fed7aa"/></linearGradient></defs><rect width="800" height="160" fill="url(#holSky)"/><circle cx="690" cy="38" r="25" fill="#ffb703"/><circle cx="690" cy="38" r="42" fill="#ffb703" opacity=".18"/><path d="M0 142 Q130 112 260 136 T520 134 T800 128 V160 H0Z" fill="#292524" opacity=".12"/><path d="M28 126 q42-22 84 0M688 126 q42-22 84 0" stroke="#e85d04" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13" fill="none"/>';
     var scenes=[
