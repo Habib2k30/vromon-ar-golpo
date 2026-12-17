@@ -45,6 +45,8 @@
   // বাংলিশ শব্দ -> বাংলা শব্দ (narsindhi hotel / sylhet cha bagan লিখলেও ফল আসবে)
   var BANGLISH_WORDS = {
     hotel: ["হোটেল"], hostel: ["হোস্টেল"], resort: ["রিসোর্ট"], cottage: ["কটেজ"],
+    park: ["পার্ক", "উদ্যান"], parks: ["পার্ক", "উদ্যান"], ecopark: ["ইকো পার্ক", "পার্ক"],
+    eco: ["ইকো"], lake: ["লেক"], zoo: ["চিড়িয়াখানা"], museum: ["জাদুঘর"],
     bus: ["বাস"], train: ["ট্রেন"], launch: ["লঞ্চ"], lonch: ["লঞ্চ"],
     nouka: ["নৌকা"], boat: ["নৌকা"], houseboat: ["হাউসবোট"],
     khabar: ["খাবার"], food: ["খাবার"], khawa: ["খাওয়া"], restaurant: ["রেস্তোরাঁ", "খাবার"],
@@ -111,15 +113,24 @@
   var docs = null, loadPromise = null, loadAttempt = 0;
   var resultCache = new Map(), relatedCache = new Map();
   // alias map (একবার তৈরি): ইংরেজি নাম -> বাংলা নাম (normalized)
-  var engPhraseToBn = null, engTokenToBn = null, engCanonToBn = null;
+  var engPhraseToBn = null, engTokenToBn = null, engCanonToBn = null, bnTokenToEng = null;
   // fuzzy map: canon alias শব্দ -> doc index তালিকা; head শব্দ -> doc index তালিকা
   var canonWordDocs = null, headWordDocs = null, headWords = null;
 
   function buildAliasMaps() {
-    engPhraseToBn = new Map(); engTokenToBn = new Map(); engCanonToBn = new Map();
+    engPhraseToBn = new Map(); engTokenToBn = new Map(); engCanonToBn = new Map(); bnTokenToEng = new Map();
     var aliases = window.PLACE_ALIASES || {};
     Object.keys(aliases).forEach(function (bnName) {
       var bnN = norm(bnName);
+      // বাংলা শব্দ -> English/Banglish শব্দ (ঝিনাইদহ পার্ক লিখলেও park-ওয়ালা লেখা মিলবে)
+      if (bnN.indexOf(" ") === -1) {
+        if (!bnTokenToEng.has(bnN)) bnTokenToEng.set(bnN, []);
+        (aliases[bnName] || []).forEach(function (eng) {
+          var engN = norm(eng);
+          if (engN && engN.indexOf(" ") === -1 &&
+              bnTokenToEng.get(bnN).indexOf(engN) === -1) bnTokenToEng.get(bnN).push(engN);
+        });
+      }
       (aliases[bnName] || []).forEach(function (eng) {
         var engN = norm(eng);
         if (!engN) return;
@@ -297,11 +308,20 @@
     var tokens = q.split(" ").filter(Boolean);
     // query-স্তরের হিসাব একবারই (doc প্রতি নয়)
     var tokenInfos = tokens.map(function (t) {
-      var alts = [t].concat(BANGLISH_NORM[t] || []);
+      // প্রতিটি শব্দ আলাদাভাবে সব ভাষায় বাড়ানো হয়; তারপর সব শব্দই মিলতে হবে (AND)।
+      // যেমন: jhenaidah park -> (jhenaidah|ঝিনাইদহ) AND (park|পার্ক|উদ্যান)
+      var altSeen = {}, alts = [];
+      var addAlt = function (x) { if (x && !altSeen[x]) { altSeen[x] = true; alts.push(x); } };
+      addAlt(t);
+      (BANGLISH_NORM[t] || []).forEach(addAlt);
+      ((engTokenToBn && engTokenToBn.get(t)) ||
+       (engCanonToBn && engCanonToBn.get(canonLatin(t))) || []).forEach(addAlt);
+      ((bnTokenToEng && bnTokenToEng.get(t)) || []).forEach(addAlt);
       var latin = /^[a-z0-9]+$/.test(t);
       return {
         t: t, alts: alts, latin: latin,
-        fuzzy: latin && alts.length === 1 ? fuzzyLatinDocs(t)
+        fuzzy: latin && !BANGLISH_NORM[t] &&
+               !(engTokenToBn && engTokenToBn.has(t)) ? fuzzyLatinDocs(t)
              : !latin ? fuzzyBnDocs(t) : null
       };
     });
@@ -407,6 +427,9 @@
       var bn = (engTokenToBn && engTokenToBn.get(t)) ||
                (engCanonToBn && engCanonToBn.get(canonLatin(t))) || [];
       bn.forEach(function (x) { if (!out[x]) { out[x] = true; list.push(x); } });
+      ((bnTokenToEng && bnTokenToEng.get(t)) || []).forEach(function (x) {
+        if (!out[x]) { out[x] = true; list.push(x); }
+      });
     });
     ((engPhraseToBn && engPhraseToBn.get(q)) || []).forEach(function (x) {
       if (!out[x]) { out[x] = true; list.push(x); }

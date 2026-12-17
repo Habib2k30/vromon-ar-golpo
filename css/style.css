@@ -2075,3 +2075,49 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .search-magnifier.is-target{transform:translate(-50%,-58%) translateZ(46px);animation:searchFloatTarget 4.6s ease-in-out infinite;transition:left .6s ease,top .6s ease}
 @keyframes searchFloatTarget{0%,100%{transform:translate(-50%,-58%) translateZ(46px) rotate(-2deg)}50%{transform:translate(-50%,-66%) translateZ(46px) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.search-map-pulse,.search-magnifier.is-target{animation:none}}
+
+/* ===== সার্চ হিরো — অনেক ছোট, গোছানো (compact) ===== */
+/* ড্রপডাউন হিরোর নিচে কেটে যাবে না */
+.search-hero{overflow:visible;z-index:5}
+.search-hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+ gap:clamp(18px,3vw,38px);padding:clamp(16px,2.4vw,26px) 0 clamp(18px,2.6vw,28px)}
+.search-hero-crumb{margin:0 0 8px;font-size:.82rem}
+.search-hero-pill{font-size:.8rem;padding:4px 12px}
+.search-hero-title{margin:9px 0 2px;font-size:clamp(2rem,4.4vw,3.15rem);line-height:1.08}
+.search-hero-underline{width:min(250px,64%);height:11px;margin-top:1px}
+.search-hero-sub{margin:8px 0 0;max-width:560px;font-size:.96rem;line-height:1.55}
+.search-hero-stats{margin:16px 0 0}
+.search-hero-stats li{padding:1px 18px 1px 0;margin-right:18px}
+.search-hero-stats strong{font-size:clamp(1.45rem,2.5vw,1.9rem)}
+.search-hero-stats span{font-size:.82rem}
+.search-map3d{max-width:218px;filter:drop-shadow(12px 18px 18px rgba(124,45,18,.18))}
+.search-magnifier{width:60px;height:60px}
+.search-magnifier-glass{width:45px;height:45px;border-width:5px}
+.search-magnifier::after{width:34px;height:10px}
+.search-map-chip{font-size:.68rem;padding:2px 9px}
+.search-again-card{max-width:520px;margin:-42px auto 0;border-radius:20px;padding:14px 16px 12px}
+.search-again-label{font-size:.86rem;margin-bottom:7px}
+.search-again-row{gap:8px}
+.search-again-row input{padding:10px 16px;font-size:.96rem}
+.search-again-row button{padding:10px 24px;min-height:44px}
+.search-again-hint{margin:7px 4px 0;font-size:.82rem}
+.search-page-section{padding-top:22px}
+@media(max-width:900px){
+ .search-hero-grid{grid-template-columns:1fr;gap:4px;padding:16px 0 20px}
+ .search-map3d{max-width:176px}
+ .search-again-card{margin-top:-34px}
+}
+@media(max-width:560px){
+ .search-hero-title{font-size:1.95rem}
+ .search-hero-sub{font-size:.92rem;line-height:1.5}
+ .search-hero-stats{margin-top:13px}
+ .search-hero-stats li{padding-right:13px;margin-right:13px}
+ .search-hero-stats strong{font-size:1.35rem}
+ .search-map3d{max-width:158px}
+ .search-magnifier{width:50px;height:50px}
+ .search-magnifier-glass{width:38px;height:38px;border-width:5px}
+ .search-again-card{padding:13px 13px 11px;border-radius:18px}
+ .search-again-row{flex-direction:row}
+ .search-again-row input{padding:10px 14px}
+ .search-again-row button{width:auto;padding:10px 18px}
+}
