@@ -223,8 +223,8 @@ def division_page(div, posts_by_district):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
 {seo_tags(title, meta_desc, url, "website", jsonld, image=hero, keywords=keywords)}
-<link rel="stylesheet" href="../css/style.min.css?v=20261218fix6"><link rel="stylesheet" href="../css/district.min.css?v=20261218fix6">
-<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218fix6logo">
+<link rel="stylesheet" href="../css/style.min.css?v=20261218fix7"><link rel="stylesheet" href="../css/district.min.css?v=20261218fix7">
+<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218fix7logo">
 </head><body>
 {header("../", "districts")}
 <main id="main" tabindex="-1">
@@ -276,8 +276,8 @@ def divisions_index(posts_by_district):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld, image=hero, keywords=["Bangladesh divisions", "Dhaka division", "Chattogram division", "Sylhet division", "বাংলাদেশ বিভাগ", "বিভাগ ভ্রমণ গাইড"])}
-<link rel="stylesheet" href="../css/style.min.css?v=20261218fix6"><link rel="stylesheet" href="../css/district.min.css?v=20261218fix6">
-<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218fix6logo">
+<link rel="stylesheet" href="../css/style.min.css?v=20261218fix7"><link rel="stylesheet" href="../css/district.min.css?v=20261218fix7">
+<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218fix7logo">
 </head><body>
 {header("../", "districts")}
 <main id="main" tabindex="-1">
