@@ -89,6 +89,7 @@
     return t.replace(/ph/g, "f").replace(/bh/g, "v").replace(/dh/g, "d")
       .replace(/th/g, "t").replace(/kh/g, "k").replace(/gh/g, "g")
       .replace(/sh/g, "s").replace(/ch/g, "c").replace(/jh/g, "j")
+      .replace(/ew/g, "iu").replace(/ow/g, "ou")
       .replace(/j/g, "z").replace(/y/g, "i").replace(/ee/g, "i").replace(/oo/g, "u")
       .replace(/(.)\1+/g, "$1");
   }
@@ -110,6 +111,46 @@
     return prev[b.length];
   }
 
+
+  // বাংলা শব্দ -> Banglish/English বানান (রোমানাইজেশন)
+  // পোস্টের ভেতরের বাংলা নাম Banglish-এ খুঁজলেও মিলবে:
+  // kobi -> কবি, golam -> গোলাম, mostifa/mostafa -> মোস্তফা, johan -> জোহান
+  var BN_CONS = { "ক":"k","খ":"kh","গ":"g","ঘ":"gh","ঙ":"ng","চ":"c","ছ":"ch","জ":"j",
+    "ঝ":"jh","ঞ":"n","ট":"t","ঠ":"th","ড":"d","ঢ":"dh","ণ":"n","ত":"t","থ":"th",
+    "দ":"d","ধ":"dh","ন":"n","প":"p","ফ":"f","ব":"b","ভ":"bh","ম":"m","য":"j",
+    "র":"r","ল":"l","শ":"sh","ষ":"sh","স":"s","হ":"h","ৎ":"t" };
+  var BN_VOWEL = { "অ":"o","আ":"a","ই":"i","ঈ":"i","উ":"u","ঊ":"u","ঋ":"ri",
+    "এ":"e","ঐ":"oi","ও":"o","ঔ":"ou" };
+  var BN_SIGN = { "া":"a","ি":"i","ী":"i","ু":"u","ূ":"u","ৃ":"ri","ে":"e",
+    "ৈ":"oi","ো":"o","ৌ":"ou","ং":"ng","ঃ":"h","ঁ":"" };
+  function bnToLatin(w, dropInherent) {
+    var out = "", chars = Array.from(w);
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i], next = chars[i + 1] || "";
+      // ড় ঢ় য় (নুকতা)
+      if ((ch === "ড" || ch === "ঢ" || ch === "য") && next === "়") {
+        var base = ch === "য" ? "y" : "r";
+        var after = chars[i + 2] || "";
+        if (BN_SIGN[after] != null && after !== "ং" && after !== "ঃ") { out += base + BN_SIGN[after]; i += 2; }
+        else if (after === "্") { out += base; i += 2; }
+        else { out += base + (i + 2 >= chars.length || dropInherent ? "" : "o"); i += 1; }
+        continue;
+      }
+      if (BN_CONS[ch]) {
+        if (next === "্") { out += BN_CONS[ch]; i++; }              // হসন্ত — স্বর নেই
+        else if (BN_SIGN[next] != null && next !== "ং" && next !== "ঃ" && next !== "ঁ") {
+          out += BN_CONS[ch] + BN_SIGN[next]; i++;
+        } else {
+          // সহজাত স্বর; শব্দের শেষে সাধারণত শোনা যায় না
+          out += BN_CONS[ch] + (i === chars.length - 1 || dropInherent ? "" : "o");
+        }
+      } else if (BN_VOWEL[ch]) out += BN_VOWEL[ch];
+      else if (BN_SIGN[ch] != null) out += BN_SIGN[ch];
+      else if (/[a-z0-9]/.test(ch)) out += ch;
+    }
+    return out;
+  }
+
   var docs = null, loadPromise = null, loadAttempt = 0;
   var resultCache = new Map(), relatedCache = new Map();
   // alias map (একবার তৈরি): ইংরেজি নাম -> বাংলা নাম (normalized)
@@ -117,6 +158,7 @@
   // fuzzy map: canon alias শব্দ -> doc index তালিকা; head শব্দ -> doc index তালিকা
   var canonWordDocs = null, headWordDocs = null, headWords = null;
   var bodyWordDocs = null, bodyWords = null;
+  var romanWordDocs = null, romanWords = null;
 
   function buildAliasMaps() {
     engPhraseToBn = new Map(); engTokenToBn = new Map(); engCanonToBn = new Map(); bnTokenToEng = new Map();
@@ -182,6 +224,7 @@
     resultCache.clear(); relatedCache.clear();
     buildAliasMaps();
     canonWordDocs = new Map(); headWordDocs = new Map(); bodyWordDocs = new Map();
+    romanWordDocs = null; romanWords = null;
     list.forEach(function (d, i) {
       prepareDoc(d, i);
       var seenC = {};
@@ -274,22 +317,88 @@
     return n;
   }
 
+  // রোমানাইজেশন ইনডেক্স প্রথম Banglish/English খোঁজেই তৈরি হয় (lazy) —
+  // বাংলা সার্চে বাড়তি সময় লাগে না
+  function buildRomanIndex() {
+    if (romanWordDocs || !docs) return;
+    romanWordDocs = new Map();
+    var romanCache = new Map();
+    docs.forEach(function (d, i) {
+      // রোমানাইজেশন ইনডেক্স: head + ভেতরের সব বাংলা শব্দের Banglish রূপ
+      // (কবি-র মতো ছোট শব্দও — তাই length >= 3)
+      var seenR = {};
+      var addRoman = function (w, score) {
+        if (w.length < 3 || /^[a-z0-9]+$/.test(w)) return;
+        var rs = romanCache.get(w);
+        if (rs === undefined) {
+          // দুই রূপ: সহজাত স্বরসহ (mostofa) আর ছাড়া (tajhat, mostfa)
+          rs = [canonLatin(bnToLatin(w)), canonLatin(bnToLatin(w, true))]
+            .filter(function (r, idx, a) { return r.length >= 3 && a.indexOf(r) === idx; });
+          romanCache.set(w, rs);
+        }
+        rs.forEach(function (r) {
+          if (seenR[r] == null || seenR[r] < score) seenR[r] = score;
+        });
+      };
+      [[d.nTitle, 75], [d.nDistrict, 70], [d.nDesc, 55], [d.nCategory, 50]]
+        .forEach(function (field) {
+          field[0].split(" ").forEach(function (w) { addRoman(w, field[1]); });
+        });
+      var seenWord = {};
+      (d.body || "").split(" ").forEach(function (w) {
+        if (seenWord[w]) return; seenWord[w] = true; addRoman(w, 38);
+      });
+      Object.keys(seenR).forEach(function (r) {
+        if (!romanWordDocs.has(r)) romanWordDocs.set(r, []);
+        romanWordDocs.get(r).push([i, seenR[r]]);
+      });
+
+    });
+    romanWords = Array.from(romanWordDocs.keys());
+  }
+
   // Latin কাছাকাছি বানান: কোন doc-এ কত score (query প্রতি একবার হিসাব)
   function fuzzyLatinDocs(t) {
     var out = new Map();
-    if (!canonWordDocs || t.length < 4) return out;
+    if (t.length < 3) return out;
     var ct = canonLatin(t), maxD = t.length >= 9 ? 2 : 1;
-    var exact = canonWordDocs.get(ct);
-    if (exact) exact.forEach(function (i) { out.set(i, 45); });
-    if (t.length >= 5) {
-      canonWordDocs.forEach(function (docIdxs, aw) {
-        if (aw === ct || Math.abs(aw.length - ct.length) > maxD) return;
-        if (ct.length >= 5 && aw.indexOf(ct) !== -1) {
-          docIdxs.forEach(function (i) { if (!out.has(i)) out.set(i, 45); });
-        } else if (editDist(ct, aw, maxD) <= maxD) {
-          docIdxs.forEach(function (i) { if (!out.has(i)) out.set(i, 40); });
+    var put = function (i, score) {
+      if (!out.has(i) || out.get(i) < score) out.set(i, score);
+    };
+    if (canonWordDocs) {
+      var exact = canonWordDocs.get(ct);
+      if (exact) exact.forEach(function (i) { put(i, 45); });
+      if (!exact && t.length >= 5) {
+        canonWordDocs.forEach(function (docIdxs, aw) {
+          if (aw === ct || Math.abs(aw.length - ct.length) > maxD) return;
+          if (ct.length >= 5 && aw.indexOf(ct) !== -1) {
+            docIdxs.forEach(function (i) { put(i, 45); });
+          } else if (editDist(ct, aw, maxD) <= maxD) {
+            docIdxs.forEach(function (i) { put(i, 40); });
+          }
+        });
+      }
+    }
+    buildRomanIndex();
+    // পোস্টের ভেতরের বাংলা শব্দের Banglish রূপে মিল
+    // (kobi golam mostifa / johan — হুবহু, অংশ, বা ১-২ অক্ষরের বানানভেদ)
+    if (romanWordDocs) {
+      var rexact = romanWordDocs.get(ct);
+      if (rexact) rexact.forEach(function (pair) { put(pair[0], pair[1]); });
+      if (!rexact && t.length >= 4) {
+        for (var k = 0; k < romanWords.length; k++) {
+          var rw = romanWords[k];
+          if (rw === ct) continue;
+          var score = 0;
+          if (ct.length >= 5 && rw.length > ct.length && rw.indexOf(ct) === 0) score = 34;
+          else if (Math.abs(rw.length - ct.length) <= maxD &&
+                   rw.charAt(0) === ct.charAt(0) &&
+                   editDist(ct, rw, maxD) <= maxD) score = 36;
+          if (score) romanWordDocs.get(rw).forEach(function (pair) {
+            put(pair[0], Math.min(pair[1], score + 14));
+          });
         }
-      });
+      }
     }
     return out;
   }
@@ -344,9 +453,7 @@
       var latin = /^[a-z0-9]+$/.test(t);
       return {
         t: t, alts: alts, latin: latin,
-        fuzzy: latin && !BANGLISH_NORM[t] &&
-               !(engTokenToBn && engTokenToBn.has(t)) ? fuzzyLatinDocs(t)
-             : !latin ? fuzzyBnDocs(t) : null
+        fuzzy: latin ? fuzzyLatinDocs(t) : fuzzyBnDocs(t)
       };
     });
     var altSet = {};
@@ -748,7 +855,7 @@
   else init();
 
   // পরীক্ষার জন্য
-  window.SiteSearch = { norm: norm, canonLatin: canonLatin, load: loadIndex, search: search,
+  window.SiteSearch = { norm: norm, canonLatin: canonLatin, bnToLatin: bnToLatin, load: loadIndex, search: search,
                         matchedPhones: matchedPhones, relatedDocs: relatedDocs,
                         highlight: highlight, highlightTokens: highlightTokens,
                         snippet: snippet, resultUrl: resultUrl, phoneLink: phoneLink,

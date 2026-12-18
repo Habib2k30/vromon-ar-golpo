@@ -255,58 +255,259 @@
     return '<svg viewBox="0 0 1440 300" preserveAspectRatio="none" role="presentation">' +
       sky + art + road + '</svg>';
   }
-  var currentTheme = "";
-  // দৃশ্য বদল smooth: পুরনো আর নতুন দৃশ্য ১.৮ সেকেন্ড crossfade করে,
-  // রাস্তার বাঁকও একই সময়ে ধীরে মেশে — হুট করে বদল বোঝা যাবে না।
-  var SCENE_FADE = 1800;
-  var blendFrom = "", blendStart = 0;
-  function blendProgress(now) {
-    if (!blendFrom || blendFrom === currentTheme) return 1;
-    var p = (now - blendStart) / SCENE_FADE;
-    if (p >= 1) return 1;
-    if (p <= 0) return 0;
-    return p * p * (3 - 2 * p); // smoothstep ease-in-out
+  // ---- স্থির মেশানো প্যানোরামা (2026-12-18, ইউজারের নির্দেশ) ----
+  // প্রতিটা স্টেশনের জায়গায় সেই এলাকার দর্শনীয় দৃশ্য স্থিরভাবে থাকে;
+  // পুরোটা একটা লম্বা প্যানোরামা, এক দৃশ্য আরেকটার সাথে মিশে যায়,
+  // সীমানা বোঝা যায় না। দৃশ্য বারবার বদলায় না — বাস রাস্তা দিয়ে চলে।
+  // রুট প্রতি ঘণ্টায় বদলায়, প্রতিটা রুটেই এই ধরন।
+  function cloud(x, y, sc, op) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')" fill="#fff" opacity="' + op + '">' +
+      '<ellipse cx="0" cy="0" rx="58" ry="16"/><ellipse cx="-34" cy="6" rx="38" ry="12"/>' +
+      '<ellipse cx="36" cy="6" rx="42" ry="13"/><ellipse cx="4" cy="-12" rx="36" ry="14"/></g>';
   }
-  function roadYNow(f, now) {
-    var p = blendProgress(now);
-    if (p >= 1) return roadY(currentTheme || "flat", f);
-    return roadY(blendFrom, f) * (1 - p) + roadY(currentTheme, f) * p;
+  function birds(x, y, sc) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')" stroke="#12437c" ' +
+      'stroke-width="3" fill="none" stroke-linecap="round" opacity=".65">' +
+      '<path d="M0 0q9-9 18 0q9-9 18 0M52 14q7-7 14 0q7-7 14 0M-46 16q6-6 12 0q6-6 12 0"/></g>';
   }
-  function roadAngleNow(f, aspect, now) {
-    var d = (roadYNow(Math.min(1, f + .01), now) - roadYNow(Math.max(0, f - .01), now)) / .02;
+  function bushRow(xs, y) {
+    return xs.map(function (x, i) {
+      return '<g fill="' + (i % 2 ? "#0e59af" : "#1169ce") + '">' +
+        '<ellipse cx="' + x + '" cy="' + y + '" rx="30" ry="13"/>' +
+        '<ellipse cx="' + (x - 20) + '" cy="' + (y + 4) + '" rx="20" ry="10"/>' +
+        '<ellipse cx="' + (x + 21) + '" cy="' + (y + 4) + '" rx="21" ry="10"/></g>';
+    }).join("");
+  }
+  function palm(x, y, sc, flip) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (flip ? -sc : sc) + ' ' + sc + ')">' +
+      '<path d="M0 0 Q6-52 20-88" stroke="#072343" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+      '<g stroke="#0e4c92" stroke-width="6" fill="none" stroke-linecap="round">' +
+      '<path d="M20-88 Q-16-106-44-94M20-88 Q-6-118-34-116M20-88 Q24-120 2-128' +
+      'M20-88 Q52-114 74-104M20-88 Q58-96 78-78"/></g></g>';
+  }
+  function pine(x, y, sc) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">' +
+      '<rect x="-3" y="-26" width="6" height="26" fill="#072343"/>' +
+      '<path d="M0-104 L24-58 L10-58 L30-22 L-30-22 L-10-58 L-24-58Z" fill="#0f4078"/></g>';
+  }
+  function house(x, y, sc, roof) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">' +
+      '<rect x="-34" y="-34" width="68" height="34" fill="#eef5fe"/>' +
+      '<path d="M-42-34 L0-62 L42-34Z" fill="' + (roof || "#12437c") + '"/>' +
+      '<rect x="-9" y="-24" width="18" height="24" fill="#072343"/>' +
+      '<rect x="-28" y="-26" width="12" height="12" fill="#42a5f5"/>' +
+      '<rect x="16" y="-26" width="12" height="12" fill="#42a5f5"/></g>';
+  }
+  function domeBuilding(x, y, sc, body) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">' +
+      '<rect x="-58" y="-64" width="116" height="64" fill="' + body + '"/>' +
+      '<path d="M-30-64 a30 34 0 0 1 60 0Z" fill="#0d47a1"/>' +
+      '<rect x="-3" y="-112" width="6" height="16" fill="#0d47a1"/>' +
+      '<circle cx="0" cy="-116" r="5" fill="#42a5f5"/>' +
+      '<g fill="#072343"><path d="M-14 0v-34a14 14 0 0 1 28 0V0Z"/>' +
+      '<rect x="-46" y="-46" width="15" height="30" rx="7"/><rect x="31" y="-46" width="15" height="30" rx="7"/></g>' +
+      '<rect x="-66" y="-70" width="132" height="8" fill="#12437c"/></g>';
+  }
+  function boat(x, y, sc) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">' +
+      '<path d="M-46 0 L46 0 L30 18 L-30 18Z" fill="#141414"/>' +
+      '<path d="M2 0v-52l36 52Z" fill="#42a5f5"/><path d="M-2 0v-40l-26 40Z" fill="#fff"/></g>';
+  }
+  // স্টেশনের জায়গায় সেই এলাকার দৃশ্য — cx-কে কেন্দ্র করে, পাশের দৃশ্যের
+  // সাথে গাছপালা/মাঠ দিয়ে মেশানো (কোনো কাটা সীমানা নেই)
+  function motif(name, cx) {
+    var key = THEME_OF[name] || "flat";
+    var base = 254, g = "";
+    // মাটির নরম আভা — পাশের এলাকার সাথে মিশে যায়
+    g += '<ellipse cx="' + cx + '" cy="248" rx="118" ry="34" fill="url(#fjGlow)"/>';
+    if (name === "পঞ্চগড়" || name === "তেঁতুলিয়া" || name === "বাংলাবান্ধা") {
+      g += '<path d="M' + (cx - 120) + ' 226 L' + (cx - 30) + ' 96 L' + (cx + 26) + ' 168 L' +
+        (cx + 66) + ' 112 L' + (cx + 126) + ' 226Z" fill="#a8c8ef"/>' +
+        '<path d="M' + (cx - 52) + ' 128 L' + (cx - 30) + ' 96 L' + (cx - 6) + ' 130 L' +
+        (cx - 28) + ' 118 L' + (cx - 40) + ' 132Z" fill="#fff"/>';
+    }
+    if (key === "city") {
+      var bw = [[-86, 118, 52], [-38, 152, 56], [16, 104, 48], [58, 136, 54]];
+      g += bw.map(function (b, i) {
+        var wins = "";
+        for (var r = 0; r < 5; r++) for (var c = 0; c < 2; c++)
+          wins += '<rect x="' + (cx + b[0] + 9 + c * 24) + '" y="' + (base - b[1] + 14 + r * 24) +
+            '" width="13" height="12" fill="#42a5f5" opacity=".9"/>';
+        return '<rect x="' + (cx + b[0]) + '" y="' + (base - b[1]) + '" width="' + b[2] +
+          '" height="' + b[1] + '" fill="' + (i % 2 ? "#44403c" : "#292524") + '"/>' + wins;
+      }).join("");
+      if (name === "ঢাকা") g += domeBuilding(cx - 6, base, 0.82, "#e8dcc8");
+      g += trees([cx - 104, cx + 104], base, 0.72, "#0f4078");
+    } else if (key === "hills") {
+      g += '<path d="M' + (cx - 128) + ' ' + base + ' L' + (cx - 58) + ' 108 L' + (cx - 8) + ' 196 L' +
+        (cx + 44) + ' 92 L' + (cx + 128) + ' ' + base + 'Z" fill="#57534e"/>' +
+        '<path d="M' + (cx - 128) + ' ' + base + ' L' + (cx - 40) + ' 158 L' + (cx + 22) + ' 224 L' +
+        (cx + 74) + ' 150 L' + (cx + 128) + ' ' + base + 'Z" fill="#292524"/>' +
+        '<path d="M' + (cx + 30) + ' 150 q8 44-2 82 l24 0 q-8-40-2-82Z" fill="#fff" opacity=".92"/>' +
+        pine(cx - 92, base, 0.9) + pine(cx + 96, base, 1.05) + pine(cx - 58, base, 0.65);
+      g += cloud(cx - 40, 118, 0.7, ".55") + cloud(cx + 62, 96, 0.55, ".5");
+    } else if (key === "sea") {
+      g += '<path d="M' + (cx - 130) + ' 206 Q' + cx + ' 192 ' + (cx + 130) + ' 206 L' +
+        (cx + 130) + ' ' + base + ' L' + (cx - 130) + ' ' + base + 'Z" fill="#0a3a85"/>' +
+        '<g stroke="#eef5fe" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85">' +
+        '<path d="M' + (cx - 104) + ' 224q26-10 52 0t52 0M' + (cx - 30) + ' 240q26-10 52 0t52 0"/></g>' +
+        boat(cx - 44, 222, 0.8) +
+        '<g><path d="M' + (cx + 62) + ' ' + base + 'l8-88h17l8 88Z" fill="#fff"/>' +
+        '<path d="M' + (cx + 66) + ' 216h24l2 15h-28ZM' + (cx + 70) + ' 188h16l2 13h-20Z" fill="#0d47a1"/>' +
+        '<rect x="' + (cx + 72) + '" y="152" width="13" height="12" fill="#141414"/></g>' +
+        palm(cx - 104, base, 0.85, false) + palm(cx + 112, base, 0.7, true);
+    } else if (key === "tea") {
+      g += '<path d="M' + (cx - 132) + ' ' + base + ' Q' + cx + ' 196 ' + (cx + 132) + ' ' + base + 'Z" fill="#0e59af"/>' +
+        '<g fill="none" stroke="#0f4078" stroke-width="6" opacity=".8">' +
+        '<path d="M' + (cx - 118) + ' 240 Q' + cx + ' 206 ' + (cx + 118) + ' 240"/>' +
+        '<path d="M' + (cx - 96) + ' 252 Q' + cx + ' 224 ' + (cx + 96) + ' 252"/></g>' +
+        '<g fill="#42a5f5"><circle cx="' + (cx - 62) + '" cy="228" r="6"/><circle cx="' + cx +
+        '" cy="218" r="6"/><circle cx="' + (cx + 62) + '" cy="228" r="6"/></g>' +
+        trees([cx - 102, cx + 104], base, 0.95, "#0f4078") + house(cx + 38, base - 6, 0.62);
+    } else if (key === "forest" || key === "mangrove") {
+      g += trees([cx - 104, cx - 58, cx + 60, cx + 106], base, 1.05, "#0f4078") +
+        trees([cx - 82, cx + 84], base, 0.78, "#0e59af") +
+        trees([cx - 20, cx + 24], base, 1.22, "#0e4c92");
+      if (key === "mangrove")
+        g += '<path d="M' + (cx - 120) + ' 244 Q' + cx + ' 234 ' + (cx + 120) + ' 244 L' +
+          (cx + 120) + ' ' + base + ' L' + (cx - 120) + ' ' + base + 'Z" fill="#12437c" opacity=".8"/>' + boat(cx, 240, 0.62);
+    } else if (key === "river" || key === "haor" || key === "lake") {
+      g += '<path d="M' + (cx - 132) + ' 216 Q' + cx + ' 202 ' + (cx + 132) + ' 216 L' +
+        (cx + 132) + ' ' + base + ' L' + (cx - 132) + ' ' + base + 'Z" fill="#08306e"/>' +
+        '<g stroke="#afd2f9" stroke-width="4" stroke-linecap="round" opacity=".8">' +
+        '<path d="M' + (cx - 96) + ' 234h64M' + (cx + 26) + ' 242h70"/></g>' +
+        boat(cx - 6, 226, 0.9) +
+        '<g stroke="#0f4078" stroke-width="5" stroke-linecap="round">' +
+        '<path d="M' + (cx - 104) + ' 252v-40M' + (cx - 90) + ' 252v-52M' + (cx + 96) + ' 252v-44M' +
+        (cx + 110) + ' 252v-56"/></g>' +
+        trees([cx - 118, cx + 122], base, 0.8, "#0f4078");
+      if (key === "lake")
+        g += '<path d="M' + (cx - 120) + ' 214 L' + (cx - 50) + ' 140 L' + (cx + 10) + ' 200 L' +
+          (cx + 62) + ' 132 L' + (cx + 122) + ' 214Z" fill="#57534e" opacity=".85"/>';
+    } else if (key === "heritage") {
+      if (name === "মহাস্থানগড়" || name === "বগুড়া" || name === "পাহাড়পুর" || name === "নওগাঁ") {
+        g += '<path d="M' + (cx - 110) + ' ' + base + ' L' + (cx - 64) + ' 186 L' + (cx + 58) +
+          ' 186 L' + (cx + 110) + ' ' + base + 'Z" fill="#78716c"/>' +
+          '<g fill="#57534e"><rect x="' + (cx - 52) + '" y="196" width="30" height="20"/>' +
+          '<rect x="' + (cx - 8) + '" y="188" width="36" height="28"/>' +
+          '<rect x="' + (cx + 38) + '" y="200" width="26" height="16"/></g>' +
+          trees([cx - 112, cx + 114], base, 0.9, "#0f4078");
+      } else if (name === "দিনাজপুর") {
+        g += '<g><path d="M' + (cx - 44) + ' ' + base + ' L' + (cx - 30) + ' 168 L' + cx +
+          ' 116 L' + (cx + 30) + ' 168 L' + (cx + 44) + ' ' + base + 'Z" fill="#9a3412"/>' +
+          '<g stroke="#7c2d12" stroke-width="4"><path d="M' + (cx - 36) + ' 214h72M' +
+          (cx - 30) + ' 188h60M' + (cx - 22) + ' 164h44"/></g>' +
+          '<path d="M' + (cx - 13) + ' ' + base + 'v-36a13 13 0 0 1 26 0v36Z" fill="#431407"/></g>' +
+          trees([cx - 96, cx + 98], base, 0.95, "#0f4078");
+      } else {
+        g += domeBuilding(cx, base, 1, "#e7e5e4") +
+          trees([cx - 104, cx + 106], base, 0.9, "#0f4078") + bushRow([cx - 72, cx + 74], base - 4);
+      }
+    } else if (key === "pineapple") {
+      g += [-88, -44, 0, 44, 88].map(function (dx, i) {
+        var x = cx + dx, y = base - (i % 2) * 8;
+        return '<g transform="translate(' + x + ' ' + y + ') scale(.78)">' +
+          '<path d="M0-58 L-22-96 M0-58 L0-104 M0-58 L22-96 M0-58 L-36-84 M0-58 L36-84" ' +
+          'stroke="#0e4c92" stroke-width="7" stroke-linecap="round"/>' +
+          '<ellipse cx="0" cy="-30" rx="24" ry="32" fill="#1479ec"/>' +
+          '<path d="M-20-44 L20-18 M-22-28 L18-54" stroke="#0e59af" stroke-width="3"/></g>';
+      }).join("") + trees([cx - 118, cx + 120], base, 0.85, "#0f4078");
+    } else if (key === "mango") {
+      g += [cx - 78, cx, cx + 78].map(function (x, i) {
+        return '<g transform="translate(' + x + ' ' + base + ') scale(' + (i === 1 ? 1.05 : 0.85) + ')">' +
+          '<rect x="-5" y="-52" width="10" height="52" fill="#072343"/>' +
+          '<circle cx="0" cy="-86" r="46" fill="#0e4c92"/><circle cx="-38" cy="-64" r="32" fill="#0e59af"/>' +
+          '<circle cx="38" cy="-64" r="32" fill="#0e59af"/>' +
+          '<g fill="#f59e0b"><circle cx="-24" cy="-78" r="7"/><circle cx="14" cy="-96" r="7"/>' +
+          '<circle cx="30" cy="-62" r="7"/><circle cx="-6" cy="-56" r="7"/></g></g>';
+      }).join("");
+    } else if (key === "flower" || key === "guava") {
+      var dots = "";
+      for (var i = 0; i < 30; i++) {
+        var dx = -116 + (i * 53) % 232, dy = 224 + (i * 17) % 26;
+        dots += '<circle cx="' + (cx + dx) + '" cy="' + dy + '" r="' + (5 + i % 4) + '" fill="' +
+          (key === "flower" ? (i % 3 ? "#1565c0" : "#f59e0b") : "#42a5f5") + '"/>';
+      }
+      g += trees([cx - 92, cx + 94], base, 0.92, "#0e4c92") + dots +
+        (key === "guava" ? boat(cx, 238, 0.7) : house(cx + 30, base - 4, 0.6));
+    } else { // flat — ধানক্ষেত, বাড়ি, গাছ
+      g += '<g fill="none" stroke="#0e4c92" stroke-width="5" opacity=".55">' +
+        '<path d="M' + (cx - 126) + ' 238 Q' + cx + ' 226 ' + (cx + 126) + ' 238"/>' +
+        '<path d="M' + (cx - 118) + ' 252 Q' + cx + ' 242 ' + (cx + 118) + ' 252"/></g>' +
+        '<ellipse cx="' + (cx - 72) + '" cy="242" rx="40" ry="12" fill="#3189ee" opacity=".85"/>' +
+        house(cx + 34, base - 4, 0.85) +
+        '<path d="M' + (cx - 34) + ' ' + base + ' l18-34 18 34Z" fill="#d6a419"/>' +
+        trees([cx - 108, cx + 104], base, 0.98, "#0f4078") +
+        trees([cx - 58], base, 0.68, "#0e59af");
+    }
+    return g;
+  }
+  function roadYRoute(f) {
+    // রাস্তার বাঁক স্টেশন অনুযায়ী ধীরে বদলায় — একটানা রাস্তা
+    var sf = STOPS.map(function (x) { return x / 100; });
+    var keys = route.map(function (n) { return THEME_OF[n] || "flat"; });
+    if (f <= sf[0]) return roadY(keys[0], f);
+    if (f >= sf[sf.length - 1]) return roadY(keys[keys.length - 1], f);
+    for (var i = 0; i < sf.length - 1; i++) {
+      if (f >= sf[i] && f <= sf[i + 1]) {
+        var t = (f - sf[i]) / (sf[i + 1] - sf[i]);
+        t = t * t * (3 - 2 * t);
+        return roadY(keys[i], f) * (1 - t) + roadY(keys[i + 1], f) * t;
+      }
+    }
+    return roadY("flat", f);
+  }
+  function roadAngleRoute(f, aspect) {
+    var d = (roadYRoute(Math.min(1, f + .01)) - roadYRoute(Math.max(0, f - .01))) / .02;
     return Math.atan(d / (aspect || 4.8)) * 180 / Math.PI;
   }
-  function setScene(areaName) {
-    var key = THEME_OF[areaName] || "flat";
-    if (key === currentTheme) return;
-    var first = !currentTheme;
-    blendFrom = currentTheme;
-    currentTheme = key;
-    blendStart = (window.performance && performance.now) ? performance.now() : Date.now();
+  function panoramaArt() {
+    var sky = '<defs><linearGradient id="fjSky" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#eef5fe"/><stop offset=".55" stop-color="#afd2f9"/>' +
+      '<stop offset="1" stop-color="#7db5f4"/></linearGradient>' +
+      '<radialGradient id="fjGlow"><stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>' +
+      '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect width="1440" height="300" fill="url(#fjSky)"/>' +
+      '<circle cx="1240" cy="56" r="74" fill="#42a5f5" opacity=".26"/>' +
+      '<circle cx="1240" cy="56" r="37" fill="#0d47a1"/>' +
+      cloud(180, 74, 1, ".8") + cloud(520, 56, 0.8, ".7") + cloud(880, 82, 1.1, ".75") +
+      cloud(1130, 48, 0.65, ".65") + cloud(70, 118, 0.6, ".5") + cloud(700, 112, 0.7, ".5") +
+      cloud(1360, 116, 0.75, ".55") +
+      birds(360, 92, 1) + birds(980, 70, 0.8) + birds(640, 130, 0.65);
+    // দূরের টিলা আর মাঠ — পুরো প্যানোরামাজুড়ে একটানা, সীমানা নেই
+    var land = '<path d="M0 224 Q240 186 480 210 T960 202 T1440 212 L1440 300 L0 300Z" fill="#8fc0f2"/>' +
+      '<path d="M0 240 Q360 214 720 232 T1440 228 L1440 300 L0 300Z" fill="#1169ce"/>' +
+      '<path d="M0 256 Q400 240 800 252 T1440 248 L1440 300 L0 300Z" fill="#0e4c92"/>';
+    var motifs = route.map(function (name, i) {
+      return motif(name, STOPS[i] / 100 * 1440);
+    }).join("");
+    // স্টেশনের মাঝখানে গাছ-ঝোপ — দৃশ্যগুলো মিশিয়ে দেয়
+    var between = "";
+    for (var i = 0; i < STOPS.length - 1; i++) {
+      var mx = (STOPS[i] + STOPS[i + 1]) / 200 * 1440;
+      between += trees([mx], 254, 0.72, i % 2 ? "#0e59af" : "#0f4078") +
+        bushRow([mx - 44, mx + 46], 250);
+    }
+    between += bushRow([36, 240, 520, 800, 1080, 1404], 252);
+    var rp = "";
+    for (var j = 0; j <= 72; j++) {
+      var f = j / 72;
+      rp += (j ? " L" : "M") + (f * 1440).toFixed(1) + " " + (roadYRoute(f) * 300).toFixed(1);
+    }
+    var road = '<path d="' + rp + '" fill="none" stroke="#eef5fe" stroke-width="42" ' +
+      'stroke-linecap="round" opacity=".35"/>' +
+      '<path d="' + rp + '" fill="none" stroke="#1c1917" stroke-width="36" stroke-linecap="round"/>' +
+      '<path d="' + rp + '" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="34 26" opacity=".9"/>';
+    return '<svg viewBox="0 0 1440 300" preserveAspectRatio="none" role="presentation">' +
+      sky + land + motifs + between + road + '</svg>';
+  }
+  function buildPanorama() {
     document.querySelectorAll(".footer-journey-scene").forEach(function (box) {
-      var old = box.querySelectorAll(".fj-layer");
-      var layer = document.createElement("div");
-      layer.className = "fj-layer";
-      layer.innerHTML = themeArt(key);
-      if (first || !old.length) { box.innerHTML = ""; box.appendChild(layer); return; }
-      layer.classList.add("fj-in");
-      box.appendChild(layer);
-      // পরের ফ্রেমে transition শুরু — নতুন দৃশ্য ধীরে আসে, পুরনো ধীরে মিলিয়ে যায়
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          layer.classList.remove("fj-in");
-          old.forEach(function (el) { el.classList.add("fj-out"); });
-        });
-      });
-      setTimeout(function () {
-        old.forEach(function (el) { el.remove(); });
-      }, SCENE_FADE + 120);
+      box.innerHTML = '<div class="fj-layer">' + panoramaArt() + '</div>';
     });
-    // স্টপেজগুলো বাঁকা রাস্তার ওপরেই বসে — এলাকা বদলালে রাস্তার সঙ্গে
-    // একই ১.৮ সেকেন্ডে ধীরে সরে (CSS transition top)
     document.querySelectorAll(".footer-journey .route-stop").forEach(function (el) {
       var x = parseFloat(el.style.getPropertyValue("--x")) || 0;
-      el.style.top = (roadY(key, x / 100) * 100).toFixed(2) + "%";
+      el.style.top = (roadYRoute(x / 100) * 100).toFixed(2) + "%";
     });
   }
 
@@ -371,7 +572,7 @@
       ", মাঝে " + route.slice(1, -1).join(", "));
   });
 
-  setScene(route[0]);
+  buildPanorama();
 
   // বাসের চলাচল — JS requestAnimationFrame দিয়ে (CSS animation নয়),
   // তাই prefers-reduced-motion বা global animation:none থাকলেও বাস চলবে
@@ -411,17 +612,14 @@
       var elapsed = (pauseStart !== null ? pauseStart : now) - t0 - pausedTotal;
       // পেজ খুললেই বাস চলতে দেখা যাক — প্রথম স্টেশন ছেড়ে ১.২ সেকেন্ড এগিয়ে থেকে শুরু
       var st = busState(elapsed + PAUSE + 1200);
-      if (st.stop >= 0) setScene(route[st.stop]);
-      // পরের স্টেশনের দিকে যাওয়ার মাঝপথেই দৃশ্য বদল শুরু —
-      // পৌঁছাতে পৌঁছাতে নতুন এলাকার দৃশ্য পুরোপুরি মিশে যায়
-      else if (st.next != null && st.legF > 0.3) setScene(route[st.next]);
+      // দৃশ্য স্থির প্যানোরামা — বাস চললেও ছবি বদলায় না
       strips.forEach(function (s) {
         var f = st.left / 100;
         var aspect = s.strip.clientHeight ? s.strip.clientWidth / s.strip.clientHeight : 4.8;
         s.bus.style.left = st.left.toFixed(3) + "%";
-        s.bus.style.top = (roadYNow(f, now) * 100).toFixed(2) + "%";
+        s.bus.style.top = (roadYRoute(f) * 100).toFixed(2) + "%";
         s.bus.style.transform = "translate(-50%,calc(-88% + " + (st.stop<0 ? Math.sin(now/90)*1.6 : 0).toFixed(2) + "px)) rotate(" +
-          roadAngleNow(f, aspect, now).toFixed(2) + "deg)";
+          roadAngleRoute(f, aspect).toFixed(2) + "deg)";
         s.bus.style.opacity = st.opacity.toFixed(3);
         s.stops.forEach(function (el, i) {
           el.classList.toggle("active", i === st.stop);

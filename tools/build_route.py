@@ -84,20 +84,20 @@ def main():
 <meta name="theme-color" content="#0d47a1">
 <link rel="canonical" href="{url}">
 {seo}
-<link rel="icon" type="image/png" href="images/avatar.png?v=20261218fix5logo">
+<link rel="icon" type="image/png" href="images/avatar.png?v=20261218fix6logo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261218fix5">
-<link rel="stylesheet" href="css/bus.min.css?v=20261218fix5">
+<link rel="stylesheet" href="css/style.min.css?v=20261218fix6">
+<link rel="stylesheet" href="css/bus.min.css?v=20261218fix6">
 </head><body>
 {header("", "route")}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261218fix5" defer></script>
-<script src="js/trilingual-search.js?v=20261218fix5" defer></script>
-<script src="js/place-combobox.js?v=20261218fix5" defer></script>
-<script src="js/route-data.js?v=20261218fix5" defer></script>
-<script src="js/route.js?v=20261218fix5" defer></script>
+<script src="js/aliases.js?v=20261218fix6" defer></script>
+<script src="js/trilingual-search.js?v=20261218fix6" defer></script>
+<script src="js/place-combobox.js?v=20261218fix6" defer></script>
+<script src="js/route-data.js?v=20261218fix6" defer></script>
+<script src="js/route.js?v=20261218fix6" defer></script>
 </body></html>'''
     (ROOT / "route.html").write_text(page, encoding="utf-8")
     print(f"route.html built; {len(routes)} bus routes, {len(trains)} train routes, {len(coords)} districts")

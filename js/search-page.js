@@ -195,6 +195,37 @@
         : "";
     }
 
+
+    // “Google থেকে দেখুন” — সার্চ ফলের নিচে; চাপ দিলে Google-এর পেজ
+    // সাইটের ভেতরেই (iframe, igu=1) খুলবে; না খুললে প্যানেলেই বিকল্প লিংক
+    function renderGoogle() {
+      var box = $("searchGoogle");
+      if (!box || !query) return;
+      var gUrl = "https://www.google.com/search?q=" + encodeURIComponent(query);
+      box.innerHTML =
+        '<div class="search-google-panel">' +
+        '<p class="search-google-title">আরও খুঁজতে চান?</p>' +
+        '<button type="button" class="search-google-btn" id="searchGoogleBtn" ' +
+        'aria-expanded="false">🔎 Google থেকে দেখুন</button>' +
+        '<div class="search-google-frame" id="searchGoogleFrame" hidden></div>' +
+        "</div>";
+      var btn = $("searchGoogleBtn"), frame = $("searchGoogleFrame");
+      btn.addEventListener("click", function () {
+        var open = frame.hidden;
+        frame.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "Google ফলাফল বন্ধ করুন" : "🔎 Google থেকে দেখুন";
+        if (open && !frame.querySelector("iframe")) {
+          frame.innerHTML =
+            '<iframe title="Google-এ “' + S.esc(query) + '” সার্চের ফলাফল" ' +
+            'src="' + gUrl + '&igu=1" loading="lazy" ' +
+            'referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+            '<p class="search-google-note">Google-এর পেজ ভেতরে না খুললে ' +
+            '<a href="' + gUrl + '" target="_blank" rel="noopener">নতুন ট্যাবে Google-এ দেখুন →</a></p>';
+        }
+      });
+    }
+
     pillsBox.addEventListener("click", function (e) {
       var btn = e.target.closest ? e.target.closest("[data-type]") : null;
       if (!btn) return;
@@ -202,6 +233,7 @@
       shown = PAGE;
       renderPills();
       render();
+      renderGoogle();
     });
     moreBtn.addEventListener("click", function () {
       shown += PAGE;
@@ -220,6 +252,7 @@
       highlightMap(found);
       renderPills();
       render();
+      renderGoogle();
     }).catch(function () {
       count.innerHTML = "সার্চ লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। " +
         '<button type="button" class="search-retry" id="searchPageRetry">আবার চেষ্টা করুন</button>';

@@ -2872,3 +2872,56 @@ main{animation:vrgPageIn .55s ease both}
   .hero h1{min-height:4.1em}
   .hero h1 [data-type]:last-of-type{min-height:2.76em}
 }
+
+
+/* ===== সার্চ পেজে Google প্যানেল (2026-12-18) ===== */
+.search-google-panel{margin:34px 0 8px;padding:22px;border:1px solid #cbe1fb;border-radius:18px;
+  background:linear-gradient(135deg,#f4f9fe,#e6f1fd);text-align:center}
+.search-google-title{margin:0 0 14px;font-weight:800;color:#0a3a85;font-size:1.08rem}
+.search-google-btn{border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,#0d47a1,#0a3a85);border-radius:999px;padding:13px 28px;
+  box-shadow:0 8px 20px rgba(13,71,161,.28);transition:transform .2s,box-shadow .2s}
+.search-google-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(13,71,161,.34)}
+.search-google-btn:focus-visible{outline:3px solid #42a5f5;outline-offset:3px}
+.search-google-frame{margin-top:18px;text-align:left}
+.search-google-frame iframe{width:100%;height:min(72vh,760px);border:1px solid #cbe1fb;
+  border-radius:14px;background:#fff}
+.search-google-note{margin:12px 0 0;text-align:center;color:#33465c}
+.search-google-note a{color:#0a3a85;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.search-google-panel{padding:18px 14px}
+  .search-google-frame iframe{height:66vh}}
+
+
+/* ===== ফুটারের নিচের বার প্রিমিয়াম (2026-12-18) =====
+   নীল-কালো গ্রেডিয়েন্ট, ওপরে রাস্তার ড্যাশ লাইন, সাজানো লেখা,
+   কুকি সেটিংস স্পষ্ট বাটনে — মোবাইলেও ঠিক। */
+.site-footer .footer-bottom{position:relative;overflow:hidden;margin:0;padding:30px 20px 34px;
+  border:0;border-radius:0;text-align:center;display:grid;gap:10px;justify-items:center;
+  color:#dbeafe;background:
+    radial-gradient(720px 220px at 50% -60px,rgba(66,165,245,.38),transparent 70%),
+    linear-gradient(180deg,#0a2a5e 0%,#071c40 42%,#050b18 100%)}
+.site-footer .footer-bottom::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;
+  background:linear-gradient(180deg,#1c1917,#111);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.35)}
+.site-footer .footer-bottom::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;
+  background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 58px);opacity:.9}
+.site-footer .footer-bottom p{margin:0;max-width:760px;line-height:1.75}
+.site-footer .footer-bottom>p:first-child{margin-top:14px;color:#bfdbfe;font-size:.94rem}
+.site-footer .footer-copy{color:#fff;font-weight:800;font-size:1.02rem;letter-spacing:.01em}
+.site-footer .footer-powered{color:#93c5fd;font-size:.92rem}
+.site-footer .footer-powered a{color:#fff;font-weight:800;text-decoration:none;
+  border-bottom:2px solid #42a5f5;padding-bottom:1px;transition:color .2s,border-color .2s}
+.site-footer .footer-powered a:hover{color:#7db5f4;border-color:#fff}
+.site-footer .footer-small-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.site-footer .footer-small-links a{display:inline-flex;align-items:center;gap:7px;
+  padding:9px 20px;border-radius:999px;border:1.5px solid rgba(125,181,244,.75);
+  background:rgba(13,71,161,.35);color:#fff;font-weight:800;text-decoration:none;
+  transition:transform .2s,background .2s,border-color .2s}
+.site-footer .footer-small-links a::before{content:"🍪";font-size:.95em}
+.site-footer .footer-small-links a:hover{background:#0d47a1;border-color:#7db5f4;transform:translateY(-2px)}
+.site-footer .footer-small-links a:focus-visible{outline:3px solid #42a5f5;outline-offset:3px}
+@media(max-width:640px){
+  .site-footer .footer-bottom{padding:26px 16px 30px;gap:9px}
+  .site-footer .footer-copy{font-size:.98rem}
+  .site-footer .footer-small-links a{padding:10px 22px}
+}
