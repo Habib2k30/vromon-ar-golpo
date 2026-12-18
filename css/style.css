@@ -2779,3 +2779,69 @@ img,svg,video,iframe{max-width:100%}
   .footer-journey-scene{transition:none}
   .footer-journey .route-bus{animation:none}
 }
+
+/* ===== অ্যানিমেশন ফিরিয়ে আনা (2026-12-18) =====
+   পেজ ঢোকা, হিরো, টপবার, কার্ড — শুধু transform/opacity, মোবাইলে হালকা।
+   আগে: কার্ড reveal তাৎক্ষণিক শেষ হতো, hover শুধু মাউসে ছিল,
+   টপবার transition override-এ বন্ধ ছিল। */
+@keyframes vrgPageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes vrgHeroIn{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes vrgBadgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes vrgTopbarShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes vrgKenBurns{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+main{animation:vrgPageIn .55s ease both}
+.hero-content{animation:vrgHeroIn .8s cubic-bezier(.2,.7,.3,1) both}
+.hero-badge{animation:vrgBadgeFloat 4.5s ease-in-out infinite}
+.hero-photo img.on{animation:vrgKenBurns 9s ease-in-out infinite alternate}
+.topbar{background-size:220% 100%;animation:vrgTopbarShift 14s ease-in-out infinite}
+.topbar-text{transition:opacity .45s ease!important}
+/* কার্ড reveal — একটু বেশি চোখে পড়ে, stagger সহ */
+.reveal{opacity:0;transform:translateY(30px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.card-grid .reveal:nth-child(3n+2),.division-grid .reveal:nth-child(4n+2){transition-delay:.09s}
+.card-grid .reveal:nth-child(3n),.division-grid .reveal:nth-child(4n+3){transition-delay:.18s}
+.division-grid .reveal:nth-child(4n){transition-delay:.27s}
+.section-head.reveal h2::after{transform:scaleX(0);transform-origin:left;transition:transform .8s .15s ease}
+.section-head.reveal.in h2::after{transform:scaleX(1)}
+/* কার্ড hover/tap — মাউসে lift+জুম, টাচে হালকা press */
+.guide-card,.division-card,.district-card,.explore-tile,.famous-card,.hotel-card,.monthly-card,.tool-card,.hotel-mini,.read-mini,.map-preview-card,.holiday-card{transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease}
+.guide-thumb img,.division-photo,.monthly-thumb img{transition:transform .55s ease}
+@media(hover:hover){
+  .guide-card:hover,.division-card:hover,.district-card:hover,.explore-tile:hover,.famous-card:hover,.hotel-card:hover,.monthly-card:hover,.tool-card:hover,.map-preview-card:hover,.holiday-card:hover{transform:translateY(-7px);box-shadow:0 26px 52px rgba(18,67,124,.22)}
+  .guide-card:hover .guide-thumb img,.monthly-card:hover .monthly-thumb img{transform:scale(1.08)}
+  .division-card:hover .division-photo{transform:scale(1.09)}
+}
+.guide-card:active,.division-card:active,.district-card:active,.explore-tile:active,.monthly-card:active{transform:scale(.98)}
+@media(max-width:640px){
+  main{animation-duration:.4s}
+  .hero-content{animation-duration:.55s}
+  .reveal{transform:translateY(20px);transition-duration:.55s}
+  .hero-photo img.on{animation-duration:12s}
+}
+@media(prefers-reduced-motion:reduce){
+  main,.hero-content,.hero-badge,.hero-photo img.on,.topbar{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .section-head.reveal h2::after{transform:scaleX(1);transition:none}
+}
+
+/* ===== ফুটার দৃশ্য মেলানো + বাস সামনে (2026-12-18) =====
+   ওপরের ধার পেজের ব্যাকগ্রাউন্ডে মিশে যাবে, সীমানা বোঝা যাবে না।
+   বাস স্টেশনের লেখার সামনে দিয়ে চলবে। */
+.footer-journey{background:linear-gradient(180deg,transparent 0,#eef5fe 22%,#7db5f4 100%)}
+.footer-journey-scene{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 12%,#000 30%);
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 12%,#000 30%);
+}
+.footer-journey::before{content:"";position:absolute;left:0;right:0;top:0;height:84px;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,#ffffff 0,rgba(255,255,255,.65) 45%,rgba(255,255,255,0) 100%)}
+.footer-journey .route-stop{z-index:1}
+.footer-journey .route-stop.active{z-index:2}
+.footer-journey .route-bus{z-index:10}
+
+/* Footer social brand icons (2026-12-18): আসল ব্র্যান্ড রঙ */
+.footer-grid .footer-social-icons a{overflow:hidden;background:#fff;border-color:rgba(20,20,20,.22);box-shadow:0 2px 8px rgba(4,11,20,.12)}
+.footer-grid .footer-social-icons a svg{display:block}
+.footer-grid .footer-social-icons a.brand-fb,.footer-grid .footer-social-icons a.brand-tt{border-color:transparent;background:transparent}
+.footer-grid .footer-social-icons a:hover{background:#fff;border-color:rgba(20,20,20,.3);transform:translateY(-3px) scale(1.06);box-shadow:0 8px 18px rgba(4,11,20,.22)}
+.footer-grid .footer-social-icons a.brand-fb:hover,.footer-grid .footer-social-icons a.brand-tt:hover{background:transparent;border-color:transparent}
+.footer-grid .footer-social-icons a:focus-visible{outline:3px solid #42a5f5;outline-offset:2px}

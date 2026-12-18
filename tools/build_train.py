@@ -641,15 +641,15 @@ def main():
 <meta name="theme-color" content="#1a1a1a">
 <link rel="canonical" href="{url}">
 {seo}
-<link rel="icon" type="image/png" href="images/avatar.png?v=20261218auditlogo">
+<link rel="icon" type="image/png" href="images/avatar.png?v=20261218fix4logo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261218audit"><link rel="stylesheet" href="css/district.min.css?v=20261218audit"><link rel="stylesheet" href="css/train.min.css?v=20261218audit">
+<link rel="stylesheet" href="css/style.min.css?v=20261218fix4"><link rel="stylesheet" href="css/district.min.css?v=20261218fix4"><link rel="stylesheet" href="css/train.min.css?v=20261218fix4">
 </head><body>
 {header("", "train")}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261218audit" defer></script><script src="js/trilingual-search.js?v=20261218audit" defer></script><script src="js/stations-data.js?v=20261218audit" defer></script><script src="js/place-combobox.js?v=20261218audit" defer></script><script src="js/train.js?v=20261218audit" defer></script>
+<script src="js/aliases.js?v=20261218fix4" defer></script><script src="js/trilingual-search.js?v=20261218fix4" defer></script><script src="js/stations-data.js?v=20261218fix4" defer></script><script src="js/place-combobox.js?v=20261218fix4" defer></script><script src="js/train.js?v=20261218fix4" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")

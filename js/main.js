@@ -116,8 +116,7 @@ if (divisionGridEl) divisionGridEl.innerHTML = divisions.map(d => `
       pop.innerHTML = shuffleGuides(popularGuides).map(guideCardHTML).join("");
     if (lat && !lat.children.length && typeof latestGuides !== "undefined")
       lat.innerHTML = latestGuides.map(guideCardHTML).join("");
-    // দেরিতে render হওয়া কার্ড reveal-এর অপেক্ষায় আটকে থাকবে না
-    [pop, lat].forEach(g => { if (g) [...g.children].forEach(c => c.classList.add("reveal", "in")); });
+    // দেরিতে render হওয়া কার্ড js/animations.js reveal অ্যানিমেশনে দেখাবে
   };
   const anchor = document.getElementById("popularGrid") || document.getElementById("latestGrid");
   if (!anchor) return;
@@ -207,8 +206,7 @@ if (divisionGridEl) divisionGridEl.innerHTML = divisions.map(d => `
   });
   watchCards();
   // মাস বদলালে নতুন কার্ড আসে — সেগুলোও reveal হবে
-  const mg=document.getElementById("monthlyGrid");
-  if(mg) new MutationObserver(()=>[...mg.children].forEach(c=>{ c.classList.add("reveal","in"); })).observe(mg,{childList:true});
+  // মাসিক/নতুন কার্ড js/animations.js-এর MutationObserver ধরবে
 })();
 
 // --- হিরো স্ট্যাটস: সংখ্যা গুনে ওঠা (৬৪ / ৮ / পোস্ট / হোটেল) ---

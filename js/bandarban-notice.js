@@ -2,7 +2,9 @@
    তথ্যের ভিত্তি: বান্দরবান গাইড পোস্টে আগের যাচাই করা সতর্কতা
    (জেলা প্রশাসনের নির্দেশনায় কিছু এলাকায় ভ্রমণে নিরুৎসাহিত করা হয়েছে)।
    নিয়ম: সাইটে ঢোকার ~৭ সেকেন্ড পরে, দিনে একবারই (Asia/Dhaka দিন ধরে
-   localStorage-এ তারিখ), কুকি ব্যানার দেখা গেলে ব্যানার বন্ধ হওয়ার পরে।
+   localStorage-এ তারিখ)। কুকি ব্যানার থাকলেও পপআপ তার ওপরে (z-index বেশি)
+   ৭ সেকেন্ডেই দেখায় — আগের সংস্করণ ব্যানার বন্ধের অপেক্ষায় আটকে থাকত বলে
+   প্রথমবারের ভিজিটরে দেখা যেত না (2026-12-18 ঠিক করা)।
    বন্ধ: ✕ বাটন, "বুঝেছি" বাটন, Esc, পপআপের বাইরে ক্লিক। */
 (function () {
   "use strict";
@@ -119,7 +121,7 @@
         '<span aria-hidden="true">✕</span></button>' +
         '<div class="vrg-bn-head">' +
           '<img class="vrg-bn-logo" src="' + prefix +
-          'images/logo-transparent.png?v=20261218auditlogo" alt="ভ্রমণ আর গল্প" ' +
+          'images/logo-transparent.png?v=20261218fix4logo" alt="ভ্রমণ আর গল্প" ' +
           'width="305" height="75">' +
         '</div>' +
         '<div class="vrg-bn-body">' +
@@ -159,20 +161,7 @@
     });
   }
 
-  // কুকি ব্যানার দেখা গেলে তার সঙ্গে ধাক্কা নয় — ব্যানার বন্ধ/সম্মতির পরেই পপআপ
-  function cookieBannerVisible() {
-    return !!document.querySelector(".vrg-cc");
-  }
-
-  function tryShow() {
-    if (!cookieBannerVisible()) { show(); return; }
-    var timer = setInterval(function () {
-      if (!cookieBannerVisible()) {
-        clearInterval(timer);
-        setTimeout(show, 600); // ব্যানার সরে যাওয়ার একটু পরে
-      }
-    }, 800);
-  }
-
-  setTimeout(tryShow, DELAY);
+  // ৭ সেকেন্ডে অবশ্যই দেখাবে — কুকি ব্যানার থাকলেও (পপআপের z-index
+  // ব্যানারের চেয়ে বেশি, বন্ধ করলে ব্যানার আবার দেখা যাবে)।
+  setTimeout(show, DELAY);
 })();

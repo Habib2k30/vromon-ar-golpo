@@ -349,7 +349,7 @@
     if (bus) strips.push({ strip: strip, bus: bus, stops: strip.querySelectorAll(".route-stop") });
   });
   if (strips.length) {
-    var PAUSE = 4000, LEG = 3500, TAIL = 2000;
+    var PAUSE = 2200, LEG = 3200, TAIL = 1600;
     var CYCLE = N * PAUSE + (N - 1) * LEG + TAIL;
     function busState(t) {
       var x = ((t % CYCLE) + CYCLE) % CYCLE;
@@ -382,7 +382,7 @@
         var aspect = s.strip.clientHeight ? s.strip.clientWidth / s.strip.clientHeight : 4.8;
         s.bus.style.left = st.left.toFixed(3) + "%";
         s.bus.style.top = (roadY(currentTheme || "flat", f) * 100).toFixed(2) + "%";
-        s.bus.style.transform = "translate(-50%,-88%) rotate(" +
+        s.bus.style.transform = "translate(-50%,calc(-88% + " + (st.stop<0 ? Math.sin(now/90)*1.6 : 0).toFixed(2) + "px)) rotate(" +
           roadAngle(currentTheme || "flat", f, aspect).toFixed(2) + "deg)";
         s.bus.style.opacity = st.opacity.toFixed(3);
         s.stops.forEach(function (el, i) {
@@ -391,14 +391,7 @@
       });
       requestAnimationFrame(frame);
     }
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      strips.forEach(function (s) {
-        s.bus.style.left = STOPS[0] + "%"; s.bus.style.top = (roadY(currentTheme || "flat", STOPS[0] / 100) * 100) + "%"; s.bus.style.transform = "translate(-50%,-88%)"; s.bus.style.opacity = "1";
-        s.stops.forEach(function (el, i) { el.classList.toggle("active", i === 0); });
-      });
-    } else {
-      requestAnimationFrame(frame);
-    }
+    requestAnimationFrame(frame); // ইউজার চলমান বাস চেয়েছেন — সবসময় চলবে
     // টেস্টের জন্য
     window.__footerBusState = busState;
     window.__footerBusTiming = { CYCLE: CYCLE, PAUSE: PAUSE, LEG: LEG, STOPS: N, ROUTE: route.slice(), HOUR_SEED: hourSeed };

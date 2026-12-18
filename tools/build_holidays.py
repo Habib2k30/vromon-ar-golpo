@@ -467,7 +467,7 @@ def main():
 <meta name="theme-color" content="#1a1a1a">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="icon" type="image/png" href="images/avatar.png?v=20261218auditlogo">
+<link rel="icon" type="image/png" href="images/avatar.png?v=20261218fix4logo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&family=Galada&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.min.css?v={CACHE}">
