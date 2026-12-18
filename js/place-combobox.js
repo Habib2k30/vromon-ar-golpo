@@ -1,0 +1,208 @@
+// ভ্রমণ আর গল্প — কোথা থেকে/কোথায়: টাইপ করা যায় এমন কম্বোবক্স
+// আসল <select> থাকে (ফর্ম/ফিল্টার আগের মতোই), ওপরে টাইপের বাক্স:
+// বাংলা / English / Banglish লিখলেই মিল থাকা স্টেশন/জায়গা নিচে আসে,
+// আবার তালিকা খুলে স্ক্রল করেও বাছা যায়।
+(function () {
+  "use strict";
+  var SEL = "#trainFrom,#trainTo,#busFrom,#busTo,.train-widget-field select";
+  function norm(s) {
+    return window.TriSearch ? TriSearch.norm(s)
+      : String(s || "").toLowerCase().trim();
+  }
+  function aliasesFor(name, en) {
+    var a = (window.PLACE_ALIASES || {})[name] || [];
+    return (en ? en + " " : "") + a.join(" ");
+  }
+  function isTrainSelect(sel) {
+    if (/train/i.test(sel.id || "")) return true;
+    var form = sel.closest ? sel.closest("form") : null;
+    return !!(form && /(^|\/)train$/.test((form.getAttribute("action") || "").replace(/\/$/, "")));
+  }
+  function populateStations(sel) {
+    if (!window.BR_STATIONS || !isTrainSelect(sel)) return;
+    var selected = sel.value;
+    var hadEmpty = sel.options.length && sel.options[0].value === "";
+    sel.innerHTML = "";
+    if (hadEmpty) {
+      var empty = document.createElement("option");
+      empty.value = ""; empty.textContent = "যেকোনো স্টেশন"; sel.appendChild(empty);
+    }
+    window.BR_STATIONS.forEach(function (pair) {
+      var o = document.createElement("option");
+      o.value = pair[0]; o.textContent = pair[0]; o.dataset.en = pair[1];
+      sel.appendChild(o);
+    });
+    if (selected) sel.value = selected;
+    if (selected && sel.value !== selected) {
+      var extra = document.createElement("option");
+      extra.value = selected; extra.textContent = selected; sel.appendChild(extra);
+      sel.value = selected;
+    }
+  }
+  function matches(query, name, en) {
+    if (!query) return true;
+    var hay = name + " " + aliasesFor(name, en);
+    if (window.TriSearch) return TriSearch.matches(query, hay);
+    return norm(hay).indexOf(norm(query)) !== -1;
+  }
+  function score(query, name, en) {
+    var q = norm(query), n = norm(name);
+    if (!q) return 3;
+    if (n === q) return 0;
+    if (n.indexOf(q) === 0) return 1;
+    var alts = aliasesFor(name, en).toLowerCase().split(/\s+/);
+    for (var i = 0; i < alts.length; i++) if (alts[i].indexOf(q) === 0) return 1;
+    if (window.TriSearch && TriSearch.resolveBn(query) === name) return 0;
+    return 2;
+  }
+  function enhance(sel) {
+    if (sel.dataset.comboDone) return;
+    sel.dataset.comboDone = "1";
+    populateStations(sel);
+    var opts = Array.prototype.map.call(sel.options, function (o) {
+      return { value: o.value, text: o.textContent.trim(), en: o.dataset ? (o.dataset.en || "") : "" };
+    });
+    var wrap = document.createElement("span");
+    wrap.className = "place-combo";
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.classList.add("place-combo-native");
+    sel.setAttribute("aria-hidden", "true");
+    sel.tabIndex = -1;
+
+    var input = document.createElement("input");
+    input.type = "text";
+    input.className = "place-combo-input";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.placeholder = "নাম লিখুন, অথবা তালিকা থেকে পছন্দ করুন";
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-expanded", "false");
+    input.setAttribute("aria-autocomplete", "list");
+    if (sel.getAttribute("aria-label")) input.setAttribute("aria-label", sel.getAttribute("aria-label"));
+    var list = document.createElement("span");
+    list.className = "place-combo-list";
+    list.setAttribute("role", "listbox");
+    list.hidden = true;
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "place-combo-toggle";
+    toggle.setAttribute("aria-label", "তালিকা খুলুন");
+    toggle.textContent = "▾";
+    wrap.appendChild(input);
+    wrap.appendChild(toggle);
+    wrap.appendChild(list);
+
+    var active = -1, current = [];
+    function labelFor(value) {
+      for (var i = 0; i < opts.length; i++) if (opts[i].value === value) return opts[i].text;
+      return value;
+    }
+    function syncFromSelect() {
+      if (document.activeElement === input && !list.hidden) return;
+      input.value = sel.value ? labelFor(sel.value) : "";
+    }
+    function choose(opt, fire) {
+      sel.value = opt.value;
+      input.value = opt.value ? opt.text : "";
+      close();
+      if (fire) sel.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    function render(query) {
+      current = opts.filter(function (o) { return matches(query, o.text, o.en); })
+        .sort(function (a, b) { return score(query, a.text, a.en) - score(query, b.text, b.en); })
+        .slice(0, 60);
+      list.innerHTML = "";
+      if (!current.length) {
+        var none = document.createElement("span");
+        none.className = "place-combo-none";
+        none.textContent = "কিছু পাওয়া যায়নি — বানান বদলে লিখুন";
+        list.appendChild(none);
+      }
+      current.forEach(function (o, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "place-combo-item" + (o.value === sel.value ? " is-selected" : "");
+        b.setAttribute("role", "option");
+        var en = aliasesFor(o.text, o.en).split(/\s+/).slice(0, 2).join(" ");
+        b.innerHTML = "";
+        var strong = document.createElement("strong");
+        strong.textContent = o.text;
+        b.appendChild(strong);
+        if (en && o.value) {
+          var small = document.createElement("small");
+          small.textContent = en;
+          b.appendChild(small);
+        }
+        b.addEventListener("mousedown", function (e) { e.preventDefault(); choose(o, true); });
+        b.addEventListener("click", function () { choose(o, true); });
+        list.appendChild(b);
+      });
+      active = current.length ? 0 : -1;
+      paint();
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+    }
+    function paint() {
+      Array.prototype.forEach.call(list.querySelectorAll(".place-combo-item"), function (el, i) {
+        el.classList.toggle("is-active", i === active);
+        if (i === active) el.scrollIntoView({ block: "nearest" });
+      });
+    }
+    function close() {
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+    }
+    function resolveTyped() {
+      var q = input.value.trim();
+      if (!q) { if (sel.value && opts[0] && opts[0].value === "") choose(opts[0], true); else syncFromSelect(); return; }
+      var exact = opts.filter(function (o) { return norm(o.text) === norm(q); })[0];
+      if (exact) { choose(exact, true); return; }
+      var found = opts.filter(function (o) { return o.value && matches(q, o.text, o.en); })
+        .sort(function (a, b) { return score(q, a.text, a.en) - score(q, b.text, b.en); });
+      if (found.length) choose(found[0], true);
+      else syncFromSelect();
+    }
+    input.addEventListener("focus", function () { render(""); input.select(); });
+    input.addEventListener("input", function () { render(input.value.trim()); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (list.hidden) render(input.value.trim());
+        active = Math.max(0, Math.min(current.length - 1, active + (e.key === "ArrowDown" ? 1 : -1)));
+        paint();
+      } else if (e.key === "Enter") {
+        if (!list.hidden && current[active]) { e.preventDefault(); choose(current[active], true); }
+        else resolveTyped();
+      } else if (e.key === "Escape") { close(); syncFromSelect(); }
+    });
+    input.addEventListener("blur", function () {
+      setTimeout(function () { if (document.activeElement !== input) { close(); resolveTyped(); } }, 120);
+    });
+    toggle.addEventListener("mousedown", function (e) {
+      e.preventDefault();
+      if (list.hidden) { input.focus(); render(""); } else close();
+    });
+    sel.addEventListener("change", syncFromSelect);
+    var form = sel.closest ? sel.closest("form") : null;
+    if (form) form.addEventListener("submit", function () { resolveTyped(); });
+    syncFromSelect();
+    return { sync: syncFromSelect, input: input };
+  }
+  function init() {
+    var combos = Array.prototype.map.call(document.querySelectorAll(SEL), enhance).filter(Boolean);
+    if (!combos.length) return;
+    // সোয়াপ/রিসেট/চিপ ক্লিকে select-এর মান বদলালে টাইপের বাক্সও মিলিয়ে নেয়
+    document.addEventListener("click", function () {
+      setTimeout(function () { combos.forEach(function (c) { c.sync(); }); }, 30);
+    });
+    setInterval(function () {
+      combos.forEach(function (c) {
+        if (document.activeElement !== c.input) c.sync();
+      });
+    }, 600);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  window.PlaceCombobox = { matches: matches, score: score };
+})();

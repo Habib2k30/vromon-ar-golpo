@@ -3,9 +3,9 @@
 (function () {
   "use strict";
   var DIV_COLORS = {
-    "ঢাকা": "#f4a261", "চট্টগ্রাম": "#f2b705", "খুলনা": "#e76f51",
-    "বরিশাল": "#e9c46a", "সিলেট": "#d97706", "রাজশাহী": "#d98a7e",
-    "রংপুর": "#b08968", "ময়মনসিংহ": "#c08552"
+    "ঢাকা": "#63a6f2", "চট্টগ্রাম": "#1375e4", "খুলনা": "#5197e7",
+    "বরিশাল": "#6aa5e9", "সিলেট": "#1169ce", "রাজশাহী": "#0b3d91",
+    "রংপুর": "#688ab0", "ময়মনসিংহ": "#5285c0"
   };
   var BN = "০১২৩৪৫৬৭৮৯";
   function bn(n) { return String(n).replace(/\d/g, function (d) { return BN[d]; }); }
@@ -102,7 +102,7 @@
       var p = document.createElementNS(NS, "path");
       p.setAttribute("d", f.path);
       p.setAttribute("class", "food-map-district");
-      p.setAttribute("fill", DIV_COLORS[f.div] || "#ffe8d6");
+      p.setAttribute("fill", DIV_COLORS[f.div] || "#d9e9fc");
       p.setAttribute("tabindex", "0");
       p.setAttribute("role", "button");
       p.setAttribute("aria-label", f.district + " জেলা — " + f.food);

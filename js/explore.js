@@ -3,6 +3,7 @@
   var grid = document.getElementById("exploreGrid");
   if (!grid) return;
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".explore-card"));
+  function titleOf(c) { return c._title || (c._title = ((c.querySelector("h3") || {}).textContent || "").trim()); }
   var search = document.getElementById("exploreSearch");
   var divSel = document.getElementById("exploreDivision");
   var catSel = document.getElementById("exploreCategory");
@@ -26,7 +27,7 @@
   function ensurePrep() {
     if (prepDone || !window.TriSearch) return;
     prepDone = true;
-    cards.forEach(function (c) { c._prep = TriSearch.prepare((c.dataset.search || "") + " " + (c.dataset.title || "") + " " + (c.dataset.category || "") + " " + (c.dataset.division || "")); });
+    cards.forEach(function (c) { c._prep = TriSearch.prepare((c.dataset.search || "") + " " + titleOf(c) + " " + (c.dataset.category || "") + " " + (c.dataset.division || "")); });
   }
   function apply() {
     var q = norm(search.value), words = q ? q.split(" ") : [];
@@ -59,7 +60,7 @@
         var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t;
       }
     } else if (mode === "name") {
-      arr.sort(function (a, b) { return a.dataset.title.localeCompare(b.dataset.title, "bn"); });
+      arr.sort(function (a, b) { return titleOf(a).localeCompare(titleOf(b), "bn"); });
     } else if (mode === "new") {
       arr.sort(function (a, b) { return (b.dataset.date || "").localeCompare(a.dataset.date || ""); });
     }

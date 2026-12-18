@@ -1,5 +1,5 @@
 // ভ্রমণ আর গল্প — ফুল-টেক্সট সার্চ
-// পোস্টের যেকোনো জায়গায় শব্দটা থাকলেই ফলাফলে আসবে (বাংলা ও ইংরেজি নাম দুটোই)।
+// পোস্টের সব জায়গায় শব্দটা থাকলেই ফলাফলে আসবে (বাংলা ও ইংরেজি নাম দুটোই)।
 // ইনডেক্স (js/search-index.js) সার্চ বাক্সে প্রথম ক্লিক/লেখার সময়ই লোড হয় —
 // পেজ খোলার সময় বাড়তি ওজন নেই।
 // গতি: ইনডেক্স লোডের সময়ই সব normalized haystack, alias map আর head-word
@@ -19,7 +19,7 @@
       var m = /[?&]v=([^&]+)/.exec(src);
       if (m) return decodeURIComponent(m[1]);
     } catch (e) { /* নিচের fallback */ }
-    return "20261216bu";
+    return "20261218audit";
   })();
   var BN_DIGITS = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4",
                     "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
@@ -70,7 +70,7 @@
     khoroch: ["খরচ"], cost: ["খরচ"], dam: ["দাম"], price: ["দাম"],
     sokal: ["সকাল"], morning: ["সকাল"], rat: ["রাত"], night: ["রাত"],
     dupur: ["দুপুর"], bikal: ["বিকেল"], somoy: ["সময়"], time: ["সময়"],
-    jabo: ["যাব"], jawa: ["যাওয়া"], kivabe: ["কিভাবে", "কীভাবে"],
+    jabo: ["যাব"], jawa: ["যাওয়া"], kivabe: ["কীভাবে", "কীভাবে"],
     dorshonio: ["দর্শনীয়"], sightseeing: ["দর্শনীয়"], famous: ["বিখ্যাত"],
     bikhato: ["বিখ্যাত"], popular: ["জনপ্রিয়"], jonoprio: ["জনপ্রিয়"],
     doi: ["দই"], rosmalai: ["রসমালাই"], misti: ["মিষ্টি"], ilish: ["ইলিশ"],
@@ -245,7 +245,7 @@
         return {
           title: d[0], url: d[1], district: d[2], category: d[3], desc: d[4],
           aliases: d[5] || "", extra: d[6] || "",
-          cover: d[7] || "", date: d[8] || "", minutes: d[9] || 1,
+          cover: d[7] || "", date: d[8] || "", minutes: d[9] || 1, credit: d[10] || "", credit: d[10] || "",
           body: idx.b[i] ? idx.b[i].split(" ").map(wordOf).join(" ") : ""
         };
       });
@@ -700,7 +700,7 @@
       var query = input.value.trim();
       if (!query) { input.focus(); return; }
       // সাবমিটে সার্চ রেজাল্ট পেজে — ওই নামের সব পোস্ট সাজানো কার্ডে আসবে।
-      // (ড্রপডাউন থেকে নির্দিষ্ট পোস্ট বাছলে Enter/ক্লিকে সরাসরি সেই পোস্টেই যাবে।)
+      // (ড্রপডাউন থেকে নির্দিষ্ট পোস্ট পছন্দ করলে Enter/ক্লিকে সরাসরি সেই পোস্টেই যাবে।)
       window.location.href = base + "search?q=" + encodeURIComponent(query);
     });
     document.addEventListener("click", function (e) {

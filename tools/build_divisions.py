@@ -8,7 +8,8 @@ import html, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_districts import (ROOT, SITE, ORG, DISTRICTS, DIV_COLOR, header, footer,
                              seo_tags, breadcrumb_ld, load_district_posts,
-                             district_card_image, card_img_url, strip_md_links, _bn)
+                             district_card_image, card_img_url, strip_md_links, _bn,
+                             district_english, district_aliases_en)
 
 OUT = ROOT / "divisions"
 DIV_POSTS_START = "<!-- division-posts:start -->"
@@ -42,11 +43,11 @@ DIVISIONS = [
      "সবুজ চা বাগান, জাফলংয়ের পাথর-নদী, সুনামগঞ্জের টাঙ্গুয়ার হাওর আর শ্রীমঙ্গলের লাউয়াছড়া বন — পাহাড়, ঝর্ণা আর হাওরের বিভাগ সিলেট।"),
     ("rangpur", "রংপুর", "উত্তরের শান্ত জনপদ", "🌾",
      "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=1200",
-     "রংপুরের তাজহাট জমিদার বাড়ি — ছবি: Davidbstanley (Wikimedia Commons)",
+     "রংপুরের তাজহাট জমিদার বাড়ি — ছবি: Davidbstanley, CC BY-SA 4.0 (Wikimedia Commons)",
      "তাজহাট জমিদার বাড়ি, দিনাজপুরের কান্তজিউ মন্দির, পঞ্চগড়ের তেঁতুলিয়া থেকে কাঞ্চনজঙ্ঘার দৃশ্য আর তিস্তা-ব্রহ্মপুত্রের চর — উত্তরের শান্ত, সবুজ জনপদ রংপুর বিভাগ।"),
     ("mymensingh", "ময়মনসিংহ", "ব্রহ্মপুত্র ও গারো পাহাড়", "🏞️",
      "https://commons.wikimedia.org/wiki/Special:FilePath/Shoshi_Lodge_(%E0%A6%B6%E0%A6%B6%E0%A7%80_%E0%A6%B2%E0%A6%9C).jpg?width=1200",
-     "ময়মনসিংহের শশী লজ — ছবি: Farruk Ahmed Bhuiyan (Wikimedia Commons)",
+     "ময়মনসিংহের শশী লজ — ছবি: Farruk Ahmed Bhuiyan, CC BY-SA 4.0 (Wikimedia Commons)",
      "ব্রহ্মপুত্রের পাড়ের ময়মনসিংহ শহর, নেত্রকোণার বিরিশিরি আর সোমেশ্বরী নদী, শেরপুরের গারো পাহাড় — নদী, পাহাড় আর জমিদার বাড়ির বিভাগ ময়মনসিংহ।"),
 ]
 DIV_BY_NAME = {d[1]: d for d in DIVISIONS}
@@ -94,8 +95,12 @@ def _post_card(post, district_name, district_slug):
     credit = strip_md_links(post.get("cover_credit", "")) if post.get("cover") else fb_credit
     onerror = (f"this.onerror=null;this.src='{fb_img}'" if fb_img and fb_img != img
                else "this.remove()")
+    eng = district_english(district_slug)
+    alt = re.split(r"\s+[—–-]\s+|:", post["title"])[0].strip()
+    if eng and eng.lower() not in alt.lower():
+        alt = f"{alt} ({eng})"
     thumb = (f'<a class="guide-thumb" href="../posts/{post["slug"]}">'
-             + (f'<img src="{html.escape(img)}" alt="{html.escape(post["title"])}" '
+             + (f'<img src="{html.escape(img)}" alt="{html.escape(alt)}" width="480" height="270" '
                 f'loading="lazy" decoding="async" onerror="{onerror}">' if img else "")
              + f'<span class="place">{html.escape(district_name)}</span>'
              + "</a>")
@@ -129,7 +134,8 @@ def division_content_section(div_name, posts_by_district=None):
             if post["category"] not in categories:
                 categories.append(post["category"])
         url, _credit = district_card_image(dslug)
-        thumb = (f'<span class="district-thumb"><img src="{html.escape(url)}" alt="{html.escape(dname)}" '
+        deng = district_english(dslug)
+        thumb = (f'<span class="district-thumb"><img src="{html.escape(url)}" alt="{html.escape(dname + (f" ({deng})" if deng else ""))}" width="76" height="56" '
                  f'loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'no-img\');this.remove()"></span>'
                  if url else '<span class="district-thumb no-img"></span>')
         district_cards.append(
@@ -187,14 +193,20 @@ def division_page(div, posts_by_district):
     slug, name, tagline, emoji, hero, credit, intro = div
     districts = DISTRICTS_BY_DIV[name]
     total = sum(len(posts_by_district.get(dn, [])) for _ds, dn in districts)
-    title = f"{name} বিভাগের ভ্রমণ গাইড: {_bn(len(districts))} জেলার সব পোস্ট"
+    eng = district_english(slug)
+    title = f"{name} বিভাগের ভ্রমণ গাইড ({eng}): {_bn(len(districts))} জেলার সব পোস্ট" if eng else f"{name} বিভাগের ভ্রমণ গাইড: {_bn(len(districts))} জেলার সব পোস্ট"
     desc = (f"{name} বিভাগের {_bn(len(districts))}টি জেলার সব ভ্রমণ পোস্ট এক পেজে — "
             f"দর্শনীয় স্থান, জেলা গাইড, হোটেল ও রিসোর্টের ফোন নম্বরসহ {_bn(total)}টি পোস্ট। {tagline}।")
+    meta_desc = desc + (f" {eng} division travel guide — district guides, places to visit, hotels and phone number." if eng else "")
+    keywords = ([eng, f"{eng} division", f"{eng} travel guide", f"{eng} hotels"]
+                + district_aliases_en(slug)[1:]
+                + [f"{name} বিভাগ", f"{name} ভ্রমণ গাইড"]) if eng else None
     url = f"{SITE}/divisions/{slug}"
     jsonld = [{"@context": "https://schema.org", "@type": "CollectionPage",
-               "name": f"{name} বিভাগের ভ্রমণ গাইড", "description": desc, "url": url,
+               "name": f"{name} বিভাগের ভ্রমণ গাইড", "description": meta_desc, "url": url,
                "inLanguage": "bn", "publisher": ORG,
-               "about": {"@type": "AdministrativeArea", "name": name + " বিভাগ, বাংলাদেশ"}},
+               "about": {"@type": "AdministrativeArea", "name": name + " বিভাগ, বাংলাদেশ",
+                         **({"alternateName": district_aliases_en(slug)} if eng else {})}},
               breadcrumb_ld([("হোম", SITE + "/"), ("বিভাগ", SITE + "/divisions/"),
                              (name + " বিভাগ", url)])]
     others = "".join(
@@ -205,19 +217,19 @@ def division_page(div, posts_by_district):
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(title)} | ভ্রমণ আর গল্প</title>
-<meta name="description" content="{html.escape(desc)}">
+<meta name="description" content="{html.escape(meta_desc)}">
 <meta name="theme-color" content="#1a1a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
-{seo_tags(title, desc, url, "website", jsonld, image=hero)}
-<link rel="stylesheet" href="../css/style.min.css?v=20261217da"><link rel="stylesheet" href="../css/district.min.css?v=20261217da">
-<link rel="icon" href="../images/logo.png">
+{seo_tags(title, meta_desc, url, "website", jsonld, image=hero, keywords=keywords)}
+<link rel="stylesheet" href="../css/style.min.css?v=20261218audit"><link rel="stylesheet" href="../css/district.min.css?v=20261218audit">
+<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218auditlogo">
 </head><body>
 {header("../", "districts")}
 <main id="main" tabindex="-1">
 <section class="district-hero division-hero" style="background:{DIV_COLOR[name]}">
-<img class="division-hero-photo" src="{html.escape(hero)}" alt="{html.escape(name)} বিভাগ" fetchpriority="high" decoding="async" onerror="this.remove()">
+<img class="division-hero-photo" src="{html.escape(hero)}" alt="{html.escape(credit.split(' — ')[0])}" width="1200" height="675" fetchpriority="high" decoding="async" onerror="this.remove()">
 <div class="container">
 <p class="breadcrumb"><a href="../">হোম</a> › <a href="./">বিভাগ</a> › {name} বিভাগ</p>
 <h1>{emoji} {name} বিভাগ</h1>
@@ -243,12 +255,12 @@ def divisions_index(posts_by_district):
         cards.append(
             f'<a class="division-card" href="{slug}">'
             f'<img class="division-photo" src="{html.escape(card_img_url(hero, 640))}" '
-            f'alt="{html.escape(name)} বিভাগ" loading="lazy" decoding="async" onerror="this.remove()">'
+            f'alt="{html.escape(credit.split(" — ")[0])}" width="640" height="360" loading="lazy" decoding="async" onerror="this.remove()">'
             f'<span class="emoji">{emoji}</span><h3>{name} বিভাগ</h3><p>{html.escape(tagline)}</p>'
             f'<p class="count">{_bn(len(districts))}টি জেলা · {_bn(total)}টি পোস্ট →</p>'
             f'</a>')
     title = "বাংলাদেশের ৮ বিভাগের ভ্রমণ গাইড"
-    desc = "ঢাকা, চট্টগ্রাম, খুলনা, রাজশাহী, বরিশাল, সিলেট, রংপুর ও ময়মনসিংহ — ৮ বিভাগের জেলা আর সব ভ্রমণ পোস্ট বিভাগ অনুযায়ী সাজানো।"
+    desc = "ঢাকা, চট্টগ্রাম, খুলনা, রাজশাহী, বরিশাল, সিলেট, রংপুর ও ময়মনসিংহ — ৮ বিভাগের জেলা আর সব ভ্রমণ পোস্ট বিভাগ অনুযায়ী সাজানো। Bangladesh divisions travel guide — Dhaka, Chattogram, Khulna, Rajshahi, Barishal, Sylhet, Rangpur and Mymensingh."
     url = SITE + "/divisions/"
     jsonld = [{"@context": "https://schema.org", "@type": "CollectionPage",
                "name": title, "description": desc, "url": url,
@@ -261,15 +273,15 @@ def divisions_index(posts_by_district):
 <meta name="description" content="{html.escape(desc)}">
 <meta name="theme-color" content="#1a1a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{url}">
-{seo_tags(title, desc, url, "website", jsonld, image=hero)}
-<link rel="stylesheet" href="../css/style.min.css?v=20261217da"><link rel="stylesheet" href="../css/district.min.css?v=20261217da">
-<link rel="icon" href="../images/logo.png">
+{seo_tags(title, desc, url, "website", jsonld, image=hero, keywords=["Bangladesh divisions", "Dhaka division", "Chattogram division", "Sylhet division", "বাংলাদেশ বিভাগ", "বিভাগ ভ্রমণ গাইড"])}
+<link rel="stylesheet" href="../css/style.min.css?v=20261218audit"><link rel="stylesheet" href="../css/district.min.css?v=20261218audit">
+<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218auditlogo">
 </head><body>
 {header("../", "districts")}
 <main id="main" tabindex="-1">
-<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#12437c)">
 <div class="container">
 <p class="breadcrumb"><a href="../">হোম</a> › বিভাগ</p>
 <h1>৮টি বিভাগ, ৬৪টি গল্প</h1>

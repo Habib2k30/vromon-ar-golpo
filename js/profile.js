@@ -4,6 +4,8 @@
 // জেলার সীমানা: js/food-data.js (geoBoundaries ADM2, CC BY 3.0 IGO)।
 (function () {
   "use strict";
+  // নিজের script URL-এর ?v= — HTML-এ ক্যাশ-বাস্ট বদলালেই lazy স্ক্রিপ্টও মিলবে
+  var VERSION = (function () { var s = document.currentScript; var m = s && /[?&]v=([^&]+)/.exec(s.src || ""); return m ? decodeURIComponent(m[1]) : "20261218audit"; })();
   var BN = "০১২৩৪৫৬৭৮৯";
   function num(n) { return String(n).replace(/\d/g, function (d) { return BN[d]; }); }
   function esc(s) {
@@ -122,7 +124,7 @@
     if (window.FOOD_MAP_DATA) { districts = window.FOOD_MAP_DATA.foods; return Promise.resolve(districts); }
     return new Promise(function (res, rej) {
       var el = document.createElement("script");
-      el.src = "js/food-data.js?v=20261216ak";
+      el.src = "js/food-data.js?v=" + VERSION;
       el.onload = function () { districts = window.FOOD_MAP_DATA.foods; res(districts); };
       el.onerror = function () { districts = null; rej(new Error("food-data-load")); };
       document.body.appendChild(el);
@@ -251,7 +253,7 @@
     var box = document.getElementById("visitedPhotos");
     if (!box) return;
     if (!visited.length) {
-      box.innerHTML = '<p class="profile-empty">আগে উপরে ঘোরা জেলাগুলো বেছে নিন — তারপর প্রতিটির পাশে ছবি দিতে পারবেন।</p>';
+      box.innerHTML = '<p class="profile-empty">আগে উপরে ঘোরা জেলাগুলো পছন্দ করুন — তারপর প্রতিটির পাশে ছবি দিতে পারবেন।</p>';
     } else {
       box.innerHTML = '<div class="visited-photo-grid">' + visited.map(function (slug) {
         var photo = safeDataPhoto(visitedPhotos[slug]);
@@ -426,7 +428,7 @@
     }).join("") + "</ol>" +
     '<p class="profile-empty">জায়গার পুরো নাম ও ছবি হোমপেজের ম্যাপের ট্রিপ প্ল্যানে দেখতে পাবেন।</p>';
     if (window.PLACE_PINS) fillSavedNames(list);
-    else if(!window.__vrgPinsLoading){window.__vrgPinsLoading=1;var el=document.createElement("script");el.src="js/place-pins-data.js?v=20261216bd";el.onload=function(){fillSavedNames(plan());};document.body.appendChild(el);}
+    else if(!window.__vrgPinsLoading){window.__vrgPinsLoading=1;var el=document.createElement("script");el.src="js/place-pins-data.js?v="+VERSION;el.onload=function(){fillSavedNames(plan());};document.body.appendChild(el);}
   }
   function fillSavedNames(list) {
     var by = {};
@@ -517,7 +519,7 @@
       var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       var c = cv.getContext("2d");
       var g = c.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, "#141414"); g.addColorStop(.55, "#7c2d12"); g.addColorStop(1, "#e85d04");
+      g.addColorStop(0, "#141414"); g.addColorStop(.55, "#12437c"); g.addColorStop(1, "#0d47a1");
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       c.fillStyle = "rgba(255,255,255,.06)";
       for (var i = 0; i < 90; i++) { c.beginPath(); c.arc((i * 137) % W, (i * 211) % H, 3, 0, 7); c.fill(); }
@@ -527,19 +529,19 @@
       // লোগো (বাঁয়ে) + খোঁজদাতা কার্ড (ডানে)
       c.fillStyle = "#141414"; c.font = "800 44px 'Noto Serif Bengali',serif";
       c.textAlign = "left"; c.fillText("ভ্রমণ আর গল্প", 104, 142);
-      c.fillStyle = "#e85d04"; c.font = "700 25px 'Hind Siliguri',sans-serif";
+      c.fillStyle = "#0d47a1"; c.font = "700 25px 'Hind Siliguri',sans-serif";
       c.fillText("ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি", 106, 182);
       c.textAlign = "right"; c.fillStyle = "#141414";
       c.font = "800 40px 'Noto Serif Bengali',serif";
       c.fillText("খোঁজদাতা কার্ড", W - 104, 142);
-      c.strokeStyle = "#ffd9bd"; c.lineWidth = 3;
+      c.strokeStyle = "#c2dcfa"; c.lineWidth = 3;
       c.beginPath(); c.moveTo(104, 216); c.lineTo(W - 104, 216); c.stroke();
       // ম্যাপ (ডানে)
       c.save();
       c.translate(W - 470, 250); c.scale(0.82, 0.82);
       districts.forEach(function (d) {
         var p = new Path2D(d.path);
-        c.fillStyle = visited.indexOf(d.slug) !== -1 ? "#e85d04" : "#ffe8d6";
+        c.fillStyle = visited.indexOf(d.slug) !== -1 ? "#0d47a1" : "#d9e9fc";
         c.fill(p);
         c.strokeStyle = "#fff"; c.lineWidth = 1.4; c.stroke(p);
       });
@@ -551,20 +553,20 @@
         c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip();
         if (img) c.drawImage(img, cx - r, cy - r, r * 2, r * 2);
         else {
-          c.fillStyle = "#fff4ea"; c.fillRect(cx - r, cy - r, r * 2, r * 2);
-          c.fillStyle = "#e85d04"; c.font = "800 120px 'Hind Siliguri',sans-serif";
+          c.fillStyle = "#ecf4fd"; c.fillRect(cx - r, cy - r, r * 2, r * 2);
+          c.fillStyle = "#0d47a1"; c.font = "800 120px 'Hind Siliguri',sans-serif";
           c.textAlign = "center"; c.fillText(displayName().charAt(0) || "ভ", cx, cy + 44);
         }
         c.restore();
-        c.strokeStyle = "#e85d04"; c.lineWidth = 7;
+        c.strokeStyle = "#0d47a1"; c.lineWidth = 7;
         c.beginPath(); c.arc(cx, cy, r, 0, 7); c.stroke();
         // নাম ও তথ্য
-        c.textAlign = "center"; c.fillStyle = "#c24e02";
+        c.textAlign = "center"; c.fillStyle = "#0d47a1";
         c.font = "700 34px 'Hind Siliguri',sans-serif";
         c.fillText("🧭 ভ্রমণপ্রেমী", W / 2, 660);
         c.fillStyle = "#141414"; c.font = "800 62px 'Noto Serif Bengali',serif";
         c.fillText(displayName(), W / 2, 738);
-        c.fillStyle = "#6b5a4d"; c.font = "500 36px 'Hind Siliguri',sans-serif";
+        c.fillStyle = "#4d5b6b"; c.font = "500 36px 'Hind Siliguri',sans-serif";
         c.fillText(profile.district ? profile.district + ", বাংলাদেশ" : "বাংলাদেশ", W / 2, 792);
         // পরিসংখ্যান
         var s = stats();
@@ -576,8 +578,8 @@
         ];
         rows.forEach(function (row, i) {
           var x = 170 + i * 248;
-          c.fillStyle = "#fff4ea"; roundRect(c, x - 104, 842, 208, 150, 24); c.fill();
-          c.fillStyle = "#e85d04"; c.font = "800 52px 'Hind Siliguri',sans-serif";
+          c.fillStyle = "#ecf4fd"; roundRect(c, x - 104, 842, 208, 150, 24); c.fill();
+          c.fillStyle = "#0d47a1"; c.font = "800 52px 'Hind Siliguri',sans-serif";
           c.fillText(row[0], x, 916);
           c.fillStyle = "#3d3d3d"; c.font = "600 30px 'Hind Siliguri',sans-serif";
           c.fillText(row[1], x, 962);
@@ -590,7 +592,7 @@
           c.fillStyle = "#141414"; c.font = "600 25px 'Hind Siliguri',sans-serif";
           c.fillText(item.name, x, 1172);
         });
-        c.fillStyle = "#6b5a4d"; c.font = "500 31px 'Hind Siliguri',sans-serif";
+        c.fillStyle = "#4d5b6b"; c.font = "500 31px 'Hind Siliguri',sans-serif";
         c.fillText("কমলা রঙের জেলাগুলো আমার ঘোরা — বাকিগুলো একদিন ঘুরবো ইনশাআল্লাহ।", W / 2, 1222);
         c.fillStyle = "#141414"; c.font = "700 34px 'Hind Siliguri',sans-serif";
         c.fillText("habib2k30.github.io/vromon-ar-golpo", W / 2, 1274);
@@ -783,7 +785,7 @@
     function loadPosts() {
       if (window.ADMIN_POSTS) { renderPosts(window.ADMIN_POSTS); return; }
       var el = document.createElement("script");
-      el.src = "js/admin-posts.js?v=20261216ax";
+      el.src = "js/admin-posts.js?v=" + VERSION;
       el.onload = function () { renderPosts(window.ADMIN_POSTS || []); };
       el.onerror = function () { renderPosts([]); };
       document.body.appendChild(el);

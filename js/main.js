@@ -3,13 +3,13 @@ const bn = n => Math.round(n).toLocaleString("bn-BD");
 
 const divisions = [
   { name: "ঢাকা", slug: "dhaka", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan%20Manzil-Front%20View.jpg?width=640", credit: "ছবি: Mahbub Hossain Shaheed, CC BY-SA 4.0", emoji: "🏙️", tagline: "রাজধানী ও আশপাশের ঐতিহ্য", color: "linear-gradient(150deg,#1a1a1a,#333333)" },
-  { name: "চট্টগ্রাম", slug: "chattogram", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=640", credit: "ছবি: Md Faysal Ahmed, CC0", emoji: "🏖️", tagline: "সমুদ্র, পাহাড় আর দ্বীপ", color: "linear-gradient(150deg,#7c2d12,#c2410c)" },
+  { name: "চট্টগ্রাম", slug: "chattogram", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=640", credit: "ছবি: Md Faysal Ahmed, CC0", emoji: "🏖️", tagline: "সমুদ্র, পাহাড় আর দ্বীপ", color: "linear-gradient(150deg,#12437c,#0a3a85)" },
   { name: "খুলনা", slug: "khulna", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=640", credit: "ছবি: Kingshuk Mondal, CC BY 4.0", emoji: "🐅", tagline: "সুন্দরবন ও নদীর দেশ", color: "linear-gradient(150deg,#262626,#404040)" },
-  { name: "রাজশাহী", slug: "rajshahi", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Shiva%20temple%20at%20Puthia%2C%20Rajshahi.JPG?width=640", credit: "ছবি: Tanweer Morshed, CC BY-SA 4.0", emoji: "🥭", tagline: "আম, রেশম আর প্রাচীন নগরী", color: "linear-gradient(150deg,#9a3412,#ea580c)" },
+  { name: "রাজশাহী", slug: "rajshahi", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Shiva%20temple%20at%20Puthia%2C%20Rajshahi.JPG?width=640", credit: "ছবি: Tanweer Morshed, CC BY-SA 4.0", emoji: "🥭", tagline: "আম, রেশম আর প্রাচীন নগরী", color: "linear-gradient(150deg,#08306e,#0d47a1)" },
   { name: "বরিশাল", slug: "barishal", img: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%20%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0%20%E0%A6%B8%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4.JPG?width=640", credit: "ছবি: Nazmulhuqrussell, CC BY-SA 4.0", emoji: "⛵", tagline: "নদী-খালের ভেনিস", color: "linear-gradient(150deg,#171717,#2e2e2e)" },
-  { name: "সিলেট", slug: "sylhet", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=640", credit: "ছবি: Kritzolina, CC BY-SA 4.0", emoji: "🍵", tagline: "চা বাগান ও হাওরের দেশ", color: "linear-gradient(150deg,#83350a,#d97706)" },
-  { name: "রংপুর", slug: "rangpur", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=640", credit: "", emoji: "🌾", tagline: "উত্তরের শান্ত জনপদ", color: "linear-gradient(150deg,#1f2937,#374151)" },
-  { name: "ময়মনসিংহ", slug: "mymensingh", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Birishiri_Durgapur_Netrokona.jpg?width=640", credit: "", emoji: "🏞️", tagline: "ব্রহ্মপুত্র ও গারো পাহাড়", color: "linear-gradient(150deg,#7c2d12,#b45309)" }
+  { name: "সিলেট", slug: "sylhet", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=640", credit: "ছবি: Kritzolina, CC BY-SA 4.0", emoji: "🍵", tagline: "চা বাগান ও হাওরের দেশ", color: "linear-gradient(150deg,#0b4382,#1169ce)" },
+  { name: "রংপুর", slug: "rangpur", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=640", credit: "ছবি: Davidbstanley, CC BY-SA 4.0", emoji: "🌾", tagline: "উত্তরের শান্ত জনপদ", color: "linear-gradient(150deg,#1f2937,#374151)" },
+  { name: "ময়মনসিংহ", slug: "mymensingh", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Birishiri_Durgapur_Netrokona.jpg?width=640", credit: "ছবি: Habibullah Anan, CC BY-SA 4.0", emoji: "🏞️", tagline: "ব্রহ্মপুত্র ও গারো পাহাড়", color: "linear-gradient(150deg,#12437c,#0e59af)" }
 ];
 
 const districts = {
@@ -97,7 +97,7 @@ const districtUrl = name => `districts/${slugMap[name]}`;
 const divisionGridEl = document.getElementById("divisionGrid");
 if (divisionGridEl) divisionGridEl.innerHTML = divisions.map(d => `
   <a class="division-card" style="background:${d.color}" href="divisions/${d.slug}">
-    ${d.img ? `<img class="division-photo" src="${d.img}" alt="${d.name} বিভাগ" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+    ${d.img ? `<img class="division-photo" src="${d.img}" alt="${d.name} বিভাগ" width="640" height="360" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
     <span class="emoji">${d.emoji}</span>
     <h3>${d.name} বিভাগ</h3>
     <p>${d.tagline}</p>

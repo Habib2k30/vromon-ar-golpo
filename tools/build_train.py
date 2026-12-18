@@ -69,7 +69,7 @@ ROUTES = [
        ("পঞ্চগড় এক্সপ্রেস","৭৯৩/৭৯৪","ঢাকা রাত ১১:৩০ → পঞ্চগড় সকাল ৯:৫০","পঞ্চগড় দুপুর ১২:১০ → ঢাকা রাত ১০:১০","নেই, প্রতিদিন চলে","শোভন চেয়ার প্রায় ৳৭৪০, স্নিগ্ধা প্রায় ৳১,৪২১"),
       ]),
  dict(slug="dhaka-lalmonirhat-kurigram", title="ঢাকা – লালমনিরহাট, কুড়িগ্রাম ও চিলাহাটি", frm="ঢাকা", to="লালমনিরহাট",
-      note="বুড়িমারী এক্সপ্রেস লালমনিরহাট হয়ে বুড়িমারী পর্যন্ত যায় বলে জানা যায় — শেষ অংশের সময় অনিশ্চিত, ই-টিকিটে যাচাই করুন।",
+      note="বুড়িমারী এক্সপ্রেস লালমনিরহাট হয়ে বুড়িমারী পর্যন্ত যায় বলে জানা গেছে — শেষ অংশের সময় অনিশ্চিত, ই-টিকিটে যাচাই করুন।",
       trains=[
        ("বুড়িমারী এক্সপ্রেস","৮০৯/৮১০","ঢাকা সকাল ৮:৩০ → লালমনিরহাট সন্ধ্যা ৬:১০","লালমনিরহাট রাত ৯:১০ → ঢাকা ভোর ৬:৩০","ঢাকা থেকে বুধবার, লালমনিরহাট থেকে মঙ্গলবার","শোভন চেয়ার প্রায় ৳৬৩০–৬৮০ (আনুমানিক)"),
        ("লালমনি এক্সপ্রেস","৭৫১/৭৫২","ঢাকা রাত ৯:৪৫ → লালমনিরহাট সকাল ৭:২০","লালমনিরহাট সকাল ৯:৫০ → ঢাকা সন্ধ্যা ৭:৪৫","শুক্রবার","শোভন চেয়ার ৳৬৮০, স্নিগ্ধা ৳১,৩০০, এসি সিট ৳১,৫৫৯"),
@@ -144,7 +144,7 @@ def duration(text):
 
 # রুটভিত্তিক প্রধান স্টপেজ (ট্রেনভেদে বদলায় — পেজে সেভাবেই লেখা)
 STOPPAGES = {
- "dhaka-chattogram": "বিমানবন্দর, নরসিংদী, ভৈরব বাজার, ব্রাহ্মণবাড়িয়া, আখাউড়া, কুমিল্লা, লাকসাম, ফেনী (নন-স্টপ সুবর্ণ/সোনার বাংলা শুধু বিমানবন্দরে থামে বলে জানা যায়)",
+ "dhaka-chattogram": "বিমানবন্দর, নরসিংদী, ভৈরব বাজার, ব্রাহ্মণবাড়িয়া, আখাউড়া, কুমিল্লা, লাকসাম, ফেনী (নন-স্টপ সুবর্ণ/সোনার বাংলা শুধু বিমানবন্দরে থামে বলে জানা গেছে)",
  "dhaka-coxs-bazar": "বিমানবন্দর, চট্টগ্রাম (মহানগর এক্সপ্রেসে আরও অনেক স্টপেজ)",
  "dhaka-sylhet": "বিমানবন্দর, নরসিংদী, ভৈরব বাজার, ব্রাহ্মণবাড়িয়া, আখাউড়া, শায়েস্তাগঞ্জ, শ্রীমঙ্গল, কুলাউড়া, মাইজগাঁও",
  "chattogram-sylhet": "ফেনী, লাকসাম, কুমিল্লা, আখাউড়া, শায়েস্তাগঞ্জ, শ্রীমঙ্গল, কুলাউড়া",
@@ -189,8 +189,8 @@ STOP_OVERRIDES = {
  "সিরাজগঞ্জ এক্সপ্রেস": ["ঢাকা","বিমানবন্দর","জয়দেবপুর","টাঙ্গাইল","যমুনা সেতু পূর্ব","সিরাজগঞ্জ বাজার"],
 }
 NONSTOP_NOTE = {
- "সুবর্ণ এক্সপ্রেস": "নন-স্টপ — মাঝে শুধু বিমানবন্দর স্টেশনে বিরতি বলে জানা যায়।",
- "সোনার বাংলা এক্সপ্রেস": "নন-স্টপ — মাঝে শুধু বিমানবন্দর স্টেশনে বিরতি বলে জানা যায়।",
+ "সুবর্ণ এক্সপ্রেস": "নন-স্টপ — মাঝে শুধু বিমানবন্দর স্টেশনে বিরতি বলে জানা গেছে।",
+ "সোনার বাংলা এক্সপ্রেস": "নন-স্টপ — মাঝে শুধু বিমানবন্দর স্টেশনে বিরতি বলে জানা গেছে।",
  "পর্যটক এক্সপ্রেস": "প্রায় নন-স্টপ — বিমানবন্দর ও চট্টগ্রামে বিরতি।",
  "কক্সবাজার এক্সপ্রেস": "প্রায় নন-স্টপ — বিমানবন্দর ও চট্টগ্রামে বিরতি।",
  "মহানগর এক্সপ্রেস": "পথে আরও অনেক স্টেশনে থামে — ওপরে প্রধান স্টপেজগুলো দেওয়া।",
@@ -296,7 +296,7 @@ def route_line_html(route, name, go):
             else:
                 halt = "বিরতি কত মিনিট — যাচাই করুন"
             if sname in verify:
-                halt += " (সূত্রে মতভেদ — যাচাই করুন)"
+                halt += " (একেক জায়গায় একেক তথ্য — যাচাই করুন)"
         cls = "rl-stop start" if i == 0 else ("rl-stop end" if i == len(data) - 1 else "rl-stop")
         rows.append(
             f'<li class="{cls}"><span class="rl-dot" aria-hidden="true"></span>'
@@ -336,7 +336,7 @@ POPULAR = ["dhaka-coxs-bazar","dhaka-chattogram","dhaka-sylhet","dhaka-rajshahi"
 
 STATION_INFO = [
  ("ঢাকা কমলাপুর", "দেশের প্রধান রেলস্টেশন; সব আন্তঃনগর ট্রেন এখান থেকে ছাড়ে/এখানে পৌঁছায়।",
-  "টিকিট কাউন্টার, অপেক্ষা কক্ষ, মসজিদ, খাবারের দোকান, পার্কিং, পুলিশ ফাঁড়ি ও হাসপাতাল আছে বলে জানা যায়। প্ল্যাটফর্ম নম্বর ডিসপ্লে বোর্ডে মিলিয়ে নিন।"),
+  "টিকিট কাউন্টার, অপেক্ষা কক্ষ, মসজিদ, খাবারের দোকান, পার্কিং, পুলিশ ফাঁড়ি ও হাসপাতাল আছে বলে জানা গেছে। প্ল্যাটফর্ম নম্বর ডিসপ্লে বোর্ডে যাচাই করে নিন।"),
  ("চট্টগ্রাম", "চট্টগ্রাম রেলওয়ে স্টেশন শহরের কেন্দ্রে, বটতলী এলাকায়।",
   "টিকিট কাউন্টার, অপেক্ষা কক্ষ, নামাজের জায়গা ও খাবারের ব্যবস্থা আছে। স্টেশন থেকে পতেঙ্গা/শহরের দিকে বাস-সিএনজি পাওয়া যায়।"),
  ("সিলেট", "সিলেট রেলওয়ে স্টেশন কদমতলী এলাকায়, বাস টার্মিনালের কাছেই।",
@@ -357,13 +357,13 @@ FAQ = [
  ("একবারে কয়টি আসন কেনা যায়?",
   "একটি লেনদেনে সর্বোচ্চ ৪টি আসন কেনা যায় বলে অফিসিয়াল শর্তে আছে।"),
  ("সাপ্তাহিক বন্ধের দিন মানে কী?",
-  "প্রায় প্রতিটি আন্তঃনগর ট্রেনের সপ্তাহে একদিন বন্ধ থাকে — ওই দিন ট্রেনটি চলবে না। তারিখ ঠিক করার আগে এই পেজের বন্ধের দিন ও ই-টিকিট সাইট মিলিয়ে নিন।"),
+  "প্রায় প্রতিটি আন্তঃনগর ট্রেনের সপ্তাহে একদিন বন্ধ থাকে — ওই দিন ট্রেনটি চলবে না। তারিখ ঠিক করার আগে এই পেজের বন্ধের দিন ও ই-টিকিট সাইট যাচাই করে নিন।"),
  ("টিকিট ফেরত দিলে কত টাকা কাটবে?",
   "যাত্রার ৪৮ ঘণ্টা বা বেশি আগে ফেরতে ৳৪০ বা ভাড়ার ১০% (যেটি বেশি), ৪৮–২৪ ঘণ্টায় ২৫%, ২৪–১২ ঘণ্টায় ৫০%, ১২–৬ ঘণ্টায় ৭৫% কাটে; ৬ ঘণ্টার কম আগে রিফান্ড নেই। অনলাইন সার্ভিস চার্জ ফেরতযোগ্য নয়।"),
  ("শোভন চেয়ার, স্নিগ্ধা আর এসি বার্থের পার্থক্য কী?",
   "শোভন চেয়ার নন-এসি চেয়ার আসন, স্নিগ্ধা এসি চেয়ার, এসি সিট/বার্থে শুয়ে যাওয়ার ব্যবস্থা থাকে (রাতের লম্বা যাত্রায় আরামদায়ক)। সব ট্রেনে সব শ্রেণি থাকে না — টিকিট কাটার সময় দেখে নিন।"),
  ("শিশুদের টিকিটের নিয়ম কী?",
-  "অফিসিয়াল ই-টিকিট শর্ত অনুযায়ী ৩ থেকে ১২ বছর বয়সী শিশুর জন্য শিশু (minor) টিকিট কেনা বাধ্যতামূলক — টিকিট কাটার সময় যাত্রী বাছাইয়ে শিশু অপশন বেছে নিন, ভাড়া প্রাপ্তবয়স্কের চেয়ে কম। ৩ বছরের কম বয়সী শিশু সাধারণত আলাদা আসন ছাড়া অভিভাবকের কোলে যেতে পারে; আলাদা আসন চাইলে শিশু টিকিট কাটুন। বয়সের প্রমাণ (জন্ম নিবন্ধন) সঙ্গে রাখা ভালো।"),
+  "অফিসিয়াল ই-টিকিট শর্ত অনুযায়ী ৩ থেকে ১২ বছর বয়সী শিশুর জন্য শিশু (minor) টিকিট কেনা বাধ্যতামূলক — টিকিট কাটার সময় যাত্রী বাছাইয়ে শিশু অপশন পছন্দ করুন, ভাড়া প্রাপ্তবয়স্কের চেয়ে কম। ৩ বছরের কম বয়সী শিশু সাধারণত আলাদা আসন ছাড়া অভিভাবকের কোলে যেতে পারে; আলাদা আসন চাইলে শিশু টিকিট কাটুন। বয়সের প্রমাণ (জন্ম নিবন্ধন) সঙ্গে রাখা ভালো।"),
  ("মালপত্র কতটুকু ফ্রি নেওয়া যায়?",
   "অফিসিয়াল শর্ত অনুযায়ী যাত্রীপ্রতি ফ্রি মালপত্র: এসি শ্রেণিতে ৫৬ কেজি, প্রথম শ্রেণিতে ৩৭.৫ কেজি, শোভন চেয়ার/শোভনে ২৮ কেজি, সুলভে ২৩ কেজি। এর বেশি হলে অতিরিক্ত ফি লাগতে পারে — বড় মালপত্র থাকলে স্টেশনে জেনে নিন।"),
  ("ট্রেন এখন কোথায় আছে জানবো কীভাবে?",
@@ -457,7 +457,7 @@ def train_cards(route):
 {route_line_html(route, name, go)}
 <details class="tc-detail"><summary>🎫 শ্রেণি ও ভাড়া</summary>
 <div class="tc-detail-body">
-<p><strong>কোন স্টেশন থেকে ছাড়ে:</strong> {esc('ঢাকা কমলাপুর' if route['frm']=='ঢাকা' else route['frm'])} <small>(বিমানবন্দর স্টেশন থেকেও ওঠা যায় এমন ট্রেনে টিকিটে শুরুর স্টেশন মিলিয়ে নিন)</small></p>
+<p><strong>কোন স্টেশন থেকে ছাড়ে:</strong> {esc('ঢাকা কমলাপুর' if route['frm']=='ঢাকা' else route['frm'])} <small>(বিমানবন্দর স্টেশন থেকেও ওঠা যায় এমন ট্রেনে টিকিটে শুরুর স্টেশন যাচাই করে নিন)</small></p>
 {fare_table}
 <p class="tc-note">ভাড়া আনুমানিক; অনলাইনে আসনপ্রতি প্রায় ৳২০ সার্ভিস চার্জ যোগ হয়। চূড়ান্ত ভাড়া ও খালি আসন অফিসিয়াল ই-টিকিটে দেখুন।</p>
 </div></details>
@@ -526,11 +526,11 @@ def main():
 <p class="breadcrumb"><a href="./">হোম</a> › ট্রেনের তথ্য</p>
 <p class="train-eyebrow">🚆 বাংলাদেশ রেলওয়ে · সব রুট এক পেজে</p>
 <h1>ট্রেনের <span class="accent">তথ্য</span></h1>
-<p class="train-hero-sub">তথ্য সর্বশেষ যাচাই: ১৬ ডিসেম্বর ২০২৬ · ভাড়া ও সময় আনুমানিক, যাত্রার আগে অফিসিয়াল সাইটে যাচাই করুন।</p><p class="train-hero-sub">বাংলাদেশের আন্তঃনগর, মেইল ও কমিউটার ট্রেনের সময়সূচী, স্টপেজ, সাপ্তাহিক বন্ধ আর আনুমানিক ভাড়া — রুট অনুযায়ী সাজানো। ট্রেনের নাম, নম্বর বা রুট লিখে খুঁজুন।</p>
+<p class="train-hero-sub">তথ্য সর্বশেষ যাচাই: ১৬ ডিসেম্বর ২০২৬ · ভাড়া ও সময় আনুমানিক, যাত্রার আগে অফিসিয়াল সাইটে যাচাই করুন।</p><p class="train-hero-sub">বাংলাদেশের আন্তঃনগর, মেইল ও কমিউটার ট্রেনের সময়সূচী, স্টপেজ, সাপ্তাহিক বন্ধ আর আনুমানিক ভাড়া — রুট অনুযায়ী সাজানো। ট্রেনের নাম, নম্বর বা রুট লিখে খুঁজুন। 🧭 <a href="route">রুট প্ল্যানারে বাস, ট্রেন ও ম্যাপ একসাথে দেখুন →</a></p>
 <div class="train-hero-stats">
 <span><strong>{to_bn(total)}টি</strong>ট্রেন (আন্তঃনগর, মেইল ও কমিউটার)</span>
 <span><strong>{to_bn(len(ROUTES))}টি</strong>রুট</span>
-<span><strong>{to_bn(len(STATIONS))}টি</strong>স্টেশন</span>
+<span><strong>{to_bn(320)}টি</strong>স্টেশন</span>
 </div>
 <div class="train-hero-search">
 <label class="sr-only" for="trainSearch">ট্রেনের নাম বা নম্বর খুঁজুন</label>
@@ -541,34 +541,34 @@ def main():
 <section class="section train-page-section"><div class="container">
 <div class="train-sec-head"><span class="train-sec-ico" aria-hidden="true">🔍</span>
 <div><h2 class="train-h2">ট্রেন খুঁজুন</h2>
-<p class="train-sec-sub">কোথা থেকে কোথায় যাবেন বাছলেই শুধু ওই পথের ট্রেন দেখাবে — মাঝের স্টেশন দিয়েও চলবে।</p></div></div>
+<p class="train-sec-sub">কোথা থেকে কোথায় যাবেন পছন্দ করলেই শুধু ওই পথের ট্রেন দেখাবে — মাঝের স্টেশন দিয়েও চলবে।</p></div></div>
 <div class="train-filters" id="trainFilters">
 <div class="train-filter-head"><p class="train-filter-title">📍 কোথা থেকে → 🏁 কোথায় যাবেন</p>
 <p class="train-count" id="trainCount" aria-live="polite"></p></div>
 <div class="train-filter-row">
 <label>কোথা থেকে
-<select id="trainFrom"><option value="">সব স্টেশন</option>{opts}</select></label>
-<button type="button" id="trainSwap" class="train-swap" aria-label="শুরুর ও গন্তব্য স্টেশন অদলবদল করুন" title="অদলবদল">⇄</button>
+<select id="trainFrom"><option value="">যেকোনো স্টেশন</option>{opts}</select></label>
+<button type="button" id="trainSwap" class="train-swap" aria-label="শুরুর ও গন্তব্য স্টেশন উল্টে দিন" title="উল্টে দেওয়া">⇄</button>
 <label>কোথায় যাবেন
-<select id="trainTo"><option value="">সব স্টেশন</option>{opts}</select></label>
+<select id="trainTo"><option value="">যেকোনো স্টেশন</option>{opts}</select></label>
 <button type="button" id="trainReset" class="train-reset">সব দেখুন</button>
 </div>
 <p class="train-chips-label">রুট অনুযায়ী দেখুন:</p>
 <div class="train-route-chips" aria-label="রুট অনুযায়ী দেখুন">{chips}</div>
-<p class="train-filter-hint">💡 স্টেশন বাছলেই নিচে শুধু ওই পথের ট্রেন দেখাবে। মাঝের স্টেশন (কুমিল্লা, শ্রীমঙ্গল, যশোর, বগুড়া…) দিয়েও খোঁজা যায়। প্রথমে ট্রেনের নামের তালিকা আসবে — ট্রেনের নামে ক্লিক করলেই রুট লাইনে কোন স্টেশনের পর কোন স্টেশন, বিরতি ও পথের সময় দেখাবে।</p>
+<p class="train-filter-hint">💡 স্টেশন পছন্দ করলেই নিচে শুধু ওই পথের ট্রেন দেখাবে। মাঝের স্টেশন (কুমিল্লা, শ্রীমঙ্গল, যশোর, বগুড়া…) দিয়েও খোঁজা যায়। প্রথমে ট্রেনের নামের তালিকা আসবে — ট্রেনের নামে ক্লিক করলেই রুট লাইনে কোন স্টেশনের পর কোন স্টেশন, বিরতি ও পথের সময় দেখাবে।</p>
 </div>
 <div class="train-sec-head"><span class="train-sec-ico" aria-hidden="true">⭐</span>
 <div><h2 class="train-h2">জনপ্রিয় রুট</h2>
 <p class="train-sec-sub">সবচেয়ে বেশি খোঁজা রুটগুলো — কার্ডে ক্লিক করলেই ওই রুটের ট্রেন আসবে।</p></div></div>
 <div class="route-cards">{popular_cards}</div>
-<div class="train-prompt" id="trainPrompt"><span aria-hidden="true">🚆</span><p><strong>কোথায় যাবেন?</strong> ওপরে কোথা থেকে–কোথায় বাছুন, জনপ্রিয় রুটে ক্লিক করুন, অথবা ট্রেনের নাম লিখুন — শুধু ওই রুটের ট্রেনই দেখাবে।</p></div>
+<div class="train-prompt" id="trainPrompt"><span aria-hidden="true">🚆</span><p><strong>কোথায় যাবেন?</strong> ওপরে কোথা থেকে–কোথায় পছন্দ করুন, জনপ্রিয় রুটে ক্লিক করুন, অথবা ট্রেনের নাম লিখুন — শুধু ওই রুটের ট্রেনই দেখাবে।</p></div>
 <p class="note train-note train-extra">⚠️ নিচের সময় ও ভাড়া বাংলাদেশ রেলওয়ের টাইম টেবিল-৫৪ (১০ মার্চ ২০২৫ থেকে কার্যকর) ও পরবর্তী অফিসিয়াল পরিবর্তন অনুযায়ী সাজানো, তবে <strong>সবই আনুমানিক</strong> — রেলওয়ে যেকোনো সময় সময়সূচী ও ভাড়া বদলাতে পারে। টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><strong>eticket.railway.gov.bd</strong></a> ওয়েবসাইট বা Rail Sheba অ্যাপে আপনার যাত্রার তারিখ দিয়ে সর্বশেষ সময়, বন্ধের দিন ও ভাড়া যাচাই করে নিন।</p>
 {chr(10).join(sections)}
 
 <section class="train-route train-extra" id="stations">
 <div class="route-head"><span class="route-head-ico" aria-hidden="true">🚉</span>
 <div class="route-head-main"><h2>প্রধান স্টেশনের তথ্য</h2>
-<p class="route-note">স্টেশনের সুবিধা বদলাতে পারে — পৌঁছে তথ্য ডেস্ক/ডিসপ্লে বোর্ডে মিলিয়ে নিন।</p></div></div>
+<p class="route-note">স্টেশনের সুবিধা বদলাতে পারে — পৌঁছে তথ্য ডেস্ক/ডিসপ্লে বোর্ডে যাচাই করে নিন।</p></div></div>
 <div class="station-cards">{station_cards}</div>
 </section>
 
@@ -578,8 +578,8 @@ def main():
 <p class="route-note">অফিসিয়াল ওয়েবসাইট <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener">eticket.railway.gov.bd</a>, Rail Sheba অ্যাপ অথবা স্টেশনের কাউন্টার থেকে টিকিট কাটা যায়।</p></div></div>
 <ol class="ticket-steps">
 <li><strong>রেজিস্টার করুন</strong><span>সচল মোবাইল নম্বরে OTP যাচাই; প্রাপ্তবয়স্ক যাত্রীর NID নম্বর ও জন্মতারিখ লাগে, নাম NID অনুযায়ী হুবহু লিখুন।</span></li>
-<li><strong>ট্রেন খুঁজুন</strong><span>যাত্রা শুরুর স্টেশন, গন্তব্য ও তারিখ বেছে ট্রেনের তালিকা দেখুন; সাপ্তাহিক বন্ধের দিন মিলিয়ে নিন।</span></li>
-<li><strong>আসন বাছুন</strong><span>শ্রেণি (শোভন চেয়ার, স্নিগ্ধা, এসি সিট/বার্থ) ও আসন নির্বাচন করে সহযাত্রীদের নাম লিখুন; একবারে সর্বোচ্চ ৪ আসন।</span></li>
+<li><strong>ট্রেন খুঁজুন</strong><span>যাত্রা শুরুর স্টেশন, গন্তব্য ও তারিখ বেছে ট্রেনের তালিকা দেখুন; সাপ্তাহিক বন্ধের দিন যাচাই করে নিন।</span></li>
+<li><strong>আসন পছন্দ করুন</strong><span>শ্রেণি (শোভন চেয়ার, স্নিগ্ধা, এসি সিট/বার্থ) ও আসন নির্বাচন করে সহযাত্রীদের নাম লিখুন; একবারে সর্বোচ্চ ৪ আসন।</span></li>
 <li><strong>পেমেন্ট করুন</strong><span>বিকাশ, নগদ, রকেট বা ব্যাংক কার্ডে; আসনপ্রতি প্রায় ৳২০ অনলাইন সার্ভিস চার্জ যোগ হয়।</span></li>
 <li><strong>ই-টিকিট সংরক্ষণ করুন</strong><span>Purchase History / My Tickets ও সাধারণত ইমেইলে পাওয়া যায়; যাত্রায় ছবিযুক্ত পরিচয়পত্র সঙ্গে রাখুন।</span></li>
 </ol>
@@ -641,15 +641,15 @@ def main():
 <meta name="theme-color" content="#1a1a1a">
 <link rel="canonical" href="{url}">
 {seo}
-<link rel="icon" href="images/logo.png">
+<link rel="icon" type="image/png" href="images/avatar.png?v=20261218auditlogo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217da"><link rel="stylesheet" href="css/district.min.css?v=20261217da"><link rel="stylesheet" href="css/train.min.css?v=20261217da">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.min.css?v=20261218audit"><link rel="stylesheet" href="css/district.min.css?v=20261218audit"><link rel="stylesheet" href="css/train.min.css?v=20261218audit">
 </head><body>
 {header("", "train")}
-<main>{main_html}</main>
+<main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261217da" defer></script><script src="js/trilingual-search.js?v=20261217da" defer></script><script src="js/train.js?v=20261217da" defer></script>
+<script src="js/aliases.js?v=20261218audit" defer></script><script src="js/trilingual-search.js?v=20261218audit" defer></script><script src="js/stations-data.js?v=20261218audit" defer></script><script src="js/place-combobox.js?v=20261218audit" defer></script><script src="js/train.js?v=20261218audit" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")

@@ -1,12 +1,12 @@
 ---
-title: "নেত্রকোনা জেলার পার্ক ও উদ্যান — কোথায় যাবেন, কিভাবে যাবেন ও খরচ"
+title: "নেত্রকোনা জেলার পার্ক ও উদ্যান — কোথায় যাবেন, কীভাবে যাবেন ও খরচ"
 category: "দর্শনীয় স্থান"
 district: "নেত্রকোণা"
 date: 2026-12-16
 published: 2026-12-16T19:40
-description: "নেত্রকোনা জেলার পার্ক ও উদ্যান: বিরিশিরি ও সোমেশ্বরী নদীর পাড়, মোহনগঞ্জ পৌর শিশু পার্ক, শহরের বাস্তবতা ও কাছের বিকল্প — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Someshwari_River,_Durgapur,_Netrokona_1.jpg?width=900"
-cover_credit: "সোমেশ্বরী নদী, দুর্গাপুর, নেত্রকোণা — ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Someshwari_River,_Durgapur,_Netrokona_1.jpg)"
+description: "নেত্রকোনা জেলার পার্ক ও উদ্যান: বিরিশিরি ও সোমেশ্বরী নদীর পাড়, মোহনগঞ্জ পৌর শিশু পার্ক, শহরের বাস্তবতা ও কাছের বিকল্প — কী দেখবেন, সেরা সময়, কীভাবে যাবেন ও আনুমানিক খরচ।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Someshwari_River%2C_Durgapur_2.jpg?width=900"
+cover_credit: "সোমেশ্বরী নদী, দুর্গাপুর, নেত্রকোণা — ছবি: Saimon Chandra Shil, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Someshwari_River%2C_Durgapur_2.jpg)"
 popular: false
 draft: false
 ---
@@ -22,7 +22,7 @@ draft: false
 ![সোমেশ্বরী নদী, দুর্গাপুর, নেত্রকোণা](https://commons.wikimedia.org/wiki/Special:FilePath/Someshwari_River,_Durgapur,_Netrokona_1.jpg?width=900)
 *ছবি: Salim Khandoker, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Someshwari_River,_Durgapur,_Netrokona_1.jpg)*
 
-## কিভাবে যাবেন
+## কীভাবে যাবেন
 
 শহর থেকে বাস বা ভাড়া গাড়িতে দুর্গাপুর-বিরিশিরিতে যাওয়া যায়; মোহনগঞ্জে ট্রেন ও বাস দুটোই আছে। শহরের ভেতরে রিকশাই যথেষ্ট।
 
@@ -102,7 +102,7 @@ draft: false
 
 নেত্রকোনা জেলায় পার্ক ঘোরার পরিকল্পনা করার সময় প্রত্যাশা বাস্তবসম্মত রাখুন — কোথাও সাজানো বেসরকারি পার্ক, কোথাও শুধু নদীর পাড়ের খোলা হাওয়া, দুটোর আনন্দই আলাদা।
 
-বিঃদ্রঃ সময়ের সঙ্গে সঙ্গে খরচ, রুট, ভাড়া ও আনুষঙ্গিক সবকিছু বদলে যেতে পারে। এখানে দেওয়া খরচগুলো শুধু একটা প্রাথমিক ধারণা — রওনা হওয়ার আগে সর্বশেষ তথ্য মিলিয়ে নিন।
+বিঃদ্রঃ সময়ের সঙ্গে সঙ্গে খরচ, রুট, ভাড়া ও আনুষঙ্গিক সবকিছু বদলে যেতে পারে। এখানে দেওয়া খরচগুলো শুধু একটা প্রাথমিক ধারণা — রওনা হওয়ার আগে সর্বশেষ তথ্য যাচাই করে নিন।
 
 **আমাদের সাথে যুক্ত থাকুন**
 

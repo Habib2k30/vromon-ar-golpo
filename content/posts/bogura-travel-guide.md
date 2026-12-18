@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "বগুড়া"
 date: 2026-12-12
 description: "বগুড়া একদিনের ভ্রমণ গাইড: ঢাকা থেকে মহাস্থানগড় যাতায়াত, বাস-ট্রেন ভাড়া, খরচ, হোটেল ও সেরা সময়সহ পূর্ণাঙ্গ তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Walls_of_Mahasthangarh.jpg?width=900"
-cover_credit: "মহাস্থানগড়ের প্রাচীন প্রাচীর, বগুড়া — ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Walls_of_Mahasthangarh.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mahasthangarh_Museum_field.jpg?width=900"
+cover_credit: "মহাস্থানগড় জাদুঘর প্রাঙ্গণ, বগুড়া — ছবি: Aashaa, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahasthangarh_Museum_field.jpg)"
 draft: false
 ---
 বগুড়া বাংলাদেশের সবচেয়ে পুরনো শহরগুলোর একটি। এখানেই আছে দেশের সবচেয়ে প্রাচীন নগরের ধ্বংসাবশেষ মহাস্থানগড়, আছে বেহুলা-লখিন্দরের কাহিনির গোকুল মেধ, আর আছে সারা দেশে বিখ্যাত বগুড়ার দই। ঢাকা থেকে সকালে গিয়ে রাতে ফেরা যায় — তাই একদিনের ট্রিপের জন্য বগুড়া খুব ভালো ঠিকানা। এই গাইডে ঢাকা থেকে যাতায়াত, যা যা দেখবেন, খাবার আর ১ দিনের খরচের হিসাব — সবকিছু একসাথে দিলাম।
@@ -34,13 +34,13 @@ draft: false
 [ছবি ১ — এক নজরে সেকশনে]
 https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Mahasthangarh.jpg
 alt: "মহাস্থানগড়ের মনোরম দৃশ্য, বগুড়া"
-ক্রেডিট: ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC লাইসেন্স)
+ক্রেডিট: ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC BY 4.0)
 
 ## কখন যাবেন
 
 বগুড়া ঘোরার সেরা সময় **অক্টোবর থেকে মার্চ**, আর সবচেয়ে আরামদায়ক **নভেম্বর থেকে ফেব্রুয়ারি**। এই সময় আবহাওয়া শুকনো আর ঠান্ডা থাকে, মহাস্থানগড়ের খোলা জায়গায় হাঁটতে কষ্ট হয় না। এপ্রিল-মে মাসে প্রচণ্ড গরম পড়ে, আর জুন-সেপ্টেম্বর বর্ষায় মাটির পথ কাদা হয়ে যায় — পুরাকীর্তির ঢিবিতে হাঁটা তখন কষ্টকর। ডিসেম্বর-জানুয়ারিতে সকালে কুয়াশা থাকতে পারে, তাই ছবি তুলতে চাইলে ৯টার পর বের হওয়াই ভালো। মনে রাখবেন, মহাস্থান জাদুঘর **রবিবার বন্ধ** থাকে আর **সোমবার অর্ধেক দিন** (দুপুরের পর) খোলে — তাই রবিবার বগুড়া যাওয়ার পরিকল্পনা করবেন না।
 
-## ঢাকা থেকে কিভাবে যাবেন
+## ঢাকা থেকে কীভাবে যাবেন
 
 ### বাসে (১ দিনের ট্রিপের জন্য সবচেয়ে ভালো)
 
@@ -95,7 +95,7 @@ alt: "মহাস্থানগড়ের মনোরম দৃশ্য, �
 [ছবি ২ — মহাস্থান জাদুঘর সেকশনে]
 https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Stone_Gates_at_Mahasthan_Museum.jpg
 alt: "মহাস্থান জাদুঘরের প্রবেশপথে রাখা প্রাচীন পাথরের ফটক"
-ক্রেডিট: ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC লাইসেন্স)
+ক্রেডিট: ছবি: Zaheed Sarwer Khan, Wikimedia Commons (CC BY 4.0)
 
 ### ৩. শাহ সুলতান বলখী মাজার
 
@@ -112,7 +112,7 @@ alt: "মহাস্থান জাদুঘরের প্রবেশপথ
 [ছবি ৩ — মহাস্থানগড় দুর্গ সেকশনে]
 https://commons.wikimedia.org/wiki/Special:FilePath/Palace_of_Parshuram,_Mahasthangarh,_Bogra,_September_2016_02.jpg
 alt: "মহাস্থানগড় দুর্গের ভেতরে পরশুরামের প্রাসাদের ধ্বংসাবশেষ"
-ক্রেডিট: ছবি: Afifa Afrin, Wikimedia Commons (CC লাইসেন্স)
+ক্রেডিট: ছবি: Afifa Afrin, Wikimedia Commons (CC BY-SA 4.0)
 
 ### ৬. গোকুল মেধ (বেহুলার বাসর ঘর)
 
@@ -138,7 +138,7 @@ alt: "গোকুল মেধ, বেহুলা-লখিন্দরের 
 [ছবি ৫ — খেরুয়া মসজিদ সেকশনে]
 https://commons.wikimedia.org/wiki/Special:FilePath/Kherua_Mosque.jpg
 alt: "শেরপুরের খেরুয়া মসজিদ, ১৫৮২ সালে নির্মিত তিন গম্বুজের মসজিদ"
-ক্রেডিট: ছবি: Asaduzzaman, Wikimedia Commons (CC লাইসেন্স)
+ক্রেডিট: ছবি: Asaduzzaman, Wikimedia Commons (CC BY-SA 4.0)
 
 ### ১০. সাতমাথা ও বগুড়ার দই
 

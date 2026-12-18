@@ -13,6 +13,8 @@
   var script = document.currentScript;
   var base = "";
   if (script && script.src) base = script.src.replace(/js\/notifications\.js.*$/, "");
+  // নিজের script URL-এর ?v= — HTML-এ ক্যাশ-বাস্ট বদলালেই lazy স্ক্রিপ্টও মিলবে
+  var VERSION = (script && /[?&]v=([^&]+)/.exec(script.src || "")) ? decodeURIComponent(/[?&]v=([^&]+)/.exec(script.src)[1]) : "20261218audit";
   var READ_KEY = "vrg-notif-read";
   var SHOWN_KEY = "vrg-notif-shown";
   var BN = "০১২৩৪৫৬৭৮৯";
@@ -203,7 +205,7 @@
     return new Promise(function (resolve) {
       if (window.LATEST_UPDATES) { resolve(window.LATEST_UPDATES); return; }
       var el = document.createElement("script");
-      el.src = base + "js/latest-updates.js?v=20261216bf";
+      el.src = base + "js/latest-updates.js?v=" + VERSION;
       el.onload = function () { resolve(window.LATEST_UPDATES || []); };
       el.onerror = function () { resolve([]); };
       document.body.appendChild(el);

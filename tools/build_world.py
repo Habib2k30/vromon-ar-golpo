@@ -199,7 +199,8 @@ def world_posts_html(world_posts):
         cards = []
         for p in world_posts:
             img = card_img_url(p["cover"]) if p.get("cover") else ""
-            thumb = (f'<img src="{html.escape(img)}" alt="{html.escape(p["title"])}" loading="lazy" decoding="async" '
+            alt = re.split(r"\s+[—–-]\s+|:", p["title"])[0].strip()
+            thumb = (f'<img src="{html.escape(img)}" alt="{html.escape(alt)}" width="480" height="270" loading="lazy" decoding="async" '
                      f'onerror="this.remove()">') if img else '<span class="world-post-emoji" aria-hidden="true">🌍</span>'
             cards.append(f'''<article class="world-post-card">
 <a class="world-post-thumb" href="posts/{p['slug']}">{thumb}</a>
@@ -226,7 +227,7 @@ def build_world_page(world_posts=None):
                     if post_slug else "")
         cover, cover_alt = post_cover(post_slug)
         hero_img = (f'<img class="world-card-photo" src="{html.escape(cover)}" '
-                    f'alt="{html.escape(cover_alt or name)}" loading="lazy" decoding="async" '
+                    f'alt="{html.escape((cover_alt or name) + (f" ({eng})" if eng.lower() not in (cover_alt or name).lower() else ""))}" width="640" height="360" loading="lazy" decoding="async" '
                     f'onerror="this.remove()">') if cover else ""
         cards.append(f'''<article class="world-card region-{region}" data-region="{region}" data-visa="{visa}" data-search="{search}"
  tabindex="0" role="button" aria-haspopup="dialog" aria-label="{html.escape(name)} — বিস্তারিত দেখুন"
@@ -268,8 +269,8 @@ def build_world_page(world_posts=None):
 </ul>
 <div class="world-tools">
 <input type="search" id="worldSearch" placeholder="🔍 দেশ বা জায়গার নাম লিখুন — যেমন: থাইল্যান্ড, বালি, দুবাই, পিরামিড" aria-label="দেশ খুঁজুন">
-<div class="world-chips" role="group" aria-label="অঞ্চল বাছুন">{region_chips}</div>
-<div class="world-chips" role="group" aria-label="ভিসার ধরন বাছুন">{visa_chips}</div>
+<div class="world-chips" role="group" aria-label="অঞ্চল পছন্দ করুন">{region_chips}</div>
+<div class="world-chips" role="group" aria-label="ভিসার ধরন পছন্দ করুন">{visa_chips}</div>
 <p class="world-count" id="worldCount" aria-live="polite"></p>
 <p class="world-hint">👆 যেকোনো দেশের কার্ডে ক্লিক করলে বিস্তারিত তথ্য পপআপে খুলবে</p>
 </div></div></section>
@@ -309,7 +310,7 @@ def build_world_page(world_posts=None):
   <p id="worldModalPost" hidden><a class="world-post-btn" id="worldModalPostLink" href="#">📖 বিস্তারিত পোস্ট পড়ুন →</a></p>
  </div>
 </div>
-<script src="js/aliases.js?v=20261217da"></script><script src="js/trilingual-search.js?v=20261217da"></script>
+<script src="js/aliases.js?v=20261218audit"></script><script src="js/trilingual-search.js?v=20261218audit"></script>
 <script>
 (function(){{
 var q=document.getElementById('worldSearch'),grid=document.getElementById('worldGrid'),
@@ -389,13 +390,13 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 <meta name="theme-color" content="#1a1a1a">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="icon" href="images/logo.png">
+<link rel="icon" type="image/png" href="images/avatar.png?v=20261218auditlogo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261217da"><link rel="stylesheet" href="css/world.min.css?v=20261217da">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.min.css?v=20261218audit"><link rel="stylesheet" href="css/world.min.css?v=20261218audit">
 </head><body>
 {header("", "world")}
-<main>{main_html}</main>
+<main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
 </body></html>'''
     (ROOT / "world.html").write_text(page, encoding="utf-8")

@@ -41,8 +41,12 @@
   }
   var activeRoute = "";
 
+  var STATION_ALIAS = {"জামালপুর টাউন":"জামালপুর","জামালপুর শহর":"জামালপুর",
+    "দেওয়ানগঞ্জ বাজার":"দেওয়ানগঞ্জ","বোনার পাড়া":"বোনারপাড়া","নওয়াপাড়া":"নোয়াপাড়া",
+    "কালুখালি":"কালুখালী","কমলাপুর":"ঢাকা","ঢাকা কমলাপুর":"ঢাকা"};
+  function canon(s) { s = norm(s); return STATION_ALIAS[s] || s; }
   function stationList(el) {
-    if (!el._stations) el._stations = (el.getAttribute("data-stations") || "").split("|").map(norm);
+    if (!el._stations) el._stations = (el.getAttribute("data-stations") || "").split("|").map(canon);
     return el._stations;
   }
   function serves(el, station) {
@@ -62,10 +66,10 @@
 
   function apply(scroll, keepLimit) {
     if (!keepLimit) shownLimit = PAGE;
-    var q = norm(search.value), from = norm(fromSel.value), to = norm(toSel.value);
+    var q = norm(search.value), from = canon(fromSel.value), to = canon(toSel.value);
     if (q) ensurePrep();
     var hasQuery = !!(q || from || to || activeRoute);
-    // শুরুতে শুধু সার্চ সেকশন — রুট/সার্চ বাছলেই কেবল ওই রুটের ট্রেন
+    // শুরুতে শুধু সার্চ সেকশন — রুট/সার্চ পছন্দ করলেই কেবল ওই রুটের ট্রেন
     extras.forEach(function (el) {
       var disp = hasQuery ? "" : "none";
       if (el.style.display !== disp) el.style.display = disp;
@@ -75,7 +79,7 @@
       cards.forEach(function (el) { el.style.display = "none"; });
       sections.forEach(function (sec) { sec.style.display = "none"; });
       if (moreBtn) moreBtn.hidden = true;
-      countEl.textContent = "রুট বাছুন বা ট্রেনের নাম লিখুন — শুধু ওই রুটের ট্রেন দেখাবে।";
+      countEl.textContent = "রুট পছন্দ করুন বা ট্রেনের নাম লিখুন — শুধু ওই রুটের ট্রেন দেখাবে।";
       countEl.classList.remove("none");
       return;
     }
@@ -113,7 +117,7 @@
     countEl.textContent = matched
       ? "🚆 " + toBn(matched) + "টি ট্রেন পাওয়া গেছে" + label +
         (matched > visible ? " (দেখাচ্ছে " + toBn(visible) + "টি)" : "")
-      : "কোনো ট্রেন পাওয়া যায়নি — স্টেশন বদলে দেখুন, অথবা অফিসিয়াল ই-টিকিট সাইটে যাচাই করুন।";
+      : "এই পথে আমাদের তালিকায় কোনো ট্রেনের তথ্য পাওয়া যায়নি। ছোট বা হল্ট স্টেশনে সব ট্রেন দাঁড়ায় না — অফিসিয়াল ই-টিকিট সাইটে (eticket.railway.gov.bd) যাচাই করে নিন।";
     countEl.classList.toggle("none", !matched);
     if (scroll && countEl.scrollIntoView) {
       var filters = document.getElementById("trainFilters");

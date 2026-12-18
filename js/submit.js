@@ -17,7 +17,7 @@
   };
   var LABELS = {
     fName: "আপনার নাম", fCredit: "প্রকাশে কৃতিত্বের নাম", fArea: "এলাকা / ঠিকানা",
-    fTitle: "শিরোনাম", fDetails: "বিস্তারিত লেখা", fWhere: "কোথায় পাওয়া যাবে / কিভাবে যাবেন",
+    fTitle: "শিরোনাম", fDetails: "বিস্তারিত লেখা", fWhere: "কোথায় পাওয়া যাবে / কীভাবে যাবেন",
     fTime: "সেরা সময় / মৌসুম", fCost: "আনুমানিক খরচ / দাম", fContact: "যোগাযোগ"
   };
   var MAX_PHOTOS = 10;
@@ -49,7 +49,7 @@
     var files = photoFiles();
     if (files.length > MAX_PHOTOS) {
       return "সর্বোচ্চ " + bnNum(MAX_PHOTOS) + "টি ছবি দেওয়া যাবে — এখন " +
-        bnNum(files.length) + "টি বাছা হয়েছে। কমিয়ে আবার বাছুন।";
+        bnNum(files.length) + "টি বাছা হয়েছে। কমিয়ে আবার পছন্দ করুন।";
     }
     var total = 0;
     for (var i = 0; i < files.length; i++) {
@@ -81,7 +81,7 @@
     lines.push("");
     lines.push("বিস্তারিত:");
     lines.push(val("fDetails"));
-    if (val("fWhere")) { lines.push(""); lines.push("কোথায় পাওয়া যাবে / কিভাবে যাবেন:"); lines.push(val("fWhere")); }
+    if (val("fWhere")) { lines.push(""); lines.push("কোথায় পাওয়া যাবে / কীভাবে যাবেন:"); lines.push(val("fWhere")); }
     if (val("fTime")) lines.push("সেরা সময় / মৌসুম: " + val("fTime"));
     if (val("fCost")) lines.push("আনুমানিক খরচ / দাম: " + val("fCost"));
     lines.push("");

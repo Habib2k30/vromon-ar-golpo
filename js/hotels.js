@@ -20,7 +20,7 @@
   var base = scriptSrc.replace(/js\/hotels\.js(\?.*)?$/, "");
   if (base === scriptSrc) base = "";
   var versionMatch = /[?&]v=([^&]+)/.exec(scriptSrc);
-  var VERSION = versionMatch ? decodeURIComponent(versionMatch[1]) : "20261216bu";
+  var VERSION = versionMatch ? decodeURIComponent(versionMatch[1]) : "20261218audit";
 
   var hotels = (typeof HOTELS !== "undefined") ? HOTELS : null;
   var dataReady = !!hotels, dataPromise = null, dataAttempt = 0, prepDone = false;
@@ -250,7 +250,7 @@
           (range ? '<p class="empty-note">ভাড়া জানা নেই এমন হোটেল বাজেট ফিল্টারে দেখানো হয়নি — সেগুলোর ভাড়া জানতে কল করুন।</p>' : "") +
           '<div class="hotel-result-list">' + matches.slice(0, resultLimit).map(function (h) {
             return '<div class="hotel-result"><div><strong>' + esc(h.name) + stars(h) + '</strong>' +
-              (/সাজেক/.test((h.area||"")+" "+(h.address||"")) ? '<span class="sajek-warn">⚠️ সাজেক বন্ধ — বুকিং/অগ্রিম নয়</span>' : "") +
+              (/সাজেক/.test((h.area||"")+" "+(h.address||"")) ? '<span class="sajek-warn">⚠️ সাজেক বন্ধ — বুকিং/অগ্রিম পাঠাবেন না</span>' : "") +
               '<span>📍 ' + esc(h.district) + (h.area ? " · " + esc(h.area) : "") + '</span>' +
               priceLine(h) + '</div>' +
               '<div class="hotel-result-links">' +

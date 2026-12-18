@@ -103,19 +103,19 @@
       ".vrg-cc{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;justify-content:center;" +
       "padding:12px;pointer-events:none;transform:translateY(120%);transition:transform .35s ease}" +
       ".vrg-cc-show{transform:translateY(0)}" +
-      ".vrg-cc-card{pointer-events:auto;width:min(680px,100%);background:#fff;border:1px solid #ffd9bd;" +
-      "border-top:4px solid #e85d04;border-radius:18px;box-shadow:0 -8px 40px rgba(20,12,4,.22);" +
+      ".vrg-cc-card{pointer-events:auto;width:min(680px,100%);background:#fff;border:1px solid #c2dcfa;" +
+      "border-top:4px solid #0d47a1;border-radius:18px;box-shadow:0 -8px 40px rgba(4,11,20,.22);" +
       "padding:16px 18px;font-family:inherit}" +
       ".vrg-cc-title{margin:0 0 6px;font-weight:800;font-size:1.05rem;color:#141414}" +
-      ".vrg-cc-text{margin:0 0 14px;font-size:.95rem;line-height:1.65;color:#3d2c1e}" +
-      ".vrg-cc-text a{color:#c2410c;font-weight:700;text-decoration:underline}" +
+      ".vrg-cc-text{margin:0 0 14px;font-size:.95rem;line-height:1.65;color:#1e2c3d}" +
+      ".vrg-cc-text a{color:#0a3a85;font-weight:700;text-decoration:underline}" +
       ".vrg-cc-btns{display:flex;gap:10px;flex-wrap:wrap}" +
       ".vrg-cc-btns button{flex:1 1 160px;min-height:48px;border-radius:999px;font-family:inherit;" +
       "font-size:1rem;font-weight:800;cursor:pointer;padding:10px 18px}" +
-      ".vrg-cc-accept{background:linear-gradient(135deg,#f97316,#e85d04);color:#fff;border:2px solid #e85d04}" +
-      ".vrg-cc-accept:hover,.vrg-cc-accept:focus-visible{background:#c2410c}" +
+      ".vrg-cc-accept{background:linear-gradient(135deg,#1565c0,#0d47a1);color:#fff;border:2px solid #0d47a1}" +
+      ".vrg-cc-accept:hover,.vrg-cc-accept:focus-visible{background:#0a3a85}" +
       ".vrg-cc-decline{background:#fff;color:#141414;border:2px solid #141414}" +
-      ".vrg-cc-decline:hover,.vrg-cc-decline:focus-visible{background:#fff4ea}" +
+      ".vrg-cc-decline:hover,.vrg-cc-decline:focus-visible{background:#ecf4fd}" +
       "@media(max-width:1024px){.vrg-cc{bottom:calc(72px + env(safe-area-inset-bottom))}}" +
       "@media(max-width:480px){.vrg-cc{padding:8px}.vrg-cc-card{padding:14px}" +
       ".vrg-cc-btns button{flex:1 1 100%}}" +

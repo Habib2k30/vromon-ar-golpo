@@ -59,6 +59,43 @@ CARD_IMAGE_OVERRIDE = {
  "panchagarh": ("Tetulia Tea Garden.JPG", "ছবি: Fahimrb, CC BY-SA 4.0"),
  "sherpur": ("Nalitabari Upazila, Bangladesh - panoramio.jpg", "ছবি: Sabbir Sohan, CC BY-SA 3.0"),
 }
+# জেলার English/Banglish রূপ — build_posts.py-এর PLACE_ALIASES/BANGLISH_VARIANTS
+# থেকে নেওয়া একই পরিচিত বানান (নতুন নাম বানানো নয়)। meta/JSON-LD/alt-এর জন্য।
+DISTRICT_ALIASES_EN = {
+ "dhaka": ["Dhaka"], "gazipur": ["Gazipur"], "narayanganj": ["Narayanganj"],
+ "tangail": ["Tangail"], "kishoreganj": ["Kishoreganj"], "manikganj": ["Manikganj"],
+ "munshiganj": ["Munshiganj"], "narsingdi": ["Narsingdi", "Narsindhi"],
+ "faridpur": ["Faridpur"], "gopalganj": ["Gopalganj"], "madaripur": ["Madaripur"],
+ "rajbari": ["Rajbari"], "shariatpur": ["Shariatpur"],
+ "chattogram": ["Chattogram", "Chittagong", "Chattagram"],
+ "coxs-bazar": ["Cox's Bazar", "Coxbazar", "Cox Bazar"],
+ "bandarban": ["Bandarban"], "rangamati": ["Rangamati"],
+ "khagrachhari": ["Khagrachhari", "Khagrachari"],
+ "cumilla": ["Cumilla", "Comilla"], "chandpur": ["Chandpur"],
+ "brahmanbaria": ["Brahmanbaria"], "feni": ["Feni"], "noakhali": ["Noakhali"],
+ "lakshmipur": ["Lakshmipur", "Laxmipur"], "khulna": ["Khulna"],
+ "jashore": ["Jashore", "Jessore"], "kushtia": ["Kushtia"], "satkhira": ["Satkhira"],
+ "bagerhat": ["Bagerhat"], "jhenaidah": ["Jhenaidah"], "magura": ["Magura"],
+ "narail": ["Narail"], "chuadanga": ["Chuadanga"], "meherpur": ["Meherpur"],
+ "rajshahi": ["Rajshahi"], "bogura": ["Bogura", "Bogra"], "pabna": ["Pabna"],
+ "sirajganj": ["Sirajganj"], "naogaon": ["Naogaon"], "natore": ["Natore"],
+ "chapainawabganj": ["Chapainawabganj", "Chapai Nawabganj"],
+ "joypurhat": ["Joypurhat"], "barishal": ["Barishal", "Barisal"],
+ "patuakhali": ["Patuakhali"], "bhola": ["Bhola"], "barguna": ["Barguna"],
+ "pirojpur": ["Pirojpur"], "jhalokathi": ["Jhalokathi", "Jhalokati"],
+ "sylhet": ["Sylhet", "Silet"], "moulvibazar": ["Moulvibazar"],
+ "habiganj": ["Habiganj"], "sunamganj": ["Sunamganj"], "rangpur": ["Rangpur"],
+ "dinajpur": ["Dinajpur"], "kurigram": ["Kurigram"], "gaibandha": ["Gaibandha"],
+ "lalmonirhat": ["Lalmonirhat"], "nilphamari": ["Nilphamari"],
+ "panchagarh": ["Panchagarh"], "thakurgaon": ["Thakurgaon"],
+ "mymensingh": ["Mymensingh"], "jamalpur": ["Jamalpur"],
+ "netrokona": ["Netrokona"], "sherpur": ["Sherpur"],
+}
+def district_aliases_en(slug):
+    return DISTRICT_ALIASES_EN.get(slug, [])
+def district_english(slug):
+    a = district_aliases_en(slug)
+    return a[0] if a else ""
 import urllib.parse as _up
 def card_img_url(url, width=480):
     """Special:FilePath URL-কে কার্ডের মাপে আনে, বাংলা/স্পেস এনকোড করে।"""
@@ -78,7 +115,8 @@ def district_card_image(slug):
     return "", ""
 def district_card(slug, name, division):
     url, credit = district_card_image(slug)
-    thumb = (f'<span class="district-thumb"><img src="{html.escape(url)}" alt="{html.escape(name)}" loading="lazy" '
+    eng = district_english(slug)
+    thumb = (f'<span class="district-thumb"><img src="{html.escape(url)}" alt="{html.escape(name + (f" ({eng})" if eng else ""))}" width="76" height="56" loading="lazy" '
              f'onerror="this.parentNode.classList.add(\'no-img\');this.remove()"></span>') if url else '<span class="district-thumb no-img"></span>'
     return (f'<a class="district-card" href="{slug}">{thumb}'
             f'<span><strong>{name}</strong><small>{division} বিভাগ</small></span><span class="arrow">→</span></a>')
@@ -147,8 +185,12 @@ def district_posts_section(slug, name, posts_by_district=None):
         credit = strip_md_links(post.get("cover_credit", "")) if post.get("cover") else fb_credit
         onerror = (f"this.onerror=null;this.src='{fb_img}'" if fb_img and fb_img != img
                    else "this.remove()")
+        eng = district_english(slug)
+        alt = re.split(r"\s+[—–-]\s+|:", post["title"])[0].strip()
+        if eng and eng.lower() not in alt.lower():
+            alt = f"{alt} ({eng})"
         thumb = (f'<a class="guide-thumb" href="../posts/{post["slug"]}">'
-                 + (f'<img src="{html.escape(img)}" alt="{html.escape(post["title"])}" '
+                 + (f'<img src="{html.escape(img)}" alt="{html.escape(alt)}" width="480" height="270" '
                     f'loading="lazy" decoding="async" onerror="{onerror}">' if img else "")
                  + f'<span class="place">{html.escape(name)}</span>'
                  + "</a>")
@@ -198,10 +240,10 @@ def refresh_district_post_sections():
     return total
 
 DIV_COLOR = {
-    "ঢাকা":"linear-gradient(145deg,#1a1a1a,#7c2d12)","চট্টগ্রাম":"linear-gradient(145deg,#262626,#c2410c)",
-    "খুলনা":"linear-gradient(145deg,#171717,#9a3412)","রাজশাহী":"linear-gradient(145deg,#1c1917,#b45309)",
-    "বরিশাল":"linear-gradient(145deg,#1a1a1a,#83350a)","সিলেট":"linear-gradient(145deg,#262626,#d97706)",
-    "রংপুর":"linear-gradient(145deg,#171717,#a16207)","ময়মনসিংহ":"linear-gradient(145deg,#1c1c1c,#ea580c)",
+    "ঢাকা":"linear-gradient(145deg,#1a1a1a,#12437c)","চট্টগ্রাম":"linear-gradient(145deg,#262626,#0a3a85)",
+    "খুলনা":"linear-gradient(145deg,#171717,#08306e)","রাজশাহী":"linear-gradient(145deg,#1c1917,#0e59af)",
+    "বরিশাল":"linear-gradient(145deg,#1a1a1a,#0b4382)","সিলেট":"linear-gradient(145deg,#262626,#1169ce)",
+    "রংপুর":"linear-gradient(145deg,#171717,#0d4f9b)","ময়মনসিংহ":"linear-gradient(145deg,#1c1c1c,#0d47a1)",
 }
 
 # ড্রাফট নেই এমন জেলার সংক্ষিপ্ত পরিচিতি (পূর্ণাঙ্গ গাইড ব্লগে আছে / শীঘ্রই আসছে)
@@ -270,7 +312,7 @@ def inline(text):
         return raw.replace(" ", "%20"), title
     def md_img(m):
         alt, url = m.group(1), parse_dest(m.group(2))[0]
-        return f'<img src="{url}" alt="{alt}" loading="lazy" decoding="async">'
+        return f'<img src="{url}" alt="{alt}" width="900" height="506" loading="lazy" decoding="async">'
     text = re.sub(r'!\[([^\]]*)\]\(((?:[^()]|\([^()]*\))+)\)', md_img, text)
     def md_link(m):
         label = m.group(1)
@@ -291,7 +333,7 @@ def figure(url, alt, credit):
     fname = url.rstrip("/").split("/")[-1]
     src_link = f' <a href="https://commons.wikimedia.org/wiki/File:{fname}" target="_blank" rel="noopener">উৎস ও লাইসেন্স</a>' if "Special:FilePath" in url else ""
     cap = f"<figcaption>{html.escape(alt)}" + (f"<span>{html.escape(strip_md_links(credit))}{src_link}</span>" if credit or src_link else "") + "</figcaption>"
-    return (f'<figure class="guide-figure"><img src="{html.escape(src)}" alt="{html.escape(alt)}" '
+    return (f'<figure class="guide-figure"><img src="{html.escape(src)}" alt="{html.escape(alt)}" width="900" height="506" '
             f'loading="lazy" decoding="async" onerror="this.onerror=null;this.classList.add(\'img-broken\')">{cap}</figure>')
 
 def parse_draft(path):
@@ -438,7 +480,7 @@ PLAY="https://play.google.com/store/apps/developer?id=Imaginex+Creations&hl=en"
 
 SITE = "https://habib2k30.github.io/vromon-ar-golpo"
 ORG = {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "url": SITE + "/",
-       "logo": SITE + "/images/logo.png",
+       "logo": SITE + "/images/logo.png?v=20261218auditlogo",
        "founder": {"@type": "Person", "name": "আহসান হাবিব ইমন"},
        "sameAs": ["https://www.facebook.com/groups/985112460059912",
                   "https://www.youtube.com/@HabibTheBangladeshiTraveler",
@@ -478,13 +520,14 @@ def og_image_url(image):
         return card_img_url(str(image), 1200)
     return OG_FALLBACK
 
-def seo_tags(title, desc, url, og_type="website", jsonld=None, image=None, robots="index,follow"):
+def seo_tags(title, desc, url, og_type="website", jsonld=None, image=None, robots="index,follow", keywords=None):
     """OG + Twitter + robots + JSON-LD ট্যাগ (সব পেজে একই নিয়মে)।"""
     import json as _json
     full = f"{title} | ভ্রমণ আর গল্প"
     img = html.escape(og_image_url(image), quote=True)
     tags = [
         f'<meta name="robots" content="{robots}">',
+    ] + ([f'<meta name="keywords" content="{html.escape(", ".join(keywords))}">'] if keywords else []) + [
         f'<meta property="og:title" content="{html.escape(full)}">',
         f'<meta property="og:description" content="{html.escape(desc)}">',
         f'<meta property="og:type" content="{og_type}">',
@@ -589,7 +632,7 @@ def header(p="", current=""):
 </span>
 <span class="lang-toggle notranslate" translate="no" role="group" aria-label="Language / ভাষা"><button type="button" data-lang="bn">বাংলা</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="en">EN</button></span></div></div>
 <header class="site-header"><div class="container header-inner">
-<a class="brand notranslate" translate="no" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo-transparent.png" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
+<a class="brand notranslate" translate="no" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo-transparent.png?v=20261218auditlogo" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
 {bell_mobile}
 <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
 <nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-mobile-only" href="{p}contact">যোগাযোগ</a>{more}</nav>
@@ -597,29 +640,8 @@ def header(p="", current=""):
 
 def footer(p=""):
     home = p if p else "./"
-    return f'''<footer class="site-footer"><div class="container footer-route" aria-label="বাসের রুট: ঢাকা থেকে কক্সবাজার, মাঝে কুমিল্লা ও ফেনী">
-<div class="footer-route-track" aria-hidden="true"><div class="footer-route-line"></div>
-<span class="route-stop" style="--x:0%"><span class="route-stop-name">ঢাকা</span><span class="route-stop-sign">🚏</span></span>
-<span class="route-stop" style="--x:33.333%"><span class="route-stop-name">কুমিল্লা</span><span class="route-stop-sign">🚏</span></span>
-<span class="route-stop" style="--x:66.666%"><span class="route-stop-name">ফেনী</span><span class="route-stop-sign">🚏</span></span>
-<span class="route-stop" style="--x:100%"><span class="route-stop-name">কক্সবাজার</span><span class="route-stop-sign">🚏</span></span>
-<span class="route-bus">🚌</span></div></div><div class="footer-scene" aria-hidden="true"><svg class="footer-scene-svg" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" role="presentation">
-<defs><linearGradient id="footerSky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset=".55" stop-color="#fed7aa"/><stop offset="1" stop-color="#431407"/></linearGradient><linearGradient id="footerWater" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c2d12"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#431407"/></linearGradient><radialGradient id="footerSunGlow2"><stop offset="0" stop-color="#fff7ed"/><stop offset="1" stop-color="#fed7aa" stop-opacity="0"/></radialGradient></defs>
-<rect width="1440" height="260" fill="url(#footerSky2)"/><circle cx="1210" cy="42" r="88" fill="url(#footerSunGlow2)"/><circle class="footer-sun" cx="1210" cy="42" r="42" fill="#e85d04"/>
-<g fill="#fff" opacity=".65"><ellipse cx="250" cy="42" rx="82" ry="15"/><ellipse cx="720" cy="34" rx="96" ry="14"/><ellipse cx="1010" cy="66" rx="66" ry="12"/></g>
-<path d="M0 170 L150 55 L285 140 L430 35 L585 145 L740 48 L900 150 L1060 42 L1215 140 L1440 55 L1440 260 L0 260Z" fill="#44403c"/>
-<path d="M0 205 L190 105 L360 185 L540 92 L720 190 L905 100 L1085 192 L1260 108 L1440 185 L1440 260 L0 260Z" fill="#1c1917"/>
-<g><path d="M318 92 q8 58-5 112 l42 0 q-13-54-5-112Z" fill="#fff"/><path d="M326 98q5 50-2 100M340 98q-3 50 3 100" stroke="#fdba74" stroke-width="4" fill="none"/><ellipse cx="334" cy="208" rx="48" ry="9" fill="#fff" opacity=".92"/><path d="M286 205a48 48 0 0 1 96 0" fill="none" stroke="#e85d04" stroke-width="5" opacity=".75"/><path d="M296 205a38 38 0 0 1 76 0" fill="none" stroke="#ffb703" stroke-width="4" opacity=".8"/></g>
-<g><path d="M590 205q105-105 215 0Z" fill="#292524"/><path d="M606 192q92-58 184 0M626 174q72-42 144 0M652 152q46-26 92 0M678 132q20-11 40 0" fill="none" stroke="#e85d04" stroke-width="5" stroke-linecap="round"/></g>
-<path d="M0 232 Q330 202 690 226 T1440 218 L1440 260 L0 260Z" fill="url(#footerWater)" opacity=".92"/>
-<g stroke="#fed7aa" stroke-linecap="round" opacity=".65"><path d="M150 238h92M285 248h64M760 240h104M900 250h72M1120 238h118"/></g>
-<g><path d="M820 224l74 0-15 17h-44Z" fill="#000"/><path d="M856 224v-48l34 48Z" fill="#ffb703"/><path d="M852 224v-38l-24 38Z" fill="#fff"/></g>
-<g fill="#000"><path d="M1015 232q4-34 28-42 24 8 28 42h-18l-4-24-6 24Z M1090 234q4-30 25-38 21 8 25 38h-16l-4-21-5 21Z M1160 232q4-27 23-34 19 7 23 34h-15l-3-19-5 19Z"/><path d="M95 218l15-42 15 42ZM135 224l12-34 12 34ZM470 226l13-36 13 36ZM505 230l10-28 10 28Z"/></g>
-<path class="footer-route-glow" d="M120 188Q340 105 560 150T980 178T1305 142" fill="none" stroke="#ffb703" stroke-width="7" stroke-dasharray="2 12" stroke-linecap="round" opacity=".25"/><path class="footer-route-dots" d="M120 188Q340 105 560 150T980 178T1305 142" fill="none" stroke="#ffb703" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><circle class="footer-route-spark" r="5" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" path="M120 188Q340 105 560 150T980 178T1305 142"/></circle>
-<g class="footer-place-labels" font-family="Hind Siliguri,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle"><g><rect x="292" y="128" width="92" height="31" rx="15"/><text x="338" y="149">সাজেক</text><circle cx="338" cy="170" r="7"/><circle cx="338" cy="170" r="3" fill="#fff"/></g><g><rect x="632" y="88" width="122" height="31" rx="15"/><text x="693" y="109">শ্রীমঙ্গল</text><circle cx="693" cy="132" r="7"/><circle cx="693" cy="132" r="3" fill="#fff"/></g><g><rect x="918" y="132" width="126" height="31" rx="15"/><text x="981" y="153">সুন্দরবন</text><circle cx="981" cy="176" r="7"/><circle cx="981" cy="176" r="3" fill="#fff"/></g><g><rect x="1232" y="92" width="146" height="31" rx="15"/><text x="1305" y="113">কক্সবাজার</text><circle cx="1305" cy="142" r="7"/><circle cx="1305" cy="142" r="3" fill="#fff"/></g></g>
-<path class="footer-lighthouse-beam" d="M1302 138L1135 105l14 48Z" fill="#ffb703" opacity=".18"/><g><path d="M1288 226l9-82h17l9 82Z" fill="#fff"/><path d="M1292 194h22l3 15h-28ZM1296 166h15l2 13h-19Z" fill="#e85d04"/><rect x="1297" y="132" width="14" height="13" fill="#141414"/><ellipse cx="1305" cy="230" rx="42" ry="9" fill="#000"/></g>
-</svg></div><div class="container footer-grid">
-<div class="footer-about"><a class="footer-logo notranslate" translate="no" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img src="{p}images/logo-transparent.png" alt="ভ্রমণ আর গল্প" width="305" height="75" loading="lazy" decoding="async"></a>
+    return f'''<footer class="site-footer"><div class="footer-journey" data-footer-journey aria-label="বাসের রুট: ঢাকা থেকে কক্সবাজার, মাঝে কুমিল্লা ও ফেনী"><div class="footer-journey-scene" aria-hidden="true"></div><div class="footer-route-track"><div class="footer-route-line"></div><span class="route-stop" style="--x:4%"><span class="route-stop-name">ঢাকা</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:34.667%"><span class="route-stop-name">কুমিল্লা</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:65.333%"><span class="route-stop-name">ফেনী</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:96%"><span class="route-stop-name">কক্সবাজার</span><span class="route-stop-sign">🚏</span></span><span class="route-bus" aria-hidden="true"><svg viewBox="0 0 150 80" width="128" height="68"><ellipse cx="75" cy="73" rx="66" ry="6" fill="rgba(4,11,20,.35)"/><rect x="5" y="8" width="140" height="52" rx="12" fill="#0d47a1"/><rect x="5" y="8" width="140" height="18" rx="9" fill="#1976d2"/><rect x="14" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="40" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="66" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="92" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><path d="M120 14h13a7 7 0 0 1 7 7v8h-20Z" fill="#eef5fe"/><rect x="18" y="33" width="96" height="24" rx="6" fill="#ffffff"/><image href="{p}images/logo-transparent.png?v=20261218auditlogo" x="21" y="34.5" width="90" height="21" preserveAspectRatio="xMidYMid meet"/><circle cx="36" cy="62" r="11" fill="#141414"/><circle cx="36" cy="62" r="5" fill="#d6d3d1"/><circle cx="116" cy="62" r="11" fill="#141414"/><circle cx="116" cy="62" r="5" fill="#d6d3d1"/><circle cx="141" cy="50" r="4.5" fill="#42a5f5"/></svg></span></div></div><div class="container footer-grid">
+<div class="footer-about"><a class="footer-logo notranslate" translate="no" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img src="{p}images/logo-transparent.png?v=20261218auditlogo" alt="ভ্রমণ আর গল্প" width="305" height="75" loading="lazy" decoding="async"></a>
 <p class="footer-tagline">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</p>
 <p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড — দর্শনীয় স্থান, হোটেল, যাতায়াত আর খরচের হিসাব এক জায়গায়। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong>।</p>
 <a class="footer-cta" href="{p}submit">আপনার এলাকার তথ্য পাঠান →</a>
@@ -637,7 +659,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261217da" defer></script><script src="{p}js/tips.js?v=20261217da" defer></script><script src="{p}js/footer-bus.js?v=20261217da" defer></script><script src="{p}js/lang.js?v=20261217da" defer></script><script src="{p}js/auth.js?v=20261217da" defer></script><script src="{p}js/notifications.js?v=20261217da" defer></script><script src="{p}js/cookie-consent.js?v=20261217da" defer></script>'''
+<script src="{p}js/menu.js?v=20261218audit" defer></script><script src="{p}js/tips.js?v=20261218audit" defer></script><script src="{p}js/footer-bus.js?v=20261218audit" defer></script><script src="{p}js/lang.js?v=20261218audit" defer></script><script src="{p}js/auth.js?v=20261218audit" defer></script><script src="{p}js/notifications.js?v=20261218audit" defer></script><script src="{p}js/cookie-consent.js?v=20261218audit" defer></script><script src="{p}js/bandarban-notice.js?v=20261218audit" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -658,15 +680,22 @@ def toc_sidebar(toc, url, title):
 
 def page(slug, name, division, title, desc, article, toc, cover, related):
     # জেলা হাব পেজের title/desc গাইড পোস্ট থেকে আলাদা (duplicate এড়াতে)
-    title = f"{name} জেলা গাইড — সব পোস্ট, হোটেল ও যাতায়াত"
+    eng = district_english(slug)
+    title = f"{name} জেলা গাইড ({eng}) — সব পোস্ট, হোটেল ও যাতায়াত" if eng else f"{name} জেলা গাইড — সব পোস্ট, হোটেল ও যাতায়াত"
     desc = f"{name} জেলার সব ভ্রমণ পোস্ট এক পেজে — দর্শনীয় স্থান, হোটেলের ফোন নম্বর, যাতায়াত ও খরচের গাইড। {division} বিভাগ।"
+    # meta description-এ English নাম স্বাভাবিকভাবে (দৃশ্যমান hero লেখা desc-ই থাকে)
+    meta_desc = desc + (f" {eng} district travel guide — places to visit, hotels, phone number, how to go and cost." if eng else "")
+    keywords = ([eng, f"{eng} travel guide", f"{eng} hotels", f"{eng} phone number"]
+                + district_aliases_en(slug)[1:]
+                + [f"{name} জেলা গাইড", f"{name} হোটেল ফোন নম্বর"]) if eng else None
     cover_html = ""
     if cover:
         url, alt, credit = cover
         src = url + ("&" if "?" in url else "?") + "width=1200"
         fname = url.rstrip("/").split("/")[-1]
         src_link = f' <a href="https://commons.wikimedia.org/wiki/File:{fname}" target="_blank" rel="noopener">উৎস ও লাইসেন্স</a>' if "Special:FilePath" in url else ""
-        cover_html = (f'<figure class="guide-cover"><img src="{html.escape(src)}" alt="{html.escape(alt)}" fetchpriority="high" decoding="async" '
+        cover_alt = alt + (f" ({eng})" if eng and eng.lower() not in alt.lower() else "")
+        cover_html = (f'<figure class="guide-cover"><img src="{html.escape(src)}" alt="{html.escape(cover_alt)}" width="1200" height="675" fetchpriority="high" decoding="async" '
                       f'onerror="this.onerror=null;this.classList.add(\'img-broken\')">'
                       f'<figcaption>{html.escape(alt)}<span>{html.escape(strip_md_links(credit))}{src_link}</span></figcaption></figure>')
     toc_html = toc_sidebar(toc, f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}",
@@ -680,19 +709,20 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(title)} | ভ্রমণ আর গল্প</title>
-<meta name="description" content="{html.escape(desc or title)}">
+<meta name="description" content="{html.escape(meta_desc or title)}">
 <meta name="theme-color" content="#1a1a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}">
-{seo_tags(title, desc or title, f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}", "article",
+{seo_tags(title, meta_desc or title, f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}", "article",
   [{"@context": "https://schema.org", "@type": "TouristDestination", "name": name + " জেলা",
-    "description": desc or title, "url": f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}",
+    **({"alternateName": district_aliases_en(slug)} if eng else {}),
+    "description": meta_desc or title, "url": f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}",
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
-                  (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])], image=(cover[0] if cover else None))}
-<link rel="stylesheet" href="../css/style.min.css?v=20261217da"><link rel="stylesheet" href="../css/district.min.css?v=20261217da">
-<link rel="icon" href="../images/logo.png">
+                  (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])], image=(cover[0] if cover else None), keywords=keywords)}
+<link rel="stylesheet" href="../css/style.min.css?v=20261218audit"><link rel="stylesheet" href="../css/district.min.css?v=20261218audit">
+<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218auditlogo">
 
 </head><body>
 {HEADER}
@@ -726,7 +756,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></section>
 </main>
 {FOOTER}
-<script src="../js/toc.js?v=20261217da" defer></script>
+<script src="../js/aliases.js?v=20261218audit" defer></script><script src="../js/trilingual-search.js?v=20261218audit" defer></script><script src="../js/stations-data.js?v=20261218audit" defer></script><script src="../js/place-combobox.js?v=20261218audit" defer></script><script src="../js/toc.js?v=20261218audit" defer></script>
 </body></html>"""
 
 def summary_article(slug, name):
@@ -798,26 +828,27 @@ def main():
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড | ভ্রমণ আর গল্প</title>
-<meta name="description" content="বাংলাদেশের ৮ বিভাগের ৬৪ জেলার ভ্রমণ গাইড — দর্শনীয় স্থান, যাতায়াত, হোটেল ও খরচের হিসাব সহজ বাংলায়।">
+<meta name="description" content="বাংলাদেশের ৮ বিভাগের ৬৪ জেলার ভ্রমণ গাইড — দর্শনীয় স্থান, যাতায়াত, হোটেল ও খরচের হিসাব সহজ বাংলায়। Bangladesh district travel guides — Dhaka, Chattogram, Cox's Bazar, Sylhet, Khulna and all 64 districts.">
 <meta name="theme-color" content="#1a1a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/districts/">
-{seo_tags("বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড", "বাংলাদেশের ৮ বিভাগের ৬৪ জেলার ভ্রমণ গাইড — দর্শনীয় স্থান, যাতায়াত, হোটেল ও খরচের হিসাব সহজ বাংলায়।",
+{seo_tags("বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড", "বাংলাদেশের ৮ বিভাগের ৬৪ জেলার ভ্রমণ গাইড — দর্শনীয় স্থান, যাতায়াত, হোটেল ও খরচের হিসাব সহজ বাংলায়। Bangladesh district travel guides — Dhaka, Chattogram, Cox's Bazar, Sylhet, Khulna and all 64 districts.",
   SITE + "/districts/", "website",
   [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড",
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
-   breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])])}
-<link rel="icon" href="../images/logo.png">
-<link rel="stylesheet" href="../css/style.min.css?v=20261217da"><link rel="stylesheet" href="../css/district.min.css?v=20261217da">
+   breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])],
+  keywords=["Bangladesh travel guide", "64 districts Bangladesh", "Dhaka travel guide", "Cox's Bazar travel guide", "বাংলাদেশ ভ্রমণ গাইড", "৬৪ জেলা"])}
+<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218auditlogo">
+<link rel="stylesheet" href="../css/style.min.css?v=20261218audit"><link rel="stylesheet" href="../css/district.min.css?v=20261218audit">
 </head><body>
 {HEADER}
 <main id="main" tabindex="-1">
-<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#7c2d12)">
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#12437c)">
 <div class="container">
 <p class="breadcrumb"><a href="../">হোম</a> › জেলা গাইড</p>
 <h1>৬৪ জেলার ভ্রমণ গাইড</h1>
-<p class="district-hero-sub">বিভাগ অনুযায়ী জেলা বেছে নিন — প্রতিটি গাইডে দর্শনীয় স্থান, যাতায়াত, থাকা-খাওয়া আর খরচের হিসাব।</p>
+<p class="district-hero-sub">বিভাগ অনুযায়ী জেলা পছন্দ করুন — প্রতিটি গাইডে দর্শনীয় স্থান, যাতায়াত, থাকা-খাওয়া আর খরচের হিসাব।</p>
 </div></section>
 {groups}
 </main>

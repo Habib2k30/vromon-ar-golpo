@@ -3,6 +3,7 @@
   var grid = document.getElementById("famousGrid");
   if (!grid) return;
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".famous-card"));
+  function titleOf(c) { return c._title || (c._title = ((c.querySelector("h3") || {}).textContent || "").trim()); }
   var search = document.getElementById("famousSearch");
   var divSel = document.getElementById("famousDivision");
   var distSel = document.getElementById("famousDistrict");
@@ -33,7 +34,7 @@
     }).join("");
     if (list.indexOf(cur) >= 0) distSel.value = cur;
   }
-  cards.forEach(function (c) { c._prep = window.TriSearch ? TriSearch.prepare((c.dataset.search || "") + " " + (c.dataset.title || "") + " " + (c.dataset.district || "") + " " + (c.dataset.division || "")) : null; });
+  cards.forEach(function (c) { c._prep = window.TriSearch ? TriSearch.prepare((c.dataset.search || "") + " " + titleOf(c) + " " + (c.dataset.district || "") + " " + (c.dataset.division || "")) : null; });
   function apply() {
     var q = norm(search.value), words = q ? q.split(" ") : [];
     var shown = 0;
@@ -59,11 +60,11 @@
         var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t;
       }
     } else if (mode === "name") {
-      arr.sort(function (a, b) { return a.dataset.title.localeCompare(b.dataset.title, "bn"); });
+      arr.sort(function (a, b) { return titleOf(a).localeCompare(titleOf(b), "bn"); });
     } else if (mode === "district") {
       arr.sort(function (a, b) {
         return a.dataset.district.localeCompare(b.dataset.district, "bn") ||
-          a.dataset.title.localeCompare(b.dataset.title, "bn");
+          titleOf(a).localeCompare(titleOf(b), "bn");
       });
     } else if (mode === "new") {
       arr.sort(function (a, b) { return (b.dataset.date || "").localeCompare(a.dataset.date || ""); });

@@ -119,7 +119,7 @@
       var thumb = '<a class="guide-thumb search-thumb" href="' + S.esc(url) + '">' +
         (d.cover
           ? '<img src="' + S.esc(d.cover) + '" alt="' + S.esc(d.title) +
-            '" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()">'
+            '" width="480" height="270" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()">'
           : "") +
         '<span class="place">' + S.esc(place) + "</span></a>";
       var chips = "";

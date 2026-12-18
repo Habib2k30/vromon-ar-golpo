@@ -5,19 +5,19 @@
 .breadcrumb{opacity:.92;font-size:.95rem;margin-bottom:13px}
 .breadcrumb a{text-decoration:underline;text-underline-offset:3px}
 .district-hero h1{font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800}
-.district-hero-sub{max-width:740px;margin-top:13px;font-size:1.06rem;color:#fff1e6}
+.district-hero-sub{max-width:740px;margin-top:13px;font-size:1.06rem;color:#e8f2fd}
 .guide-layout{display:grid;grid-template-columns:262px 1fr;gap:44px;padding:44px 0 60px;align-items:start;background:#fff}
-.toc{position:sticky;top:92px;max-height:calc(100vh - 116px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#f0c49a transparent;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;box-shadow:var(--shadow-sm)}
+.toc{position:sticky;top:92px;max-height:calc(100vh - 116px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9ac2f0 transparent;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;box-shadow:var(--shadow-sm)}
 .toc h2{font-size:1.08rem;color:var(--green-800);margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid var(--line)}
 .toc ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
 .toc a{display:block;font-weight:600;color:var(--green-700);padding:7px 10px 7px 13px;border-left:3px solid transparent;border-radius:0 8px 8px 0;line-height:1.45;transition:color .18s,background .18s,border-color .18s}
-.toc a:hover{color:var(--accent);background:#fff7ed}
-.toc a.active{color:#e85d04;font-weight:800;border-left-color:#e85d04;background:#fff4ea}
+.toc a:hover{color:var(--accent);background:#eef5fe}
+.toc a.active{color:#0d47a1;font-weight:800;border-left-color:#0d47a1;background:#ecf4fd}
 .toc-share{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .toc-share p{font-weight:700;color:var(--green-800);margin-bottom:10px}
 .toc-share-btns{display:flex;gap:10px}
 .toc-share-btns a,.toc-share-btns button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#141414;font:inherit;font-weight:800;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;transition:border-color .18s,color .18s,transform .18s}
-.toc-share-btns a:hover,.toc-share-btns button:hover{border-color:#e85d04;color:#e85d04;transform:translateY(-2px)}
+.toc-share-btns a:hover,.toc-share-btns button:hover{border-color:#0d47a1;color:#0d47a1;transform:translateY(-2px)}
 .guide-article{max-width:770px;font-size:1.06rem;line-height:1.78}
 .guide-article p{margin-bottom:16px}
 .guide-article h2{font-size:1.55rem;color:var(--green-800);margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:96px}
@@ -75,13 +75,13 @@
 }
 
 /* ===== জেলার সব ভ্রমণ পোস্ট কার্ড ===== */
-.district-posts{background:#fff7ed;border-top:1px solid var(--line)}
+.district-posts{background:#eef5fe;border-top:1px solid var(--line)}
 .district-posts-count{background:var(--accent);color:#fff;font-weight:700;padding:5px 16px;border-radius:999px;white-space:nowrap}
 .district-posts-sub{color:var(--muted);margin:-8px 0 24px;max-width:760px}
 .district-posts .guide-body h3 a{color:inherit;text-decoration:none}
 .district-posts .guide-body h3 a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.district-posts .chip-cat{background:#fff3e4;border-color:#f6c177;color:#9a3412;font-weight:700}
-.district-posts .chip-popular{background:#fff7ed;border-color:#ffb703;color:#92400e;font-weight:700}
+.district-posts .chip-cat{background:#e6f1fd;border-color:#79b2f4;color:#08306e;font-weight:700}
+.district-posts .chip-popular{background:#eef5fe;border-color:#42a5f5;color:#0e4c92;font-weight:700}
 @media(max-width:640px){
   .district-posts .card-grid{grid-template-columns:1fr}
   .district-posts-count{font-size:.9rem;padding:4px 13px}
@@ -89,17 +89,17 @@
 
 /* ===== বিভাগ পেজ (divisions/) ===== */
 .division-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.division-hero::before{background:linear-gradient(180deg,rgba(20,10,2,.42),rgba(20,10,2,.62));z-index:1}
+.division-hero::before{background:linear-gradient(180deg,rgba(2,10,20,.42),rgba(2,10,20,.62));z-index:1}
 .division-hero .container{z-index:2}
 .division-hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .division-hero-stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:.92rem}
 .division-hero-credit{margin-top:14px;font-size:.78rem;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.district-posts .chip-district{background:#fff;border-color:#f6c177;color:#7c2d12;font-weight:700}
+.district-posts .chip-district{background:#fff;border-color:#79b2f4;color:#12437c;font-weight:700}
 .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.filter-chip{font:inherit;font-weight:600;font-size:.92rem;background:#fff;color:#7c2d12;border:1px solid #f0c49a;border-radius:999px;padding:7px 15px;cursor:pointer;min-height:40px;transition:background .18s,color .18s,border-color .18s}
-.filter-chip:hover{border-color:var(--accent);background:#fff3e4}
+.filter-chip{font:inherit;font-weight:600;font-size:.92rem;background:#fff;color:#12437c;border:1px solid #9ac2f0;border-radius:999px;padding:7px 15px;cursor:pointer;min-height:40px;transition:background .18s,color .18s,border-color .18s}
+.filter-chip:hover{border-color:var(--accent);background:#e6f1fd}
 .filter-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.filter-chip:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.filter-chip:focus-visible{outline:3px solid #42a5f5;outline-offset:2px}
 .filter-count{color:var(--muted);font-size:.94rem;margin:2px 0 18px}
 @media(max-width:640px){
   .filter-chip{padding:6px 12px;font-size:.88rem;min-height:38px}
@@ -107,17 +107,17 @@
 }
 
 /* ===== পোস্টের শেষে ট্রেন রুট উইজেট ===== */
-.train-widget{background:linear-gradient(160deg,#fff7ed,#fff);border:1px solid #f6c177;border-radius:var(--radius);padding:28px;margin-top:44px;box-shadow:var(--shadow-sm)}
+.train-widget{background:linear-gradient(160deg,#eef5fe,#fff);border:1px solid #79b2f4;border-radius:var(--radius);padding:28px;margin-top:44px;box-shadow:var(--shadow-sm)}
 .train-widget h2{margin:0 0 8px;border-bottom:0;padding-bottom:0}
 .train-widget p{color:var(--muted);margin-bottom:0}
 .train-widget-form{display:flex;gap:12px;align-items:flex-end;margin-top:20px;flex-wrap:wrap}
 .train-widget-field{flex:1 1 160px;display:grid;gap:6px}
-.train-widget-field span{font-weight:700;font-size:.95rem;color:#7c2d12}
-.train-widget-field select{font:inherit;width:100%;min-height:50px;padding:10px 14px;border:1px solid #f0c49a;border-radius:12px;background:#fff;color:inherit;cursor:pointer}
-.train-widget-field select:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
-.train-widget-swap{font:inherit;font-size:1.25rem;font-weight:700;width:50px;height:50px;flex:0 0 50px;border:1px solid #f0c49a;border-radius:50%;background:#fff;color:var(--accent);cursor:pointer;transition:background .18s,transform .18s}
-.train-widget-swap:hover{background:#fff3e4;transform:rotate(180deg)}
-.train-widget-swap:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.train-widget-field span{font-weight:700;font-size:.95rem;color:#12437c}
+.train-widget-field select{font:inherit;width:100%;min-height:50px;padding:10px 14px;border:1px solid #9ac2f0;border-radius:12px;background:#fff;color:inherit;cursor:pointer}
+.train-widget-field select:focus-visible{outline:3px solid #42a5f5;outline-offset:2px}
+.train-widget-swap{font:inherit;font-size:1.25rem;font-weight:700;width:50px;height:50px;flex:0 0 50px;border:1px solid #9ac2f0;border-radius:50%;background:#fff;color:var(--accent);cursor:pointer;transition:background .18s,transform .18s}
+.train-widget-swap:hover{background:#e6f1fd;transform:rotate(180deg)}
+.train-widget-swap:focus-visible{outline:3px solid #42a5f5;outline-offset:2px}
 .train-widget-btn{flex:1 1 160px;min-height:50px;border:0;cursor:pointer;font:inherit;font-weight:700}
 .train-widget-note{font-size:.9rem;margin-top:14px}
 @media(max-width:640px){
@@ -134,14 +134,14 @@
 .related-sub{color:var(--muted);margin:-4px 0 18px}
 .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .related-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);text-decoration:none!important;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.related-card:hover{transform:translateY(-3px);border-color:#f6c177;box-shadow:var(--shadow)}
-.related-thumb{display:block;aspect-ratio:16/9;background:linear-gradient(145deg,#fff4ea,#ffd9bd);overflow:hidden}
+.related-card:hover{transform:translateY(-3px);border-color:#79b2f4;box-shadow:var(--shadow)}
+.related-thumb{display:block;aspect-ratio:16/9;background:linear-gradient(145deg,#ecf4fd,#c2dcfa);overflow:hidden}
 .related-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .related-card:hover .related-thumb img{transform:scale(1.05)}
 .related-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
 .related-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.related-cat{background:#fff4ea;color:#7c2d12;border:1px solid #f6c177;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
-.related-star{color:#b45309;font-size:.82rem;font-weight:700}
+.related-cat{background:#ecf4fd;color:#12437c;border:1px solid #79b2f4;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
+.related-star{color:#0e59af;font-size:.82rem;font-weight:700}
 .related-title{font-weight:700;color:#141414;line-height:1.5;font-size:1.02rem}
 .related-more{margin-top:auto;color:var(--accent);font-weight:700}
 @media(max-width:640px){
@@ -156,7 +156,7 @@
 .related-thumb{overflow:hidden}
 .related-thumb img{transition:transform .6s cubic-bezier(.22,.9,.3,1)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .related-card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 24px 48px rgba(124,45,18,.22);border-color:#f0b98a}
+  .related-card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 24px 48px rgba(18,67,124,.22);border-color:#8abaf0}
   .related-card:hover::after{transform:translateX(170%)}
   .related-card:hover .related-thumb img{transform:scale(1.1) rotate(.6deg)}
 }
@@ -167,4 +167,39 @@
   .related-card,.related-thumb img{transition:none}
   .related-card::after{display:none}
   .related-card:hover,.related-card:active,.related-card:hover .related-thumb img{transform:none}
+}
+
+/* ===== 2026-12-18: মোবাইলে পোস্টের ডান সাইড কাটা ফিক্স =====
+   গ্রিড কলাম/টেবিলের min-content (420px) আর্টিকেলকে স্ক্রিনের বাইরে
+   ঠেলে দিচ্ছিল। minmax(0,1fr)+min-width:0 দিয়ে সব ভেতরে রাখা হলো;
+   টেবিল নিজের বাক্সের ভেতরে স্ক্রল হবে, পেজ নয়। */
+.guide-layout{grid-template-columns:262px minmax(0,1fr)}
+.guide-layout>*{min-width:0}
+.guide-article{width:100%;min-width:0;letter-spacing:normal}
+.toc{min-width:0;max-width:100%}
+.table-wrap{width:100%;min-width:0;overflow-x:auto}
+.guide-article table{max-width:none}
+.guide-cover,.guide-figure,.guide-cta,.train-widget,.related-posts{max-width:100%;min-width:0}
+.train-widget-form{min-width:0}
+.train-widget-field{min-width:0}
+.train-widget-field select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.train-widget-btn{max-width:100%;white-space:normal}
+.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.related-card{min-width:0}
+.district-posts .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){
+  .guide-layout{grid-template-columns:minmax(0,1fr)}
+  .district-posts .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .guide-article h2,.guide-article h3,.district-hero h1{overflow-wrap:break-word}
+  .train-widget{padding:20px 16px}
+  .train-widget-form{flex-direction:column;align-items:stretch}
+  .train-widget-field{flex:none;width:100%}
+  .train-widget-swap{align-self:center}
+  .train-widget-btn{flex:none;width:100%}
+  .related-grid{grid-template-columns:minmax(0,1fr)}
+  .district-posts .card-grid{grid-template-columns:minmax(0,1fr)}
+  .guide-cta .community-btns{display:grid;grid-template-columns:minmax(0,1fr)}
+  .guide-cta .btn{width:100%}
 }

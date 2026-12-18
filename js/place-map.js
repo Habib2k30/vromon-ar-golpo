@@ -27,8 +27,8 @@
   var planList = document.getElementById("tripPlanList");
 
   var CAT_COLOR = {
-    "সৈকত ও দ্বীপ": "#075985", "পাহাড় ও ঝর্ণা": "#9a3412", "হাওর ও নদী": "#155e75",
-    "বন ও প্রকৃতি": "#713f12", "ধর্মীয় স্থান": "#7c2d12", "ঐতিহ্য ও ইতিহাস": "#1c1917"
+    "সৈকত ও দ্বীপ": "#075985", "পাহাড় ও ঝর্ণা": "#08306e", "হাওর ও নদী": "#155e75",
+    "বন ও প্রকৃতি": "#123e71", "ধর্মীয় স্থান": "#12437c", "ঐতিহ্য ও ইতিহাস": "#1c1917"
   };
   var CAT_ICON = {
     "সৈকত ও দ্বীপ": "🏖️", "পাহাড় ও ঝর্ণা": "⛰️", "হাওর ও নদী": "🌊",
@@ -95,7 +95,7 @@
     g.appendChild(el("circle", { cx: p.x, cy: p.y, r: 9, "class": "place-pin-hit" }));
     g.appendChild(el("circle", {
       cx: p.x, cy: p.y, r: p.pop ? 4.1 : 3.2, "class": "place-pin-dot",
-      fill: CAT_COLOR[p.cat] || "#e85d04"
+      fill: CAT_COLOR[p.cat] || "#0d47a1"
     }));
     var lab = el("text", { x: p.x, y: p.y - 6, "class": "place-pin-label", "text-anchor": "middle" });
     lab.textContent = p.name;
@@ -159,7 +159,7 @@
       '<button type="button" class="place-card-close" aria-label="বন্ধ করুন">✕</button>' +
       (p.img ? '<a href="posts/' + esc(p.slug) + '" aria-label="' + esc(p.title || p.name) +
         '"><img class="place-card-img" src="' + esc(p.img) + '" alt="' + esc(p.name) +
-        '" loading="lazy" decoding="async" onerror="this.remove()"></a>' : "") +
+        '" width="640" height="360" loading="lazy" decoding="async" onerror="this.remove()"></a>' : "") +
       '<div class="place-card-body">' +
       '<p class="place-card-kicker">✍️ ভ্রমণ পোস্ট' +
         (p.pop ? ' <span class="place-card-star" title="জনপ্রিয়">⭐ জনপ্রিয়</span>' : "") + "</p>" +
@@ -178,7 +178,7 @@
         ? '<p class="place-card-nearby-title">একই জেলার আরও ভ্রমণ পোস্ট (' + esc(p.district) + ")</p>" +
           '<div class="place-card-related">' + nearby.map(function (q) {
             return '<button type="button" class="place-related-card" data-near="' + esc(q.slug) + '">' +
-              (q.img ? '<img src="' + esc(q.img) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "") +
+              (q.img ? '<img src="' + esc(q.img) + '" alt="' + esc(q.name) + '" width="480" height="270" loading="lazy" decoding="async" onerror="this.remove()">' : "") +
               '<span><strong>' + esc(q.title || q.name) + "</strong>" +
               "<small>📍 " + esc(q.district) + " · " + (CAT_ICON[q.cat] || "") + " " + esc(q.cat) +
               "</small></span></button>";
@@ -293,7 +293,7 @@
         savedPanel = panel.innerHTML;
         panel.innerHTML =
           '<p class="kicker">পর্যটন ম্যাপ</p><h3>📍 ' + num(pins.length) + "টি দর্শনীয় স্থান এক ম্যাপে</h3>" +
-          '<p class="map-panel-text">সৈকত, পাহাড়, হাওর, বন, ধর্মীয় স্থান আর ঐতিহ্য — ক্যাটাগরি ধরে বাছুন বা নাম লিখে খুঁজুন। ' +
+          '<p class="map-panel-text">সৈকত, পাহাড়, হাওর, বন, ধর্মীয় স্থান আর ঐতিহ্য — ক্যাটাগরি ধরে পছন্দ করুন বা নাম লিখে খুঁজুন। ' +
           "যেকোনো পিনে চাপ দিলে গাইড, হোটেল আর কাছের জায়গা আসবে; পছন্দের জায়গা “+ ট্রিপ প্ল্যানে” যোগ করে নিজের ভ্রমণ সাজিয়ে রাখুন।</p>" +
           '<div class="map-panel-btns"><button type="button" class="btn btn-primary" id="panelPlanBtn">🧳 আমার ট্রিপ প্ল্যান দেখুন</button>' +
           '<a class="btn btn-ghost" href="famous">⭐ বিখ্যাত স্থান</a></div>';

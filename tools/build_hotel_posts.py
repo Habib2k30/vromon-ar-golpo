@@ -5,6 +5,9 @@
 # কোনো তথ্য বানানো হয় না — সুবিধা/রুমের তথ্য সূত্রে না থাকলে লেখা হয় না।
 import glob, html, json, pathlib, re
 from collections import Counter, OrderedDict
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from build_districts import district_english
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BN = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
@@ -82,13 +85,28 @@ def clean_note(note):
         t += "।"
     return t if len(t) >= 15 else ""
 
+SAJEK_WARN = "⚠️ সাজেক বর্তমানে পর্যটকদের জন্য বন্ধ (২২ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত, রাঙামাটি জেলা প্রশাসন) — বুকিং/অগ্রিম পাঠাবেন না, যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।"
+
+def is_sajek(h):
+    """সাজেকের হোটেল কিনা — এলাকা/ঠিকানা/নামে সাজেক থাকলে।"""
+    blob = " ".join(str(h.get(k) or "") for k in ("area", "address", "name"))
+    return "সাজেক" in blob or "sajek" in blob.lower()
+
+def strip_booking(text):
+    """সাজেক এন্ট্রিতে বুকিং-উৎসাহের বাক্য বাদ (বন্ধ থাকা অবস্থায়)।"""
+    parts = [p.strip() for p in (text or "").split("।") if p.strip() and "বুকিং" not in p]
+    return ("। ".join(parts) + "।") if parts else ""
+
 def describe(h, district, detail):
     """২–৪ বাক্যের নিজের বর্ণনা — এলাকা/ধরন/কার জন্য উপযোগী/যাচাই করা সুবিধা।"""
     name = re.sub(r"\s*\([^)]*\)\s*$", "", h["name"]).strip()
     area = (h.get("area") or "").strip()
     typ = h.get("type") or "হোটেল"
+    sajek = is_sajek(h)
     sentences = []
-    if "হাউসবোট" in h["name"] or "হাউসবোট" in area:
+    if sajek:
+        sentences.append(f"{name} সাজেক এলাকার একটি {typ} — সাজেক বন্ধ থাকায় শুধু তথ্যের জন্য তালিকায় রাখা হলো।")
+    elif "হাউসবোট" in h["name"] or "হাউসবোট" in area:
         sentences.append(f"{name} টাঙ্গুয়ার হাওরে রাত কাটানোর হাউসবোট — হাওরের পানিতে ভেসে সূর্যোদয়-সূর্যাস্ত দেখতে চাইলে এ ধরনের নৌকায় থাকা সবচেয়ে উপযোগী।")
     elif typ == "রিসোর্ট":
         sentences.append(f"{name} {area + ' এলাকার ' if area else ''}একটি রিসোর্ট, {district} ঘুরতে এসে নিরিবিলি পরিবেশে থাকতে চাওয়া পরিবার ও দলগত ভ্রমণকারীদের জন্য উপযোগী।")
@@ -97,16 +115,22 @@ def describe(h, district, detail):
     else:
         sentences.append(f"{name} {area + ' এলাকার ' if area else ''}একটি আবাসিক হোটেল, {district} শহরে কাজে বা ঘুরতে এসে থাকার জন্য সুবিধাজনক।")
     if h.get("star"):
-        sentences.append(f"তালিকায় এটি {bn(h['star'])} তারকা মানের {typ} হিসেবে উল্লেখ আছে — বুকিংয়ের আগে হোটেল থেকে যাচাই করে নিন।")
+        sentences.append(f"তালিকায় এটি {bn(h['star'])} তারকা মানের {typ} হিসেবে উল্লেখ আছে" + ("।" if sajek else " — বুকিংয়ের আগে হোটেল থেকে যাচাই করে নিন।"))
     note = clean_note(h.get("note"))
+    if sajek:
+        note = strip_booking(note)
     if note and name not in note:
         sentences.append(note)
     elif note:
         sentences.append(note.split("।", 1)[-1].strip() or note)
     facilities = (detail or {}).get("facilities", "").strip()
+    if sajek:
+        facilities = strip_booking(facilities).rstrip("।")
     if facilities:
         sentences.append(f"সুবিধার মধ্যে আছে {facilities}।")
-    if h.get("price") and h.get("priceMin") is not None:
+    if sajek:
+        sentences.append("ভাড়ার তথ্য শুধু ধারণার জন্য (আনুমানিক)। " + SAJEK_WARN)
+    elif h.get("price") and h.get("priceMin") is not None:
         budget = "বাজেটের মধ্যে" if h["priceMin"] < 2000 else ("মাঝারি বাজেটে" if h["priceMin"] < 5000 else "আরামদায়ক থাকার জন্য")
         sentences.append(f"ভাড়ার দিক থেকে এটি {budget} পড়ে; মৌসুম অনুযায়ী দাম বদলাতে পারে বলে বুকিংয়ের আগে ফোনে যাচাই করে নিন।")
     else:
@@ -122,7 +146,7 @@ def guide_sections(slug):
     toc = re.findall(r'href="#(sec-\d+)">([^<]+)</a>', t)
     transport_anchor = sights_anchor = ""
     for anchor, title in toc:
-        if not transport_anchor and ("কিভাবে যাবেন" in title or "যাতায়াত" in title):
+        if not transport_anchor and ("কীভাবে যাবেন" in title or "যাতায়াত" in title):
             transport_anchor = anchor
         if not sights_anchor and "যা যা দেখবেন" in title:
             sights_anchor = anchor
@@ -142,7 +166,7 @@ def guide_sections(slug):
     return transport_text, transport_anchor, sights, sights_anchor
 
 WARNINGS = {
-    "rangamati": "> **⚠️ সাজেক বন্ধ:** ২২ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত সাজেক পর্যটকদের জন্য বন্ধ। সাজেকের হোটেল/রিসোর্টের নাম-নম্বর শুধু তথ্যের জন্য দেওয়া হলো — এখন বুকিং বা অগ্রিম টাকা দেবেন না। যাত্রার আগে রাঙ্গামাটি জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।",
+    "rangamati": "> **⚠️ সাজেক বর্তমানে পর্যটকদের জন্য বন্ধ (২২ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত, রাঙামাটি জেলা প্রশাসন) — বুকিং/অগ্রিম পাঠাবেন না, যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।** সাজেকের হোটেল/রিসোর্টের নাম-নম্বর শুধু তথ্যের জন্য দেওয়া হলো।",
     "coxs-bazar": "> **⚠️ সেন্টমার্টিন যাওয়ার আগে যাচাই করুন:** সেন্টমার্টিনে পর্যটক যাতায়াত মৌসুমভিত্তিক ও সরকারি নিয়মে নিয়ন্ত্রিত — অনুমোদিত জাহাজ, QR ট্রাভেল পাস ও দৈনিক পর্যটক সীমা থাকতে পারে, ছেঁড়া দ্বীপে প্রবেশও সীমিত। হোটেল বুকিং/অগ্রিম টাকার আগে পরিবেশ মন্ত্রণালয়/জেলা প্রশাসনের সর্বশেষ নোটিশ ও জাহাজের টিকিট নিশ্চিত করে নিন।",
     "sunamganj": "> **⚠️ হাউসবোটে সতর্কতা:** টাঙ্গুয়ার হাওরে হাউসবোট চলাচলে প্রশাসনের নিষেধাজ্ঞা/নিয়ম থাকতে পারে — বুকিং বা অগ্রিম টাকার আগে সুনামগঞ্জ জেলা প্রশাসনের সর্বশেষ নির্দেশ যাচাই করুন।",
 }
@@ -175,18 +199,18 @@ def main():
             'category: "হোটেল ও রিসোর্ট"',
             f'district: "{district}"',
             "date: 2026-12-16",
-            f'description: "{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — {top_names}সহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"',
+            f'description: "{district} জেলার {bn(len(hotels))}টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — {top_names}সহ। {district_english(slug)} hotels and resorts — phone number, address and room rent. ' + ("সাজেক বর্তমানে পর্যটকদের জন্য বন্ধ — সাজেকের হোটেলে বুকিং/অগ্রিম পাঠাবেন না, যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।" if slug == "rangamati" else "বুকিংয়ের আগে ফোনে যাচাই করে নিন।") + '"',
             "draft: false",
             "---",
             "",
-            f"{district} ({division} বিভাগ) ঘুরতে গেলে কোথায় থাকবেন, তা নিয়ে ভাবনা থাকেই। এই পোস্টে {possessive(district)} {bn(len(hotels))}টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন আর আনুমানিক ভাড়া একসাথে সাজিয়ে দিলাম, যাতে বাজেট অনুযায়ী থাকার জায়গা বেছে সরাসরি ফোনে বুকিং করতে পারেন।{budget_txt}{area_txt} ভ্রমণ আর গল্পের জেলা গাইডের সঙ্গে মিলিয়ে পড়লে পুরো ভ্রমণ পরিকল্পনাটাই সহজ হয়ে যাবে।",
+            f"{district} ({division} বিভাগ) ঘুরতে গেলে কোথায় থাকবেন, তা নিয়ে ভাবনা থাকেই। এই পোস্টে {possessive(district)} {bn(len(hotels))}টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন আর আনুমানিক ভাড়া একসাথে সাজিয়ে দিলাম, {'যাতে বাজেট অনুযায়ী থাকার জায়গা বেছে নিতে পারেন (সাজেকের হোটেলগুলো শুধু তথ্যের জন্য — সাজেক বন্ধ থাকায় সেখানে বুকিং/অগ্রিম পাঠাবেন না, যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন)' if slug == 'rangamati' else 'যাতে বাজেট অনুযায়ী থাকার জায়গা বেছে সরাসরি ফোনে বুকিং করতে পারেন'}।{budget_txt}{area_txt} ভ্রমণ আর গল্পের জেলা গাইডের সঙ্গে মিলিয়ে পড়লে পুরো ভ্রমণ পরিকল্পনাটাই সহজ হয়ে যাবে।",
             "",
         ]
         if slug in WARNINGS:
             lines += [WARNINGS[slug], ""]
         if slug in ("khulna", "bagerhat", "satkhira"):
             lines += [SUNDARBANS, ""]
-        lines += ["## কিভাবে যাবেন", ""]
+        lines += ["## কীভাবে যাবেন", ""]
         if transport_text:
             lines += [transport_text, ""]
         lines.append(f"বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [{district} জেলা গাইডের যাতায়াত অংশ]({guide}{'#' + t_anchor if t_anchor else ''}) পড়ুন।")
@@ -234,21 +258,23 @@ def main():
             if links:
                 lines.append("- **লিংক:** " + " · ".join(links))
             lines.append("")
-        lines += ["## কি কি দেখবেন", ""]
+        lines += ["## কী কী দেখবেন", ""]
         if sights:
             lines += [f"{district} গেলে যেসব জায়গা দেখতে পারেন:", ""]
             lines += [f"- {s}" for s in sights]
             lines.append("")
         lines.append(f"প্রতিটা জায়গার বিস্তারিত তথ্য, সেরা সময় আর খরচের হিসাব [{district} জেলা গাইডে]({guide}{'#' + s_anchor if s_anchor else ''}) পাবেন।")
-        lines += ["", "## বুকিং টিপস ও সতর্কতা", "",
-                  "- ভাড়াগুলো আনুমানিক — মৌসুম, সাপ্তাহিক ছুটি ও রুমের ধরন অনুযায়ী বদলাতে পারে। বুকিংয়ের আগে ফোনে ভাড়া, রুম খালি আছে কিনা ও সুবিধা যাচাই করে নিন।",
-                  "- অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিশ্চিত হোন; সম্ভব হলে ফেসবুক পেজ/ওয়েবসাইটে দেওয়া নম্বরের সঙ্গে মিলিয়ে নিন। ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাতে সতর্ক থাকুন, প্রতারণার ঘটনা ঘটে।",
-                  "- শীতের মৌসুম, ঈদ ও লম্বা ছুটিতে জনপ্রিয় জায়গার হোটেল আগেই ভরে যায় এবং ভাড়াও বাড়ে — আগেভাগে বুকিং করুন।",
-                  "- চেক-ইন/চেক-আউটের সময়, অতিরিক্ত বেড ও শিশুদের জন্য চার্জ আছে কিনা ফোনেই জেনে নিন।",
+        sajek_tip = (["- **" + SAJEK_WARN + "**"] if slug == "rangamati" else [])
+        except_sajek = " (সাজেক ছাড়া — সাজেক বন্ধ, সেখানে বুকিং/অগ্রিম নয়)" if slug == "rangamati" else ""
+        lines += ["", "## বুকিং টিপস ও সতর্কতা", ""] + sajek_tip + [
+                  "- ভাড়াগুলো আনুমানিক — মৌসুম, সাপ্তাহিক ছুটি ও রুমের ধরন অনুযায়ী বদলাতে পারে। বুকিংয়ের আগে ফোনে ভাড়া, রুম খালি আছে কিনা ও সুবিধা যাচাই করে নিন।" + except_sajek,
+                  "- অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিশ্চিত হোন; সম্ভব হলে ফেসবুক পেজ/ওয়েবসাইটে দেওয়া নম্বরের সঙ্গে যাচাই করে নিন। ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাতে সতর্ক থাকুন, প্রতারণার ঘটনা ঘটে।" + except_sajek,
+                  "- শীতের মৌসুম, ঈদ ও লম্বা ছুটিতে জনপ্রিয় জায়গার হোটেল আগেই ভরে যায় এবং ভাড়াও বাড়ে — আগেভাগে বুকিং করুন।" + except_sajek,
+                  "- চেক-ইন/চেক-আউটের সময়, অতিরিক্ত বেড ও শিশুদের জন্য চার্জ আছে কিনা ফোনেই জেনে নিন।" + except_sajek,
                   "",
                   f"আরও এলাকার হোটেল দেখতে [হোটেল ও রিসোর্ট পেজ](../hotels) দেখুন, আর ঘোরার পরিকল্পনার জন্য [{district} জেলা গাইড]({guide}) পড়ুন।",
                   "",
-                  "*বিঃদ্রঃ খরচ, ভাড়া ও ফোন নম্বর সময়ের সাথে বদলাতে পারে। দেওয়া তথ্য শুধু প্রাথমিক ধারণা — বুকিং ও ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।*",
+                  "*বিঃদ্রঃ খরচ, ভাড়া ও ফোন নম্বর সময়ের সাথে বদলাতে পারে। দেওয়া তথ্য শুধু প্রাথমিক ধারণা — বুকিং ও ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।" + (" সাজেকের ক্ষেত্রে বুকিং/অগ্রিম পাঠাবেন না, যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।" if slug == "rangamati" else "") + "*",
                   ""]
         (out / f"{slug}-hotels.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"hotel posts written: {len(groups)}, room-type tables: {room_tables}")

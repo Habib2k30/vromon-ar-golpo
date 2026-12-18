@@ -62,14 +62,21 @@
     "শেরপুর":"জামালপুর","সাজেক":"খাগড়াছড়ি"
   };
   var suggestBox = document.getElementById("busSuggest");
+  // রুটের পুরো পথ: শুরু + মাঝের জেলা + শেষ — যেকোনো জোড়া মিললেই রুট আসবে
+  function cardStops(card) {
+    var mid = (card.getAttribute("data-stops") || "").split("|").filter(Boolean);
+    return [card.getAttribute("data-from")].concat(mid, [card.getAttribute("data-to")]);
+  }
   var _graph = null;
   function routeGraph() {
     if (_graph) return _graph;
     var g = {};
     cards.forEach(function (c) {
-      var a = c.getAttribute("data-from"), b = c.getAttribute("data-to");
-      (g[a] = g[a] || []).push(b);
-      (g[b] = g[b] || []).push(a);
+      var seq = cardStops(c);
+      for (var i = 0; i + 1 < seq.length; i++) {
+        (g[seq[i]] = g[seq[i]] || []).push(seq[i + 1]);
+        (g[seq[i + 1]] = g[seq[i + 1]] || []).push(seq[i]);
+      }
     });
     _graph = g;
     return g;
@@ -136,7 +143,7 @@
     if (q) ensurePrep();
     var hasQuery = !!(from || to || q);
     // সার্চ-ফার্স্ট (ট্রেন পেজের মতো): শুরুতে শুধু হিরো + খোঁজার অংশ +
-    // জনপ্রিয় রুট + প্রম্পট; রুট/নাম বাছলেই কেবল ওই রুটের বাস ও বাকি সেকশন
+    // জনপ্রিয় রুট + প্রম্পট; রুট/নাম পছন্দ করলেই কেবল ওই রুটের বাস ও বাকি সেকশন
     extras.forEach(function (el) {
       var disp = hasQuery ? "" : "none";
       if (el.style.display !== disp) el.style.display = disp;
@@ -144,21 +151,21 @@
     if (promptEl) promptEl.style.display = hasQuery ? "none" : "";
     if (!hasQuery) {
       chips.forEach(function (chip) { chip.classList.remove("active"); });
-      if (count) count.textContent = "রুট বাছুন বা বাসের নাম লিখুন — শুধু ওই রুটের বাস দেখাবে।";
+      if (count) count.textContent = "রুট পছন্দ করুন বা বাসের নাম লিখুন — শুধু ওই রুটের বাস দেখাবে।";
       if (empty) empty.hidden = true;
       if (moreBtn) moreBtn.hidden = true;
       if (suggestBox) { suggestBox.hidden = true; suggestBox.innerHTML = ""; }
       return;
     }
     var flags = cards.map(function (card, i) {
-      var cf = card.getAttribute("data-from"), ct = card.getAttribute("data-to");
+      var seq = cardStops(card);
       var ok = true;
       if (from && to) {
-        ok = (cf === from && ct === to) || (cf === to && ct === from);
+        ok = seq.indexOf(from) !== -1 && seq.indexOf(to) !== -1 && from !== to;
       } else if (from) {
-        ok = cf === from || ct === from;
+        ok = seq.indexOf(from) !== -1;
       } else if (to) {
-        ok = cf === to || ct === to;
+        ok = seq.indexOf(to) !== -1;
       }
       if (ok && q) {
         ok = (window.TriSearch && prep)
@@ -203,8 +210,11 @@
           if (!l.local) { legKeys[l.a + "|" + l.b] = true; legKeys[l.b + "|" + l.a] = true; }
         });
         cards.forEach(function (card, i) {
-          var k = card.getAttribute("data-from") + "|" + card.getAttribute("data-to");
-          if (legKeys[k]) { flags[i] = true; shown++; }
+          var seq = cardStops(card), hit = false;
+          for (var j = 0; j + 1 < seq.length; j++) {
+            if (legKeys[seq[j] + "|" + seq[j + 1]]) { hit = true; break; }
+          }
+          if (hit && !flags[i]) { flags[i] = true; shown++; }
         });
         if (shown && count) count.textContent =
           fromSel.value + " → " + toSel.value + ": সরাসরি রুট নেই, নিচে অংশভিত্তিক " +

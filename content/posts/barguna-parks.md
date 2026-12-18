@@ -4,9 +4,9 @@ category: "দর্শনীয় স্থান"
 district: "বরগুনা"
 date: 2026-12-16
 published: 2026-12-16T19:52
-description: "বরগুনার পার্ক: মুখের আকৃতির গেটের শিশু পার্ক বা ফান ওয়ার্ল্ড, খাকদন নদীর পাড়ে সুরঞ্জনা ইকো ট্যুরিজম অ্যান্ড রিসোর্ট এবং হরিণঘাটা-সোনাকাটার প্রকৃতি — কী দেখবেন, সেরা সময়, কিভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Seabirds_in_Barguna_Coastal_area,_Bangladesh_(3).jpg?width=900"
-cover_credit: "বরগুনার উপকূলে সামুদ্রিক পাখি — ছবি: Saad Faruque, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Seabirds_in_Barguna_Coastal_area,_Bangladesh_(3).jpg)"
+description: "বরগুনার পার্ক: মুখের আকৃতির গেটের শিশু পার্ক বা ফান ওয়ার্ল্ড, খাকদন নদীর পাড়ে সুরঞ্জনা ইকো ট্যুরিজম অ্যান্ড রিসোর্ট এবং হরিণঘাটা-সোনাকাটার প্রকৃতি — কী দেখবেন, সেরা সময়, কীভাবে যাবেন ও আনুমানিক খরচ।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Barguna_District_21.jpg?width=900"
+cover_credit: "বরগুনা জেলা — ছবি: Silver Blu3, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Barguna_District_21.jpg)"
 popular: false
 draft: false
 ---
@@ -23,7 +23,7 @@ draft: false
 ![বরগুনার উপকূলে সামুদ্রিক পাখি](https://commons.wikimedia.org/wiki/Special:FilePath/Seabirds_in_Barguna_Coastal_area,_Bangladesh_(3).jpg?width=900)
 *ছবি: Saad Faruque, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Seabirds_in_Barguna_Coastal_area,_Bangladesh_(3).jpg)*
 
-## কিভাবে যাবেন
+## কীভাবে যাবেন
 
 ঢাকা থেকে বরগুনায় বাস ও লঞ্চ দুটোতেই আসা যায়। শিশু পার্ক শহরের ভেতরে — রিকশা বা অটোতে পৌঁছানো যায়। সুরঞ্জনায় অটোরিকশা বা ইজিবাইক, আর হরিণঘাটা-সোনাকাটায় বাস ও স্থানীয় যানবাহন মিলিয়ে যেতে হয়। ওঠার আগে ভাড়া ঠিক করে নিন।
 
@@ -91,7 +91,7 @@ draft: false
 
 বরগুনায় শহরে বাচ্চাদের নিয়ে শিশু পার্ক, আর হাতে বাড়তি দিন থাকলে হরিণঘাটা বা সোনাকাটার ম্যানগ্রোভ প্রকৃতি — উপকূলীয় জেলার বিনোদন এভাবেই সাজানো যায়। বাকি দর্শনীয় স্থানগুলো একসাথে ঘোরার পরিকল্পনা করলে জেলা গাইডটাও দেখে নিতে পারেন।
 
-বিঃদ্রঃ সময়ের সঙ্গে সঙ্গে খরচ, রুট, ভাড়া, টিকিটের দাম ও আনুষঙ্গিক সবকিছু বদলে যেতে পারে। এখানে দেওয়া খরচগুলো শুধু একটা প্রাথমিক ধারণা — রওনা হওয়ার আগে সর্বশেষ তথ্য মিলিয়ে নিন।
+বিঃদ্রঃ সময়ের সঙ্গে সঙ্গে খরচ, রুট, ভাড়া, টিকিটের দাম ও আনুষঙ্গিক সবকিছু বদলে যেতে পারে। এখানে দেওয়া খরচগুলো শুধু একটা প্রাথমিক ধারণা — রওনা হওয়ার আগে সর্বশেষ তথ্য যাচাই করে নিন।
 
 **আমাদের সাথে যুক্ত থাকুন**
 
