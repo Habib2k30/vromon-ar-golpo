@@ -3028,3 +3028,15 @@ main{animation:vrgPageIn .55s ease both}
   .pop-card,.pop-photo,.pop-body,.pop-vertical{transition:none}
 }
 .pop-card.reveal{opacity:1;transform:none}
+
+/* ===== ৮টি বিভাগ — বড় কার্ড + সরু কার্ড (2026-12-18) ===== */
+.div-accordion{height:440px}
+.div-accordion .pop-card{min-width:56px}
+.div-accordion .pop-card.open{flex-grow:6.4}
+@media(max-width:760px){
+  .div-accordion{height:400px;gap:5px}
+  .div-accordion .pop-card{min-width:34px}
+  .div-accordion .pop-card.open{flex-grow:7}
+  .div-accordion .pop-vertical{font-size:.8rem}
+  .div-accordion .pop-meta{display:none}
+}

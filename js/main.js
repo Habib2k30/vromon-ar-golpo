@@ -93,16 +93,34 @@ const districtUrl = name => `districts/${slugMap[name]}`;
 
 // গাইডের তালিকা js/guides-data.js-এ আছে
 
-// --- Division cards ---
+// --- Division cards: বড় কার্ড + সরু কার্ড (জনপ্রিয় সেকশনের ধরন, নিজের সাজ) ---
 const divisionGridEl = document.getElementById("divisionGrid");
-if (divisionGridEl) divisionGridEl.innerHTML = divisions.map(d => `
-  <a class="division-card" style="background:${d.color}" href="divisions/${d.slug}">
-    ${d.img ? `<img class="division-photo" src="${d.img}" alt="${d.name} বিভাগ" width="640" height="360" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
-    <span class="emoji">${d.emoji}</span>
-    <h3>${d.name} বিভাগ</h3>
-    <p>${d.tagline}</p>
-    <p class="count">${bn(districts[d.name].length)}টি জেলার গাইড ও সব পোস্ট →</p>
-  </a>`).join("");
+if (divisionGridEl) {
+  const total = bn(divisions.length).padStart(2, "০");
+  divisionGridEl.innerHTML = divisions.map((d, i) => `
+  <article class="pop-card div-card${i === 0 ? " open" : ""}" tabindex="0" aria-label="${d.name} বিভাগ" style="background:${d.color}">
+    ${d.img ? `<img class="pop-photo" src="${d.img}" alt="${d.name} বিভাগ" width="640" height="520" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+    <span class="pop-shade" aria-hidden="true"></span>
+    <span class="pop-num" aria-hidden="true">${bn(i + 1).padStart(2, "০")}/${total}</span>
+    <span class="pop-vertical" aria-hidden="true">${d.name} বিভাগ</span>
+    <div class="pop-body">
+      <span class="pop-place">${d.emoji} ${bn(districts[d.name].length)}টি জেলা</span>
+      <h3>${d.name} বিভাগ</h3>
+      <p>${d.tagline}</p>
+      <div class="pop-meta">${districts[d.name].slice(0, 5).map(x => `<span>${x}</span>`).join("")}${districts[d.name].length > 5 ? `<span>+${bn(districts[d.name].length - 5)}</span>` : ""}</div>
+      <a class="pop-link" href="divisions/${d.slug}">${bn(districts[d.name].length)}টি জেলার গাইড ও সব পোস্ট →</a>
+    </div>
+  </article>`).join("");
+  const divCards = [...divisionGridEl.querySelectorAll(".div-card")];
+  const openDiv = i => divCards.forEach((c, j) => c.classList.toggle("open", j === i));
+  divCards.forEach((card, i) => {
+    card.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) openDiv(i); });
+    card.addEventListener("focus", () => openDiv(i));
+    card.addEventListener("click", e => {
+      if (!card.classList.contains("open")) { e.preventDefault(); openDiv(i); }
+    });
+  });
+}
 
 // --- Guide cards (guideCardHTML: js/guides-data.js) ---
 // নিচের গ্রিডগুলো viewport-এর কাছে এলে (বা idle সময়ে) render —
