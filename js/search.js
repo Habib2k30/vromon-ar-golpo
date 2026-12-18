@@ -116,6 +116,7 @@
   var engPhraseToBn = null, engTokenToBn = null, engCanonToBn = null, bnTokenToEng = null;
   // fuzzy map: canon alias শব্দ -> doc index তালিকা; head শব্দ -> doc index তালিকা
   var canonWordDocs = null, headWordDocs = null, headWords = null;
+  var bodyWordDocs = null, bodyWords = null;
 
   function buildAliasMaps() {
     engPhraseToBn = new Map(); engTokenToBn = new Map(); engCanonToBn = new Map(); bnTokenToEng = new Map();
@@ -180,7 +181,7 @@
     docs = list;
     resultCache.clear(); relatedCache.clear();
     buildAliasMaps();
-    canonWordDocs = new Map(); headWordDocs = new Map();
+    canonWordDocs = new Map(); headWordDocs = new Map(); bodyWordDocs = new Map();
     list.forEach(function (d, i) {
       prepareDoc(d, i);
       var seenC = {};
@@ -203,8 +204,18 @@
         if (!headWordDocs.has(w)) headWordDocs.set(w, []);
         headWordDocs.get(w).push([i, seenH[w]]);
       });
+      // পোস্টের ভেতরের লেখার শব্দ — বানানভেদে খুঁজলেও আসবে
+      // (যেমন শোলকুপা লিখলে শৈলকুপা-ওয়ালা ঝিনাইদহ পোস্ট)
+      var seenB = {};
+      (d.body || "").split(" ").forEach(function (w) {
+        if (w.length < 5 || seenB[w] || /^[a-z0-9]+$/.test(w)) return;
+        seenB[w] = true;
+        if (!bodyWordDocs.has(w)) bodyWordDocs.set(w, []);
+        bodyWordDocs.get(w).push(i);
+      });
     });
     headWords = Array.from(headWordDocs.keys());
+    bodyWords = Array.from(bodyWordDocs.keys());
     return docs;
   }
 
@@ -282,7 +293,8 @@
     }
     return out;
   }
-  // বাংলা বানানভেদ: বিছানাকান্দি -> বিছনাকান্দি (১-২ অক্ষরের তফাত, head শব্দে)
+  // বাংলা বানানভেদ: বিছানাকান্দি -> বিছনাকান্দি, শোলকুপা -> শৈলকুপা
+  // (১-২ অক্ষরের তফাত; head শব্দ + পোস্টের ভেতরের লেখার শব্দ দুটোতেই)
   function fuzzyBnDocs(t) {
     var out = new Map();
     if (!headWords || t.length < 5 || /^[a-z0-9]+$/.test(t)) return out;
@@ -290,11 +302,23 @@
     for (var k = 0; k < headWords.length; k++) {
       var w = headWords[k];
       if (Math.abs(w.length - t.length) > maxD) continue;
-      if (w.slice(0, 2) !== t.slice(0, 2)) continue; // শুরুর অংশ মিলতে হবে
+      if (w.charAt(0) !== t.charAt(0)) continue; // প্রথম অক্ষর মিলতে হবে
       if (editDist(t, w, maxD) <= maxD) {
         headWordDocs.get(w).forEach(function (pair) {
           if (!out.has(pair[0]) || out.get(pair[0]) < pair[1]) out.set(pair[0], pair[1]);
         });
+      }
+    }
+    if (bodyWords) {
+      for (var b = 0; b < bodyWords.length; b++) {
+        var bw = bodyWords[b];
+        if (Math.abs(bw.length - t.length) > maxD) continue;
+        if (bw.charAt(0) !== t.charAt(0)) continue;
+        if (editDist(t, bw, maxD) <= maxD) {
+          bodyWordDocs.get(bw).forEach(function (i) {
+            if (!out.has(i)) out.set(i, 30); // ভেতরের লেখার মিল — head-এর চেয়ে কম score
+          });
+        }
       }
     }
     return out;

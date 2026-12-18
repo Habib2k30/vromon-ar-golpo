@@ -169,24 +169,54 @@ if (divisionGridEl) divisionGridEl.innerHTML = divisions.map(d => `
       show(cur,back);
     },6000);
   }
-  // টাইপিং — বাংলা গ্রাফিম ধরে
+  // টাইপিং — বাংলা গ্রাফিম ধরে, ঘুরে ঘুরে বদলায় (ইউজার স্পষ্টভাবে চেয়েছেন,
+  // তাই prefers-reduced-motion থাকলেও চলবে — ফুটারের বাসের মতোই)
   const h1=document.getElementById("heroTitle");
-  if(h1 && !reduced){
+  if(h1){
     const parts=[...h1.querySelectorAll("[data-type]")];
-    const texts=parts.map(el=>el.textContent);
     const seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter("bn",{granularity:"grapheme"}) : null;
     const graphemes=t=> seg?[...seg.segment(t)].map(x=>x.segment):[...t];
-    parts.forEach(el=>el.textContent="");
+    const firstLine = parts[0] ? parts[0].textContent : "কোথায় ঘুরতে যাবেন?";
+    const phrases = [
+      "গল্পটা শুরু হোক এখান থেকে।",
+      "৬৪ জেলার গল্প এক জায়গায়।",
+      "পথ ডাকে, গল্প বলে।",
+      "বাংলাদেশ ও বিশ্বভ্রমণের গল্প।"
+    ];
+    if(parts[0]) parts[0].textContent="";
+    if(parts[1]) parts[1].textContent="";
     h1.classList.add("typing");
-    let pi=0;
-    const typePart=()=>{
-      if(pi>=parts.length){h1.classList.add("typed");return;}
-      const g=graphemes(texts[pi]); let i=0;
-      const tick=()=>{ parts[pi].textContent=g.slice(0,++i).join("");
-        if(i<g.length) setTimeout(tick,55); else {pi++; setTimeout(typePart,260);} };
+    h1.setAttribute("aria-label", firstLine + " " + phrases[0]);
+    if(parts[0]) parts[0].setAttribute("aria-hidden","true");
+    if(parts[1]) parts[1].setAttribute("aria-hidden","true");
+    const typeInto=(el,text,speed,done)=>{
+      const g=graphemes(text); let i=0;
+      const tick=()=>{ el.textContent=g.slice(0,++i).join("");
+        if(i<g.length) setTimeout(tick,speed); else done(); };
       tick();
     };
-    setTimeout(typePart,250);
+    const eraseFrom=(el,speed,done)=>{
+      const g=graphemes(el.textContent); let i=g.length;
+      const tick=()=>{ el.textContent=g.slice(0,--i).join("");
+        if(i>0) setTimeout(tick,speed); else done(); };
+      tick();
+    };
+    let phraseIdx=0;
+    const cyclePhrase=()=>{
+      if(!parts[1]) return;
+      typeInto(parts[1], phrases[phraseIdx], 62, ()=>{
+        setTimeout(()=>{
+          eraseFrom(parts[1], 30, ()=>{
+            phraseIdx=(phraseIdx+1)%phrases.length;
+            setTimeout(cyclePhrase, 350);
+          });
+        }, 2400);
+      });
+    };
+    setTimeout(()=>{
+      if(parts[0]) typeInto(parts[0], firstLine, 62, ()=>setTimeout(cyclePhrase,300));
+      else cyclePhrase();
+    }, 250);
   }
 })();
 

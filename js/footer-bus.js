@@ -256,19 +256,54 @@
       sky + art + road + '</svg>';
   }
   var currentTheme = "";
+  // দৃশ্য বদল smooth: পুরনো আর নতুন দৃশ্য ১.৮ সেকেন্ড crossfade করে,
+  // রাস্তার বাঁকও একই সময়ে ধীরে মেশে — হুট করে বদল বোঝা যাবে না।
+  var SCENE_FADE = 1800;
+  var blendFrom = "", blendStart = 0;
+  function blendProgress(now) {
+    if (!blendFrom || blendFrom === currentTheme) return 1;
+    var p = (now - blendStart) / SCENE_FADE;
+    if (p >= 1) return 1;
+    if (p <= 0) return 0;
+    return p * p * (3 - 2 * p); // smoothstep ease-in-out
+  }
+  function roadYNow(f, now) {
+    var p = blendProgress(now);
+    if (p >= 1) return roadY(currentTheme || "flat", f);
+    return roadY(blendFrom, f) * (1 - p) + roadY(currentTheme, f) * p;
+  }
+  function roadAngleNow(f, aspect, now) {
+    var d = (roadYNow(Math.min(1, f + .01), now) - roadYNow(Math.max(0, f - .01), now)) / .02;
+    return Math.atan(d / (aspect || 4.8)) * 180 / Math.PI;
+  }
   function setScene(areaName) {
     var key = THEME_OF[areaName] || "flat";
     if (key === currentTheme) return;
+    var first = !currentTheme;
+    blendFrom = currentTheme;
     currentTheme = key;
+    blendStart = (window.performance && performance.now) ? performance.now() : Date.now();
     document.querySelectorAll(".footer-journey-scene").forEach(function (box) {
-      if (!box.innerHTML) { box.innerHTML = themeArt(key); return; }
-      box.classList.add("is-fading");
+      var old = box.querySelectorAll(".fj-layer");
+      var layer = document.createElement("div");
+      layer.className = "fj-layer";
+      layer.innerHTML = themeArt(key);
+      if (first || !old.length) { box.innerHTML = ""; box.appendChild(layer); return; }
+      layer.classList.add("fj-in");
+      box.appendChild(layer);
+      // পরের ফ্রেমে transition শুরু — নতুন দৃশ্য ধীরে আসে, পুরনো ধীরে মিলিয়ে যায়
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          layer.classList.remove("fj-in");
+          old.forEach(function (el) { el.classList.add("fj-out"); });
+        });
+      });
       setTimeout(function () {
-        box.innerHTML = themeArt(key);
-        box.classList.remove("is-fading");
-      }, 320);
+        old.forEach(function (el) { el.remove(); });
+      }, SCENE_FADE + 120);
     });
-    // স্টপেজগুলো বাঁকা রাস্তার ওপরেই বসে — এলাকা বদলালে রাস্তার সঙ্গে সরে
+    // স্টপেজগুলো বাঁকা রাস্তার ওপরেই বসে — এলাকা বদলালে রাস্তার সঙ্গে
+    // একই ১.৮ সেকেন্ডে ধীরে সরে (CSS transition top)
     document.querySelectorAll(".footer-journey .route-stop").forEach(function (el) {
       var x = parseFloat(el.style.getPropertyValue("--x")) || 0;
       el.style.top = (roadY(key, x / 100) * 100).toFixed(2) + "%";
@@ -361,7 +396,7 @@
         }
         if (i < N - 1 && x < pauseStart + PAUSE + LEG) {
           var f = (x - pauseStart - PAUSE) / LEG;
-          return { left: STOPS[i] + (STOPS[i + 1] - STOPS[i]) * f, opacity: 1, stop: -1 };
+          return { left: STOPS[i] + (STOPS[i + 1] - STOPS[i]) * f, opacity: 1, stop: -1, next: i + 1, legF: f };
         }
       }
       var tail = x - (N * PAUSE + (N - 1) * LEG);
@@ -377,13 +412,16 @@
       // পেজ খুললেই বাস চলতে দেখা যাক — প্রথম স্টেশন ছেড়ে ১.২ সেকেন্ড এগিয়ে থেকে শুরু
       var st = busState(elapsed + PAUSE + 1200);
       if (st.stop >= 0) setScene(route[st.stop]);
+      // পরের স্টেশনের দিকে যাওয়ার মাঝপথেই দৃশ্য বদল শুরু —
+      // পৌঁছাতে পৌঁছাতে নতুন এলাকার দৃশ্য পুরোপুরি মিশে যায়
+      else if (st.next != null && st.legF > 0.3) setScene(route[st.next]);
       strips.forEach(function (s) {
         var f = st.left / 100;
         var aspect = s.strip.clientHeight ? s.strip.clientWidth / s.strip.clientHeight : 4.8;
         s.bus.style.left = st.left.toFixed(3) + "%";
-        s.bus.style.top = (roadY(currentTheme || "flat", f) * 100).toFixed(2) + "%";
+        s.bus.style.top = (roadYNow(f, now) * 100).toFixed(2) + "%";
         s.bus.style.transform = "translate(-50%,calc(-88% + " + (st.stop<0 ? Math.sin(now/90)*1.6 : 0).toFixed(2) + "px)) rotate(" +
-          roadAngle(currentTheme || "flat", f, aspect).toFixed(2) + "deg)";
+          roadAngleNow(f, aspect, now).toFixed(2) + "deg)";
         s.bus.style.opacity = st.opacity.toFixed(3);
         s.stops.forEach(function (el, i) {
           el.classList.toggle("active", i === st.stop);

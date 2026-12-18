@@ -2845,3 +2845,30 @@ main{animation:vrgPageIn .55s ease both}
 .footer-grid .footer-social-icons a:hover{background:#fff;border-color:rgba(20,20,20,.3);transform:translateY(-3px) scale(1.06);box-shadow:0 8px 18px rgba(4,11,20,.22)}
 .footer-grid .footer-social-icons a.brand-fb:hover,.footer-grid .footer-social-icons a.brand-tt:hover{background:transparent;border-color:transparent}
 .footer-grid .footer-social-icons a:focus-visible{outline:3px solid #42a5f5;outline-offset:2px}
+
+/* ===== ফুটার দৃশ্য smooth crossfade (2026-12-18) =====
+   এলাকা বদলালে পুরনো দৃশ্য ধীরে মিলিয়ে নতুন দৃশ্য আসে (১.৮ সেকেন্ড),
+   হালকা প্যারালাক্স স্লাইডসহ — হুট করে বদল বোঝা যাবে না। */
+.footer-journey-scene{transition:none}
+.footer-journey-scene .fj-layer{position:absolute;inset:0;opacity:1;transform:none;
+  transition:opacity 1.8s ease-in-out,transform 1.8s ease-in-out;will-change:opacity,transform}
+.footer-journey-scene .fj-layer svg{width:100%;height:100%;display:block}
+.footer-journey-scene .fj-layer.fj-in{opacity:0;transform:translateX(22px) scale(1.025)}
+.footer-journey-scene .fj-layer.fj-out{opacity:0;transform:translateX(-22px) scale(1.025)}
+.footer-journey .route-stop{transition:top 1.8s ease-in-out,transform .35s ease}
+@media(prefers-reduced-motion:reduce){
+  .footer-journey-scene .fj-layer{transition:opacity 1.8s ease-in-out}
+  .footer-journey-scene .fj-layer.fj-in,.footer-journey-scene .fj-layer.fj-out{transform:none}
+}
+
+/* ===== হিরো টাইপিং অ্যানিমেশন ফেরত (2026-12-18) =====
+   লেখা টাইপ হয়ে বদলায়, জায়গা ধরা থাকে — লাফাবে না। */
+.hero h1{min-height:2.9em}
+.hero h1 [data-type]{display:block;min-height:1.38em}
+.hero h1.typing [data-type]:last-of-type::after{content:"";display:inline-block;width:4px;height:.92em;
+  margin-left:4px;vertical-align:-.1em;border-radius:2px;background:#0d47a1;
+  animation:heroBlink .8s steps(1) infinite}
+@media(max-width:640px){
+  .hero h1{min-height:4.1em}
+  .hero h1 [data-type]:last-of-type{min-height:2.76em}
+}
