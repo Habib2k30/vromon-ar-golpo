@@ -480,8 +480,8 @@ PLAY="https://play.google.com/store/apps/developer?id=Imaginex+Creations&hl=en"
 
 SITE = "https://habib2k30.github.io/vromon-ar-golpo"
 ORG = {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "url": SITE + "/",
-       "logo": SITE + "/images/logo.png?v=20261218fix7logo",
-       "founder": {"@type": "Person", "name": "আহসান হাবিব ইমন"},
+       "logo": SITE + "/images/logo.png?v=20261218fix8logo",
+       "founder": {"@type": "Person", "name": "মোঃ আহসান হাবিব ইমন"},
        "sameAs": ["https://www.facebook.com/groups/985112460059912",
                   "https://www.youtube.com/@HabibTheBangladeshiTraveler",
                   "https://www.tiktok.com/@bangladeshitravelerhabib"]}
@@ -632,7 +632,7 @@ def header(p="", current=""):
 </span>
 <span class="lang-toggle notranslate" translate="no" role="group" aria-label="Language / ভাষা"><button type="button" data-lang="bn">বাংলা</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="en">EN</button></span></div></div>
 <header class="site-header"><div class="container header-inner">
-<a class="brand notranslate" translate="no" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo-transparent.png?v=20261218fix7logo" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
+<a class="brand notranslate" translate="no" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img class="brand-logo" src="{p}images/logo-transparent.png?v=20261218fix8logo" alt="ভ্রমণ আর গল্প" width="305" height="75"></a>
 {bell_mobile}
 <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
 <nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">{nav}<a class="nav-mobile-only" href="{p}contact">যোগাযোগ</a>{more}</nav>
@@ -640,10 +640,10 @@ def header(p="", current=""):
 
 def footer(p=""):
     home = p if p else "./"
-    return f'''<footer class="site-footer"><div class="footer-journey" data-footer-journey aria-label="বাসের রুট: ঢাকা থেকে কক্সবাজার, মাঝে কুমিল্লা ও ফেনী"><div class="footer-journey-scene" aria-hidden="true"></div><div class="footer-route-track"><div class="footer-route-line"></div><span class="route-stop" style="--x:4%"><span class="route-stop-name">ঢাকা</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:34.667%"><span class="route-stop-name">কুমিল্লা</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:65.333%"><span class="route-stop-name">ফেনী</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:96%"><span class="route-stop-name">কক্সবাজার</span><span class="route-stop-sign">🚏</span></span><span class="route-bus" aria-hidden="true"><svg viewBox="0 0 150 80" width="128" height="68"><ellipse cx="75" cy="73" rx="66" ry="6" fill="rgba(4,11,20,.35)"/><rect x="5" y="8" width="140" height="52" rx="12" fill="#0d47a1"/><rect x="5" y="8" width="140" height="18" rx="9" fill="#1976d2"/><rect x="14" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="40" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="66" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="92" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><path d="M120 14h13a7 7 0 0 1 7 7v8h-20Z" fill="#eef5fe"/><rect x="18" y="33" width="96" height="24" rx="6" fill="#ffffff"/><image href="{p}images/logo-transparent.png?v=20261218fix7logo" x="21" y="34.5" width="90" height="21" preserveAspectRatio="xMidYMid meet"/><circle cx="36" cy="62" r="11" fill="#141414"/><circle cx="36" cy="62" r="5" fill="#d6d3d1"/><circle cx="116" cy="62" r="11" fill="#141414"/><circle cx="116" cy="62" r="5" fill="#d6d3d1"/><circle cx="141" cy="50" r="4.5" fill="#42a5f5"/></svg></span></div></div><div class="container footer-grid">
-<div class="footer-about"><a class="footer-logo notranslate" translate="no" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img src="{p}images/logo-transparent.png?v=20261218fix7logo" alt="ভ্রমণ আর গল্প" width="305" height="75" loading="lazy" decoding="async"></a>
+    return f'''<footer class="site-footer"><div class="footer-journey" data-footer-journey aria-label="বাসের রুট: ঢাকা থেকে কক্সবাজার, মাঝে কুমিল্লা ও ফেনী"><div class="footer-journey-scene" aria-hidden="true"></div><div class="footer-route-track"><div class="footer-route-line"></div><span class="route-stop" style="--x:4%"><span class="route-stop-name">ঢাকা</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:34.667%"><span class="route-stop-name">কুমিল্লা</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:65.333%"><span class="route-stop-name">ফেনী</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:96%"><span class="route-stop-name">কক্সবাজার</span><span class="route-stop-sign">🚏</span></span><span class="route-bus" aria-hidden="true"><svg viewBox="0 0 150 80" width="128" height="68"><ellipse cx="75" cy="73" rx="66" ry="6" fill="rgba(4,11,20,.35)"/><rect x="5" y="8" width="140" height="52" rx="12" fill="#0d47a1"/><rect x="5" y="8" width="140" height="18" rx="9" fill="#1976d2"/><rect x="14" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="40" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="66" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="92" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><path d="M120 14h13a7 7 0 0 1 7 7v8h-20Z" fill="#eef5fe"/><rect x="18" y="33" width="96" height="24" rx="6" fill="#ffffff"/><image href="{p}images/logo-transparent.png?v=20261218fix8logo" x="21" y="34.5" width="90" height="21" preserveAspectRatio="xMidYMid meet"/><circle cx="36" cy="62" r="11" fill="#141414"/><circle cx="36" cy="62" r="5" fill="#d6d3d1"/><circle cx="116" cy="62" r="11" fill="#141414"/><circle cx="116" cy="62" r="5" fill="#d6d3d1"/><circle cx="141" cy="50" r="4.5" fill="#42a5f5"/></svg></span></div></div><div class="container footer-grid">
+<div class="footer-about"><a class="footer-logo notranslate" translate="no" href="{home}" aria-label="ভ্রমণ আর গল্প — হোম"><img src="{p}images/logo-transparent.png?v=20261218fix8logo" alt="ভ্রমণ আর গল্প" width="305" height="75" loading="lazy" decoding="async"></a>
 <p class="footer-tagline">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</p>
-<p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড — দর্শনীয় স্থান, হোটেল, যাতায়াত আর খরচের হিসাব এক জায়গায়। মালিক ও লেখক: <strong>আহসান হাবিব ইমন</strong>।</p>
+<p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড — দর্শনীয় স্থান, হোটেল, যাতায়াত আর খরচের হিসাব এক জায়গায়। আমি ঘুরতে ভালোবাসি তাই ঘুরি আর লিখি। ২০১২ সাল থেকে ঘোরাঘুরি করি — <strong>মোঃ আহসান হাবিব ইমন</strong>।</p>
 <a class="footer-cta" href="{p}submit">আপনার এলাকার তথ্য পাঠান →</a>
 <div class="footer-social-icons"><a class="brand-fb" href="{FB}" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ" title="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a class="brand-yt" href="{YT}" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল" title="ইউটিউব"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9.2v5.6L15 12z"/></svg></a><a class="brand-tt" href="{TT}" target="_blank" rel="noopener" aria-label="টিকটক" title="টিকটক"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#000"/><g transform="translate(2.2 2.2) scale(.82)"><path fill="#25F4EE" transform="translate(-.8 -.6)" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/><path fill="#FE2C55" transform="translate(.8 .6)" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/><path fill="#fff" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/></g></svg></a><a class="brand-play" href="{PLAY}" target="_blank" rel="noopener" aria-label="গুগল প্লে স্টোর — Imaginex Creations" title="গুগল প্লে স্টোর"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="#00A0FF" d="M4 2.8v18.4L13.2 12z"/><path fill="#00D563" d="M4 2.8 17.4 10.4 13.2 12z"/><path fill="#FFCE00" d="m17.4 10.4 3 1.6-3 1.6-4.2-1.6z"/><path fill="#FF3A44" d="M4 21.2l13.4-7.6L13.2 12z"/></svg></a></div></div>
 <nav class="footer-links" aria-label="ঘুরে দেখুন"><h3>ঘুরে দেখুন</h3><a href="{p}districts/">জেলা গাইড</a><a href="{p}world">বিশ্বভ্রমণ</a><a href="{p}posts/">ভ্রমণ পোস্ট</a><a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}map">মানচিত্র</a><a href="{p}food-map">খাবারের ম্যাপ</a><a href="{p}public-holidays">সরকারি ছুটি</a></nav>
@@ -659,7 +659,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261218fix7" defer></script><script src="{p}js/tips.js?v=20261218fix7" defer></script><script src="{p}js/footer-bus.js?v=20261218fix7" defer></script><script src="{p}js/lang.js?v=20261218fix7" defer></script><script src="{p}js/auth.js?v=20261218fix7" defer></script><script src="{p}js/notifications.js?v=20261218fix7" defer></script><script src="{p}js/cookie-consent.js?v=20261218fix7" defer></script><script src="{p}js/animations.js?v=20261218fix7" defer></script><script src="{p}js/bandarban-notice.js?v=20261218fix7" defer></script>'''
+<script src="{p}js/menu.js?v=20261218fix8" defer></script><script src="{p}js/tips.js?v=20261218fix8" defer></script><script src="{p}js/footer-bus.js?v=20261218fix8" defer></script><script src="{p}js/lang.js?v=20261218fix8" defer></script><script src="{p}js/auth.js?v=20261218fix8" defer></script><script src="{p}js/notifications.js?v=20261218fix8" defer></script><script src="{p}js/cookie-consent.js?v=20261218fix8" defer></script><script src="{p}js/animations.js?v=20261218fix8" defer></script><script src="{p}js/bandarban-notice.js?v=20261218fix8" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -721,8 +721,8 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])], image=(cover[0] if cover else None), keywords=keywords)}
-<link rel="stylesheet" href="../css/style.min.css?v=20261218fix7"><link rel="stylesheet" href="../css/district.min.css?v=20261218fix7">
-<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218fix7logo">
+<link rel="stylesheet" href="../css/style.min.css?v=20261218fix8"><link rel="stylesheet" href="../css/district.min.css?v=20261218fix8">
+<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218fix8logo">
 
 </head><body>
 {HEADER}
@@ -756,7 +756,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></section>
 </main>
 {FOOTER}
-<script src="../js/aliases.js?v=20261218fix7" defer></script><script src="../js/trilingual-search.js?v=20261218fix7" defer></script><script src="../js/stations-data.js?v=20261218fix7" defer></script><script src="../js/place-combobox.js?v=20261218fix7" defer></script><script src="../js/toc.js?v=20261218fix7" defer></script>
+<script src="../js/aliases.js?v=20261218fix8" defer></script><script src="../js/trilingual-search.js?v=20261218fix8" defer></script><script src="../js/stations-data.js?v=20261218fix8" defer></script><script src="../js/place-combobox.js?v=20261218fix8" defer></script><script src="../js/toc.js?v=20261218fix8" defer></script>
 </body></html>"""
 
 def summary_article(slug, name):
@@ -839,8 +839,8 @@ def main():
     "url": SITE + "/districts/", "inLanguage": "bn", "publisher": ORG},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])],
   keywords=["Bangladesh travel guide", "64 districts Bangladesh", "Dhaka travel guide", "Cox's Bazar travel guide", "বাংলাদেশ ভ্রমণ গাইড", "৬৪ জেলা"])}
-<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218fix7logo">
-<link rel="stylesheet" href="../css/style.min.css?v=20261218fix7"><link rel="stylesheet" href="../css/district.min.css?v=20261218fix7">
+<link rel="icon" type="image/png" href="../images/avatar.png?v=20261218fix8logo">
+<link rel="stylesheet" href="../css/style.min.css?v=20261218fix8"><link rel="stylesheet" href="../css/district.min.css?v=20261218fix8">
 </head><body>
 {HEADER}
 <main id="main" tabindex="-1">

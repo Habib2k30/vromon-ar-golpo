@@ -1158,7 +1158,7 @@ body{top:0!important}
   .topbar-social{gap:9px}
 }
 @media(max-width:640px){.topbar .lang-toggle{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.tip-cursor{animation:none;opacity:.75}}
+/* টপবার টাইপিং কার্সর reduced-motion থাকলেও জ্বলবে — ইউজারের চাওয়া */
 
 /* ===== আমার প্রোফাইল (/profile) — সাদা/কমলা/কালো, সবুজ নেই ===== */
 .profile-hero{background:linear-gradient(145deg,#141414 0%,#12437c 62%,#0d47a1 130%);color:#fff;padding:44px 0 38px;text-align:center}
@@ -2937,4 +2937,26 @@ main{animation:vrgPageIn .55s ease both}
 @media(max-width:640px){
   .hero h1{min-height:3.84em}
   .hero h1 [data-type]:last-of-type{min-height:2.56em}
+}
+
+/* ===== পোস্ট কার্ড hover zoom (2026-12-18) =====
+   যে কার্ডে মাউস, শুধু ওটাই একটু বড় হবে; বাকিগুলো ছোটই থাকবে।
+   transform দিয়ে, তাই লেআউট লাফাবে না। */
+.guide-card,.latest-strip-card,.read-mini,.related-card{
+  transform-origin:center center;
+  transition:transform .35s cubic-bezier(.22,.9,.3,1),box-shadow .35s ease,border-color .35s ease;
+}
+@media(hover:hover){
+  .guide-card:hover,.latest-strip-card:hover,.read-mini:hover,.related-card:hover{
+    transform:translateY(-6px) scale(1.05);
+    position:relative;z-index:5;
+    box-shadow:0 30px 58px rgba(18,67,124,.28);border-color:#8abaf0;
+  }
+  .guide-card:focus-visible,.latest-strip-card:focus-visible,
+  .read-mini:focus-visible,.related-card:focus-visible{
+    transform:translateY(-6px) scale(1.05);position:relative;z-index:5;
+  }
+}
+@media(hover:hover){
+  .guide-card:hover,.latest-strip-card:hover,.read-mini:hover,.related-card:hover{transition-delay:0s}
 }

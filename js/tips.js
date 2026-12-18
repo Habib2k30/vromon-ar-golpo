@@ -167,8 +167,8 @@
     return texts;
   }
 
-  var reduced = window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // টাইপিং অ্যানিমেশন ইউজার স্পষ্টভাবে চেয়েছেন, তাই
+  // prefers-reduced-motion থাকলেও চলবে — hero টাইপিং ও ফুটারের বাসের মতোই।
   var timer = null;
   var generation = 0;
   var tipIndex = Math.floor(Date.now() / 60000) % TIPS.length;
@@ -244,13 +244,6 @@
     if (timer) clearTimeout(timer);
     el.classList.toggle("is-datetime", !!isInfo);
     el.setAttribute("aria-label", "ভ্রমণ আর গল্প - " + text);
-    if (reduced) {
-      typedEl.textContent = text;
-      cursorEl.style.display = "none";
-      holdThen(gen, isInfo ? 5200 : 9000, function () { onDone(gen); },
-        isInfo ? isInfo : 0);
-      return;
-    }
     cursorEl.style.display = "";
     if (!eraseFirst || !typedEl.textContent) {
       typeText(text, gen, onDone);
@@ -281,7 +274,7 @@
       return;
     }
     showCenterText(texts[index], index + 1, true, function (gen) {
-      holdThen(gen, reduced ? 0 : 4200, function () {
+      holdThen(gen, 4200, function () {
         showInfo(index + 1);
       }, index + 1);
     });
@@ -289,7 +282,7 @@
 
   function showTip(eraseFirst) {
     showCenterText(TIPS[tipIndex], 0, eraseFirst, function (gen) {
-      holdThen(gen, reduced ? 0 : 4600, function () { showInfo(0); }, 0);
+      holdThen(gen, 4600, function () { showInfo(0); }, 0);
     });
   }
 

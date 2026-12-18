@@ -173,3 +173,9 @@
 .world-card-hero .world-visa-badge{position:absolute;top:12px;right:12px;z-index:2}
 @media(max-width:560px){.world-card-hero{height:168px}.world-card-hero .world-flag{width:48px;height:48px;font-size:1.7rem}}
 @media(prefers-reduced-motion:reduce){.world-card:hover .world-card-photo{transform:none}}
+
+/* পোস্ট কার্ড hover zoom (2026-12-18): শুধু hover-এর কার্ড বড়, বাকি ছোট */
+.world-post-card{transform-origin:center center;transition:transform .35s cubic-bezier(.22,.9,.3,1),box-shadow .35s ease}
+@media(hover:hover){
+  .world-post-card:hover{transform:translateY(-6px) scale(1.05);position:relative;z-index:5;box-shadow:0 30px 58px rgba(18,67,124,.28)}
+}
