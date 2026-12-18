@@ -2964,13 +2964,6 @@ main{animation:vrgPageIn .55s ease both}
 /* ===== বর্তমানে জনপ্রিয় — বড় কার্ড + সরু কার্ড (2026-12-18) =====
    ধরনটা অ্যাকর্ডিয়ন: একটা বড়, বাকিগুলো সরু; মাউস/ক্লিক/tap-এ বদলায়।
    নিজের ছবি, নিজের লেখা, নীল থিম। */
-.pop-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:-14px 0 18px}
-.pop-chip{font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;
-  background:#fff;color:#0a3a85;border:1.5px solid #c8ddf6;border-radius:999px;
-  padding:.42rem 1rem;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.pop-chip:hover{border-color:#0d47a1;transform:translateY(-1px)}
-.pop-chip.on{background:linear-gradient(135deg,#1565c0,#0d47a1);color:#fff;border-color:#0d47a1;
-  box-shadow:0 8px 20px rgba(13,71,161,.32)}
 .pop-accordion{display:flex;gap:12px;height:480px}
 .pop-card{position:relative;flex:1 1 0;min-width:64px;border-radius:22px;overflow:hidden;
   cursor:pointer;background:linear-gradient(160deg,#12437c,#0a3a85);color:#fff;
@@ -3009,11 +3002,7 @@ main{animation:vrgPageIn .55s ease both}
 .pop-link:hover{background:#42a5f5;color:#fff;transform:translateY(-2px)}
 .pop-card:focus-visible{outline:3px solid #42a5f5;outline-offset:3px}
 @media(max-width:760px){
-  .pop-filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;
-    margin:-8px 0 14px;padding-bottom:4px;scrollbar-width:none}
-  .pop-filters::-webkit-scrollbar{display:none}
-  .pop-chip{flex:none}
-  .pop-accordion{height:430px;gap:7px}
+      .pop-accordion{height:430px;gap:7px}
   .pop-card{min-width:40px;border-radius:16px}
   .pop-card.open{flex-grow:6}
   .pop-num{top:10px;left:50%;transform:translateX(-50%);font-size:.72rem}

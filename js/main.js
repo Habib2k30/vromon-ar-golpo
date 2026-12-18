@@ -127,70 +127,11 @@ if (divisionGridEl) {
 // প্রথম paint-এর কাজ কমে; search index/map এখানে লোড হয় না
 // (search.js focus-এই index আনে, map আলাদা পেজে)।
 (function () {
-  // বর্তমানে জনপ্রিয় — বড় কার্ড + পাশে সরু কার্ড (নিজের সাজ, নীল থিম)
-  // মাউস/ক্লিক/tap করলে সরুটা বড় হয়, বড়টা সরু হয়; ওপরে এলাকার চিপ
-  const renderPopular = pop => {
-    const guides = popularGuides.slice(0, 6);
-    const total = bn(guides.length).padStart(2, "০");
-    pop.innerHTML = guides.map((g, i) => `
-      <article class="pop-card${i === 0 ? " open" : ""}" data-place="${g.place}" tabindex="0"
-               aria-label="${g.title}">
-        ${g.img ? `<img class="pop-photo" src="${g.img}" alt="${g.place}" width="640" height="520" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
-        <span class="pop-shade" aria-hidden="true"></span>
-        <span class="pop-num" aria-hidden="true">${bn(i + 1).padStart(2, "০")}/${total}</span>
-        <span class="pop-vertical" aria-hidden="true">${g.title}</span>
-        <div class="pop-body">
-          <span class="pop-place">${g.emoji} ${g.place}</span>
-          <h3>${g.title}</h3>
-          <p>${g.desc}</p>
-          <div class="pop-meta">${g.tags.map(x => `<span>${x}</span>`).join("")}</div>
-          <a class="pop-link" href="${g.url}">বিস্তারিত পড়ুন →</a>
-        </div>
-      </article>`).join("");
-    const cards = [...pop.querySelectorAll(".pop-card")];
-    const filters = document.getElementById("popularFilters");
-    let chips = [];
-    if (filters) {
-      filters.innerHTML = ["সব", ...guides.map(g => g.place)]
-        .map((name, i) => `<button type="button" class="pop-chip${i === 0 ? " on" : ""}" data-place="${name}">${name}</button>`).join("");
-      chips = [...filters.querySelectorAll(".pop-chip")];
-    }
-    let current = 0, paused = false;
-    const open = i => {
-      current = i;
-      cards.forEach((c, j) => c.classList.toggle("open", j === i));
-      chips.forEach(ch => ch.classList.toggle("on",
-        ch.dataset.place === "সব" ? i === 0 : ch.dataset.place === guides[i].place));
-    };
-    cards.forEach((card, i) => {
-      card.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) open(i); });
-      card.addEventListener("focus", () => open(i));
-      card.addEventListener("click", e => {
-        if (!card.classList.contains("open")) { e.preventDefault(); open(i); }
-      });
-    });
-    chips.forEach(ch => ch.addEventListener("click", () => {
-      const i = guides.findIndex(g => g.place === ch.dataset.place);
-      open(i < 0 ? 0 : i);
-    }));
-    // নিজে থেকে ধীরে ঘুরবে; মাউস/tap/focus থাকলে থামবে
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      ["mouseenter", "touchstart", "focusin"].forEach(ev =>
-        pop.addEventListener(ev, () => { paused = true; }, { passive: true }));
-      pop.addEventListener("mouseleave", () => { paused = false; });
-      setInterval(() => {
-        if (paused || document.hidden) return;
-        const r = pop.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        open((current + 1) % cards.length);
-      }, 5200);
-    }
-  };
   const renderGuides = () => {
     const pop = document.getElementById("popularGrid");
     const lat = document.getElementById("latestGrid");
     if (pop && !pop.children.length && typeof popularGuides !== "undefined")
-      renderPopular(pop);
+      pop.innerHTML = popularGuides.map(guideCardHTML).join("");
     if (lat && !lat.children.length && typeof latestGuides !== "undefined")
       lat.innerHTML = latestGuides.map(guideCardHTML).join("");
     // দেরিতে render হওয়া কার্ড js/animations.js reveal অ্যানিমেশনে দেখাবে
