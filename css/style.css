@@ -2960,3 +2960,71 @@ main{animation:vrgPageIn .55s ease both}
 @media(hover:hover){
   .guide-card:hover,.latest-strip-card:hover,.read-mini:hover,.related-card:hover{transition-delay:0s}
 }
+
+/* ===== বর্তমানে জনপ্রিয় — বড় কার্ড + সরু কার্ড (2026-12-18) =====
+   ধরনটা অ্যাকর্ডিয়ন: একটা বড়, বাকিগুলো সরু; মাউস/ক্লিক/tap-এ বদলায়।
+   নিজের ছবি, নিজের লেখা, নীল থিম। */
+.pop-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:-14px 0 18px}
+.pop-chip{font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;
+  background:#fff;color:#0a3a85;border:1.5px solid #c8ddf6;border-radius:999px;
+  padding:.42rem 1rem;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.pop-chip:hover{border-color:#0d47a1;transform:translateY(-1px)}
+.pop-chip.on{background:linear-gradient(135deg,#1565c0,#0d47a1);color:#fff;border-color:#0d47a1;
+  box-shadow:0 8px 20px rgba(13,71,161,.32)}
+.pop-accordion{display:flex;gap:12px;height:480px}
+.pop-card{position:relative;flex:1 1 0;min-width:64px;border-radius:22px;overflow:hidden;
+  cursor:pointer;background:linear-gradient(160deg,#12437c,#0a3a85);color:#fff;
+  box-shadow:0 12px 30px rgba(18,67,124,.16);
+  transition:flex-grow .65s cubic-bezier(.22,.9,.26,1),box-shadow .35s ease}
+.pop-card.open{flex-grow:5.2;cursor:default;box-shadow:0 24px 52px rgba(18,67,124,.30)}
+.pop-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.22,.9,.26,1)}
+.pop-card.open .pop-photo{transform:scale(1.04)}
+.pop-shade{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(6,24,52,.28) 0%,rgba(6,24,52,0) 34%,rgba(6,24,52,.62) 72%,rgba(4,18,40,.88) 100%)}
+.pop-card:not(.open) .pop-shade{background:linear-gradient(180deg,rgba(6,24,52,.34),rgba(4,18,40,.66))}
+.pop-num{position:absolute;top:16px;left:18px;z-index:2;font-weight:800;font-size:.9rem;
+  letter-spacing:.06em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pop-vertical{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%) rotate(180deg);
+  writing-mode:vertical-rl;white-space:nowrap;font-family:"Noto Serif Bengali","Hind Siliguri",serif;
+  font-weight:700;font-size:1.02rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55);
+  max-height:72%;overflow:hidden;text-overflow:ellipsis;
+  opacity:1;transition:opacity .3s ease}
+.pop-card.open .pop-vertical{opacity:0;pointer-events:none}
+.pop-body{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:26px 28px 24px;
+  opacity:0;transform:translateY(14px);pointer-events:none;
+  transition:opacity .45s ease .12s,transform .45s ease .12s}
+.pop-card.open .pop-body{opacity:1;transform:none;pointer-events:auto}
+.pop-place{display:inline-block;background:rgba(13,71,161,.82);border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-weight:700;font-size:.88rem;padding:.22rem .8rem;border-radius:999px;margin-bottom:10px}
+.pop-body h3{font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.35;color:#fff;
+  text-shadow:0 2px 14px rgba(0,0,0,.4);margin-bottom:6px}
+.pop-body p{color:#e3eefc;max-width:560px;line-height:1.65}
+.pop-meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 14px}
+.pop-meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+  color:#fff;font-size:.84rem;font-weight:600;padding:2px 11px;border-radius:999px}
+.pop-link{display:inline-block;background:#fff;color:#0a3a85;font-weight:800;
+  padding:.58rem 1.35rem;border-radius:999px;box-shadow:0 10px 24px rgba(4,18,40,.35);
+  transition:transform .2s,background .2s,color .2s}
+.pop-link:hover{background:#42a5f5;color:#fff;transform:translateY(-2px)}
+.pop-card:focus-visible{outline:3px solid #42a5f5;outline-offset:3px}
+@media(max-width:760px){
+  .pop-filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;
+    margin:-8px 0 14px;padding-bottom:4px;scrollbar-width:none}
+  .pop-filters::-webkit-scrollbar{display:none}
+  .pop-chip{flex:none}
+  .pop-accordion{height:430px;gap:7px}
+  .pop-card{min-width:40px;border-radius:16px}
+  .pop-card.open{flex-grow:6}
+  .pop-num{top:10px;left:50%;transform:translateX(-50%);font-size:.72rem}
+  .pop-card.open .pop-num{left:16px;transform:none;font-size:.85rem}
+  .pop-vertical{font-size:.86rem;bottom:14px;max-height:76%}
+  .pop-body{padding:18px 16px 16px}
+  .pop-body h3{font-size:1.22rem}
+  .pop-body p{font-size:.94rem;line-height:1.55;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+  .pop-card,.pop-photo,.pop-body,.pop-vertical{transition:none}
+}
+.pop-card.reveal{opacity:1;transform:none}
