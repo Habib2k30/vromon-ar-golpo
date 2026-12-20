@@ -378,22 +378,22 @@ if (divisionGridEl) {
   if(canRun()) schedule(1900);
 })();
 
-// টুলবক্স ডায়মন্ড কোলাজ — মোবাইলে প্রথম ট্যাপে বড়/হাইলাইট, আবার ট্যাপে পেজে
+// টুলবক্স expanding panels — বিভাগ সেকশনের মতো: hover/tap-এ চওড়া, বাকি সরু
 (function(){
   var grid=document.getElementById("toolboxGrid");
   if(!grid) return;
-  var touch=window.matchMedia("(hover: none)").matches;
-  grid.addEventListener("click",function(e){
-    if(!touch) return;
-    var tile=e.target.closest(".toolbox-tile");
-    if(!tile) return;
-    if(!tile.classList.contains("is-active")){
-      e.preventDefault();
-      grid.querySelectorAll(".toolbox-tile.is-active").forEach(function(t){t.classList.remove("is-active");});
-      tile.classList.add("is-active");
-    }
-  });
-  document.addEventListener("click",function(e){
-    if(!grid.contains(e.target)) grid.querySelectorAll(".toolbox-tile.is-active").forEach(function(t){t.classList.remove("is-active");});
+  var cards=[].slice.call(grid.querySelectorAll(".tb-card"));
+  function openCard(c){cards.forEach(function(x){x.classList.toggle("open",x===c);});}
+  cards.forEach(function(card){
+    card.addEventListener("mouseenter",function(){if(matchMedia("(hover:hover)").matches)openCard(card);});
+    card.addEventListener("focus",function(){openCard(card);});
+    card.addEventListener("click",function(e){
+      if(e.target.closest("a"))return;
+      if(!card.classList.contains("open")){e.preventDefault();openCard(card);}
+      else if(card.dataset.href){location.href=card.dataset.href;}
+    });
+    card.addEventListener("keydown",function(e){
+      if(e.key==="Enter"&&card.dataset.href){location.href=card.dataset.href;}
+    });
   });
 })();
