@@ -1165,14 +1165,64 @@
         .catch(function () { say("apLoginStatus", "লগইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে দেখুন।"); });
     });
     $("apGoogleBtn").addEventListener("click", function () {
-      VRGAuth.signIn().catch(function () { say("apLoginStatus", "Google লগইন হয়নি — আবার চেষ্টা করুন।"); });
+      say("apLoginStatus", "Google লগইন খুলছে…");
+      VRGAuth.signIn(function () {
+        say("apLoginStatus", "popup আটকে গেছে — Google-এর পেজে নিয়ে যাচ্ছি, সেখানে অ্যাকাউন্ট বেছে নিলেই এখানে ফিরে আসবেন…");
+      }).catch(function (e) {
+        say("apLoginStatus", VRGAuth.googleErrorMessage(e));
+      });
     });
+    // redirect থেকে ফিরে error হলে আসল কারণটা লগইন পেজেই দেখানো হয়
+    if (VRGAuth.onAuthError) VRGAuth.onAuthError(function (err) {
+      say("apLoginStatus", err.message);
+    });
+    // পাসওয়ার্ড বদলানো/যোগ করা (প্যানেলের ভেতরে)
+    var pwForm = $("apPasswordForm");
+    if (pwForm) {
+      var refreshPw = function () {
+        var hasPw = VRGAuth.hasPasswordProvider();
+        var curRow = $("apCurrentPasswordRow");
+        if (curRow) curRow.hidden = !hasPw;
+        var noteEl = $("apPasswordNote");
+        if (noteEl) noteEl.textContent = hasPw
+          ? "বর্তমান পাসওয়ার্ড দিয়ে যাচাই করে নতুন পাসওয়ার্ড বসবে। বর্তমান পাসওয়ার্ড মনে না থাকলে নিচে ইমেইলে লিংক পাঠান — লিংক থেকে নিজে নতুন পাসওয়ার্ড বসাতে পারবেন।"
+          : "আপনি Google দিয়ে ঢুকেছেন, এই অ্যাকাউন্টে এখনো পাসওয়ার্ড নেই। এখানে পাসওয়ার্ড বসালে পরে একই ইমেইল ও এই পাসওয়ার্ড দিয়েও অ্যাডমিনে লগইন করতে পারবেন।";
+        var btn = $("apPasswordBtn");
+        if (btn) btn.textContent = hasPw ? "নতুন পাসওয়ার্ড বসান" : "পাসওয়ার্ড যোগ করুন";
+      };
+      VRGAuth.onUser(refreshPw);
+      pwForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var cur = $("apCurrentPassword").value, np = $("apNewPassword").value,
+            np2 = $("apNewPassword2").value;
+        if (VRGAuth.hasPasswordProvider() && !cur) { say("apPasswordStatus", "বর্তমান পাসওয়ার্ড লিখুন।"); return; }
+        if (np.length < 6) { say("apPasswordStatus", "নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।"); return; }
+        if (np !== np2) { say("apPasswordStatus", "দুইবার লেখা নতুন পাসওয়ার্ড মেলেনি — আবার লিখুন।"); return; }
+        $("apPasswordBtn").disabled = true;
+        VRGAuth.changePassword(cur, np).then(function () {
+          say("apPasswordStatus", "✅ পাসওয়ার্ড বসানো হয়েছে — এখন থেকে এই ইমেইল ও নতুন পাসওয়ার্ড দিয়েও লগইন করতে পারবেন।", true);
+          pwForm.reset(); refreshPw();
+        }).catch(function (e) {
+          say("apPasswordStatus", VRGAuth.passwordErrorMessage(e));
+        }).then(function () { $("apPasswordBtn").disabled = false; });
+      });
+      $("apPasswordLinkBtn").addEventListener("click", function () {
+        var u = VRGAuth.user();
+        if (!u || !u.email) { say("apPasswordStatus", "আগে লগইন করুন।"); return; }
+        $("apPasswordLinkBtn").disabled = true;
+        VRGAuth.resetPassword(u.email).then(function () {
+          say("apPasswordStatus", "✅ পাসওয়ার্ড বসানোর লিংক আপনার ইমেইলে (" + u.email + ") পাঠানো হয়েছে — ইনবক্স (ও স্প্যাম ফোল্ডার) দেখে লিংকে ক্লিক করে নতুন পাসওয়ার্ড বসান।", true);
+        }).catch(function (e) {
+          say("apPasswordStatus", VRGAuth.passwordErrorMessage(e));
+        }).then(function () { $("apPasswordLinkBtn").disabled = false; });
+      });
+    }
     $("apResetBtn").addEventListener("click", function () {
       var em = $("apEmail").value.trim();
       if (!em) { say("apLoginStatus", "আগে ইমেইল লিখুন।"); return; }
       VRGAuth.resetPassword(em).then(function () {
         say("apLoginStatus", "✅ পাসওয়ার্ড বদলের লিংক ইমেইলে পাঠানো হয়েছে।", true);
-      }).catch(function () { say("apLoginStatus", "লিংক পাঠানো যায়নি — ইমেইল মিলিয়ে দেখুন।"); });
+      }).catch(function (e) { say("apLoginStatus", "লিংক পাঠানো যায়নি — " + VRGAuth.passwordErrorMessage(e)); });
     });
     $("apDeniedSignOut").addEventListener("click", function () { VRGAuth.signOut(); });
     if (window.VRGAuth) VRGAuth.onUser(gate);

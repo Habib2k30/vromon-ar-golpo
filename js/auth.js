@@ -292,6 +292,58 @@
   // লগইন অবস্থার জন্য)। Firestore মডিউল লোড হয় শুধু দরকার হলে —
   // লগইন থাকলে সিঙ্কে, বেল খুললে নোটিফিকেশনে, প্রোফাইল/অ্যাডমিন কাজে।
   // লগইন-ছাড়া ভিজিটরে Firestore SDK বা নোটিফিকেশন query চলেই না।
+  // ----- Google লগইনের error বাংলায় -----
+  // popup আটকে গেলে (ব্রাউজার ব্লক / COOP / popup বন্ধ) redirect পদ্ধতিতে
+  // যাওয়া হয় — নতুন ডোমেইনে popup অনেক সময় নীরবে ব্যর্থ হয়।
+  var REDIRECT_FLAG = "vrg-google-redirect";
+  var lastAuthError = null, authErrorListeners = [];
+  function googleErrorMessage(e) {
+    var code = (e && e.code) || "";
+    var msg;
+    if (code === "auth/popup-blocked") msg = "ব্রাউজার Google লগইনের popup আটকে দিয়েছে।";
+    else if (code === "auth/popup-closed-by-user") msg = "Google লগইনের জানালা বন্ধ হয়ে গেছে বা ব্রাউজার সেটি আটকে দিয়েছে।";
+    else if (code === "auth/cancelled-popup-request") msg = "আগের Google লগইনের চেষ্টা বাতিল হয়ে গেছে।";
+    else if (code === "auth/unauthorized-domain") msg = "এই ডোমেইন থেকে Google লগইনের অনুমতি নেই — ওয়েবসাইটের মালিককে Firebase Console-এ Authentication → Settings → Authorized domains-এ এই ডোমেইন যোগ করতে হবে।";
+    else if (code === "auth/operation-not-allowed") msg = "Google লগইন এখনো চালু হয়নি — ওয়েবসাইটের মালিককে Firebase-এ Google sign-in চালু করতে হবে।";
+    else if (code === "auth/account-exists-with-different-credential") msg = "এই ইমেইলে আগেই অন্য উপায়ে (ইমেইল+পাসওয়ার্ড) অ্যাকাউন্ট আছে — সেই উপায়ে লগইন করুন, অথবা নিচে “পাসওয়ার্ড ভুলে গেছেন / পাসওয়ার্ড সেট করুন” থেকে পাসওয়ার্ড বসান।";
+    else if (code === "auth/network-request-failed") msg = "ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না — সংযোগ দেখে আবার চেষ্টা করুন।";
+    else if (code === "auth/too-many-requests") msg = "অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।";
+    else if (code === "auth/user-disabled") msg = "এই অ্যাকাউন্টটি বন্ধ করা আছে।";
+    else if (code === "auth/web-storage-unsupported") msg = "এই ব্রাউজারে লগইনের তথ্য রাখা যাচ্ছে না — অন্য ব্রাউজারে চেষ্টা করুন, অথবা ব্রাউজারের cookie/storage অনুমতি চালু করুন।";
+    else if (code === "auth/internal-error") msg = "Google লগইনে ভেতরের ত্রুটি হয়েছে — আবার চেষ্টা করুন।";
+    else msg = "Google লগইন হয়নি — আবার চেষ্টা করুন।";
+    return code ? msg + " (" + code + ")" : msg;
+  }
+  function reportAuthError(e) {
+    lastAuthError = { code: (e && e.code) || "", message: googleErrorMessage(e) };
+    authErrorListeners.forEach(function (fn) { try { fn(lastAuthError); } catch (err) {} });
+    // পেজে যেখানেই থাকুন, কারণটা চোখে পড়ার মতো করে দেখানো হয়
+    try {
+      var old = document.getElementById("vrgAuthErrorBanner");
+      if (old) old.remove();
+      var bar = document.createElement("div");
+      bar.id = "vrgAuthErrorBanner";
+      bar.setAttribute("role", "alert");
+      bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;" +
+        "background:#fff3f3;color:#7a1010;border:1px solid #e0a3a3;border-radius:12px;" +
+        "padding:12px 44px 12px 14px;font-size:15px;line-height:1.5;" +
+        "box-shadow:0 8px 28px rgba(0,0,0,.18);max-width:640px;margin:0 auto";
+      bar.textContent = "⚠️ " + lastAuthError.message;
+      var close = document.createElement("button");
+      close.type = "button"; close.textContent = "✕";
+      close.setAttribute("aria-label", "বন্ধ করুন");
+      close.style.cssText = "position:absolute;right:8px;top:8px;border:0;background:none;" +
+        "font-size:16px;cursor:pointer;color:#7a1010";
+      close.addEventListener("click", function () { bar.remove(); });
+      bar.appendChild(close);
+      document.body.appendChild(bar);
+    } catch (err) {}
+  }
+  function hasPasswordProvider(u) {
+    return !!(u && (u.providerData || []).some(function (p) {
+      return p && p.providerId === "password";
+    }));
+  }
   var authLoading = null, fsLoading = null, authModRef = null, fsModRef = null;
   function loadAuthSdk() {
     if (authLoading) return authLoading;
@@ -311,6 +363,17 @@
         emit();
         if (user) syncPlan();
       });
+      // redirect পদ্ধতিতে Google থেকে ফিরলে লগইন এখানেই সম্পূর্ণ হয়
+      var redirectPending = false;
+      try { redirectPending = sessionStorage.getItem(REDIRECT_FLAG) === "1"; } catch (e) {}
+      if (redirectPending && authMod.getRedirectResult) {
+        authMod.getRedirectResult(auth).then(function () {
+          try { sessionStorage.removeItem(REDIRECT_FLAG); } catch (e) {}
+        }).catch(function (e) {
+          try { sessionStorage.removeItem(REDIRECT_FLAG); } catch (err) {}
+          reportAuthError(e);
+        });
+      }
       return { authMod: authMod, fsMod: fsModRef };
     }).catch(function (e) { authLoading = null; throw e; });
     return authLoading;
@@ -590,12 +653,67 @@
     },
     user: function () { return user; },
     onUser: function (fn) { listeners.push(fn); fn(user); },
-    signIn: function () {
+    googleErrorMessage: googleErrorMessage,
+    hasPasswordProvider: function () { return hasPasswordProvider(user); },
+    onAuthError: function (fn) {
+      authErrorListeners.push(fn);
+      if (lastAuthError) fn(lastAuthError);
+    },
+    // Google লগইন: আগে popup, popup আটকালে/বন্ধ হলে নিজে থেকে redirect —
+    // redirect-এ পেজ Google-এ যায়, ফিরে এলে getRedirectResult লগইন শেষ করে।
+    signIn: function (onRedirect) {
       if (!configured) return Promise.reject(new Error("not-configured"));
       return loadAuthSdk().then(function (m) {
         var provider = new m.authMod.GoogleAuthProvider();
-        return m.authMod.signInWithPopup(auth, provider);
+        return m.authMod.signInWithPopup(auth, provider).catch(function (e) {
+          var code = (e && e.code) || "";
+          var fallback = ["auth/popup-closed-by-user", "auth/popup-blocked",
+            "auth/cancelled-popup-request",
+            "auth/operation-not-supported-in-this-environment",
+            "auth/internal-error"].indexOf(code) !== -1;
+          if (!fallback || !m.authMod.signInWithRedirect) throw e;
+          try { sessionStorage.setItem(REDIRECT_FLAG, "1"); } catch (err) {}
+          if (onRedirect) { try { onRedirect(e); } catch (err) {} }
+          return m.authMod.signInWithRedirect(auth, provider).then(function () {
+            return new Promise(function () {}); // পেজ Google-এ চলে যাচ্ছে
+          }).catch(function (e2) {
+            try { sessionStorage.removeItem(REDIRECT_FLAG); } catch (err) {}
+            throw e2;
+          });
+        });
       });
+    },
+    // পাসওয়ার্ড বদলানো/যোগ করা (লগইন থাকা অবস্থায়):
+    // - ইমেইল+পাসওয়ার্ড অ্যাকাউন্ট: বর্তমান পাসওয়ার্ড দিয়ে যাচাই করে নতুন বসে
+    // - Google দিয়ে ঢুকলে (পাসওয়ার্ড নেই): একই ইমেইলে নতুন পাসওয়ার্ড যোগ হয়,
+    //   পরে ইমেইল+পাসওয়ার্ড দিয়েও লগইন করা যাবে
+    changePassword: function (currentPassword, newPassword) {
+      if (!configured || !user) return Promise.reject(new Error("not-configured"));
+      var np = String(newPassword || "");
+      if (np.length < 6) return Promise.reject({ code: "auth/weak-password" });
+      if (!user.email) return Promise.reject({ code: "auth/invalid-email" });
+      var em = normEmail(user.email);
+      return loadAuthSdk().then(function (m) {
+        var cred = m.authMod.EmailAuthProvider.credential(em, np);
+        if (hasPasswordProvider(user)) {
+          var cur = m.authMod.EmailAuthProvider.credential(em, String(currentPassword || ""));
+          return m.authMod.reauthenticateWithCredential(auth.currentUser, cur)
+            .then(function () { return m.authMod.updatePassword(auth.currentUser, np); });
+        }
+        return m.authMod.linkWithCredential(auth.currentUser, cred);
+      });
+    },
+    passwordErrorMessage: function (e) {
+      var code = (e && e.code) || "";
+      if (code === "auth/weak-password") return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।";
+      if (code === "auth/wrong-password" || code === "auth/invalid-credential" ||
+          code === "auth/invalid-login-credentials") return "বর্তমান পাসওয়ার্ড মেলেনি — ঠিক করে আবার লিখুন। পাসওয়ার্ড মনে না থাকলে ইমেইলে লিংক পাঠিয়ে নতুন পাসওয়ার্ড বসান।";
+      if (code === "auth/requires-recent-login") return "নিরাপত্তার জন্য আবার লগইন করে তারপর পাসওয়ার্ড বদলান।";
+      if (code === "auth/credential-already-in-use" || code === "auth/email-already-in-use") return "এই ইমেইলে আগেই পাসওয়ার্ড দেওয়া আছে — বর্তমান পাসওয়ার্ড দিয়ে বদলান, অথবা ইমেইলে লিংক পাঠিয়ে নতুন পাসওয়ার্ড বসান।";
+      if (code === "auth/provider-already-linked") return "এই অ্যাকাউন্টে আগেই পাসওয়ার্ড যোগ করা আছে — বর্তমান পাসওয়ার্ড দিয়ে বদলান।";
+      if (code === "auth/network-request-failed") return "ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না — সংযোগ দেখে আবার চেষ্টা করুন।";
+      if (code === "auth/too-many-requests") return "অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।";
+      return "পাসওয়ার্ড বসানো যায়নি — আবার চেষ্টা করুন।" + (code ? " (" + code + ")" : "");
     },
     // ইমেইল + পাসওয়ার্ডে নতুন অ্যাকাউন্ট
     registerEmail: function (name, email, password) {
@@ -839,12 +957,19 @@
     });
     btn.addEventListener("click", function () {
       btn.disabled = true;
-      window.VRGAuth.signIn().catch(function (e) {
+      say("Google লগইন খুলছে…");
+      window.VRGAuth.signIn(function () {
+        say("popup আটকে গেছে — Google-এর পেজে নিয়ে যাচ্ছি, সেখানে অ্যাকাউন্ট বেছে নিলেই এখানে ফিরে আসবেন…");
+      }).then(function () {
         btn.disabled = false;
-        if (e && e.code !== "auth/popup-closed-by-user") {
-          say("সাইন ইন হয়নি — আবার চেষ্টা করুন। (" + (e.code || e.message || "") + ")");
-        }
+      }).catch(function (e) {
+        btn.disabled = false;
+        say(window.VRGAuth.googleErrorMessage(e));
       });
+    });
+    // redirect থেকে ফিরে error হলে কারণটা এখানেও দেখানো হয়
+    if (window.VRGAuth.onAuthError) window.VRGAuth.onAuthError(function (err) {
+      say(err.message);
     });
     function authError(e, mode) {
       var code = (e && e.code) || "";
@@ -888,6 +1013,56 @@
         if (emailMode === "login" && forgotBox) forgotBox.hidden = false;
       }).then(function () { if (emailSubmit) emailSubmit.disabled = false; });
     });
+    // পাসওয়ার্ড বদলানো/যোগ করা (লগইন থাকলে)
+    var pwForm = document.getElementById("changePasswordForm");
+    if (pwForm) {
+      var pwSay = function (msg) {
+        var el = document.getElementById("changePasswordStatus");
+        if (el) { el.hidden = false; el.textContent = msg; }
+      };
+      var refreshPwForm = function (u) {
+        var curRow = document.getElementById("currentPasswordRow");
+        var title = document.getElementById("changePasswordTitle");
+        var noteEl = document.getElementById("changePasswordNote");
+        var submit = document.getElementById("changePasswordBtn");
+        var hasPw = window.VRGAuth.hasPasswordProvider();
+        if (curRow) curRow.hidden = !hasPw;
+        if (title) title.textContent = hasPw ? "🔑 পাসওয়ার্ড বদলান" : "🔑 পাসওয়ার্ড সেট করুন";
+        if (submit) submit.textContent = hasPw ? "নতুন পাসওয়ার্ড বসান" : "পাসওয়ার্ড যোগ করুন";
+        if (noteEl) noteEl.textContent = hasPw
+          ? "বর্তমান পাসওয়ার্ড দিয়ে যাচাই করে নতুন পাসওয়ার্ড বসবে। বর্তমান পাসওয়ার্ড মনে না থাকলে নিচে ইমেইলে লিংক পাঠান — লিংক থেকে নিজে নতুন পাসওয়ার্ড বসাতে পারবেন।"
+          : "আপনি Google দিয়ে ঢুকেছেন, এই অ্যাকাউন্টে এখনো পাসওয়ার্ড নেই। এখানে পাসওয়ার্ড বসালে পরে একই ইমেইল ও এই পাসওয়ার্ড দিয়েও লগইন করতে পারবেন।";
+      };
+      window.VRGAuth.onUser(refreshPwForm);
+      pwForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var cur = (document.getElementById("currentPassword") || {}).value || "";
+        var np = (document.getElementById("newPassword") || {}).value || "";
+        var np2 = (document.getElementById("newPassword2") || {}).value || "";
+        if (window.VRGAuth.hasPasswordProvider() && !cur) { pwSay("বর্তমান পাসওয়ার্ড লিখুন।"); return; }
+        if (np.length < 6) { pwSay("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।"); return; }
+        if (np !== np2) { pwSay("দুইবার লেখা নতুন পাসওয়ার্ড মেলেনি — আবার লিখুন।"); return; }
+        var submit = document.getElementById("changePasswordBtn");
+        if (submit) submit.disabled = true;
+        window.VRGAuth.changePassword(cur, np).then(function () {
+          pwSay("✅ পাসওয়ার্ড বসানো হয়েছে — এখন থেকে এই ইমেইল ও নতুন পাসওয়ার্ড দিয়েও লগইন করতে পারবেন।");
+          pwForm.reset(); refreshPwForm(window.VRGAuth.user());
+        }).catch(function (e) {
+          pwSay(window.VRGAuth.passwordErrorMessage(e));
+        }).then(function () { if (submit) submit.disabled = false; });
+      });
+      var pwLinkBtn = document.getElementById("passwordLinkBtn");
+      if (pwLinkBtn) pwLinkBtn.addEventListener("click", function () {
+        var u = window.VRGAuth.user();
+        if (!u || !u.email) { pwSay("আগে লগইন করুন।"); return; }
+        pwLinkBtn.disabled = true;
+        window.VRGAuth.resetPassword(u.email).then(function () {
+          pwSay("✅ পাসওয়ার্ড বসানোর লিংক আপনার ইমেইলে (" + u.email + ") পাঠানো হয়েছে — ইনবক্স (ও স্প্যাম ফোল্ডার) দেখে লিংকে ক্লিক করে নতুন পাসওয়ার্ড বসান।");
+        }).catch(function (e) {
+          pwSay(window.VRGAuth.passwordErrorMessage(e));
+        }).then(function () { pwLinkBtn.disabled = false; });
+      });
+    }
     var resetBtn = document.getElementById("resetBtn");
     if (resetBtn) resetBtn.addEventListener("click", function () {
       var em = (document.getElementById("resetEmail") || {}).value || "";

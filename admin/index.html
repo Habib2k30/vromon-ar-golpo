@@ -170,8 +170,9 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
       <div class="ap-btn-row">
         <button class="ap-btn" type="submit">লগইন</button>
         <button class="ap-btn ap-btn-ghost" type="button" id="apGoogleBtn">Google দিয়ে লগইন</button>
-        <button class="ap-btn ap-btn-ghost" type="button" id="apResetBtn">পাসওয়ার্ড ভুলে গেছি</button>
+        <button class="ap-btn ap-btn-ghost" type="button" id="apResetBtn">পাসওয়ার্ড ভুলে গেছেন / পাসওয়ার্ড সেট করুন</button>
       </div>
+      <p class="ap-note">পাসওয়ার্ড নেই বা ভুলে গেছেন? উপরে নিজের ইমেইল লিখে “পাসওয়ার্ড ভুলে গেছেন / পাসওয়ার্ড সেট করুন” চাপুন — পাসওয়ার্ড বসানোর লিংক ওই ইমেইলেই যাবে, লিংকে ক্লিক করে নিজে নতুন পাসওয়ার্ড বসাতে পারবেন। Google দিয়ে ঢুকলেও পরে প্যানেলের ভেতর থেকে পাসওয়ার্ড যোগ করা যায়।</p>
       <p id="apLoginStatus" class="ap-status" role="status"></p>
     </form>
   </div>
@@ -191,6 +192,25 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
   <div id="apPanel" hidden>
     <p class="ap-note">লগইন: <b id="apWho"></b> <span class="ap-role-badge" id="apRoleBadge"></span> · <button class="ap-btn ap-btn-ghost" type="button" id="apSignOut">সাইন আউট</button>
     · <a href="../" target="_blank" rel="noopener">ওয়েবসাইট দেখুন</a></p>
+    <details class="ap-card" id="apPasswordBox">
+      <summary><b>🔑 পাসওয়ার্ড বদলান / সেট করুন</b></summary>
+      <p class="ap-note" id="apPasswordNote"></p>
+      <form id="apPasswordForm">
+        <div id="apCurrentPasswordRow">
+          <label for="apCurrentPassword">বর্তমান পাসওয়ার্ড</label>
+          <input id="apCurrentPassword" type="password" autocomplete="current-password">
+        </div>
+        <label for="apNewPassword">নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+        <input id="apNewPassword" type="password" autocomplete="new-password">
+        <label for="apNewPassword2">নতুন পাসওয়ার্ড আবার লিখুন</label>
+        <input id="apNewPassword2" type="password" autocomplete="new-password">
+        <div class="ap-btn-row">
+          <button class="ap-btn" type="submit" id="apPasswordBtn">পাসওয়ার্ড বসান</button>
+          <button class="ap-btn ap-btn-ghost" type="button" id="apPasswordLinkBtn">ইমেইলে পাসওয়ার্ড বসানোর লিংক পাঠান</button>
+        </div>
+        <p id="apPasswordStatus" class="ap-status" role="status"></p>
+      </form>
+    </details>
     <nav class="ap-tabs" aria-label="অ্যাডমিন মেনু">
       <button type="button" class="ap-tab ap-tab-on" data-ap-tab="dash">📊 ড্যাশবোর্ড</button>
       <button type="button" class="ap-tab" data-ap-tab="posts">📝 পোস্ট</button>
@@ -604,10 +624,10 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
   </div>
 </div>
 <div id="apPrintReport" aria-hidden="true"></div>
-<script src="../js/admin-posts.js?v=20261220domain"></script>
-<script src="../js/post-editor.js?v=20261220domain"></script>
-<script src="../js/auth.js?v=20261220domain"></script>
-<script src="../js/admin-stats.js?v=20261220domain"></script>
-<script src="../js/admin-panel.js?v=20261220domain"></script>
+<script src="../js/admin-posts.js?v=20261220googlefix"></script>
+<script src="../js/post-editor.js?v=20261220googlefix"></script>
+<script src="../js/auth.js?v=20261220googlefix"></script>
+<script src="../js/admin-stats.js?v=20261220googlefix"></script>
+<script src="../js/admin-panel.js?v=20261220googlefix"></script>
 </body>
 </html>
