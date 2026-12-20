@@ -5,9 +5,15 @@ rules_version = '2';
 // Firestore Database → Rules-এ এই পুরোটা বসিয়ে Publish করতে হবে।
 // সাধারণ ইউজার: শুধু নিজের তথ্য (users/{নিজের uid}) পড়তে/লিখতে পারবে,
 // তাও শুধু নিচের অনুমোদিত ফিল্ডগুলো, নির্দিষ্ট আকারের মধ্যে।
-// অ্যাডমিন (habibexpress4@gmail.com, ইমেইল যাচাই করা থাকতে হবে):
-// সব ইউজারের তথ্য পড়তে পারবে ও নোটিফিকেশন পাঠাতে/মুছতে পারবে।
-// notifications: সবাই পড়তে পারবে (বেল 🔔), লেখা/মুছা শুধু অ্যাডমিন।
+// মূল অ্যাডমিন (habibexpress4@gmail.com, ইমেইল যাচাই করা থাকতে হবে):
+// সব ইউজারের তথ্য পড়তে পারবে, নোটিফিকেশন পাঠাতে/মুছতে পারবে এবং
+// একমাত্র তিনিই টিমের রোল (roles) যোগ/বদল/সরাতে পারবেন।
+// রোল: roles/{email} ডকে admin / moderator / audit।
+//   Admin — প্যানেলের সব (রোল বদল ছাড়া); Moderator — পোস্ট/হোটেল
+//   যোগ-এডিট ও ভিউ, মুছতে পারবে না; Audit — শুধু ড্যাশবোর্ড/ভিউ/হিসাব।
+// notifications: সবাই পড়তে পারবে (বেল 🔔), লেখা/মুছা শুধু মূল অ্যাডমিন।
+// ⚠️ রোল ও দৈনিক ভিউ রিপোর্ট চালু হতে এই ফাইলটা Firebase Console-এ
+// Publish করতেই হবে — Publish না করলে roles/viewsDaily-তে প্রবেশ বন্ধ থাকবে।
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -17,6 +23,30 @@ service cloud.firestore {
         && request.auth.token.email == 'habibexpress4@gmail.com'
         && 'email_verified' in request.auth.token
         && request.auth.token.email_verified == true;
+    }
+
+    // লগইন ইমেইল (ছোট হাতের) — roles ডকের আইডি এটাই
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function verified() {
+      return request.auth != null
+        && 'email' in request.auth.token
+        && 'email_verified' in request.auth.token
+        && request.auth.token.email_verified == true;
+    }
+    function hasRole(role) {
+      return verified()
+        && exists(/databases/$(database)/documents/roles/$(myEmail()))
+        && get(/databases/$(database)/documents/roles/$(myEmail())).data.role == role;
+    }
+    // প্যানেলে ঢুকতে পারবে: মূল অ্যাডমিন অথবা যেকোনো রোল
+    function isStaff() {
+      return isAdmin() || hasRole('admin') || hasRole('moderator') || hasRole('audit');
+    }
+    // হিসাব (ইউজার তালিকা/সাবস্ক্রাইবার) দেখতে পারবে: মূল অ্যাডমিন/Admin/Audit
+    function canSeeStats() {
+      return isAdmin() || hasRole('admin') || hasRole('audit');
     }
 
     // ঐচ্ছিক স্ট্রিং ফিল্ড: থাকলে স্ট্রিং হতে হবে ও দৈর্ঘ্যের সীমার মধ্যে
@@ -72,9 +102,9 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      // নিজের তথ্য নিজে; অ্যাডমিন সবার তথ্য পড়তে পারবে
+      // নিজের তথ্য নিজে; হিসাব দেখার রোল থাকলে সবার তথ্য পড়তে পারবে
       allow read: if request.auth != null
-        && (request.auth.uid == userId || isAdmin());
+        && (request.auth.uid == userId || canSeeStats());
       // লেখা/বদলানো শুধু নিজের তথ্যে, অনুমোদিত ফিল্ড ও আকারের মধ্যে
       allow create, update: if request.auth != null
         && request.auth.uid == userId
@@ -111,9 +141,9 @@ service cloud.firestore {
     }
 
     // পোস্ট ভিউ (আনুমানিক): যে কেউ শুধু count ঠিক +১ করতে পারবে,
-    // সংখ্যা পড়া শুধু অ্যাডমিনের। বদলানো/মুছা অন্য কারো নয়।
+    // সংখ্যা পড়া রোল থাকলেই (Admin/Moderator/Audit)। মুছা শুধু মূল অ্যাডমিন।
     match /views/{slug} {
-      allow read: if isAdmin();
+      allow read: if isStaff();
       allow create: if slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
         && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
         && request.resource.data.count == 1
@@ -129,7 +159,7 @@ service cloud.firestore {
     // ব্রাউজারের টোকেন জমা দিতে পারবে, তবে শুধু নিচের ফিল্ড/আকারে।
     // ডকুমেন্ট আইডি টোকেনের SHA-256 হ্যাশ — অনুমান করা যায় না, তাই
     // নিজের টোকেন মুছতে (unsubscribe) delete খোলা রাখা হয়েছে।
-    // টোকেনের তালিকা পড়া শুধু অ্যাডমিনের।
+    // টোকেনের তালিকা পড়া মূল অ্যাডমিন/Admin/Audit-এর।
     function validPushToken(d) {
       return d.keys().hasOnly(['token', 'lang', 'userAgent', 'updatedAt'])
         && 'token' in d
@@ -142,10 +172,51 @@ service cloud.firestore {
     }
 
     match /pushTokens/{tokenId} {
-      allow read: if isAdmin();
+      allow read: if canSeeStats();
       allow create, update: if tokenId.matches('^[a-f0-9]{64}$')
         && validPushToken(request.resource.data);
       allow delete: if tokenId.matches('^[a-f0-9]{64}$');
+    }
+
+    // টিমের রোল: roles/{email} — শুধু মূল অ্যাডমিন যোগ/বদল/সরাতে পারবেন।
+    // মূল অ্যাডমিনের নিজের ইমেইলে রোল ডক বানানো/মুছা যাবে না (তিনি সবসময় Admin)।
+    // নিজের রোল নিজে পড়তে পারবে (প্যানেলে ঢোকার যাচাই), তালিকা শুধু মূল অ্যাডমিন।
+    function validRoleDoc(email, d) {
+      return d.keys().hasOnly(['email', 'role', 'addedBy', 'updatedAt'])
+        && d.email == email
+        && d.role in ['admin', 'moderator', 'audit']
+        && d.addedBy == 'habibexpress4@gmail.com'
+        && (!('updatedAt' in d) || d.updatedAt is timestamp);
+    }
+    match /roles/{email} {
+      allow get: if isAdmin() || (verified() && myEmail() == email);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && email != 'habibexpress4@gmail.com'
+        && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && email == email.lower()
+        && validRoleDoc(email, request.resource.data);
+      allow delete: if isAdmin() && email != 'habibexpress4@gmail.com';
+    }
+
+    // দৈনিক ভিউ রেকর্ড (তারিখের রিপোর্টের জন্য): viewsDaily/{তারিখ_slug}
+    // যে কেউ শুধু count ঠিক +১ করতে পারবে; পড়া রোল থাকলেই।
+    function validDaily(id, d) {
+      return d.keys().hasOnly(['date', 'slug', 'count', 'updatedAt'])
+        && d.date is string
+        && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.slug is string
+        && d.slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && id == d.date + '_' + d.slug
+        && d.updatedAt is timestamp;
+    }
+    match /viewsDaily/{daySlug} {
+      allow read: if isStaff();
+      allow create: if validDaily(daySlug, request.resource.data)
+        && request.resource.data.count == 1;
+      allow update: if validDaily(daySlug, request.resource.data)
+        && request.resource.data.count == resource.data.count + 1;
+      allow delete: if isAdmin();
     }
 
     // অন্য সব জায়গায় প্রবেশ বন্ধ

@@ -94,6 +94,28 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .ap-cat-row{padding:10px 0;border-bottom:1px solid var(--line)}
 .ap-cat-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ap-cat-head small{color:var(--muted)}
+.ap-role-badge{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.9rem}
+.ap-period{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+.ap-period .ap-tab{padding:7px 14px}
+.ap-period input[type=date]{width:auto;padding:8px 10px}
+.ap-role-form{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end}
+.ap-role-form label{margin-top:0}
+.ap-role-sel{width:auto;min-width:150px}
+#apPrintReport{display:none}
+@media print{
+  body{background:#fff}
+  .ap-wrap{display:none!important}
+  #apPrintReport{display:block;font-family:"BnDigits","Hind Siliguri","Noto Sans Bengali",sans-serif;color:#141414;padding:24px}
+  #apPrintReport h1{color:#0d47a1;font-size:22px;margin:0 0 4px}
+  #apPrintReport h2{color:#0d47a1;font-size:16px;margin:20px 0 8px}
+  #apPrintReport table{width:100%;border-collapse:collapse;font-size:13px}
+  #apPrintReport th,#apPrintReport td{border:1px solid #d7e3f2;padding:6px 8px;text-align:left}
+  #apPrintReport th{background:#eef5fe}
+  #apPrintReport .pr-meta{color:#5b6470}
+  #apPrintReport .pr-stats{display:flex;gap:24px;flex-wrap:wrap;margin:12px 0}
+  #apPrintReport .pr-stats b{color:#0d47a1;font-size:20px;display:block}
+}
+@media(max-width:720px){.ap-role-form{grid-template-columns:1fr}}
 @media(max-width:720px){.ap-grid2,.ap-filters,.ap-dash-grid{grid-template-columns:1fr}.ap-head h1{font-size:1.15rem}.ap-stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.ap-view-tools{grid-template-columns:1fr 1fr}.ap-view-tools input{grid-column:1/-1}.ap-view-row{grid-template-columns:36px 1fr auto;gap:9px}.ap-view-rank{width:32px;height:32px}}
 </style>
 </head>
@@ -106,7 +128,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 
   <div id="apLogin" class="ap-card ap-login">
     <h2>🔐 লগইন করুন</h2>
-    <p class="ap-note">শুধু অ্যাডমিনের জন্য। ইমেইলই ইউজারনেম।</p>
+    <p class="ap-note">শুধু টিমের জন্য — Admin / Moderator / Audit রোল দেওয়া থাকলেই ঢুকতে পারবেন। ইমেইলই ইউজারনেম, ইমেইল যাচাই করা থাকতে হবে।</p>
     <form id="apLoginForm">
       <label for="apEmail">ইমেইল</label>
       <input id="apEmail" type="email" autocomplete="username" required>
@@ -121,14 +143,20 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
     </form>
   </div>
 
+  <div id="apChecking" class="ap-card ap-login" hidden>
+    <h2>⏳ রোল যাচাই হচ্ছে…</h2>
+    <p class="ap-note">একটু অপেক্ষা করুন।</p>
+  </div>
+
   <div id="apDenied" class="ap-card ap-login" hidden>
     <h2>⛔ প্রবেশ নেই</h2>
-    <p><b id="apDeniedWho"></b> অ্যাডমিন অ্যাকাউন্ট নয়, তাই প্যানেল খুলবে না। অ্যাডমিন ইমেইল দিয়ে লগইন করুন (ইমেইল যাচাই করা থাকতে হবে)।</p>
+    <p><b id="apDeniedWho"></b></p>
+    <p id="apDeniedMsg">এই ইমেইলে কোনো রোল দেওয়া নেই, তাই প্যানেল খুলবে না। মূল অ্যাডমিন রোল দিলে (Admin / Moderator / Audit) তবেই ঢুকতে পারবেন। ইমেইল যাচাই করা থাকতে হবে।</p>
     <button class="ap-btn" type="button" id="apDeniedSignOut">সাইন আউট</button>
   </div>
 
   <div id="apPanel" hidden>
-    <p class="ap-note">লগইন: <b id="apWho"></b> · <button class="ap-btn ap-btn-ghost" type="button" id="apSignOut">সাইন আউট</button>
+    <p class="ap-note">লগইন: <b id="apWho"></b> <span class="ap-role-badge" id="apRoleBadge"></span> · <button class="ap-btn ap-btn-ghost" type="button" id="apSignOut">সাইন আউট</button>
     · <a href="../" target="_blank" rel="noopener">ওয়েবসাইট দেখুন</a></p>
     <nav class="ap-tabs" aria-label="অ্যাডমিন মেনু">
       <button type="button" class="ap-tab ap-tab-on" data-ap-tab="dash">📊 ড্যাশবোর্ড</button>
@@ -139,6 +167,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
       <button type="button" class="ap-tab" data-ap-tab="station">🚆 ট্রেন স্টেশন</button>
       <button type="button" class="ap-tab" data-ap-tab="views">👁️ ভিউ</button>
       <button type="button" class="ap-tab" data-ap-tab="trash">🗑️ ট্র্যাশ</button>
+      <button type="button" class="ap-tab" data-ap-tab="roles">👥 রোল/টিম</button>
     </nav>
     <p id="apStatus" class="ap-status" role="status"></p>
 
@@ -154,7 +183,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
           <div class="ap-stat"><b id="apStatUsers">—</b>রেজিস্টার্ড ইউজার</div>
           <div class="ap-stat ap-stat-link" data-ap-goto="views" title="ভিউয়ের তালিকা দেখুন"><b id="apStatViews">—</b>আনুমানিক ভিউ<small>সঠিক হিসাব GA4-তে</small></div>
           <div class="ap-stat"><b id="apStatPush">—</b>নোটিফিকেশন সাবস্ক্রাইবার</div>
-          <div class="ap-stat ap-stat-link" data-ap-goto="trash" title="ট্র্যাশ দেখুন"><b id="apStatTrash">—</b>ট্র্যাশে পোস্ট<small id="apStatTrashNote"></small></div>
+          <div class="ap-stat ap-stat-link" id="apStatTrashCard" data-ap-goto="trash" title="ট্র্যাশ দেখুন"><b id="apStatTrash">—</b>ট্র্যাশে পোস্ট<small id="apStatTrashNote"></small></div>
         </div>
         <div class="ap-btn-row">
           <button type="button" class="ap-btn" id="apNewPostBtn">✍️ নতুন পোস্ট লিখুন</button>
@@ -218,6 +247,16 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
         <details>
           <summary>⚙️ একবারের সেটআপ নোট (ভিউ কাউন্টার)</summary>
           <p>ভিউ গণনা চালু করতে একবার Firebase Console → Firestore Database → Rules-এ সাইটের <b>firestore.rules</b> ফাইলের পুরোটা বসিয়ে <b>Publish</b> করতে হবে (PC থেকে)। তার আগে ভিউ জমবে না, বাকি সব চলবে।</p>
+        </details>
+        <details id="apRolesSetup">
+          <summary>👥 রোল চালু করা (Admin / Moderator / Audit) — একবারের সেটআপ</summary>
+          <p><b>⚠️ আগে Firestore Rules Publish করতে হবে:</b> এখনকার প্রকাশিত Rules-এ <b>roles</b> ও <b>viewsDaily</b> কালেকশনের অনুমতি নেই — তাই Rules Publish না করা পর্যন্ত রোল যোগ করা যাবে না, রোল পাওয়া কেউ প্যানেলে ঢুকতেও পারবে না, আর তারিখের ভিউ রিপোর্টও জমবে না।</p>
+          <ol>
+            <li>PC থেকে <a href="https://console.firebase.google.com/project/vromon-ar-golpo/firestore/rules" target="_blank" rel="noopener">Firebase Console → Firestore Database → Rules</a> খুলুন।</li>
+            <li>সাইটের <b>firestore.rules</b> ফাইলের পুরোটা কপি করে ওখানে বসিয়ে <b>Publish</b> চাপুন।</li>
+            <li>তারপর এই প্যানেলের <b>👥 রোল/টিম</b> ট্যাব থেকে ইমেইল দিয়ে রোল দিন। যাকে রোল দেবেন, তাঁকে ওই ইমেইল দিয়ে সাইটে অ্যাকাউন্ট খুলে <b>ইমেইল যাচাই</b> করতে হবে।</li>
+          </ol>
+          <p>মূল অ্যাডমিন (habibexpress4@gmail.com) সবসময় Admin — তাঁকে সরানো বা নামানো যায় না। রোল যোগ/বদল/সরানো শুধু মূল অ্যাডমিনই করতে পারেন।</p>
         </details>
         <details>
           <summary>🔔 পুশ নোটিফিকেশন পাঠানো (নতুন পোস্টের খবর)</summary>
@@ -398,6 +437,21 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
           <div class="ap-stat"><b id="apViewUsers">—</b>রেজিস্টার্ড ইউজার</div>
           <div class="ap-stat"><b id="apViewPush">—</b>নোটিফিকেশন সাবস্ক্রাইবার</div>
         </div>
+        <div class="ap-period" role="group" aria-label="রিপোর্টের সময়">
+          <b>রিপোর্টের সময়:</b>
+          <button type="button" class="ap-tab ap-tab-on" data-ap-period="all">সব সময়</button>
+          <button type="button" class="ap-tab" data-ap-period="today">আজ</button>
+          <button type="button" class="ap-tab" data-ap-period="week">এই সপ্তাহ</button>
+          <button type="button" class="ap-tab" data-ap-period="month">এই মাস</button>
+          <button type="button" class="ap-tab" data-ap-period="custom">তারিখ বেছে নিন</button>
+          <span id="apCustomRange" hidden>
+            <input type="date" id="apFromDate" aria-label="শুরুর তারিখ"> থেকে
+            <input type="date" id="apToDate" aria-label="শেষের তারিখ"> পর্যন্ত
+            <button type="button" class="ap-btn ap-btn-ghost" id="apCustomGo">রিপোর্ট দেখুন</button>
+          </span>
+          <button type="button" class="ap-btn" id="apPdfBtn">📄 PDF ডাউনলোড</button>
+        </div>
+        <p class="ap-note" id="apPeriodNote">“সব সময়” মানে মোট ভিউ। আজ/সপ্তাহ/মাস/custom রিপোর্ট আসে <b>দৈনিক ভিউ রেকর্ড</b> থেকে — দৈনিক রেকর্ড চালু হওয়ার আগের ভিউ তারিখে ভাগ করা নেই, সেগুলো শুধু মোট সংখ্যাতেই আছে। তাই তারিখের রিপোর্টে পুরোনো ভিউ দেখা যাবে না, এটা ভুল নয়।</p>
         <div class="ap-view-tools">
           <input id="apViewSearch" type="search" placeholder="পোস্ট খুঁজুন (নাম/জেলা/ক্যাটাগরি/slug)…" aria-label="ভিউ তালিকায় পোস্ট খুঁজুন">
           <button type="button" class="ap-btn ap-btn-ghost" id="apViewRefresh">🔄 রিফ্রেশ</button>
@@ -418,6 +472,33 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
       </div>
     </section>
 
+    <section data-ap-page="roles" hidden>
+      <div class="ap-card">
+        <h2>👥 রোল / টিম</h2>
+        <p class="ap-note">ইমেইল দিয়ে টিমের সদস্য যোগ করুন। যাকে রোল দেবেন, তাঁকে ওই ইমেইল দিয়ে সাইটে অ্যাকাউন্ট খুলে <b>ইমেইল যাচাই</b> করতে হবে — তারপর তিনি এই প্যানেলে ঢুকতে পারবেন। রোল না থাকলে কেউ প্যানেলে ঢুকতে পারবে না।</p>
+        <ul>
+          <li><b>🛡️ Admin</b> — প্যানেলের সবকিছু (পোস্ট/হোটেল/কাউন্টার/স্টেশন, ট্র্যাশ, ভিউ)। রোল বদলানো শুধু মূল অ্যাডমিনের হাতে।</li>
+          <li><b>🧑‍💼 Moderator</b> — পোস্ট ও হোটেল যোগ/এডিট, কাউন্টার/স্টেশন, ভিউ দেখা। <b>মুছতে পারবে না</b> (ট্র্যাশ ট্যাবই থাকবে না)।</li>
+          <li><b>🔍 Audit</b> — শুধু ড্যাশবোর্ড ও ভিউ/হিসাব দেখা, তারিখের রিপোর্ট ও PDF ডাউনলোড। কিছু বদলাতে পারবে না।</li>
+        </ul>
+        <p class="ap-note">⚠️ <b>জরুরি সতর্কতা:</b> পোস্ট প্রকাশ হয় GitHub টোকেন দিয়ে। Moderator/Admin-কে প্রকাশ করতে হলে তাঁর নিজের GitHub টোকেন লাগবে — আর GitHub টোকেন যার হাতে, তিনি চাইলে repo-তে সরাসরি মুছতেও পারেন (প্যানেলের বাইরে)। তাই টোকেন/রোল শুধু বিশ্বস্ত মানুষকেই দিন।</p>
+        <p class="ap-note">⚠️ রোল কাজ করতে আগে Firebase Console-এ নতুন <b>firestore.rules</b> Publish করতে হবে (ড্যাশবোর্ডের “রোল চালু করা” নোট দেখুন)। Publish না হলে রোল সেভ হবে না।</p>
+        <form id="apRoleForm" class="ap-role-form">
+          <div><label for="apRoleEmail">ইমেইল *</label><input id="apRoleEmail" type="email" placeholder="name@example.com" required></div>
+          <div><label for="apRoleSelect">রোল</label>
+            <select id="apRoleSelect">
+              <option value="moderator">🧑‍💼 Moderator</option>
+              <option value="admin">🛡️ Admin</option>
+              <option value="audit">🔍 Audit</option>
+            </select></div>
+          <button class="ap-btn" type="submit">রোল দিন</button>
+        </form>
+        <p id="apRoleStatus" class="ap-status" role="status"></p>
+        <div class="ap-btn-row"><button type="button" class="ap-btn ap-btn-ghost" id="apRoleRefresh">🔄 তালিকা রিফ্রেশ</button></div>
+        <div id="apRoleList"><p class="ap-empty">লোড হচ্ছে…</p></div>
+      </div>
+    </section>
+
     <section data-ap-page="trash" hidden>
       <div class="ap-card">
         <h2>🗑️ ট্র্যাশ</h2>
@@ -428,10 +509,11 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
     </section>
   </div>
 </div>
-<script src="../js/admin-posts.js?v=20261220viewsinfo"></script>
-<script src="../js/post-editor.js?v=20261220viewsinfo"></script>
-<script src="../js/auth.js?v=20261220viewsinfo"></script>
-<script src="../js/admin-stats.js?v=20261220viewsinfo"></script>
-<script src="../js/admin-panel.js?v=20261220viewsinfo"></script>
+<div id="apPrintReport" aria-hidden="true"></div>
+<script src="../js/admin-posts.js?v=20261220roles"></script>
+<script src="../js/post-editor.js?v=20261220roles"></script>
+<script src="../js/auth.js?v=20261220roles"></script>
+<script src="../js/admin-stats.js?v=20261220roles"></script>
+<script src="../js/admin-panel.js?v=20261220roles"></script>
 </body>
 </html>

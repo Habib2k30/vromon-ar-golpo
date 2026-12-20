@@ -1,5 +1,6 @@
 // ভ্রমণ আর গল্প — অ্যাডমিন প্যানেল (/admin)
-// লগইন: Firebase, শুধু যাচাই করা অ্যাডমিন ইমেইল। প্রকাশ: GitHub Contents API
+// লগইন: Firebase; মূল অ্যাডমিন অথবা রোল (Admin/Moderator/Audit) থাকলেই ঢোকা যাবে।
+// Moderator মুছতে পারবে না, Audit শুধু ড্যাশবোর্ড/ভিউ। প্রকাশ: GitHub Contents API
 // দিয়ে স্ট্যাটিক ফাইল → অটো বিল্ড (SEO/AdSense নিরাপদ)। GitHub টোকেন শুধু
 // এই ট্যাবের sessionStorage-এ থাকে।
 (function () {
@@ -12,6 +13,19 @@
   var CATEGORIES = ["দর্শনীয় স্থান","জেলা গাইড","হোটেল ও রিসোর্ট","বিশ্বভ্রমণ","ভ্রমণ টিপস"];
   var editing = { slug: "", sha: "", enSha: "" };
   var viewsData = null;
+  // রোল: "owner" (মূল অ্যাডমিন) | "admin" | "moderator" | "audit"
+  var myRole = null;
+  var ROLE_LABEL = { owner: "👑 মূল অ্যাডমিন", admin: "🛡️ Admin",
+    moderator: "🧑‍💼 Moderator", audit: "🔍 Audit" };
+  var ROLE_TABS = {
+    owner: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "trash", "roles"],
+    admin: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "trash"],
+    moderator: ["dash", "posts", "editor", "hotel", "counter", "station", "views"],
+    audit: ["dash", "views"]
+  };
+  function canWrite() { return myRole === "owner" || myRole === "admin" || myRole === "moderator"; }
+  function canDelete() { return myRole === "owner" || myRole === "admin"; }
+  function tabAllowed(name) { return (ROLE_TABS[myRole] || []).indexOf(name) !== -1; }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -85,24 +99,62 @@
     });
   }
 
-  // ---------- লগইন গেট ----------
+  // ---------- লগইন গেট (রোল যাচাইসহ) ----------
+  var gateSeq = 0;
   function gate(user) {
-    var login = $("apLogin"), panel = $("apPanel"), denied = $("apDenied");
+    var login = $("apLogin"), panel = $("apPanel"), denied = $("apDenied"),
+        checking = $("apChecking");
     if (!login) return;
-    if (user && window.VRGAuth && VRGAuth.isAdmin(user)) {
-      login.hidden = true; denied.hidden = true; panel.hidden = false;
-      $("apWho").textContent = user.email;
-      initPanel();
-    } else if (user) {
-      login.hidden = true; panel.hidden = true; denied.hidden = false;
-      $("apDeniedWho").textContent = user.email || "";
-    } else {
+    var seq = ++gateSeq;
+    if (!user || !window.VRGAuth) {
+      myRole = null;
       login.hidden = false; panel.hidden = true; denied.hidden = true;
+      if (checking) checking.hidden = true;
+      return;
     }
+    login.hidden = true; panel.hidden = true; denied.hidden = true;
+    if (checking) checking.hidden = false;
+    VRGAuth.loadMyRole().then(function (r) {
+      if (seq !== gateSeq) return; // এর মধ্যে লগইন অবস্থা বদলে গেছে
+      if (checking) checking.hidden = true;
+      if (r.role) {
+        myRole = r.role;
+        denied.hidden = true; panel.hidden = false;
+        $("apWho").textContent = user.email;
+        $("apRoleBadge").textContent = ROLE_LABEL[myRole] || myRole;
+        initPanel();
+        applyRoleUI();
+      } else {
+        myRole = null;
+        panel.hidden = true; denied.hidden = false;
+        $("apDeniedWho").textContent = user.email || "";
+        $("apDeniedMsg").textContent =
+          r.error === "email-not-verified"
+            ? "আগে ইমেইল যাচাই করুন — যাচাইয়ের লিংক আপনার ইমেইলে গেছে। যাচাই না হলে রোল থাকলেও প্যানেল খুলবে না।"
+            : r.error
+              ? "রোল যাচাই করা যায়নি। মূল অ্যাডমিনকে বলুন Firebase Console-এ নতুন firestore.rules Publish করতে — Publish না হলে রোল কাজ করবে না। তারপর আবার লগইন করুন।"
+              : "এই ইমেইলে কোনো রোল দেওয়া নেই, তাই প্যানেল খুলবে না। মূল অ্যাডমিন রোল দিলে (Admin / Moderator / Audit) তবেই ঢুকতে পারবেন।";
+      }
+    });
+  }
+  // রোল অনুযায়ী ট্যাব/বাটন দেখানো-লুকানো
+  function applyRoleUI() {
+    document.querySelectorAll("[data-ap-tab]").forEach(function (b) {
+      b.hidden = !tabAllowed(b.getAttribute("data-ap-tab"));
+    });
+    var newBtn = $("apNewPostBtn"); if (newBtn) newBtn.hidden = !canWrite();
+    var tokenBox = $("apTokenBox"); if (tokenBox) tokenBox.hidden = !canWrite();
+    var trashCard = $("apStatTrashCard"); if (trashCard) trashCard.hidden = !canDelete();
+    var rolesSetup = $("apRolesSetup"); if (rolesSetup) rolesSetup.hidden = myRole !== "owner";
+    // যে ট্যাবে আছি সেটা এই রোলে না থাকলে ড্যাশবোর্ডে ফেরত
+    var current = document.querySelector("[data-ap-page]:not([hidden])");
+    if (!current || !tabAllowed(current.getAttribute("data-ap-page"))) showTab("dash");
+    renderDash();
   }
 
   // ---------- ট্যাব ----------
   function showTab(name) {
+    if (myRole && !tabAllowed(name)) name = "dash";
     document.querySelectorAll("[data-ap-tab]").forEach(function (b) {
       b.classList.toggle("ap-tab-on", b.getAttribute("data-ap-tab") === name);
     });
@@ -112,6 +164,7 @@
     if (name === "posts") renderPosts();
     if (name === "trash") renderTrash();
     if (name === "views") renderViews();
+    if (name === "roles") renderRoles();
   }
 
   // ---------- ড্যাশবোর্ড ----------
@@ -136,7 +189,7 @@
         " · " + esc(p.date || "") + "</small></div>" +
         '<div class="ap-row-btns">' +
         '<a class="ap-btn ap-btn-ghost" href="../posts/' + esc(p.slug) + '" target="_blank" rel="noopener">দেখুন</a>' +
-        '<button type="button" class="ap-btn" data-ap-edit="' + esc(p.slug) + '">এডিট</button>' +
+        (canWrite() ? '<button type="button" class="ap-btn" data-ap-edit="' + esc(p.slug) + '">এডিট</button>' : "") +
         "</div></div>";
     }).join("") || '<p class="ap-empty">পোস্ট নেই।</p>';
     // ছবি ছাড়া পোস্টের সতর্কতা
@@ -148,7 +201,7 @@
           "<small>posts/" + esc(p.slug) + "</small></div>" +
           '<div class="ap-row-btns">' +
           '<a class="ap-btn ap-btn-ghost" href="../posts/' + esc(p.slug) + '" target="_blank" rel="noopener">দেখুন</a>' +
-          '<button type="button" class="ap-btn" data-ap-edit="' + esc(p.slug) + '">ছবি বসান</button>' +
+          (canWrite() ? '<button type="button" class="ap-btn" data-ap-edit="' + esc(p.slug) + '">ছবি বসান</button>' : "") +
           "</div></div>";
       }).join("");
     }
@@ -172,8 +225,10 @@
         setStat("apStatPush", bnNum(n));
       }).catch(function () { setStat("apStatPush", "—"); });
     }
-    // ট্র্যাশের সংখ্যা — GitHub টোকেন থাকলেই পড়া যায়
-    if (token()) {
+    // ট্র্যাশের সংখ্যা — Admin/মূল অ্যাডমিনের জন্য, GitHub টোকেন থাকলেই পড়া যায়
+    if (!canDelete()) {
+      setStat("apStatTrash", "—"); setStat("apStatTrashNote", "");
+    } else if (token()) {
       setStat("apStatTrashNote", "");
       gh("content/trash?ref=" + BRANCH).then(function (items) {
         var mds = (Array.isArray(items) ? items : []).filter(function (i) { return /\.md$/.test(i.name); });
@@ -204,9 +259,9 @@
         " · " + esc(p.date || "") + " · posts/" + esc(p.slug) + "</small></div>" +
         '<div class="ap-row-btns">' +
         '<a class="ap-btn ap-btn-ghost" href="../posts/' + esc(p.slug) + '" target="_blank" rel="noopener">দেখুন</a>' +
-        '<button type="button" class="ap-btn" data-ap-edit="' + esc(p.slug) + '">এডিট</button>' +
-        '<button type="button" class="ap-btn ap-btn-danger" data-ap-trash="' + esc(p.slug) +
-        '" data-ap-title="' + esc(p.title) + '">ট্র্যাশে পাঠান</button></div></div>';
+        (canWrite() ? '<button type="button" class="ap-btn" data-ap-edit="' + esc(p.slug) + '">এডিট</button>' : "") +
+        (canDelete() ? '<button type="button" class="ap-btn ap-btn-danger" data-ap-trash="' + esc(p.slug) +
+        '" data-ap-title="' + esc(p.title) + '">ট্র্যাশে পাঠান</button>' : "") + "</div></div>";
     }).join("") || '<p class="ap-empty">কোনো পোস্ট মিলল না।</p>';
   }
 
@@ -323,6 +378,7 @@
   }
   function publish(ev) {
     ev.preventDefault();
+    if (!canWrite()) { say("apStatus", "আপনার রোলে পোস্ট প্রকাশ করা যাবে না।"); return; }
     var f = fields();
     if (!f.title) { say("apStatus", "শিরোনাম লিখুন।"); return; }
     if (!f.slug) { say("apStatus", "ইংরেজি ঠিকানা (slug) লিখুন — যেমন: new-place-guide"); return; }
@@ -424,6 +480,7 @@
 
   // ---------- ট্র্যাশ (৩০ দিন) ----------
   function trashPost(slug, title) {
+    if (!canDelete()) { say("apStatus", "আপনার রোলে পোস্ট মুছা যাবে না।"); return; }
     if (!window.confirm("“" + (title || slug) + "” ট্র্যাশে পাঠাবেন? ৩০ দিনের মধ্যে ফেরত আনা যাবে, তারপর নিজে নিজে মুছে যাবে।")) return;
     if (!needToken("apStatus")) return;
     say("apStatus", "ট্র্যাশে পাঠানো হচ্ছে…");
@@ -480,6 +537,7 @@
     });
   }
   function restorePost(slug) {
+    if (!canDelete()) { say("apTrashStatus", "আপনার রোলে এটা করা যাবে না।"); return; }
     if (!needToken("apTrashStatus")) return;
     say("apTrashStatus", "ফেরত আনা হচ্ছে…");
     getFile("content/trash/" + slug + ".md").then(function (cur) {
@@ -497,6 +555,7 @@
     }).catch(function (e) { say("apTrashStatus", ghError(e, "ফেরত আনা")); });
   }
   function purgePost(slug) {
+    if (!canDelete()) { say("apTrashStatus", "আপনার রোলে মুছা যাবে না।"); return; }
     if (!window.confirm("“" + slug + "” একেবারে মুছে ফেলবেন? আর ফেরত আনা যাবে না।")) return;
     if (!needToken("apTrashStatus")) return;
     getFile("content/trash/" + slug + ".md").then(function (cur) {
@@ -527,7 +586,7 @@
       return (r.title + " " + r.slug + " " + r.category + " " + r.district).toLowerCase().indexOf(q) !== -1;
     });
     if (!viewRows.length) {
-      box.innerHTML = '<p class="ap-empty">এখনো ভিউ জমেনি। Firestore Rules Publish করা না থাকলে ভিউ গুনবে না — ড্যাশবোর্ডের নোট দেখুন।</p>';
+      box.innerHTML = '<p class="ap-empty">' + (viewPeriod.kind === "all" ? "এখনো ভিউ জমেনি। Firestore Rules Publish করা না থাকলে ভিউ গুনবে না — ড্যাশবোর্ডের নোট দেখুন।" : "এই সময়ে দৈনিক ভিউ রেকর্ড নেই। দৈনিক রেকর্ড চালু হওয়ার আগের ভিউ তারিখের রিপোর্টে আসবে না — “সব সময়”তে মোট সংখ্যা দেখুন।") + "</p>";
       return;
     }
     if (!rows.length) {
@@ -579,6 +638,82 @@
         '<div class="ap-bar"><i style="width:' + (c.views ? Math.max(3, Math.round((c.views / max) * 100)) : 0) + '%"></i></div></div>';
     }).join("");
   }
+  // তারিখের রিপোর্ট: সব সময় = মোট সংখ্যা (views), বাকি = দৈনিক রেকর্ড (viewsDaily)
+  var viewPeriod = { kind: "all", from: "", to: "", label: "সব সময় (মোট ভিউ)" };
+  function dhakaToday() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka",
+        year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function addDays(iso, n) {
+    var d = new Date(iso + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function periodRange(kind) {
+    var today = dhakaToday();
+    if (kind === "today") return { from: today, to: today, label: "আজ (" + today + ")" };
+    if (kind === "week") {
+      var dow = new Date(today + "T12:00:00Z").getUTCDay(); // রবিবার থেকে সপ্তাহ
+      var from = addDays(today, -dow);
+      return { from: from, to: today, label: "এই সপ্তাহ (" + from + " থেকে " + today + ")" };
+    }
+    if (kind === "month") {
+      var f = today.slice(0, 8) + "01";
+      return { from: f, to: today, label: "এই মাস (" + f + " থেকে " + today + ")" };
+    }
+    return null;
+  }
+  function setPeriod(kind, from, to) {
+    document.querySelectorAll("[data-ap-period]").forEach(function (b) {
+      b.classList.toggle("ap-tab-on", b.getAttribute("data-ap-period") === kind);
+    });
+    $("apCustomRange").hidden = kind !== "custom";
+    if (kind === "all") {
+      viewPeriod = { kind: "all", from: "", to: "", label: "সব সময় (মোট ভিউ)" };
+    } else if (kind === "custom") {
+      viewPeriod = { kind: "custom", from: from || "", to: to || "",
+        label: "তারিখ: " + (from || "…") + " থেকে " + (to || "…") };
+    } else {
+      var r = periodRange(kind);
+      viewPeriod = { kind: kind, from: r.from, to: r.to, label: r.label };
+    }
+    renderViews();
+  }
+  var lastReport = null; // PDF-এর জন্য সর্বশেষ রিপোর্টের তথ্য
+  function drawViews(views) {
+    var posts = window.ADMIN_POSTS || [];
+    var info = {};
+    posts.forEach(function (p) { info[p.slug] = p; });
+    var bySlug = {};
+    Object.keys(views).forEach(function (s) { bySlug[s] = Number(views[s]) || 0; });
+    viewRows = Object.keys(bySlug)
+      .filter(function (s) { return bySlug[s] > 0; })
+      .map(function (s) {
+        var p = info[s] || {};
+        return { slug: s, count: bySlug[s], title: p.title || s,
+          category: p.category || "", district: p.district || "" };
+      })
+      .sort(function (a, b) { return b.count - a.count; });
+    viewRows.forEach(function (r, i) { r.rank = i + 1; });
+    var total = viewRows.reduce(function (a, r) { return a + r.count; }, 0);
+    var viewedKnown = posts.filter(function (p) { return (bySlug[p.slug] || 0) > 0; }).length;
+    var noView = posts.length - viewedKnown;
+    setViewStat("apViewTotal", bnNum(total));
+    setViewStat("apViewPosts", bnNum(viewRows.length));
+    setViewStat("apViewPostsNote", "মোট " + bnNum(posts.length) + "টি পোস্টের মধ্যে");
+    setViewStat("apViewAvg", viewRows.length ? bnNum(Math.round((total / viewRows.length) * 10) / 10) : "—");
+    setViewStat("apViewNone", bnNum(noView));
+    setViewStat("apViewNoneNote", posts.length ? "মোট পোস্টের " + bnPct(noView, posts.length) : "");
+    setViewStat("apViewUpdated", "রিপোর্ট: " + viewPeriod.label +
+      " · সর্বশেষ হালনাগাদ: এইমাত্র · হিসাব Firestore থেকে লাইভ পড়া।");
+    lastReport = { label: viewPeriod.label, total: total, rows: viewRows.slice(),
+      postsTotal: posts.length, viewed: viewRows.length, noView: noView,
+      bySlug: bySlug, posts: posts };
+    drawViewList();
+    drawViewCats(posts, bySlug, total);
+  }
   function renderViews() {
     var box = $("apViewsList");
     if (!window.VRGAuth || !VRGAuth.loadViews) {
@@ -588,7 +723,6 @@
     }
     box.innerHTML = '<p class="ap-empty">লোড হচ্ছে…</p>';
     $("apViewCats").innerHTML = '<p class="ap-empty">লোড হচ্ছে…</p>';
-    // রেজিস্টার্ড ইউজার ও সাবস্ক্রাইবার — না পেলে সৎভাবে "—"
     if (VRGAuth.loadAllUsers) {
       VRGAuth.loadAllUsers().then(function (users) {
         setViewStat("apViewUsers", bnNum(users.length));
@@ -599,46 +733,125 @@
         setViewStat("apViewPush", bnNum(n));
       }).catch(function () { setViewStat("apViewPush", "—"); });
     }
-    VRGAuth.loadViews().then(function (views) {
-      viewsData = views;
-      var posts = window.ADMIN_POSTS || [];
-      var info = {};
-      posts.forEach(function (p) { info[p.slug] = p; });
-      var bySlug = {};
-      Object.keys(views).forEach(function (s) { bySlug[s] = Number(views[s]) || 0; });
-      viewRows = Object.keys(bySlug)
-        .filter(function (s) { return bySlug[s] > 0; })
-        .map(function (s) {
-          var p = info[s] || {};
-          return { slug: s, count: bySlug[s], title: p.title || s,
-            category: p.category || "", district: p.district || "" };
-        })
-        .sort(function (a, b) { return b.count - a.count; });
-      viewRows.forEach(function (r, i) { r.rank = i + 1; });
-      var total = viewRows.reduce(function (a, r) { return a + r.count; }, 0);
-      var viewedKnown = posts.filter(function (p) { return (bySlug[p.slug] || 0) > 0; }).length;
-      var noView = posts.length - viewedKnown;
-      setViewStat("apViewTotal", bnNum(total));
-      setViewStat("apViewPosts", bnNum(viewRows.length));
-      setViewStat("apViewPostsNote", "মোট " + bnNum(posts.length) + "টি পোস্টের মধ্যে");
-      setViewStat("apViewAvg", viewRows.length ? bnNum(Math.round((total / viewRows.length) * 10) / 10) : "—");
-      setViewStat("apViewNone", bnNum(noView));
-      setViewStat("apViewNoneNote", posts.length ? "মোট পোস্টের " + bnPct(noView, posts.length) : "");
-      setViewStat("apViewUpdated", "সর্বশেষ হালনাগাদ: এইমাত্র · হিসাব Firestore থেকে লাইভ পড়া।");
-      drawViewList();
-      drawViewCats(posts, bySlug, total);
-    }).catch(function () {
-      viewRows = null;
+    var load = viewPeriod.kind === "all"
+      ? VRGAuth.loadViews().then(function (v) { viewsData = v; return v; })
+      : VRGAuth.loadViewsDaily(viewPeriod.from, viewPeriod.to);
+    load.then(drawViews).catch(function (e) {
+      viewRows = null; lastReport = null;
       ["apViewTotal", "apViewPosts", "apViewAvg", "apViewNone"].forEach(function (id) { setViewStat(id, "—"); });
       setViewStat("apViewUpdated", "");
-      box.innerHTML = '<p class="ap-empty">ভিউ পড়া যায়নি — Firestore Rules Publish করা হয়েছে কিনা দেখুন (ড্যাশবোর্ডের নোট)।</p>';
+      var msg = e && e.message === "bad-range"
+        ? "তারিখ ঠিক করে বাছুন — শুরুর তারিখ শেষের তারিখের আগে হতে হবে।"
+        : "ভিউ পড়া যায়নি — Firestore Rules Publish করা হয়েছে কিনা দেখুন (ড্যাশবোর্ডের নোট)। তারিখের রিপোর্টের জন্য নতুন Rules লাগবেই।";
+      box.innerHTML = '<p class="ap-empty">' + esc(msg) + "</p>";
       $("apViewCats").innerHTML = '<p class="ap-empty">ভিউ পড়া যায়নি।</p>';
     });
+  }
+  // PDF ডাউনলোড: ব্রাউজারের print → "PDF হিসেবে সেভ" (আলাদা লাইব্রেরি নয়,
+  // সাইট ধীর হবে না)। Audit রোলও পারবে।
+  function downloadPdf() {
+    if (!lastReport) { say("apStatus", "আগে রিপোর্ট লোড হতে দিন, তারপর PDF নামান।"); return; }
+    var r = lastReport;
+    var cats = {};
+    r.posts.forEach(function (p) {
+      var c = p.category || "অন্যান্য";
+      if (!cats[c]) cats[c] = { name: c, views: 0, viewed: 0, posts: 0 };
+      cats[c].posts++;
+      var n = r.bySlug[p.slug] || 0;
+      if (n > 0) { cats[c].views += n; cats[c].viewed++; }
+    });
+    var catList = Object.keys(cats).map(function (k) { return cats[k]; })
+      .sort(function (a, b) { return b.views - a.views; });
+    $("apPrintReport").innerHTML =
+      "<h1>ভ্রমণ আর গল্প — ভিউ রিপোর্ট</h1>" +
+      '<p class="pr-meta">রিপোর্টের সময়: ' + esc(r.label) +
+      "<br>তৈরি: " + esc(dhakaToday()) + " · তৈরি করেছেন: " + esc(($("apWho") || {}).textContent || "") +
+      " (" + esc(ROLE_LABEL[myRole] || "") + ")" +
+      "<br>ভিউ আনুমানিক (একই ব্রাউজারে দিনে একবার গোনা)। তারিখের রিপোর্ট দৈনিক রেকর্ড থেকে — " +
+      "দৈনিক রেকর্ড চালু হওয়ার আগের ভিউ তারিখে ভাগ করা নেই, সেগুলো শুধু মোট সংখ্যায় আছে। " +
+      "সঠিক হিসাব GA4-তে।</p>" +
+      '<div class="pr-stats">' +
+      "<div><b>" + bnNum(r.total) + "</b>মোট আনুমানিক ভিউ</div>" +
+      "<div><b>" + bnNum(r.viewed) + "</b>ভিউ পাওয়া পোস্ট (মোট " + bnNum(r.postsTotal) + "টির মধ্যে)</div>" +
+      "<div><b>" + bnNum(r.noView) + "</b>ভিউ নেই এমন পোস্ট</div></div>" +
+      "<h2>সবচেয়ে বেশি দেখা পোস্ট</h2>" +
+      (r.rows.length
+        ? "<table><tr><th>#</th><th>পোস্ট</th><th>ক্যাটাগরি · জেলা</th><th>ভিউ</th><th>মোটের %</th></tr>" +
+          r.rows.slice(0, 100).map(function (x) {
+            return "<tr><td>" + bnNum(x.rank) + "</td><td>" + esc(x.title) +
+              "<br><small>posts/" + esc(x.slug) + "</small></td><td>" +
+              esc([x.category, x.district].filter(Boolean).join(" · ")) + "</td><td>" +
+              bnNum(x.count) + "</td><td>" + bnPct(x.count, r.total) + "</td></tr>";
+          }).join("") + "</table>"
+        : "<p>এই সময়ে কোনো ভিউ রেকর্ড নেই।</p>") +
+      "<h2>ক্যাটাগরি অনুযায়ী ভিউ</h2>" +
+      "<table><tr><th>ক্যাটাগরি</th><th>ভিউ</th><th>মোটের %</th><th>ভিউ পাওয়া পোস্ট</th></tr>" +
+      catList.map(function (c) {
+        return "<tr><td>" + esc(c.name) + "</td><td>" + bnNum(c.views) + "</td><td>" +
+          bnPct(c.views, r.total) + "</td><td>" + bnNum(c.viewed) + "/" + bnNum(c.posts) + "</td></tr>";
+      }).join("") + "</table>";
+    var oldTitle = document.title;
+    document.title = "vromon-ar-golpo-view-report-" + dhakaToday();
+    window.print();
+    setTimeout(function () { document.title = oldTitle; }, 500);
+  }
+
+  // ---------- রোল / টিম (শুধু মূল অ্যাডমিন) ----------
+  function roleError(e, what) {
+    if (e && e.code === "permission-denied") {
+      return what + " হয়নি — Firestore Rules Publish করা হয়নি। Firebase Console → Firestore Database → Rules-এ নতুন firestore.rules বসিয়ে Publish করুন, তারপর আবার চেষ্টা করুন।";
+    }
+    if (e && e.message === "owner-protected") return "মূল অ্যাডমিনের রোল বদলানো/সরানো যাবে না — তিনি সবসময় Admin।";
+    if (e && e.message === "bad-email") return "ইমেইল ঠিক করে লিখুন।";
+    return what + " হয়নি — আবার চেষ্টা করুন।";
+  }
+  function renderRoles() {
+    var box = $("apRoleList");
+    if (myRole !== "owner") { box.innerHTML = '<p class="ap-empty">রোল শুধু মূল অ্যাডমিনই দেখতে/বদলাতে পারেন।</p>'; return; }
+    box.innerHTML = '<p class="ap-empty">লোড হচ্ছে…</p>';
+    var ownerRow = '<div class="ap-row"><div class="ap-row-main"><b>' +
+      esc(VRGAuth.OWNER_EMAIL) + "</b><small>মূল অ্যাডমিন — সবসময় Admin, সরানো/নামানো যাবে না</small></div>" +
+      '<span class="ap-role-badge">👑 মূল অ্যাডমিন</span></div>';
+    VRGAuth.listRoles().then(function (roles) {
+      if (!roles.length) {
+        box.innerHTML = ownerRow +
+          '<p class="ap-empty">আর কাউকে রোল দেওয়া হয়নি। ওপরে ইমেইল দিয়ে যোগ করুন।</p>';
+        return;
+      }
+      box.innerHTML = ownerRow + roles.map(function (r) {
+        var opts = ["admin", "moderator", "audit"].map(function (x) {
+          return '<option value="' + x + '"' + (r.role === x ? " selected" : "") + ">" +
+            esc(ROLE_LABEL[x]) + "</option>";
+        }).join("");
+        return '<div class="ap-row"><div class="ap-row-main"><b>' + esc(r.email) + "</b>" +
+          "<small>বর্তমান রোল: " + esc(ROLE_LABEL[r.role] || r.role || "অজানা") + "</small></div>" +
+          '<div class="ap-row-btns">' +
+          '<select class="ap-role-sel" data-ap-role-sel="' + esc(r.email) + '" aria-label="রোল বদলান">' + opts + "</select>" +
+          '<button type="button" class="ap-btn ap-btn-danger" data-ap-role-remove="' + esc(r.email) + '">সরান</button>' +
+          "</div></div>";
+      }).join("");
+    }).catch(function (e) {
+      box.innerHTML = ownerRow + '<p class="ap-empty">' + esc(roleError(e, "রোলের তালিকা পড়া")) + "</p>";
+    });
+  }
+  function roleSubmit(ev) {
+    ev.preventDefault();
+    if (myRole !== "owner") { say("apRoleStatus", "রোল শুধু মূল অ্যাডমিনই দিতে পারেন।"); return; }
+    var email = $("apRoleEmail").value.trim().toLowerCase();
+    var role = $("apRoleSelect").value;
+    say("apRoleStatus", "রোল দেওয়া হচ্ছে…");
+    VRGAuth.setRole(email, role).then(function () {
+      say("apRoleStatus", "✅ " + email + "-কে " + (ROLE_LABEL[role] || role) +
+        " রোল দেওয়া হয়েছে। তাঁকে ওই ইমেইলে অ্যাকাউন্ট খুলে ইমেইল যাচাই করতে বলুন।", true);
+      $("apRoleEmail").value = "";
+      renderRoles();
+    }).catch(function (e) { say("apRoleStatus", roleError(e, "রোল দেওয়া")); });
   }
 
   // ---------- হোটেল / কাউন্টার / স্টেশন ফর্ম ----------
   function hotelSubmit(ev) {
     ev.preventDefault();
+    if (!canWrite()) { say("apHotelStatus", "আপনার রোলে এটা যোগ করা যাবে না।"); return; }
     var item = {
       name: $("apHotelName").value.trim(),
       district: $("apHotelDistrict").value,
@@ -660,6 +873,7 @@
   }
   function counterSubmit(ev) {
     ev.preventDefault();
+    if (!canWrite()) { say("apCounterStatus", "আপনার রোলে এটা যোগ করা যাবে না।"); return; }
     var item = {
       route_from: $("apCounterFrom").value.trim(),
       route_to: $("apCounterTo").value.trim(),
@@ -683,6 +897,7 @@
   }
   function stationSubmit(ev) {
     ev.preventDefault();
+    if (!canWrite()) { say("apStationStatus", "আপনার রোলে এটা যোগ করা যাবে না।"); return; }
     var item = {
       name: $("apStationName").value.trim(),
       district: $("apStationDistrict").value,
@@ -735,6 +950,48 @@
     });
     $("apViewSearch").addEventListener("input", drawViewList);
     $("apViewRefresh").addEventListener("click", renderViews);
+    document.querySelectorAll("[data-ap-period]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-ap-period");
+        if (kind === "custom") {
+          document.querySelectorAll("[data-ap-period]").forEach(function (x) {
+            x.classList.toggle("ap-tab-on", x === b);
+          });
+          $("apCustomRange").hidden = false;
+          if (!$("apFromDate").value) $("apFromDate").value = addDays(dhakaToday(), -6);
+          if (!$("apToDate").value) $("apToDate").value = dhakaToday();
+          return;
+        }
+        setPeriod(kind);
+      });
+    });
+    $("apCustomGo").addEventListener("click", function () {
+      setPeriod("custom", $("apFromDate").value, $("apToDate").value);
+    });
+    $("apPdfBtn").addEventListener("click", downloadPdf);
+    $("apRoleForm").addEventListener("submit", roleSubmit);
+    $("apRoleRefresh").addEventListener("click", renderRoles);
+    document.addEventListener("change", function (ev) {
+      var sel = ev.target.closest && ev.target.closest("[data-ap-role-sel]");
+      if (!sel) return;
+      var email = sel.getAttribute("data-ap-role-sel"), role = sel.value;
+      say("apRoleStatus", "রোল বদলানো হচ্ছে…");
+      VRGAuth.setRole(email, role).then(function () {
+        say("apRoleStatus", "✅ " + email + "-এর রোল এখন " + (ROLE_LABEL[role] || role) + "।", true);
+        renderRoles();
+      }).catch(function (e) { say("apRoleStatus", roleError(e, "রোল বদলানো")); renderRoles(); });
+    });
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target.closest && ev.target.closest("[data-ap-role-remove]");
+      if (!btn) return;
+      var email = btn.getAttribute("data-ap-role-remove");
+      if (!window.confirm(email + "-এর রোল সরিয়ে ফেলবেন? তিনি আর প্যানেলে ঢুকতে পারবেন না।")) return;
+      say("apRoleStatus", "সরানো হচ্ছে…");
+      VRGAuth.removeRole(email).then(function () {
+        say("apRoleStatus", "✅ " + email + "-এর রোল সরানো হয়েছে।", true);
+        renderRoles();
+      }).catch(function (e) { say("apRoleStatus", roleError(e, "রোল সরানো")); });
+    });
     $("apPostSearch").addEventListener("input", renderPosts);
     $("apPostCat").addEventListener("change", renderPosts);
     $("apPostDist").addEventListener("change", renderPosts);

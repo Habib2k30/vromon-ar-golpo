@@ -6,7 +6,11 @@
   if (!m || !window.VRGAuth || !VRGAuth.countView) return;
   var slug = m[1];
   try {
-    var today = new Date().toISOString().slice(0, 10);
+    var today;
+    try {
+      today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka",
+        year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) { today = new Date().toISOString().slice(0, 10); }
     var key = "vrg-viewed-" + today;
     var seen = JSON.parse(localStorage.getItem(key) || "[]");
     if (seen.indexOf(slug) !== -1) return;

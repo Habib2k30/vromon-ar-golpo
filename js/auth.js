@@ -25,6 +25,26 @@
   function isAdmin(u) {
     return isAdminEmail(u) && u.emailVerified === true;
   }
+  // ----- টিম রোল (Admin / Moderator / Audit) -----
+  // মূল অ্যাডমিন (OWNER_EMAIL) সবসময় Admin — তাকে সরানো/নামানো যায় না।
+  // বাকিদের রোল Firestore-এর roles/{email} ডকুমেন্টে থাকে; শুধু মূল
+  // অ্যাডমিনই রোল যোগ/বদল/সরাতে পারেন (firestore.rules-এও একই নিয়ম,
+  // Rules Publish না করলে রোল কাজ করবে না)। রোল না থাকলে প্যানেলে ঢোকা যাবে না।
+  var OWNER_EMAIL = "habibexpress4@gmail.com";
+  var ROLES = ["admin", "moderator", "audit"];
+  var myRole = null; // "owner" | "admin" | "moderator" | "audit" | null
+  function normEmail(e) { return String(e || "").trim().toLowerCase(); }
+  function isOwner(u) {
+    return !!(u && normEmail(u.email) === OWNER_EMAIL && u.emailVerified === true);
+  }
+  function validRole(r) { return ROLES.indexOf(r) !== -1; }
+  // হিসাব (ভিউ/ইউজার/সাবস্ক্রাইবার) কে দেখতে পারবে — Rules-এর সঙ্গে মিলিয়ে
+  function canSeeStats() {
+    return isOwner(user) || myRole === "admin" || myRole === "audit";
+  }
+  function canSeeViews() {
+    return isOwner(user) || validRole(myRole);
+  }
   // প্রোফাইল ছবির ঠিকানা: শুধু https বা আপেক্ষিক পথ (javascript:/data: নয়)
   function safePhotoUrl(raw) {
     var u = String(raw == null ? "" : raw).trim();
@@ -287,7 +307,7 @@
         var wasUser = user;
         user = u || null;
         // সাইন আউট হলেই (যেভাবেই হোক) লোকাল ইউজার ডেটা ও টোকেন মুছে যায়
-        if (wasUser && !user) clearLocalUserData();
+        if (wasUser && !user) { myRole = null; clearLocalUserData(); }
         emit();
         if (user) syncPlan();
       });
@@ -372,14 +392,77 @@
   window.VRGAuth = {
     configured: configured,
     ADMIN_EMAILS: ADMIN_EMAILS,
+    OWNER_EMAIL: OWNER_EMAIL,
+    ROLES: ROLES,
     isAdmin: isAdmin,
+    isOwner: isOwner,
     isAdminEmail: isAdminEmail,
+    myRole: function () { return myRole; },
+    // নিজের রোল পড়া: মূল অ্যাডমিন হলে "owner", নইলে roles/{email} থেকে।
+    // ফেরত: {role: "owner"|"admin"|"moderator"|"audit"|null, error: কোড|null}
+    // error থাকলে সাধারণত Firestore Rules Publish করা হয়নি (permission-denied)।
+    loadMyRole: function () {
+      if (!configured || !user) { myRole = null; return Promise.resolve({ role: null, error: null }); }
+      if (isOwner(user)) { myRole = "owner"; return Promise.resolve({ role: "owner", error: null }); }
+      if (!user.email || user.emailVerified !== true) {
+        myRole = null; return Promise.resolve({ role: null, error: "email-not-verified" });
+      }
+      var em = normEmail(user.email);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "roles", em));
+      }).then(function (snap) {
+        var r = snap.exists() ? String((snap.data() || {}).role || "") : "";
+        myRole = validRole(r) ? r : null;
+        return { role: myRole, error: null };
+      }).catch(function (e) {
+        myRole = null;
+        return { role: null, error: (e && e.code) || "error" };
+      });
+    },
+    // শুধু মূল অ্যাডমিন: সব রোলের তালিকা
+    listRoles: function () {
+      if (!configured || !isOwner(user)) return Promise.reject(new Error("not-owner"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db, "roles"), m.fsMod.limit(200)));
+      }).then(function (snap) {
+        var out = [];
+        snap.forEach(function (d) {
+          var v = d.data() || {};
+          out.push({ email: d.id, role: String(v.role || ""),
+            addedBy: String(v.addedBy || "") });
+        });
+        return out.sort(function (a, b) { return a.email < b.email ? -1 : 1; });
+      });
+    },
+    // শুধু মূল অ্যাডমিন: রোল যোগ/বদল (মূল অ্যাডমিনের নিজেরটা বদলানো যাবে না)
+    setRole: function (email, role) {
+      if (!configured || !isOwner(user)) return Promise.reject(new Error("not-owner"));
+      var em = normEmail(email);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return Promise.reject(new Error("bad-email"));
+      if (em === OWNER_EMAIL) return Promise.reject(new Error("owner-protected"));
+      if (!validRole(role)) return Promise.reject(new Error("bad-role"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.setDoc(m.fsMod.doc(db, "roles", em), {
+          email: em, role: role, addedBy: OWNER_EMAIL,
+          updatedAt: m.fsMod.serverTimestamp()
+        });
+      });
+    },
+    // শুধু মূল অ্যাডমিন: রোল সরানো
+    removeRole: function (email) {
+      if (!configured || !isOwner(user)) return Promise.reject(new Error("not-owner"));
+      var em = normEmail(email);
+      if (em === OWNER_EMAIL) return Promise.reject(new Error("owner-protected"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.deleteDoc(m.fsMod.doc(db, "roles", em));
+      });
+    },
     clearLocalUserData: clearLocalUserData,
     prepareLocalForUser: prepareLocalForUser,
     approxCountry: approxCountry,
-    // শুধু অ্যাডমিন: সব ইউজারের তালিকা (Firestore rules-এ অ্যাডমিন read অনুমতি লাগবে)
+    // মূল অ্যাডমিন/Admin/Audit: সব ইউজারের তালিকা (Firestore rules-এ অ্যাডমিন read অনুমতি লাগবে)
     loadAllUsers: function () {
-      if (!configured || !user || !isAdmin(user)) return Promise.reject(new Error("not-admin"));
+      if (!configured || !user || !canSeeStats()) return Promise.reject(new Error("not-allowed"));
       return loadSdk().then(function (m) {
         // পুরো কালেকশন নয় — সর্বোচ্চ ২০০ জন। orderBy("updatedAt") দেওয়া
         // হয়নি, কারণ ওই ফিল্ড-ছাড়া পুরনো ডক তাহলে তালিকা থেকে বাদ পড়ত।
@@ -445,15 +528,51 @@
     // Rules-এ শুধু ঠিক +১ অনুমোদিত; দিনে একবার/ব্রাউজার js/views.js সামলায়।
     countView: function (slug) {
       if (!configured || !/^[a-z0-9][a-z0-9-]{0,119}$/.test(String(slug || ""))) return Promise.resolve(false);
+      // বাংলাদেশের তারিখ (Asia/Dhaka) — দৈনিক রিপোর্ট এই তারিখেই ভাগ হয়
+      var today;
+      try {
+        today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka",
+          year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      } catch (e) { today = new Date().toISOString().slice(0, 10); }
       return loadSdk().then(function (m) {
-        return m.fsMod.setDoc(m.fsMod.doc(db, "views", slug), {
+        // মোট সংখ্যা (আগের মতোই) + দৈনিক রেকর্ড (তারিখের রিপোর্টের জন্য)
+        var total = m.fsMod.setDoc(m.fsMod.doc(db, "views", slug), {
           count: m.fsMod.increment(1), updatedAt: m.fsMod.serverTimestamp()
         }, { merge: true });
-      }).then(function () { return true; }).catch(function () { return false; });
+        var daily = m.fsMod.setDoc(m.fsMod.doc(db, "viewsDaily", today + "_" + slug), {
+          date: today, slug: slug,
+          count: m.fsMod.increment(1), updatedAt: m.fsMod.serverTimestamp()
+        }, { merge: true });
+        return Promise.allSettled([total, daily]);
+      }).then(function (r) {
+        return r.some(function (x) { return x.status === "fulfilled"; });
+      }).catch(function () { return false; });
     },
-    // শুধু অ্যাডমিন: সব পোস্টের আনুমানিক ভিউ
+    // রোল থাকলেই: তারিখের রেঞ্জে দৈনিক ভিউ (রিপোর্টের জন্য)।
+    // দৈনিক রেকর্ড চালু হওয়ার আগের ভিউ এতে নেই — সেগুলো শুধু মোট সংখ্যায় আছে।
+    loadViewsDaily: function (from, to) {
+      if (!configured || !user || !canSeeViews()) return Promise.reject(new Error("not-allowed"));
+      var dRe = /^\d{4}-\d{2}-\d{2}$/;
+      if (!dRe.test(String(from || "")) || !dRe.test(String(to || "")) || from > to) {
+        return Promise.reject(new Error("bad-range"));
+      }
+      return loadSdk().then(function (m) {
+        var q = m.fsMod.query(m.fsMod.collection(db, "viewsDaily"),
+          m.fsMod.where("date", ">=", from), m.fsMod.where("date", "<=", to),
+          m.fsMod.limit(5000));
+        return m.fsMod.getDocs(q);
+      }).then(function (snap) {
+        var out = {};
+        snap.forEach(function (d) {
+          var v = d.data() || {};
+          if (v.slug) out[v.slug] = (out[v.slug] || 0) + (Number(v.count) || 0);
+        });
+        return out;
+      });
+    },
+    // রোল থাকলেই (Admin/Moderator/Audit): সব পোস্টের আনুমানিক ভিউ
     loadViews: function () {
-      if (!configured || !user || !isAdmin(user)) return Promise.reject(new Error("not-admin"));
+      if (!configured || !user || !canSeeViews()) return Promise.reject(new Error("not-allowed"));
       return loadSdk().then(function (m) {
         return m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db, "views"), m.fsMod.limit(1000)));
       }).then(function (snap) {
@@ -462,9 +581,9 @@
         return out;
       });
     },
-    // শুধু অ্যাডমিন: নোটিফিকেশন সাবস্ক্রাইবার (pushTokens) সংখ্যা
+    // মূল অ্যাডমিন/Admin/Audit: নোটিফিকেশন সাবস্ক্রাইবার (pushTokens) সংখ্যা
     loadPushCount: function () {
-      if (!configured || !user || !isAdmin(user)) return Promise.reject(new Error("not-admin"));
+      if (!configured || !user || !canSeeStats()) return Promise.reject(new Error("not-allowed"));
       return loadSdk().then(function (m) {
         return m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db, "pushTokens"), m.fsMod.limit(1000)));
       }).then(function (snap) { return snap.size; });
