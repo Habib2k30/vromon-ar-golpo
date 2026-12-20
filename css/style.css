@@ -1870,28 +1870,29 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 /* টুলবক্স — ষড়ভুজ/বহুভুজ কোলাজ (2026-12-20) */
 #toolbox{background:#fff;padding:46px 0 50px}
 .tb-poly{position:relative;aspect-ratio:16/9.6;background:#fff;border:0;border-radius:0;box-shadow:none;overflow:hidden}
-.tb-tile{position:absolute;overflow:hidden;cursor:pointer;transition:transform .5s cubic-bezier(.22,.9,.28,1),opacity .5s ease,filter .5s ease}
-.tb-tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(1.32) contrast(1.08) brightness(1.05);transition:transform .7s cubic-bezier(.22,.9,.28,1)}
+.tb-tile{position:absolute;overflow:hidden;cursor:pointer;transition:transform .55s cubic-bezier(.22,.9,.28,1),opacity .55s ease,filter .55s ease;transform-origin:50% 50%}
+.tb-tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(1.48) contrast(1.1) brightness(1.07);transition:transform .8s cubic-bezier(.22,.9,.28,1)}
 .tbp-hotel>img{object-position:50% 62%}
 .tbp-bus>img{object-position:50% 65%}
-.tbp-budget>img{object-position:50% 60%}
+.tbp-budget>img{object-position:50% 55%;filter:saturate(1.6) contrast(1.12) brightness(1.1)}
+.tbp-food>img{object-position:50% 60%;filter:saturate(1.55) contrast(1.1) brightness(1.08)}
 .tbp-train>img{object-position:50% 58%}
 .tbp-world>img{object-position:50% 45%}
 .tbp-famous>img{object-position:50% 42%}
 .tb-fill{cursor:default;pointer-events:none}
-.tb-shade{position:absolute;inset:0;background:radial-gradient(ellipse 72% 58% at 50% 52%,rgba(4,20,46,.42),rgba(4,20,46,0) 72%),linear-gradient(180deg,rgba(4,20,46,.05) 35%,rgba(4,20,46,.42) 80%,rgba(4,20,46,.62))}
-.tb-label{position:absolute;z-index:2;transform:translate(-50%,-50%);width:max-content;max-width:92%;text-align:center;color:#fff;pointer-events:none;padding:10px 14px}
-.tb-ico{display:inline-flex;align-items:center;justify-content:center;width:2.85rem;height:2.85rem;font-size:1.45rem;background:linear-gradient(145deg,#ffffff,#dbeafe);border:2px solid rgba(255,255,255,.95);border-radius:50%;box-shadow:0 6px 18px rgba(4,16,38,.5);margin-bottom:7px}
+.tb-shade{position:absolute;inset:0;background:radial-gradient(ellipse 76% 62% at 50% 52%,rgba(4,20,46,.46),rgba(4,20,46,0) 74%),linear-gradient(180deg,rgba(4,20,46,.04) 32%,rgba(4,20,46,.4) 80%,rgba(4,20,46,.64))}
+.tb-label{position:absolute;z-index:2;transform:translate(-50%,-50%);width:max-content;max-width:92%;text-align:center;color:#fff;pointer-events:none;padding:14px 20px;background:radial-gradient(ellipse 100% 100% at 50% 50%,rgba(4,20,46,.42),rgba(4,20,46,0) 72%);border-radius:50%}
+.tb-ico{display:inline-flex;align-items:center;justify-content:center;width:2.85rem;height:2.85rem;font-size:1.45rem;background:linear-gradient(145deg,#ffffff,#dbeafe);border:2.5px solid #fff;outline:2px solid rgba(13,71,161,.55);border-radius:50%;box-shadow:0 8px 22px rgba(4,16,38,.55);margin-bottom:7px}
 .tb-label h3{font-size:clamp(1.12rem,2.25vw,1.62rem);font-weight:800;line-height:1.25;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.75),0 0 26px rgba(4,20,46,.55)}
 .tb-label p{font-size:clamp(.84rem,1.4vw,1rem);font-weight:700;margin:4px 0 0;text-shadow:0 1px 9px rgba(0,0,0,.8)}
 .tbp-hotel .tb-ico{width:3.5rem;height:3.5rem;font-size:1.85rem}
 .tbp-hotel .tb-label h3{font-size:clamp(1.65rem,3.5vw,2.55rem)}
 .tbp-hotel .tb-label p{font-size:clamp(.95rem,1.7vw,1.18rem)}
 .tb-open{position:absolute;left:50%;top:calc(100% + 6px);display:inline-block;white-space:nowrap;padding:8px 22px;border-radius:999px;background:linear-gradient(135deg,#1e88e5,#0d47a1);color:#fff;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 10px 24px rgba(13,71,161,.55);opacity:0;transform:translate(-50%,10px) scale(.94);pointer-events:none;transition:opacity .38s ease,transform .38s cubic-bezier(.22,.9,.28,1)}
-.tb-tile.active{z-index:5;transform:scale(1.07);filter:brightness(1.1) drop-shadow(0 10px 22px rgba(4,20,46,.45))}
-.tb-tile.active>img{transform:scale(1.12)}
+.tb-tile.active{z-index:6;transform:scale(1.15);filter:brightness(1.13) saturate(1.15) drop-shadow(0 16px 34px rgba(4,20,46,.55))}
+.tb-tile.active>img{transform:scale(1.24)}
 .tb-tile.active .tb-open{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
-.tb-poly.has-active .tb-tile:not(.active){opacity:.5;filter:saturate(.5) brightness(.8);transform:scale(.96)}
+.tb-poly.has-active .tb-tile:not(.active){opacity:.36;filter:saturate(.32) brightness(.68);transform:scale(.91)}
 .tbp-f1{left:0.25%;top:0.28%;width:11.82%;height:15.09%;clip-path:polygon(1.0% 1.3%,100.0% 0.0%,0.0% 100.0%)}
 .tbp-train{left:0.42%;top:0.49%;width:35.36%;height:48.83%;clip-path:polygon(34.7% 0.4%,89.7% 0.0%,100.0% 40.0%,72.5% 100.0%,0.0% 68.0%,0.1% 32.0%)}
 .tbp-bus{left:32.94%;top:0.25%;width:34.12%;height:19.44%;clip-path:polygon(0.0% 0.0%,100.0% 0.0%,89.1% 100.0%,10.9% 100.0%)}
