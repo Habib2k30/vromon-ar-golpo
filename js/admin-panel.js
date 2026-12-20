@@ -115,21 +115,75 @@
   }
 
   // ---------- ড্যাশবোর্ড ----------
+  function setStat(id, val) { var el = $(id); if (el) el.textContent = val; }
   function renderDash() {
     var posts = window.ADMIN_POSTS || [];
-    $("apStatPosts").textContent = bnNum(posts.length);
+    var st = window.ADMIN_STATS || {};
+    setStat("apStatPosts", bnNum(st.posts != null ? st.posts : posts.length));
+    setStat("apStatGuides", st.districtGuides != null ? bnNum(st.districtGuides) : "—");
+    setStat("apStatHotels", st.hotels != null ? bnNum(st.hotels) : "—");
+    setStat("apStatBus", st.busRoutes != null ? bnNum(st.busRoutes) : "—");
+    setStat("apStatStations", st.stations != null ? bnNum(st.stations) : "—");
     var cats = {};
     posts.forEach(function (p) { cats[p.category] = (cats[p.category] || 0) + 1; });
     $("apStatCats").textContent = Object.keys(cats).map(function (c) {
       return c + " " + bnNum(cats[c]);
     }).join(" · ");
+    // সর্বশেষ ৫ পোস্ট (ADMIN_POSTS তারিখ অনুযায়ী সাজানো)
+    $("apLatestPosts").innerHTML = posts.slice(0, 5).map(function (p) {
+      return '<div class="ap-row"><div class="ap-row-main"><b>' + esc(p.title) + "</b>" +
+        "<small>" + esc(p.category) + (p.district ? " · 📍 " + esc(p.district) : "") +
+        " · " + esc(p.date || "") + "</small></div>" +
+        '<div class="ap-row-btns">' +
+        '<a class="ap-btn ap-btn-ghost" href="../posts/' + esc(p.slug) + '" target="_blank" rel="noopener">দেখুন</a>' +
+        '<button type="button" class="ap-btn" data-ap-edit="' + esc(p.slug) + '">এডিট</button>' +
+        "</div></div>";
+    }).join("") || '<p class="ap-empty">পোস্ট নেই।</p>';
+    // ছবি ছাড়া পোস্টের সতর্কতা
+    var coverless = st.coverless || [];
+    $("apCoverWarn").hidden = !coverless.length;
+    if (coverless.length) {
+      $("apCoverWarnList").innerHTML = coverless.map(function (p) {
+        return '<div class="ap-row"><div class="ap-row-main"><b>' + esc(p.title) + "</b>" +
+          "<small>posts/" + esc(p.slug) + "</small></div>" +
+          '<div class="ap-row-btns">' +
+          '<a class="ap-btn ap-btn-ghost" href="../posts/' + esc(p.slug) + '" target="_blank" rel="noopener">দেখুন</a>' +
+          '<button type="button" class="ap-btn" data-ap-edit="' + esc(p.slug) + '">ছবি বসান</button>' +
+          "</div></div>";
+      }).join("");
+    }
     $("apTokenState").textContent = token()
       ? "✅ টোকেন এই ট্যাবের সেশনে সেভ আছে (ট্যাব বন্ধ করলেই মুছে যাবে)।"
       : "এখনো টোকেন বসানো হয়নি — ট্যাব বন্ধ করলে আবার বসাতে হবে।";
     if (window.VRGAuth && VRGAuth.loadAllUsers) {
       VRGAuth.loadAllUsers().then(function (users) {
-        $("apStatUsers").textContent = bnNum(users.length);
-      }).catch(function () { $("apStatUsers").textContent = "—"; });
+        setStat("apStatUsers", bnNum(users.length));
+      }).catch(function () { setStat("apStatUsers", "—"); });
+    }
+    if (window.VRGAuth && VRGAuth.loadViews) {
+      VRGAuth.loadViews().then(function (views) {
+        viewsData = views;
+        var total = Object.keys(views).reduce(function (a, k) { return a + (Number(views[k]) || 0); }, 0);
+        setStat("apStatViews", bnNum(total));
+      }).catch(function () { setStat("apStatViews", "—"); });
+    }
+    if (window.VRGAuth && VRGAuth.loadPushCount) {
+      VRGAuth.loadPushCount().then(function (n) {
+        setStat("apStatPush", bnNum(n));
+      }).catch(function () { setStat("apStatPush", "—"); });
+    }
+    // ট্র্যাশের সংখ্যা — GitHub টোকেন থাকলেই পড়া যায়
+    if (token()) {
+      setStat("apStatTrashNote", "");
+      gh("content/trash?ref=" + BRANCH).then(function (items) {
+        var mds = (Array.isArray(items) ? items : []).filter(function (i) { return /\.md$/.test(i.name); });
+        setStat("apStatTrash", bnNum(mds.length));
+      }).catch(function (e) {
+        setStat("apStatTrash", e.status === 404 ? bnNum(0) : "—");
+      });
+    } else {
+      setStat("apStatTrash", "—");
+      setStat("apStatTrashNote", "টোকেন বসালে দেখাবে");
     }
   }
 
@@ -587,8 +641,9 @@
       showTab("editor"); $("apTitle").focus();
     });
     document.addEventListener("click", function (ev) {
-      var t = ev.target.closest && ev.target.closest("[data-ap-edit],[data-ap-trash],[data-ap-restore],[data-ap-purge]");
+      var t = ev.target.closest && ev.target.closest("[data-ap-edit],[data-ap-trash],[data-ap-restore],[data-ap-purge],[data-ap-goto]");
       if (!t) return;
+      if (t.hasAttribute("data-ap-goto")) { showTab(t.getAttribute("data-ap-goto")); return; }
       if (t.hasAttribute("data-ap-edit")) editPost(t.getAttribute("data-ap-edit"));
       else if (t.hasAttribute("data-ap-trash")) trashPost(t.getAttribute("data-ap-trash"), t.getAttribute("data-ap-title"));
       else if (t.hasAttribute("data-ap-restore")) restorePost(t.getAttribute("data-ap-restore"));

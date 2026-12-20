@@ -66,7 +66,19 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .ap-check-inline{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .ap-check-inline label{margin:0}
 .ap-check-inline input{width:auto}
-@media(max-width:720px){.ap-grid2,.ap-filters{grid-template-columns:1fr}.ap-head h1{font-size:1.15rem}}
+.ap-stat small{display:block;color:var(--muted);font-size:.85rem}
+.ap-stat a{color:var(--blue);font-weight:700;text-decoration:none}
+.ap-stat-link{cursor:pointer}
+.ap-stat-link:hover{border-color:var(--blue2)}
+.ap-dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ap-dash-grid .ap-card{margin-bottom:0}
+.ap-warn{background:#fff8e6;border:1px solid #f0d48a}
+.ap-warn h2{color:#7a5b00;margin-top:0}
+.ap-links{display:flex;flex-wrap:wrap;gap:8px}
+.ap-links a{background:#e8f1fc;color:var(--blue);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;text-decoration:none}
+.ap-links a:hover{background:var(--blue);color:#fff}
+.ap-card h2{margin-top:0;color:var(--blue);font-size:1.15rem}
+@media(max-width:720px){.ap-grid2,.ap-filters,.ap-dash-grid{grid-template-columns:1fr}.ap-head h1{font-size:1.15rem}.ap-stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}}
 </style>
 </head>
 <body>
@@ -116,15 +128,63 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 
     <section data-ap-page="dash">
       <div class="ap-card">
+        <h2>📊 সাইটের হিসাব</h2>
         <div class="ap-stats">
-          <div class="ap-stat"><b id="apStatPosts">—</b>মোট পোস্ট</div>
+          <div class="ap-stat"><b id="apStatPosts">—</b>মোট পোস্ট<small id="apStatCats"></small></div>
+          <div class="ap-stat"><b id="apStatGuides">—</b>জেলা গাইড</div>
+          <div class="ap-stat"><b id="apStatHotels">—</b>হোটেল ও রিসোর্ট</div>
+          <div class="ap-stat"><b id="apStatBus">—</b>বাস রুট</div>
+          <div class="ap-stat"><b id="apStatStations">—</b>ট্রেন স্টেশন</div>
           <div class="ap-stat"><b id="apStatUsers">—</b>রেজিস্টার্ড ইউজার</div>
-          <div class="ap-stat"><b>👁️</b><a href="https://analytics.google.com/" target="_blank" rel="noopener">GA4-তে সঠিক ভিউ দেখুন</a></div>
+          <div class="ap-stat ap-stat-link" data-ap-goto="views" title="ভিউয়ের তালিকা দেখুন"><b id="apStatViews">—</b>আনুমানিক ভিউ<small>সঠিক হিসাব GA4-তে</small></div>
+          <div class="ap-stat"><b id="apStatPush">—</b>নোটিফিকেশন সাবস্ক্রাইবার</div>
+          <div class="ap-stat ap-stat-link" data-ap-goto="trash" title="ট্র্যাশ দেখুন"><b id="apStatTrash">—</b>ট্র্যাশে পোস্ট<small id="apStatTrashNote"></small></div>
         </div>
-        <p class="ap-note" id="apStatCats"></p>
         <div class="ap-btn-row">
           <button type="button" class="ap-btn" id="apNewPostBtn">✍️ নতুন পোস্ট লিখুন</button>
+          <a class="ap-btn ap-btn-ghost" href="https://analytics.google.com/" target="_blank" rel="noopener">👁️ GA4-তে সঠিক ভিউ</a>
         </div>
+      </div>
+
+      <div class="ap-card ap-warn" id="apCoverWarn" hidden>
+        <h2>⚠️ ছবি ছাড়া পোস্ট</h2>
+        <p class="ap-note">এই পোস্টগুলোতে কভার ছবি নেই — যাচাই করা কপিরাইটমুক্ত ছবি পেলে এডিট করে বসিয়ে দিন। অন্য জায়গার ছবি বসাবেন না।</p>
+        <div id="apCoverWarnList"></div>
+      </div>
+
+      <div class="ap-dash-grid">
+        <div class="ap-card">
+          <h2>🆕 সর্বশেষ পোস্ট</h2>
+          <div id="apLatestPosts"></div>
+        </div>
+        <div class="ap-card">
+          <h2>🔗 দ্রুত লিংক</h2>
+          <p class="ap-note"><b>বাইরের হিসাব</b></p>
+          <div class="ap-links">
+            <a href="https://analytics.google.com/" target="_blank" rel="noopener">GA4 Analytics</a>
+            <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console</a>
+            <a href="https://console.firebase.google.com/project/vromon-ar-golpo" target="_blank" rel="noopener">Firebase Console</a>
+            <a href="https://github.com/Habib2k30/vromon-ar-golpo" target="_blank" rel="noopener">GitHub Repo</a>
+            <a href="https://github.com/Habib2k30/vromon-ar-golpo/actions" target="_blank" rel="noopener">GitHub Actions</a>
+          </div>
+          <p class="ap-note"><b>সাইটের পেজ</b></p>
+          <div class="ap-links">
+            <a href="../" target="_blank" rel="noopener">হোম</a>
+            <a href="../search" target="_blank" rel="noopener">সার্চ</a>
+            <a href="../hotels" target="_blank" rel="noopener">হোটেল</a>
+            <a href="../bus" target="_blank" rel="noopener">বাস</a>
+            <a href="../train" target="_blank" rel="noopener">ট্রেন</a>
+            <a href="../launch" target="_blank" rel="noopener">লঞ্চ</a>
+            <a href="../emergency" target="_blank" rel="noopener">জরুরি নম্বর</a>
+            <a href="../planner" target="_blank" rel="noopener">ট্রিপ প্ল্যানার</a>
+            <a href="../gallery" target="_blank" rel="noopener">গ্যালারি</a>
+            <a href="../map" target="_blank" rel="noopener">ম্যাপ</a>
+            <a href="../en/" target="_blank" rel="noopener">English</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ap-card">
         <details id="apTokenBox">
           <summary>🔑 GitHub টোকেন (প্রকাশের জন্য, প্রতি ট্যাব সেশনে একবার)</summary>
           <ol>
@@ -328,9 +388,10 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
     </section>
   </div>
 </div>
-<script src="../js/admin-posts.js?v=20261220dclfix"></script>
-<script src="../js/post-editor.js?v=20261220dclfix"></script>
-<script src="../js/auth.js?v=20261220dclfix"></script>
-<script src="../js/admin-panel.js?v=20261220dclfix"></script>
+<script src="../js/admin-posts.js?v=20261220dash"></script>
+<script src="../js/post-editor.js?v=20261220dash"></script>
+<script src="../js/auth.js?v=20261220dash"></script>
+<script src="../js/admin-stats.js?v=20261220dash"></script>
+<script src="../js/admin-panel.js?v=20261220dash"></script>
 </body>
 </html>

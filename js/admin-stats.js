@@ -1,0 +1,2 @@
+// অ্যাডমিন ড্যাশবোর্ডের সংখ্যা — tools/build_posts.py দিয়ে তৈরি
+window.ADMIN_STATS = {"posts": 427, "districtGuides": 64, "hotels": 748, "busRoutes": 107, "stations": 320, "coverless": [{"slug": "mayabini-lake-khagrachhari", "title": "মায়াবিনী লেক, খাগড়াছড়ি — পানছড়ির শান্ত লেকে নৌকা ভ্রমণ"}, {"slug": "mir-mosharraf-hossain-smritikendra", "title": "মীর মশাররফ হোসেন স্মৃতিকেন্দ্র, পদমদী, রাজবাড়ী — কীভাবে যাবেন ও খরচ"}]};

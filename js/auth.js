@@ -462,6 +462,13 @@
         return out;
       });
     },
+    // শুধু অ্যাডমিন: নোটিফিকেশন সাবস্ক্রাইবার (pushTokens) সংখ্যা
+    loadPushCount: function () {
+      if (!configured || !user || !isAdmin(user)) return Promise.reject(new Error("not-admin"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db, "pushTokens"), m.fsMod.limit(1000)));
+      }).then(function (snap) { return snap.size; });
+    },
     user: function () { return user; },
     onUser: function (fn) { listeners.push(fn); fn(user); },
     signIn: function () {

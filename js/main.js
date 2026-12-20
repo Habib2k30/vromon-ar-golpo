@@ -319,7 +319,8 @@ if (divisionGridEl) {
     "কী খুঁজতে চান?",
     "হোটেল খুঁজছেন?",
     "বাসের কাউন্টার নম্বর খুঁজছেন?",
-    "ট্রেনের সময়সূচি খুঁজছেন?"
+    "ট্রেনের সময়সূচি খুঁজছেন?",
+    "সব পাবেন ভ্রমণ আর গল্পে"
   ];
   var seg=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter("bn",{granularity:"grapheme"}):null;
   var graphemes=function(t){return seg?Array.from(seg.segment(t),function(x){return x.segment;}):Array.from(t);};
@@ -375,4 +376,24 @@ if (divisionGridEl) {
   }
   // প্রথম বাক্যটা HTML-এই আছে — একটু দেখিয়ে তারপর মোছা শুরু
   if(canRun()) schedule(1900);
+})();
+
+// টুলবক্স ডায়মন্ড কোলাজ — মোবাইলে প্রথম ট্যাপে বড়/হাইলাইট, আবার ট্যাপে পেজে
+(function(){
+  var grid=document.getElementById("toolboxGrid");
+  if(!grid) return;
+  var touch=window.matchMedia("(hover: none)").matches;
+  grid.addEventListener("click",function(e){
+    if(!touch) return;
+    var tile=e.target.closest(".toolbox-tile");
+    if(!tile) return;
+    if(!tile.classList.contains("is-active")){
+      e.preventDefault();
+      grid.querySelectorAll(".toolbox-tile.is-active").forEach(function(t){t.classList.remove("is-active");});
+      tile.classList.add("is-active");
+    }
+  });
+  document.addEventListener("click",function(e){
+    if(!grid.contains(e.target)) grid.querySelectorAll(".toolbox-tile.is-active").forEach(function(t){t.classList.remove("is-active");});
+  });
 })();
