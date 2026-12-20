@@ -16,7 +16,7 @@
   window.__vrgPushInit = true;
 
   // ⬇⬇⬇ এখানে VAPID public key বসান (উপরের নির্দেশনা দেখুন) ⬇⬇⬇
-  var VAPID_PUBLIC_KEY = "PASTE_VAPID_PUBLIC_KEY_HERE";
+  var VAPID_PUBLIC_KEY = "BHhE0i0nYDVKyEODGS1SPJWgXua2HF7vzAaYXhbxKXp_VkTQgmigOdl-WhyCfTVOBR48N6RRmwQ41sUU2LsVFy8";
   // ⬆⬆⬆ শুধু এই এক লাইন বদলালেই পুশ নোটিফিকেশন চালু ⬆⬆⬆
 
   // js/auth.js-এর একই Firebase config (public config, গোপন কিছু নয়)
@@ -47,13 +47,40 @@
     if (document.querySelector('link[data-vrg-push-css]')) return;
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = siteRoot + "css/push.css";
+    l.href = siteRoot + "css/push.css?v=20261220pushkey";
     l.setAttribute("data-vrg-push-css", "1");
     document.head.appendChild(l);
   }
 
-  // ---------- বাটনের বাক্স (footer-এ নিজে বসে, অন্য ফাইল ছুঁতে হয় না) ----------
+  // ---------- বাটনের বাক্স (পোস্টের পাশে বসে, সাইটের নিচে/ফুটারে নয়) ----------
+  // ডেস্কটপে পোস্টের সাইডবারের (সূচিপত্রের) ঠিক নিচে, মোবাইলে পোস্টের
+  // শেষে সম্পর্কিত পোস্টের আগে। পোস্ট পেজ না হলে বাক্স দেখায় না।
   var box, btn, offBtn, statusEl;
+  function placeBox() {
+    var article = document.querySelector(".guide-article");
+    if (!article) return false;
+    var toc = document.querySelector(".guide-layout > aside.toc") ||
+              document.querySelector("aside.toc");
+    var desktop = window.matchMedia("(min-width: 901px)").matches;
+    if (desktop && toc) {
+      var side = toc.parentElement;
+      if (!side || !side.classList.contains("vrg-post-side")) {
+        side = document.createElement("div");
+        side.className = "vrg-post-side";
+        toc.parentNode.insertBefore(side, toc);
+        side.appendChild(toc);
+      }
+      if (box.parentNode !== side) side.appendChild(box);
+    } else {
+      var related = article.querySelector(".related-posts");
+      if (related) {
+        if (box.nextSibling !== related) article.insertBefore(box, related);
+      } else if (box.parentNode !== article) {
+        article.appendChild(box);
+      }
+    }
+    return true;
+  }
   function buildBox() {
     loadCss();
     box = document.createElement("div");
@@ -73,12 +100,14 @@
     btn.addEventListener("click", onSubscribeClick);
     offBtn.addEventListener("click", onUnsubscribeClick);
 
-    var host = document.querySelector(".footer-about") ||
-               document.querySelector(".site-footer .container") ||
-               document.querySelector("footer");
-    if (host) host.appendChild(box);
-    else document.body.appendChild(box);
+    if (!placeBox()) return false;
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(placeBox, 150);
+    });
     render();
+    return true;
   }
 
   function savedToken() {
@@ -242,7 +271,7 @@
   }
 
   function init() {
-    buildBox();
+    if (!buildBox()) return;
     // আগে থেকে চালু থাকলে টোকেন চুপচাপ রিফ্রেশ (টোকেন বদলে গেলে নতুনটা জমা হয়)
     if (vapidReady && supported() && savedToken() &&
         Notification.permission === "granted") {

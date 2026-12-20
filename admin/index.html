@@ -149,7 +149,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
           <ol>
             <li><a href="https://console.firebase.google.com/project/vromon-ar-golpo/settings/cloudmessaging" target="_blank" rel="noopener">Firebase Console → Project settings → Cloud Messaging</a> খুলুন।</li>
             <li><b>Web configuration → Web Push certificates</b>-এ <b>Generate key pair</b> চাপুন, Key pair-এর লম্বা লেখাটা কপি করুন।</li>
-            <li>সেই key সাইটের <b>js/push.js</b> ফাইলের <b>VAPID_PUBLIC_KEY</b>-তে বসিয়ে আপলোড করুন — তাহলেই হোমপেজের ফুটারে "নোটিফিকেশন চালু করুন" বাটন চালু হবে।</li>
+            <li>সেই key সাইটের <b>js/push.js</b> ফাইলের <b>VAPID_PUBLIC_KEY</b>-তে বসিয়ে আপলোড করুন — তাহলেই প্রতিটি পোস্টের পাশে "নোটিফিকেশন চালু করুন" বাটন চালু হবে।</li>
             <li>Firebase Console → Firestore Database → Rules-এ সাইটের <b>firestore.rules</b> পুরোটা বসিয়ে <b>Publish</b> করুন (টোকেন জমার জন্য)।</li>
           </ol>
           <p><b>নোটিফিকেশন পাঠাতে:</b></p>
@@ -328,9 +328,9 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
     </section>
   </div>
 </div>
-<script src="../js/admin-posts.js?v=20261220enfields"></script>
-<script src="../js/post-editor.js?v=20261220enfields"></script>
-<script src="../js/auth.js?v=20261220enfields"></script>
-<script src="../js/admin-panel.js?v=20261220enfields"></script>
+<script src="../js/admin-posts.js?v=20261220pushkey"></script>
+<script src="../js/post-editor.js?v=20261220pushkey"></script>
+<script src="../js/auth.js?v=20261220pushkey"></script>
+<script src="../js/admin-panel.js?v=20261220pushkey"></script>
 </body>
 </html>
