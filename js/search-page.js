@@ -111,7 +111,62 @@
     document.title = "আপনি খুঁজেছেন — " + query + " | ভ্রমণ আর গল্প";
     count.textContent = "খুঁজছি… এক মুহূর্ত";
 
-    var found = [], activeType = "", shown = PAGE;
+    var found = [], activeType = "", shown = PAGE, loaded = false;
+
+    // পোস্টের বাইরের কার্ডও ফলাফল: জরুরি নম্বর কার্ড (emergency-search.js)
+    // আর আবহাওয়া কার্ড (weather.js)। কার্ড থাকলে "০ ফলাফল / কিছু পাওয়া
+    // যায়নি" দেখানো যাবে না — হিসাব ও লেখায় কার্ডগুলোও গুনতে হবে।
+    var extraCards = { emergency: 0, weather: 0, districts: {} };
+    try {
+      var emg = window.EmergencySearch &&
+                window.EmergencySearch.parse(query);
+      if (emg) {
+        extraCards.emergency = 1;
+        if (emg.place && emg.place.district) {
+          extraCards.districts[emg.place.district] = true;
+        }
+      }
+    } catch (e) { /* কার্ড না হলেও সার্চ চলবে */ }
+    try {
+      var wx = window.VrgWeather && window.VrgWeather.matchQuery(query);
+      if (wx) {
+        extraCards.weather = 1;
+        if (wx.district) extraCards.districts[wx.district] = true;
+      }
+    } catch (e) { /* কার্ড না হলেও সার্চ চলবে */ }
+    function extraTotal() {
+      return extraCards.emergency + extraCards.weather;
+    }
+    function totalResults() { return found.length + extraTotal(); }
+    // আবহাওয়া ফলাফল থেকে পরে মিললে (fallback) যোগ হবে, API ব্যর্থ হলে
+    // কার্ড লুকিয়ে যাবে বলে হিসাব থেকে বাদ যাবে
+    document.addEventListener("vrg-weather:matched", function (e) {
+      if (extraCards.weather) return;
+      extraCards.weather = 1;
+      if (e.detail && e.detail.district) {
+        extraCards.districts[e.detail.district] = true;
+      }
+      if (loaded) { updateStats(); renderPills(); render(); }
+    });
+    document.addEventListener("vrg-weather:failed", function () {
+      if (!extraCards.weather) return;
+      extraCards.weather = 0;
+      if (loaded) { updateStats(); renderPills(); render(); }
+    });
+    function updateStats() {
+      var typeSet = {}, districtSet = {};
+      found.forEach(function (r) {
+        typeSet[r.doc.category || "অন্যান্য"] = true;
+        if (r.doc.district) districtSet[r.doc.district] = true;
+      });
+      if (extraCards.emergency) typeSet["জরুরি নম্বর"] = true;
+      if (extraCards.weather) typeSet["আবহাওয়া"] = true;
+      Object.keys(extraCards.districts).forEach(function (d) {
+        districtSet[d] = true;
+      });
+      setStats(totalResults(), Object.keys(typeSet).length,
+               Object.keys(districtSet).length);
+    }
 
     function card(r, tokens) {
       var d = r.doc, url = S.resultUrl(d, "", query);
@@ -152,7 +207,7 @@
         }));
       var html = '<button type="button" class="search-type-pill' +
         (activeType ? "" : " active") + '" data-type="" aria-pressed="' +
-        (!activeType) + '">সব ফলাফল <span>' + S.bnNum(found.length) + "</span></button>";
+        (!activeType) + '">সব ফলাফল <span>' + S.bnNum(totalResults()) + "</span></button>";
       types.forEach(function (t) {
         html += '<button type="button" class="search-type-pill' +
           (activeType === t ? " active" : "") + '" data-type="' + S.esc(t) +
@@ -167,8 +222,8 @@
       var list = activeType
         ? found.filter(function (r) { return (r.doc.category || "অন্যান্য") === activeType; })
         : found;
-      count.textContent = found.length
-        ? "“" + query + "” দিয়ে " + S.bnNum(found.length) + "টি ফলাফল পাওয়া গেছে" +
+      count.textContent = totalResults()
+        ? "“" + query + "” দিয়ে " + S.bnNum(totalResults()) + "টি ফলাফল পাওয়া গেছে" +
           (activeType ? " — " + activeType + " " + S.bnNum(list.length) + "টি দেখানো হচ্ছে" : "")
         : "“" + query + "” দিয়ে কিছু পাওয়া যায়নি। অন্য শব্দ বা জায়গার নাম দিয়ে খুঁজে দেখুন।";
       grid.innerHTML = list.slice(0, shown).map(function (r) {
@@ -179,7 +234,7 @@
         moreBtn.textContent = "আরও ফলাফল দেখুন ↓ (" +
           S.bnNum(list.length - shown) + "টি বাকি)";
       }
-      if (popular) popular.hidden = found.length > 0;
+      if (popular) popular.hidden = totalResults() > 0;
       // একই এলাকার আরও পোস্ট (ফলাফলে যা নেই)
       var rel = [];
       if (found.length && !activeType) {
@@ -196,18 +251,64 @@
     }
 
 
-    // “Google থেকে দেখুন” — নতুন ট্যাবে Google সার্চ খুলবে
-    // (আগে সাইটের ভেতরে iframe ছিল; Google-এর নীতিমালার ঝুঁকি এড়াতে বাদ)
+    // “Google থেকে দেখুন” — এই পেজের ভেতরেই Google-এর ফলাফল খুলবে
+    // Google Programmable Search Engine (CSE) embed দিয়ে — নীতিমালা মেনে।
+    // সরাসরি Google সার্চ iframe নয় (Google-এর শর্ত ভাঙে, AdSense ঝুঁকি)।
+    // ⬇⬇⬇ এখানে CSE-এর cx আইডি বসান (programmablesearchengine.google.com
+    // থেকে তৈরি ইঞ্জিনের Search engine ID)। cx না বসানো পর্যন্ত বাটন
+    // আগের মতো নতুন ট্যাবে Google সার্চ খুলবে, কিছু ভাঙবে না। ⬇⬇⬇
+    var GOOGLE_CSE_CX = "PASTE_GOOGLE_CSE_CX_HERE";
     function renderGoogle() {
       var box = $("searchGoogle");
       if (!box || !query) return;
+      if (box.dataset.googleFor === query && box.innerHTML) return;
+      box.dataset.googleFor = query;
       var gUrl = "https://www.google.com/search?q=" + encodeURIComponent(query);
+      var cxReady = GOOGLE_CSE_CX !== "PASTE_GOOGLE_CSE_CX_HERE" &&
+                    /^[A-Za-z0-9][A-Za-z0-9:_-]{7,}$/.test(GOOGLE_CSE_CX);
+      if (!cxReady) {
+        box.innerHTML =
+          '<div class="search-google-panel">' +
+          '<p class="search-google-title">আরও খুঁজতে চান?</p>' +
+          '<a class="search-google-btn" href="' + gUrl + '" target="_blank" rel="noopener">' +
+          "🔎 Google থেকে দেখুন (নতুন ট্যাবে)</a>" +
+          "</div>";
+        return;
+      }
       box.innerHTML =
         '<div class="search-google-panel">' +
         '<p class="search-google-title">আরও খুঁজতে চান?</p>' +
-        '<a class="search-google-btn" href="' + gUrl + '" target="_blank" rel="noopener">' +
-        "🔎 Google থেকে দেখুন (নতুন ট্যাবে)</a>" +
+        '<button type="button" class="search-google-btn" id="searchGoogleBtn" ' +
+        'aria-expanded="false">🔎 Google থেকে দেখুন</button>' +
+        '<div class="search-google-results" id="searchGoogleResults" hidden></div>' +
         "</div>";
+      var btn = $("searchGoogleBtn"), results = $("searchGoogleResults");
+      var cseLoaded = false;
+      btn.addEventListener("click", function () {
+        var opening = results.hidden;
+        results.hidden = !opening;
+        btn.setAttribute("aria-expanded", String(opening));
+        if (!opening || cseLoaded) return;
+        cseLoaded = true;
+        // CSE স্ক্রিপ্ট শুধু বাটনে চাপ দিলেই লোড হবে (আগে নয়)
+        results.innerHTML =
+          '<p class="search-google-note">Google থেকে ফলাফল আনা হচ্ছে…</p>' +
+          '<div class="gcse-searchresults-only" data-queryParameterName="q" ' +
+          'data-linkTarget="_self" data-resultSetSize="10" ' +
+          'data-noResultsString="Google-এ এই খোঁজে কিছু পাওয়া যায়নি।"></div>';
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://cse.google.com/cse.js?cx=" +
+                encodeURIComponent(GOOGLE_CSE_CX);
+        s.onerror = function () {
+          cseLoaded = false;
+          results.innerHTML =
+            '<p class="search-google-note">Google-এর ফলাফল এখানে আনা ' +
+            'যায়নি। <a href="' + gUrl + '" target="_blank" rel="noopener">' +
+            "Google-এ খুলুন (নতুন ট্যাবে)</a></p>";
+        };
+        document.head.appendChild(s);
+      });
     }
 
     pillsBox.addEventListener("click", function (e) {
@@ -226,13 +327,8 @@
 
     S.load("").then(function () {
       found = S.search(query);
-      var typeSet = {}, districtSet = {};
-      found.forEach(function (r) {
-        typeSet[r.doc.category || "অন্যান্য"] = true;
-        if (r.doc.district) districtSet[r.doc.district] = true;
-      });
-      setStats(found.length, Object.keys(typeSet).length,
-               Object.keys(districtSet).length);
+      loaded = true;
+      updateStats();
       highlightMap(found);
       renderPills();
       render();

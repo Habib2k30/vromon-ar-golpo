@@ -2893,6 +2893,11 @@ main{animation:vrgPageIn .55s ease both}
 .search-google-frame{margin-top:18px;text-align:left}
 .search-google-frame iframe{width:100%;height:min(72vh,760px);border:1px solid #cbe1fb;
   border-radius:14px;background:#fff}
+.search-google-results{margin-top:18px;text-align:left}
+.search-google-results .gsc-control-cse{background:transparent;border:0;
+  padding:0;font-family:inherit}
+.search-google-results .gsc-webResult.gsc-result{background:transparent;
+  border-bottom:1px solid #d7e6f7;padding:12px 4px}
 .search-google-note{margin:12px 0 0;text-align:center;color:#33465c}
 .search-google-note a{color:#0a3a85;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.search-google-panel{padding:18px 14px}

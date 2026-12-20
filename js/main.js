@@ -303,3 +303,76 @@ if (divisionGridEl) {
     el.textContent=new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",day:"numeric",month:"long",year:"numeric"}).format(new Date());
   }catch(e){ el.textContent=""; }
 })();
+
+// --- সার্চ বাক্সের placeholder-এ টাইপিং অ্যানিমেশন (ব্যবহারকারীর চাওয়া) ---
+// বাক্যগুলো টাইপ হয়ে আসে, একটু থাকে, মুছে পরেরটা আসে — ঘুরে ঘুরে।
+// ফোকাস/লেখা থাকলে থামে (স্থির placeholder দেখায়), খালি হলে আবার চলে।
+// prefers-reduced-motion থাকলে স্থির placeholder-ই থাকবে।
+(function(){
+  var input=document.getElementById("searchInput");
+  if(!input) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var STATIC=input.getAttribute("placeholder")||"কোথায় যেতে চান?";
+  var phrases=[
+    "কোথায় যেতে চান?",
+    "কোন জেলায় যেতে চান?",
+    "কী খুঁজতে চান?",
+    "হোটেল খুঁজছেন?",
+    "বাসের কাউন্টার নম্বর খুঁজছেন?",
+    "ট্রেনের সময়সূচি খুঁজছেন?"
+  ];
+  var seg=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter("bn",{granularity:"grapheme"}):null;
+  var graphemes=function(t){return seg?Array.from(seg.segment(t),function(x){return x.segment;}):Array.from(t);};
+  var parts=phrases.map(graphemes);
+  var phrase=0, chars=parts[0].length, deleting=true, timer=null, visible=true;
+  function canRun(){
+    return visible && !document.hidden &&
+      document.activeElement!==input && !input.value;
+  }
+  function stop(){
+    if(timer){clearTimeout(timer);timer=null;}
+    input.setAttribute("placeholder",STATIC);
+  }
+  function schedule(ms){
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(step,ms);
+  }
+  function step(){
+    timer=null;
+    if(!canRun()){ stop(); return; }
+    var g=parts[phrase];
+    if(deleting){
+      chars--;
+      input.setAttribute("placeholder",g.slice(0,chars).join(""));
+      if(chars<=0){
+        deleting=false;
+        phrase=(phrase+1)%phrases.length;
+        schedule(420);
+      }else schedule(34);
+    }else{
+      chars++;
+      input.setAttribute("placeholder",g.slice(0,chars).join(""));
+      if(chars>=g.length){
+        deleting=true;
+        schedule(1900);
+      }else schedule(78);
+    }
+  }
+  function resume(){
+    if(canRun() && !timer) schedule(500);
+  }
+  input.addEventListener("focus",stop);
+  input.addEventListener("input",function(){ if(input.value) stop(); });
+  input.addEventListener("blur",resume);
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden) stop(); else resume();
+  });
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      visible=es[0].isIntersecting;
+      if(visible) resume(); else stop();
+    }).observe(input);
+  }
+  // প্রথম বাক্যটা HTML-এই আছে — একটু দেখিয়ে তারপর মোছা শুরু
+  if(canRun()) schedule(1900);
+})();

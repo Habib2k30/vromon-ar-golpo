@@ -22,9 +22,18 @@
   border:1px solid #0d47a1;box-shadow:none;font-weight:600}
 .vrg-push-status{font-size:.88rem;line-height:1.6}
 .vrg-push-status:empty{display:none}
-/* ডেস্কটপ: সূচিপত্রের নিচে সাইডবার কলামে */
-.vrg-post-side{display:grid;gap:18px;align-content:start;min-width:0}
-.vrg-post-side .vrg-push-box{max-width:none}
+/* ডেস্কটপ: সূচিপত্রের নিচে সাইডবার কলামে। পুরো কলামটাই sticky আর
+   ভেতরে স্ক্রল হয় — নাহলে sticky সূচিপত্রের (শেয়ার আইকনসহ) নিচে
+   স্ক্রল করে ঢুকে নোটিফিকেশন বাক্সের শিরোনাম ঢাকা পড়ত। */
+.vrg-post-side{display:grid;gap:18px;align-content:start;align-self:start;
+  min-width:0;position:sticky;top:92px;max-height:calc(100vh - 116px);
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:#9ac2f0 transparent;padding-bottom:4px}
+.vrg-post-side aside.toc{position:static;max-height:none;overflow:visible}
+.vrg-post-side .vrg-push-box{max-width:none;margin-top:2px}
+@media (max-width:900px){
+  .vrg-post-side{position:static;max-height:none;overflow:visible}
+}
 /* মোবাইল/সাইডবার না থাকলে: পোস্টের শেষে, সম্পর্কিত পোস্টের আগে */
 .guide-article .vrg-push-box{margin:36px 0 8px;max-width:none}
 @media (max-width:560px){

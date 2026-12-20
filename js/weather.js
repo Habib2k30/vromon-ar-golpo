@@ -88,12 +88,18 @@
   var districtByName = {};
   DISTRICTS.forEach(function (d) { districtByName[d[0]] = d; });
 
+  // বানান ভ্যারিয়েশন যা aliases.js-এ নেই
+  var EXTRA_ALIASES = {
+    "শৈলকুপা": ["শোলকুপা", "শৈলকূপা", "শোলকূপা", "Shoilkupa"]
+  };
+
   // সব নামের রূপ: বাংলা নাম + slug + js/aliases.js-এর English/Banglish রূপ
   function variants(name, slug) {
     var out = [name];
     if (slug) out.push(slug);
     var al = window.PLACE_ALIASES || {};
     (al[name] || []).forEach(function (a) { out.push(a); });
+    (EXTRA_ALIASES[name] || []).forEach(function (a) { out.push(a); });
     if (name === "সেন্ট মার্টিন") out.push("সেন্টমার্টিন");
     return out;
   }
@@ -111,13 +117,15 @@
     if (sep >= 0) destFrom = norm(raw.slice(0, sep)).length;
 
     var cands = [];
-    function scan(name, slug, entry) {
+    function scan(name, slug, entry, minLen) {
       variants(name, slug).forEach(function (v) {
         var nv = norm(v);
         if (!nv) return;
         var pos = q.indexOf(nv);
         if (pos === -1) return;
-        if (nv.length < 4 && q !== nv) return; // ছোট রূপ শুধু হুবহু মিলে
+        // ছোট রূপ শুধু হুবহু মিলে (উপজেলার ক্ষেত্রে ৩ অক্ষর পর্যন্ত চলবে,
+        // যেমন "লামা পুলিশের নাম্বার")
+        if (nv.length < (minLen || 4) && q !== nv) return;
         cands.push({ entry: entry, len: nv.length, pos: pos,
                      exact: q === nv });
       });
@@ -132,6 +140,15 @@
                        slug: d ? d[1] : "", lat: p[2], lng: p[3],
                        post: p[4], note: p[5] || "" });
     });
+    // উপজেলা/থানা সার্চে তার জেলার আবহাওয়া (js/upazilas-data.js: ৫০৩টি
+    // উপজেলা -> জেলা ম্যাপিং; স্থানাঙ্ক জেলা সদরের আনুমানিক মান)
+    (window.UPAZILAS || []).forEach(function (u) {
+      var d = districtByName[u[2]];
+      if (!d) return;
+      scan(u[0], u[1], { label: u[0] + " (" + u[2] + ")", district: u[2],
+                         slug: d[1], lat: d[2], lng: d[3], post: "",
+                         note: "", upazila: u[0] }, 3);
+    });
     if (!cands.length) return null;
     var pool = cands;
     if (destFrom >= 0) {
@@ -144,6 +161,27 @@
       return b.pos - a.pos;
     });
     var best = pool[0].entry;
+    // উপজেলা মিলেছে কিন্তু সার্চে অন্য জেলার নামও আছে (একই নামের উপজেলা
+    // একাধিক জেলায় থাকে, যেমন কালীগঞ্জ): উল্লেখ করা জেলার উপজেলা থাকলে
+    // সেটাই, না থাকলে উল্লেখ করা জেলার আবহাওয়াই ঠিক হবে
+    if (best.upazila) {
+      var districtCand = null, sameUpazila = null;
+      pool.forEach(function (c) {
+        var e = c.entry;
+        if (!e.upazila && !e.post && e.label === e.district &&
+            e.district !== best.district && !districtCand) {
+          districtCand = e;
+        }
+      });
+      if (districtCand) {
+        pool.forEach(function (c) {
+          var e = c.entry;
+          if (e.upazila === best.upazila &&
+              e.district === districtCand.district) sameUpazila = e;
+        });
+        best = sameUpazila || districtCand;
+      }
+    }
     // একই জেলার নির্দিষ্ট জায়গা মিললে জেলা সদরের বদলে সেটাই (আরও নির্ভুল)
     if (!best.post) {
       for (var i = 0; i < pool.length; i++) {
@@ -321,17 +359,26 @@
     });
   }
 
+  function emit(name, place) {
+    try {
+      document.dispatchEvent(new CustomEvent(name, { detail: place }));
+    } catch (e) { /* পুরনো ব্রাউজার */ }
+  }
+
   var started = false;
   function show(place) {
     if (!place || started) return;
     started = true;
     var box = document.getElementById("weatherCard");
     if (!box || !window.fetch) return;
+    // সার্চ পেজ যাতে ফলাফলের হিসাবে এই কার্ডটাও গুনতে পারে
+    emit("vrg-weather:matched", place);
     cachedWeather(place).then(function (w) {
       render(box, place, w);
     }).catch(function () {
       box.hidden = true; // API ব্যর্থ হলে চুপচাপ লুকানো; সার্চ ঠিক থাকবে
       box.innerHTML = "";
+      emit("vrg-weather:failed", place);
     });
   }
 
@@ -390,6 +437,9 @@
     if (place) show(place);
     else fallbackFromResults(query);
   }
+
+  // সার্চ পেজ ফলাফল গণনায় আবহাওয়া কার্ড ধরতে এই হুক ব্যবহার করে
+  window.VrgWeather = { matchQuery: matchQuery };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
