@@ -180,7 +180,7 @@
         loaded = true;
         var base = form.getAttribute("data-base") || "";
         var s = document.createElement("script");
-        s.src = base + "js/search.js?v=20261220hexbeauty";
+        s.src = base + "js/search.js?v=20261220samebg";
         s.defer = true;
         document.body.appendChild(s);
       }
