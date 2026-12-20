@@ -89,7 +89,7 @@ EN = {
  "দুর্গাপূজা (বিজয়া দশমী)":"Durga Puja (Bijoya Dashami)", "বিজয় দিবস":"Victory Day",
  "যিশুখ্রিস্টের জন্মদিন (বড়দিন)":"Christmas Day", "জাতীয় বিপ্লব ও সংহতি দিবস":"National Revolution and Solidarity Day",
 }
-CACHE = "20261220dash"
+CACHE = "20261220collagefix"
 
 JS = r"""
 (function(){

@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261220dash">
+<link rel="stylesheet" href="css/style.min.css?v=20261220collagefix">
 <link rel="icon" type="image/png" href="images/avatar.png?v=20261220digitslogo">
 </head>
 <body><a class="skip-link" href="#main">মূল লেখায় যান</a><div class="topbar"><div class="container topbar-inner">
@@ -217,6 +217,7 @@
       
       
       
+      
     </div>
   </section>
 
@@ -261,15 +262,15 @@
         </div>
         <a class="text-link" href="explore">সব একসাথে দেখুন →</a>
       </div>
-      <div class="toolbox-grid">
-        <a class="toolbox-tile" href="train"><span aria-hidden="true">🚆</span><strong>ট্রেনের তথ্য</strong><small>স্টেশন, সময়সূচী ও ভাড়া</small></a>
-        <a class="toolbox-tile" href="bus"><span aria-hidden="true">🚌</span><strong>বাস খুঁজুন</strong><small>রুট, ভাড়া ও কাউন্টার নম্বর</small></a>
-        <a class="toolbox-tile" href="hotels"><span aria-hidden="true">🏨</span><strong>হোটেল ও রিসোর্ট</strong><small>৬৪ জেলার ফোন নম্বর ও ভাড়া</small></a>
-        <a class="toolbox-tile" href="calculator"><span aria-hidden="true">🧮</span><strong>বাজেট ক্যালকুলেটর</strong><small>ভ্রমণের খরচের হিসাব</small></a>
-        <a class="toolbox-tile" href="food"><span aria-hidden="true">🍽️</span><strong>বিখ্যাত খাবার</strong><small>কোন এলাকার কোন খাবার</small></a>
-        <a class="toolbox-tile" href="famous"><span aria-hidden="true">⭐</span><strong>বিখ্যাত স্থান</strong><small>সেরা দর্শনীয় জায়গাগুলো</small></a>
-        <a class="toolbox-tile" href="world"><span aria-hidden="true">🌍</span><strong>বিশ্বভ্রমণ</strong><small>বিশ্ব দেখুন — দেশভিত্তিক গাইড</small></a>
-        <a class="toolbox-tile" href="submit"><span aria-hidden="true">📩</span><strong>আমাদেরকে পাঠান</strong><small>আপনার এলাকার তথ্য ও ছবি</small></a>
+      <div class="toolbox-grid" id="toolboxGrid">
+        <a class="toolbox-tile" href="train"><img class="toolbox-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Chuadanga_Railway_Station_01.jpg?width=480" alt="চুয়াডাঙ্গা রেলস্টেশন" loading="lazy" decoding="async"><span class="toolbox-shade" aria-hidden="true"></span><span class="toolbox-body"><span class="toolbox-ico" aria-hidden="true">🚆</span><strong>ট্রেনের তথ্য</strong><small>স্টেশন, সময়সূচী ও ভাড়া</small><span class="toolbox-go">খুলুন →</span></span></a>
+        <a class="toolbox-tile" href="bus"><img class="toolbox-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mithamoin_Austagram_Road.jpg?width=480" alt="মিঠামইন–অষ্টগ্রাম সড়ক" loading="lazy" decoding="async"><span class="toolbox-shade" aria-hidden="true"></span><span class="toolbox-body"><span class="toolbox-ico" aria-hidden="true">🚌</span><strong>বাস খুঁজুন</strong><small>রুট, ভাড়া ও কাউন্টার নম্বর</small><span class="toolbox-go">খুলুন →</span></span></a>
+        <a class="toolbox-tile" href="hotels"><img class="toolbox-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/View%20beside%20Keokradong%2008.jpg?width=480" alt="বান্দরবানের পাহাড়" loading="lazy" decoding="async"><span class="toolbox-shade" aria-hidden="true"></span><span class="toolbox-body"><span class="toolbox-ico" aria-hidden="true">🏨</span><strong>হোটেল ও রিসোর্ট</strong><small>৬৪ জেলার ফোন নম্বর ও ভাড়া</small><span class="toolbox-go">খুলুন →</span></span></a>
+        <a class="toolbox-tile" href="calculator"><img class="toolbox-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s_Bazar_sea_Beach_%28evening_sunset%29.jpg?width=480" alt="কক্সবাজার সৈকতে সূর্যাস্ত" loading="lazy" decoding="async"><span class="toolbox-shade" aria-hidden="true"></span><span class="toolbox-body"><span class="toolbox-ico" aria-hidden="true">🧮</span><strong>বাজেট ক্যালকুলেটর</strong><small>ভ্রমণের খরচের হিসাব</small><span class="toolbox-go">খুলুন →</span></span></a>
+        <a class="toolbox-tile" href="food"><img class="toolbox-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bhimruli%20Floating%20Guava%20Market%2C%20Jhalokathi%2C%20Barisal%20(2).jpg?width=480" alt="ভীমরুলি ভাসমান পেয়ারা বাজার" loading="lazy" decoding="async"><span class="toolbox-shade" aria-hidden="true"></span><span class="toolbox-body"><span class="toolbox-ico" aria-hidden="true">🍽️</span><strong>বিখ্যাত খাবার</strong><small>কোন এলাকার কোন খাবার</small><span class="toolbox-go">খুলুন →</span></span></a>
+        <a class="toolbox-tile" href="famous"><img class="toolbox-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Baliati_Jamindar_Bari_(140699635).jpeg?width=480" alt="বালিয়াটি জমিদার বাড়ি" loading="lazy" decoding="async"><span class="toolbox-shade" aria-hidden="true"></span><span class="toolbox-body"><span class="toolbox-ico" aria-hidden="true">⭐</span><strong>বিখ্যাত স্থান</strong><small>সেরা দর্শনীয় জায়গাগুলো</small><span class="toolbox-go">খুলুন →</span></span></a>
+        <a class="toolbox-tile" href="world"><img class="toolbox-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Maldives_resort_beach,_water_villas_and_lagoon,_Maldives_(Radisson_resort)_(DSC05418).jpg?width=480" alt="মালদ্বীপের সৈকত" loading="lazy" decoding="async"><span class="toolbox-shade" aria-hidden="true"></span><span class="toolbox-body"><span class="toolbox-ico" aria-hidden="true">🌍</span><strong>বিশ্বভ্রমণ</strong><small>বিশ্ব দেখুন — দেশভিত্তিক গাইড</small><span class="toolbox-go">খুলুন →</span></span></a>
+        <a class="toolbox-tile" href="submit"><img class="toolbox-img" src="images/uploads/uttara-ganabhaban-prasad.jpg" alt="উত্তরা গণভবন" loading="lazy" decoding="async"><span class="toolbox-shade" aria-hidden="true"></span><span class="toolbox-body"><span class="toolbox-ico" aria-hidden="true">📩</span><strong>আমাদেরকে পাঠান</strong><small>আপনার এলাকার তথ্য ও ছবি</small><span class="toolbox-go">খুলুন →</span></span></a>
       </div>
     </div>
   </section>
@@ -381,12 +382,13 @@
 <a href="./"><span>🏠</span>হোম</a><a href="districts/"><span>📍</span>জেলা</a>
 <a href="hotels"><span>🏨</span>হোটেল</a><a href="posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="js/menu.js?v=20261220dash" defer></script><script src="js/tips.js?v=20261220dash" defer></script><script src="js/footer-bus.js?v=20261220dash" defer></script><script src="js/lang.js?v=20261220dash" defer></script><script src="js/auth.js?v=20261220dash" defer></script><script src="js/notifications.js?v=20261220dash" defer></script><script src="js/cookie-consent.js?v=20261220dash" defer></script><script src="js/animations.js?v=20261220dash" defer></script><script src="js/bandarban-notice.js?v=20261220dash" defer></script>
+<script src="js/menu.js?v=20261220collagefix" defer></script><script src="js/tips.js?v=20261220collagefix" defer></script><script src="js/footer-bus.js?v=20261220collagefix" defer></script><script src="js/lang.js?v=20261220collagefix" defer></script><script src="js/auth.js?v=20261220collagefix" defer></script><script src="js/notifications.js?v=20261220collagefix" defer></script><script src="js/cookie-consent.js?v=20261220collagefix" defer></script><script src="js/animations.js?v=20261220collagefix" defer></script><script src="js/bandarban-notice.js?v=20261220collagefix" defer></script>
 
-<script src="js/guides-data.js?v=20261220dash" defer></script>
+<script src="js/guides-data.js?v=20261220collagefix" defer></script>
 
-<script src="js/monthly.js?v=20261220dash" defer></script>
-<script src="js/main.js?v=20261220dash" defer></script><script src="js/search.js?v=20261220dash" defer></script>
-<script src="js/holidays.js?v=20261220dash" defer></script>
+
+<script src="js/monthly.js?v=20261220collagefix" defer></script>
+<script src="js/main.js?v=20261220collagefix" defer></script><script src="js/search.js?v=20261220collagefix" defer></script>
+<script src="js/holidays.js?v=20261220collagefix" defer></script>
 </body>
 </html>

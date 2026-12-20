@@ -1868,12 +1868,12 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .home-hero .hero-badge{box-shadow:0 8px 22px rgba(18,67,124,.14)}
 .section-sub{color:var(--muted);margin-top:6px;max-width:560px}
 /* টুলবক্স — ডায়মন্ড কোলাজ: hover/tap-এ টাইল বড়, বাকি ছোট-ম্লান */
-.toolbox-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:10px 4px}
+.toolbox-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:10px 4px 42px}
 .toolbox-tile{position:relative;display:block;aspect-ratio:1/1;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);text-decoration:none;color:#fff;background:#0d47a1;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s ease,filter .45s ease;will-change:transform}
 .toolbox-tile:nth-child(even){transform:translateY(26px)}
 .toolbox-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .toolbox-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,54,.08) 30%,rgba(6,24,54,.78) 78%);transition:background .45s ease}
-.toolbox-body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:18% 21%}
+.toolbox-body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:19% 22%}
 .toolbox-ico{font-size:1.55rem;line-height:1.1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .toolbox-tile strong{font-size:1.02rem;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.65)}
 .toolbox-tile small{color:#e8f1fd;font-size:.78rem;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.7)}
@@ -3244,16 +3244,7 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .home-hero .hero-content{padding-top:64px;padding-bottom:52px}
 .home-hero .hero-badge{box-shadow:0 8px 22px rgba(18,67,124,.14)}
 .section-sub{color:var(--muted);margin-top:6px;max-width:560px}
-.toolbox-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.toolbox-tile{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid #d3e2f3;border-radius:20px;padding:22px 20px;text-decoration:none;color:#141414;box-shadow:0 10px 28px rgba(18,67,124,.08);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
-.toolbox-tile span{font-size:1.9rem;line-height:1.15}
-.toolbox-tile strong{font-size:1.06rem}
-.toolbox-tile small{color:var(--muted);line-height:1.55}
-.toolbox-tile:hover{transform:translateY(-5px);border-color:#a8caf0;box-shadow:0 22px 44px rgba(18,67,124,.18)}
-.toolbox-tile:active{transform:scale(.97)}
-@media(max-width:900px){.toolbox-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.home-hero .hero-content{padding-top:42px;padding-bottom:38px}.toolbox-tile{padding:17px 15px}}
-@media(prefers-reduced-motion:reduce){.toolbox-tile{transition:none}}
+@media(max-width:560px){.home-hero .hero-content{padding-top:42px;padding-bottom:38px}}
 
 /* ===== টপ বার: ঢাকার তারিখ-সময় | ভ্রমণ আর গল্প - টিপস | ভাষা ডানে ===== */
 .topbar{color:#fff}
