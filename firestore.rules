@@ -6,14 +6,15 @@ rules_version = '2';
 // সাধারণ ইউজার: শুধু নিজের তথ্য (users/{নিজের uid}) পড়তে/লিখতে পারবে,
 // তাও শুধু নিচের অনুমোদিত ফিল্ডগুলো, নির্দিষ্ট আকারের মধ্যে।
 // মূল অ্যাডমিন (habibexpress4@gmail.com, ইমেইল যাচাই করা থাকতে হবে):
-// সব ইউজারের তথ্য পড়তে পারবে, নোটিফিকেশন পাঠাতে/মুছতে পারবে এবং
-// একমাত্র তিনিই টিমের রোল (roles) যোগ/বদল/সরাতে পারবেন।
-// রোল: roles/{email} ডকে admin / moderator / audit।
-//   Admin — প্যানেলের সব (রোল বদল ছাড়া); Moderator — পোস্ট/হোটেল
-//   যোগ-এডিট ও ভিউ, মুছতে পারবে না; Audit — শুধু ড্যাশবোর্ড/ভিউ/হিসাব।
+// একমাত্র তিনিই অ্যাডমিন-সংক্রান্ত সব পড়তে পারবেন (সব ইউজারের তথ্য,
+// ভিউ/দৈনিক ভিউ, রোলের তালিকা, সাবস্ক্রাইবার), নোটিফিকেশন
+// পাঠাতে/মুছতে পারবেন এবং টিমের রোল (roles) যোগ/বদল/সরাতে পারবেন।
+// ⚠️ মালিকের নির্দেশ (2026-12-20): অন্য কোনো ইমেইল দিয়ে অ্যাডমিনে
+// ঢোকা যাবে না — রোল (admin/moderator/audit) দেওয়া থাকলেও নয়।
+// রোলের তালিকা শুধু রেকর্ড; এতে কারো পড়ার অনুমতি হয় না।
 // notifications: সবাই পড়তে পারবে (বেল 🔔), লেখা/মুছা শুধু মূল অ্যাডমিন।
-// ⚠️ রোল ও দৈনিক ভিউ রিপোর্ট চালু হতে এই ফাইলটা Firebase Console-এ
-// Publish করতেই হবে — Publish না করলে roles/viewsDaily-তে প্রবেশ বন্ধ থাকবে।
+// ⚠️ এই নতুন নিয়ম কার্যকর হতে ফাইলটা Firebase Console-এ Publish
+// করতেই হবে (PC থেকে) — Publish না করলে পুরোনো নিয়মই চলবে।
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -35,19 +36,8 @@ service cloud.firestore {
         && 'email_verified' in request.auth.token
         && request.auth.token.email_verified == true;
     }
-    function hasRole(role) {
-      return verified()
-        && exists(/databases/$(database)/documents/roles/$(myEmail()))
-        && get(/databases/$(database)/documents/roles/$(myEmail())).data.role == role;
-    }
-    // প্যানেলে ঢুকতে পারবে: মূল অ্যাডমিন অথবা যেকোনো রোল
-    function isStaff() {
-      return isAdmin() || hasRole('admin') || hasRole('moderator') || hasRole('audit');
-    }
-    // হিসাব (ইউজার তালিকা/সাবস্ক্রাইবার) দেখতে পারবে: মূল অ্যাডমিন/Admin/Audit
-    function canSeeStats() {
-      return isAdmin() || hasRole('admin') || hasRole('audit');
-    }
+    // অ্যাডমিন-সংক্রান্ত পড়া (ভিউ/রোল/হিসাব) শুধু মূল অ্যাডমিনের —
+    // রোল থাকলেও অন্য কেউ পড়তে পারবে না (2026-12-20)।
 
     // ঐচ্ছিক স্ট্রিং ফিল্ড: থাকলে স্ট্রিং হতে হবে ও দৈর্ঘ্যের সীমার মধ্যে
     function optStr(d, field, maxLen) {
@@ -102,9 +92,9 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      // নিজের তথ্য নিজে; হিসাব দেখার রোল থাকলে সবার তথ্য পড়তে পারবে
+      // নিজের তথ্য নিজে; মূল অ্যাডমিন সবার তথ্য পড়তে পারবেন
       allow read: if request.auth != null
-        && (request.auth.uid == userId || canSeeStats());
+        && (request.auth.uid == userId || isAdmin());
       // লেখা/বদলানো শুধু নিজের তথ্যে, অনুমোদিত ফিল্ড ও আকারের মধ্যে
       allow create, update: if request.auth != null
         && request.auth.uid == userId
@@ -141,9 +131,9 @@ service cloud.firestore {
     }
 
     // পোস্ট ভিউ (আনুমানিক): যে কেউ শুধু count ঠিক +১ করতে পারবে,
-    // সংখ্যা পড়া রোল থাকলেই (Admin/Moderator/Audit)। মুছা শুধু মূল অ্যাডমিন।
+    // সংখ্যা পড়া ও মুছা শুধু মূল অ্যাডমিন।
     match /views/{slug} {
-      allow read: if isStaff();
+      allow read: if isAdmin();
       allow create: if slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
         && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
         && request.resource.data.count == 1
@@ -159,7 +149,7 @@ service cloud.firestore {
     // ব্রাউজারের টোকেন জমা দিতে পারবে, তবে শুধু নিচের ফিল্ড/আকারে।
     // ডকুমেন্ট আইডি টোকেনের SHA-256 হ্যাশ — অনুমান করা যায় না, তাই
     // নিজের টোকেন মুছতে (unsubscribe) delete খোলা রাখা হয়েছে।
-    // টোকেনের তালিকা পড়া মূল অ্যাডমিন/Admin/Audit-এর।
+    // টোকেনের তালিকা পড়া শুধু মূল অ্যাডমিনের।
     function validPushToken(d) {
       return d.keys().hasOnly(['token', 'lang', 'userAgent', 'updatedAt'])
         && 'token' in d
@@ -172,15 +162,16 @@ service cloud.firestore {
     }
 
     match /pushTokens/{tokenId} {
-      allow read: if canSeeStats();
+      allow read: if isAdmin();
       allow create, update: if tokenId.matches('^[a-f0-9]{64}$')
         && validPushToken(request.resource.data);
       allow delete: if tokenId.matches('^[a-f0-9]{64}$');
     }
 
-    // টিমের রোল: roles/{email} — শুধু মূল অ্যাডমিন যোগ/বদল/সরাতে পারবেন।
-    // মূল অ্যাডমিনের নিজের ইমেইলে রোল ডক বানানো/মুছা যাবে না (তিনি সবসময় Admin)।
-    // নিজের রোল নিজে পড়তে পারবে (প্যানেলে ঢোকার যাচাই), তালিকা শুধু মূল অ্যাডমিন।
+    // টিমের রোলের রেকর্ড: roles/{email} — শুধু মূল অ্যাডমিন পড়তে ও
+    // যোগ/বদল/সরাতে পারবেন। রোল থাকলেও অন্য কেউ প্যানেলে ঢুকতে বা
+    // নিজের রোল পড়তে পারবে না (2026-12-20)।
+    // মূল অ্যাডমিনের নিজের ইমেইলে রোল ডক বানানো/মুছা যাবে না।
     function validRoleDoc(email, d) {
       return d.keys().hasOnly(['email', 'role', 'addedBy', 'updatedAt'])
         && d.email == email
@@ -189,7 +180,7 @@ service cloud.firestore {
         && (!('updatedAt' in d) || d.updatedAt is timestamp);
     }
     match /roles/{email} {
-      allow get: if isAdmin() || (verified() && myEmail() == email);
+      allow get: if isAdmin();
       allow list: if isAdmin();
       allow create, update: if isAdmin()
         && email != 'habibexpress4@gmail.com'
@@ -200,7 +191,7 @@ service cloud.firestore {
     }
 
     // দৈনিক ভিউ রেকর্ড (তারিখের রিপোর্টের জন্য): viewsDaily/{তারিখ_slug}
-    // যে কেউ শুধু count ঠিক +১ করতে পারবে; পড়া রোল থাকলেই।
+    // যে কেউ শুধু count ঠিক +১ করতে পারবে; পড়া শুধু মূল অ্যাডমিন।
     function validDaily(id, d) {
       return d.keys().hasOnly(['date', 'slug', 'count', 'updatedAt'])
         && d.date is string
@@ -211,7 +202,7 @@ service cloud.firestore {
         && d.updatedAt is timestamp;
     }
     match /viewsDaily/{daySlug} {
-      allow read: if isStaff();
+      allow read: if isAdmin();
       allow create: if validDaily(daySlug, request.resource.data)
         && request.resource.data.count == 1;
       allow update: if validDaily(daySlug, request.resource.data)

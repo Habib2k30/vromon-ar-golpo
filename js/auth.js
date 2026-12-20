@@ -26,10 +26,12 @@
     return isAdminEmail(u) && u.emailVerified === true;
   }
   // ----- টিম রোল (Admin / Moderator / Audit) -----
-  // মূল অ্যাডমিন (OWNER_EMAIL) সবসময় Admin — তাকে সরানো/নামানো যায় না।
-  // বাকিদের রোল Firestore-এর roles/{email} ডকুমেন্টে থাকে; শুধু মূল
-  // অ্যাডমিনই রোল যোগ/বদল/সরাতে পারেন (firestore.rules-এও একই নিয়ম,
-  // Rules Publish না করলে রোল কাজ করবে না)। রোল না থাকলে প্যানেলে ঢোকা যাবে না।
+  // ⚠️ মালিকের নির্দেশ (2026-12-20): অ্যাডমিন প্যানেলে ঢুকতে পারবেন শুধু
+  // মূল অ্যাডমিন (OWNER_EMAIL, ইমেইল যাচাই করা)। অন্য কোনো ইমেইল দিয়ে
+  // লগইন করলে প্যানেল খুলবে না — রোল (Admin/Moderator/Audit) দেওয়া
+  // থাকলেও নয়। রোলের তালিকা শুধু রেকর্ড হিসেবে থাকে; ভবিষ্যতে মালিক
+  // চাইলে তবেই রোল দিয়ে ঢোকার ব্যবস্থা আবার চালু করা যাবে।
+  // firestore.rules-এও অ্যাডমিন-সংক্রান্ত পড়া শুধু মূল অ্যাডমিনের।
   var OWNER_EMAIL = "habibexpress4@gmail.com";
   var ROLES = ["admin", "moderator", "audit"];
   var myRole = null; // "owner" | "admin" | "moderator" | "audit" | null
@@ -40,10 +42,10 @@
   function validRole(r) { return ROLES.indexOf(r) !== -1; }
   // হিসাব (ভিউ/ইউজার/সাবস্ক্রাইবার) কে দেখতে পারবে — Rules-এর সঙ্গে মিলিয়ে
   function canSeeStats() {
-    return isOwner(user) || myRole === "admin" || myRole === "audit";
+    return isOwner(user);
   }
   function canSeeViews() {
-    return isOwner(user) || validRole(myRole);
+    return isOwner(user);
   }
   // প্রোফাইল ছবির ঠিকানা: শুধু https বা আপেক্ষিক পথ (javascript:/data: নয়)
   function safePhotoUrl(raw) {
@@ -461,26 +463,17 @@
     isOwner: isOwner,
     isAdminEmail: isAdminEmail,
     myRole: function () { return myRole; },
-    // নিজের রোল পড়া: মূল অ্যাডমিন হলে "owner", নইলে roles/{email} থেকে।
-    // ফেরত: {role: "owner"|"admin"|"moderator"|"audit"|null, error: কোড|null}
-    // error থাকলে সাধারণত Firestore Rules Publish করা হয়নি (permission-denied)।
+    // প্যানেলে ঢোকার যাচাই: শুধু মূল অ্যাডমিন (OWNER_EMAIL, যাচাই করা)।
+    // অন্য ইমেইল হলে রোল থাকলেও ঢোকা যাবে না (মালিকের নির্দেশ 2026-12-20)।
+    // ফেরত: {role: "owner"|null, error: কোড|null}
     loadMyRole: function () {
       if (!configured || !user) { myRole = null; return Promise.resolve({ role: null, error: null }); }
       if (isOwner(user)) { myRole = "owner"; return Promise.resolve({ role: "owner", error: null }); }
-      if (!user.email || user.emailVerified !== true) {
-        myRole = null; return Promise.resolve({ role: null, error: "email-not-verified" });
+      myRole = null;
+      if (normEmail(user.email) === OWNER_EMAIL) {
+        return Promise.resolve({ role: null, error: "email-not-verified" });
       }
-      var em = normEmail(user.email);
-      return loadSdk().then(function (m) {
-        return m.fsMod.getDoc(m.fsMod.doc(db, "roles", em));
-      }).then(function (snap) {
-        var r = snap.exists() ? String((snap.data() || {}).role || "") : "";
-        myRole = validRole(r) ? r : null;
-        return { role: myRole, error: null };
-      }).catch(function (e) {
-        myRole = null;
-        return { role: null, error: (e && e.code) || "error" };
-      });
+      return Promise.resolve({ role: null, error: "owner-only" });
     },
     // শুধু মূল অ্যাডমিন: সব রোলের তালিকা
     listRoles: function () {
@@ -523,7 +516,7 @@
     clearLocalUserData: clearLocalUserData,
     prepareLocalForUser: prepareLocalForUser,
     approxCountry: approxCountry,
-    // মূল অ্যাডমিন/Admin/Audit: সব ইউজারের তালিকা (Firestore rules-এ অ্যাডমিন read অনুমতি লাগবে)
+    // শুধু মূল অ্যাডমিন: সব ইউজারের তালিকা (Firestore rules-এ অ্যাডমিন read অনুমতি লাগবে)
     loadAllUsers: function () {
       if (!configured || !user || !canSeeStats()) return Promise.reject(new Error("not-allowed"));
       return loadSdk().then(function (m) {
@@ -611,7 +604,7 @@
         return r.some(function (x) { return x.status === "fulfilled"; });
       }).catch(function () { return false; });
     },
-    // রোল থাকলেই: তারিখের রেঞ্জে দৈনিক ভিউ (রিপোর্টের জন্য)।
+    // শুধু মূল অ্যাডমিন: তারিখের রেঞ্জে দৈনিক ভিউ (রিপোর্টের জন্য)।
     // দৈনিক রেকর্ড চালু হওয়ার আগের ভিউ এতে নেই — সেগুলো শুধু মোট সংখ্যায় আছে।
     loadViewsDaily: function (from, to) {
       if (!configured || !user || !canSeeViews()) return Promise.reject(new Error("not-allowed"));
@@ -633,7 +626,7 @@
         return out;
       });
     },
-    // রোল থাকলেই (Admin/Moderator/Audit): সব পোস্টের আনুমানিক ভিউ
+    // শুধু মূল অ্যাডমিন: সব পোস্টের আনুমানিক ভিউ
     loadViews: function () {
       if (!configured || !user || !canSeeViews()) return Promise.reject(new Error("not-allowed"));
       return loadSdk().then(function (m) {
@@ -644,7 +637,7 @@
         return out;
       });
     },
-    // মূল অ্যাডমিন/Admin/Audit: নোটিফিকেশন সাবস্ক্রাইবার (pushTokens) সংখ্যা
+    // শুধু মূল অ্যাডমিন: নোটিফিকেশন সাবস্ক্রাইবার (pushTokens) সংখ্যা
     loadPushCount: function () {
       if (!configured || !user || !canSeeStats()) return Promise.reject(new Error("not-allowed"));
       return loadSdk().then(function (m) {

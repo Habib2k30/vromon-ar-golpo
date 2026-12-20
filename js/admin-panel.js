@@ -1,6 +1,7 @@
 // ভ্রমণ আর গল্প — অ্যাডমিন প্যানেল (/admin)
-// লগইন: Firebase; মূল অ্যাডমিন অথবা রোল (Admin/Moderator/Audit) থাকলেই ঢোকা যাবে।
-// Moderator মুছতে পারবে না, Audit শুধু ড্যাশবোর্ড/ভিউ। প্রকাশ: GitHub Contents API
+// লগইন: Firebase; শুধু মূল অ্যাডমিন (habibexpress4@gmail.com, যাচাই করা)
+// ঢুকতে পারবেন — অন্য ইমেইল, রোল থাকলেও, ঢুকতে পারবে না (2026-12-20)।
+// প্রকাশ: GitHub Contents API
 // দিয়ে স্ট্যাটিক ফাইল → অটো বিল্ড (SEO/AdSense নিরাপদ)। GitHub টোকেন শুধু
 // এই ট্যাবের sessionStorage-এ থাকে।
 (function () {
@@ -117,7 +118,7 @@
     VRGAuth.loadMyRole().then(function (r) {
       if (seq !== gateSeq) return; // এর মধ্যে লগইন অবস্থা বদলে গেছে
       if (checking) checking.hidden = true;
-      if (r.role) {
+      if (r.role === "owner") {
         myRole = r.role;
         denied.hidden = true; panel.hidden = false;
         $("apWho").textContent = user.email;
@@ -130,10 +131,8 @@
         $("apDeniedWho").textContent = user.email || "";
         $("apDeniedMsg").textContent =
           r.error === "email-not-verified"
-            ? "আগে ইমেইল যাচাই করুন — যাচাইয়ের লিংক আপনার ইমেইলে গেছে। যাচাই না হলে রোল থাকলেও প্যানেল খুলবে না।"
-            : r.error
-              ? "রোল যাচাই করা যায়নি। মূল অ্যাডমিনকে বলুন Firebase Console-এ নতুন firestore.rules Publish করতে — Publish না হলে রোল কাজ করবে না। তারপর আবার লগইন করুন।"
-              : "এই ইমেইলে কোনো রোল দেওয়া নেই, তাই প্যানেল খুলবে না। মূল অ্যাডমিন রোল দিলে (Admin / Moderator / Audit) তবেই ঢুকতে পারবেন।";
+            ? "মূল অ্যাডমিনের ইমেইল হলেও আগে ইমেইল যাচাই করতে হবে — যাচাইয়ের লিংক আপনার ইমেইলে গেছে। যাচাই না হলে প্যানেল খুলবে না।"
+            : "এই অ্যাডমিন প্যানেলে শুধু মূল অ্যাডমিন (habibexpress4@gmail.com) ঢুকতে পারবেন। অন্য কোনো ইমেইল দিয়ে লগইন করলে প্যানেল খুলবে না — রোল (Admin / Moderator / Audit) দেওয়া থাকলেও নয়। সাধারণ ব্যবহারকারী হিসেবে সাইটের বাকি সব আগের মতোই ব্যবহার করতে পারবেন।";
       }
     });
   }
@@ -906,7 +905,7 @@
     say("apRoleStatus", "রোল দেওয়া হচ্ছে…");
     VRGAuth.setRole(email, role).then(function () {
       say("apRoleStatus", "✅ " + email + "-কে " + (ROLE_LABEL[role] || role) +
-        " রোল দেওয়া হয়েছে। তাঁকে ওই ইমেইলে অ্যাকাউন্ট খুলে ইমেইল যাচাই করতে বলুন।", true);
+        " রোল রেকর্ড করা হয়েছে। মনে রাখুন: এখন রোল থাকলেও তিনি প্যানেলে ঢুকতে পারবেন না — প্যানেল শুধু মূল অ্যাডমিনের জন্য।", true);
       $("apRoleEmail").value = "";
       renderRoles();
     }).catch(function (e) { say("apRoleStatus", roleError(e, "রোল দেওয়া")); });
@@ -1066,7 +1065,7 @@
       var btn = ev.target.closest && ev.target.closest("[data-ap-role-remove]");
       if (!btn) return;
       var email = btn.getAttribute("data-ap-role-remove");
-      if (!window.confirm(email + "-এর রোল সরিয়ে ফেলবেন? তিনি আর প্যানেলে ঢুকতে পারবেন না।")) return;
+      if (!window.confirm(email + "-এর রোল রেকর্ড সরিয়ে ফেলবেন?")) return;
       say("apRoleStatus", "সরানো হচ্ছে…");
       VRGAuth.removeRole(email).then(function () {
         say("apRoleStatus", "✅ " + email + "-এর রোল সরানো হয়েছে।", true);

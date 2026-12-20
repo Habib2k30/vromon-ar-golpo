@@ -161,7 +161,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 
   <div id="apLogin" class="ap-card ap-login">
     <h2>🔐 লগইন করুন</h2>
-    <p class="ap-note">শুধু টিমের জন্য — Admin / Moderator / Audit রোল দেওয়া থাকলেই ঢুকতে পারবেন। ইমেইলই ইউজারনেম, ইমেইল যাচাই করা থাকতে হবে।</p>
+    <p class="ap-note">🔒 শুধু মূল অ্যাডমিনের (habibexpress4@gmail.com) জন্য — অন্য কোনো ইমেইল দিয়ে ঢোকা যাবে না, রোল দেওয়া থাকলেও নয়। ইমেইল যাচাই করা থাকতে হবে।</p>
     <form id="apLoginForm">
       <label for="apEmail">ইমেইল</label>
       <input id="apEmail" type="email" autocomplete="username" required>
@@ -185,7 +185,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
   <div id="apDenied" class="ap-card ap-login" hidden>
     <h2>⛔ প্রবেশ নেই</h2>
     <p><b id="apDeniedWho"></b></p>
-    <p id="apDeniedMsg">এই ইমেইলে কোনো রোল দেওয়া নেই, তাই প্যানেল খুলবে না। মূল অ্যাডমিন রোল দিলে (Admin / Moderator / Audit) তবেই ঢুকতে পারবেন। ইমেইল যাচাই করা থাকতে হবে।</p>
+    <p id="apDeniedMsg">এই অ্যাডমিন প্যানেলে শুধু মূল অ্যাডমিন (habibexpress4@gmail.com) ঢুকতে পারবেন। অন্য কোনো ইমেইল দিয়ে লগইন করলে প্যানেল খুলবে না — রোল দেওয়া থাকলেও নয়।</p>
     <button class="ap-btn" type="button" id="apDeniedSignOut">সাইন আউট</button>
   </div>
 
@@ -309,14 +309,13 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
           <p>ভিউ গণনা চালু করতে একবার Firebase Console → Firestore Database → Rules-এ সাইটের <b>firestore.rules</b> ফাইলের পুরোটা বসিয়ে <b>Publish</b> করতে হবে (PC থেকে)। তার আগে ভিউ জমবে না, বাকি সব চলবে।</p>
         </details>
         <details id="apRolesSetup">
-          <summary>👥 রোল চালু করা (Admin / Moderator / Audit) — একবারের সেটআপ</summary>
-          <p><b>⚠️ আগে Firestore Rules Publish করতে হবে:</b> এখনকার প্রকাশিত Rules-এ <b>roles</b> ও <b>viewsDaily</b> কালেকশনের অনুমতি নেই — তাই Rules Publish না করা পর্যন্ত রোল যোগ করা যাবে না, রোল পাওয়া কেউ প্যানেলে ঢুকতেও পারবে না, আর তারিখের ভিউ রিপোর্টও জমবে না।</p>
+          <summary>🔒 অ্যাডমিন প্রবেশ ও Firestore Rules — একবারের সেটআপ</summary>
+          <p><b>নিয়ম:</b> এই প্যানেলে শুধু মূল অ্যাডমিন (<b>habibexpress4@gmail.com</b>, ইমেইল যাচাই করা) ঢুকতে পারবেন। অন্য কোনো ইমেইল দিয়ে লগইন করলে প্যানেল খুলবে না — <b>রোল (Admin / Moderator / Audit) দেওয়া থাকলেও নয়</b>। রোলের তালিকা শুধু রেকর্ড হিসেবে থাকে।</p>
+          <p><b>⚠️ নতুন Firestore Rules Publish করতে হবে (PC থেকে, একবার):</b> নতুন নিয়মে ভিউ/রোল/ইউজার-সাবস্ক্রাইবার হিসাব পড়া শুধু মূল অ্যাডমিনের জন্য। Publish না করলে পুরোনো নিয়মই চলবে।</p>
           <ol>
             <li>PC থেকে <a href="https://console.firebase.google.com/project/vromon-ar-golpo/firestore/rules" target="_blank" rel="noopener">Firebase Console → Firestore Database → Rules</a> খুলুন।</li>
             <li>সাইটের <b>firestore.rules</b> ফাইলের পুরোটা কপি করে ওখানে বসিয়ে <b>Publish</b> চাপুন।</li>
-            <li>তারপর এই প্যানেলের <b>👥 রোল/টিম</b> ট্যাব থেকে ইমেইল দিয়ে রোল দিন। যাকে রোল দেবেন, তাঁকে ওই ইমেইল দিয়ে সাইটে অ্যাকাউন্ট খুলে <b>ইমেইল যাচাই</b> করতে হবে।</li>
           </ol>
-          <p>মূল অ্যাডমিন (habibexpress4@gmail.com) সবসময় Admin — তাঁকে সরানো বা নামানো যায় না। রোল যোগ/বদল/সরানো শুধু মূল অ্যাডমিনই করতে পারেন।</p>
         </details>
         <details>
           <summary>🕐 শিডিউল পোস্ট অটো-লাইভ করা — একবারের সেটআপ</summary>
@@ -589,14 +588,12 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
     <section data-ap-page="roles" hidden>
       <div class="ap-card">
         <h2>👥 রোল / টিম</h2>
-        <p class="ap-note">ইমেইল দিয়ে টিমের সদস্য যোগ করুন। যাকে রোল দেবেন, তাঁকে ওই ইমেইল দিয়ে সাইটে অ্যাকাউন্ট খুলে <b>ইমেইল যাচাই</b> করতে হবে — তারপর তিনি এই প্যানেলে ঢুকতে পারবেন। রোল না থাকলে কেউ প্যানেলে ঢুকতে পারবে না।</p>
+        <p class="ap-note">🔒 <b>নিয়ম (২০ ডিসেম্বর ২০২৬ থেকে):</b> এই প্যানেলে শুধু মূল অ্যাডমিন (<b>habibexpress4@gmail.com</b>) ঢুকতে পারবেন। <b>রোল দেওয়া থাকলেও অন্য কেউ প্যানেলে ঢুকতে পারবেন না</b> — নিচের রোলের তালিকা শুধু রেকর্ড হিসেবে থাকে, এতে কারো প্রবেশের অনুমতি হয় না। ভবিষ্যতে আপনি চাইলে তবেই রোল দিয়ে ঢোকার ব্যবস্থা আবার চালু করা যাবে।</p>
         <ul>
-          <li><b>🛡️ Admin</b> — প্যানেলের সবকিছু (পোস্ট/হোটেল/কাউন্টার/স্টেশন, ট্র্যাশ, ভিউ)। রোল বদলানো শুধু মূল অ্যাডমিনের হাতে।</li>
-          <li><b>🧑‍💼 Moderator</b> — পোস্ট ও হোটেল যোগ/এডিট, কাউন্টার/স্টেশন, ভিউ দেখা। <b>মুছতে পারবে না</b> (ট্র্যাশ ট্যাবই থাকবে না)।</li>
-          <li><b>🔍 Audit</b> — শুধু ড্যাশবোর্ড ও ভিউ/হিসাব দেখা, তারিখের রিপোর্ট ও PDF ডাউনলোড। কিছু বদলাতে পারবে না।</li>
+          <li><b>👑 মূল অ্যাডমিন</b> — একমাত্র তিনিই প্যানেলে ঢুকতে ও সব কাজ করতে পারবেন।</li>
+          <li><b>🛡️ Admin / 🧑‍💼 Moderator / 🔍 Audit</b> — শুধু রেকর্ড; এখন এতে প্যানেলে ঢোকা বা হিসাব দেখা যায় না।</li>
         </ul>
-        <p class="ap-note">⚠️ <b>জরুরি সতর্কতা:</b> পোস্ট প্রকাশ হয় GitHub টোকেন দিয়ে। Moderator/Admin-কে প্রকাশ করতে হলে তাঁর নিজের GitHub টোকেন লাগবে — আর GitHub টোকেন যার হাতে, তিনি চাইলে repo-তে সরাসরি মুছতেও পারেন (প্যানেলের বাইরে)। তাই টোকেন/রোল শুধু বিশ্বস্ত মানুষকেই দিন।</p>
-        <p class="ap-note">⚠️ রোল কাজ করতে আগে Firebase Console-এ নতুন <b>firestore.rules</b> Publish করতে হবে (ড্যাশবোর্ডের “রোল চালু করা” নোট দেখুন)। Publish না হলে রোল সেভ হবে না।</p>
+        <p class="ap-note">⚠️ রোলের রেকর্ড সেভ করতে Firebase Console-এ নতুন <b>firestore.rules</b> Publish করা থাকতে হবে (ড্যাশবোর্ডের “অ্যাডমিন প্রবেশ ও Firestore Rules” নোট দেখুন)।</p>
         <form id="apRoleForm" class="ap-role-form">
           <div><label for="apRoleEmail">ইমেইল *</label><input id="apRoleEmail" type="email" placeholder="name@example.com" required></div>
           <div><label for="apRoleSelect">রোল</label>
@@ -624,10 +621,10 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
   </div>
 </div>
 <div id="apPrintReport" aria-hidden="true"></div>
-<script src="../js/admin-posts.js?v=20261220googlefix"></script>
-<script src="../js/post-editor.js?v=20261220googlefix"></script>
-<script src="../js/auth.js?v=20261220googlefix"></script>
-<script src="../js/admin-stats.js?v=20261220googlefix"></script>
-<script src="../js/admin-panel.js?v=20261220googlefix"></script>
+<script src="../js/admin-posts.js?v=20261220owneronly"></script>
+<script src="../js/post-editor.js?v=20261220owneronly"></script>
+<script src="../js/auth.js?v=20261220owneronly"></script>
+<script src="../js/admin-stats.js?v=20261220owneronly"></script>
+<script src="../js/admin-panel.js?v=20261220owneronly"></script>
 </body>
 </html>
