@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vromonargolpo.com/</loc></url>
+  <url><loc>https://vromonargolpo.com/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://vromonargolpo.com/about</loc></url>
   <url><loc>https://vromonargolpo.com/bus</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/calculator</loc></url>
@@ -18,10 +18,8 @@
   <url><loc>https://vromonargolpo.com/planner</loc></url>
   <url><loc>https://vromonargolpo.com/popular</loc></url>
   <url><loc>https://vromonargolpo.com/privacy-policy</loc></url>
-  <url><loc>https://vromonargolpo.com/profile</loc></url>
   <url><loc>https://vromonargolpo.com/public-holidays</loc></url>
   <url><loc>https://vromonargolpo.com/route</loc></url>
-  <url><loc>https://vromonargolpo.com/search</loc></url>
   <url><loc>https://vromonargolpo.com/submit</loc></url>
   <url><loc>https://vromonargolpo.com/terms</loc></url>
   <url><loc>https://vromonargolpo.com/train</loc><lastmod>2026-12-16</lastmod></url>
@@ -103,7 +101,7 @@
   <url><loc>https://vromonargolpo.com/en/</loc></url>
   <url><loc>https://vromonargolpo.com/en/about</loc></url>
   <url><loc>https://vromonargolpo.com/en/districts</loc></url>
-  <url><loc>https://vromonargolpo.com/posts/</loc></url>
+  <url><loc>https://vromonargolpo.com/posts/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/ahsan-manzil</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/akhaura-stholbondor</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/alutila-cave-khagrachhari</loc><lastmod>2026-12-15</lastmod></url>
