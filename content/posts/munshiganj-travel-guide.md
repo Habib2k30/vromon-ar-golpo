@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "মুন্সীগঞ্জ"
 date: 2026-11-08
 description: "মুন্সীগঞ্জ ঘুরে দেখা: ইদ্রাকপুর কেল্লা, মাওয়া ও পদ্মা সেতু, বিক্রমপুর, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Leftover_of_Idrakpur_Fort.jpg"
-cover_credit: "মুন্সীগঞ্জ শহরে মোঘল আমলের ইদ্রাকপুর কেল্লা — ছবি: Navid Mehedi Al Arefin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:The_Leftover_of_Idrakpur_Fort.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/আড়িয়াল_বিল.jpg?width=900"
+cover_credit: "শ্রীনগরে আড়িয়াল বিলের জলাভূমি — ছবি: MD.SHADDAM HOSSAIN, Wikimedia Commons, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%86%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2_%E0%A6%AC%E0%A6%BF%E0%A6%B2.jpg)"
 popular: false
 draft: false
 ---

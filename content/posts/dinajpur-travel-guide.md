@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "দিনাজপুর"
 date: 2026-11-19
 description: "কান্তজিউ মন্দির, রামসাগর, নয়াবাদ মসজিদ ও রাজবাড়িসহ দিনাজপুর ভ্রমণের যাতায়াত, হোটেল, খাবার ও ২ দিনের খরচের বিস্তারিত তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nayabad_Mosque_Font_views.jpg"
-cover_credit: "নয়াবাদ মসজিদের সামনের দৃশ্য — ছবি: Jahangir Alam Onuchcha / Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nayabad_Mosque_Font_views.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kantanagar_Temple_(6).jpg?width=900"
+cover_credit: "কান্তজিউ মন্দিরের পোড়ামাটির কারুকাজ — ছবি: Nasir Khan Saikat / Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kantanagar_Temple_(6).jpg)"
 popular: false
 draft: false
 ---

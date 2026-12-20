@@ -3,9 +3,7 @@ title: "মৌলভীবাজারের হোটেল ও রিসোর
 category: "হোটেল ও রিসোর্ট"
 district: "মৌলভীবাজার"
 date: 2026-12-16
-description: "মৌলভীবাজার জেলার ৩৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — গ্রিন লিফ গেস্ট হাউস, গ্র্যান্ড মুবিন রিসোর্ট, গ্র্যান্ড সুলতান টি রিসোর্ট অ্যান্ড গলফসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tea_gardens_in_Sreemangal_08.jpg?width=900"
-cover_credit: "শ্রীমঙ্গলের চা বাগান, মৌলভীবাজার — ছবি: Kritzolina, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tea_gardens_in_Sreemangal_08.jpg)"
+description: "মৌলভীবাজার জেলার ৩৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — গ্রিন লিফ গেস্ট হাউস, গ্র্যান্ড মুবিন রিসোর্ট, গ্র্যান্ড সুলতান টি রিসোর্ট অ্যান্ড গলফসহ। Moulvibazar hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -13,7 +11,9 @@ draft: false
 
 ## কীভাবে যাবেন
 
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [মৌলভীবাজার জেলা গাইডের যাতায়াত অংশ](../districts/moulvibazar) পড়ুন।
+ঢাকা থেকে মৌলভীবাজারে যাওয়ার সবচেয়ে আরামদায়ক উপায় ট্রেন। কমলাপুর থেকে সিলেটগামী আন্তঃনগর ট্রেন পারাবত, জয়ন্তিকা, কালনী ও উপবন এক্সপ্রেস শ্রীমঙ্গল, ভানুগাছ ও কুলাউড়া স্টেশনে থামে বলে জানা গেছে; ঢাকা থেকে শ্রীমঙ্গল যেতে মোটামুটি ৪–৫ ঘণ্টা লাগে। শেষ অংশে জানালার দুই পাশে চা বাগান আর লাউয়াছড়ার বন — এই যাত্রাটাই ভ্রমণের সুন্দর শুরু। মাধবকুণ্ড বা হাকালুকির দিকে গেলে কুলাউড়া স্টেশন সুবিধাজনক হতে পারে, আর কমলগঞ্জের…
+
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [মৌলভীবাজার জেলা গাইডের যাতায়াত অংশ](../districts/moulvibazar#sec-2) পড়ুন।
 
 ## মৌলভীবাজারের হোটেল ও রিসোর্টের তালিকা
 
@@ -127,7 +127,7 @@ draft: false
 - **ঠিকানা:** মাজদিহী, ভৈরবগঞ্জ বাজার, শ্রীমঙ্গল
 - **মোবাইল:** <a href="tel:+8801716833633">০১৭১৬-৮৩৩৬৩৩</a> (+8801716833633)
 - **ইমেইল:** <a href="mailto:teavillaresort@gmail.com">teavillaresort@gmail.com</a>
-- **লিংক:** [ওয়েবসাইট](http://teavillaresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%9F%E0%A6%BF%20%E0%A6%AD%E0%A6%BF%E0%A6%B2%E0%A6%BE%20%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://teavillaresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%9F%E0%A6%BF%20%E0%A6%AD%E0%A6%BF%E0%A6%B2%E0%A6%BE%20%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
 
 ## ৭. টি রিসোর্ট অ্যান্ড মিউজিয়াম {#hotel-7}
 
@@ -628,7 +628,7 @@ draft: false
 
 - **ঠিকানা:** এস.আর. প্লাজা, ১৫১/৩ এম. সাইফুর রহমান রোড, মৌলভীবাজার 3200
 - **মোবাইল:** <a href="tel:+8801719333555">০১৭১৯-৩৩৩৫৫৫</a> (+8801719333555)
-- **লিংক:** [ওয়েবসাইট](http://www.restinnhotelbd.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://www.restinnhotelbd.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%87%E0%A6%A8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B0%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%AE%E0%A7%8C%E0%A6%B2%E0%A6%AD%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
 
 ## ৩৬. অরণ্যনিবাস ইকো রিসোর্ট (Aronnonibash Eco Resort) ★★ {#aronnonibash-eco-resort}
 
@@ -649,7 +649,18 @@ draft: false
 
 ## কী কী দেখবেন
 
-প্রতিটা জায়গার বিস্তারিত তথ্য, সেরা সময় আর খরচের হিসাব [মৌলভীবাজার জেলা গাইডে](../districts/moulvibazar#sec-1) পাবেন।
+মৌলভীবাজার গেলে যেসব জায়গা দেখতে পারেন:
+
+- 1. শ্রীমঙ্গলের চা বাগান
+- 2. লাউয়াছড়া জাতীয় উদ্যান
+- 3. মাধবপুর লেক
+- 4. মণিপুরি পাড়া ও তাঁত
+- 5. মাধবকুণ্ড জলপ্রপাত
+- 6. হামহাম জলপ্রপাত — কঠিন ট্রেকিং, সতর্কতা জরুরি
+- 7. হাকালুকি হাওর
+- 8. বাইক্কা বিল — প্রবেশের নিয়ম আগে যাচাই করুন
+
+প্রতিটা জায়গার বিস্তারিত তথ্য, সেরা সময় আর খরচের হিসাব [মৌলভীবাজার জেলা গাইডে](../districts/moulvibazar#sec-4) পাবেন।
 
 ## বুকিং টিপস ও সতর্কতা
 

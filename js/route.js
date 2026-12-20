@@ -124,14 +124,12 @@
     var saddr = a ? a.lat + "," + a.lng : from + ", Bangladesh";
     var daddr = b ? b.lat + "," + b.lng : to + ", Bangladesh";
     return "https://www.google.com/maps?saddr=" + encodeURIComponent(saddr) +
-      "&daddr=" + encodeURIComponent(daddr) + (type ? "&t=" + type : "") + "&output=embed";
+      "&daddr=" + encodeURIComponent(daddr) + (type ? "&t=" + type : "");
   }
   function loadMap() {
     if (!current) return;
     mapWrap.hidden = false;
-    mapBox.innerHTML = '<iframe class="route-map-frame" title="ম্যাপে রুট" loading="lazy" ' +
-      'referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="' +
-      esc(mapUrl(current.from, current.to, mapType)) + '"></iframe>';
+    mapBox.innerHTML = '<p class="route-map-note">ম্যাপটি Google Maps-এ নতুন ট্যাবে খুলবে।</p>';
     mapLink.href = "https://www.google.com/maps/dir/" +
       encodeURIComponent(current.from + ", Bangladesh") + "/" +
       encodeURIComponent(current.to + ", Bangladesh");

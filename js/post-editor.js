@@ -8,7 +8,7 @@
   var OWNER = "Habib2k30", REPO = "vromon-ar-golpo", BRANCH = "main";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var TOKEN_KEY = "vrg-github-token";
-  var editing = { slug: "", sha: "" };
+  var editing = { slug: "", sha: "", enSha: "" };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -68,6 +68,21 @@
     lines.push("draft: " + (f.draft ? "true" : "false"));
     lines.push("---", "", String(f.body || "").trim(), "");
     return lines.join("\n");
+  }
+  // ইংরেজি সংস্করণের ফাইল (content/posts-en/<slug>.md) — বাংলা পোস্টের
+  // একই slug, build-এ en/posts/<slug> পেজ তৈরি হয়।
+  function buildEnglishMarkdown(f) {
+    var lines = ["---",
+      "title: " + yamlStr(f.title_en),
+      "lang: en",
+      "translation_of: " + yamlStr(f.slug || "")];
+    if (f.date) lines.push("date: " + f.date);
+    lines.push("published: " + new Date().toISOString().slice(0, 16));
+    lines.push("---", "", String(f.body_en || "").trim(), "");
+    return lines.join("\n");
+  }
+  function hasEnglish(f) {
+    return !!(String(f.title_en || "").trim() || String(f.body_en || "").trim());
   }
   function parseMarkdown(text) {
     var meta = {}, body = String(text || "");
@@ -206,7 +221,7 @@
     '- আমাদের ইউটিউব চ্যানেল — <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" style="color: #1155cc; text-decoration: underline; font-weight: bold;">Habib - The Bangladeshi Traveler</a>', ""
   ].join("\n");
 
-  var api = { slugify: slugify, buildMarkdown: buildMarkdown, parseMarkdown: parseMarkdown,
+  var api = { slugify: slugify, buildMarkdown: buildMarkdown, buildEnglishMarkdown: buildEnglishMarkdown, hasEnglish: hasEnglish, parseMarkdown: parseMarkdown,
     apiPayload: apiPayload, mdPreview: mdPreview, CHECKLIST: CHECKLIST,
     checklistState: checklistState, checklistHints: checklistHints, STARTER_BODY: STARTER_BODY, b64encodeUtf8: b64encodeUtf8, b64decodeUtf8: b64decodeUtf8, safeUrl: safeUrl };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -231,6 +246,33 @@
     });
   }
   function filePath(slug) { return "content/posts/" + slug + ".md"; }
+  function enFilePath(slug) { return "content/posts-en/" + slug + ".md"; }
+  // ইংরেজি ঘর ভরা থাকলে ইংরেজি ফাইল সেভ, দুটোই ফাঁকা করে দিলে আগের
+  // ইংরেজি ফাইল মুছে যায় (ইংরেজি পেজও তখন থাকবে না)।
+  function syncEnglish(f) {
+    if (hasEnglish(f)) {
+      var put = function (sha) {
+        var body = { message: (sha ? "English version edit: " : "English version: ") + f.title_en,
+          content: b64encodeUtf8(buildEnglishMarkdown(f)), branch: BRANCH };
+        if (sha) body.sha = sha;
+        return gh(enFilePath(f.slug), { method: "PUT", body: body });
+      };
+      var start = editing.enSha ? put(editing.enSha)
+        : gh(enFilePath(f.slug) + "?ref=" + BRANCH).then(function (cur) { return put(cur.sha); },
+            function (e) { if (e.status === 404) return put(""); throw e; });
+      return start.then(function (res) {
+        editing.enSha = (res.content && res.content.sha) || "";
+        return true;
+      });
+    }
+    if (editing.enSha) {
+      return gh(enFilePath(f.slug), { method: "DELETE",
+        body: { message: "English version removed: " + f.slug, sha: editing.enSha, branch: BRANCH } })
+        .then(function () { editing.enSha = ""; return false; },
+              function (e) { if (e.status === 404) { editing.enSha = ""; return false; } throw e; });
+    }
+    return Promise.resolve(false);
+  }
   function needToken() {
     if (token()) return true;
     say("আগে উপরে GitHub টোকেন বসিয়ে সেভ করুন — টোকেন ছাড়া পোস্ট প্রকাশ করা যাবে না।");
@@ -258,7 +300,9 @@
       cover_credit: ($("peCoverCredit").value || "").trim(),
       popular: $("pePopular").checked,
       draft: $("peDraft").checked,
-      body: $("peBody").value || ""
+      body: $("peBody").value || "",
+      title_en: ($("peTitleEn") ? $("peTitleEn").value : "").trim(),
+      body_en: $("peBodyEn") ? $("peBodyEn").value : ""
     };
   }
   function fill(f, slug, sha) {
@@ -273,7 +317,9 @@
     $("pePopular").checked = String(f.popular) === "true";
     $("peDraft").checked = String(f.draft) === "true";
     $("peBody").value = f.body || "";
-    editing = { slug: slug || "", sha: sha || "" };
+    if ($("peTitleEn")) $("peTitleEn").value = f.title_en || "";
+    if ($("peBodyEn")) $("peBodyEn").value = f.body_en || "";
+    editing = { slug: slug || "", sha: sha || "", enSha: f.enSha || "" };
     $("peSlug").readOnly = !!slug;
     $("peHeading").textContent = slug ? "✏️ পোস্ট এডিট করুন" : "✍️ নতুন পোস্ট লিখুন";
     $("pePublishBtn").textContent = slug ? "✅ আপডেট প্রকাশ করুন" : "🚀 পোস্ট প্রকাশ করুন";
@@ -299,7 +345,12 @@
       (f.description ? '<p class="pe-pv-desc">' + esc(f.description) + "</p>" : "") +
       (f.cover_credit ? '<p class="pe-pv-credit">' + esc(f.cover_credit) + "</p>" : "") +
       '<div class="pe-pv-body">' + (f.body.trim() ? mdPreview(f.body) : '<p class="profile-empty">মূল লেখা লিখলেই এখানে প্রিভিউ দেখাবে।</p>') + "</div>" +
-      '<p class="pe-pv-url">ঠিকানা হবে: posts/' + esc(f.slug || "…") + "</p>";
+      '<p class="pe-pv-url">ঠিকানা হবে: posts/' + esc(f.slug || "…") + "</p>" +
+      (hasEnglish(f)
+        ? '<div class="pe-pv-en" lang="en"><h2>' + esc(f.title_en || "English title") + "</h2>" +
+          (f.body_en.trim() ? mdPreview(f.body_en) : "") +
+          '<p class="pe-pv-url">English page: en/posts/' + esc(f.slug || "…") + "</p></div>"
+        : "");
   }
 
   function checkedIds() {
@@ -342,6 +393,10 @@
     if (!f.title) { say("শিরোনাম লিখুন।"); $("peTitle").focus(); return; }
     if (!f.slug) { say("ইংরেজি ঠিকানা (slug) লিখুন — যেমন: coxs-bazar-new-post"); $("peSlug").focus(); return; }
     if (!f.body.trim()) { say("মূল লেখা লিখুন।"); $("peBody").focus(); return; }
+    if (hasEnglish(f) && (!f.title_en || !f.body_en.trim())) {
+      say("ইংরেজি সংস্করণ দিতে হলে English title ও English content — দুটোই লিখুন। না দিতে চাইলে দুটো ঘরই ফাঁকা রাখুন।");
+      ($(f.title_en ? "peBodyEn" : "peTitleEn") || $("peTitle")).focus(); return;
+    }
     if (f.cover && !safeUrl(f.cover, true)) {
       say("কভার ছবির ঠিকানা ঠিক নয় — http/https লিংক বা সাইটের আপেক্ষিক পথ দিন (javascript:/data: চলবে না)।");
       $("peCover").focus(); return;
@@ -373,10 +428,13 @@
           throw e;
         });
     start.then(function (res) {
-      editing = { slug: f.slug, sha: (res.content && res.content.sha) || "" };
+      editing.slug = f.slug; editing.sha = (res.content && res.content.sha) || "";
+      return syncEnglish(f);
+    }).then(function (enSaved) {
       $("peSlug").readOnly = true;
       resetChecklist();
-      say("✅ প্রকাশ হয়েছে! ওয়েবসাইট তৈরি হতে প্রায় ১ মিনিট লাগবে, তারপর এখানে দেখা যাবে: posts/" + f.slug, true);
+      say("✅ প্রকাশ হয়েছে! ওয়েবসাইট তৈরি হতে প্রায় ১ মিনিট লাগবে, তারপর এখানে দেখা যাবে: posts/" + f.slug +
+        (enSaved ? " · English: en/posts/" + f.slug : ""), true);
     }).catch(function (e) {
       if (!e.cancel) say(ghError(e, "প্রকাশ"));
       else say("প্রকাশ বাতিল করা হয়েছে — অন্য ইংরেজি ঠিকানা দিন।");
@@ -387,7 +445,17 @@
     openEditor();
     say("পোস্ট লোড হচ্ছে…");
     gh(filePath(slug) + "?ref=" + BRANCH).then(function (data) {
-      fill(parseMarkdown(b64decodeUtf8(data.content)), slug, data.sha);
+      var f = parseMarkdown(b64decodeUtf8(data.content));
+      return gh(enFilePath(slug) + "?ref=" + BRANCH).then(function (en) {
+        var em = parseMarkdown(b64decodeUtf8(en.content));
+        f.title_en = em.title || ""; f.body_en = em.body || ""; f.enSha = en.sha;
+        return { f: f, sha: data.sha };
+      }, function (e) {
+        if (e.status === 404) return { f: f, sha: data.sha };
+        throw e;
+      });
+    }).then(function (r) {
+      fill(r.f, slug, r.sha);
       say("✅ পোস্ট খোলা হয়েছে — বদলে “আপডেট প্রকাশ করুন” চাপুন।", true);
     }).catch(function (e) { say(ghError(e, "পোস্ট খোলা")); });
   }
@@ -398,6 +466,11 @@
     gh(filePath(slug) + "?ref=" + BRANCH).then(function (cur) {
       return gh(filePath(slug), { method: "DELETE",
         body: { message: "পোস্ট মুছা: " + (title || slug), sha: cur.sha, branch: BRANCH } });
+    }).then(function () {
+      return gh(enFilePath(slug) + "?ref=" + BRANCH).then(function (en) {
+        return gh(enFilePath(slug), { method: "DELETE",
+          body: { message: "English version removed: " + slug, sha: en.sha, branch: BRANCH } });
+      }, function () { return null; }).catch(function () { return null; });
     }).then(function () {
       say("✅ পোস্ট মুছে ফেলা হয়েছে। ওয়েবসাইট আপডেট হতে প্রায় ১ মিনিট লাগবে।", true);
       var row = document.querySelector('[data-admin-row="' + slug + '"]');
@@ -451,8 +524,9 @@
       renderPreview(); updateChecklistUI();
     });
     $("peSlug").addEventListener("input", function () { $("peSlug").dataset.touched = "1"; renderPreview(); });
-    ["peCategory", "peDistrict", "peDate", "peDesc", "peCover", "peCoverCredit", "pePopular", "peDraft", "peBody"]
+    ["peCategory", "peDistrict", "peDate", "peDesc", "peCover", "peCoverCredit", "pePopular", "peDraft", "peBody", "peTitleEn", "peBodyEn"]
       .forEach(function (id) {
+        if (!$(id)) return;
         $(id).addEventListener("input", function () { renderPreview(); updateChecklistUI(); });
         $(id).addEventListener("change", function () { renderPreview(); updateChecklistUI(); });
       });

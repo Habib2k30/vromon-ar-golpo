@@ -1,0 +1,684 @@
+// ভ্রমণ আর গল্প — অ্যাডমিন প্যানেল (/admin)
+// লগইন: Firebase, শুধু যাচাই করা অ্যাডমিন ইমেইল। প্রকাশ: GitHub Contents API
+// দিয়ে স্ট্যাটিক ফাইল → অটো বিল্ড (SEO/AdSense নিরাপদ)। GitHub টোকেন শুধু
+// এই ট্যাবের sessionStorage-এ থাকে।
+(function () {
+  "use strict";
+  var OWNER = "Habib2k30", REPO = "vromon-ar-golpo", BRANCH = "main";
+  var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
+  var TOKEN_KEY = "vrg-github-token";
+  var PE = window.VRGPostEditor || {};
+  var DISTRICTS = ["কক্সবাজার","কিশোরগঞ্জ","কুড়িগ্রাম","কুমিল্লা","কুষ্টিয়া","খাগড়াছড়ি","খুলনা","গাইবান্ধা","গাজীপুর","গোপালগঞ্জ","চট্টগ্রাম","চাঁদপুর","চাঁপাইনবাবগঞ্জ","চুয়াডাঙ্গা","জয়পুরহাট","জামালপুর","ঝালকাঠি","ঝিনাইদহ","টাঙ্গাইল","ঠাকুরগাঁও","ঢাকা","দিনাজপুর","নওগাঁ","নড়াইল","নরসিংদী","নাটোর","নারায়ণগঞ্জ","নীলফামারী","নেত্রকোণা","নোয়াখালী","পঞ্চগড়","পটুয়াখালী","পাবনা","পিরোজপুর","ফরিদপুর","ফেনী","বগুড়া","বরগুনা","বরিশাল","বাগেরহাট","বান্দরবান","ব্রাহ্মণবাড়িয়া","ভোলা","ময়মনসিংহ","মাগুরা","মাদারীপুর","মানিকগঞ্জ","মুন্সীগঞ্জ","মেহেরপুর","মৌলভীবাজার","যশোর","রংপুর","রাঙ্গামাটি","রাজবাড়ী","রাজশাহী","লক্ষ্মীপুর","লালমনিরহাট","শরীয়তপুর","শেরপুর","সাতক্ষীরা","সিরাজগঞ্জ","সিলেট","সুনামগঞ্জ","হবিগঞ্জ"];
+  var CATEGORIES = ["দর্শনীয় স্থান","জেলা গাইড","হোটেল ও রিসোর্ট","বিশ্বভ্রমণ","ভ্রমণ টিপস"];
+  var editing = { slug: "", sha: "", enSha: "" };
+  var viewsData = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var BN = "০১২৩৪৫৬৭৮৯";
+  function bnNum(n) { return String(n).replace(/[0-9]/g, function (c) { return BN[+c]; }); }
+  function say(id, msg, ok) {
+    var el = $(id); if (!el) return;
+    el.textContent = msg; el.className = "ap-status" + (ok ? " ap-ok" : "");
+  }
+  function token() { try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+  function needToken(statusId) {
+    if (token()) return true;
+    say(statusId || "apStatus", "আগে ড্যাশবোর্ডে GitHub টোকেন বসান — টোকেন ছাড়া প্রকাশ করা যাবে না।");
+    showTab("dash");
+    var d = $("apTokenBox"); if (d) d.open = true;
+    var i = $("apToken"); if (i) i.focus();
+    return false;
+  }
+
+  // ---------- GitHub API ----------
+  function gh(path, opts) {
+    opts = opts || {};
+    var headers = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+    var t = token(); if (t) headers.Authorization = "Bearer " + t;
+    if (opts.body) headers["Content-Type"] = "application/json";
+    return fetch(API + path, { method: opts.method || "GET", headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) { var e = new Error(data.message || ("HTTP " + r.status)); e.status = r.status; throw e; }
+        return data;
+      });
+    });
+  }
+  function ghError(e, what) {
+    if (e.status === 401 || e.status === 403) return what + " হয়নি — টোকেন ভুল/মেয়াদ শেষ, অথবা টোকেনে এই repo-র Contents: Read and write অনুমতি নেই।";
+    if (e.status === 404) return what + " হয়নি — ফাইল পাওয়া যায়নি অথবা টোকেনে এই repo বাছা হয়নি।";
+    if (e.status === 409 || e.status === 422) return what + " হয়নি — ফাইলটা এর মধ্যে বদলে গেছে। আবার খুলে চেষ্টা করুন।";
+    return what + " হয়নি — " + (e.message || "আবার চেষ্টা করুন।");
+  }
+  function getFile(path) {
+    return gh(path + "?ref=" + BRANCH).then(function (d) {
+      return { text: PE.b64decodeUtf8(d.content), sha: d.sha };
+    });
+  }
+  function putFile(path, text, message, sha) {
+    var body = { message: message, content: PE.b64encodeUtf8(text), branch: BRANCH };
+    if (sha) body.sha = sha;
+    return gh(path, { method: "PUT", body: body });
+  }
+  function putBinary(path, b64, message) {
+    return gh(path, { method: "PUT", body: { message: message, content: b64, branch: BRANCH } });
+  }
+  function delFile(path, sha, message) {
+    return gh(path, { method: "DELETE", body: { message: message, sha: sha, branch: BRANCH } });
+  }
+  // JSON তালিকা ফাইলে একটা আইটেম যোগ (content/*.json)
+  function appendJson(path, item, message) {
+    return getFile(path).catch(function (e) {
+      if (e.status === 404) return { text: "[]", sha: "" };
+      throw e;
+    }).then(function (cur) {
+      var arr;
+      try { arr = JSON.parse(cur.text); if (!Array.isArray(arr)) arr = []; } catch (e) { arr = []; }
+      arr.push(item);
+      return putFile(path, JSON.stringify(arr, null, 1) + "\n", message, cur.sha || undefined)
+        .then(function () { return arr.length; });
+    });
+  }
+
+  // ---------- লগইন গেট ----------
+  function gate(user) {
+    var login = $("apLogin"), panel = $("apPanel"), denied = $("apDenied");
+    if (!login) return;
+    if (user && window.VRGAuth && VRGAuth.isAdmin(user)) {
+      login.hidden = true; denied.hidden = true; panel.hidden = false;
+      $("apWho").textContent = user.email;
+      initPanel();
+    } else if (user) {
+      login.hidden = true; panel.hidden = true; denied.hidden = false;
+      $("apDeniedWho").textContent = user.email || "";
+    } else {
+      login.hidden = false; panel.hidden = true; denied.hidden = true;
+    }
+  }
+
+  // ---------- ট্যাব ----------
+  function showTab(name) {
+    document.querySelectorAll("[data-ap-tab]").forEach(function (b) {
+      b.classList.toggle("ap-tab-on", b.getAttribute("data-ap-tab") === name);
+    });
+    document.querySelectorAll("[data-ap-page]").forEach(function (p) {
+      p.hidden = p.getAttribute("data-ap-page") !== name;
+    });
+    if (name === "posts") renderPosts();
+    if (name === "trash") renderTrash();
+    if (name === "views") renderViews();
+  }
+
+  // ---------- ড্যাশবোর্ড ----------
+  function renderDash() {
+    var posts = window.ADMIN_POSTS || [];
+    $("apStatPosts").textContent = bnNum(posts.length);
+    var cats = {};
+    posts.forEach(function (p) { cats[p.category] = (cats[p.category] || 0) + 1; });
+    $("apStatCats").textContent = Object.keys(cats).map(function (c) {
+      return c + " " + bnNum(cats[c]);
+    }).join(" · ");
+    $("apTokenState").textContent = token()
+      ? "✅ টোকেন এই ট্যাবের সেশনে সেভ আছে (ট্যাব বন্ধ করলেই মুছে যাবে)।"
+      : "এখনো টোকেন বসানো হয়নি — ট্যাব বন্ধ করলে আবার বসাতে হবে।";
+    if (window.VRGAuth && VRGAuth.loadAllUsers) {
+      VRGAuth.loadAllUsers().then(function (users) {
+        $("apStatUsers").textContent = bnNum(users.length);
+      }).catch(function () { $("apStatUsers").textContent = "—"; });
+    }
+  }
+
+  // ---------- পোস্ট তালিকা ----------
+  function renderPosts() {
+    var q = ($("apPostSearch").value || "").trim().toLowerCase();
+    var cat = $("apPostCat").value, dist = $("apPostDist").value;
+    var posts = (window.ADMIN_POSTS || []).filter(function (p) {
+      if (cat && p.category !== cat) return false;
+      if (dist && p.district !== dist) return false;
+      if (q && (p.title + " " + p.slug + " " + (p.district || "")).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    $("apPostCount").textContent = bnNum(posts.length) + "টি পোস্ট";
+    $("apPostList").innerHTML = posts.slice(0, 300).map(function (p) {
+      return '<div class="ap-row"><div class="ap-row-main"><b>' + esc(p.title) + "</b>" +
+        '<small>' + esc(p.category) + (p.district ? " · 📍 " + esc(p.district) : "") +
+        " · " + esc(p.date || "") + " · posts/" + esc(p.slug) + "</small></div>" +
+        '<div class="ap-row-btns">' +
+        '<a class="ap-btn ap-btn-ghost" href="../posts/' + esc(p.slug) + '" target="_blank" rel="noopener">দেখুন</a>' +
+        '<button type="button" class="ap-btn" data-ap-edit="' + esc(p.slug) + '">এডিট</button>' +
+        '<button type="button" class="ap-btn ap-btn-danger" data-ap-trash="' + esc(p.slug) +
+        '" data-ap-title="' + esc(p.title) + '">ট্র্যাশে পাঠান</button></div></div>';
+    }).join("") || '<p class="ap-empty">কোনো পোস্ট মিলল না।</p>';
+  }
+
+  // ---------- এডিটর ----------
+  function fields() {
+    return {
+      title: $("apTitle").value.trim(),
+      slug: PE.slugify($("apSlug").value),
+      category: $("apCategory").value,
+      district: $("apDistrict").value,
+      date: $("apDate").value,
+      description: $("apDesc").value.trim(),
+      cover: $("apCover").value.trim(),
+      cover_credit: $("apCoverCredit").value.trim(),
+      popular: $("apPopular").checked,
+      draft: $("apDraft").checked,
+      body: $("apBody").value,
+      title_en: $("apTitleEn").value.trim(),
+      body_en: $("apBodyEn").value
+    };
+  }
+  function fillEditor(f, slug, sha) {
+    $("apTitle").value = f.title || "";
+    $("apSlug").value = slug || "";
+    $("apSlug").readOnly = !!slug;
+    $("apCategory").value = CATEGORIES.indexOf(f.category) !== -1 ? f.category : "ভ্রমণ টিপস";
+    $("apDistrict").value = DISTRICTS.indexOf(f.district) !== -1 ? f.district : "";
+    $("apDate").value = (f.date || new Date().toISOString().slice(0, 10)).slice(0, 10);
+    $("apDesc").value = f.description || "";
+    $("apCover").value = f.cover || "";
+    $("apCoverCredit").value = f.cover_credit || "";
+    $("apPopular").checked = String(f.popular) === "true";
+    $("apDraft").checked = String(f.draft) === "true";
+    $("apBody").value = f.body || "";
+    $("apTitleEn").value = f.title_en || "";
+    $("apBodyEn").value = f.body_en || "";
+    editing = { slug: slug || "", sha: sha || "", enSha: f.enSha || "" };
+    $("apEditorHeading").textContent = slug ? "✏️ পোস্ট এডিট করুন" : "✍️ নতুন পোস্ট লিখুন";
+    $("apPublishBtn").textContent = slug ? "✅ আপডেট প্রকাশ করুন" : "🚀 পোস্ট প্রকাশ করুন";
+    resetChecklist(); renderPreview(); autosave();
+  }
+  function renderPreview() {
+    var f = fields(), pv = $("apPreview");
+    pv.innerHTML =
+      (f.cover && PE.safeUrl(f.cover, true)
+        ? '<img class="ap-pv-cover" src="' + esc(PE.safeUrl(f.cover, true)) + '" alt="' + esc(f.title || "কভার") + '" referrerpolicy="no-referrer">'
+        : "") +
+      "<h2>" + esc(f.title || "শিরোনাম এখানে আসবে") + "</h2>" +
+      '<p class="ap-pv-meta">' + esc(f.category) + (f.district ? " · 📍 " + esc(f.district) : "") +
+      " · " + esc(f.date) + (f.draft ? " · ড্রাফট" : "") + "</p>" +
+      (f.description ? "<p>" + esc(f.description) + "</p>" : "") +
+      (f.cover_credit ? '<p class="ap-pv-credit">' + esc(f.cover_credit) + "</p>" : "") +
+      (f.body.trim() ? PE.mdPreview(f.body) : '<p class="ap-empty">লেখা লিখলেই প্রিভিউ দেখাবে।</p>') +
+      '<p class="ap-pv-url">ঠিকানা: posts/' + esc(f.slug || "…") + "</p>" +
+      (PE.hasEnglish(f)
+        ? '<div lang="en"><h2>' + esc(f.title_en || "English title") + "</h2>" +
+          (f.body_en.trim() ? PE.mdPreview(f.body_en) : "") +
+          '<p class="ap-pv-url">English page: en/posts/' + esc(f.slug || "…") + "</p></div>"
+        : "");
+  }
+  var CHECK_IDS = ["apCheckFacts","apCheckCosts","apCheckWarnings","apCheckImage","apCheckDisclaimer","apCheckSocial","apCheckStyle"];
+  function resetChecklist() {
+    CHECK_IDS.forEach(function (id) { $(id).checked = false; });
+    updateChecklist();
+  }
+  function updateChecklist() {
+    var f = fields();
+    var checked = CHECK_IDS.filter(function (id) { return $(id).checked; });
+    // post-editor-এর CHECKLIST আইডি আলাদা — সংখ্যা দিয়ে মিলিয়ে দেখা
+    var st = PE.checklistState(PE.CHECKLIST.slice(0, checked.length), f.draft);
+    $("apCheckCount").textContent = "(" + bnNum(checked.length) + "/" + bnNum(CHECK_IDS.length) + " টিক)";
+    var h = PE.checklistHints(f), notes = [];
+    notes.push(h.disclaimer ? "✓ ডিসক্লেইমার আছে" : "⚠ ডিসক্লেইমার নেই");
+    notes.push(h.social ? "✓ FB+YT লিংক আছে" : "⚠ FB+YT লিংক নেই");
+    notes.push(h.headings >= 2 ? "✓ হেডিং আছে" : "⚠ হেডিং কম");
+    notes.push(h.approx ? "✓ আনুমানিক ভাষা আছে" : "⚠ আনুমানিক ভাষা নেই");
+    notes.push(h.coverCredit ? "✓ কভার ক্রেডিট ঠিক" : "⚠ কভার ক্রেডিট নেই");
+    notes.push(h.brand ? "✓ ব্লগের নাম আছে" : "⚠ ব্লগের নাম নেই");
+    $("apCheckHint").textContent = "অটো-ইঙ্গিত: " + notes.join(" · ");
+    var btn = $("apPublishBtn");
+    if (!btn.dataset.busy) btn.disabled = !st.ok;
+    return st;
+  }
+  function autosave() {
+    try {
+      localStorage.setItem("vrg-admin-draft", JSON.stringify(fields()));
+      $("apAutosave").textContent = "ড্রাফট এই ব্রাউজারে অটোসেভ হয়েছে।";
+    } catch (e) {}
+  }
+  // ইংরেজি ঘর ভরা থাকলে content/posts-en/<slug>.md সেভ হয় (build-এ
+  // en/posts/<slug> পেজ তৈরি হয়); দুটো ঘরই ফাঁকা করে দিলে আগের
+  // ইংরেজি ফাইল মুছে যায়।
+  function syncEnglish(f) {
+    var path = "content/posts-en/" + f.slug + ".md";
+    if (PE.hasEnglish(f)) {
+      var put = function (sha) {
+        return putFile(path, PE.buildEnglishMarkdown(f),
+          (sha ? "English version edit: " : "English version: ") + f.title_en, sha);
+      };
+      var start = editing.enSha ? put(editing.enSha)
+        : getFile(path).then(function (cur) { return put(cur.sha); },
+            function (e) { if (e.status === 404) return put(""); throw e; });
+      return start.then(function (res) {
+        editing.enSha = (res.content && res.content.sha) || "";
+        return true;
+      });
+    }
+    if (editing.enSha) {
+      return delFile(path, editing.enSha, "English version removed: " + f.slug)
+        .then(function () { editing.enSha = ""; return false; },
+              function (e) { if (e.status === 404) { editing.enSha = ""; return false; } throw e; });
+    }
+    return Promise.resolve(false);
+  }
+  function publish(ev) {
+    ev.preventDefault();
+    var f = fields();
+    if (!f.title) { say("apStatus", "শিরোনাম লিখুন।"); return; }
+    if (!f.slug) { say("apStatus", "ইংরেজি ঠিকানা (slug) লিখুন — যেমন: new-place-guide"); return; }
+    if (!f.body.trim()) { say("apStatus", "মূল লেখা লিখুন।"); return; }
+    if (PE.hasEnglish(f) && (!f.title_en || !f.body_en.trim())) {
+      say("apStatus", "ইংরেজি সংস্করণ দিতে হলে English title ও English content — দুটোই লিখুন। না দিতে চাইলে দুটো ঘরই ফাঁকা রাখুন।");
+      $(f.title_en ? "apBodyEn" : "apTitleEn").focus(); return;
+    }
+    if (f.cover && !PE.safeUrl(f.cover, true)) { say("apStatus", "কভার ছবির ঠিকানা ঠিক নয়।"); return; }
+    if (f.cover && !f.cover_credit) { say("apStatus", "কভার ছবির ক্রেডিট বাধ্যতামূলক — লেখক/লাইসেন্স লিখুন।"); $("apCoverCredit").focus(); return; }
+    var st = updateChecklist();
+    if (!st.ok) { say("apStatus", "প্রকাশের আগে ক্রস-চেক চেকলিস্টের সবগুলোতে টিক দিন।"); return; }
+    if (!needToken("apStatus")) return;
+    var btn = $("apPublishBtn"); btn.dataset.busy = "1"; btn.disabled = true;
+    say("apStatus", "প্রকাশ করা হচ্ছে…");
+    var path = "content/posts/" + f.slug + ".md";
+    var put = function (sha) { return putFile(path, PE.buildMarkdown(f), (sha ? "পোস্ট এডিট: " : "নতুন পোস্ট: ") + f.title, sha); };
+    var start = (editing.slug === f.slug && editing.sha) ? put(editing.sha)
+      : getFile(path).then(function (cur) {
+          if (!window.confirm("এই ঠিকানায় আগেই পোস্ট আছে। ওটার ওপরেই বসাবেন?")) {
+            var e = new Error("cancel"); e.cancel = true; throw e;
+          }
+          return put(cur.sha);
+        }, function (e) { if (e.status === 404) return put(""); throw e; });
+    start.then(function (res) {
+      editing.slug = f.slug; editing.sha = (res.content && res.content.sha) || "";
+      return syncEnglish(f);
+    }).then(function (enSaved) {
+      $("apSlug").readOnly = true;
+      try { localStorage.removeItem("vrg-admin-draft"); } catch (e) {}
+      resetChecklist();
+      say("apStatus", "✅ প্রকাশ হয়েছে! সাইট তৈরি হতে প্রায় ১ মিনিট লাগবে — posts/" + f.slug +
+        (enSaved ? " · English: en/posts/" + f.slug : ""), true);
+    }).catch(function (e) {
+      say("apStatus", e.cancel ? "বাতিল করা হয়েছে — অন্য ঠিকানা দিন।" : ghError(e, "প্রকাশ"));
+    }).then(function () { delete btn.dataset.busy; updateChecklist(); });
+  }
+  function editPost(slug) {
+    showTab("editor");
+    say("apStatus", "পোস্ট লোড হচ্ছে…");
+    getFile("content/posts/" + slug + ".md").then(function (cur) {
+      var f = PE.parseMarkdown(cur.text);
+      return getFile("content/posts-en/" + slug + ".md").then(function (en) {
+        var em = PE.parseMarkdown(en.text);
+        f.title_en = em.title || ""; f.body_en = em.body || ""; f.enSha = en.sha;
+        return { f: f, sha: cur.sha };
+      }, function (e) {
+        if (e.status === 404) return { f: f, sha: cur.sha };
+        throw e;
+      });
+    }).then(function (r) {
+      fillEditor(r.f, slug, r.sha);
+      say("apStatus", "✅ পোস্ট খোলা হয়েছে।", true);
+    }).catch(function (e) { say("apStatus", ghError(e, "পোস্ট খোলা")); });
+  }
+  // টুলবার: লেখার ঘরে Markdown বসানো
+  function wrapSelection(before, after, placeholder) {
+    var ta = $("apBody"), s = ta.selectionStart, e = ta.selectionEnd;
+    var sel = ta.value.slice(s, e) || placeholder;
+    ta.value = ta.value.slice(0, s) + before + sel + after + ta.value.slice(e);
+    ta.focus();
+    ta.setSelectionRange(s + before.length, s + before.length + sel.length);
+    renderPreview(); updateChecklist(); autosave();
+  }
+  function linePrefix(prefix) {
+    var ta = $("apBody"), s = ta.selectionStart;
+    var ls = ta.value.lastIndexOf("\n", s - 1) + 1;
+    ta.value = ta.value.slice(0, ls) + prefix + ta.value.slice(ls);
+    ta.focus(); renderPreview(); updateChecklist(); autosave();
+  }
+
+  // ---------- ছবি আপলোড ----------
+  function uploadImage(file, credit, statusId, done) {
+    if (!file) { say(statusId, "ছবি বেছে নিন।"); return; }
+    if (!String(credit || "").trim()) { say(statusId, "ছবির ক্রেডিট বাধ্যতামূলক — লেখক/লাইসেন্স লিখুন।"); return; }
+    if (!needToken(statusId)) return;
+    say(statusId, "ছবি ছোট করে আপলোড করা হচ্ছে…");
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var maxW = 1200, scale = Math.min(1, maxW / img.naturalWidth);
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(img.naturalWidth * scale);
+      cv.height = Math.round(img.naturalHeight * scale);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      var dataUrl = cv.toDataURL("image/jpeg", 0.82);
+      var b64 = dataUrl.split(",")[1];
+      if (b64.length > 900000) { say(statusId, "ছবিটা অনেক বড় — ছোট ছবি দিন।"); return; }
+      var name = (PE.slugify(file.name.replace(/\.[^.]+$/, "")) || "photo") + "-" + Date.now().toString(36) + ".jpg";
+      var path = "images/uploads/" + name;
+      putBinary(path, b64, "ছবি আপলোড: " + name).then(function () {
+        say(statusId, "✅ ছবি আপলোড হয়েছে: " + path + " (সাইটে আসতে ~১ মিনিট)", true);
+        done("../" + path, name);
+      }).catch(function (e) { say(statusId, ghError(e, "ছবি আপলোড")); });
+    };
+    img.onerror = function () { say(statusId, "ছবিটা পড়া যায়নি — JPG/PNG/WebP দিন।"); };
+    img.src = url;
+  }
+
+  // ---------- ট্র্যাশ (৩০ দিন) ----------
+  function trashPost(slug, title) {
+    if (!window.confirm("“" + (title || slug) + "” ট্র্যাশে পাঠাবেন? ৩০ দিনের মধ্যে ফেরত আনা যাবে, তারপর নিজে নিজে মুছে যাবে।")) return;
+    if (!needToken("apStatus")) return;
+    say("apStatus", "ট্র্যাশে পাঠানো হচ্ছে…");
+    getFile("content/posts/" + slug + ".md").then(function (cur) {
+      var meta = PE.parseMarkdown(cur.text);
+      meta.trashed = new Date().toISOString().slice(0, 10);
+      meta.draft = "true";
+      var body = meta.body; delete meta.body;
+      var lines = ["---"];
+      Object.keys(meta).forEach(function (k) {
+        lines.push(k + ": " + (/^(date|published|popular|draft|trashed)$/.test(k) ? meta[k] : JSON.stringify(String(meta[k]))));
+      });
+      lines.push("---", "", body, "");
+      return putFile("content/trash/" + slug + ".md", lines.join("\n"), "ট্র্যাশে পাঠানো: " + (title || slug))
+        .then(function () { return delFile("content/posts/" + slug + ".md", cur.sha, "পোস্ট ট্র্যাশে: " + (title || slug)); });
+    }).then(function () {
+      say("apStatus", "✅ ট্র্যাশে গেছে। সাইট আপডেট হতে ~১ মিনিট লাগবে।", true);
+      window.ADMIN_POSTS = (window.ADMIN_POSTS || []).filter(function (p) { return p.slug !== slug; });
+      renderPosts(); renderDash();
+    }).catch(function (e) { say("apStatus", ghError(e, "ট্র্যাশে পাঠানো")); });
+  }
+  function renderTrash() {
+    var box = $("apTrashList");
+    if (!token()) { box.innerHTML = '<p class="ap-empty">ট্র্যাশ দেখতে ড্যাশবোর্ডে GitHub টোকেন বসান।</p>'; return; }
+    box.innerHTML = '<p class="ap-empty">লোড হচ্ছে…</p>';
+    gh("content/trash?ref=" + BRANCH).then(function (items) {
+      var mds = (Array.isArray(items) ? items : []).filter(function (i) { return /\.md$/.test(i.name); });
+      if (!mds.length) { box.innerHTML = '<p class="ap-empty">ট্র্যাশ খালি।</p>'; return null; }
+      return Promise.all(mds.map(function (i) {
+        var slug = i.name.replace(/\.md$/, "");
+        return getFile("content/trash/" + i.name).then(function (cur) {
+          var meta = PE.parseMarkdown(cur.text);
+          var t = Date.parse(meta.trashed || "");
+          var ageDays = isNaN(t) ? 0 : Math.floor((Date.now() - t) / 86400000);
+          if (ageDays > 30) {
+            // ৩০ দিন পার — অটো মুছে ফেলা (প্যানেল খুললেই)
+            return delFile("content/trash/" + i.name, cur.sha, "ট্র্যাশ ৩০ দিন পার, অটো মুছা: " + slug)
+              .then(function () { return null; }).catch(function () { return null; });
+          }
+          return { slug: slug, name: i.name, title: meta.title || slug, left: Math.max(0, 30 - ageDays) };
+        }).catch(function () { return { slug: slug, name: i.name, title: slug, left: null }; });
+      })).then(function (rows) {
+        rows = rows.filter(Boolean);
+        if (!rows.length) { box.innerHTML = '<p class="ap-empty">ট্র্যাশ খালি।</p>'; return; }
+        box.innerHTML = rows.map(function (r) {
+          return '<div class="ap-row"><div class="ap-row-main"><b>' + esc(r.title) + "</b><small>content/trash/" + esc(r.name) +
+            (r.left == null ? "" : " · আর " + bnNum(r.left) + " দিন পর অটো মুছবে") + "</small></div>" +
+            '<div class="ap-row-btns"><button type="button" class="ap-btn" data-ap-restore="' + esc(r.slug) + '">ফেরত আনুন</button>' +
+            '<button type="button" class="ap-btn ap-btn-danger" data-ap-purge="' + esc(r.slug) + '">এখনই মুছুন</button></div></div>';
+        }).join("");
+      });
+    }).catch(function (e) {
+      box.innerHTML = '<p class="ap-empty">' + esc(e.status === 404 ? "ট্র্যাশ খালি।" : ghError(e, "ট্র্যাশ দেখা")) + "</p>";
+    });
+  }
+  function restorePost(slug) {
+    if (!needToken("apTrashStatus")) return;
+    say("apTrashStatus", "ফেরত আনা হচ্ছে…");
+    getFile("content/trash/" + slug + ".md").then(function (cur) {
+      var meta = PE.parseMarkdown(cur.text);
+      delete meta.trashed; meta.draft = "false";
+      var body = meta.body; delete meta.body;
+      var f = { title: meta.title || slug, category: meta.category, district: meta.district,
+        date: meta.date, description: meta.description, cover: meta.cover,
+        cover_credit: meta.cover_credit, popular: String(meta.popular) === "true",
+        draft: false, body: body };
+      return putFile("content/posts/" + slug + ".md", PE.buildMarkdown(f), "ট্র্যাশ থেকে ফেরত: " + slug)
+        .then(function () { return delFile("content/trash/" + slug + ".md", cur.sha, "ট্র্যাশ থেকে সরানো: " + slug); });
+    }).then(function () {
+      say("apTrashStatus", "✅ ফেরত এসেছে — সাইটে আসতে ~১ মিনিট।", true); renderTrash();
+    }).catch(function (e) { say("apTrashStatus", ghError(e, "ফেরত আনা")); });
+  }
+  function purgePost(slug) {
+    if (!window.confirm("“" + slug + "” একেবারে মুছে ফেলবেন? আর ফেরত আনা যাবে না।")) return;
+    if (!needToken("apTrashStatus")) return;
+    getFile("content/trash/" + slug + ".md").then(function (cur) {
+      return delFile("content/trash/" + slug + ".md", cur.sha, "ট্র্যাশ থেকে মুছা: " + slug);
+    }).then(function () {
+      return getFile("content/posts-en/" + slug + ".md").then(function (en) {
+        return delFile("content/posts-en/" + slug + ".md", en.sha, "English version removed: " + slug);
+      }, function () { return null; }).catch(function () { return null; });
+    }).then(function () {
+      say("apTrashStatus", "✅ মুছে ফেলা হয়েছে।", true); renderTrash();
+    }).catch(function (e) { say("apTrashStatus", ghError(e, "মুছা")); });
+  }
+
+  // ---------- ভিউ ----------
+  function renderViews() {
+    var box = $("apViewsList");
+    if (!window.VRGAuth || !VRGAuth.loadViews) { box.innerHTML = '<p class="ap-empty">ভিউ পাওয়া যাচ্ছে না।</p>'; return; }
+    box.innerHTML = '<p class="ap-empty">লোড হচ্ছে…</p>';
+    VRGAuth.loadViews().then(function (views) {
+      viewsData = views;
+      var titles = {};
+      (window.ADMIN_POSTS || []).forEach(function (p) { titles[p.slug] = p.title; });
+      var rows = Object.keys(views).map(function (s) { return { slug: s, count: views[s] }; })
+        .sort(function (a, b) { return b.count - a.count; });
+      if (!rows.length) {
+        box.innerHTML = '<p class="ap-empty">এখনো ভিউ জমেনি। Firestore Rules Publish করা না থাকলে ভিউ গুনবে না — ড্যাশবোর্ডের নোট দেখুন।</p>';
+        return;
+      }
+      var total = rows.reduce(function (a, r) { return a + r.count; }, 0);
+      box.innerHTML = '<p class="ap-note">মোট আনুমানিক ভিউ: <b>' + bnNum(total) + "</b> (" + bnNum(rows.length) + "টি পোস্টে)</p>" +
+        rows.slice(0, 100).map(function (r) {
+          return '<div class="ap-row"><div class="ap-row-main"><b>' + esc(titles[r.slug] || r.slug) + "</b><small>posts/" + esc(r.slug) + "</small></div>" +
+            '<b class="ap-view-count">' + bnNum(r.count) + "</b></div>";
+        }).join("");
+    }).catch(function () {
+      box.innerHTML = '<p class="ap-empty">ভিউ পড়া যায়নি — Firestore Rules Publish করা হয়েছে কিনা দেখুন (ড্যাশবোর্ডের নোট)।</p>';
+    });
+  }
+
+  // ---------- হোটেল / কাউন্টার / স্টেশন ফর্ম ----------
+  function hotelSubmit(ev) {
+    ev.preventDefault();
+    var item = {
+      name: $("apHotelName").value.trim(),
+      district: $("apHotelDistrict").value,
+      area: $("apHotelArea").value.trim(),
+      address: $("apHotelAddress").value.trim(),
+      phone: $("apHotelPhone").value.trim(),
+      rent: $("apHotelRent").value.trim(),
+      star: $("apHotelStar").value,
+      note: $("apHotelNote").value.trim(),
+      added: new Date().toISOString().slice(0, 10)
+    };
+    if (!item.name || !item.district) { say("apHotelStatus", "হোটেলের নাম ও জেলা লাগবে।"); return; }
+    if (!needToken("apHotelStatus")) return;
+    say("apHotelStatus", "যোগ করা হচ্ছে…");
+    appendJson("content/hotels-extra.json", item, "হোটেল যোগ: " + item.name).then(function () {
+      say("apHotelStatus", "✅ হোটেল যোগ হয়েছে — হোটেল সেকশন, জেলার হোটেল পোস্ট ও সার্চে অটো যাবে (~১ মিনিট)।", true);
+      ev.target.reset();
+    }).catch(function (e) { say("apHotelStatus", ghError(e, "হোটেল যোগ")); });
+  }
+  function counterSubmit(ev) {
+    ev.preventDefault();
+    var item = {
+      route_from: $("apCounterFrom").value.trim(),
+      route_to: $("apCounterTo").value.trim(),
+      operator: $("apCounterOperator").value.trim(),
+      area: $("apCounterArea").value.trim(),
+      counter_name: $("apCounterName").value.trim(),
+      counter_address: $("apCounterAddress").value.trim(),
+      phone: $("apCounterPhone").value.trim(),
+      added: new Date().toISOString().slice(0, 10)
+    };
+    if (!item.route_from || !item.route_to || !item.operator) {
+      say("apCounterStatus", "রুট (কোথা থেকে–কোথায়) ও গাড়ির নাম লাগবে।"); return;
+    }
+    if (!needToken("apCounterStatus")) return;
+    say("apCounterStatus", "যোগ করা হচ্ছে…");
+    appendJson("content/counters.json", item, "কাউন্টার/রুট যোগ: " + item.operator + " " + item.route_from + "–" + item.route_to)
+      .then(function () {
+        say("apCounterStatus", "✅ যোগ হয়েছে — বাস সেকশন ও সার্চে অটো যাবে, এলাকার নাম সার্চেও আসবে (~১ মিনিট)।", true);
+        ev.target.reset();
+      }).catch(function (e) { say("apCounterStatus", ghError(e, "কাউন্টার যোগ")); });
+  }
+  function stationSubmit(ev) {
+    ev.preventDefault();
+    var item = {
+      name: $("apStationName").value.trim(),
+      district: $("apStationDistrict").value,
+      code: $("apStationCode").value.trim().toUpperCase(),
+      added: new Date().toISOString().slice(0, 10)
+    };
+    if (!item.name) { say("apStationStatus", "স্টেশনের নাম লাগবে।"); return; }
+    if (!needToken("apStationStatus")) return;
+    say("apStationStatus", "যোগ করা হচ্ছে…");
+    appendJson("content/stations-extra.json", item, "ট্রেন স্টেশন যোগ: " + item.name).then(function () {
+      say("apStationStatus", "✅ স্টেশন যোগ হয়েছে — ট্রেন সার্চে অটো আসবে (~১ মিনিট)।", true);
+      ev.target.reset();
+    }).catch(function (e) { say("apStationStatus", ghError(e, "স্টেশন যোগ")); });
+  }
+
+  // ---------- শুরু ----------
+  var inited = false;
+  function fillSelect(id, items, firstLabel) {
+    var el = $(id); if (!el || el.options.length) return;
+    el.innerHTML = '<option value="">' + esc(firstLabel) + "</option>" +
+      items.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + "</option>"; }).join("");
+  }
+  function initPanel() {
+    if (inited) { renderDash(); return; }
+    inited = true;
+    fillSelect("apDistrict", DISTRICTS, "জেলা বাছুন (ঐচ্ছিক)");
+    fillSelect("apPostDist", DISTRICTS, "সব জেলা");
+    fillSelect("apHotelDistrict", DISTRICTS, "জেলা বাছুন");
+    fillSelect("apStationDistrict", DISTRICTS, "জেলা বাছুন (ঐচ্ছিক)");
+    var catSel = $("apCategory");
+    catSel.innerHTML = CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+    var postCat = $("apPostCat");
+    postCat.innerHTML = '<option value="">সব ক্যাটাগরি</option>' +
+      CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+
+    document.querySelectorAll("[data-ap-tab]").forEach(function (b) {
+      b.addEventListener("click", function () { showTab(b.getAttribute("data-ap-tab")); });
+    });
+    $("apSignOut").addEventListener("click", function () { VRGAuth.signOut(); });
+    $("apTokenSave").addEventListener("click", function () {
+      var v = $("apToken").value.trim();
+      if (!v) { say("apStatus", "টোকেনটা বসান।"); return; }
+      try { sessionStorage.setItem(TOKEN_KEY, v); localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      $("apToken").value = ""; renderDash();
+      say("apStatus", "✅ টোকেন সেভ হয়েছে এই ট্যাবের সেশনে।", true);
+    });
+    $("apTokenRemove").addEventListener("click", function () {
+      try { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      renderDash(); say("apStatus", "টোকেন মুছে ফেলা হয়েছে।");
+    });
+    $("apPostSearch").addEventListener("input", renderPosts);
+    $("apPostCat").addEventListener("change", renderPosts);
+    $("apPostDist").addEventListener("change", renderPosts);
+    $("apNewPostBtn").addEventListener("click", function () {
+      fillEditor({ category: "ভ্রমণ টিপস", body: PE.STARTER_BODY }, "", "");
+      showTab("editor"); $("apTitle").focus();
+    });
+    document.addEventListener("click", function (ev) {
+      var t = ev.target.closest && ev.target.closest("[data-ap-edit],[data-ap-trash],[data-ap-restore],[data-ap-purge]");
+      if (!t) return;
+      if (t.hasAttribute("data-ap-edit")) editPost(t.getAttribute("data-ap-edit"));
+      else if (t.hasAttribute("data-ap-trash")) trashPost(t.getAttribute("data-ap-trash"), t.getAttribute("data-ap-title"));
+      else if (t.hasAttribute("data-ap-restore")) restorePost(t.getAttribute("data-ap-restore"));
+      else if (t.hasAttribute("data-ap-purge")) purgePost(t.getAttribute("data-ap-purge"));
+    });
+    // এডিটর ইনপুট
+    $("apTitle").addEventListener("input", function () {
+      if (!editing.slug && !$("apSlug").dataset.touched) {
+        var s = PE.slugify($("apTitle").value);
+        if (s) $("apSlug").value = s;
+      }
+      renderPreview(); updateChecklist(); autosave();
+    });
+    $("apSlug").addEventListener("input", function () { $("apSlug").dataset.touched = "1"; renderPreview(); autosave(); });
+    ["apCategory","apDistrict","apDate","apDesc","apCover","apCoverCredit","apPopular","apDraft","apBody","apTitleEn","apBodyEn"]
+      .forEach(function (id) {
+        $(id).addEventListener("input", function () { renderPreview(); updateChecklist(); autosave(); });
+        $(id).addEventListener("change", function () { renderPreview(); updateChecklist(); autosave(); });
+      });
+    CHECK_IDS.forEach(function (id) { $(id).addEventListener("change", updateChecklist); });
+    $("apEditorForm").addEventListener("submit", publish);
+    // টুলবার
+    var tools = {
+      bold: function () { wrapSelection("**", "**", "গুরুত্বপূর্ণ লেখা"); },
+      italic: function () { wrapSelection("*", "*", "লেখা"); },
+      h2: function () { linePrefix("## "); },
+      h3: function () { linePrefix("### "); },
+      list: function () { linePrefix("- "); },
+      quote: function () { linePrefix("> "); },
+      link: function () {
+        var url = window.prompt("লিংকের ঠিকানা (https://…):", "https://");
+        if (url) wrapSelection("[", "](" + url.trim() + ")", "লিংকের লেখা");
+      },
+      table: function () { wrapSelection("\n| খাত | আনুমানিক খরচ |\n|---|---|\n| ", " | প্রায় ৳ |\n", "যাতায়াত"); }
+    };
+    document.querySelectorAll("[data-ap-tool]").forEach(function (b) {
+      b.addEventListener("click", function () { tools[b.getAttribute("data-ap-tool")](); });
+    });
+    // ছবি আপলোড: কভার ও লেখার ভেতরে
+    $("apCoverUploadBtn").addEventListener("click", function () {
+      uploadImage($("apCoverFile").files[0], $("apCoverCredit").value, "apStatus", function (path) {
+        $("apCover").value = path.replace(/^\.\.\//, "");
+        renderPreview(); updateChecklist(); autosave();
+      });
+    });
+    $("apBodyUploadBtn").addEventListener("click", function () {
+      var credit = $("apBodyCredit").value;
+      uploadImage($("apBodyFile").files[0], credit, "apStatus", function (path) {
+        wrapSelection("\n![" + credit.trim() + "](", ")\n", path.replace(/^\.\.\//, ""));
+      });
+    });
+    $("apHotelForm").addEventListener("submit", hotelSubmit);
+    $("apCounterForm").addEventListener("submit", counterSubmit);
+    $("apStationForm").addEventListener("submit", stationSubmit);
+    // অটোসেভ ড্রাফট ফেরত
+    var restored = false;
+    try {
+      var draft = JSON.parse(localStorage.getItem("vrg-admin-draft") || "null");
+      if (draft && (draft.title || draft.body)) {
+        fillEditor(draft, "", ""); restored = true;
+        $("apAutosave").textContent = "আগের অটোসেভ ড্রাফট ফেরত আনা হয়েছে।";
+      }
+    } catch (e) {}
+    if (!restored) fillEditor({ category: "ভ্রমণ টিপস" }, "", "");
+    renderDash();
+  }
+
+  function init() {
+    var form = $("apLoginForm");
+    if (!form) return;
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      say("apLoginStatus", "লগইন হচ্ছে…");
+      VRGAuth.signInEmail($("apEmail").value, $("apPassword").value)
+        .then(function () { say("apLoginStatus", ""); })
+        .catch(function () { say("apLoginStatus", "লগইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে দেখুন।"); });
+    });
+    $("apGoogleBtn").addEventListener("click", function () {
+      VRGAuth.signIn().catch(function () { say("apLoginStatus", "Google লগইন হয়নি — আবার চেষ্টা করুন।"); });
+    });
+    $("apResetBtn").addEventListener("click", function () {
+      var em = $("apEmail").value.trim();
+      if (!em) { say("apLoginStatus", "আগে ইমেইল লিখুন।"); return; }
+      VRGAuth.resetPassword(em).then(function () {
+        say("apLoginStatus", "✅ পাসওয়ার্ড বদলের লিংক ইমেইলে পাঠানো হয়েছে।", true);
+      }).catch(function () { say("apLoginStatus", "লিংক পাঠানো যায়নি — ইমেইল মিলিয়ে দেখুন।"); });
+    });
+    $("apDeniedSignOut").addEventListener("click", function () { VRGAuth.signOut(); });
+    if (window.VRGAuth) VRGAuth.onUser(gate);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

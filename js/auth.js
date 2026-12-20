@@ -441,6 +441,27 @@
         return m.fsMod.deleteDoc(m.fsMod.doc(db, "notifications", String(docId)));
       });
     },
+    // পোস্ট ভিউ গণনা (আনুমানিক): Firestore views/{slug} count +১।
+    // Rules-এ শুধু ঠিক +১ অনুমোদিত; দিনে একবার/ব্রাউজার js/views.js সামলায়।
+    countView: function (slug) {
+      if (!configured || !/^[a-z0-9][a-z0-9-]{0,119}$/.test(String(slug || ""))) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.setDoc(m.fsMod.doc(db, "views", slug), {
+          count: m.fsMod.increment(1), updatedAt: m.fsMod.serverTimestamp()
+        }, { merge: true });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    // শুধু অ্যাডমিন: সব পোস্টের আনুমানিক ভিউ
+    loadViews: function () {
+      if (!configured || !user || !isAdmin(user)) return Promise.reject(new Error("not-admin"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db, "views"), m.fsMod.limit(1000)));
+      }).then(function (snap) {
+        var out = {};
+        snap.forEach(function (d) { var v = d.data() || {}; out[d.id] = Number(v.count) || 0; });
+        return out;
+      });
+    },
     user: function () { return user; },
     onUser: function (fn) { listeners.push(fn); fn(user); },
     signIn: function () {

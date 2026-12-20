@@ -3,9 +3,7 @@ title: "মুন্সীগঞ্জের হোটেল ও রিসোর
 category: "হোটেল ও রিসোর্ট"
 district: "মুন্সীগঞ্জ"
 date: 2026-12-16
-description: "মুন্সীগঞ্জ জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — এম জে হলিডে রিসোর্ট, ঢালীস আম্বার নিবাস রিসোর্ট, পদ্মা রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sonarong_Jora_Moth_full_view.jpg?width=900"
-cover_credit: "টঙ্গীবাড়ীর সোনারং জোড়া মঠ, মুন্সীগঞ্জ — ছবি: SabbirAbeir (md sabbir), Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sonarong_Jora_Moth_full_view.jpg)"
+description: "মুন্সীগঞ্জ জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — এম জে হলিডে রিসোর্ট, ঢালীস আম্বার নিবাস রিসোর্ট, পদ্মা রিসোর্টসহ। Munshiganj hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -13,9 +11,7 @@ draft: false
 
 ## কীভাবে যাবেন
 
-বাসে মুন্সীগঞ্জ শহর: ঢাকার গুলিস্তান, যাত্রাবাড়ী ও সায়েদাবাদ থেকে মুক্তারপুর হয়ে মুন্সীগঞ্জগামী লোকাল বাস চলে, মোটামুটি ১০–১৫ মিনিট পরপর। দূরত্ব প্রায় ২৬–৩০ কিমি, সময় লাগে ১–২ ঘণ্টা (থামা ও যানজটের ওপর নির্ভর করে)। ভাড়া সূত্রভেদে এক পথে প্রায় ৳৬০–১৫০-এর মধ্যে পাওয়া যায়, এসি সার্ভিসে এর বেশি লাগতে পারে। মুক্তারপুর সেতুর মুন্সীগঞ্জ প্রান্ত থেকে অটোতে ইদ্রাকপুর কেল্লা যাওয়া যায়, ভাড়া প্রায় ৳৫০–৬০ বলে জানা…
-
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [মুন্সীগঞ্জ জেলা গাইডের যাতায়াত অংশ](../districts/munshiganj#sec-3) পড়ুন।
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [মুন্সীগঞ্জ জেলা গাইডের যাতায়াত অংশ](../districts/munshiganj) পড়ুন।
 
 ## মুন্সীগঞ্জের হোটেল ও রিসোর্টের তালিকা
 
@@ -102,7 +98,7 @@ draft: false
 
 - **ঠিকানা:** কান্দিপাড়া রোড, পুরাতন ফেরিঘাট, মাওয়া, লৌহজং, মুন্সীগঞ্জ
 - **মোবাইল:** <a href="tel:+8801711057947">০১৭১১-০৫৭৯৪৭</a> (+8801711057947)
-- **লিংক:** [ওয়েবসাইট](http://www.mawaresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%B2%E0%A7%8C%E0%A6%B9%E0%A6%9C%E0%A6%82%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://www.mawaresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%AE%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%2C%20%E0%A6%B2%E0%A7%8C%E0%A6%B9%E0%A6%9C%E0%A6%82%20%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%80%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C%20Bangladesh)
 
 ## ৬. মেঘনা ভিলেজ হলিডে রিসোর্ট (Meghna Village Holiday Resort) {#meghna-village-holiday-resort}
 

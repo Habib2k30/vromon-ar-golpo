@@ -41,9 +41,32 @@ def hotel_anchor(hotel, index, seen):
     seen.add(anchor)
     return anchor
 
+DISTRICT_SLUG_EXTRA = {'ঢাকা':'dhaka','গাজীপুর':'gazipur','নারায়ণগঞ্জ':'narayanganj','টাঙ্গাইল':'tangail','কিশোরগঞ্জ':'kishoreganj','মানিকগঞ্জ':'manikganj','মুন্সীগঞ্জ':'munshiganj','নরসিংদী':'narsingdi','ফরিদপুর':'faridpur','গোপালগঞ্জ':'gopalganj','মাদারীপুর':'madaripur','রাজবাড়ী':'rajbari','শরীয়তপুর':'shariatpur','চট্টগ্রাম':'chattogram','কক্সবাজার':'coxs-bazar','বান্দরবান':'bandarban','রাঙ্গামাটি':'rangamati','খাগড়াছড়ি':'khagrachhari','কুমিল্লা':'cumilla','চাঁদপুর':'chandpur','ব্রাহ্মণবাড়িয়া':'brahmanbaria','ফেনী':'feni','নোয়াখালী':'noakhali','লক্ষ্মীপুর':'lakshmipur','খুলনা':'khulna','যশোর':'jashore','কুষ্টিয়া':'kushtia','সাতক্ষীরা':'satkhira','বাগেরহাট':'bagerhat','ঝিনাইদহ':'jhenaidah','মাগুরা':'magura','নড়াইল':'narail','চুয়াডাঙ্গা':'chuadanga','মেহেরপুর':'meherpur','রাজশাহী':'rajshahi','বগুড়া':'bogura','পাবনা':'pabna','সিরাজগঞ্জ':'sirajganj','নওগাঁ':'naogaon','নাটোর':'natore','চাঁপাইনবাবগঞ্জ':'chapainawabganj','জয়পুরহাট':'joypurhat','বরিশাল':'barishal','পটুয়াখালী':'patuakhali','ভোলা':'bhola','বরগুনা':'barguna','পিরোজপুর':'pirojpur','ঝালকাঠি':'jhalokathi','সিলেট':'sylhet','মৌলভীবাজার':'moulvibazar','হবিগঞ্জ':'habiganj','সুনামগঞ্জ':'sunamganj','রংপুর':'rangpur','দিনাজপুর':'dinajpur','কুড়িগ্রাম':'kurigram','গাইবান্ধা':'gaibandha','লালমনিরহাট':'lalmonirhat','নীলফামারী':'nilphamari','পঞ্চগড়':'panchagarh','ঠাকুরগাঁও':'thakurgaon','ময়মনসিংহ':'mymensingh','জামালপুর':'jamalpur','নেত্রকোণা':'netrokona','শেরপুর':'sherpur'}
+
 def load_hotels():
     raw = (ROOT / "js" / "hotels-data.js").read_text(encoding="utf-8")
-    return json.loads(raw[raw.index("["):raw.rindex("]") + 1])
+    hotels = json.loads(raw[raw.index("["):raw.rindex("]") + 1])
+    # অ্যাডমিন প্যানেল থেকে যোগ করা হোটেল (content/hotels-extra.json)
+    extra_path = ROOT / "content" / "hotels-extra.json"
+    if extra_path.exists():
+        try:
+            for h in json.loads(extra_path.read_text(encoding="utf-8")):
+                if not isinstance(h, dict) or not h.get("name"):
+                    continue
+                slug = DISTRICT_SLUG_EXTRA.get(h.get("district", ""), "")
+                if not slug:
+                    continue
+                hotels.append({
+                    "name": h["name"], "district": h.get("district", ""), "slug": slug,
+                    "division": "", "area": h.get("area", ""), "address": h.get("address", ""),
+                    "price": h.get("rent", ""), "priceMin": 0, "priceMax": 0,
+                    "phone": h.get("phone", ""), "tel": normalize_tel(h.get("phone", "")),
+                    "page": "", "maps": "", "note": h.get("note", ""),
+                    "type": "হোটেল", "star": int(h["star"]) if str(h.get("star", "")).isdigit() else 0,
+                })
+        except Exception:
+            pass
+    return hotels
 
 def load_details():
     """রুমের ধরন/সুবিধা/ইমেইল — tools/hotel-details-*.json থেকে (slug|নাম চাবি)।"""

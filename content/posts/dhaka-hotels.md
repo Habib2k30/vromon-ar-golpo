@@ -3,9 +3,7 @@ title: "ঢাকার হোটেল ও রিসোর্টের ফো�
 category: "হোটেল ও রিসোর্ট"
 district: "ঢাকা"
 date: 2026-12-16
-description: "ঢাকা জেলার ২১টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — আমারি ঢাকা, ইন্টারকন্টিনেন্টাল ঢাকা, ক্রাউন প্লাজা ঢাকা গুলশানসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan_Manzil_016.jpg?width=900"
-cover_credit: "আহসান মঞ্জিল, ঢাকা — ছবি: Ranadipam Basu, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Ahsan_Manzil_016.jpg)"
+description: "ঢাকা জেলার ২১টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — আমারি ঢাকা, ইন্টারকন্টিনেন্টাল ঢাকা, ক্রাউন প্লাজা ঢাকা গুলশানসহ। Dhaka hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -13,9 +11,7 @@ draft: false
 
 ## কীভাবে যাবেন
 
-এই গাইড ঢাকা শহর নিয়েই, তাই এখানে দেশের অন্য জায়গা থেকে ঢাকায় আসা আর শহরের ভেতরে ঘোরার যাতায়াত দুটোই দিলাম।
-
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [ঢাকা জেলা গাইডের যাতায়াত অংশ](../districts/dhaka#sec-3) পড়ুন।
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [ঢাকা জেলা গাইডের যাতায়াত অংশ](../districts/dhaka) পড়ুন।
 
 ## ঢাকার হোটেল ও রিসোর্টের তালিকা
 
@@ -95,7 +91,7 @@ draft: false
 
 - **ঠিকানা:** প্যারাডাইস প্লাজা, মিরপুর-১, ঢাকা ১২১৬
 - **মোবাইল:** <a href="tel:+8801718962156">০১৭১৮-৯৬২১৫৬</a> (+8801718962156)
-- **লিংক:** [ওয়েবসাইট](http://www.grandprince-dhaka.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0-%E0%A7%A7%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://www.grandprince-dhaka.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0-%E0%A7%A7%20%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%20Bangladesh)
 
 ## ৫. ঢাকা রিজেন্সি হোটেল অ্যান্ড রিসোর্ট (Dhaka Regency Hotel & Resort) ★★★★★ {#dhaka-regency-hotel-resort}
 

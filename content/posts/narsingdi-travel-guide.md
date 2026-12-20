@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "নরসিংদী"
 date: 2026-11-08
 description: "নরসিংদী ঘুরে দেখা: উয়ারী-বটেশ্বর, ড্রিম হলিডে পার্ক, মেঘনা নদী, যাতায়াত, হোটেল ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Wari-Bateswar_Open_Air_Museum_01.jpg"
-cover_credit: "উয়ারী-বটেশ্বর খোলা আকাশের জাদুঘর — ছবি: Tasmin Tripty, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Wari-Bateswar_Open_Air_Museum_01.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%A3_%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%B0_%E0%A6%9C%E0%A6%AE%E0%A6%BF%E0%A6%A6%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF.jpg?width=900"
+cover_credit: "পলাশের ডাঙ্গায় লক্ষণ সাহার জমিদার বাড়ি — ছবি: Generalrafiq, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%A3_%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%B0_%E0%A6%9C%E0%A6%AE%E0%A6%BF%E0%A6%A6%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF.jpg)"
 popular: false
 draft: false
 ---

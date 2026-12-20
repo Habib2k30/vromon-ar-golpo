@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "ফরিদপুর"
 date: 2026-11-07
 description: "ফরিদপুর ঘুরে দেখা: পদ্মার পাড়, জসীমউদ্দীনের বাড়ি, মথুরাপুর দেউল, পাতরাইল মসজিদ, যাতায়াত ও খরচের সব দরকারি তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jasimuddin_Museum_Faridpur.jpg"
-cover_credit: "ফরিদপুরে পল্লীকবি জসীমউদ্দীন জাদুঘর — ছবি: Faizul Latif Chowdhury, CC BY-SA 4.0, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jasimuddin_Museum_Faridpur.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mothurar_Deol_Faridpur.jpg?width=900"
+cover_credit: "মধুখালীর মথুরাপুর দেউল — ছবি: Imranforestry, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mothurar_Deol_Faridpur.jpg)"
 popular: false
 draft: false
 ---

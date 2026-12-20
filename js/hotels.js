@@ -201,6 +201,7 @@
     return '<span class="hotel-rent hotel-rent-unknown">💰 ভাড়া জানতে কল করুন</span>';
   }
   function apply() {
+    cards = Array.prototype.slice.call(document.querySelectorAll("#hotelGrid .post-card"));
     var term = normQ(search.value);
     var termTokens = term ? term.split(" ") : [];
     var div = division ? division.value : "";

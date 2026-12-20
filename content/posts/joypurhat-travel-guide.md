@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "জয়পুরহাট"
 date: 2026-11-21
 description: "জয়পুরহাট ঘুরে দেখা: বারো শিবালয়, নান্দাইল দীঘি, হিন্দা-কসবা মসজিদ, লকমা রাজবাড়ি, যাতায়াত, হোটেল ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Joypurhat_District_locator_map.svg"
-cover_credit: "বাংলাদেশের মানচিত্রে জয়পুরহাট জেলার অবস্থান — ছবি: Nafsadh, Wikimedia Commons, CC0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Joypurhat_District_locator_map.svg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lokma_Zamidar_Bari_1.jpg?width=900"
+cover_credit: "পাঁচবিবির লকমা রাজবাড়ি (জমিদার বাড়ি) — ছবি: Rangan Datta Wiki, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lokma_Zamidar_Bari_1.jpg)"
 popular: false
 draft: false
 ---

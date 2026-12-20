@@ -3,9 +3,7 @@ title: "চট্টগ্রামের হোটেল ও রিসোর্
 category: "হোটেল ও রিসোর্ট"
 district: "চট্টগ্রাম"
 date: 2026-12-16
-description: "চট্টগ্রাম জেলার ১৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অর্কিড বিজনেস হোটেল, অ্যারিস্টোস বুটিক হোটেল, এশিয়ান এসআর হোটেলসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chittagong_War_Cemetery%2C_Chattogram%2C_Bangladesh_%282%29.jpg?width=900"
-cover_credit: "চট্টগ্রাম — ছবি: Md. T Mahtab, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chittagong_War_Cemetery,_Chattogram,_Bangladesh_(2).jpg)"
+description: "চট্টগ্রাম জেলার ১৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অর্কিড বিজনেস হোটেল, অ্যারিস্টোস বুটিক হোটেল, এশিয়ান এসআর হোটেলসহ। Chattogram hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -13,9 +11,7 @@ draft: false
 
 ## কীভাবে যাবেন
 
-ঢাকা–চট্টগ্রাম রেলপথ ৩৪৬ কিমি; ট্রেনে সময় লাগে প্রায় ৫–৬ ঘণ্টা। কমলাপুর ও বিমানবন্দর স্টেশন থেকে দিনে একাধিক আন্তঃনগর ট্রেন ছাড়ে। টিকিট রেলওয়ের ওয়েবসাইট বা অ্যাপে আগেই কেটে নিন — শীতের ছুটির দিনে টিকিট দ্রুত শেষ হয়ে যায়।
-
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [চট্টগ্রাম জেলা গাইডের যাতায়াত অংশ](../districts/chattogram#sec-2) পড়ুন।
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [চট্টগ্রাম জেলা গাইডের যাতায়াত অংশ](../districts/chattogram) পড়ুন।
 
 ## চট্টগ্রামের হোটেল ও রিসোর্টের তালিকা
 
@@ -192,7 +188,7 @@ draft: false
 **যোগাযোগ**
 
 - **এলাকা:** সাবদার আলী রোড, আগ্রাবাদ
-- **মোবাইল:** <a href="tel:+88031713311">031-713311</a> (+88031713311)
+- **মোবাইল:** <a href="tel:+8809612600500">09612-600500</a> (+8809612600500)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%A6%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%B2%E0%A7%80%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%86%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh)
 
 ## ১১. হোটেল গোল্ডেন ইন চট্টগ্রাম (Hotel Golden Inn) ★★★ {#hotel-golden-inn}
@@ -291,7 +287,7 @@ draft: false
 - **ঠিকানা:** ২৫-৩৩ শেখ মুজিব রোড, আগ্রাবাদ, চট্টগ্রাম
 - **মোবাইল:** <a href="tel:+8801766111666">01766-111666</a> (+8801766111666)
 - **ইমেইল:** <a href="mailto:reservation@hotelsaintmartin.com.bd">reservation@hotelsaintmartin.com.bd</a>
-- **লিংক:** [ওয়েবসাইট](http://www.hotelsaintmartin.com.bd/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%86%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://www.hotelsaintmartin.com.bd/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%B2%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%A1%20%E0%A6%86%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20Bangladesh)
 
 ## ১৭. হোয়াইট পার্ক হোটেল অ্যান্ড স্যুইটস (White Park Hotel & Suites) {#white-park-hotel-suites}
 

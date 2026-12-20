@@ -5,7 +5,7 @@
 সব ভাড়া/সময় আনুমানিক; কাউন্টার নম্বর যাচাই করা সূত্র থেকে, বানানো নয়।
 চালান: python3 tools/build_bus.py (এরপর build_posts.py শেষে)
 """
-import html
+import html, json, pathlib
 from build_districts import ROOT, SITE, ORG, seo_tags, breadcrumb_ld, header, footer
 
 BN = "০১২৩৪৫৬৭৮৯"
@@ -23,7 +23,8 @@ OPERATORS = {
  "hanif": ("হানিফ এন্টারপ্রাইজ", "Hanif Enterprise", "01755-538881",
    [("কল্যাণপুর", "01713-049540"), ("কল্যাণপুর", "01713-049541"),
     ("গাবতলী", "01713-201722"), ("আরামবাগ", "01713-402631"),
-    ("সায়েদাবাদ", "01713-402673")]),
+    ("সায়েদাবাদ", "01713-402673"),
+    ("ঝিনাইদহ", "01712-952975")]),
  "shyamoli": ("শ্যামলী এনআর ট্রাভেলস", "Shyamoli NR Travels", "02-9141122",
    [("কল্যাণপুর", "02-8091161"), ("গাবতলী (ভিআইপি)", "02-9002624"),
     ("আরামবাগ", "02-7192215"), ("সায়েদাবাদ", "02-7541336")]),
@@ -47,12 +48,13 @@ OPERATORS = {
  "salam": ("এস আলম সার্ভিস", "S Alam Service", "",
    [("গাবতলী", "02-9002702"), ("সায়েদাবাদ", "01813-329394"),
     ("কমলাপুর", "02-8315087"), ("কমলাপুর", "01917-720395")]),
- "soudia": ("সৌদিয়া কোচ সার্ভিস", "Soudia Coach Service", "",
+ "soudia": ("সৌদিয়া কোচ সার্ভিস", "Soudia Coach Service", "01919-654802",
    [("আরামবাগ", "01919-654932"), ("আরামবাগ", "01919-654933"),
     ("কল্যাণপুর", "01919-654928"), ("সায়েদাবাদ", "01919-654856"),
     ("গাবতলী", "01919-654863"), ("হেড অফিস মতিঝিল", "01919-654935"),
     ("চট্টগ্রাম দামপাড়া", "01919-654902"), ("কক্সবাজার ঝাউতলা", "01919-654917"),
-    ("সিলেট মাজার গেইট", "01922-595982")]),
+    ("সিলেট মাজার গেইট", "01922-595982"),
+    ("ঝিনাইদহ", "01937-468291"), ("ঝিনাইদহ", "01747-000070")]),
  "unique": ("ইউনিক সার্ভিস", "Unique Service", "01969-917177",
    [("গাবতলী", "01963-622223"), ("কল্যাণপুর", "01963-622224"),
     ("সায়েদাবাদ", "01963-622233"), ("ফকিরাপুল", "01963-622226")]),
@@ -332,7 +334,7 @@ OPERATORS.update({
    [("কল্যাণপুর", "01938-896490"), ("গাবতলী", "01938-896493"),
     ("মহাখালী", "01938-896451"), ("আব্দুল্লাহপুর", "01938-896453"),
     ("জয়পুরহাট", "01791-203327")]),
- "shah_sultan": ("শাহ সুলতান", "Shah Sultan", "01712-185058",
+ "shah_sultan": ("শাহ সুলতান", "Shah Sultan", "",
    [("মহাখালী", "01901-357747"), ("বগুড়া সাতমাথা", "01901-357738")]),
  "dipjol": ("ডিপজল এন্টারপ্রাইজ", "Dipjol Enterprise", "",
    [("গাবতলী", "01882-004521"), ("টেকনিক্যাল", "01882-004523"),
@@ -346,7 +348,7 @@ OPERATORS.update({
    [("মহাখালী", "01712-678649"), ("আব্দুল্লাহপুর", "01746-037071"),
     ("টেকনিক্যাল", "01748-708080"), ("সিরাজগঞ্জ হেড অফিস", "01711-159492"),
     ("কড্ডা", "01712-683500")]),
- "jenin": ("জেনিন সার্ভিস", "Jenin Service", "01888-047700",
+ "jenin": ("জেনিন সার্ভিস", "Jenin Service", "",
    [("মালিবাগ", "01711-788343"), ("টেকনিক্যাল", "01888-047735"),
     ("সিরাজগঞ্জ সদর", "01727-028249"), ("সিরাজগঞ্জ বাসস্ট্যান্ড", "01783-861550")]),
  "ovi": ("অভি ক্লাসিক", "Ovi Classic", "",
@@ -395,7 +397,7 @@ OPERATORS.update({
  "dola": ("দোলা পরিবহন", "Dola Paribahan", "",
    [("গুলিস্তান", "01730-898811"), ("সায়েদাবাদ", "01979-030181"),
     ("বাগেরহাট", "01746-041828"), ("পিরোজপুর", "01730-898808")]),
- "sb": ("এসবি সুপার ডিলাক্স", "SB Super Deluxe", "09613-822823",
+ "sb": ("এসবি সুপার ডিলাক্স", "SB Super Deluxe", "",
    [("কল্যাণপুর", "01759-860860"), ("গাবতলী", "01752-123365"),
     ("কুষ্টিয়া মজমপুর", "01714-984232")]),
  "sakura": ("সাকুরা পরিবহন", "Sakura Paribahan", "",
@@ -420,7 +422,12 @@ OPERATORS.update({
    [("গাবতলী", "01719-888424"), ("চুয়াডাঙ্গা টার্মিনাল", "01711-397123"),
     ("দর্শনা রেল বাজার", "01712-966163"), ("মেহেরপুর", "01318-726471"),
     ("সায়েদাবাদ জনপথ মোড়", "01404-004805"), ("ফরিদপুর রাজবাড়ী রাস্তার মোড়", "01713-568870"),
-    ("গোয়ালন্দ মোড়", "01820-066541")]),
+    ("গোয়ালন্দ মোড়", "01820-066541"),
+    ("ঝিনাইদহ বাস টার্মিনাল", "01718-100453"),
+    ("ঝিনাইদহ বাস টার্মিনাল", "01917-173236")]),
+ "jr": ("জেআর পরিবহন", "JR Paribahan", "",
+   [("ঝিনাইদহ", "01711-168043")]),
+ "fk": ("এফকে সুপার ডিলাক্স", "FK Super Deluxe", "", []),
  "gorai": ("গড়াই পরিবহন", "Gorai Paribahan", "",
    [("খুলনা সোনাডাঙ্গা কাউন্টার (নম্বর জানা নেই)", ""),
     ("কুষ্টিয়া মজমপুর/চৌড়হাস কাউন্টার (নম্বর জানা নেই)", "")]),
@@ -493,12 +500,9 @@ OPERATORS.update({
    [("যাত্রাবাড়ী", "01325-122888"), ("শরীয়তপুর", "01325-122884")]),
  "meghaloy": ("মেঘালয় লাক্সারি", "Meghaloy Luxury", "",
    [("গুলিস্তান", "01711-609199")]),
- "sp_golden": ("এসপি গোল্ডেন লাইন", "SP Golden Line", "",
-   [("কাউন্টার", "01755-522211"), ("ফরিদপুর", "01755-522200"),
-    ("গাবতলী", "01708-356125"), ("সাতক্ষীরা", "01708-356118"),
-    ("যশোর", "01757-815645")]),
- "golden": ("গোল্ডেন লাইন", "Golden Line", "09613-000333", []),
- "tungipara": ("টুঙ্গিপাড়া এক্সপ্রেস", "Tungipara Express", "09612-442055", []),
+ "sp_golden": ("এসপি গোল্ডেন লাইন", "SP Golden Line", "", []),  # ব্যবহারকারীর নির্দেশে নম্বর নেই
+ "golden": ("গোল্ডেন লাইন", "Golden Line", "", []),  # ব্যবহারকারীর নির্দেশে নম্বর নেই
+ "tungipara": ("টুঙ্গিপাড়া এক্সপ্রেস", "Tungipara Express", "", []),
  "imad": ("ইমাদ পরিবহন", "Imad Paribahan", "09643-430011", []),
  "shamim": ("শামীম এন্টারপ্রাইজ", "Shamim Enterprise", "",
    [("ময়মনসিংহ কাচারি ঘাট", "01711-662354"), ("নেত্রকোণা", "01861-659345")]),
@@ -542,6 +546,7 @@ _RENAME_OPS = {
  "টুঙ্গিপাড়া এক্সপ্রেস": "tungipara", "সেঞ্চুরি স্পেশাল": "century",
  "তাফসির পরিবহন": "tafsir", "অনিন্দ্য পরিবহন": "anindya",
  "পাহাড়িকা পরিবহন": "pahadika",
+ "জেআর পরিবহন": "jr", "এফকে সুপার ডিলাক্স": "fk",
 }
 
 # প্রমাণিত ভুল / দুর্বল অপারেটর-রুট জোড়া সরানো
@@ -588,7 +593,7 @@ _ADD_OPS = {
  ("ঢাকা", "কুষ্টিয়া"): ["janani", "royal_exp"],
  ("ঢাকা", "চুয়াডাঙ্গা"): ["royal_exp", "janani", "purbasha",
                           "চুয়াডাঙ্গা ডিলাক্স", "দর্শনা ডিলাক্স"],
- ("ঢাকা", "ঝিনাইদহ"): ["janani", "royal_exp", "purbasha"],
+ ("ঢাকা", "ঝিনাইদহ"): ["janani", "royal_exp", "purbasha", "jr", "fk", "shanti"],
  ("ঢাকা", "যশোর"): ["eagle", "sp_golden"],
  ("ঢাকা", "সাতক্ষীরা"): ["sp_golden"],
  ("ঢাকা", "বরিশাল"): ["imad"],
@@ -730,6 +735,13 @@ _NEW_ROUTES = [
  ("চট্টগ্রাম", "চুয়াডাঙ্গা", ["royal_exp", "purbasha"],
   "চট্টগ্রাম কাউন্টার এলাকা", _V, _V, _T, "",
   "মেহেরপুর ও দর্শনা পর্যন্তও যায় বলে জানা গেছে; পথ ও সময় কাউন্টারে যাচাই করুন।"),
+ ("চট্টগ্রাম", "ঝিনাইদহ", ["hanif", "soudia", "shyamoli", "royal_exp"],
+  "চট্টগ্রাম কাউন্টার এলাকা; ঝিনাইদহ বাস টার্মিনাল", _V, _V, _T, "",
+  "ঢাকা ও মাগুরা হয়ে যায় বলে জানা গেছে; রয়েল এক্সপ্রেস দর্শনা পর্যন্তও যায়। ছাড়ার সময় ও ওঠা-নামা কাউন্টারে নিশ্চিত হয়ে নিন।"),
+ ("কক্সবাজার", "ঝিনাইদহ", ["soudia"],
+  "কক্সবাজার ঝাউতলা (সৌদিয়া কাউন্টার); ঝিনাইদহ বাস টার্মিনাল", _V, _V, _T,
+  "সন্ধ্যার দিকে ছাড়ে বলে জানা গেছে — কাউন্টারে যাচাই করে নিন",
+  "মেহেরপুর–চুয়াডাঙ্গা–ঝিনাইদহ–মাগুরা–ঢাকা–কুমিল্লা–ফেনী–চট্টগ্রাম হয়ে কক্সবাজার যায় বলে জানা গেছে; যাত্রার আগে কাউন্টারে রুট ও সময় নিশ্চিত হয়ে নিন।"),
 ]
 
 def _apply_bus_expansion():
@@ -851,6 +863,8 @@ ROUTE_STOPS.update({
  ("রাজশাহী","পাবনা"):["নাটোর"],
  ("দর্শনা","রাজশাহী"):["চুয়াডাঙ্গা","ঝিনাইদহ","কুষ্টিয়া","পাবনা","নাটোর"],
  ("চট্টগ্রাম","চুয়াডাঙ্গা"):["ফেনী","কুমিল্লা","ঢাকা","ফরিদপুর","মাগুরা","ঝিনাইদহ"],
+ ("চট্টগ্রাম","ঝিনাইদহ"):["ফেনী","কুমিল্লা","ঢাকা","ফরিদপুর","মাগুরা"],
+ ("কক্সবাজার","ঝিনাইদহ"):["চট্টগ্রাম","ফেনী","কুমিল্লা","ঢাকা","ফরিদপুর","মাগুরা"],
  ("ঢাকা","কুষ্টিয়া"):["ফরিদপুর","মাগুরা","ঝিনাইদহ"],
 })
 
@@ -942,7 +956,18 @@ def route_card(route, idx):
 </article>'''
 
 def main():
+    # সব উপজেলা/থানা গন্তব্য হিসেবে (যাচাই করা তালিকা tools/upazilas.json) —
+    # থানা বেছে নিলে ওই জেলার রুটের গাড়ি দেখায় (js/bus.js)
+    _upz = []
+    try:
+        _upz = json.loads((pathlib.Path(__file__).parent / "upazilas.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
     opts = "".join(f'<option value="{esc(p)}">{esc(p)}</option>' for p in PLACES)
+    opts += "".join(
+        f'<option value="{esc(u["bn"])} ({esc(u["district_bn"])})" data-en="{esc(u["en"])}">'
+        f'{esc(u["bn"])} ({esc(u["district_bn"])})</option>'
+        for u in _upz if u["bn"] not in PLACES)
     chips = "".join(
         f'<button type="button" class="bus-chip" data-bus-from="{esc(a)}" data-bus-to="{esc(b)}">🚌 {esc(a)} → {esc(b)}</button>'
         for a, b in POPULAR)
@@ -991,11 +1016,11 @@ def main():
 <div class="bus-hero-stats">
 <span><strong>{bn(len(ROUTES))}টি</strong>রুট</span>
 <span><strong>{bn(len(OPERATORS))}টি</strong>অপারেটরের নম্বর</span>
-<span><strong>{bn(len(PLACES))}টি</strong>জায়গা</span>
+<span><strong>{bn(len(PLACES) + len(_upz))}টি</strong>জায়গা ও উপজেলা</span>
 </div>
 <div class="bus-hero-search">
 <label class="sr-only" for="busSearch">রুট, জায়গা বা বাসের নাম খুঁজুন</label>
-<input type="search" id="busSearch" placeholder="🔍 রুট বা বাসের নাম — যেমন: কক্সবাজার, Green Line, sylhet bus" autocomplete="off">
+<input type="search" id="busSearch" placeholder="🔍 রুট, উপজেলা বা বাসের নাম — যেমন: শৈলকুপা, লোহাগড়া, Green Line" autocomplete="off">
 <p class="bus-hero-hint">🧭 <a href="route">রুট প্ল্যানার</a> — কোথা থেকে কোথায়, কোন বাসে যাবেন আর ম্যাপে রুট একসাথে দেখুন।</p>
 <p class="bus-hero-hint">বাংলা, ইংরেজি বা Banglish — যেভাবেই লিখুন, বাসের রুট খুঁজে পাবেন। নিচে জায়গা বেছেও খোঁজা যায়।</p>
 </div>
@@ -1085,15 +1110,15 @@ def main():
 <meta name="theme-color" content="#1a1a1a">
 <link rel="canonical" href="{url}">
 {seo}
-<link rel="icon" type="image/png" href="images/avatar.png?v=20261218fix11logo">
+<link rel="icon" type="image/png" href="images/avatar.png?v=20261220phonelogo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261218fix11"><link rel="stylesheet" href="css/district.min.css?v=20261218fix11"><link rel="stylesheet" href="css/bus.min.css?v=20261218fix11">
+<link rel="stylesheet" href="css/style.min.css?v=20261220enfields"><link rel="stylesheet" href="css/district.min.css?v=20261220enfields"><link rel="stylesheet" href="css/bus.min.css?v=20261220enfields">
 </head><body>
 {header("", "bus")}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261218fix11" defer></script><script src="js/trilingual-search.js?v=20261218fix11" defer></script><script src="js/place-combobox.js?v=20261218fix11" defer></script><script src="js/bus.js?v=20261218fix11" defer></script>
+<script src="js/aliases.js?v=20261220enfields" defer></script><script src="js/trilingual-search.js?v=20261220enfields" defer></script><script src="js/upazilas-data.js?v=20261220enfields" defer></script><script src="js/place-combobox.js?v=20261220enfields" defer></script><script src="js/extras.js?v=20261220enfields" defer></script><script src="js/bus.js?v=20261220enfields" defer></script>
 </body></html>'''
     (ROOT / "bus.html").write_text(page, encoding="utf-8")
     print(f"bus.html built: {len(ROUTES)} routes, {len(OPERATORS)} operators")

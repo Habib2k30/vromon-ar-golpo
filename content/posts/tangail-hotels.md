@@ -3,9 +3,7 @@ title: "টাঙ্গাইলের হোটেল ও রিসোর্ট
 category: "হোটেল ও রিসোর্ট"
 district: "টাঙ্গাইল"
 date: 2026-12-16
-description: "টাঙ্গাইল জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — এলেঙ্গা রিসোর্ট, ওয়াটার গার্ডেন রিসোর্ট অ্যান্ড স্পা, যমুনা রিসোর্ট / বঙ্গবন্ধু সেতু রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Historical_201_dome_mosque_of_Bangladesh.jpg?width=900"
-cover_credit: "গোপালপুরের ২০১ গম্বুজ মসজিদ, টাঙ্গাইল — ছবি: Shafiul Islam Shaikot, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Historical_201_dome_mosque_of_Bangladesh.jpg)"
+description: "টাঙ্গাইল জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — এলেঙ্গা রিসোর্ট, ওয়াটার গার্ডেন রিসোর্ট অ্যান্ড স্পা, যমুনা রিসোর্ট / বঙ্গবন্ধু সেতু রিসোর্টসহ। Tangail hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -13,9 +11,7 @@ draft: false
 
 ## কীভাবে যাবেন
 
-বাস (সবচেয়ে সহজ): ঢাকার মহাখালী বাস টার্মিনাল থেকে নিরালা, ঝটিকা ও ধলেশ্বরী সার্ভিসের বাস সরাসরি টাঙ্গাইল যায়। ভাড়া সূত্রভেদে এক পথে প্রায় ৳১৮০–৩০০, সময় জ্যামভেদে প্রায় ২–সাড়ে ৩ ঘণ্টা। পুরোনো তালিকার কম ভাড়াকে এখনকার ভাড়া ধরবেন না — কাউন্টারে দিনের ভাড়া মিলিয়ে টিকিট কাটুন। মহেরা জমিদার বাড়ি যেতে চাইলে শহরে না গিয়ে পথে নাটিয়াপাড়া নেমে সিএনজি/অটোতে যাওয়া সুবিধাজনক।
-
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [টাঙ্গাইল জেলা গাইডের যাতায়াত অংশ](../districts/tangail#sec-3) পড়ুন।
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [টাঙ্গাইল জেলা গাইডের যাতায়াত অংশ](../districts/tangail) পড়ুন।
 
 ## টাঙ্গাইলের হোটেল ও রিসোর্টের তালিকা
 
@@ -38,7 +34,7 @@ draft: false
 
 - **ঠিকানা:** এলেঙ্গা, কালিহাতী, টাঙ্গাইল
 - **মোবাইল:** <a href="tel:+8801819410062">০১৮১৯-৪১০০৬২</a> (+8801819410062)
-- **লিংক:** [ওয়েবসাইট](http://www.elengaresort.net/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%B2%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%8F%E0%A6%B2%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%2C%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A7%80%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://www.elengaresort.net/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%8F%E0%A6%B2%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%8F%E0%A6%B2%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%2C%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A7%80%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh)
 
 ## ২. ওয়াটার গার্ডেন রিসোর্ট অ্যান্ড স্পা (Water Garden Resort & Spa) ★★★ {#water-garden-resort-spa}
 
@@ -55,7 +51,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** দাপনাজোর, বাসাইল, টাঙ্গাইল
-- **মোবাইল:** <a href="tel:+8801844611590">০১৮৪৪-৬১১৫৯০</a> (+8801844611590)
+- **মোবাইল:** <a href="tel:+8801404451701">01404-451701</a> (+8801404451701)
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%BE%20%E0%A6%A6%E0%A6%BE%E0%A6%AA%E0%A6%A8%E0%A6%BE%E0%A6%9C%E0%A7%8B%E0%A6%B0%2C%20%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh)
 
 ## ৩. যমুনা রিসোর্ট / বঙ্গবন্ধু সেতু রিসোর্ট (Jamuna Resort) {#jamuna-resort}

@@ -3,15 +3,334 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>অ্যাডমিন ড্যাশবোর্ড — ভ্রমণ আর গল্প</title>
+<title>অ্যাডমিন প্যানেল — ভ্রমণ আর গল্প</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../images/avatar.png">
+<style>
+/* বাংলা অঙ্ক (০-৯) স্পষ্ট দেখানোর জন্য আলাদা ফন্ট — বাকি অক্ষর আগের ফন্টেই থাকে */
+@font-face{font-family:"BnDigits";font-style:normal;font-weight:400;font-display:swap;src:local("Noto Sans Bengali"),url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-SJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mcSPVFpVEqE-6KmsolLudA.ttf) format("truetype");unicode-range:U+09E6-09EF}
+@font-face{font-family:"BnDigits";font-style:normal;font-weight:500;font-display:swap;src:local("Noto Sans Bengali"),url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-SJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mcSPVFpVEqE-6KmsrtLudA.ttf) format("truetype");unicode-range:U+09E6-09EF}
+@font-face{font-family:"BnDigits";font-style:normal;font-weight:600;font-display:swap;src:local("Noto Sans Bengali"),url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-SJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mcSPVFpVEqE-6KmsldMudA.ttf) format("truetype");unicode-range:U+09E6-09EF}
+@font-face{font-family:"BnDigits";font-style:normal;font-weight:700;font-display:swap;src:local("Noto Sans Bengali"),url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-SJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mcSPVFpVEqE-6Kmsm5MudA.ttf) format("truetype");unicode-range:U+09E6-09EF}
+@font-face{font-family:"BnDigits";font-style:normal;font-weight:800;font-display:swap;src:local("Noto Sans Bengali"),url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-SJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mcSPVFpVEqE-6KmsglMudA.ttf) format("truetype");unicode-range:U+09E6-09EF}
+
+
+:root{--blue:#0d47a1;--blue2:#1976d2;--ink:#141414;--muted:#5b6470;--line:#d7e3f2;--bg:#f4f8fd;--card:#fff;--red:#b3261e;--green:#146c2e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"BnDigits","Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.ap-wrap{max-width:1080px;margin:0 auto;padding:18px 14px 60px}
+.ap-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ap-head img{height:52px}
+.ap-head h1{font-size:1.4rem;margin:0;color:var(--blue)}
+.ap-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(13,71,161,.06)}
+.ap-login{max-width:430px;margin:8vh auto}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:90px}
+#apBody{min-height:380px;line-height:1.8}
+.ap-btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.ap-btn:hover{background:var(--blue2)}
+.ap-btn:disabled{opacity:.45;cursor:not-allowed}
+.ap-btn-ghost{background:#e8f1fc;color:var(--blue)}
+.ap-btn-danger{background:#fdecea;color:var(--red)}
+.ap-btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ap-status{min-height:1.6em;margin:10px 0 0;color:var(--red);font-weight:600}
+.ap-status.ap-ok{color:var(--green)}
+.ap-note{color:var(--muted)}
+.ap-empty{color:var(--muted);padding:14px 0}
+.ap-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ap-tab{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;color:var(--blue)}
+.ap-tab-on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ap-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ap-stat{background:#eef5fe;border:1px solid var(--line);border-radius:12px;padding:14px}
+.ap-stat b{display:block;font-size:1.6rem;color:var(--blue)}
+.ap-row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.ap-row-main{min-width:240px;flex:1}
+.ap-row-main small{display:block;color:var(--muted)}
+.ap-row-btns{display:flex;gap:8px;flex-wrap:wrap}
+.ap-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.ap-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ap-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ap-toolbar button{background:#e8f1fc;color:var(--blue);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+.ap-check{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px;margin-top:16px}
+.ap-check label{font-weight:500;margin:6px 0}
+.ap-check input{width:auto;margin-right:8px}
+.ap-preview{border:1px dashed var(--line);border-radius:12px;padding:16px;margin-top:16px;background:#fff}
+.ap-pv-cover{width:100%;border-radius:10px}
+.ap-pv-meta,.ap-pv-credit,.ap-pv-url{color:var(--muted);font-size:.92rem}
+.ap-view-count{font-size:1.2rem;color:var(--blue)}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.ap-inline{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.ap-inline>div{flex:1;min-width:200px}
+.ap-check-inline{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.ap-check-inline label{margin:0}
+.ap-check-inline input{width:auto}
+@media(max-width:720px){.ap-grid2,.ap-filters{grid-template-columns:1fr}.ap-head h1{font-size:1.15rem}}
+</style>
 </head>
 <body>
-<!-- পুরনো Sveltia CMS পেজ — নিরাপত্তার জন্য বাইরের (unpinned) স্ক্রিপ্ট সরিয়ে দেওয়া হয়েছে।
-     পোস্ট করা, এডিট ও মুছা এখন প্রোফাইলের অ্যাডমিন ট্যাবের নিজের এডিটর থেকে হয়। -->
-<div style="font-family:sans-serif;background:#ecf4fd;color:#141414;padding:14px 18px;line-height:1.8">
-<b>নোট:</b> এখন পোস্ট করা, এডিট ও মুছা সবই <a href="../profile">প্রোফাইলের 🛠️ অ্যাডমিন ট্যাব</a> থেকে হয় — ওখানকার নিজের এডিটর ব্যবহার করুন।
-এই পুরনো পেজে আর কোনো CMS লোড হয় না।
+<div class="ap-wrap">
+  <div class="ap-head">
+    <img src="../images/logo-transparent.png" alt="ভ্রমণ আর গল্প">
+    <h1>অ্যাডমিন প্যানেল</h1>
+  </div>
+
+  <div id="apLogin" class="ap-card ap-login">
+    <h2>🔐 লগইন করুন</h2>
+    <p class="ap-note">শুধু অ্যাডমিনের জন্য। ইমেইলই ইউজারনেম।</p>
+    <form id="apLoginForm">
+      <label for="apEmail">ইমেইল</label>
+      <input id="apEmail" type="email" autocomplete="username" required>
+      <label for="apPassword">পাসওয়ার্ড</label>
+      <input id="apPassword" type="password" autocomplete="current-password" required>
+      <div class="ap-btn-row">
+        <button class="ap-btn" type="submit">লগইন</button>
+        <button class="ap-btn ap-btn-ghost" type="button" id="apGoogleBtn">Google দিয়ে লগইন</button>
+        <button class="ap-btn ap-btn-ghost" type="button" id="apResetBtn">পাসওয়ার্ড ভুলে গেছি</button>
+      </div>
+      <p id="apLoginStatus" class="ap-status" role="status"></p>
+    </form>
+  </div>
+
+  <div id="apDenied" class="ap-card ap-login" hidden>
+    <h2>⛔ প্রবেশ নেই</h2>
+    <p><b id="apDeniedWho"></b> অ্যাডমিন অ্যাকাউন্ট নয়, তাই প্যানেল খুলবে না। অ্যাডমিন ইমেইল দিয়ে লগইন করুন (ইমেইল যাচাই করা থাকতে হবে)।</p>
+    <button class="ap-btn" type="button" id="apDeniedSignOut">সাইন আউট</button>
+  </div>
+
+  <div id="apPanel" hidden>
+    <p class="ap-note">লগইন: <b id="apWho"></b> · <button class="ap-btn ap-btn-ghost" type="button" id="apSignOut">সাইন আউট</button>
+    · <a href="../" target="_blank" rel="noopener">ওয়েবসাইট দেখুন</a></p>
+    <nav class="ap-tabs" aria-label="অ্যাডমিন মেনু">
+      <button type="button" class="ap-tab ap-tab-on" data-ap-tab="dash">📊 ড্যাশবোর্ড</button>
+      <button type="button" class="ap-tab" data-ap-tab="posts">📝 পোস্ট</button>
+      <button type="button" class="ap-tab" data-ap-tab="editor">✍️ নতুন পোস্ট</button>
+      <button type="button" class="ap-tab" data-ap-tab="hotel">🏨 হোটেল যোগ</button>
+      <button type="button" class="ap-tab" data-ap-tab="counter">🚌 কাউন্টার/রুট</button>
+      <button type="button" class="ap-tab" data-ap-tab="station">🚆 ট্রেন স্টেশন</button>
+      <button type="button" class="ap-tab" data-ap-tab="views">👁️ ভিউ</button>
+      <button type="button" class="ap-tab" data-ap-tab="trash">🗑️ ট্র্যাশ</button>
+    </nav>
+    <p id="apStatus" class="ap-status" role="status"></p>
+
+    <section data-ap-page="dash">
+      <div class="ap-card">
+        <div class="ap-stats">
+          <div class="ap-stat"><b id="apStatPosts">—</b>মোট পোস্ট</div>
+          <div class="ap-stat"><b id="apStatUsers">—</b>রেজিস্টার্ড ইউজার</div>
+          <div class="ap-stat"><b>👁️</b><a href="https://analytics.google.com/" target="_blank" rel="noopener">GA4-তে সঠিক ভিউ দেখুন</a></div>
+        </div>
+        <p class="ap-note" id="apStatCats"></p>
+        <div class="ap-btn-row">
+          <button type="button" class="ap-btn" id="apNewPostBtn">✍️ নতুন পোস্ট লিখুন</button>
+        </div>
+        <details id="apTokenBox">
+          <summary>🔑 GitHub টোকেন (প্রকাশের জন্য, প্রতি ট্যাব সেশনে একবার)</summary>
+          <ol>
+            <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub-এ টোকেন বানানোর পেজ খুলুন</a> (নিজের অ্যাকাউন্টে লগইন থাকতে হবে)।</li>
+            <li>Repository access: শুধু <b>vromon-ar-golpo</b> বাছুন। Permissions → Contents: <b>Read and write</b>।</li>
+            <li>টোকেনটা কপি করে নিচে বসান। টোকেন শুধু এই ট্যাবের সেশনেই থাকে — ট্যাব বন্ধ করলেই মুছে যাবে, কারো সঙ্গে শেয়ার করবেন না।</li>
+          </ol>
+          <div class="ap-inline">
+            <div><label for="apToken">টোকেন</label><input id="apToken" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+            <button type="button" class="ap-btn" id="apTokenSave">সেভ করুন</button>
+            <button type="button" class="ap-btn ap-btn-ghost" id="apTokenRemove">মুছুন</button>
+          </div>
+          <p class="ap-note" id="apTokenState"></p>
+        </details>
+        <details>
+          <summary>⚙️ একবারের সেটআপ নোট (ভিউ কাউন্টার)</summary>
+          <p>ভিউ গণনা চালু করতে একবার Firebase Console → Firestore Database → Rules-এ সাইটের <b>firestore.rules</b> ফাইলের পুরোটা বসিয়ে <b>Publish</b> করতে হবে (PC থেকে)। তার আগে ভিউ জমবে না, বাকি সব চলবে।</p>
+        </details>
+        <details>
+          <summary>🔔 পুশ নোটিফিকেশন পাঠানো (নতুন পোস্টের খবর)</summary>
+          <p><b>একবারের সেটআপ (PC থেকে):</b></p>
+          <ol>
+            <li><a href="https://console.firebase.google.com/project/vromon-ar-golpo/settings/cloudmessaging" target="_blank" rel="noopener">Firebase Console → Project settings → Cloud Messaging</a> খুলুন।</li>
+            <li><b>Web configuration → Web Push certificates</b>-এ <b>Generate key pair</b> চাপুন, Key pair-এর লম্বা লেখাটা কপি করুন।</li>
+            <li>সেই key সাইটের <b>js/push.js</b> ফাইলের <b>VAPID_PUBLIC_KEY</b>-তে বসিয়ে আপলোড করুন — তাহলেই হোমপেজের ফুটারে "নোটিফিকেশন চালু করুন" বাটন চালু হবে।</li>
+            <li>Firebase Console → Firestore Database → Rules-এ সাইটের <b>firestore.rules</b> পুরোটা বসিয়ে <b>Publish</b> করুন (টোকেন জমার জন্য)।</li>
+          </ol>
+          <p><b>নোটিফিকেশন পাঠাতে:</b></p>
+          <ol>
+            <li><a href="https://console.firebase.google.com/project/vromon-ar-golpo/messaging" target="_blank" rel="noopener">Firebase Console → Messaging</a> খুলুন → <b>Create your first campaign / Create campaign</b> → <b>Firebase Notification messages</b>।</li>
+            <li>Notification title ও text লিখুন (যেমন: "নতুন জেলা গাইড এসেছে!" / পোস্টের নাম)।</li>
+            <li>Target-এ ওয়েব অ্যাপটি বেছে নিন; নিজের ব্রাউজারে আগে পরীক্ষা করতে চাইলে <b>Send test message</b>-এ Firestore-এর <b>pushTokens</b> কালেকশন থেকে নিজের token বসান।</li>
+            <li>Additional options-এ click action / link হিসেবে পোস্টের ঠিকানা দিন (যেমন posts/…), তারপর <b>Review → Publish</b>।</li>
+          </ol>
+          <p>সবই Firebase ফ্রি (Spark) প্ল্যানে চলে — পেইড কিছু লাগে না। যারা ফুটার থেকে নোটিফিকেশন চালু করেছেন, শুধু তাঁদের ব্রাউজারেই যাবে।</p>
+        </details>
+      </div>
+    </section>
+
+    <section data-ap-page="posts" hidden>
+      <div class="ap-card">
+        <div class="ap-filters">
+          <input id="apPostSearch" type="search" placeholder="পোস্ট খুঁজুন (নাম/জেলা/slug)…">
+          <select id="apPostCat" aria-label="ক্যাটাগরি"></select>
+          <select id="apPostDist" aria-label="জেলা"></select>
+        </div>
+        <p class="ap-note" id="apPostCount"></p>
+        <div id="apPostList"></div>
+      </div>
+    </section>
+
+    <section data-ap-page="editor" hidden>
+      <div class="ap-card">
+        <h2 id="apEditorHeading">✍️ নতুন পোস্ট লিখুন</h2>
+        <form id="apEditorForm">
+          <label for="apTitle">শিরোনাম *</label>
+          <input id="apTitle" required>
+          <div class="ap-grid2">
+            <div><label for="apSlug">ইংরেজি ঠিকানা (slug) *</label><input id="apSlug" placeholder="new-place-guide"></div>
+            <div><label for="apDate">তারিখ</label><input id="apDate" type="date"></div>
+            <div><label for="apCategory">ক্যাটাগরি</label><select id="apCategory"></select></div>
+            <div><label for="apDistrict">জেলা</label><select id="apDistrict"></select></div>
+          </div>
+          <label for="apDesc">SEO বর্ণনা</label>
+          <textarea id="apDesc" rows="2"></textarea>
+          <label for="apCover">কভার ছবির ঠিকানা</label>
+          <input id="apCover" placeholder="images/uploads/… বা https://…">
+          <label for="apCoverCredit">কভার ছবির ক্রেডিট * (লেখক/লাইসেন্স)</label>
+          <input id="apCoverCredit" placeholder="ছবি: নাম, Wikimedia Commons (CC BY-SA 4.0)">
+          <div class="ap-inline">
+            <div><label for="apCoverFile">কভার ছবি আপলোড (নিজের/কপিরাইটমুক্ত)</label><input id="apCoverFile" type="file" accept="image/*"></div>
+            <button type="button" class="ap-btn ap-btn-ghost" id="apCoverUploadBtn">আপলোড করুন</button>
+          </div>
+          <label for="apBody">মূল লেখা *</label>
+          <div class="ap-toolbar">
+            <button type="button" data-ap-tool="bold"><b>B</b></button>
+            <button type="button" data-ap-tool="italic"><i>I</i></button>
+            <button type="button" data-ap-tool="h2">হেডিং</button>
+            <button type="button" data-ap-tool="h3">ছোট হেডিং</button>
+            <button type="button" data-ap-tool="list">তালিকা</button>
+            <button type="button" data-ap-tool="quote">উক্তি</button>
+            <button type="button" data-ap-tool="link">লিংক</button>
+            <button type="button" data-ap-tool="table">খরচের টেবিল</button>
+          </div>
+          <textarea id="apBody"></textarea>
+          <div class="ap-inline">
+            <div><label for="apBodyFile">লেখার ভেতরে ছবি আপলোড</label><input id="apBodyFile" type="file" accept="image/*"></div>
+            <div><label for="apBodyCredit">ছবির ক্রেডিট *</label><input id="apBodyCredit" placeholder="ছবি: নাম (লাইসেন্স)"></div>
+            <button type="button" class="ap-btn ap-btn-ghost" id="apBodyUploadBtn">ছবি বসান</button>
+          </div>
+          <details id="apEnglishBox">
+            <summary>🌐 English version (ঐচ্ছিক) — ইংরেজি শিরোনাম ও লেখা</summary>
+            <p class="ap-note">ইংরেজি দিলে এই পোস্টের আলাদা ইংরেজি পেজ তৈরি হবে (en/posts/ঠিকানা), বাংলা পোস্ট থেকে লিংক থাকবে। ফাঁকা রাখলে শুধু বাংলা পোস্টই হবে — আগের মতোই। ইংরেজি সরাতে চাইলে দুটো ঘরই ফাঁকা করে আপডেট প্রকাশ করুন।</p>
+            <label for="apTitleEn">English title</label>
+            <input id="apTitleEn" lang="en" placeholder="e.g. Uttara Ganabhaban, Natore — how to go, cost and what to see">
+            <label for="apBodyEn">English content</label>
+            <textarea id="apBodyEn" lang="en" style="min-height:260px;line-height:1.8" placeholder="Write the English version here… ## headings, **bold**, - lists and tables work the same way."></textarea>
+          </details>
+          <div class="ap-check-inline">
+            <label><input type="checkbox" id="apPopular"> ⭐ জনপ্রিয়</label>
+            <label><input type="checkbox" id="apDraft"> ড্রাফট (লাইভ হবে না)</label>
+          </div>
+          <p class="ap-note" id="apAutosave"></p>
+          <div class="ap-check">
+            <b>✅ প্রকাশের আগে ক্রস-চেক <span id="apCheckCount"></span></b>
+            <label><input type="checkbox" id="apCheckFacts"> সব তথ্য Google/Gemini/ChatGPT বা অন্য সোর্সে মিলিয়েছি</label>
+            <label><input type="checkbox" id="apCheckCosts"> খরচ/ভাড়া আনুমানিক লেখা, টেবিলের যোগ ঠিক আছে</label>
+            <label><input type="checkbox" id="apCheckWarnings"> বন্ধ/বিধিনিষেধ থাকলে সতর্কতা সবার আগে আছে</label>
+            <label><input type="checkbox" id="apCheckImage"> ছবি কপিরাইটমুক্ত, ক্রেডিট দেওয়া আছে</label>
+            <label><input type="checkbox" id="apCheckDisclaimer"> শেষে ডিসক্লেইমার আছে</label>
+            <label><input type="checkbox" id="apCheckSocial"> “আমাদের সাথে যুক্ত থাকুন” FB+YT লিংক আছে</label>
+            <label><input type="checkbox" id="apCheckStyle"> সহজ বাংলা, মাঝখানে “ভ্রমণ আর গল্প” উল্লেখ আছে</label>
+            <p class="ap-note" id="apCheckHint"></p>
+          </div>
+          <div class="ap-btn-row">
+            <button class="ap-btn" type="submit" id="apPublishBtn">🚀 পোস্ট প্রকাশ করুন</button>
+          </div>
+        </form>
+        <h3>প্রিভিউ</h3>
+        <div class="ap-preview" id="apPreview"></div>
+      </div>
+    </section>
+
+    <section data-ap-page="hotel" hidden>
+      <div class="ap-card">
+        <h2>🏨 হোটেল যোগ করুন</h2>
+        <p class="ap-note">যোগ করলেই হোটেল সেকশন, ওই জেলার হোটেল পোস্ট ও সার্চে অটো যাবে। ফোন/ভাড়া “আনুমানিক, যাচাই করে নিন” ভাষায় দেখাবে।</p>
+        <form id="apHotelForm">
+          <label for="apHotelName">হোটেলের নাম *</label><input id="apHotelName" required>
+          <div class="ap-grid2">
+            <div><label for="apHotelDistrict">জেলা *</label><select id="apHotelDistrict" required></select></div>
+            <div><label for="apHotelArea">এলাকা</label><input id="apHotelArea"></div>
+          </div>
+          <label for="apHotelAddress">ঠিকানা</label><input id="apHotelAddress">
+          <div class="ap-grid2">
+            <div><label for="apHotelPhone">ফোন নম্বর</label><input id="apHotelPhone" inputmode="tel"></div>
+            <div><label for="apHotelRent">আনুমানিক ভাড়া (যেমন: ৳১,৫০০–৩,০০০)</label><input id="apHotelRent"></div>
+            <div><label for="apHotelStar">স্টার</label>
+              <select id="apHotelStar"><option value="">জানা নেই</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          </div>
+          <label for="apHotelNote">নোট</label><textarea id="apHotelNote" rows="2"></textarea>
+          <div class="ap-btn-row"><button class="ap-btn" type="submit">হোটেল যোগ করুন</button></div>
+          <p id="apHotelStatus" class="ap-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section data-ap-page="counter" hidden>
+      <div class="ap-card">
+        <h2>🚌 কাউন্টার / রুট যোগ করুন</h2>
+        <p class="ap-note">যোগ করলেই বাস সেকশন ও সার্চে অটো যাবে — এলাকার নাম সার্চেও আসবে, ওই এলাকায় কোন গাড়ি চলে দেখা যাবে।</p>
+        <form id="apCounterForm">
+          <div class="ap-grid2">
+            <div><label for="apCounterFrom">রুট: কোথা থেকে *</label><input id="apCounterFrom" placeholder="ঢাকা" required></div>
+            <div><label for="apCounterTo">রুট: কোথায় *</label><input id="apCounterTo" placeholder="শৈলকুপা" required></div>
+          </div>
+          <label for="apCounterOperator">গাড়ি/অপারেটরের নাম *</label><input id="apCounterOperator" required>
+          <div class="ap-grid2">
+            <div><label for="apCounterArea">এলাকা</label><input id="apCounterArea"></div>
+            <div><label for="apCounterName">কাউন্টারের নাম</label><input id="apCounterName"></div>
+          </div>
+          <label for="apCounterAddress">কাউন্টারের ঠিকানা</label><input id="apCounterAddress">
+          <label for="apCounterPhone">কাউন্টারের নম্বর</label><input id="apCounterPhone" inputmode="tel">
+          <div class="ap-btn-row"><button class="ap-btn" type="submit">যোগ করুন</button></div>
+          <p id="apCounterStatus" class="ap-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section data-ap-page="station" hidden>
+      <div class="ap-card">
+        <h2>🚆 ট্রেন স্টেশন যোগ করুন</h2>
+        <p class="ap-note">যোগ করলেই ট্রেন সার্চের স্টেশন তালিকায় অটো আসবে।</p>
+        <form id="apStationForm">
+          <label for="apStationName">স্টেশনের নাম *</label><input id="apStationName" required>
+          <div class="ap-grid2">
+            <div><label for="apStationDistrict">জেলা</label><select id="apStationDistrict"></select></div>
+            <div><label for="apStationCode">স্টেশন কোড (জানা থাকলে)</label><input id="apStationCode"></div>
+          </div>
+          <div class="ap-btn-row"><button class="ap-btn" type="submit">স্টেশন যোগ করুন</button></div>
+          <p id="apStationStatus" class="ap-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section data-ap-page="views" hidden>
+      <div class="ap-card">
+        <h2>👁️ পোস্টের ভিউ (আনুমানিক)</h2>
+        <p class="ap-note">একই ব্রাউজারে দিনে একবার গোনা হয়, বটে কিছু বাড়তি গুনতে পারে। সঠিক হিসাব <a href="https://analytics.google.com/" target="_blank" rel="noopener">GA4</a>-তে।</p>
+        <div id="apViewsList"></div>
+      </div>
+    </section>
+
+    <section data-ap-page="trash" hidden>
+      <div class="ap-card">
+        <h2>🗑️ ট্র্যাশ</h2>
+        <p class="ap-note">মুছা পোস্ট এখানে ৩০ দিন থাকে — ফেরত আনা যায়, তারপর নিজে নিজে মুছে যায়।</p>
+        <p id="apTrashStatus" class="ap-status" role="status"></p>
+        <div id="apTrashList"></div>
+      </div>
+    </section>
+  </div>
 </div>
+<script src="../js/admin-posts.js?v=20261220enfields"></script>
+<script src="../js/post-editor.js?v=20261220enfields"></script>
+<script src="../js/auth.js?v=20261220enfields"></script>
+<script src="../js/admin-panel.js?v=20261220enfields"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "কুষ্টিয়া"
 date: 2026-12-16
 description: "কুষ্টিয়া ঘুরে দেখা: লালন শাহের মাজার, শিলাইদহ কুঠিবাড়ি, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalon_Mazar_by_Saef_9.jpg"
-cover_credit: "লালন শাহের মাজারের ফটক, ছেউড়িয়া, কুষ্টিয়া — ছবি: Saef Ullah, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalon_Mazar_by_Saef_9.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalon_Mazar,_Kushtia,_Bangladesh.JPG?width=900"
+cover_credit: "লালন শাহের মাজার, ছেউড়িয়া, কুষ্টিয়া — ছবি: Akash Islam, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lalon_Mazar,_Kushtia,_Bangladesh.JPG)"
 popular: false
 draft: false
 ---

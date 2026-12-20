@@ -3,9 +3,7 @@ title: "পিরোজপুরের হোটেল ও রিসোর্ট
 category: "হোটেল ও রিসোর্ট"
 district: "পিরোজপুর"
 date: 2026-12-16
-description: "পিরোজপুর জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — হোটেল আল গালিব, হোটেল আল মদীনা, হোটেল আল-আমিনসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Baleshwar_bridge.jpg?width=900"
-cover_credit: "বলেশ্বর সেতু, পিরোজপুর — ছবি: Asifimtiaz4, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Baleshwar_bridge.jpg)"
+description: "পিরোজপুর জেলার ৬টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — হোটেল আল গালিব, হোটেল আল মদীনা, হোটেল আল-আমিনসহ। Pirojpur hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -13,9 +11,7 @@ draft: false
 
 ## কীভাবে যাবেন
 
-ঢাকা থেকে পিরোজপুর যাওয়ার দুটি পথ — বাস আর লঞ্চ। বাসই সবচেয়ে সহজ আর দ্রুত পথ।
-
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [পিরোজপুর জেলা গাইডের যাতায়াত অংশ](../districts/pirojpur#sec-3) পড়ুন।
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [পিরোজপুর জেলা গাইডের যাতায়াত অংশ](../districts/pirojpur) পড়ুন।
 
 ## পিরোজপুরের হোটেল ও রিসোর্টের তালিকা
 
@@ -68,6 +64,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** বাগেরহাট হাইওয়ে, পিরোজপুর
+- **মোবাইল:** নম্বর যাচাই করা যায়নি — লিংক থেকে যোগাযোগ করুন।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%B2-%E0%A6%86%E0%A6%AE%E0%A6%BF%E0%A6%A8%20%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A7%87%E0%A6%B0%E0%A6%B9%E0%A6%BE%E0%A6%9F%20%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A7%87%2C%20%E0%A6%AA%E0%A6%BF%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%AA%E0%A6%BF%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 
 ## ৪. হোটেল ইফতি {#hotel-4}

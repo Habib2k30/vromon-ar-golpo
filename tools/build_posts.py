@@ -285,6 +285,62 @@ def build_search_index(posts):
                      (re.search(r'<meta property="og:image" content="([^"]+)"', page).group(1)
                       if re.search(r'<meta property="og:image" content="([^"]+)"', page) else ""),
                      "", max(1, round(len(norm_text(text).split()) / 180)), ""])
+    # নতুন ফিচার পেজ — লঞ্চ/জরুরি নম্বর/ট্রিপ প্ল্যানার/গ্যালারি লিখে খুঁজলেও আসবে
+    _feature_pages = [
+        ("launch", "লঞ্চের তথ্য",
+         "লঞ্চ নৌপথ নদীপথ সদরঘাট স্টিমার lonch launch launchghat নৌকা ফেরি কেবিন ডেক"),
+        ("emergency", "জরুরি নম্বর",
+         "জরুরি নম্বর হেল্পলাইন হটলাইন অ্যাম্বুলেন্স পুলিশ থানা ফায়ার সার্ভিস হাসপাতাল ডাক্তার ৯৯৯ 999 emergency helpline ambulance police"),
+        ("planner", "ট্রিপ প্ল্যানার",
+         "ট্রিপ প্ল্যানার পরিকল্পনা বাজেট প্ল্যান itinerary planner trip plan দিন অনুযায়ী"),
+        ("gallery", "ছবির গ্যালারি",
+         "ছবির গ্যালারি ছবি ফটো গ্যালারি gallery photo photos chobi"),
+    ]
+    for _slug, _cat, _kw in _feature_pages:
+        _page = ROOT / f"{_slug}.html"
+        if not _page.exists():
+            continue
+        _html = _page.read_text(encoding="utf-8", errors="ignore")
+        _title_m = re.search(r"<title>([^<]*)</title>", _html)
+        _desc_m = re.search(r'<meta name="description" content="([^"]*)"', _html)
+        _main_m = re.search(r"<main[^>]*>(.*?)</main>", _html, re.S)
+        _text = html.unescape(re.sub(r"<[^>]+>", " ", _main_m.group(1))) if _main_m else ""
+        _text = re.sub(r"<script.*?</script>", " ", _text, flags=re.S)
+        _og_m = re.search(r'<meta property="og:image" content="([^"]+)"', _html)
+        docs.append([html.unescape(_title_m.group(1)).split(" | ")[0] if _title_m else _cat,
+                     _slug, "", _cat,
+                     html.unescape(_desc_m.group(1)) if _desc_m else "",
+                     norm_text(_kw + " " + _text), "",
+                     _og_m.group(1) if _og_m else "", "", 1, ""])
+    # অ্যাডমিন প্যানেল থেকে যোগ করা হোটেল/কাউন্টার — সার্চে অটো
+    for _fname, _kind in (("hotels-extra.json", "hotel"), ("counters.json", "counter")):
+        _path = ROOT / "content" / _fname
+        if not _path.exists():
+            continue
+        try:
+            _items = json.loads(_path.read_text(encoding="utf-8"))
+        except Exception:
+            _items = []
+        for _it in _items if isinstance(_items, list) else []:
+            if not isinstance(_it, dict):
+                continue
+            if _kind == "hotel" and _it.get("name"):
+                _txt = " ".join(str(_it.get(k, "")) for k in
+                                ("name", "district", "area", "address", "phone", "rent", "note"))
+                docs.append([f"{_it['name']} — {_it.get('district','')} হোটেল", "hotels",
+                             _it.get("district", ""), "হোটেল ও রিসোর্ট",
+                             f"{_it['name']} হোটেলের ঠিকানা ও ফোন নম্বর (আনুমানিক ভাড়া, যাচাই করে নিন)।",
+                             norm_text(_txt + " হোটেল hotel phone number"), "", "", "", 1, ""])
+            elif _kind == "counter" and _it.get("operator"):
+                _txt = " ".join(str(_it.get(k, "")) for k in
+                                ("route_from", "route_to", "operator", "area",
+                                 "counter_name", "counter_address", "phone"))
+                docs.append([f"{_it['operator']} — {_it.get('route_from','')} থেকে {_it.get('route_to','')} বাস",
+                             "bus", "", "বাসের তথ্য",
+                             f"{_it.get('route_from','')}–{_it.get('route_to','')} রুটের বাস ও কাউন্টার নম্বর (যাচাই করে নিন)।",
+                             norm_text(_txt + " বাস bus কাউন্টার counter"),
+                             "|".join(x for x in (_it.get("route_from",""), _it.get("route_to",""), _it.get("area","")) if x),
+                             "", "", 1, ""])
     for d in docs:
         extra = d[6] if len(d) > 6 else ""
         cover, date, minutes = (d[7], d[8], d[9]) if len(d) > 9 else ("", "", 1)
@@ -322,7 +378,7 @@ def search_box(prefix="../"):
             'placeholder="🔍 যেকোনো শব্দ লিখুন — জায়গা, হোটেল, Cox\'s Bazar, হাউসবোট…">'
             '<button type="submit">খুঁজুন</button>'
             '<div class="search-results" hidden></div></form>'
-            f'<script src="{prefix}js/search.js?v=20261218fix11" defer></script>')
+            f'<script src="{prefix}js/search.js?v=20261220enfields" defer></script>')
 
 def hotels_by_district():
     groups = {}
@@ -393,19 +449,22 @@ def parse_post(path):
     meta["body"] = text.strip()
     return meta
 
-def shell(title, desc, main_html, path="", prefix="../", current="posts", canonical=None, extra_css="", jsonld=None, og_type="article", image=None, robots="index,follow", keywords=None):
+def shell(title, desc, main_html, path="", prefix="../", current="posts", canonical=None, extra_css="", jsonld=None, og_type="article", image=None, robots="index,follow", keywords=None, extra_tail="", extra_head=""):
     url = canonical or f"{SITE}/posts/{path}"
     seo = seo_tags(title, desc, url, og_type, jsonld, image=image, robots=robots, keywords=keywords)
     # পেজের নিজের স্ক্রিপ্টে aliases/trilingual আগেই থাকলে (famous/explore/profile/hotels)
     # shell থেকে দ্বিতীয়বার যোগ হয় না — ক্রম (defer) আগের মতোই থাকে
     tail_scripts = ""
     if "js/aliases.js" not in main_html:
-        tail_scripts += f'<script src="{prefix}js/aliases.js?v=20261218fix11" defer></script>'
+        tail_scripts += f'<script src="{prefix}js/aliases.js?v=20261220enfields" defer></script>'
     if "js/trilingual-search.js" not in main_html:
-        tail_scripts += f'<script src="{prefix}js/trilingual-search.js?v=20261218fix11" defer></script>'
-    tail_scripts += (f'<script src="{prefix}js/stations-data.js?v=20261218fix11" defer></script>'
-                     f'<script src="{prefix}js/place-combobox.js?v=20261218fix11" defer></script>'
-                     f'<script src="{prefix}js/toc.js?v=20261218fix11" defer></script>\n')
+        tail_scripts += f'<script src="{prefix}js/trilingual-search.js?v=20261220enfields" defer></script>'
+    tail_scripts += (f'<script src="{prefix}js/stations-data.js?v=20261220enfields" defer></script>'
+                     f'<script src="{prefix}js/upazilas-data.js?v=20261220enfields" defer></script>'
+                     f'<script src="{prefix}js/place-combobox.js?v=20261220enfields" defer></script>'
+                     f'<script src="{prefix}js/toc.js?v=20261220enfields" defer></script>'
+                     f'<script src="{prefix}js/views.js?v=20261220enfields" defer></script>'
+                     f'<script src="{prefix}js/extras.js?v=20261220enfields" defer></script>\n')
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -413,16 +472,16 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
 <meta name="description" content="{html.escape(desc)}">
 <meta name="theme-color" content="#1a1a1a">
 <link rel="canonical" href="{url}">
-{seo}
-<link rel="icon" type="image/png" href="{prefix}images/avatar.png?v=20261218fix11logo">
+{extra_head}{seo}
+<link rel="icon" type="image/png" href="{prefix}images/avatar.png?v=20261220phonelogo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261218fix11"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261218fix11">{extra_css}
+<link rel="stylesheet" href="{prefix}css/style.min.css?v=20261220enfields"><link rel="stylesheet" href="{prefix}css/district.min.css?v=20261220enfields">{extra_css}
 </head><body>
 {header(prefix, current)}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer(prefix)}
-{tail_scripts}</body></html>"""
+{tail_scripts}{extra_tail}</body></html>"""
 
 def hotel_info_box(p):
     """অ্যাডমিন থেকে করা হোটেল পোস্টেও জেলা গাইডের যাতায়াত/দর্শনীয় স্থানের লিংক বসে।"""
@@ -521,6 +580,9 @@ def bus_widget(p):
     ওই রুটের অপারেটর, ভাড়া, কাউন্টার ও হেল্পলাইন নম্বর (?from=&to=)।"""
     world_note = "বিদেশ ভ্রমণের পোস্ট হলেও দেশের ভেতরে যাতায়াতের জন্য — " if p.get("category") == "বিশ্বভ্রমণ" else ""
     district = re.sub(r"\s*\(.*?\)\s*$", "", p.get("district", "")).strip()
+    sajek_note = ('<p class="train-widget-note">⚠️ সাজেক পর্যটকদের জন্য বন্ধ (পরবর্তী নির্দেশ না দেওয়া পর্যন্ত) — '
+                  'বুকিং বা অগ্রিম টাকা দেবেন না, যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।</p>'
+                  )
     to_place = district if district in BUS_PLACES else "কক্সবাজার"
     if to_place == "ঢাকা":
         to_place = "কক্সবাজার"
@@ -542,14 +604,15 @@ def bus_widget(p):
 <button type="submit" class="btn btn-primary train-widget-btn">বাস খুঁজুন →</button>
 </form>
 <p class="train-widget-note">ভাড়া ও সময় আনুমানিক — টিকিট কাটার আগে কাউন্টারে কল করে বা অনলাইনে যাচাই করে নিন। <a href="../route?from=ঢাকা&to={to_place}">🧭 ম্যাপে রুট দেখুন →</a></p>
-</div>"""
+{sajek_note}</div>"""
 
 def post_card_image(p):
     """কার্ডের ছবি + ভাঙা হলে জেলার ছবি (fallback)। ক্রেডিট কার্ডে দেখানো হয় না।"""
-    img = card_img_url(p["cover"]) if p.get("cover") else ""
+    img = card_img_url(p["cover"]) if p.get("cover") and not p["cover"].lower().split("?")[0].endswith(".svg") else ""
     if not img:
-        m = re.search(r'!\[[^\]]*\]\((https?://[^)\s]+)\)', p["body"])
-        if m: img = card_img_url(m.group(1))
+        for m in re.finditer(r'!\[[^\]]*\]\((https?://.+)\)\s*$', p["body"], re.M):
+            if not m.group(1).lower().split("?")[0].endswith(".svg"):
+                img = card_img_url(m.group(1)); break
     if not img and p.get("district") and DISTRICT_SLUG.get(p["district"]):
         img, _ = district_card_image(DISTRICT_SLUG[p["district"]])
     # ভাঙা/নেই ছবিতে অন্য জায়গার ছবি নয় — কার্ডে জায়গার নামসহ নিরপেক্ষ প্লেসহোল্ডার
@@ -727,7 +790,7 @@ def post_cards(items, prefix="", strip_pool=None):
             parts.append(read_strip(strip_pool, prefix, strip_no))
             strip_no += 1
     script_prefix = "../" if prefix == "" else ""
-    parts.append(f'<script src="{script_prefix}js/read-strip.js?v=20261218fix11" defer></script>')
+    parts.append(f'<script src="{script_prefix}js/read-strip.js?v=20261220enfields" defer></script>')
     return "".join(parts)
 
 def _clean_district(name):
@@ -748,10 +811,10 @@ def ensure_district_widgets():
         if "</article>" in page:
             page = page.replace("</article>", widgets + "\n</article>", 1)
             if "place-combobox.js" not in page:
-                scripts = ('<script src="../js/aliases.js?v=20261218fix11" defer></script>'
-                           '<script src="../js/trilingual-search.js?v=20261218fix11" defer></script>'
-                           '<script src="../js/stations-data.js?v=20261218fix11" defer></script>'
-                           '<script src="../js/place-combobox.js?v=20261218fix11" defer></script>')
+                scripts = ('<script src="../js/aliases.js?v=20261220enfields" defer></script>'
+                           '<script src="../js/trilingual-search.js?v=20261220enfields" defer></script>'
+                           '<script src="../js/stations-data.js?v=20261220enfields" defer></script>'
+                           '<script src="../js/place-combobox.js?v=20261220enfields" defer></script>')
                 page = page.replace("</body>", scripts + "\n</body>", 1)
             f.write_text(page, encoding="utf-8")
 
@@ -995,6 +1058,7 @@ def search_page():
 </div>
 </div></section>
 <section class="section search-page-section"><div class="container">
+<div class="vrg-weather" id="weatherCard" aria-live="polite" hidden></div>
 <p class="search-page-count" id="searchCount" aria-live="polite">খুঁজছি… এক মুহূর্ত</p>
 <div class="search-type-pills" id="searchTypePills" role="group" aria-label="ধরন অনুযায়ী ফিল্টার"></div>
 <div class="card-grid search-card-grid" id="searchGrid"></div>
@@ -1010,13 +1074,16 @@ def search_page():
 <a href="search?q=হোটেল">হোটেল</a><a href="search?q=ট্রেন">ট্রেন</a>
 </div></div>
 </div></section>
-<script src="js/search.js?v=20261218fix11" defer></script>
-<script src="js/search-page.js?v=20261218fix11" defer></script>"""
+<script src="js/search.js?v=20261220enfields" defer></script>
+<script src="js/search-page.js?v=20261220enfields" defer></script><script src="js/weather.js?v=20261220weather" defer></script>"""
     main_html = main_html.replace("__BD_PATHS__", bd_paths).replace("__BD_DOTS__", bd_dots).replace("__BD_DISTRICTS__", bd_districts)
     (ROOT / "search.html").write_text(
         shell("সার্চ — জায়গা, হোটেল, ট্রেন ও বাস খুঁজুন",
               "ভ্রমণ আর গল্পে খুঁজুন — জেলা গাইড, দর্শনীয় স্থান, হোটেলের ফোন নম্বর, ট্রেন ও বাসের তথ্য বাংলা, English বা Banglish-এ।",
               main_html, prefix="", current="",
+              extra_css='<link rel="stylesheet" href="css/weather.css?v=20261220weather">',
+              extra_tail=('<script src="js/emergency-data.js?v=20261220enfields" defer></script>'
+                          '<script src="js/emergency-search.js?v=20261220enfields" defer></script>\n'),
               canonical=SITE + "/search", og_type="website",
               jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
                        "name": "সার্চ — ভ্রমণ আর গল্প", "url": SITE + "/search",
@@ -1086,7 +1153,7 @@ def famous_page(posts):
 <span class="famous-banner-btns"><a class="btn btn-primary" href="popular">⭐ জনপ্রিয় গাইড</a>
 <a class="btn btn-outline" href="posts/category-sightseeing-place">সব দর্শনীয় স্থান →</a></span></div>
 </div></section>
-<script src="js/aliases.js?v=20261218fix11" defer></script><script src="js/trilingual-search.js?v=20261218fix11" defer></script><script src="js/famous.js?v=20261218fix11" defer></script>"""
+<script src="js/aliases.js?v=20261220enfields" defer></script><script src="js/trilingual-search.js?v=20261220enfields" defer></script><script src="js/famous.js?v=20261220enfields" defer></script>"""
     desc = (f"বাংলাদেশের বিখ্যাত দর্শনীয় স্থান — {bn_num(len(famous))}টি জনপ্রিয় জায়গা "
             f"{bn_num(len(districts))} জেলা জুড়ে: কক্সবাজার, সুন্দরবন, সাজেক, শ্রীমঙ্গল, "
             "জাফলং, কুয়াকাটাসহ। বিভাগ ও জেলা অনুযায়ী খুঁজুন, বিস্তারিত গাইড পড়ুন। Famous tourist places in Bangladesh — Cox's Bazar, Sajek, Saint Martin, Sundarbans, Sreemangal and more.")
@@ -1192,7 +1259,7 @@ def explore_page(posts):
 <a class="btn btn-outline" href="train">🚆 ট্রেন</a>
 <a class="btn btn-outline" href="bus">🚌 বাস খুঁজুন</a></span></div>
 </div></section>
-<script src="js/aliases.js?v=20261218fix11" defer></script><script src="js/trilingual-search.js?v=20261218fix11" defer></script><script src="js/explore.js?v=20261218fix11" defer></script>"""
+<script src="js/aliases.js?v=20261220enfields" defer></script><script src="js/trilingual-search.js?v=20261220enfields" defer></script><script src="js/explore.js?v=20261220enfields" defer></script>"""
     desc = (f"বাংলাদেশ ভ্রমণের সব গাইড এক পেজে — {bn_num(len(posts))}টি পোস্ট: "
             f"{bn_num(cat_counts['দর্শনীয় স্থান'])}টি দর্শনীয় স্থান, ৬৪ জেলার গাইড ও হোটেল। "
             "নাম, বিভাগ ও ক্যাটাগরি অনুযায়ী খুঁজে নতুন জায়গা আবিষ্কার করুন। Explore Bangladesh travel guides — all district guides, places to visit and hotels in one page.")
@@ -1291,7 +1358,7 @@ def submit_page():
 <li>প্রকাশ হলে কৃতিত্বে আপনার দেওয়া নাম থাকবে।</li>
 </ul></div>
 </div></section>
-<script src="js/submit.js?v=20261218fix11" defer></script>"""
+<script src="js/submit.js?v=20261220enfields" defer></script>"""
     desc = ("আপনার এলাকার দর্শনীয় স্থান, বিখ্যাত খাবার কোথায় পাওয়া যায়, হোটেল বা "
             "ভ্রমণ তথ্য ছবিসহ ভ্রমণ আর গল্পে পাঠান। যাচাইয়ের পর আপনার নামে "
             "কৃতিত্বসহ ওয়েবসাইটে প্রকাশ করা হবে।")
@@ -1519,6 +1586,11 @@ def profile_page():
 <label><input id="peDraft" type="checkbox"> ড্রাফট (প্রকাশ না করে রাখুন)</label>
 </div>
 <label class="pe-field">মূল লেখা (Markdown)<textarea id="peBody" rows="16" placeholder="## শিরোনাম&#10;&#10;এখানে লেখা লিখুন… **বোল্ড**, - তালিকা, [লিংক](posts/…) চলবে।"></textarea></label>
+<details class="pe-english"><summary>🌐 English version (ঐচ্ছিক) — ইংরেজি শিরোনাম ও লেখা</summary>
+<p class="admin-note">ইংরেজি দিলে এই পোস্টের আলাদা ইংরেজি পেজ তৈরি হবে (en/posts/ঠিকানা)। ফাঁকা রাখলে শুধু বাংলা পোস্টই হবে। সরাতে চাইলে দুটো ঘরই ফাঁকা করে আপডেট প্রকাশ করুন।</p>
+<label class="pe-field">English title<input id="peTitleEn" type="text" lang="en" maxlength="200" placeholder="e.g. Kuakata travel guide — how to go and cost"></label>
+<label class="pe-field">English content<textarea id="peBodyEn" lang="en" rows="12" placeholder="Write the English version here… ## headings, **bold**, - lists work the same way."></textarea></label>
+</details>
 <fieldset class="pe-crosscheck" id="peCrosscheck">
 <legend>✅ প্রকাশের আগে ক্রস-চেক — সবগুলোতে টিক না দিলে প্রকাশ হবে না</legend>
 <p class="admin-note">নিয়ম: পোস্ট করার আগে অবশ্যই <b>Gemini / ChatGPT / Google বা অন্য নির্ভরযোগ্য সোর্স</b> দিয়ে ক্রস-চেক করে নিন। ভুল তথ্য যেন না থাকে; যেখানে নিশ্চিত নন, সেখানে “আনুমানিক / যাচাই করে নিন” ভাষায় লিখুন যাতে কেউ ভুল বলতে না পারে। <span id="peCheckCount"></span></p>
@@ -1569,7 +1641,7 @@ def profile_page():
 <p class="profile-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 </div>
 </div></section>
-<script src="js/aliases.js?v=20261218fix11" defer></script><script src="js/trilingual-search.js?v=20261218fix11" defer></script><script src="js/profile.js?v=20261218fix11" defer></script><script src="js/post-editor.js?v=20261218fix11" defer></script>"""
+<script src="js/aliases.js?v=20261220enfields" defer></script><script src="js/trilingual-search.js?v=20261220enfields" defer></script><script src="js/profile.js?v=20261220enfields" defer></script><script src="js/post-editor.js?v=20261220enfields" defer></script>"""
     desc = ("ভ্রমণ আর গল্পে Google অথবা ইমেইল দিয়ে সাইন ইন করুন — আপনার ট্রিপ প্ল্যান ও "
             "সেভ করা জায়গা সব ফোন ও কম্পিউটারে একই থাকবে।")
     (ROOT / "profile.html").write_text(
@@ -1751,7 +1823,7 @@ def monthly_home(posts):
     anchor = "<!-- ===== MAP ===== -->"
     if anchor in text:
         text = text.replace(anchor, section + "\n" + anchor, 1)
-    script = '<script src="js/monthly.js?v=20261218fix11" defer></script>'
+    script = '<script src="js/monthly.js?v=20261220enfields" defer></script>'
     text = re.sub(r'<script src="js/monthly\.js[^"]*" defer></script>', "", text)
     text = text.replace('<script src="js/main.js', script + '\n<script src="js/main.js', 1)
     idx.write_text(text, encoding="utf-8")
@@ -1923,16 +1995,16 @@ def place_map_home(posts):
 <meta name="theme-color" content="#1a1a1a">
 <link rel="canonical" href="{url}">
 {seo_tags(title, desc, url, "website", jsonld)}
-<link rel="icon" type="image/png" href="images/avatar.png?v=20261218fix11logo">
+<link rel="icon" type="image/png" href="images/avatar.png?v=20261220phonelogo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261218fix11">
+<link rel="stylesheet" href="css/style.min.css?v=20261220enfields">
 </head><body>
 {header("", "map")}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
 <script>if(location.hash==="#places")window.__pendingMapMode=true;</script>
-<script src="js/posts-index.js?v=20261218fix11" defer></script><script src="js/map-zoom.js?v=20261218fix11" defer></script><script src="js/map.js?v=20261218fix11" defer></script><script src="js/place-pins-data.js?v=20261218fix11" defer></script><script src="js/aliases.js?v=20261218fix11" defer></script><script src="js/trilingual-search.js?v=20261218fix11" defer></script><script src="js/place-map.js?v=20261218fix11" defer></script>
+<script src="js/posts-index.js?v=20261220enfields" defer></script><script src="js/map-zoom.js?v=20261220enfields" defer></script><script src="js/map.js?v=20261220enfields" defer></script><script src="js/place-pins-data.js?v=20261220enfields" defer></script><script src="js/aliases.js?v=20261220enfields" defer></script><script src="js/trilingual-search.js?v=20261220enfields" defer></script><script src="js/place-map.js?v=20261220enfields" defer></script>
 </body></html>"""
     (ROOT / "map.html").write_text(page, encoding="utf-8")
     # sitemap-এ /map ও /food-map নিশ্চিত (sitemap আগেই তৈরি হয়ে যায়)
@@ -2126,23 +2198,223 @@ def homepage_layout_home():
         # ফাঁকা লাইনের ভিড় কমানো
         text = re.sub(r"\n{4,}", "\n\n", text)
         if "js/holidays.js" in text:
-            text = re.sub(r'js/holidays\.js\?v=[^"\']+', 'js/holidays.js?v=20261218fix11', text, count=1)
+            text = re.sub(r'js/holidays\.js\?v=[^"\']+', 'js/holidays.js?v=20261220enfields', text, count=1)
         else:
-            text = text.replace("</body>", '<script src="js/holidays.js?v=20261218fix11" defer></script>\n</body>', 1)
+            text = text.replace("</body>", '<script src="js/holidays.js?v=20261220enfields" defer></script>\n</body>', 1)
         idx.write_text(text, encoding="utf-8")
         print("homepage layout: hero>popular>divisions>monthly>toolbox>stories>map-previews>holidays")
 
+
+# ---------- English version of posts (admin panel English fields) ----------
+# content/posts-en/<slug>.md থাকলে en/posts/<slug> পেজ তৈরি হয়।
+# বাংলা পোস্ট না থাকলে/ড্রাফট হলে ইংরেজি পেজ তৈরি হয় না।
+EN_CONTENT = ROOT / "content" / "posts-en"
+EN_OUT = ROOT / "en" / "posts"
+
+def load_english_posts(posts):
+    by_slug = {p["slug"]: p for p in posts}
+    en = {}
+    if EN_CONTENT.exists():
+        for path in sorted(EN_CONTENT.glob("*.md")):
+            if path.stem not in by_slug:
+                continue
+            meta = parse_post(path)
+            if meta.get("title") and meta.get("body"):
+                en[path.stem] = meta
+    return en
+
+def _en_desc(meta):
+    if meta.get("description"):
+        return meta["description"][:200]
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", meta.get("body", ""))
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"[#>*`_|-]+", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return (text[:157].rstrip() + "…") if len(text) > 160 else text
+
+def _en_fix_paths(article):
+    # বাংলা পোস্টের গভীরতা (posts/) ধরে লেখা আপেক্ষিক পথ en/posts/ থেকে ঠিক করা
+    article = article.replace('src="images/', 'src="../../images/')
+    article = article.replace('href="images/', 'href="../../images/')
+    article = article.replace('src="../images/', 'src="../../images/')
+    article = article.replace('href="../posts/', 'href="../../posts/')
+    article = article.replace('href="posts/', 'href="../../posts/')
+    return article
+
+def english_post_page(p, meta):
+    slug = p["slug"]
+    bn_url = f"{SITE}/posts/{slug}"
+    en_url = f"{SITE}/en/posts/{slug}"
+    desc = _en_desc(meta)
+    article, _toc, _cover = md_to_html(meta["body"].splitlines())
+    article = _en_fix_paths(article)
+    cover_html = ""
+    if p.get("cover"):
+        src = card_img_url(p["cover"], 1200) if p["cover"].startswith("http") else "../../" + p["cover"].lstrip("./")
+        credit = html.escape(p.get("cover_credit", ""))
+        cover_html = (f'<figure class="en-cover"><img src="{html.escape(src)}" width="1200" height="675" '
+                      f'alt="{html.escape(meta["title"])}" fetchpriority="high" decoding="async" '
+                      f'onerror="this.onerror=null;this.closest(\'figure\').remove()">'
+                      + (f"<figcaption>{credit}</figcaption>" if credit else "") + "</figure>")
+    date = (meta.get("date") or p.get("date") or "")[:10]
+    ld = {"@context": "https://schema.org", "@type": "BlogPosting",
+          "headline": meta["title"], "description": desc, "url": en_url,
+          "inLanguage": "en", "mainEntityOfPage": en_url,
+          "author": {"@type": "Person", "name": "Md Ahosan Habib Emon"},
+          "publisher": {"@type": "Organization", "name": "Vromon Ar Golpo", "url": SITE + "/"},
+          "isBasedOn": bn_url}
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", date or ""):
+        ld["datePublished"] = date
+    img = post_card_image(p)[0]
+    og_img = f'<meta property="og:image" content="{html.escape(card_img_url(img, 1200))}">' if img and img.startswith("http") else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{html.escape(meta['title'])} | Vromon Ar Golpo</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta name="theme-color" content="#0d47a1">
+<link rel="canonical" href="{en_url}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="bn" href="{bn_url}">
+<link rel="alternate" hreflang="x-default" href="{bn_url}">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="{html.escape(meta['title'])}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{en_url}">
+<meta property="og:site_name" content="Vromon Ar Golpo">
+<meta property="og:locale" content="en_GB">
+{og_img}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../en.css">
+<link rel="icon" type="image/png" href="../../images/avatar.png">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+<span>Vromon Ar Golpo — travel, write the story, keep the memory</span>
+<a class="bn-link" href="../../posts/{slug}" hreflang="bn" lang="bn">বাংলা সংস্করণ →</a>
+</div></div>
+<header class="site"><div class="wrap">
+<a class="brand" href="../" aria-label="Vromon Ar Golpo — English home"><img src="../../images/logo-transparent.png" alt="ভ্রমণ আর গল্প (Vromon Ar Golpo)" width="305" height="75"></a>
+<nav class="main" aria-label="Main menu">
+<a href="../">Home</a>
+<a href="../districts">All 64 Districts</a>
+<a href="./">English posts</a>
+<a href="../about">About</a>
+<a href="../../" hreflang="bn" lang="bn">বাংলা</a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap">
+<article class="prose">
+<p class="crumb"><a href="../">Home</a> › <a href="./">English posts</a></p>
+<h1>{html.escape(meta['title'])}</h1>
+<p class="tagline">✍️ Md Ahosan Habib Emon{(' · ' + html.escape(date)) if date else ''} · <a href="../../posts/{slug}" hreflang="bn" lang="bn">বাংলায় পড়ুন</a></p>
+{cover_html}
+{article}
+<div class="note"><b>Please note:</b> costs, routes, fares, seasons and official rules can change over time. Figures here are a rough guide only — always check the latest information before you travel.</div>
+<p><b>Join us:</b> <a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">Facebook group — ভ্রমণ আর গল্প</a> · <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">YouTube — Habib - The Bangladeshi Traveler</a></p>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h3>Vromon Ar Golpo</h3>
+<p>Travel guides to all 64 districts of Bangladesh — places, transport, hotels, food and trip costs in one place. Written by Md Ahosan Habib Emon, travelling since 2012.</p></div>
+<div><h3>English section</h3>
+<ul><li><a href="../">Home</a></li><li><a href="../districts">All 64 districts</a></li>
+<li><a href="./">English posts</a></li><li><a href="../about">About</a></li>
+<li><a href="../../" hreflang="bn" lang="bn">বাংলা হোম পেজ</a></li></ul></div>
+<div><h3>Join us</h3>
+<ul><li><a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">Facebook group — ভ্রমণ আর গল্প</a></li>
+<li><a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">YouTube — Habib - The Bangladeshi Traveler</a></li>
+<li><a href="https://www.tiktok.com/@bangladeshitravelerhabib" target="_blank" rel="noopener">TikTok — @bangladeshitravelerhabib</a></li></ul></div>
+</div>
+<p class="fine">© Vromon Ar Golpo. Powered by <a href="https://imaginexcreation.com" target="_blank" rel="noopener">Imaginex Creations</a>.</p>
+</div></footer>
+</body>
+</html>"""
+
+def build_english_posts(posts, en_posts):
+    """en/posts/<slug>.html + তালিকা পেজ; মুছে যাওয়া ইংরেজি পেজ সরিয়ে দেয়।"""
+    EN_OUT.mkdir(parents=True, exist_ok=True)
+    by_slug = {p["slug"]: p for p in posts}
+    for old in EN_OUT.glob("*.html"):
+        if old.name != "index.html" and old.stem not in en_posts:
+            old.unlink()
+    cards = []
+    for slug, meta in en_posts.items():
+        (EN_OUT / f"{slug}.html").write_text(english_post_page(by_slug[slug], meta), encoding="utf-8")
+        cards.append(f'<a class="card" href="{slug}"><h3>{html.escape(meta["title"])}</h3>'
+                     f'<p>{html.escape(_en_desc(meta))}</p><span class="tag">Read in English</span></a>')
+    listing = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English posts | Vromon Ar Golpo</title>
+<meta name="description" content="Travel posts in English from Vromon Ar Golpo — guides to places in Bangladesh, written by Md Ahosan Habib Emon.">
+<meta name="theme-color" content="#0d47a1">
+<link rel="canonical" href="{SITE}/en/posts/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/posts/">
+<link rel="alternate" hreflang="bn" href="{SITE}/posts/">
+<link rel="alternate" hreflang="x-default" href="{SITE}/posts/">
+<meta name="robots" content="{"index,follow" if cards else "noindex,follow"}">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../en.css">
+<link rel="icon" type="image/png" href="../../images/avatar.png">
+</head><body>
+<div class="topbar"><div class="wrap"><span>Vromon Ar Golpo — travel, write the story, keep the memory</span>
+<a class="bn-link" href="../../posts/" hreflang="bn" lang="bn">বাংলা সংস্করণ →</a></div></div>
+<header class="site"><div class="wrap">
+<a class="brand" href="../" aria-label="Vromon Ar Golpo — English home"><img src="../../images/logo-transparent.png" alt="ভ্রমণ আর গল্প (Vromon Ar Golpo)" width="305" height="75"></a>
+<nav class="main" aria-label="Main menu"><a href="../">Home</a><a href="../districts">All 64 Districts</a>
+<a href="./" aria-current="page">English posts</a><a href="../about">About</a>
+<a href="../../" hreflang="bn" lang="bn">বাংলা</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<section class="block"><h2>English posts</h2>
+<p class="sub">Posts from Vromon Ar Golpo that are available in English. The full site, with guides to all 64 districts, is in Bengali — <a href="../../" hreflang="bn">visit the Bengali home page</a>.</p>
+<div class="grid">{''.join(cards) if cards else '<p>English posts are on the way.</p>'}</div>
+</section></div></main>
+<footer class="site"><div class="wrap"><p class="fine">© Vromon Ar Golpo. Powered by <a href="https://imaginexcreation.com" target="_blank" rel="noopener">Imaginex Creations</a>.</p></div></footer>
+</body></html>"""
+    (EN_OUT / "index.html").write_text(listing, encoding="utf-8")
+    return len(en_posts)
+
+def purge_trash():
+    """ট্র্যাশের পোস্ট ৩০ দিন পর অটো মুছে যায় (বিল্ডের সময়)।"""
+    import datetime
+    trash = ROOT / "content" / "trash"
+    if not trash.exists():
+        return
+    today = datetime.date.today()
+    for f in trash.glob("*.md"):
+        m = re.search(r"^trashed:\s*(\d{4}-\d{2}-\d{2})", f.read_text(encoding="utf-8", errors="ignore"), re.M)
+        if not m:
+            continue
+        try:
+            when = datetime.date.fromisoformat(m.group(1))
+        except ValueError:
+            continue
+        if (today - when).days > 30:
+            f.unlink()
+            print(f"trash purged (>30d): {f.name}")
+
 def main():
     OUT.mkdir(exist_ok=True)
+    purge_trash()
     posts = [parse_post(p) for p in sorted(CONTENT.glob("*.md"))]
     posts = [p for p in posts if p.get("draft", "false").lower() != "true"]
     posts.sort(key=lambda p: (p.get("published") or (p.get("date","") + "T00:00")), reverse=True)
+    en_posts = load_english_posts(posts)
 
     for p in posts:
         article, toc, cover = md_to_html(p["body"].splitlines())
         cover_html = ""
         if p.get("cover"):
-            credit = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', html.escape(p.get("cover_credit", "")))
+            credit = re.sub(r"\[([^\]]+)\]\((https?://[^\s]+)\)(?=[\s.,;]|$)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', html.escape(p.get("cover_credit", "")))
             cover_html = (f'<figure class="guide-cover"><img src="{html.escape(card_img_url(p["cover"], 1200))}" srcset="{html.escape(card_img_url(p["cover"], 640))} 640w, {html.escape(card_img_url(p["cover"], 1200))} 1200w" sizes="(max-width:640px) 100vw, 900px" width="1200" height="675" alt="{html.escape(card_alt(p))}" fetchpriority="high" decoding="async" '
                           f'onerror="this.onerror=null;this.classList.add(\'img-broken\')">'
                           + (f"<figcaption><span>{credit}</span></figcaption>" if credit else "") + "</figure>")
@@ -2157,6 +2429,7 @@ def main():
 <h1>{html.escape(p['title'])}</h1>
 <p class="district-hero-sub">{html.escape(p.get('description',''))}</p>
 <p class="breadcrumb" style="margin-top:12px">✍️ মোঃ আহসান হাবিব ইমন{(' · ' + html.escape(p['date'])) if p.get('date') else ''}{(' · 📍 ' + html.escape(p['district'])) if p.get('district') else ''}</p>
+{('<p class="breadcrumb" style="margin-top:8px"><a href="../en/posts/' + p['slug'] + '" hreflang="en" lang="en" style="color:#fff;font-weight:700;text-decoration:underline">🌐 Read this post in English</a></p>') if p['slug'] in en_posts else ''}
 </div></section>
 <div class="container guide-layout"{layout_style}>
 {toc_html}
@@ -2197,11 +2470,17 @@ def main():
         hotel_ld = hotel_itemlist_ld(p)
         if hotel_ld:
             post_ld.append(hotel_ld)
+        _hreflang = ""
+        if p["slug"] in en_posts:
+            _hreflang = (f'<link rel="alternate" hreflang="bn" href="{SITE}/posts/{p["slug"]}">\n'
+                         f'<link rel="alternate" hreflang="en" href="{SITE}/en/posts/{p["slug"]}">\n'
+                         f'<link rel="alternate" hreflang="x-default" href="{SITE}/posts/{p["slug"]}">\n')
         (OUT / f"{p['slug']}.html").write_text(
             shell(post_seo_title(p), post_meta_desc(p), main_html, p["slug"], jsonld=post_ld, image=_img,
-                  keywords=post_keywords(p)),
+                  keywords=post_keywords(p), extra_head=_hreflang),
             encoding="utf-8")
 
+    en_count = build_english_posts(posts, en_posts)
     travel = [p for p in posts if p["category"] != HOTEL_CATEGORY]
     hotel_posts = [p for p in posts if p["category"] == HOTEL_CATEGORY]
     popular = [p for p in posts if p.get("popular", "").lower() == "true"]
@@ -2217,7 +2496,7 @@ def main():
     (OUT / "index.html").write_text(
         shell("ভ্রমণ পোস্ট", "ভ্রমণ আর গল্পের ভ্রমণ পোস্ট — জেলা গাইড, গল্প আর টিপস। Bangladesh travel guides — district guides, places to visit, hotels and travel tips.", main_html, "",
               keywords=["Bangladesh travel guide", "places to visit in Bangladesh", "বাংলাদেশ ভ্রমণ গাইড", "ভ্রমণ পোস্ট"],
-              og_type="website",
+              og_type="website", image=(post_card_image(travel[0])[0] if travel else None),
               jsonld=[{"@context": "https://schema.org", "@type": "Blog", "name": "ভ্রমণ পোস্ট",
                        "url": SITE + "/posts/", "inLanguage": "bn", "publisher": ORG},
                       breadcrumb_ld([("হোম", SITE + "/"), ("ভ্রমণ পোস্ট", SITE + "/posts/")])]),
@@ -2226,6 +2505,12 @@ def main():
     # ক্যাটাগরি পেজ
     for cat, slug in CATEGORY_SLUG.items():
         items = [p for p in posts if p["category"] == cat]
+        if not items:
+            # খালি ক্যাটাগরি পেজ তৈরি হয় না (সাইটম্যাপেও যাবে না)
+            _empty = OUT / f"category-{slug}.html"
+            if _empty.exists():
+                _empty.unlink()
+            continue
         main_html = hero(f'<a href="../">হোম</a> › <a href="./">ভ্রমণ পোস্ট</a> › {cat}', cat) + f"""
 <section class="section"><div class="container">{search_box()}{post_cards(items, strip_pool=popular or posts)}</div></section>"""
         cat_seo = {
@@ -2244,7 +2529,7 @@ def main():
         (OUT / f"category-{slug}.html").write_text(
             shell(cat, cat_desc,
                   main_html, f"category-{slug}",
-                  og_type="website", keywords=cat_kw,
+                  og_type="website", keywords=cat_kw, image=(post_card_image(items[0])[0] if items else None),
                   jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": cat,
                            "url": f"{SITE}/posts/category-{slug}", "inLanguage": "bn", "publisher": ORG},
                           breadcrumb_ld([("হোম", SITE + "/"), ("ভ্রমণ পোস্ট", SITE + "/posts/"),
@@ -2281,15 +2566,16 @@ def main():
 <p>হোটেলের নাম, জেলা, এলাকা, ভাড়া আর ফোন নম্বর আমাদের ফেসবুক গ্রুপে পাঠান — যাচাই করে তালিকায় যোগ করা হবে।</p>
 <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
 </div></section>
-<script src="js/aliases.js?v=20261218fix11" defer></script><script src="js/trilingual-search.js?v=20261218fix11" defer></script>
-<script src="js/hotels.js?v=20261218fix11" defer></script>"""
+<script src="js/aliases.js?v=20261220enfields" defer></script><script src="js/trilingual-search.js?v=20261220enfields" defer></script>
+<script src="js/extras.js?v=20261220enfields" defer></script><script src="js/hotels.js?v=20261220enfields" defer></script>"""
     (ROOT / "hotels.html").write_text(
         shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
               "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",
               main_html, prefix="", current="hotels",
               canonical="https://habib2k30.github.io/vromon-ar-golpo/hotels",
               keywords=["Bangladesh hotels", "hotel phone number Bangladesh", "Cox's Bazar hotels", "Sylhet hotels", "হোটেল ফোন নম্বর", "হোটেল ও রিসোর্ট"],
-              extra_css='<link rel="stylesheet" href="css/hotels.min.css?v=20261218fix11">', og_type="website",
+              extra_css='<link rel="stylesheet" href="css/hotels.min.css?v=20261220enfields">', og_type="website",
+              image=(post_card_image(hotel_posts[0])[0] if hotel_posts else None),
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
                        "name": "হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
                        "description": "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়া।",
@@ -2316,13 +2602,14 @@ def main():
 <p>বাংলাদেশের সবচেয়ে পরিচিত জায়গাগুলো বিভাগ ও জেলা অনুযায়ী সাজানো এক পেজে।</p></div>
 <a class="btn btn-primary" href="famous">বিখ্যাত স্থান দেখুন →</a></div>
 </div></section>
-<script src="js/guides-data.js?v=20261218fix11" defer></script>
-<script src="js/popular.js?v=20261218fix11" defer></script>"""
+<script src="js/guides-data.js?v=20261220enfields" defer></script>
+<script src="js/popular.js?v=20261220enfields" defer></script>"""
     (ROOT / "popular.html").write_text(
         shell("জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
               "ভ্রমণ আর গল্পের জনপ্রিয় ভ্রমণ গাইড — কক্সবাজার, শ্রীমঙ্গল, সুন্দরবন, কুয়াকাটা, বান্দরবান, সিলেটসহ পাঠকদের পছন্দের গাইড।",
               main_html, prefix="", current="popular",
               canonical="https://habib2k30.github.io/vromon-ar-golpo/popular", og_type="website",
+              image=(post_card_image(popular[0])[0] if popular else None),
               keywords=["popular travel guides Bangladesh", "Cox's Bazar travel guide", "Sundarbans travel guide", "জনপ্রিয় ভ্রমণ গাইড"],
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
                        "name": "জনপ্রিয় গাইড — পাঠকদের পছন্দের ভ্রমণ গাইড",
@@ -2381,10 +2668,18 @@ def main():
     if (ROOT / "divisions").exists():
         urls.append(f"{base}/divisions/")
         urls += [f"{base}/divisions/{f.stem}" for f in sorted((ROOT / "divisions").glob("*.html")) if f.name != "index.html"]
+    if (ROOT / "en").exists():
+        urls.append(f"{base}/en/")
+        urls += [f"{base}/en/{f.stem}" for f in sorted((ROOT / "en").glob("*.html")) if f.name != "index.html"]
     urls.append(f"{base}/posts/")
     urls += [f"{base}/posts/{f.stem}" for f in sorted(OUT.glob("*.html")) if f.name != "index.html"]
+    if en_posts:
+        urls.append(f"{base}/en/posts/")
+        urls += [f"{base}/en/posts/{slug}" for slug in sorted(en_posts)]
     # lastmod: শুধু জানা আসল তারিখ (পোস্টের updated/published/date); অজানা পেজে বাদ
     post_dates = {f"{base}/posts/{p['slug']}": (p.get("updated") or p.get("published") or p.get("date") or "")[:10] for p in posts}
+    for _slug, _meta in en_posts.items():
+        post_dates[f"{base}/en/posts/{_slug}"] = (_meta.get("date") or "")[:10]
     page_dates = {f"{base}/train": "2026-12-16", f"{base}/bus": "2026-12-16"}
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -2403,7 +2698,7 @@ def main():
     monthly_home(posts)
     place_map_home(posts)
     homepage_layout_home()
-    print(f"posts built: {len(posts)} (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}, explore {explore_count}; + hotels.html, popular.html, famous.html, explore.html, posts-index, search-index {search_docs} docs, sitemap)")
+    print(f"posts built: {len(posts)} (+{en_count} english) (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}, explore {explore_count}; + hotels.html, popular.html, famous.html, explore.html, posts-index, search-index {search_docs} docs, sitemap)")
 
 if __name__ == "__main__":
     main()

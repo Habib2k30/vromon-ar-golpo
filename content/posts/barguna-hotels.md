@@ -3,9 +3,7 @@ title: "বরগুনার হোটেল ও রিসোর্টের �
 category: "হোটেল ও রিসোর্ট"
 district: "বরগুনা"
 date: 2026-12-16
-description: "বরগুনা জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — জেলা পরিষদের ডাক বাংলো পাথরঘাটা, বরগুনা রেস্ট হাউস, হোটেল আলম আবাসিকসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Barguna_Coastal_area%2C_Bangladesh_%282%29.jpg?width=900"
-cover_credit: "বরগুনা — ছবি: Saad Faruque from Bangalore, India, Wikimedia Commons (CC BY-SA 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Barguna_Coastal_area,_Bangladesh_(2).jpg)"
+description: "বরগুনা জেলার ৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — জেলা পরিষদের ডাক বাংলো পাথরঘাটা, বরগুনা রেস্ট হাউস, হোটেল আলম আবাসিকসহ। Barguna hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -13,9 +11,7 @@ draft: false
 
 ## কীভাবে যাবেন
 
-বরগুনায় রেল বা বিমান যোগাযোগ নেই — বাস আর লঞ্চই ভরসা।
-
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [বরগুনা জেলা গাইডের যাতায়াত অংশ](../districts/barguna#sec-3) পড়ুন।
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [বরগুনা জেলা গাইডের যাতায়াত অংশ](../districts/barguna) পড়ুন।
 
 ## বরগুনার হোটেল ও রিসোর্টের তালিকা
 
@@ -132,6 +128,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** পাথরঘাটা
+- **মোবাইল:** নম্বর যাচাই করা যায়নি — লিংক থেকে যোগাযোগ করুন।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B2%E0%A7%80%20%E0%A6%AA%E0%A6%BE%E0%A6%A5%E0%A6%B0%E0%A6%98%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BE%20Bangladesh)
 
 ## কী কী দেখবেন

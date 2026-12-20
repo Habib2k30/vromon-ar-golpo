@@ -5,8 +5,8 @@ district: "জামালপুর"
 date: 2026-12-16
 published: 2026-12-16T19:42
 description: "জামালপুর জেলার পার্ক ও উদ্যান: লাউচাপড়া অবকাশ কেন্দ্র, লুইস ভিলেজ রিসোর্ট অ্যান্ড পার্ক, ব্রহ্মপুত্রের পাড় ও সাংস্কৃতিক পল্লী — কী দেখবেন, সেরা সময়, কীভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/লাউচাপড়া_অবকাশ_যাপন_কেন্দ্রের_লেক.jpg?width=900"
-cover_credit: "লাউচাপড়া অবকাশ কেন্দ্রের লেক, জামালপুর — ছবি: Sujitmukta, CC BY 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%9A%E0%A6%BE%E0%A6%AA%E0%A6%A1%E0%A6%BC%E0%A6%BE_%E0%A6%85%E0%A6%AC%E0%A6%95%E0%A6%BE%E0%A6%B6_%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%A8_%E0%A6%95%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%87%E0%A6%95.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/City_of_Jamalpur_in_2021.02.jpg?width=900"
+cover_credit: "জামালপুর শহর — ছবি: CAPTAIN RAJU, CC BY-SA 4.0 — উইকিমিডিয়া কমন্স — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:City_of_Jamalpur_in_2021.02.jpg)"
 popular: false
 draft: false
 ---

@@ -55,13 +55,30 @@
     if (window.TriSearch && TriSearch.resolveBn(query) === name) return 0;
     return 2;
   }
+  function populateUpazilas(sel) {
+    // বাসের জায়গা তালিকায় সব উপজেলা/থানা (পোস্টের উইজেটেও)
+    if (!window.UPAZILAS || isTrainSelect(sel)) return;
+    var have = {};
+    Array.prototype.forEach.call(sel.options, function (o) { have[o.value] = 1; });
+    window.UPAZILAS.forEach(function (u) {
+      var v = u[0] + " (" + u[2] + ")";
+      if (have[u[0]] || have[v]) return;
+      var o = document.createElement("option");
+      o.value = v; o.textContent = v; o.dataset.en = u[1];
+      sel.appendChild(o); have[v] = 1;
+    });
+  }
   function enhance(sel) {
     if (sel.dataset.comboDone) return;
     sel.dataset.comboDone = "1";
     populateStations(sel);
-    var opts = Array.prototype.map.call(sel.options, function (o) {
+    populateUpazilas(sel);
+    var opts = [];
+    function refreshOpts() { opts = Array.prototype.map.call(sel.options, function (o) {
       return { value: o.value, text: o.textContent.trim(), en: o.dataset ? (o.dataset.en || "") : "" };
-    });
+    }); }
+    refreshOpts();
+    sel._vrgRefreshOpts = refreshOpts;
     var wrap = document.createElement("span");
     wrap.className = "place-combo";
     sel.parentNode.insertBefore(wrap, sel);
@@ -204,5 +221,5 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-  window.PlaceCombobox = { matches: matches, score: score };
+  window.PlaceCombobox = { matches: matches, score: score, refresh: function (sel) { if (sel && sel._vrgRefreshOpts) sel._vrgRefreshOpts(); } };
 })();

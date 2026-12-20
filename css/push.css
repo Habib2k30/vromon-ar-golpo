@@ -1,0 +1,31 @@
+/* ভ্রমণ আর গল্প — পুশ নোটিফিকেশন সাবস্ক্রাইব বাক্স (js/push.js inject করে)
+   থিম: নীল #0d47a1 + কালো। মোবাইল-ফ্রেন্ডলি। */
+.vrg-push-box{
+  margin:18px 0 4px;padding:16px;border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;background:rgba(13,71,161,.16);max-width:520px;
+}
+.vrg-push-box h3{margin:0 0 6px;font-size:1.05rem;line-height:1.4}
+.vrg-push-box p{margin:0 0 12px;font-size:.92rem;line-height:1.65;opacity:.92}
+.vrg-push-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vrg-push-btn{
+  appearance:none;border:0;cursor:pointer;border-radius:999px;
+  padding:11px 20px;font:inherit;font-weight:700;font-size:.95rem;
+  background:#0d47a1;color:#fff;min-height:44px;
+  box-shadow:0 4px 14px rgba(13,71,161,.35);
+}
+.vrg-push-btn:hover:not(:disabled){background:#1565c0}
+.vrg-push-btn:focus-visible{outline:3px solid #90caf9;outline-offset:2px}
+.vrg-push-btn:disabled{cursor:default;opacity:.75;box-shadow:none;background:#37474f}
+.vrg-push-btn.vrg-push-off{background:transparent;color:inherit;
+  border:1px solid rgba(255,255,255,.45);box-shadow:none;font-weight:600}
+.vrg-push-status{font-size:.88rem;line-height:1.6}
+.vrg-push-status:empty{display:none}
+/* ফুটার ছাড়া অন্য জায়গায় বসলে (fallback) হালকা কার্ড */
+body>.vrg-push-box{margin:18px auto;background:#eef5fe;color:#1a1a1a;
+  border-color:#c7dcf5;width:min(92vw,520px)}
+body>.vrg-push-box .vrg-push-btn.vrg-push-off{border-color:#0d47a1;color:#0d47a1}
+@media (max-width:560px){
+  .vrg-push-box{max-width:none}
+  .vrg-push-btn{width:100%;text-align:center}
+  .vrg-push-row{flex-direction:column;align-items:stretch}
+}

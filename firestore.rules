@@ -110,6 +110,44 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // পোস্ট ভিউ (আনুমানিক): যে কেউ শুধু count ঠিক +১ করতে পারবে,
+    // সংখ্যা পড়া শুধু অ্যাডমিনের। বদলানো/মুছা অন্য কারো নয়।
+    match /views/{slug} {
+      allow read: if isAdmin();
+      allow create: if slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+        && request.resource.data.count == 1
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if isAdmin();
+    }
+
+    // পুশ নোটিফিকেশনের টোকেন (js/push.js): লগইন ছাড়াই যে কেউ নিজের
+    // ব্রাউজারের টোকেন জমা দিতে পারবে, তবে শুধু নিচের ফিল্ড/আকারে।
+    // ডকুমেন্ট আইডি টোকেনের SHA-256 হ্যাশ — অনুমান করা যায় না, তাই
+    // নিজের টোকেন মুছতে (unsubscribe) delete খোলা রাখা হয়েছে।
+    // টোকেনের তালিকা পড়া শুধু অ্যাডমিনের।
+    function validPushToken(d) {
+      return d.keys().hasOnly(['token', 'lang', 'userAgent', 'updatedAt'])
+        && 'token' in d
+        && d.token is string
+        && d.token.size() >= 50
+        && d.token.size() <= 500
+        && optStr(d, 'lang', 10)
+        && optStr(d, 'userAgent', 300)
+        && (!('updatedAt' in d) || d.updatedAt is timestamp);
+    }
+
+    match /pushTokens/{tokenId} {
+      allow read: if isAdmin();
+      allow create, update: if tokenId.matches('^[a-f0-9]{64}$')
+        && validPushToken(request.resource.data);
+      allow delete: if tokenId.matches('^[a-f0-9]{64}$');
+    }
+
     // অন্য সব জায়গায় প্রবেশ বন্ধ
     match /{document=**} {
       allow read, write: if false;

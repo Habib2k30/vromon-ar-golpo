@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "চুয়াডাঙ্গা"
 date: 2026-12-11
 description: "চুয়াডাঙ্গা ঘুরে দেখা: কেরু অ্যান্ড কোং, দর্শনা, আট কবর, ঘোলদাড়ি মসজিদ, যাতায়াত, হোটেল ও খরচসহ বিস্তারিত তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Darsana_Distillery_at_Carew_%26_Co.jpg"
-cover_credit: "দর্শনায় কেরু অ্যান্ড কোং-র ডিস্টিলারি, চুয়াডাঙ্গা — ছবি: Masum-al-hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Darsana_Distillery_at_Carew_%26_Co.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chuadanga_Railway_Station_01.jpg?width=900"
+cover_credit: "চুয়াডাঙ্গা রেলওয়ে স্টেশন — ছবি: Fardin Ahmed Shovon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chuadanga_Railway_Station_01.jpg)"
 popular: false
 draft: false
 ---

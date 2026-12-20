@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "বান্দরবান"
 date: 2026-12-16
 description: "বান্দরবান ভ্রমণ গাইড: নীলগিরি, বগালেক, কেওক্রাডং, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Hill%20Resort%2C%20Nilgiri%2C%20Bandarban%20%289812%29.jpg"
-cover_credit: "নীলগিরি হিল রিসোর্ট, বান্দরবান — ছবি: মোহীন রিয়াদ, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nilgiri_Hill_Resort,_Nilgiri,_Bandarban_(9812).jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/View%20beside%20Keokradong%2008.jpg?width=900"
+cover_credit: "কেওক্রাডংয়ের পাশের দৃশ্য — কেওক্রাডংয়ের পাশের দৃশ্য — ছবি: রকি মাসুম, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:View_beside_Keokradong_08.jpg)"
 popular: true
 draft: false
 ---

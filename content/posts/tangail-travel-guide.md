@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "টাঙ্গাইল"
 date: 2026-11-11
 description: "টাঙ্গাইল ঘুরে দেখা: মহেরা জমিদার বাড়ি, আতিয়া মসজিদ, পাকুটিয়া, মধুপুর বন, যাতায়াত, হোটেল ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg"
-cover_credit: "টাঙ্গাইলের আতিয়া মসজিদ — ছবি: Babul abdul malek, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:DG_88_-_09_ATIA_MOSQUE_BUILT_BY_KING_OF_KARATIA_1609_IN_MUGHAL_PERIOD_TANGAIL_IMG_2676.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mohera_Zamindar_Bari_Pashra_Pond_03.jpg?width=900"
+cover_credit: "মহেরা জমিদার বাড়ির পাশড়া পুকুর — ছবি: Anik Sarker, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mohera_Zamindar_Bari_Pashra_Pond_03.jpg)"
 popular: false
 draft: false
 ---

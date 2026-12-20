@@ -3,9 +3,7 @@ title: "সিলেটের হোটেল ও রিসোর্টের �
 category: "হোটেল ও রিসোর্ট"
 district: "সিলেট"
 date: 2026-12-16
-description: "সিলেট জেলার ৩৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — গ্র্যান্ড প্যালেস হোটেল অ্যান্ড রিসোর্টস, গ্র্যান্ড মোস্তফা হোটেল আবাবিল, গ্র্যান্ড সিলেট হোটেল অ্যান্ড রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong_Sylhet.jpg?width=900"
-cover_credit: "জাফলং, সিলেট — ছবি: Abdul Momin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jaflong_Sylhet.jpg)"
+description: "সিলেট জেলার ৩৭টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — গ্র্যান্ড প্যালেস হোটেল অ্যান্ড রিসোর্টস, গ্র্যান্ড মোস্তফা হোটেল আবাবিল, গ্র্যান্ড সিলেট হোটেল অ্যান্ড রিসোর্টসহ। Sylhet hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -13,7 +11,9 @@ draft: false
 
 ## কীভাবে যাবেন
 
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [সিলেট জেলা গাইডের যাতায়াত অংশ](../districts/sylhet) পড়ুন।
+ঢাকা থেকে সিলেটে যাওয়ার তিনটি উপায় আছে। ট্রেনে কমলাপুর থেকে পারাবত, জয়ন্তিকা, কালনী ও রাতের উপবন এক্সপ্রেসসহ আন্তঃনগর ট্রেন চলে; যাত্রায় মোটামুটি সাড়ে ৬ থেকে পৌনে ৮ ঘণ্টা লাগে বলে জানা গেছে। বাসে সায়েদাবাদ, ফকিরাপুল, মহাখালীসহ বিভিন্ন কাউন্টার থেকে এসি ও নন-এসি বাস ছাড়ে; সাধারণত ৫–৬ ঘণ্টা লাগলেও ঢাকা–সিলেট মহাসড়কে যানজট ও নির্মাণকাজের কারণে সময় অনেক বেড়ে যেতে পারে। বিমানে ঢাকা থেকে ওসমানী আন্তর্জাতিক…
+
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [সিলেট জেলা গাইডের যাতায়াত অংশ](../districts/sylhet#sec-2) পড়ুন।
 
 ## সিলেটের হোটেল ও রিসোর্টের তালিকা
 
@@ -57,7 +57,7 @@ draft: false
 - **ঠিকানা:** দরগাহ গেট, সিলেট
 - **মোবাইল:** <a href="tel:+8801956999555">০১৯৫৬-৯৯৯৫৫৫</a> (+8801956999555)
 - **ইমেইল:** <a href="mailto:gm@hotelgrandmostafa.com">gm@hotelgrandmostafa.com</a>
-- **লিংক:** [ওয়েবসাইট](http://www.hotelgrandmostafa.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AE%E0%A7%8B%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%AB%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B2%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%B9%20%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://www.hotelgrandmostafa.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AE%E0%A7%8B%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%AB%E0%A6%BE%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B2%20%E0%A6%A6%E0%A6%B0%E0%A6%97%E0%A6%BE%E0%A6%B9%20%E0%A6%97%E0%A7%87%E0%A6%9F%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
 
 ## ৩. গ্র্যান্ড সিলেট হোটেল অ্যান্ড রিসোর্ট ★★★★★ {#hotel-3}
 
@@ -165,7 +165,7 @@ draft: false
 
 - **ঠিকানা:** মির্জাজাঙ্গাল, সিলেট
 - **মোবাইল:** <a href="tel:+8801730083790">০১৭৩০-০৮৩৭৯০</a> (+8801730083790)
-- **লিংক:** [ওয়েবসাইট](http://www.nirvanainn.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%87%E0%A6%A8%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%B2%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://www.nirvanainn.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%87%E0%A6%A8%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%B2%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
 
 ## ৯. পানসী ইন ★★★ {#hotel-9}
 
@@ -422,7 +422,7 @@ draft: false
 
 - **ঠিকানা:** তামাবিল রোড, মিরাবাজার, সিলেট
 - **মোবাইল:** <a href="tel:+8801711197012">০১৭১১-১৯৭০১২</a> (+8801711197012)
-- **লিংক:** [ওয়েবসাইট](http://www.hotelsupreme.net/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://www.hotelsupreme.net/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%20%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B2%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%20Bangladesh)
 
 ## ২৩. হোটেল স্টার প্যাসিফিক {#hotel-23}
 
@@ -678,7 +678,18 @@ draft: false
 
 ## কী কী দেখবেন
 
-প্রতিটা জায়গার বিস্তারিত তথ্য, সেরা সময় আর খরচের হিসাব [সিলেট জেলা গাইডে](../districts/sylhet#sec-1) পাবেন।
+সিলেট গেলে যেসব জায়গা দেখতে পারেন:
+
+- 1. হযরত শাহজালাল ও শাহপরাণ মাজার
+- 2. মালনীছড়া ও লাক্কাতুরা চা বাগান
+- 3. কীন ব্রিজ, আলী আমজদের ঘড়ি ও সুরমা নদী
+- 4. জাফলং ও তামাবিল সীমান্ত
+- 5. লালাখাল
+- 6. রাতারগুল সোয়াম্প ফরেস্ট
+- 7. বিছনাকান্দি
+- 8. ভোলাগঞ্জ সাদা পাথর
+
+প্রতিটা জায়গার বিস্তারিত তথ্য, সেরা সময় আর খরচের হিসাব [সিলেট জেলা গাইডে](../districts/sylhet#sec-4) পাবেন।
 
 ## বুকিং টিপস ও সতর্কতা
 

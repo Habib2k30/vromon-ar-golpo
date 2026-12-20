@@ -3,9 +3,7 @@ title: "নড়াইলের হোটেল ও রিসোর্টের
 category: "হোটেল ও রিসোর্ট"
 district: "নড়াইল"
 date: 2026-12-16
-description: "নড়াইল জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অরুণিমা রিসোর্ট গলফ ক্লাব, চিত্রা রিসোর্ট, নিরিবিলি পিকনিক স্পট আবাসিক হোটেলসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE_%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0_%E0%A6%A4%E0%A7%80%E0%A6%B0%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%81%E0%A6%A7%E0%A6%BE_%E0%A6%98%E0%A6%BE%E0%A6%9F,_%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2.jpg?width=900"
-cover_credit: "চিত্রা নদীর তীরে বাঁধা ঘাট, নড়াইল — ছবি: Mamunkhl, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE_%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%B0_%E0%A6%A4%E0%A7%80%E0%A6%B0%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%81%E0%A6%A7%E0%A6%BE_%E0%A6%98%E0%A6%BE%E0%A6%9F,_%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2.jpg)"
+description: "নড়াইল জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অরুণিমা রিসোর্ট গলফ ক্লাব, চিত্রা রিসোর্ট, নিরিবিলি পিকনিক স্পট আবাসিক হোটেলসহ। Narail hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -13,9 +11,7 @@ draft: false
 
 ## কীভাবে যাবেন
 
-পদ্মা সেতু রেল সংযোগ হয়ে ঢাকা–নড়াইল এখন মাত্র ২ ঘণ্টার পথ। কমলাপুর থেকে দুটি আন্তঃনগর ট্রেন নড়াইলে থামে।
-
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [নড়াইল জেলা গাইডের যাতায়াত অংশ](../districts/narail#sec-2) পড়ুন।
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [নড়াইল জেলা গাইডের যাতায়াত অংশ](../districts/narail) পড়ুন।
 
 ## নড়াইলের হোটেল ও রিসোর্টের তালিকা
 
@@ -76,6 +72,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** রামপুর, লোহাগড়া
+- **মোবাইল:** নম্বর যাচাই করা যায়নি — লিংক থেকে যোগাযোগ করুন।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A6%BF%20%E0%A6%AA%E0%A6%BF%E0%A6%95%E0%A6%A8%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A6%9F%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%B0%2C%20%E0%A6%B2%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh)
 
 ## ৪. মডার্ন আবাসিক হোটেল {#hotel-4}
@@ -91,6 +88,7 @@ draft: false
 **যোগাযোগ**
 
 - **এলাকা:** নড়াইল শহর
+- **মোবাইল:** নম্বর যাচাই করা যায়নি — লিংক থেকে যোগাযোগ করুন।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%A1%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%A8%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%87%E0%A6%B2%20Bangladesh)
 
 ## ৫. হোটেল চিত্রা রেসিডেনশিয়াল {#hotel-5}

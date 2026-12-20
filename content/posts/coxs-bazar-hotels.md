@@ -3,9 +3,7 @@ title: "কক্সবাজারের হোটেল ও রিসোর্
 category: "হোটেল ও রিসোর্ট"
 district: "কক্সবাজার"
 date: 2026-12-16
-description: "কক্সবাজার জেলার ৭৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অ্যালবাট্রস রিসোর্ট, ইউনি রিসোর্ট, ইনানী রয়েল রিসোর্টসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s_Bazar_sea_beach_01.jpg?width=900"
-cover_credit: "কক্সবাজার সমুদ্র সৈকত — ছবি: Tanweer Morshed, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cox%27s_Bazar_sea_beach_01.jpg)"
+description: "কক্সবাজার জেলার ৭৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — অ্যালবাট্রস রিসোর্ট, ইউনি রিসোর্ট, ইনানী রয়েল রিসোর্টসহ। Cox's Bazar hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -15,7 +13,9 @@ draft: false
 
 ## কীভাবে যাবেন
 
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [কক্সবাজার জেলা গাইডের যাতায়াত অংশ](../districts/coxs-bazar) পড়ুন।
+ঢাকা থেকে কক্সবাজারে যাওয়ার তিনটি উপায় আছে। বাসে সায়েদাবাদ, গাবতলীসহ বিভিন্ন কাউন্টার থেকে এসি ও নন-এসি বাস ছাড়ে; যাত্রায় মোটামুটি ৯–১২ ঘণ্টা লাগতে পারে, যানজটে আরও বেশি। ট্রেনে ২০২৩ সালের ডিসেম্বর থেকে ঢাকা–কক্সবাজার সরাসরি আন্তঃনগর ট্রেন চলছে; যাত্রায় মোটামুটি ৮–৯ ঘণ্টা লাগে বলে জানা গেছে, আর কক্সবাজার রেলওয়ে স্টেশন থেকে সৈকত এলাকা অটোরিকশায় যাওয়া যায়। বিমানে ঢাকা থেকে কক্সবাজার যেতে প্রায় ১ ঘণ্টা লাগে;…
+
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [কক্সবাজার জেলা গাইডের যাতায়াত অংশ](../districts/coxs-bazar#sec-2) পড়ুন।
 
 ## কক্সবাজারের হোটেল ও রিসোর্টের তালিকা
 
@@ -921,11 +921,11 @@ draft: false
 - **ঠিকানা:** মেরিন পার্কের পাশে, গলাচিপা, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার
 - **মোবাইল:** <a href="tel:+8801932240003">01932-240003</a> (+8801932240003)
 - **ইমেইল:** <a href="mailto:sandcastlebeachresort0@gmail.com">sandcastlebeachresort0@gmail.com</a>
-- **লিংক:** [ওয়েবসাইট](http://www.sandcastle.com.bd/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%B2%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://www.sandcastle.com.bd/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%B2%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%BF%E0%A6%AA%E0%A6%BE%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
 
 ## ৫৩. মারমেইড রিসোর্ট (Mermaid Resort) {#mermaid-resort}
 
-মারমেইড রিসোর্ট উত্তর সৈকত, সেন্টমার্টিন এলাকার একটি রিসোর্ট, কক্সবাজার ঘুরতে এসে নিরিবিলি পরিবেশে থাকতে চাওয়া পরিবার ও দলগত ভ্রমণকারীদের জন্য উপযোগী। ভাড়ার দিক থেকে এটি মাঝারি বাজেটে পড়ে; মৌসুম অনুযায়ী দাম বদলাতে পারে বলে বুকিংয়ের আগে ফোনে যাচাই করে নিন।
+মারমেইড রিসোর্ট উত্তর সৈকত, সেন্টমার্টিন এলাকার একটি রিসোর্ট, কক্সবাজার ঘুরতে এসে নিরিবিলি পরিবেশে থাকতে চাওয়া পরিবার ও দলগত ভ্রমণকারীদের জন্য উপযোগী। ফোন নম্বর যাচাই করে নিন। ভাড়ার দিক থেকে এটি মাঝারি বাজেটে পড়ে; মৌসুম অনুযায়ী দাম বদলাতে পারে বলে বুকিংয়ের আগে ফোনে যাচাই করে নিন।
 
 **রুমের ধরন ও ভাড়া**
 
@@ -936,7 +936,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** মারমেইড রোড, উত্তর সৈকত, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার
-- **মোবাইল:** <a href="tel:+8801819077914">01819-077914</a> (+8801819077914)
+- **মোবাইল:** নম্বর যাচাই করা যায়নি — লিংক থেকে যোগাযোগ করুন।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%AE%E0%A7%87%E0%A6%87%E0%A6%A1%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%89%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%20%E0%A6%B8%E0%A7%88%E0%A6%95%E0%A6%A4%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
 
 ## ৫৪. মিউজিক ইকো রিসোর্ট (Music Eco Resort) {#music-eco-resort}
@@ -1001,7 +1001,7 @@ draft: false
 
 - **ঠিকানা:** বাংলা বস রোড, সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার ৪৭৬২
 - **মোবাইল:** <a href="tel:+8801781813360">01781-813360</a> (+8801781813360)
-- **লিংক:** [ওয়েবসাইট](http://sunsetserenity.net/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%A8%E0%A6%B8%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%B8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://sunsetserenity.net/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%A8%E0%A6%B8%E0%A7%87%E0%A6%9F%20%E0%A6%B8%E0%A7%87%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%AC%E0%A6%B8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
 
 ## ৫৮. বেলা ভিস্তা রিসোর্ট (Bela Vista Resort) {#bela-vista-resort}
 
@@ -1193,7 +1193,7 @@ draft: false
 
 - **ঠিকানা:** গলাচিপা, পশ্চিম বিচ (কোনাপাড়া), সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার
 - **মোবাইল:** <a href="tel:+8801999904909">01999-904909</a> (+8801999904909)
-- **লিংক:** [ওয়েবসাইট](http://www.familytimeresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AB%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A6%BF%20%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://www.familytimeresort.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AB%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A6%BF%20%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%9A%2C%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20Bangladesh)
 
 ## ৭০. এল মারেনা ইকো রিসোর্ট (El Marena Eco Resort) {#el-marena-eco-resort}
 
@@ -1293,7 +1293,17 @@ draft: false
 
 ## কী কী দেখবেন
 
-প্রতিটা জায়গার বিস্তারিত তথ্য, সেরা সময় আর খরচের হিসাব [কক্সবাজার জেলা গাইডে](../districts/coxs-bazar#sec-1) পাবেন।
+কক্সবাজার গেলে যেসব জায়গা দেখতে পারেন:
+
+- 1. কক্সবাজার সমুদ্র সৈকত — লাবণী, সুগন্ধা ও কলাতলী
+- 2. হিমছড়ি জাতীয় উদ্যান
+- 3. ইনানী সৈকত
+- 4. মেরিন ড্রাইভ
+- 5. মহেশখালী দ্বীপ
+- 6. রামু বৌদ্ধ বিহার
+- 7. টেকনাফ ও সেন্ট মার্টিন — সতর্কতা
+
+প্রতিটা জায়গার বিস্তারিত তথ্য, সেরা সময় আর খরচের হিসাব [কক্সবাজার জেলা গাইডে](../districts/coxs-bazar#sec-4) পাবেন।
 
 ## বুকিং টিপস ও সতর্কতা
 

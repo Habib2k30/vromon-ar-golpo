@@ -3,9 +3,7 @@ title: "ঝিনাইদহের হোটেল ও রিসোর্টে
 category: "হোটেল ও রিসোর্ট"
 district: "ঝিনাইদহ"
 date: 2026-12-16
-description: "ঝিনাইদহ জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — কুটুম আবাসিক হোটেল, তাজ আবাসিক হোটেল, হোটেল আজিজ ইন্টারন্যাশনালসহ। বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_pond_in_Jhenaidah_district.jpg?width=900"
-cover_credit: "ঝিনাইদহ — ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_pond_in_Jhenaidah_district.jpg)"
+description: "ঝিনাইদহ জেলার ৫টি হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number), রুমের ধরন ও আনুমানিক ভাড়া — কুটুম আবাসিক হোটেল, তাজ আবাসিক হোটেল, হোটেল আজিজ ইন্টারন্যাশনালসহ। Jhenaidah hotels and resorts — phone number, address and room rent. বুকিংয়ের আগে ফোনে যাচাই করে নিন।"
 draft: false
 ---
 
@@ -13,9 +11,7 @@ draft: false
 
 ## কীভাবে যাবেন
 
-ঢাকা থেকে ঝিনাইদহের বাস ছাড়ে গাবতলী, কল্যাণপুর, শ্যামলী ও টেকনিক্যাল থেকে; কিছু বাস আব্দুল্লাহপুর ও সায়েদাবাদ থেকেও ছাড়ে। পদ্মা সেতু হয়ে যেতে সময় লাগে ৪.৫–৫.৫ ঘণ্টা, তবে ফেরিঘাটের রুটে বা জ্যাম থাকলে ৬–৭ ঘণ্টাও লাগতে পারে। জনপ্রিয় অপারেটর: হানিফ, ঈগল, রয়েল এক্সপ্রেস, জেআর পরিবহন, শ্যামলী, গ্রিন লাইন, সোহাগ।
-
-বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [ঝিনাইদহ জেলা গাইডের যাতায়াত অংশ](../districts/jhenaidah#sec-2) পড়ুন।
+বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে [ঝিনাইদহ জেলা গাইডের যাতায়াত অংশ](../districts/jhenaidah) পড়ুন।
 
 ## ঝিনাইদহের হোটেল ও রিসোর্টের তালিকা
 
@@ -34,6 +30,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** এইচএসএস রোড, ঝিনাইদহ শহর
+- **মোবাইল:** নম্বর যাচাই করা যায়নি — লিংক থেকে যোগাযোগ করুন।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%95%E0%A7%81%E0%A6%9F%E0%A7%81%E0%A6%AE%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%8F%E0%A6%87%E0%A6%9A%E0%A6%8F%E0%A6%B8%E0%A6%8F%E0%A6%B8%20%E0%A6%B0%E0%A7%8B%E0%A6%A1%2C%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20Bangladesh)
 
 ## ২. তাজ আবাসিক হোটেল {#hotel-2}
@@ -102,7 +99,7 @@ draft: false
 
 - **ঠিকানা:** এইচএসএস রোড, ঝিনাইদহ শহর
 - **মোবাইল:** <a href="tel:+8801789098999">+8801789098999</a>
-- **লিংক:** [ওয়েবসাইট](http://hotelradiationinn.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A7%A8%E0%A7%AB%E0%A7%A6%20%E0%A6%8F%E0%A6%87%E0%A6%9A%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20Bangladesh)
+- **লিংক:** [ওয়েবসাইট](https://hotelradiationinn.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A7%A8%E0%A7%AB%E0%A7%A6%20%E0%A6%8F%E0%A6%87%E0%A6%9A%20%E0%A6%9D%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%A6%E0%A6%B9%20Bangladesh)
 
 ## কী কী দেখবেন
 
