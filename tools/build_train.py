@@ -644,12 +644,12 @@ def main():
 <link rel="icon" type="image/png" href="images/avatar.png?v=20261220phonelogo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261220seo"><link rel="stylesheet" href="css/district.min.css?v=20261220seo"><link rel="stylesheet" href="css/train.min.css?v=20261220seo">
+<link rel="stylesheet" href="css/style.min.css?v=20261220evergreen"><link rel="stylesheet" href="css/district.min.css?v=20261220evergreen"><link rel="stylesheet" href="css/train.min.css?v=20261220evergreen">
 </head><body>
 {header("", "train")}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261220seo" defer></script><script src="js/trilingual-search.js?v=20261220seo" defer></script><script src="js/stations-data.js?v=20261220seo" defer></script><script src="js/place-combobox.js?v=20261220seo" defer></script><script src="js/extras.js?v=20261220seo" defer></script><script src="js/train.js?v=20261220seo" defer></script>
+<script src="js/aliases.js?v=20261220evergreen" defer></script><script src="js/trilingual-search.js?v=20261220evergreen" defer></script><script src="js/stations-data.js?v=20261220evergreen" defer></script><script src="js/place-combobox.js?v=20261220evergreen" defer></script><script src="js/extras.js?v=20261220evergreen" defer></script><script src="js/train.js?v=20261220evergreen" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")
