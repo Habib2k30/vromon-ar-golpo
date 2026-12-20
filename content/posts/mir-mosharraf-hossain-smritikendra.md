@@ -4,6 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "রাজবাড়ী"
 date: 2026-12-07
 description: "মীর মশাররফ হোসেন স্মৃতিকেন্দ্র পদমদী বালিয়াকান্দি রাজবাড়ী: বিষাদ-সিন্ধুর লেখকের সমাধি, জাদুঘর, কীভাবে যাবেন, খরচ ও সেরা সময়।"
+cover: "https://habib2k30.github.io/vromon-ar-golpo/images/map-mir-mosharraf-smritikendra.jpg"
+cover_credit: "মীর মশাররফ হোসেন স্মৃতিকেন্দ্র, পদমদী — মানচিত্রে আনুমানিক অবস্থান। মানচিত্র: © OpenStreetMap contributors (ODbL) — ছবির বদলে মানচিত্র, যাচাই করা মুক্ত লাইসেন্সের ছবি পেলে বদলে দেওয়া হবে"
 popular: false
 draft: false
 ---

@@ -232,11 +232,18 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
       <div class="ap-card">
         <details id="apTokenBox">
           <summary>🔑 GitHub টোকেন (প্রকাশের জন্য, প্রতি ট্যাব সেশনে একবার)</summary>
+          <p><b>টোকেন অ্যাডমিনের ভেতরে বানানো যায় না কেন?</b> নিরাপত্তার জন্য GitHub টোকেন শুধু GitHub নিজেই দিতে পারে — অন্য কোনো ওয়েবসাইটের ভেতরে বসিয়ে টোকেন বানানো GitHub বন্ধ করে রেখেছে, যাতে কেউ আপনার অ্যাকাউন্টের চাবি চুরি করতে না পারে। তাই একবার GitHub-এর পেজে যেতেই হয়। নিচের বাটনে চাপ দিলে <b>ছোট popup উইন্ডোতে</b> GitHub-এর টোকেন পেজ খুলবে, এই অ্যাডমিন পেজ পেছনে খোলাই থাকবে — টোকেন বানিয়ে popup বন্ধ করলেই এখানে ফিরে আসবেন।</p>
+          <p><button type="button" class="ap-btn" id="apTokenCreate">🔑 GitHub টোকেন তৈরি করুন (popup-এ খুলবে)</button></p>
           <ol>
-            <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub-এ টোকেন বানানোর পেজ খুলুন</a> (নিজের অ্যাকাউন্টে লগইন থাকতে হবে)।</li>
-            <li>Repository access: শুধু <b>vromon-ar-golpo</b> বাছুন। Permissions → Contents: <b>Read and write</b>।</li>
-            <li>টোকেনটা কপি করে নিচে বসান। টোকেন শুধু এই ট্যাবের সেশনেই থাকে — ট্যাব বন্ধ করলেই মুছে যাবে, কারো সঙ্গে শেয়ার করবেন না।</li>
+            <li>উপরের বাটনে চাপ দিন — ছোট popup উইন্ডোতে GitHub-এর টোকেন বানানোর পেজ খুলবে (নিজের GitHub অ্যাকাউন্টে লগইন থাকতে হবে; লগইন চাইলে popup-এর ভেতরেই লগইন করুন)।</li>
+            <li><b>Token name</b>-এ একটা নাম দিন, যেমন <b>vromon-ar-golpo-admin</b>।</li>
+            <li><b>Expiration</b> (মেয়াদ) বাছুন — যেমন ৯০ দিন। মেয়াদ শেষ হলে আবার নতুন টোকেন বানাতে হবে।</li>
+            <li><b>Repository access</b>-এ <b>Only select repositories</b> বেছে শুধু <b>vromon-ar-golpo</b> repo-টা দিন — অন্য কোনো repo নয়।</li>
+            <li><b>Permissions → Repository permissions → Contents</b>-এ <b>Read and write</b> দিন। বাকি সব No access-ই থাকুক।</li>
+            <li>নিচে <b>Generate token</b> চাপুন। টোকেনটা (<b>github_pat_…</b> দিয়ে শুরু) <b>একবারই দেখায়</b> — সঙ্গে সঙ্গে কপি করুন।</li>
+            <li>popup উইন্ডোটা বন্ধ করে এখানে ফিরে আসুন, কপি করা টোকেনটা নিচের ঘরে বসিয়ে <b>সেভ করুন</b> চাপুন।</li>
           </ol>
+          <p class="ap-note">🔒 টোকেনের ঘরটা পাসওয়ার্ড ধরনের — লেখা দেখা যায় না। টোকেন শুধু এই ব্রাউজার ট্যাবের <b>sessionStorage</b>-এ থাকে, ট্যাব বন্ধ করলেই মুছে যায়। টোকেন আমাদের কোনো সার্ভারে পাঠানো হয় না; শুধু পোস্ট প্রকাশের সময় আপনার ব্রাউজার থেকে সরাসরি GitHub-এর কাছেই যায়। কারো সঙ্গে টোকেন শেয়ার করবেন না।</p>
           <div class="ap-inline">
             <div><label for="apToken">টোকেন</label><input id="apToken" type="password" autocomplete="off" placeholder="github_pat_…"></div>
             <button type="button" class="ap-btn" id="apTokenSave">সেভ করুন</button>
@@ -510,10 +517,10 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
   </div>
 </div>
 <div id="apPrintReport" aria-hidden="true"></div>
-<script src="../js/admin-posts.js?v=20261220roles"></script>
-<script src="../js/post-editor.js?v=20261220roles"></script>
-<script src="../js/auth.js?v=20261220roles"></script>
-<script src="../js/admin-stats.js?v=20261220roles"></script>
-<script src="../js/admin-panel.js?v=20261220roles"></script>
+<script src="../js/admin-posts.js?v=20261220mapcover"></script>
+<script src="../js/post-editor.js?v=20261220mapcover"></script>
+<script src="../js/auth.js?v=20261220mapcover"></script>
+<script src="../js/admin-stats.js?v=20261220mapcover"></script>
+<script src="../js/admin-panel.js?v=20261220mapcover"></script>
 </body>
 </html>

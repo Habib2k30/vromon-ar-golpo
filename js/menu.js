@@ -180,7 +180,7 @@
         loaded = true;
         var base = form.getAttribute("data-base") || "";
         var s = document.createElement("script");
-        s.src = base + "js/search.js?v=20261220roles";
+        s.src = base + "js/search.js?v=20261220mapcover";
         s.defer = true;
         document.body.appendChild(s);
       }

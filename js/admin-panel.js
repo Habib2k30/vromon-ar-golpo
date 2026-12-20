@@ -937,6 +937,23 @@
       b.addEventListener("click", function () { showTab(b.getAttribute("data-ap-tab")); });
     });
     $("apSignOut").addEventListener("click", function () { VRGAuth.signOut(); });
+    var tokenCreateBtn = $("apTokenCreate");
+    if (tokenCreateBtn) tokenCreateBtn.addEventListener("click", function () {
+      var url = "https://github.com/settings/personal-access-tokens/new";
+      var w = Math.min(980, (window.screen && screen.availWidth) || 980);
+      var h = Math.min(820, (window.screen && screen.availHeight) || 820);
+      var left = Math.max(0, ((window.screen && screen.availWidth) || w) / 2 - w / 2);
+      var top = Math.max(0, ((window.screen && screen.availHeight) || h) / 2 - h / 2);
+      var pop = window.open(url, "vrg-github-token",
+        "popup=yes,width=" + w + ",height=" + h + ",left=" + left + ",top=" + top);
+      if (pop) {
+        pop.focus();
+        say("apStatus", "ছোট popup উইন্ডোতে GitHub খুলেছে — টোকেন বানিয়ে কপি করে popup বন্ধ করুন, তারপর এখানে টোকেনটা বসান।", true);
+      } else {
+        window.open(url, "_blank", "noopener");
+        say("apStatus", "popup আটকে গেছে, তাই নতুন ট্যাবে GitHub খুললাম — টোকেন বানিয়ে কপি করে এই ট্যাবে ফিরে এসে বসান।");
+      }
+    });
     $("apTokenSave").addEventListener("click", function () {
       var v = $("apToken").value.trim();
       if (!v) { say("apStatus", "টোকেনটা বসান।"); return; }

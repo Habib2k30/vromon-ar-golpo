@@ -4,8 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "খাগড়াছড়ি"
 date: 2026-12-16
 description: "মায়াবিনী লেক খাগড়াছড়ি: পানছড়ির কংচাইরি পাড়ায় অবস্থান, নৌকা ভ্রমণ, যাওয়ার উপায়, সেরা সময় ও খরচ।"
-cover: ""
-cover_credit: "এই জায়গার যাচাই করা মুক্ত লাইসেন্সের ছবি এখনো পাওয়া যায়নি"
+cover: "https://habib2k30.github.io/vromon-ar-golpo/images/map-mayabini-lake.jpg"
+cover_credit: "মায়াবিনী লেক, পানছড়ি — মানচিত্রে আনুমানিক অবস্থান। মানচিত্র: © OpenStreetMap contributors (ODbL) — ছবির বদলে মানচিত্র, যাচাই করা মুক্ত লাইসেন্সের ছবি পেলে বদলে দেওয়া হবে"
 popular: false
 draft: false
 ---
