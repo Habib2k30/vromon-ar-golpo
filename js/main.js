@@ -378,22 +378,25 @@ if (divisionGridEl) {
   if(canRun()) schedule(1900);
 })();
 
-// টুলবক্স expanding panels — বিভাগ সেকশনের মতো: hover/tap-এ চওড়া, বাকি সরু
+// টুলবক্স বহুভুজ কোলাজ — hover/tap-এ টাইল বড়+হাইলাইট, বাকি ছোট/ম্লান
 (function(){
   var grid=document.getElementById("toolboxGrid");
   if(!grid) return;
-  var cards=[].slice.call(grid.querySelectorAll(".tb-card"));
-  function openCard(c){cards.forEach(function(x){x.classList.toggle("open",x===c);});}
+  var cards=[].slice.call(grid.querySelectorAll(".tb-tile[data-href]"));
+  function activate(c){cards.forEach(function(x){x.classList.toggle("active",x===c);});grid.classList.add("has-active");}
+  function clear(){cards.forEach(function(x){x.classList.remove("active");});grid.classList.remove("has-active");}
   cards.forEach(function(card){
-    card.addEventListener("mouseenter",function(){if(matchMedia("(hover:hover)").matches)openCard(card);});
-    card.addEventListener("focus",function(){openCard(card);});
+    card.addEventListener("mouseenter",function(){if(matchMedia("(hover:hover)").matches)activate(card);});
+    card.addEventListener("focus",function(){activate(card);});
     card.addEventListener("click",function(e){
-      if(e.target.closest("a"))return;
-      if(!card.classList.contains("open")){e.preventDefault();openCard(card);}
-      else if(card.dataset.href){location.href=card.dataset.href;}
+      if(e.target.closest("a")&&card.classList.contains("active"))return;
+      e.preventDefault();
+      if(!card.classList.contains("active"))activate(card);
+      else if(card.dataset.href)location.href=card.dataset.href;
     });
     card.addEventListener("keydown",function(e){
-      if(e.key==="Enter"&&card.dataset.href){location.href=card.dataset.href;}
+      if(e.key==="Enter"&&card.dataset.href)location.href=card.dataset.href;
     });
   });
+  grid.addEventListener("mouseleave",function(){if(matchMedia("(hover:hover)").matches)clear();});
 })();

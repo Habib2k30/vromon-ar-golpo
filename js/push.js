@@ -47,7 +47,7 @@
     if (document.querySelector('link[data-vrg-push-css]')) return;
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = siteRoot + "css/push.css?v=20261220panels";
+    l.href = siteRoot + "css/push.css?v=20261220hexcollage";
     l.setAttribute("data-vrg-push-css", "1");
     document.head.appendChild(l);
   }
