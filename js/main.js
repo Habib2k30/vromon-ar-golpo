@@ -399,4 +399,6 @@ if (divisionGridEl) {
     });
   });
   grid.addEventListener("mouseleave",function(){if(matchMedia("(hover:hover)").matches)clear();});
+  document.addEventListener("click",function(e){if(!grid.contains(e.target))clear();});
+  grid.addEventListener("focusout",function(e){if(!grid.contains(e.relatedTarget))clear();});
 })();

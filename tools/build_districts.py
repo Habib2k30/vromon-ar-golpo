@@ -664,7 +664,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261220hexzoom" defer></script><script src="{p}js/tips.js?v=20261220hexzoom" defer></script><script src="{p}js/footer-bus.js?v=20261220hexzoom" defer></script><script src="{p}js/lang.js?v=20261220hexzoom" defer></script><script src="{p}js/auth.js?v=20261220hexzoom" defer></script><script src="{p}js/notifications.js?v=20261220hexzoom" defer></script><script src="{p}js/cookie-consent.js?v=20261220hexzoom" defer></script><script src="{p}js/animations.js?v=20261220hexzoom" defer></script><script src="{p}js/bandarban-notice.js?v=20261220hexzoom" defer></script>'''
+<script src="{p}js/menu.js?v=20261220skyblend" defer></script><script src="{p}js/tips.js?v=20261220skyblend" defer></script><script src="{p}js/footer-bus.js?v=20261220skyblend" defer></script><script src="{p}js/lang.js?v=20261220skyblend" defer></script><script src="{p}js/auth.js?v=20261220skyblend" defer></script><script src="{p}js/notifications.js?v=20261220skyblend" defer></script><script src="{p}js/cookie-consent.js?v=20261220skyblend" defer></script><script src="{p}js/animations.js?v=20261220skyblend" defer></script><script src="{p}js/bandarban-notice.js?v=20261220skyblend" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -737,7 +737,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
                   (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])], image=og_img, keywords=keywords)}
-<link rel="stylesheet" href="../css/style.min.css?v=20261220hexzoom"><link rel="stylesheet" href="../css/district.min.css?v=20261220hexzoom">
+<link rel="stylesheet" href="../css/style.min.css?v=20261220skyblend"><link rel="stylesheet" href="../css/district.min.css?v=20261220skyblend">
 <link rel="icon" type="image/png" href="../images/avatar.png?v=20261220phonelogo">
 
 </head><body>
@@ -772,7 +772,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></section>
 </main>
 {FOOTER}
-<script src="../js/aliases.js?v=20261220hexzoom" defer></script><script src="../js/trilingual-search.js?v=20261220hexzoom" defer></script><script src="../js/stations-data.js?v=20261220hexzoom" defer></script><script src="../js/place-combobox.js?v=20261220hexzoom" defer></script><script src="../js/toc.js?v=20261220hexzoom" defer></script>
+<script src="../js/aliases.js?v=20261220skyblend" defer></script><script src="../js/trilingual-search.js?v=20261220skyblend" defer></script><script src="../js/stations-data.js?v=20261220skyblend" defer></script><script src="../js/place-combobox.js?v=20261220skyblend" defer></script><script src="../js/toc.js?v=20261220skyblend" defer></script>
 </body></html>"""
 
 def summary_article(slug, name):
@@ -856,7 +856,7 @@ def main():
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])],
   keywords=["Bangladesh travel guide", "64 districts Bangladesh", "Dhaka travel guide", "Cox's Bazar travel guide", "বাংলাদেশ ভ্রমণ গাইড", "৬৪ জেলা"])}
 <link rel="icon" type="image/png" href="../images/avatar.png?v=20261220phonelogo">
-<link rel="stylesheet" href="../css/style.min.css?v=20261220hexzoom"><link rel="stylesheet" href="../css/district.min.css?v=20261220hexzoom">
+<link rel="stylesheet" href="../css/style.min.css?v=20261220skyblend"><link rel="stylesheet" href="../css/district.min.css?v=20261220skyblend">
 </head><body>
 {HEADER}
 <main id="main" tabindex="-1">

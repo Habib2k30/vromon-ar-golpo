@@ -1868,8 +1868,9 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .home-hero .hero-badge{box-shadow:0 8px 22px rgba(18,67,124,.14)}
 .section-sub{color:var(--muted);margin-top:6px;max-width:560px}
 /* টুলবক্স — ষড়ভুজ/বহুভুজ কোলাজ (2026-12-20) */
-#toolbox{background:#fff;padding:46px 0 50px}
-.tb-poly{position:relative;aspect-ratio:16/9.6;background:#fff;border:0;border-radius:0;box-shadow:none;overflow:hidden}
+#toolbox{background:#fff;padding:46px 0 54px;overflow:hidden}
+.tb-poly{position:relative;aspect-ratio:16/9.6;background:#fff;border:0;border-radius:0;box-shadow:none;overflow:visible;margin:16px 2.4% 6px;transform-origin:50% 50%;transition:transform .65s cubic-bezier(.22,.9,.28,1);will-change:transform}
+.tb-poly.has-active{transform:scale(1.055);z-index:5}
 .tb-tile{position:absolute;overflow:hidden;cursor:pointer;transition:transform .55s cubic-bezier(.22,.9,.28,1),opacity .55s ease,filter .55s ease;transform-origin:50% 50%}
 .tb-tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(1.48) contrast(1.1) brightness(1.07);transition:transform .8s cubic-bezier(.22,.9,.28,1)}
 .tbp-hotel>img{object-position:50% 62%}
@@ -1906,8 +1907,9 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .tbp-famous{left:64.22%;top:50.68%;width:35.35%;height:48.85%;clip-path:polygon(0.0% 60.1%,27.5% 0.0%,100.0% 40.1%,99.9% 72.0%,72.2% 99.7%,10.3% 100.0%)}
 .tbp-f4{left:90.43%;top:86.65%;width:9.34%;height:13.05%;clip-path:polygon(100.0% 0.0%,98.7% 98.5%,0.0% 100.0%)}
 @media(max-width:760px){
-#toolbox{padding:36px 0 40px}
-.tb-poly{aspect-ratio:4/4.7;border:0;border-radius:0}
+#toolbox{padding:36px 0 44px}
+.tb-poly{aspect-ratio:4/4.7;border:0;border-radius:0;margin:12px 2% 4px}
+.tb-poly.has-active{transform:scale(1.045)}
 .tb-ico{width:1.95rem;height:1.95rem;font-size:1.05rem;margin-bottom:4px}
 .tb-label{padding:6px 8px}
 .tb-label h3{font-size:.96rem}
@@ -1918,7 +1920,7 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .tbp-train .tb-label p,.tbp-budget .tb-label p,.tbp-submit .tb-label p,.tbp-famous .tb-label p{display:block;font-size:.7rem}
 .tb-open{top:calc(100% + 5px);padding:5px 14px;font-size:.8rem}
 }
-@media(prefers-reduced-motion:reduce){.tb-tile,.tb-tile>img,.tb-open{transition:none}}
+@media(prefers-reduced-motion:reduce){.tb-poly,.tb-tile,.tb-tile>img,.tb-open{transition:none}.tb-poly.has-active{transform:none}}
 
 /* ===== টপ বার (টিপস বার) — #0d47a1 ব্যাকগ্রাউন্ড, কালো লেখা =====
    হেডার/ফুটারের হালকা ছবির স্টাইল আগের মতোই; শুধু টপ বার #0d47a1।
@@ -4435,3 +4437,16 @@ main{animation:vrgPageIn .55s ease both}
   .div-accordion .pop-vertical{font-size:.8rem}
   .div-accordion .pop-meta{display:none}
 }
+
+/* ===== ফুটার আকাশ ওপরের ব্যাকগ্রাউন্ডে মেলানো (2026-12-20) =====
+   দুটো অংশ একটানা মিশে যাবে, মাঝে কাটা লাইন থাকবে না। */
+.footer-journey{border:0;background:linear-gradient(180deg,#ffffff 0,#f4f9fe 18%,#cfe4fb 46%,#7db5f4 100%)}
+.footer-journey-scene{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.12) 14%,rgba(0,0,0,.45) 30%,rgba(0,0,0,.8) 46%,#000 62%);
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.12) 14%,rgba(0,0,0,.45) 30%,rgba(0,0,0,.8) 46%,#000 62%);
+}
+.footer-journey::before{height:62%;z-index:2;
+  background:linear-gradient(180deg,#ffffff 0,rgba(255,255,255,.88) 22%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.18) 74%,rgba(255,255,255,0) 100%)}
+/* ওপরের সেকশনও একই রঙে শেষ হবে — দুটো section আলাদা বোঝা যাবে না */
+.home-holiday-section{background:linear-gradient(180deg,#f4f9fe 0,#eef5fe 55%,#ffffff 100%)}
+.site-footer{background:#ffffff}

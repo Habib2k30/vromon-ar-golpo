@@ -44,7 +44,7 @@
 <link rel="icon" type="image/png" href="images/avatar.png?v=20261220phonelogo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261220hexzoom"><link rel="stylesheet" href="css/food.min.css?v=20261220hexzoom">
+<link rel="stylesheet" href="css/style.min.css?v=20261220skyblend"><link rel="stylesheet" href="css/food.min.css?v=20261220skyblend">
 </head><body>
 <a class="skip-link" href="#main">মূল লেখায় যান</a><div class="topbar"><div class="container topbar-inner">
 <span class="topbar-text" id="topbarTip" aria-label="ভ্রমণ আর গল্প - ভ্রমণ করি, গল্প লিখি, স্মৃতি গড়ি"><strong class="topbar-brand" aria-hidden="true">ভ্রমণ আর গল্প</strong><span class="topbar-tip-sep" aria-hidden="true"> - </span><span class="tip-typed" id="topbarTipText" aria-hidden="true">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span></span>
@@ -816,7 +816,7 @@
   <a class="food-modal-btn" id="foodModalLink" href="#">জেলা গাইড পড়ুন →</a>
  </div>
 </div>
-<script src="js/aliases.js?v=20261220hexzoom"></script><script src="js/trilingual-search.js?v=20261220hexzoom"></script>
+<script src="js/aliases.js?v=20261220skyblend"></script><script src="js/trilingual-search.js?v=20261220skyblend"></script>
 <script>
 (function(){
 var q=document.getElementById('foodSearch'),grid=document.getElementById('foodGrid'),
@@ -869,7 +869,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidd
 (function(){
 var bc=document.getElementById('foodViewCards'),bm=document.getElementById('foodViewMap'),
 grid=document.getElementById('foodGrid'),sec=document.getElementById('foodMapSection'),loaded=false;
-function loadMap(){if(loaded)return;loaded=true;["js/aliases.js?v=20261220hexzoom","js/trilingual-search.js?v=20261220hexzoom","js/food-data.js?v=20261220hexzoom","js/map-zoom.js?v=20261220hexzoom","js/food-map.js?v=20261220hexzoom"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
+function loadMap(){if(loaded)return;loaded=true;["js/aliases.js?v=20261220skyblend","js/trilingual-search.js?v=20261220skyblend","js/food-data.js?v=20261220skyblend","js/map-zoom.js?v=20261220skyblend","js/food-map.js?v=20261220skyblend"].forEach(function(src){var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);});}
 function show(map){grid.hidden=map;sec.hidden=!map;
 bc.classList.toggle('active',!map);bm.classList.toggle('active',map);
 bc.setAttribute('aria-selected',String(!map));bm.setAttribute('aria-selected',String(map));
@@ -898,5 +898,5 @@ if(location.hash==='#map')show(true);
 <a href="./"><span>🏠</span>হোম</a><a href="districts/"><span>📍</span>জেলা</a>
 <a href="hotels"><span>🏨</span>হোটেল</a><a href="posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="js/menu.js?v=20261220hexzoom" defer></script><script src="js/tips.js?v=20261220hexzoom" defer></script><script src="js/footer-bus.js?v=20261220hexzoom" defer></script><script src="js/lang.js?v=20261220hexzoom" defer></script><script src="js/auth.js?v=20261220hexzoom" defer></script><script src="js/notifications.js?v=20261220hexzoom" defer></script><script src="js/cookie-consent.js?v=20261220hexzoom" defer></script><script src="js/animations.js?v=20261220hexzoom" defer></script><script src="js/bandarban-notice.js?v=20261220hexzoom" defer></script>
+<script src="js/menu.js?v=20261220skyblend" defer></script><script src="js/tips.js?v=20261220skyblend" defer></script><script src="js/footer-bus.js?v=20261220skyblend" defer></script><script src="js/lang.js?v=20261220skyblend" defer></script><script src="js/auth.js?v=20261220skyblend" defer></script><script src="js/notifications.js?v=20261220skyblend" defer></script><script src="js/cookie-consent.js?v=20261220skyblend" defer></script><script src="js/animations.js?v=20261220skyblend" defer></script><script src="js/bandarban-notice.js?v=20261220skyblend" defer></script>
 </body></html>
