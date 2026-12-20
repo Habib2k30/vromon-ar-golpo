@@ -378,27 +378,3 @@ if (divisionGridEl) {
   if(canRun()) schedule(1900);
 })();
 
-// টুলবক্স বহুভুজ কোলাজ — hover/tap-এ টাইল বড়+হাইলাইট, বাকি ছোট/ম্লান
-(function(){
-  var grid=document.getElementById("toolboxGrid");
-  if(!grid) return;
-  var cards=[].slice.call(grid.querySelectorAll(".tb-tile[data-href]"));
-  function activate(c){cards.forEach(function(x){x.classList.toggle("active",x===c);});grid.classList.add("has-active");}
-  function clear(){cards.forEach(function(x){x.classList.remove("active");});grid.classList.remove("has-active");}
-  cards.forEach(function(card){
-    card.addEventListener("mouseenter",function(){if(matchMedia("(hover:hover)").matches)activate(card);});
-    card.addEventListener("focus",function(){activate(card);});
-    card.addEventListener("click",function(e){
-      if(e.target.closest("a")&&card.classList.contains("active"))return;
-      e.preventDefault();
-      if(!card.classList.contains("active"))activate(card);
-      else if(card.dataset.href)location.href=card.dataset.href;
-    });
-    card.addEventListener("keydown",function(e){
-      if(e.key==="Enter"&&card.dataset.href)location.href=card.dataset.href;
-    });
-  });
-  grid.addEventListener("mouseleave",function(){if(matchMedia("(hover:hover)").matches)clear();});
-  document.addEventListener("click",function(e){if(!grid.contains(e.target))clear();});
-  grid.addEventListener("focusout",function(e){if(!grid.contains(e.relatedTarget))clear();});
-})();
