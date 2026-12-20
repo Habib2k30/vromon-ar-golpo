@@ -90,7 +90,7 @@ def bn(n): return str(n).translate(BN)
 DIV_COLORS = {"ঢাকা":"#63a6f2","চট্টগ্রাম":"#1375e4","খুলনা":"#5197e7",
               "বরিশাল":"#6aa5e9","সিলেট":"#1169ce","রাজশাহী":"#0b3d91",
               "রংপুর":"#688ab0","ময়মনসিংহ":"#5285c0"}
-CACHE_V = "20261220collagefix"
+CACHE_V = "20261220polish"
 
 def _map_geometry():
     """js/map.js থেকে জেলার সীমানা (DISTRICT_PATHS) ও কেন্দ্র (DISTRICTS lat/lng) —
@@ -188,12 +188,12 @@ def build_food_map_page():
 <link rel="icon" type="image/png" href="images/avatar.png?v=20261220phonelogo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261220collagefix"><link rel="stylesheet" href="css/food.min.css?v=20261220collagefix">
+<link rel="stylesheet" href="css/style.min.css?v=20261220polish"><link rel="stylesheet" href="css/food.min.css?v=20261220polish">
 </head><body>
 {header("", "food-map")}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261220collagefix" defer></script><script src="js/trilingual-search.js?v=20261220collagefix" defer></script><script src="js/food-data.js?v={CACHE_V}" defer></script><script src="js/map-zoom.js?v=20261220collagefix" defer></script><script src="js/food-map.js?v=20261220collagefix" defer></script>
+<script src="js/aliases.js?v=20261220polish" defer></script><script src="js/trilingual-search.js?v=20261220polish" defer></script><script src="js/food-data.js?v={CACHE_V}" defer></script><script src="js/map-zoom.js?v=20261220polish" defer></script><script src="js/food-map.js?v=20261220polish" defer></script>
 </body></html>'''
     (ROOT / "food-map.html").write_text(page, encoding="utf-8")
     # হোমপেজের পুরোনো বড় খাবার-ম্যাপ সেকশন/লোডার সরানো (প্রিভিউ কার্ড build_posts বসায়)
@@ -264,7 +264,7 @@ def main():
   <a class="food-modal-btn" id="foodModalLink" href="#">জেলা গাইড পড়ুন →</a>
  </div>
 </div>
-<script src="js/aliases.js?v=20261220collagefix"></script><script src="js/trilingual-search.js?v=20261220collagefix"></script>
+<script src="js/aliases.js?v=20261220polish"></script><script src="js/trilingual-search.js?v=20261220polish"></script>
 <script>
 (function(){{
 var q=document.getElementById('foodSearch'),grid=document.getElementById('foodGrid'),
@@ -317,7 +317,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!modal.hid
 (function(){{
 var bc=document.getElementById('foodViewCards'),bm=document.getElementById('foodViewMap'),
 grid=document.getElementById('foodGrid'),sec=document.getElementById('foodMapSection'),loaded=false;
-function loadMap(){{if(loaded)return;loaded=true;["js/aliases.js?v=20261220collagefix","js/trilingual-search.js?v=20261220collagefix","js/food-data.js?v=20261220collagefix","js/map-zoom.js?v=20261220collagefix","js/food-map.js?v=20261220collagefix"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
+function loadMap(){{if(loaded)return;loaded=true;["js/aliases.js?v=20261220polish","js/trilingual-search.js?v=20261220polish","js/food-data.js?v=20261220polish","js/map-zoom.js?v=20261220polish","js/food-map.js?v=20261220polish"].forEach(function(src){{var el=document.createElement("script");el.src=src;el.async=false;document.body.appendChild(el);}});}}
 function show(map){{grid.hidden=map;sec.hidden=!map;
 bc.classList.toggle('active',!map);bm.classList.toggle('active',map);
 bc.setAttribute('aria-selected',String(!map));bm.setAttribute('aria-selected',String(map));
@@ -349,7 +349,7 @@ if(location.hash==='#map')show(true);
 <link rel="icon" type="image/png" href="images/avatar.png?v=20261220phonelogo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.min.css?v=20261220collagefix"><link rel="stylesheet" href="css/food.min.css?v=20261220collagefix">
+<link rel="stylesheet" href="css/style.min.css?v=20261220polish"><link rel="stylesheet" href="css/food.min.css?v=20261220polish">
 </head><body>
 {header("", "food")}
 <main id="main" tabindex="-1">{main_html}</main>
