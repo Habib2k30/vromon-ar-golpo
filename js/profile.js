@@ -595,7 +595,7 @@
         c.fillStyle = "#4d5b6b"; c.font = "500 31px 'Hind Siliguri',sans-serif";
         c.fillText("কমলা রঙের জেলাগুলো আমার ঘোরা — বাকিগুলো একদিন ঘুরবো ইনশাআল্লাহ।", W / 2, 1222);
         c.fillStyle = "#141414"; c.font = "700 34px 'Hind Siliguri',sans-serif";
-        c.fillText("habib2k30.github.io/vromon-ar-golpo", W / 2, 1274);
+        c.fillText("vromonargolpo.com", W / 2, 1274);
         return cv;
         });
       });

@@ -1,6 +1,6 @@
 // ভ্রমণ আর গল্প — পুশ নোটিফিকেশন service worker (Firebase Cloud Messaging)
 // এই ফাইল সাইটের রুটে থাকতে হয়। GitHub Pages-এ সাইট subpath-এ
-// (habib2k30.github.io/vromon-ar-golpo/) চললেও এই ফাইল সেই ফোল্ডারের
+// (vromonargolpo.com/) চললেও এই ফাইল সেই ফোল্ডারের
 // রুটেই থাকে, তাই scope হয় .../vromon-ar-golpo/ — js/push.js সেভাবেই
 // register করে। Firebase ফ্রি (Spark) প্ল্যানেই চলে, পেইড কিছু লাগে না।
 /* eslint-disable no-undef */

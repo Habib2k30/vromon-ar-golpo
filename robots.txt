@@ -1,9 +1,6 @@
-# ভ্রমণ আর গল্প — GitHub Pages প্রজেক্ট সাইট (subpath /vromon-ar-golpo/)
-# নোট: robots.txt ক্রলাররা ডোমেইন রুট (habib2k30.github.io/robots.txt) থেকে পড়ে;
-# প্রজেক্ট সাইটের subpath-এর এই ফাইল সরাসরি কার্যকর নাও হতে পারে। তাই পথগুলো
-# সম্পূর্ণ subpath-সহ লেখা, আর admin পেজে meta noindex-ও দেওয়া আছে (admin/index.html)।
+# ভ্রমণ আর গল্প — vromonargolpo.com
 User-agent: *
-Allow: /vromon-ar-golpo/
-Disallow: /vromon-ar-golpo/admin/
+Allow: /
+Disallow: /admin/
 
-Sitemap: https://habib2k30.github.io/vromon-ar-golpo/sitemap.xml
+Sitemap: https://vromonargolpo.com/sitemap.xml

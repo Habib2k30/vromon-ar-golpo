@@ -478,7 +478,7 @@ YT="https://www.youtube.com/@HabibTheBangladeshiTraveler"
 TT="https://www.tiktok.com/@bangladeshitravelerhabib"
 PLAY="https://play.google.com/store/apps/developer?id=Imaginex+Creations&hl=en"
 
-SITE = "https://habib2k30.github.io/vromon-ar-golpo"
+SITE = "https://vromonargolpo.com"  # মূল ডোমেইন (custom domain) — সব canonical/og/sitemap এখান থেকে
 ORG = {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "url": SITE + "/",
        "logo": SITE + "/images/logo.png?v=20261220phonelogo",
        "founder": {"@type": "Person", "name": "মোঃ আহসান হাবিব ইমন"},
@@ -512,7 +512,7 @@ GA4_SNIPPET = """<!-- Google tag (gtag.js) — কুকি সম্মতি�
   } catch (e) {}
 </script>"""
 
-OG_FALLBACK = "https://habib2k30.github.io/vromon-ar-golpo/images/logo.png"
+OG_FALLBACK = SITE + "/images/logo.png"
 
 def og_image_url(image):
     """OG ছবি: আসল কভার (SVG হলে নয়), না থাকলে ক্রেডিটসহ হিরো ছবি।"""
@@ -664,7 +664,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261220latestfirst" defer></script><script src="{p}js/tips.js?v=20261220latestfirst" defer></script><script src="{p}js/footer-bus.js?v=20261220latestfirst" defer></script><script src="{p}js/lang.js?v=20261220latestfirst" defer></script><script src="{p}js/auth.js?v=20261220latestfirst" defer></script><script src="{p}js/notifications.js?v=20261220latestfirst" defer></script><script src="{p}js/cookie-consent.js?v=20261220latestfirst" defer></script><script src="{p}js/animations.js?v=20261220latestfirst" defer></script><script src="{p}js/bandarban-notice.js?v=20261220latestfirst" defer></script>'''
+<script src="{p}js/menu.js?v=20261220domain" defer></script><script src="{p}js/tips.js?v=20261220domain" defer></script><script src="{p}js/footer-bus.js?v=20261220domain" defer></script><script src="{p}js/lang.js?v=20261220domain" defer></script><script src="{p}js/auth.js?v=20261220domain" defer></script><script src="{p}js/notifications.js?v=20261220domain" defer></script><script src="{p}js/cookie-consent.js?v=20261220domain" defer></script><script src="{p}js/animations.js?v=20261220domain" defer></script><script src="{p}js/bandarban-notice.js?v=20261220domain" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 
@@ -714,7 +714,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
         cover_html = (f'<figure class="guide-cover"><img src="{html.escape(src)}" alt="{html.escape(cover_alt)}" width="1200" height="675" fetchpriority="high" decoding="async" '
                       f'onerror="this.onerror=null;this.classList.add(\'img-broken\')">'
                       f'<figcaption>{html.escape(alt)}<span>{html.escape(strip_md_links(credit))}{src_link}</span></figcaption></figure>')
-    toc_html = toc_sidebar(toc, f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}",
+    toc_html = toc_sidebar(toc, f"{SITE}/districts/{slug}",
                            title)
     hotel_btn = ""
     data_js = ROOT / "js" / "hotels-data.js"
@@ -729,15 +729,15 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 <meta name="theme-color" content="#1a1a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}">
-{seo_tags(title, meta_desc or title, f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}", "article",
+<link rel="canonical" href="{SITE}/districts/{slug}">
+{seo_tags(title, meta_desc or title, f"{SITE}/districts/{slug}", "article",
   [{"@context": "https://schema.org", "@type": "TouristDestination", "name": name + " জেলা",
     **({"alternateName": district_aliases_en(slug)} if eng else {}),
-    "description": meta_desc or title, "url": f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}",
+    "description": meta_desc or title, "url": f"{SITE}/districts/{slug}",
     "containedInPlace": {"@type": "AdministrativeArea", "name": division + " বিভাগ, বাংলাদেশ"}},
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/"),
-                  (name + " জেলা", f"https://habib2k30.github.io/vromon-ar-golpo/districts/{slug}")])], image=og_img, keywords=keywords)}
-<link rel="stylesheet" href="../css/style.min.css?v=20261220latestfirst"><link rel="stylesheet" href="../css/district.min.css?v=20261220latestfirst">
+                  (name + " জেলা", f"{SITE}/districts/{slug}")])], image=og_img, keywords=keywords)}
+<link rel="stylesheet" href="../css/style.min.css?v=20261220domain"><link rel="stylesheet" href="../css/district.min.css?v=20261220domain">
 <link rel="icon" type="image/png" href="../images/avatar.png?v=20261220phonelogo">
 
 </head><body>
@@ -772,7 +772,7 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 </div></section>
 </main>
 {FOOTER}
-<script src="../js/aliases.js?v=20261220latestfirst" defer></script><script src="../js/trilingual-search.js?v=20261220latestfirst" defer></script><script src="../js/stations-data.js?v=20261220latestfirst" defer></script><script src="../js/place-combobox.js?v=20261220latestfirst" defer></script><script src="../js/toc.js?v=20261220latestfirst" defer></script>
+<script src="../js/aliases.js?v=20261220domain" defer></script><script src="../js/trilingual-search.js?v=20261220domain" defer></script><script src="../js/stations-data.js?v=20261220domain" defer></script><script src="../js/place-combobox.js?v=20261220domain" defer></script><script src="../js/toc.js?v=20261220domain" defer></script>
 </body></html>"""
 
 def summary_article(slug, name):
@@ -848,7 +848,7 @@ def main():
 <meta name="theme-color" content="#1a1a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="canonical" href="https://habib2k30.github.io/vromon-ar-golpo/districts/">
+<link rel="canonical" href="{SITE}/districts/">
 {seo_tags("বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড", "বাংলাদেশের ৮ বিভাগের ৬৪ জেলার ভ্রমণ গাইড — দর্শনীয় স্থান, যাতায়াত, হোটেল ও খরচের হিসাব সহজ বাংলায়। Bangladesh district travel guides — Dhaka, Chattogram, Cox's Bazar, Sylhet, Khulna and all 64 districts.",
   SITE + "/districts/", "website",
   [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড",
@@ -856,7 +856,7 @@ def main():
    breadcrumb_ld([("হোম", SITE + "/"), ("জেলা গাইড", SITE + "/districts/")])],
   keywords=["Bangladesh travel guide", "64 districts Bangladesh", "Dhaka travel guide", "Cox's Bazar travel guide", "বাংলাদেশ ভ্রমণ গাইড", "৬৪ জেলা"])}
 <link rel="icon" type="image/png" href="../images/avatar.png?v=20261220phonelogo">
-<link rel="stylesheet" href="../css/style.min.css?v=20261220latestfirst"><link rel="stylesheet" href="../css/district.min.css?v=20261220latestfirst">
+<link rel="stylesheet" href="../css/style.min.css?v=20261220domain"><link rel="stylesheet" href="../css/district.min.css?v=20261220domain">
 </head><body>
 {HEADER}
 <main id="main" tabindex="-1">

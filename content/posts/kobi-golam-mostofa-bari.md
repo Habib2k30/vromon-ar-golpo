@@ -5,7 +5,7 @@ district: "ঝিনাইদহ"
 date: 2026-12-20
 published: 2026-12-20T13:05
 description: "ঝিনাইদহের শৈলকুপার মনোহরপুরে কবি গোলাম মোস্তফার জন্মভিটা ও বাড়ি: ইতিহাস, স্মৃতি পাঠাগার, যাওয়ার উপায় ও আনুমানিক খরচ।"
-cover: "https://habib2k30.github.io/vromon-ar-golpo/images/map-kobi-golam-mostofa-bari.jpg"
+cover: "https://vromonargolpo.com/images/map-kobi-golam-mostofa-bari.jpg"
 cover_credit: "কবি গোলাম মোস্তফার বাড়ি, মনোহরপুর — মানচিত্রে আনুমানিক অবস্থান। মানচিত্র: © OpenStreetMap contributors (ODbL) — ছবির বদলে মানচিত্র, যাচাই করা মুক্ত লাইসেন্সের ছবি পেলে বদলে দেওয়া হবে"
 popular: false
 draft: false

@@ -4,7 +4,7 @@ category: "দর্শনীয় স্থান"
 district: "নাটোর"
 date: 2026-12-20
 description: "নাটোরের উত্তরা গণভবন (দিঘাপতিয়া রাজবাড়ি): ইতিহাস, জাদুঘর, কীভাবে যাবেন, টিকিট, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://habib2k30.github.io/vromon-ar-golpo/images/uploads/uttara-ganabhaban-prasad.jpg"
+cover: "https://vromonargolpo.com/images/uploads/uttara-ganabhaban-prasad.jpg"
 cover_credit: "উত্তরা গণভবন — ছবি: মোঃ আহসান হাবিব ইমন (নিজের তোলা)"
 popular: true
 draft: false
