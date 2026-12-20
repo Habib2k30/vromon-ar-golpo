@@ -180,7 +180,7 @@
         loaded = true;
         var base = form.getAttribute("data-base") || "";
         var s = document.createElement("script");
-        s.src = base + "js/search.js?v=20261220typing";
+        s.src = base + "js/search.js?v=20261220dclfix";
         s.defer = true;
         document.body.appendChild(s);
       }

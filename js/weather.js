@@ -441,7 +441,12 @@
   // সার্চ পেজ ফলাফল গণনায় আবহাওয়া কার্ড ধরতে এই হুক ব্যবহার করে
   window.VrgWeather = { matchQuery: matchQuery };
 
-  if (document.readyState === "loading") {
+  // defer স্ক্রিপ্ট DOMContentLoaded-এর আগেই চলে (readyState "interactive"),
+  // কিন্তু aliases.js/upazilas-data.js এই ফাইলের পরে লোড হয় — defer হলে
+  // DOMContentLoaded পর্যন্ত অপেক্ষা না করলে উপজেলার নাম মেলে না,
+  // আবহাওয়া কার্ড আসে না (লাইভে শৈলকুপা সার্চে দেখা গেছে)।
+  var isDefer = document.currentScript && document.currentScript.defer;
+  if (document.readyState === "loading" || isDefer) {
     document.addEventListener("DOMContentLoaded", init);
   } else init();
 })();

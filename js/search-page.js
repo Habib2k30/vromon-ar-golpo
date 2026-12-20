@@ -257,7 +257,7 @@
     // ⬇⬇⬇ এখানে CSE-এর cx আইডি বসান (programmablesearchengine.google.com
     // থেকে তৈরি ইঞ্জিনের Search engine ID)। cx না বসানো পর্যন্ত বাটন
     // আগের মতো নতুন ট্যাবে Google সার্চ খুলবে, কিছু ভাঙবে না। ⬇⬇⬇
-    var GOOGLE_CSE_CX = "PASTE_GOOGLE_CSE_CX_HERE";
+    var GOOGLE_CSE_CX = "d6447129f531a4504";
     function renderGoogle() {
       var box = $("searchGoogle");
       if (!box || !query) return;
@@ -341,7 +341,12 @@
     });
   }
 
-  if (document.readyState === "loading") {
+  // defer স্ক্রিপ্ট DOMContentLoaded-এর আগেই চলে (readyState "interactive"),
+  // কিন্তু এই পেজে aliases/upazilas/emergency/weather স্ক্রিপ্ট search-page-এর
+  // পরে আসে — তাই defer হলে DOMContentLoaded পর্যন্ত অপেক্ষা করতে হবে,
+  // নাহলে জরুরি/আবহাওয়া কার্ড গণনায় ধরা পড়ে না (লাইভে ০ ফলাফল দেখাত)।
+  var isDefer = document.currentScript && document.currentScript.defer;
+  if (document.readyState === "loading" || isDefer) {
     document.addEventListener("DOMContentLoaded", init);
   } else init();
 })();
