@@ -1399,7 +1399,8 @@ def profile_page():
             return m.group(1).strip().strip('"').strip("'") if m else ""
         admin_posts.append({"slug": md.stem, "title": fm("title") or md.stem,
                             "category": fm("category"), "district": fm("district"),
-                            "date": fm("date")[:10], "cover": fm("cover")})
+                            "date": fm("date")[:10], "cover": fm("cover"),
+                            "draft": fm("draft"), "published": fm("published")})
     admin_posts.sort(key=lambda x: x["date"], reverse=True)
     # অ্যাডমিন ড্যাশবোর্ডের সংখ্যা — সাইটের আসল ডেটা থেকেই গোনা
     def _extra_count(name):
@@ -2447,6 +2448,33 @@ def main():
     purge_trash()
     posts = [parse_post(p) for p in sorted(CONTENT.glob("*.md"))]
     posts = [p for p in posts if p.get("draft", "false").lower() != "true"]
+    # শিডিউল পোস্ট: published (Asia/Dhaka) ভবিষ্যতের হলে ওই সময়ের আগে
+    # পোস্ট লাইভ হবে না — ড্রাফটের মতোই লুকানো। সময় পার হলে পরের
+    # build-এ নিজে নিজে লাইভ হবে। published না থাকলে ভবিষ্যৎ date-ও লুকানো।
+    import datetime as _dt
+    try:
+        from zoneinfo import ZoneInfo as _ZI
+        _now = _dt.datetime.now(_ZI("Asia/Dhaka")).strftime("%Y-%m-%dT%H:%M")
+    except Exception:
+        _now = (_dt.datetime.utcnow() + _dt.timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M")
+    def _is_future(p):
+        pub = (p.get("published") or "").strip()
+        if re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", pub):
+            return pub[:16] > _now
+        d = (p.get("date") or "")[:10]
+        return bool(re.match(r"^\d{4}-\d{2}-\d{2}$", d)) and d > _now[:10]
+    _scheduled = [p for p in posts if _is_future(p)]
+    if _scheduled:
+        print("scheduled (hidden until published time): " +
+              ", ".join(f"{p['slug']} @ {p.get('published') or p.get('date')}" for p in _scheduled))
+    posts = [p for p in posts if not _is_future(p)]
+    # ড্রাফট/শিডিউল/মুছা পোস্টের পুরোনো HTML থেকে গেলে সেটা লাইভ থেকে
+    # যেত (সাইটম্যাপেও) — লাইভ পোস্ট নয় এমন পেজ মুছে দেওয়া হয়।
+    _live = {p["slug"] for p in posts}
+    for _old in OUT.glob("*.html"):
+        if _old.stem != "index" and not _old.stem.startswith("category-") and _old.stem not in _live:
+            _old.unlink()
+            print(f"stale post page removed (draft/scheduled/deleted): {_old.name}")
     posts.sort(key=lambda p: (p.get("published") or (p.get("date","") + "T00:00")), reverse=True)
     en_posts = load_english_posts(posts)
 

@@ -253,10 +253,16 @@
       return true;
     });
     $("apPostCount").textContent = bnNum(posts.length) + "টি পোস্ট";
+    var nowStr = PE.nowDhaka();
     $("apPostList").innerHTML = posts.slice(0, 300).map(function (p) {
       return '<div class="ap-row"><div class="ap-row-main"><b>' + esc(p.title) + "</b>" +
         '<small>' + esc(p.category) + (p.district ? " · 📍 " + esc(p.district) : "") +
-        " · " + esc(p.date || "") + " · posts/" + esc(p.slug) + "</small></div>" +
+        " · " + esc(p.date || "") + " · posts/" + esc(p.slug) + "</small>" +
+        (String(p.draft) === "true"
+          ? ' <span class="ap-status-badge ap-badge-draft">📝 ড্রাফট — লাইভ নয়</span>'
+          : (p.published && p.published.slice(0, 16) > nowStr
+            ? ' <span class="ap-status-badge ap-badge-schedule">🕐 শিডিউল — ' + esc(p.published.slice(0, 16).replace("T", " ")) + "-এর আগে লাইভ হবে না</span>"
+            : "")) + "</div>" +
         '<div class="ap-row-btns">' +
         '<a class="ap-btn ap-btn-ghost" href="../posts/' + esc(p.slug) + '" target="_blank" rel="noopener">দেখুন</a>' +
         (canWrite() ? '<button type="button" class="ap-btn" data-ap-edit="' + esc(p.slug) + '">এডিট</button>' : "") +
@@ -266,7 +272,33 @@
   }
 
   // ---------- এডিটর ----------
+  function mode() {
+    var r = document.querySelector('input[name="apMode"]:checked');
+    return r ? r.value : "publish";
+  }
+  function setMode(m) {
+    document.querySelectorAll('input[name="apMode"]').forEach(function (r) {
+      r.checked = r.value === m;
+    });
+    syncModeUI();
+  }
+  var MODE_LABEL = { draft: "📝 ড্রাফট", schedule: "🕐 শিডিউল", publish: "🚀 এখনই প্রকাশ" };
+  function syncModeUI() {
+    var m = mode();
+    document.querySelectorAll("[data-ap-mode-card]").forEach(function (c) {
+      c.classList.toggle("ap-mode-on", c.getAttribute("data-ap-mode-card") === m);
+    });
+    $("apScheduleBox").hidden = m !== "schedule";
+    var btn = $("apPublishBtn"), ed = !!(editing && editing.slug);
+    btn.textContent = m === "draft" ? "📝 ড্রাফট সেভ করুন"
+      : m === "schedule" ? "🕐 শিডিউল সেভ করুন"
+      : ed ? "✅ আপডেট প্রকাশ করুন" : "🚀 এখনই প্রকাশ করুন";
+    $("apModeNote").textContent = m === "draft" ? "ড্রাফট সাইটে লাইভ হবে না — পরে প্রকাশ করতে পারবেন।"
+      : m === "schedule" ? "বেছে দেওয়া সময়ের আগে পোস্ট লাইভ হবে না।"
+      : "সেভ করলেই লাইভ হবে (প্রায় ১ মিনিট)।";
+  }
   function fields() {
+    var m = mode();
     return {
       title: $("apTitle").value.trim(),
       slug: PE.slugify($("apSlug").value),
@@ -277,7 +309,10 @@
       cover: $("apCover").value.trim(),
       cover_credit: $("apCoverCredit").value.trim(),
       popular: $("apPopular").checked,
-      draft: $("apDraft").checked,
+      mode: m,
+      schedule_at: $("apScheduleAt").value,
+      draft: m === "draft",
+      published: m === "schedule" ? $("apScheduleAt").value : PE.nowDhaka(),
       body: $("apBody").value,
       title_en: $("apTitleEn").value.trim(),
       body_en: $("apBodyEn").value
@@ -294,16 +329,21 @@
     $("apCover").value = f.cover || "";
     $("apCoverCredit").value = f.cover_credit || "";
     $("apPopular").checked = String(f.popular) === "true";
-    $("apDraft").checked = String(f.draft) === "true";
+    var m = f.mode || (String(f.draft) === "true" ? "draft"
+      : (f.published && String(f.published).slice(0, 16) > PE.nowDhaka() ? "schedule" : "publish"));
+    $("apScheduleAt").value = f.schedule_at ||
+      (m === "schedule" ? String(f.published || "").slice(0, 16) : "");
+    setMode(m);
     $("apBody").value = f.body || "";
     $("apTitleEn").value = f.title_en || "";
     $("apBodyEn").value = f.body_en || "";
     editing = { slug: slug || "", sha: sha || "", enSha: f.enSha || "" };
     $("apEditorHeading").textContent = slug ? "✏️ পোস্ট এডিট করুন" : "✍️ নতুন পোস্ট লিখুন";
-    $("apPublishBtn").textContent = slug ? "✅ আপডেট প্রকাশ করুন" : "🚀 পোস্ট প্রকাশ করুন";
+    syncModeUI();
     resetChecklist(); renderPreview(); autosave();
   }
   function renderPreview() {
+    syncCoverPreview();
     var f = fields(), pv = $("apPreview");
     pv.innerHTML =
       (f.cover && PE.safeUrl(f.cover, true)
@@ -311,7 +351,8 @@
         : "") +
       "<h2>" + esc(f.title || "শিরোনাম এখানে আসবে") + "</h2>" +
       '<p class="ap-pv-meta">' + esc(f.category) + (f.district ? " · 📍 " + esc(f.district) : "") +
-      " · " + esc(f.date) + (f.draft ? " · ড্রাফট" : "") + "</p>" +
+      " · " + esc(f.date) + " · " + MODE_LABEL[f.mode] +
+      (f.mode === "schedule" && f.schedule_at ? " (" + esc(f.schedule_at.replace("T", " ")) + ")" : "") + "</p>" +
       (f.description ? "<p>" + esc(f.description) + "</p>" : "") +
       (f.cover_credit ? '<p class="ap-pv-credit">' + esc(f.cover_credit) + "</p>" : "") +
       (f.body.trim() ? PE.mdPreview(f.body) : '<p class="ap-empty">লেখা লিখলেই প্রিভিউ দেখাবে।</p>') +
@@ -322,6 +363,14 @@
           '<p class="ap-pv-url">English page: en/posts/' + esc(f.slug || "…") + "</p></div>"
         : "");
   }
+  function syncCoverPreview() {
+    var box = $("apCoverPreview"), url = $("apCover").value.trim();
+    var safe = url && PE.safeUrl(url, true);
+    box.innerHTML = safe
+      ? '<img src="' + esc(safe) + '" alt="কভার ছবি" referrerpolicy="no-referrer">'
+      : "🖼️ কভার ছবি বসালে এখানে দেখা যাবে";
+    $("apSlugPreview").textContent = PE.slugify($("apSlug").value) || "…";
+  }
   var CHECK_IDS = ["apCheckFacts","apCheckCosts","apCheckWarnings","apCheckImage","apCheckDisclaimer","apCheckSocial","apCheckStyle"];
   function resetChecklist() {
     CHECK_IDS.forEach(function (id) { $(id).checked = false; });
@@ -331,7 +380,7 @@
     var f = fields();
     var checked = CHECK_IDS.filter(function (id) { return $(id).checked; });
     // post-editor-এর CHECKLIST আইডি আলাদা — সংখ্যা দিয়ে মিলিয়ে দেখা
-    var st = PE.checklistState(PE.CHECKLIST.slice(0, checked.length), f.draft);
+    var st = PE.checklistState(PE.CHECKLIST.slice(0, checked.length), f.mode === "draft");
     $("apCheckCount").textContent = "(" + bnNum(checked.length) + "/" + bnNum(CHECK_IDS.length) + " টিক)";
     var h = PE.checklistHints(f), notes = [];
     notes.push(h.disclaimer ? "✓ ডিসক্লেইমার আছে" : "⚠ ডিসক্লেইমার নেই");
@@ -389,11 +438,21 @@
     }
     if (f.cover && !PE.safeUrl(f.cover, true)) { say("apStatus", "কভার ছবির ঠিকানা ঠিক নয়।"); return; }
     if (f.cover && !f.cover_credit) { say("apStatus", "কভার ছবির ক্রেডিট বাধ্যতামূলক — লেখক/লাইসেন্স লিখুন।"); $("apCoverCredit").focus(); return; }
+    if (f.mode === "schedule") {
+      if (!f.schedule_at) { say("apStatus", "শিডিউলের তারিখ-সময় বেছে দিন।"); $("apScheduleAt").focus(); return; }
+      if (f.schedule_at <= PE.nowDhaka()) {
+        say("apStatus", "শিডিউলের সময় ভবিষ্যতের হতে হবে — এখনই লাইভ করতে চাইলে “এখনই প্রকাশ” বেছে নিন।");
+        $("apScheduleAt").focus(); return;
+      }
+      f.date = f.schedule_at.slice(0, 10);
+      f.published = f.schedule_at;
+    }
     var st = updateChecklist();
     if (!st.ok) { say("apStatus", "প্রকাশের আগে ক্রস-চেক চেকলিস্টের সবগুলোতে টিক দিন।"); return; }
     if (!needToken("apStatus")) return;
     var btn = $("apPublishBtn"); btn.dataset.busy = "1"; btn.disabled = true;
-    say("apStatus", "প্রকাশ করা হচ্ছে…");
+    say("apStatus", f.mode === "draft" ? "ড্রাফট সেভ করা হচ্ছে…"
+      : f.mode === "schedule" ? "শিডিউল সেভ করা হচ্ছে…" : "প্রকাশ করা হচ্ছে…");
     var path = "content/posts/" + f.slug + ".md";
     var put = function (sha) { return putFile(path, PE.buildMarkdown(f), (sha ? "পোস্ট এডিট: " : "নতুন পোস্ট: ") + f.title, sha); };
     var start = (editing.slug === f.slug && editing.sha) ? put(editing.sha)
@@ -410,8 +469,13 @@
       $("apSlug").readOnly = true;
       try { localStorage.removeItem("vrg-admin-draft"); } catch (e) {}
       resetChecklist();
-      say("apStatus", "✅ প্রকাশ হয়েছে! সাইট তৈরি হতে প্রায় ১ মিনিট লাগবে — posts/" + f.slug +
-        (enSaved ? " · English: en/posts/" + f.slug : ""), true);
+      say("apStatus", f.mode === "draft"
+        ? "✅ ড্রাফট সেভ হয়েছে — সাইটে লাইভ হয়নি। পোস্ট তালিকা থেকে পরে এডিট করে প্রকাশ করতে পারবেন।"
+        : f.mode === "schedule"
+        ? "✅ শিডিউল সেভ হয়েছে — " + f.schedule_at.replace("T", " ") +
+          "-এর আগে পোস্ট লাইভ হবে না। সময় পার হওয়ার পর সাইট একবার rebuild হলেই লাইভ হবে (নতুন আপলোড/পোস্টে অটো হয়; না হলে GitHub Actions থেকে Build একবার চালান)।"
+        : "✅ প্রকাশ হয়েছে! সাইট তৈরি হতে প্রায় ১ মিনিট লাগবে — posts/" + f.slug +
+          (enSaved ? " · English: en/posts/" + f.slug : ""), true);
     }).catch(function (e) {
       say("apStatus", e.cancel ? "বাতিল করা হয়েছে — অন্য ঠিকানা দিন।" : ghError(e, "প্রকাশ"));
     }).then(function () { delete btn.dataset.busy; updateChecklist(); });
@@ -1034,7 +1098,10 @@
       renderPreview(); updateChecklist(); autosave();
     });
     $("apSlug").addEventListener("input", function () { $("apSlug").dataset.touched = "1"; renderPreview(); autosave(); });
-    ["apCategory","apDistrict","apDate","apDesc","apCover","apCoverCredit","apPopular","apDraft","apBody","apTitleEn","apBodyEn"]
+    document.querySelectorAll('input[name="apMode"]').forEach(function (r) {
+      r.addEventListener("change", function () { syncModeUI(); renderPreview(); updateChecklist(); autosave(); });
+    });
+    ["apCategory","apDistrict","apDate","apDesc","apCover","apCoverCredit","apPopular","apScheduleAt","apBody","apTitleEn","apBodyEn"]
       .forEach(function (id) {
         $(id).addEventListener("input", function () { renderPreview(); updateChecklist(); autosave(); });
         $(id).addEventListener("change", function () { renderPreview(); updateChecklist(); autosave(); });

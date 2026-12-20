@@ -60,7 +60,7 @@
       "category: " + yamlStr(f.category || "ভ্রমণ টিপস")];
     if (f.district) lines.push("district: " + yamlStr(f.district));
     lines.push("date: " + (f.date || todayDhaka()));
-    lines.push("published: " + new Date().toISOString().slice(0, 16));
+    lines.push("published: " + (f.published || nowDhaka()));
     if (f.description) lines.push("description: " + yamlStr(f.description));
     if (f.cover) lines.push("cover: " + yamlStr(f.cover));
     if (f.cover_credit) lines.push("cover_credit: " + yamlStr(f.cover_credit));
@@ -77,7 +77,7 @@
       "lang: en",
       "translation_of: " + yamlStr(f.slug || "")];
     if (f.date) lines.push("date: " + f.date);
-    lines.push("published: " + new Date().toISOString().slice(0, 16));
+    lines.push("published: " + (f.published || nowDhaka()));
     lines.push("---", "", String(f.body_en || "").trim(), "");
     return lines.join("\n");
   }
@@ -127,6 +127,17 @@
     try {
       return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
     } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  // এখনকার সময়, Asia/Dhaka (YYYY-MM-DDTHH:MM) — published/শিডিউলের জন্য।
+  // শিডিউল পোস্টে published ভবিষ্যতের হয়; build-এ ওই সময়ের আগে পোস্ট লুকানো থাকে।
+  function nowDhaka() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka", year: "numeric",
+        month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+        .formatToParts(new Date()), o = {};
+      parts.forEach(function (x) { o[x.type] = x.value; });
+      return o.year + "-" + o.month + "-" + o.day + "T" + (o.hour === "24" ? "00" : o.hour) + ":" + o.minute;
+    } catch (e) { return new Date().toISOString().slice(0, 16); }
   }
   // লিংক/ছবির ঠিকানা যাচাই: শুধু http/https/mailto, #অ্যাংকর ও আপেক্ষিক পথ।
   // javascript:/data:/vbscript:/প্রোটোকল-ছাড়া //অন্য-সাইট — সব বাদ।
@@ -223,7 +234,7 @@
 
   var api = { slugify: slugify, buildMarkdown: buildMarkdown, buildEnglishMarkdown: buildEnglishMarkdown, hasEnglish: hasEnglish, parseMarkdown: parseMarkdown,
     apiPayload: apiPayload, mdPreview: mdPreview, CHECKLIST: CHECKLIST,
-    checklistState: checklistState, checklistHints: checklistHints, STARTER_BODY: STARTER_BODY, b64encodeUtf8: b64encodeUtf8, b64decodeUtf8: b64decodeUtf8, safeUrl: safeUrl };
+    checklistState: checklistState, nowDhaka: nowDhaka, todayDhaka: todayDhaka, checklistHints: checklistHints, STARTER_BODY: STARTER_BODY, b64encodeUtf8: b64encodeUtf8, b64decodeUtf8: b64decodeUtf8, safeUrl: safeUrl };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.VRGPostEditor = api;
   if (typeof document === "undefined") return;

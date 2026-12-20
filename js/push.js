@@ -47,7 +47,7 @@
     if (document.querySelector('link[data-vrg-push-css]')) return;
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = siteRoot + "css/push.css?v=20261220latestfirst";
+    l.href = siteRoot + "css/push.css?v=20261220editor2";
     l.setAttribute("data-vrg-push-css", "1");
     document.head.appendChild(l);
   }

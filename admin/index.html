@@ -115,6 +115,39 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
   #apPrintReport .pr-stats{display:flex;gap:24px;flex-wrap:wrap;margin:12px 0}
   #apPrintReport .pr-stats b{color:#0d47a1;font-size:20px;display:block}
 }
+
+/* ---------- নতুন পোস্ট এডিটর (ধাপে ধাপে কার্ড + প্রিভিউ পাশে) ---------- */
+.ap-editor-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}
+.ap-step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(13,71,161,.06)}
+.ap-step-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ap-step-num{background:var(--blue);color:#fff;border-radius:50%;width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ap-step-head h3{margin:0;color:var(--blue);font-size:1.08rem}
+.ap-step-head small{display:block;color:var(--muted);font-weight:500}
+.ap-title-input{font-size:1.25rem;font-weight:700;padding:14px}
+#apBody{min-height:460px;font-size:1.05rem}
+.ap-cover-preview{margin-top:10px;border:1px dashed var(--line);border-radius:12px;overflow:hidden;background:#eef5fe;color:var(--muted);text-align:center;padding:18px}
+.ap-cover-preview img{width:100%;display:block;border-radius:8px}
+.ap-mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.ap-mode{border:2px solid var(--line);border-radius:14px;padding:16px 14px;cursor:pointer;background:#fff;margin:0;font-weight:500;transition:border-color .15s,background .15s}
+.ap-mode:hover{border-color:var(--blue2)}
+.ap-mode input{width:auto;margin:0 6px 0 0;accent-color:var(--blue)}
+.ap-mode b{display:block;font-size:1.05rem;color:var(--ink)}
+.ap-mode small{display:block;color:var(--muted);margin-top:4px;line-height:1.55}
+.ap-mode-on{border-color:var(--blue);background:#eef5fe;box-shadow:0 2px 10px rgba(13,71,161,.12)}
+.ap-mode-on b{color:var(--blue)}
+.ap-schedule-box{margin-top:14px;background:#eef5fe;border:1px solid var(--line);border-radius:12px;padding:14px}
+.ap-schedule-box input[type=datetime-local]{max-width:320px}
+.ap-publish-bar{position:sticky;bottom:0;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 18px rgba(13,71,161,.10);z-index:5}
+.ap-publish-bar .ap-btn{font-size:1.05rem;padding:12px 22px}
+.ap-publish-bar .ap-note{margin:0;flex:1;min-width:200px}
+.ap-preview-card{position:sticky;top:14px}
+.ap-preview{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:10px;background:#fff;max-height:calc(100vh - 150px);overflow:auto}
+.ap-preview h2{color:var(--ink);line-height:1.45}
+.ap-status-badge{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:700;font-size:.85rem;background:#e8f1fc;color:var(--blue)}
+.ap-status-badge.ap-badge-draft{background:#fff3d6;color:#7a5b00}
+.ap-status-badge.ap-badge-schedule{background:#e3f0ff;color:var(--blue)}
+@media(max-width:900px){.ap-editor-layout{grid-template-columns:1fr}.ap-preview-card{position:static}.ap-preview{max-height:none}.ap-mode-grid{grid-template-columns:1fr}}
+
 @media(max-width:720px){.ap-role-form{grid-template-columns:1fr}}
 @media(max-width:720px){.ap-grid2,.ap-filters,.ap-dash-grid{grid-template-columns:1fr}.ap-head h1{font-size:1.15rem}.ap-stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.ap-view-tools{grid-template-columns:1fr 1fr}.ap-view-tools input{grid-column:1/-1}.ap-view-row{grid-template-columns:36px 1fr auto;gap:9px}.ap-view-rank{width:32px;height:32px}}
 </style>
@@ -266,6 +299,17 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
           <p>মূল অ্যাডমিন (habibexpress4@gmail.com) সবসময় Admin — তাঁকে সরানো বা নামানো যায় না। রোল যোগ/বদল/সরানো শুধু মূল অ্যাডমিনই করতে পারেন।</p>
         </details>
         <details>
+          <summary>🕐 শিডিউল পোস্ট অটো-লাইভ করা — একবারের সেটআপ</summary>
+          <p>শিডিউল পোস্টের নিয়ম: <b>শিডিউলের সময়ের আগে পোস্ট লাইভ হয় না</b> (লুকানো থাকে), সময় পার হলে <b>পরের rebuild-এ</b> লাইভ হয়। নতুন পোস্ট/আপলোড দিলে rebuild নিজে নিজেই হয়। কিছু না দিলেও যাতে শিডিউল পোস্ট নিজে নিজে লাইভ হয়, সেজন্য প্রতি ঘণ্টায় অটো-rebuild চালু করা যায় — একবারের কাজ, PC থেকে:</p>
+          <ol>
+            <li><a href="https://github.com/Habib2k30/vromon-ar-golpo/actions" target="_blank" rel="noopener">GitHub → Actions</a> পেজে যান, বাম দিকে <b>Build and deploy website</b> বেছে নিন।</li>
+            <li>workflow ফাইলটা (<b>.github/workflows/build.yml</b>) খুলে <b>✏️ Edit</b> চাপুন।</li>
+            <li><b>workflow_dispatch:</b> লাইনের ঠিক নিচে এই দুই লাইন বসান:<br><code>  schedule:</code><br><code>    - cron: "5 * * * *"</code></li>
+            <li><b>Commit changes</b> চাপুন। ব্যাস — এরপর প্রতি ঘণ্টায় সাইট নিজে rebuild হবে, শিডিউল পোস্ট সময় পার হলেই পরের ঘণ্টার মধ্যে লাইভ হবে।</li>
+          </ol>
+          <p class="ap-note">এই সেটআপ না করলেও শিডিউল কাজ করে — শুধু সময় পার হওয়ার পর একবার নিজে Build চালাতে (বা যেকোনো আপলোড/পোস্ট দিতে) হবে।</p>
+        </details>
+        <details>
           <summary>🔔 পুশ নোটিফিকেশন পাঠানো (নতুন পোস্টের খবর)</summary>
           <p><b>একবারের সেটআপ (PC থেকে):</b></p>
           <ol>
@@ -299,19 +343,29 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
     </section>
 
     <section data-ap-page="editor" hidden>
-      <div class="ap-card">
-        <h2 id="apEditorHeading">✍️ নতুন পোস্ট লিখুন</h2>
-        <form id="apEditorForm">
+      <div class="ap-card" style="margin-bottom:16px">
+        <h2 id="apEditorHeading" style="margin-bottom:4px">✍️ নতুন পোস্ট লিখুন</h2>
+        <p class="ap-note" style="margin:0">ধাপে ধাপে সাজানো — ১. শিরোনাম ও তথ্য → ২. ছবি → ৩. মূল লেখা → ৪. প্রকাশ। ডান পাশে (মোবাইলে নিচে) লাইভ প্রিভিউ দেখা যাবে। লেখা এই ব্রাউজারে অটোসেভ হয়।</p>
+      </div>
+      <div class="ap-editor-layout">
+      <form id="apEditorForm">
+        <div class="ap-step">
+          <div class="ap-step-head"><span class="ap-step-num">১</span><h3>শিরোনাম ও তথ্য<small>পাঠক প্রথমে এগুলোই দেখবেন</small></h3></div>
           <label for="apTitle">শিরোনাম *</label>
-          <input id="apTitle" required>
+          <input id="apTitle" class="ap-title-input" placeholder="যেমন: কবি গোলাম মোস্তফার বাড়ি, মনোহরপুর, ঝিনাইদহ — কীভাবে যাবেন, কী দেখবেন" required>
           <div class="ap-grid2">
-            <div><label for="apSlug">ইংরেজি ঠিকানা (slug) *</label><input id="apSlug" placeholder="new-place-guide"></div>
+            <div><label for="apSlug">ইংরেজি ঠিকানা (slug) *</label><input id="apSlug" placeholder="new-place-guide"><small class="ap-note">ঠিকানা হবে: posts/<span id="apSlugPreview">…</span></small></div>
             <div><label for="apDate">তারিখ</label><input id="apDate" type="date"></div>
             <div><label for="apCategory">ক্যাটাগরি</label><select id="apCategory"></select></div>
             <div><label for="apDistrict">জেলা</label><select id="apDistrict"></select></div>
           </div>
           <label for="apDesc">SEO বর্ণনা</label>
-          <textarea id="apDesc" rows="2"></textarea>
+          <textarea id="apDesc" rows="2" placeholder="Google-এ দেখানোর জন্য এক-দুই লাইনের বর্ণনা"></textarea>
+        </div>
+
+        <div class="ap-step">
+          <div class="ap-step-head"><span class="ap-step-num">২</span><h3>ছবি<small>নিজের তোলা বা কপিরাইটমুক্ত ছবি, ক্রেডিট বাধ্যতামূলক। ছবি না পেলে ওই জায়গার ম্যাপের ছবি দিন</small></h3></div>
+          <div class="ap-cover-preview" id="apCoverPreview">🖼️ কভার ছবি বসালে এখানে দেখা যাবে</div>
           <label for="apCover">কভার ছবির ঠিকানা</label>
           <input id="apCover" placeholder="images/uploads/… বা https://…">
           <label for="apCoverCredit">কভার ছবির ক্রেডিট * (লেখক/লাইসেন্স)</label>
@@ -320,7 +374,10 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
             <div><label for="apCoverFile">কভার ছবি আপলোড (নিজের/কপিরাইটমুক্ত)</label><input id="apCoverFile" type="file" accept="image/*"></div>
             <button type="button" class="ap-btn ap-btn-ghost" id="apCoverUploadBtn">আপলোড করুন</button>
           </div>
-          <label for="apBody">মূল লেখা *</label>
+        </div>
+
+        <div class="ap-step">
+          <div class="ap-step-head"><span class="ap-step-num">৩</span><h3>মূল লেখা<small>সহজ বাংলা, হেডিং দিয়ে ভাগ করে লিখুন</small></h3></div>
           <div class="ap-toolbar">
             <button type="button" data-ap-tool="bold"><b>B</b></button>
             <button type="button" data-ap-tool="italic"><i>I</i></button>
@@ -331,7 +388,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
             <button type="button" data-ap-tool="link">লিংক</button>
             <button type="button" data-ap-tool="table">খরচের টেবিল</button>
           </div>
-          <textarea id="apBody"></textarea>
+          <textarea id="apBody" placeholder="এখানে মূল লেখা লিখুন…"></textarea>
           <div class="ap-inline">
             <div><label for="apBodyFile">লেখার ভেতরে ছবি আপলোড</label><input id="apBodyFile" type="file" accept="image/*"></div>
             <div><label for="apBodyCredit">ছবির ক্রেডিট *</label><input id="apBodyCredit" placeholder="ছবি: নাম (লাইসেন্স)"></div>
@@ -345,9 +402,34 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
             <label for="apBodyEn">English content</label>
             <textarea id="apBodyEn" lang="en" style="min-height:260px;line-height:1.8" placeholder="Write the English version here… ## headings, **bold**, - lists and tables work the same way."></textarea>
           </details>
+        </div>
+
+        <div class="ap-step">
+          <div class="ap-step-head"><span class="ap-step-num">৪</span><h3>প্রকাশ<small>ড্রাফট, শিডিউল নাকি এখনই প্রকাশ — একটা বেছে নিন</small></h3></div>
+          <div class="ap-mode-grid" role="radiogroup" aria-label="প্রকাশের ধরন">
+            <label class="ap-mode" data-ap-mode-card="draft">
+              <input type="radio" name="apMode" value="draft">
+              <b>📝 ড্রাফট</b>
+              <small>সেভ থাকবে, সাইটে লাইভ হবে না। পরে এডিট করে প্রকাশ করতে পারবেন। ক্রস-চেক টিক ছাড়াই সেভ চলবে।</small>
+            </label>
+            <label class="ap-mode" data-ap-mode-card="schedule">
+              <input type="radio" name="apMode" value="schedule">
+              <b>🕐 শিডিউল</b>
+              <small>তারিখ-সময় বেছে দিন — ওই সময়ের আগে পোস্ট লাইভ হবে না, লুকানো থাকবে।</small>
+            </label>
+            <label class="ap-mode" data-ap-mode-card="publish">
+              <input type="radio" name="apMode" value="publish" checked>
+              <b>🚀 এখনই প্রকাশ</b>
+              <small>সেভ করলেই সাইটে লাইভ হবে (তৈরি হতে প্রায় ১ মিনিট)।</small>
+            </label>
+          </div>
+          <div class="ap-schedule-box" id="apScheduleBox" hidden>
+            <label for="apScheduleAt">🕐 কখন লাইভ হবে? (বাংলাদেশের সময়) *</label>
+            <input id="apScheduleAt" type="datetime-local">
+            <p class="ap-note" style="margin:8px 0 0">সৎভাবে জেনে রাখুন: শিডিউলের সময় পার হওয়ার পর সাইট <b>একবার rebuild হলেই</b> পোস্ট লাইভ হবে। নতুন পোস্ট/আপলোড দিলে rebuild নিজে নিজেই হয়; কিছু না দিলে GitHub Actions থেকে <b>Build and deploy website</b> একবার চালাতে হবে। প্রতি ঘণ্টায় অটো-rebuild চালু করতে GitHub-এর ওয়েবসাইটে <b>build.yml</b> ফাইলে একবার <b>schedule</b> লাইন বসাতে হবে (ড্যাশবোর্ডের নোট দেখুন) — তার আগে শিডিউল মানে “সময়ের আগে লাইভ হবে না”, ঠিক ওই মিনিটেই লাইভ হওয়ার গ্যারান্টি নয়।</p>
+          </div>
           <div class="ap-check-inline">
-            <label><input type="checkbox" id="apPopular"> ⭐ জনপ্রিয়</label>
-            <label><input type="checkbox" id="apDraft"> ড্রাফট (লাইভ হবে না)</label>
+            <label><input type="checkbox" id="apPopular"> ⭐ জনপ্রিয় পোস্ট হিসেবে দেখান</label>
           </div>
           <p class="ap-note" id="apAutosave"></p>
           <div class="ap-check">
@@ -361,12 +443,17 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
             <label><input type="checkbox" id="apCheckStyle"> সহজ বাংলা, মাঝখানে “ভ্রমণ আর গল্প” উল্লেখ আছে</label>
             <p class="ap-note" id="apCheckHint"></p>
           </div>
-          <div class="ap-btn-row">
-            <button class="ap-btn" type="submit" id="apPublishBtn">🚀 পোস্ট প্রকাশ করুন</button>
+          <div class="ap-publish-bar">
+            <button class="ap-btn" type="submit" id="apPublishBtn">🚀 এখনই প্রকাশ করুন</button>
+            <p class="ap-note" id="apModeNote"></p>
           </div>
-        </form>
-        <h3>প্রিভিউ</h3>
+        </div>
+      </form>
+      <div class="ap-card ap-preview-card">
+        <h2 style="margin-bottom:0">👀 প্রিভিউ</h2>
+        <p class="ap-note" style="margin:4px 0 0">পাঠক যেভাবে দেখবেন, মোটামুটি সেভাবেই।</p>
         <div class="ap-preview" id="apPreview"></div>
+      </div>
       </div>
     </section>
 
@@ -517,10 +604,10 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
   </div>
 </div>
 <div id="apPrintReport" aria-hidden="true"></div>
-<script src="../js/admin-posts.js?v=20261220latestfirst"></script>
-<script src="../js/post-editor.js?v=20261220latestfirst"></script>
-<script src="../js/auth.js?v=20261220latestfirst"></script>
-<script src="../js/admin-stats.js?v=20261220latestfirst"></script>
-<script src="../js/admin-panel.js?v=20261220latestfirst"></script>
+<script src="../js/admin-posts.js?v=20261220editor2"></script>
+<script src="../js/post-editor.js?v=20261220editor2"></script>
+<script src="../js/auth.js?v=20261220editor2"></script>
+<script src="../js/admin-stats.js?v=20261220editor2"></script>
+<script src="../js/admin-panel.js?v=20261220editor2"></script>
 </body>
 </html>
