@@ -511,28 +511,128 @@
   }
 
   // ---------- ভিউ ----------
+  var viewRows = null; // সর্বশেষ লোড করা ভিউ তালিকা (সার্চে আবার লোড নয়)
+  function bnPct(part, total) {
+    if (!total) return bnNum(0) + "%";
+    var p = Math.round((part / total) * 1000) / 10;
+    return bnNum(p % 1 ? p.toFixed(1) : String(p)) + "%";
+  }
+  function setViewStat(id, text) { var el = $(id); if (el) el.textContent = text; }
+  function drawViewList() {
+    var box = $("apViewsList");
+    if (!viewRows) return;
+    var q = (($("apViewSearch") || {}).value || "").trim().toLowerCase();
+    var rows = viewRows.filter(function (r) {
+      if (!q) return true;
+      return (r.title + " " + r.slug + " " + r.category + " " + r.district).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!viewRows.length) {
+      box.innerHTML = '<p class="ap-empty">এখনো ভিউ জমেনি। Firestore Rules Publish করা না থাকলে ভিউ গুনবে না — ড্যাশবোর্ডের নোট দেখুন।</p>';
+      return;
+    }
+    if (!rows.length) {
+      box.innerHTML = '<p class="ap-empty">এই খোঁজে ভিউ পাওয়া কোনো পোস্ট মিলল না।</p>';
+      return;
+    }
+    var total = viewRows.reduce(function (a, r) { return a + r.count; }, 0);
+    var max = viewRows[0].count || 1;
+    box.innerHTML =
+      (q ? '<p class="ap-note">খোঁজে মিলেছে ' + bnNum(rows.length) + "টি পোস্ট।</p>" : "") +
+      rows.slice(0, 100).map(function (r) {
+        var meta = [r.category, r.district].filter(Boolean).join(" · ");
+        return '<div class="ap-view-row">' +
+          '<span class="ap-view-rank">' + bnNum(r.rank) + "</span>" +
+          '<div class="ap-view-main"><b>' + esc(r.title) + "</b>" +
+          "<small>" + esc(meta ? meta + " · " : "") + "posts/" + esc(r.slug) +
+          ' · <a href="../posts/' + esc(r.slug) + '" target="_blank" rel="noopener">দেখুন</a></small>' +
+          '<div class="ap-bar"><i style="width:' + Math.max(3, Math.round((r.count / max) * 100)) + '%"></i></div></div>' +
+          '<div class="ap-view-num"><b>' + bnNum(r.count) + "</b><small>মোটের " + bnPct(r.count, total) + "</small></div>" +
+          "</div>";
+      }).join("") +
+      (rows.length > 100 ? '<p class="ap-note">প্রথম ১০০টি দেখানো হচ্ছে — বাকিগুলো সার্চে খুঁজুন।</p>' : "");
+  }
+  function drawViewCats(posts, bySlug, total) {
+    var box = $("apViewCats");
+    var cats = {};
+    posts.forEach(function (p) {
+      var c = p.category || "অন্যান্য";
+      if (!cats[c]) cats[c] = { name: c, views: 0, viewed: 0, posts: 0 };
+      cats[c].posts++;
+      var n = bySlug[p.slug] || 0;
+      if (n > 0) { cats[c].views += n; cats[c].viewed++; }
+    });
+    // তালিকার বাইরের slug (মুছা/নাম বদলানো পোস্ট) আলাদা করে সৎভাবে
+    var known = {};
+    posts.forEach(function (p) { known[p.slug] = true; });
+    var outside = 0, outsidePosts = 0;
+    Object.keys(bySlug).forEach(function (s) {
+      if (!known[s] && bySlug[s] > 0) { outside += bySlug[s]; outsidePosts++; }
+    });
+    var list = Object.keys(cats).map(function (k) { return cats[k]; })
+      .sort(function (a, b) { return b.views - a.views; });
+    if (outside > 0) list.push({ name: "তালিকার বাইরে (মুছা/বদলানো পোস্ট)", views: outside, viewed: outsidePosts, posts: outsidePosts });
+    var max = list.reduce(function (a, c) { return Math.max(a, c.views); }, 0) || 1;
+    box.innerHTML = list.map(function (c) {
+      return '<div class="ap-cat-row"><div class="ap-cat-head"><b>' + esc(c.name) + "</b>" +
+        "<span><b>" + bnNum(c.views) + "</b> ভিউ · মোটের " + bnPct(c.views, total) + "</span></div>" +
+        "<small>ভিউ পেয়েছে " + bnNum(c.viewed) + "/" + bnNum(c.posts) + "টি পোস্ট</small>" +
+        '<div class="ap-bar"><i style="width:' + (c.views ? Math.max(3, Math.round((c.views / max) * 100)) : 0) + '%"></i></div></div>';
+    }).join("");
+  }
   function renderViews() {
     var box = $("apViewsList");
-    if (!window.VRGAuth || !VRGAuth.loadViews) { box.innerHTML = '<p class="ap-empty">ভিউ পাওয়া যাচ্ছে না।</p>'; return; }
+    if (!window.VRGAuth || !VRGAuth.loadViews) {
+      box.innerHTML = '<p class="ap-empty">ভিউ পাওয়া যাচ্ছে না।</p>';
+      $("apViewCats").innerHTML = '<p class="ap-empty">ভিউ পাওয়া যাচ্ছে না।</p>';
+      return;
+    }
     box.innerHTML = '<p class="ap-empty">লোড হচ্ছে…</p>';
+    $("apViewCats").innerHTML = '<p class="ap-empty">লোড হচ্ছে…</p>';
+    // রেজিস্টার্ড ইউজার ও সাবস্ক্রাইবার — না পেলে সৎভাবে "—"
+    if (VRGAuth.loadAllUsers) {
+      VRGAuth.loadAllUsers().then(function (users) {
+        setViewStat("apViewUsers", bnNum(users.length));
+      }).catch(function () { setViewStat("apViewUsers", "—"); });
+    }
+    if (VRGAuth.loadPushCount) {
+      VRGAuth.loadPushCount().then(function (n) {
+        setViewStat("apViewPush", bnNum(n));
+      }).catch(function () { setViewStat("apViewPush", "—"); });
+    }
     VRGAuth.loadViews().then(function (views) {
       viewsData = views;
-      var titles = {};
-      (window.ADMIN_POSTS || []).forEach(function (p) { titles[p.slug] = p.title; });
-      var rows = Object.keys(views).map(function (s) { return { slug: s, count: views[s] }; })
+      var posts = window.ADMIN_POSTS || [];
+      var info = {};
+      posts.forEach(function (p) { info[p.slug] = p; });
+      var bySlug = {};
+      Object.keys(views).forEach(function (s) { bySlug[s] = Number(views[s]) || 0; });
+      viewRows = Object.keys(bySlug)
+        .filter(function (s) { return bySlug[s] > 0; })
+        .map(function (s) {
+          var p = info[s] || {};
+          return { slug: s, count: bySlug[s], title: p.title || s,
+            category: p.category || "", district: p.district || "" };
+        })
         .sort(function (a, b) { return b.count - a.count; });
-      if (!rows.length) {
-        box.innerHTML = '<p class="ap-empty">এখনো ভিউ জমেনি। Firestore Rules Publish করা না থাকলে ভিউ গুনবে না — ড্যাশবোর্ডের নোট দেখুন।</p>';
-        return;
-      }
-      var total = rows.reduce(function (a, r) { return a + r.count; }, 0);
-      box.innerHTML = '<p class="ap-note">মোট আনুমানিক ভিউ: <b>' + bnNum(total) + "</b> (" + bnNum(rows.length) + "টি পোস্টে)</p>" +
-        rows.slice(0, 100).map(function (r) {
-          return '<div class="ap-row"><div class="ap-row-main"><b>' + esc(titles[r.slug] || r.slug) + "</b><small>posts/" + esc(r.slug) + "</small></div>" +
-            '<b class="ap-view-count">' + bnNum(r.count) + "</b></div>";
-        }).join("");
+      viewRows.forEach(function (r, i) { r.rank = i + 1; });
+      var total = viewRows.reduce(function (a, r) { return a + r.count; }, 0);
+      var viewedKnown = posts.filter(function (p) { return (bySlug[p.slug] || 0) > 0; }).length;
+      var noView = posts.length - viewedKnown;
+      setViewStat("apViewTotal", bnNum(total));
+      setViewStat("apViewPosts", bnNum(viewRows.length));
+      setViewStat("apViewPostsNote", "মোট " + bnNum(posts.length) + "টি পোস্টের মধ্যে");
+      setViewStat("apViewAvg", viewRows.length ? bnNum(Math.round((total / viewRows.length) * 10) / 10) : "—");
+      setViewStat("apViewNone", bnNum(noView));
+      setViewStat("apViewNoneNote", posts.length ? "মোট পোস্টের " + bnPct(noView, posts.length) : "");
+      setViewStat("apViewUpdated", "সর্বশেষ হালনাগাদ: এইমাত্র · হিসাব Firestore থেকে লাইভ পড়া।");
+      drawViewList();
+      drawViewCats(posts, bySlug, total);
     }).catch(function () {
+      viewRows = null;
+      ["apViewTotal", "apViewPosts", "apViewAvg", "apViewNone"].forEach(function (id) { setViewStat(id, "—"); });
+      setViewStat("apViewUpdated", "");
       box.innerHTML = '<p class="ap-empty">ভিউ পড়া যায়নি — Firestore Rules Publish করা হয়েছে কিনা দেখুন (ড্যাশবোর্ডের নোট)।</p>';
+      $("apViewCats").innerHTML = '<p class="ap-empty">ভিউ পড়া যায়নি।</p>';
     });
   }
 
@@ -633,6 +733,8 @@
       try { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); } catch (e) {}
       renderDash(); say("apStatus", "টোকেন মুছে ফেলা হয়েছে।");
     });
+    $("apViewSearch").addEventListener("input", drawViewList);
+    $("apViewRefresh").addEventListener("click", renderViews);
     $("apPostSearch").addEventListener("input", renderPosts);
     $("apPostCat").addEventListener("change", renderPosts);
     $("apPostDist").addEventListener("change", renderPosts);

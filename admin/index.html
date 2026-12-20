@@ -78,7 +78,23 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .ap-links a{background:#e8f1fc;color:var(--blue);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;text-decoration:none}
 .ap-links a:hover{background:var(--blue);color:#fff}
 .ap-card h2{margin-top:0;color:var(--blue);font-size:1.15rem}
-@media(max-width:720px){.ap-grid2,.ap-filters,.ap-dash-grid{grid-template-columns:1fr}.ap-head h1{font-size:1.15rem}.ap-stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}}
+.ap-view-tools{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;margin:14px 0 4px}
+.ap-view-tools .ap-btn{white-space:nowrap}
+.ap-view-row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}
+.ap-view-rank{background:#e8f1fc;color:var(--blue);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ap-view-row:first-child .ap-view-rank{background:var(--blue);color:#fff}
+.ap-view-main{min-width:0}
+.ap-view-main b{display:block}
+.ap-view-main small{display:block;color:var(--muted)}
+.ap-bar{height:9px;background:#e8f1fc;border-radius:999px;overflow:hidden;margin-top:6px}
+.ap-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));border-radius:999px;min-width:3px}
+.ap-view-num{text-align:right;white-space:nowrap}
+.ap-view-num b{display:block;font-size:1.25rem;color:var(--blue);line-height:1.3}
+.ap-view-num small{color:var(--muted)}
+.ap-cat-row{padding:10px 0;border-bottom:1px solid var(--line)}
+.ap-cat-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ap-cat-head small{color:var(--muted)}
+@media(max-width:720px){.ap-grid2,.ap-filters,.ap-dash-grid{grid-template-columns:1fr}.ap-head h1{font-size:1.15rem}.ap-stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.ap-view-tools{grid-template-columns:1fr 1fr}.ap-view-tools input{grid-column:1/-1}.ap-view-row{grid-template-columns:36px 1fr auto;gap:9px}.ap-view-rank{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -373,8 +389,32 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
     <section data-ap-page="views" hidden>
       <div class="ap-card">
         <h2>👁️ পোস্টের ভিউ (আনুমানিক)</h2>
-        <p class="ap-note">একই ব্রাউজারে দিনে একবার গোনা হয়, বটে কিছু বাড়তি গুনতে পারে। সঠিক হিসাব <a href="https://analytics.google.com/" target="_blank" rel="noopener">GA4</a>-তে।</p>
-        <div id="apViewsList"></div>
+        <p class="ap-note">একই ব্রাউজারে দিনে একবার গোনা হয়, বটে কিছু বাড়তি গুনতে পারে — তাই এই হিসাব আনুমানিক। সঠিক হিসাব (কতজন এলেন, কোথা থেকে এলেন, কোন পেজে কতক্ষণ থাকলেন) <a href="https://analytics.google.com/" target="_blank" rel="noopener">GA4</a>-তে পাবেন।</p>
+        <div class="ap-stats" id="apViewStats">
+          <div class="ap-stat"><b id="apViewTotal">—</b>মোট আনুমানিক ভিউ</div>
+          <div class="ap-stat"><b id="apViewPosts">—</b>ভিউ পাওয়া পোস্ট<small id="apViewPostsNote"></small></div>
+          <div class="ap-stat"><b id="apViewAvg">—</b>গড় ভিউ<small>ভিউ পাওয়া পোস্ট প্রতি</small></div>
+          <div class="ap-stat"><b id="apViewNone">—</b>ভিউ নেই এমন পোস্ট<small id="apViewNoneNote"></small></div>
+          <div class="ap-stat"><b id="apViewUsers">—</b>রেজিস্টার্ড ইউজার</div>
+          <div class="ap-stat"><b id="apViewPush">—</b>নোটিফিকেশন সাবস্ক্রাইবার</div>
+        </div>
+        <div class="ap-view-tools">
+          <input id="apViewSearch" type="search" placeholder="পোস্ট খুঁজুন (নাম/জেলা/ক্যাটাগরি/slug)…" aria-label="ভিউ তালিকায় পোস্ট খুঁজুন">
+          <button type="button" class="ap-btn ap-btn-ghost" id="apViewRefresh">🔄 রিফ্রেশ</button>
+          <a class="ap-btn" href="https://analytics.google.com/" target="_blank" rel="noopener">GA4-তে সঠিক হিসাব</a>
+        </div>
+        <p class="ap-note" id="apViewUpdated"></p>
+      </div>
+      <div class="ap-dash-grid">
+        <div class="ap-card">
+          <h2>🏆 সবচেয়ে বেশি দেখা পোস্ট</h2>
+          <div id="apViewsList"><p class="ap-empty">লোড হচ্ছে…</p></div>
+        </div>
+        <div class="ap-card">
+          <h2>🗂️ ক্যাটাগরি অনুযায়ী ভিউ</h2>
+          <div id="apViewCats"><p class="ap-empty">লোড হচ্ছে…</p></div>
+          <p class="ap-note">কোন ধরনের লেখা বেশি পড়া হচ্ছে, এখান থেকে বোঝা যাবে — সেই ধরনের লেখা আরও দিলে ভিউ বাড়তে পারে।</p>
+        </div>
       </div>
     </section>
 
@@ -388,10 +428,10 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
     </section>
   </div>
 </div>
-<script src="../js/admin-posts.js?v=20261220cards"></script>
-<script src="../js/post-editor.js?v=20261220cards"></script>
-<script src="../js/auth.js?v=20261220cards"></script>
-<script src="../js/admin-stats.js?v=20261220cards"></script>
-<script src="../js/admin-panel.js?v=20261220cards"></script>
+<script src="../js/admin-posts.js?v=20261220viewsinfo"></script>
+<script src="../js/post-editor.js?v=20261220viewsinfo"></script>
+<script src="../js/auth.js?v=20261220viewsinfo"></script>
+<script src="../js/admin-stats.js?v=20261220viewsinfo"></script>
+<script src="../js/admin-panel.js?v=20261220viewsinfo"></script>
 </body>
 </html>
