@@ -317,7 +317,7 @@
       body_en: $("apBodyEn").value
     };
   }
-  function fillEditor(f, slug, sha) {
+  function fillEditor(f, slug, sha, skipAutosave) {
     $("apTitle").value = f.title || "";
     $("apSlug").value = slug || "";
     $("apSlug").readOnly = !!slug;
@@ -339,7 +339,23 @@
     editing = { slug: slug || "", sha: sha || "", enSha: f.enSha || "" };
     $("apEditorHeading").textContent = slug ? "✏️ পোস্ট এডিট করুন" : "✍️ নতুন পোস্ট লিখুন";
     syncModeUI();
-    resetChecklist(); renderPreview(); autosave();
+    resetChecklist(); renderPreview();
+    if (!skipAutosave) autosave();
+  }
+  // প্রকাশ সফল হলে সব ঘর ফাঁকা করে নতুন পোস্টের জন্য তৈরি রাখা হয় —
+  // শিরোনাম/slug/লেখা/কভার/ক্রেডিট/English/ছবি আপলোড/চেকলিস্ট/
+  // অটোসেভ সব মুছে যায়, যাতে আগের পোস্ট ভুল করে আবার না যায়।
+  function resetEditorForNewPost() {
+    fillEditor({ category: "ভ্রমণ টিপস", date: PE.todayDhaka ? PE.todayDhaka() : "",
+      mode: "publish" }, "", "", true);
+    delete $("apSlug").dataset.touched;
+    $("apCoverFile").value = "";
+    $("apBodyFile").value = "";
+    $("apBodyCredit").value = "";
+    var en = $("apEnglishBox"); if (en) en.open = false;
+    try { localStorage.removeItem("vrg-admin-draft"); } catch (e) {}
+    $("apAutosave").textContent = "নতুন পোস্টের জন্য সব ঘর ফাঁকা করা হয়েছে।";
+    renderPreview(); updateChecklist();
   }
   function renderPreview() {
     syncCoverPreview();
@@ -465,16 +481,22 @@
       editing.slug = f.slug; editing.sha = (res.content && res.content.sha) || "";
       return syncEnglish(f);
     }).then(function (enSaved) {
-      $("apSlug").readOnly = true;
-      try { localStorage.removeItem("vrg-admin-draft"); } catch (e) {}
-      resetChecklist();
+      if (f.mode === "publish") {
+        // প্রকাশ হয়ে গেছে — ঘর ফাঁকা করে নতুন পোস্টের জন্য তৈরি
+        resetEditorForNewPost();
+      } else {
+        $("apSlug").readOnly = true;
+        try { localStorage.removeItem("vrg-admin-draft"); } catch (e) {}
+        resetChecklist();
+      }
       say("apStatus", f.mode === "draft"
         ? "✅ ড্রাফট সেভ হয়েছে — সাইটে লাইভ হয়নি। পোস্ট তালিকা থেকে পরে এডিট করে প্রকাশ করতে পারবেন।"
         : f.mode === "schedule"
         ? "✅ শিডিউল সেভ হয়েছে — " + f.schedule_at.replace("T", " ") +
           "-এর আগে পোস্ট লাইভ হবে না। সময় পার হওয়ার পর সাইট একবার rebuild হলেই লাইভ হবে (নতুন আপলোড/পোস্টে অটো হয়; না হলে GitHub Actions থেকে Build একবার চালান)।"
         : "✅ প্রকাশ হয়েছে! সাইট তৈরি হতে প্রায় ১ মিনিট লাগবে — posts/" + f.slug +
-          (enSaved ? " · English: en/posts/" + f.slug : ""), true);
+          (enSaved ? " · English: en/posts/" + f.slug : "") +
+          " · নতুন পোস্টের জন্য সব ঘর ফাঁকা করা হয়েছে।", true);
     }).catch(function (e) {
       say("apStatus", e.cancel ? "বাতিল করা হয়েছে — অন্য ঠিকানা দিন।" : ghError(e, "প্রকাশ"));
     }).then(function () { delete btn.dataset.busy; updateChecklist(); });
