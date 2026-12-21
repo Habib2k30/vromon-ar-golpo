@@ -23,3 +23,17 @@
 .plan-note{background:#fff8e1;border:1px solid #f0d48a;border-radius:10px;padding:13px 16px;margin:16px 0}
 .plan-warn{background:#fdecea;border-color:#f2b8b5}
 @media(max-width:560px){.plan-form{padding:16px}.plan-table th,.plan-table td{padding:8px;font-size:.95rem}}
+
+/* আজ কোথায় যাব? — where-today.html */
+.where-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin:18px 0}
+.where-card{border:1px solid var(--line,#e8e8e8);border-radius:14px;background:#fff;overflow:hidden;box-shadow:var(--shadow-sm,0 2px 10px rgba(0,0,0,.06));display:flex;flex-direction:column}
+.where-thumb{display:block;aspect-ratio:16/9;background:#eef5fe}
+.where-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.where-body{padding:16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.where-rank{margin:0;color:#0d47a1;font-weight:700;font-size:.9rem}
+.where-body h3{margin:0;color:#1a1a1a}
+.where-body h3 a{color:#1a1a1a;text-decoration:none}
+.where-body h3 a:hover{color:#0d47a1;text-decoration:underline}
+.where-meta{margin:0;color:#4e5c6b}
+.where-why{margin:0;color:#0d47a1;font-weight:600}
+.where-btn{margin-top:auto;align-self:flex-start}

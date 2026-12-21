@@ -4409,3 +4409,8 @@ main{animation:vrgPageIn .55s ease both}
 /* hairline সরানো — সেকশনের নিচের বর্ডার ও ফুটারের ওপরের নীল লাইন নেই */
 .home-holiday-section{border-bottom:0}
 .site-footer::before{display:none}
+
+/* হিরোতে আজ কোথায় যাব? লিংক — জনপ্রিয় রুটের চিপের মতোই */
+.hero-tags a.hero-where-link{background:#0d47a1;color:#fff;border:1px solid #0d47a1;padding:6px 17px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;box-shadow:0 5px 16px rgba(18,67,124,.18);transition:transform .2s,background .2s,color .2s}
+.hero-tags a.hero-where-link:hover{background:#141414;border-color:#141414;color:#42a5f5;transform:translateY(-2px)}
+.toolbox-head-links{display:flex;gap:18px;flex-wrap:wrap}

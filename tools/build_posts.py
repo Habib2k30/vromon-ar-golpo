@@ -295,6 +295,8 @@ def build_search_index(posts):
          "ট্রিপ প্ল্যানার পরিকল্পনা বাজেট প্ল্যান itinerary planner trip plan দিন অনুযায়ী"),
         ("gallery", "ছবির গ্যালারি",
          "ছবির গ্যালারি ছবি ফটো গ্যালারি gallery photo photos chobi"),
+        ("where-today", "আজ কোথায় যাব",
+         "আজ কোথায় যাব কোথায় ঘুরতে যাব বাজেট সময় সাজেশন aj kothay jabo where to go today suggestion"),
     ]
     for _slug, _cat, _kw in _feature_pages:
         _page = ROOT / f"{_slug}.html"
@@ -943,6 +945,7 @@ def hero_search_home():
         <button type="button" data-search="সুন্দরবন">ঢাকা → সুন্দরবন</button>
         <button type="button" data-search="কুয়াকাটা">ঢাকা → কুয়াকাটা</button>
         <button type="button" data-search="বান্দরবান">ঢাকা → বান্দরবান</button>
+        <a class="hero-where-link" href="where-today">🧭 আজ কোথায় যাব?</a>
       </div>
       <!-- HERO-SEARCH-END -->"""
     text = idx.read_text(encoding="utf-8")
@@ -2133,7 +2136,7 @@ def homepage_layout_home():
           <h2>পথের সব সরঞ্জাম, এক জায়গায়</h2>
           <p class="section-sub">ট্রেন-বাসের সময়, হোটেলের নম্বর, বাজেটের হিসাব আর বিখ্যাত খাবার — বেরোনোর আগে যা যা লাগে।</p>
         </div>
-        <a class="text-link" href="explore">সব একসাথে দেখুন →</a>
+        <span class="toolbox-head-links"><a class="text-link" href="where-today">🧭 আজ কোথায় যাব? →</a> <a class="text-link" href="explore">সব একসাথে দেখুন →</a></span>
       </div>
       <div class="toolbox-grid">
         <a class="toolbox-card" href="train"><span class="toolbox-ico" aria-hidden="true">🚆</span><h3>ট্রেনের তথ্য</h3><p>স্টেশন, সময়সূচী ও ভাড়া</p></a>
@@ -2506,6 +2509,121 @@ def _rfc822(iso):
         tz = _dt.timezone(_dt.timedelta(hours=6))
     return format_datetime(_dt.datetime(y, mo, d, hh, mm, tzinfo=tz))
 
+def _bn_to_num(s):
+    return float(str(s).translate(_BN_DIGITS).replace(",", ""))
+
+def _post_cost_range(body):
+    """পোস্টের 'আনুমানিক খরচ:** ... ৳X–Y' লাইন থেকে (min, max); না থাকলে (0, 0)।"""
+    m = re.search(r"আনুমানিক খরচ:\*\*[^\n]*?৳\s*([০-৯][০-৯,]*)\s*(?:[–—-]\s*([০-৯][০-৯,]*))?", body)
+    if not m:
+        return 0, 0
+    lo = int(_bn_to_num(m.group(1)))
+    hi = int(_bn_to_num(m.group(2))) if m.group(2) else lo
+    return (lo, hi) if hi >= lo else (hi, lo)
+
+def _post_duration(body):
+    """'কতক্ষণ লাগবে:** ...' লাইন থেকে (লেখা, আনুমানিক ঘণ্টা)।"""
+    m = re.search(r"কতক্ষণ লাগবে:\*\*\s*([^\n]+)", body)
+    if not m:
+        return "", 0
+    text = m.group(1).strip().rstrip("।")
+    nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", text.translate(_BN_DIGITS))]
+    hours = 0
+    if "দিন" in text and nums:
+        hours = max(nums) * 10
+    elif "ঘণ্টা" in text and nums:
+        hours = max(nums)
+        mins = re.findall(r"([০-৯]+)\s*মিনিট", text)
+        if mins:
+            hours = max(hours, max(_bn_to_num(x) for x in mins) / 60)
+    elif "মিনিট" in text and nums:
+        hours = max(nums) / 60
+    elif "অর্ধেক" in text or "আধা" in text:
+        hours = 5
+    elif "সারাদিন" in text or "পুরো দিন" in text or "একদিন" in text or "এক দিন" in text:
+        hours = 9
+    return text[:60], round(hours, 2)
+
+# বন্ধ/নিষেধাজ্ঞার জায়গা সাজেশনে নয় (সাজেক বন্ধ; বান্দরবানে রুমা/থানচি/
+# রোয়াংছড়ি নিষেধাজ্ঞা — পুরো জেলাই বাদ, নির্দেশনা বদলালে এখানে বদলাতে হবে)
+_WHERE_EXCLUDE_WORDS = ("সাজেক", "নাফাখুম", "কেওক্রাডং", "আমিয়াখুম", "বগালেক", "কংলাক")
+
+def build_where_today(posts):
+    """আজ কোথায় যাব? — বাজেট/সময়/যাত্রা শুরুর জেলা অনুযায়ী সাজেশন পেজ।
+    ডেটা (js/where-today-data.js) দর্শনীয় স্থানের পোস্ট থেকেই: পোস্টে দেওয়া
+    আনুমানিক খরচ ও কতক্ষণ লাগবে — নতুন পোস্ট এলেই rebuild-এ নিজে যোগ হবে।"""
+    places = []
+    for p in posts:
+        district = re.sub(r"\s*\(.*?\)\s*$", "", p.get("district", "")).strip()
+        if p.get("category") != "দর্শনীয় স্থান" or district not in DISTRICT_DIVISION:
+            continue
+        if district == "বান্দরবান" or any(w in p["title"] for w in _WHERE_EXCLUDE_WORDS):
+            continue
+        cost_min, cost_max = _post_cost_range(p.get("body", ""))
+        duration, hours = _post_duration(p.get("body", ""))
+        cover, _ = post_card_image(p)
+        places.append({
+            "title": p["title"], "url": f"posts/{p['slug']}",
+            "district": district, "division": DISTRICT_DIVISION[district],
+            "costMin": cost_min, "costMax": cost_max,
+            "duration": duration, "hours": hours,
+            "cover": cover or "", "popular": p.get("popular", "").lower() == "true",
+        })
+    data = {"divisions": DISTRICT_DIVISION, "places": places}
+    (ROOT / "js" / "where-today-data.js").write_text(
+        "// আজ কোথায় যাব? সাজেশনের ডেটা — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
+        "window.WHERE_TODAY = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+    options = "".join(
+        f'<option value="{html.escape(d)}"{" selected" if d == "ঢাকা" else ""}>{html.escape(d)}</option>'
+        for d in DISTRICT_SLUG)
+    title = "আজ কোথায় যাব? বাজেট ও সময় অনুযায়ী জায়গা খুঁজুন"
+    desc = ("কোথা থেকে যাবেন, বাজেট কত আর হাতে কতটা সময় — বসালেই বাংলাদেশের "
+            "দর্শনীয় জায়গার সাজেশন, পোস্টের আনুমানিক খরচ ও সময়সহ। ভ্রমণ আর গল্প।")
+    main_html = f"""
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
+<div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › আজ কোথায় যাব?</p>
+<h1>🧭 আজ কোথায় যাব?</h1>
+<p class="district-hero-sub">বাজেট আর হাতে থাকা সময় বসালেই — কোথায় যাওয়া যায়, সাজিয়ে দিচ্ছি।</p>
+</div></section>
+<section class="section"><div class="container">
+<p class="kicker">বাজেট · সময় · যাত্রা শুরুর জেলা</p>
+<h2>তিনটা জিনিস বসান, জায়গা সাজিয়ে দিচ্ছি</h2>
+<p>কোথা থেকে রওনা হবেন, জনপ্রতি বাজেট কত আর হাতে কতটা সময় আছে — সাইটের দর্শনীয় স্থানের গাইড থেকে মিলিয়ে সেরা জায়গাগুলো সাজিয়ে দেবে। খরচ ও সময় প্রতিটি পোস্টে দেওয়া আনুমানিক হিসাব।</p>
+<form class="plan-form" id="whereForm">
+<label>কোথা থেকে যাবেন?
+<select id="whereFrom" required>{options}</select></label>
+<label>জনপ্রতি বাজেট (৳)
+<input type="text" inputmode="numeric" id="whereBudget" value="২০০০" required></label>
+<label>হাতে কতটা সময়?
+<select id="whereTime" required>
+<option value="3">কয়েক ঘণ্টা</option>
+<option value="5" selected>অর্ধেক দিন</option>
+<option value="9">একদিন</option>
+<option value="20">২ দিন বা বেশি</option>
+</select></label>
+<div class="plan-submit"><button type="submit" class="btn btn-primary">জায়গা সাজান →</button></div>
+<p class="plan-error" id="whereError" role="alert" aria-live="polite" hidden></p>
+</form>
+<div class="plan-result" id="whereResult" aria-live="polite"></div>
+<p class="note" style="margin-top:26px">মনে রাখবেন: খরচ, রুট ও ভাড়া বদলাতে পারে। এখানকার হিসাব শুধু প্রাথমিক ধারণা — ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন। সাজেক পর্যটকদের জন্য বন্ধ এবং বান্দরবানের কিছু এলাকায় নিষেধাজ্ঞা থাকায় সেগুলো সাজেশনে রাখা হয়নি।</p>
+</div></section>
+"""
+    page = shell(title, desc, main_html, prefix="", current="",
+                 canonical=f"{SITE}/where-today", og_type="website",
+                 extra_css='<link rel="stylesheet" href="css/planner.min.css?v=20261221audit">',
+                 jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
+                          "name": title, "url": f"{SITE}/where-today", "inLanguage": "bn",
+                          "publisher": ORG},
+                         breadcrumb_ld([("হোম", SITE + "/"),
+                                        ("আজ কোথায় যাব?", f"{SITE}/where-today")])],
+                 extra_tail=('<script src="js/where-today-data.js?v=20261221audit" defer></script>'
+                             '<script src="js/where-today.js?v=20261221audit" defer></script>\n'))
+    (ROOT / "where-today.html").write_text(page, encoding="utf-8")
+    print(f"where-today: {len(places)} places")
+    return len(places)
+
 def build_feed(posts, limit=50):
     """feed.xml — সর্বশেষ `limit`টি লাইভ পোস্ট (posts আগেই নতুন->পুরোনো সাজানো)।"""
     from xml.sax.saxutils import escape as _x
@@ -2830,6 +2948,7 @@ def main():
             _old.unlink()
             print(f"stale post page removed (draft/scheduled/deleted): {_old.name}")
     posts.sort(key=lambda p: (p.get("published") or (p.get("date","") + "T00:00")), reverse=True)
+    build_where_today(posts)
     en_posts = load_english_posts(posts)
 
     for p in posts:
