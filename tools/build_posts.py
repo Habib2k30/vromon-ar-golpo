@@ -2482,6 +2482,92 @@ def purge_trash():
             f.unlink()
             print(f"trash purged (>30d): {f.name}")
 
+# ---------- RSS feed (feed.xml) ----------
+# সর্বশেষ পোস্টের ফিড — পাঠক/Google News/feed reader-এর জন্য।
+# build_posts.py-তেই তৈরি হয়, তাই admin publish/hourly build-এও হালনাগাদ থাকে।
+FEED_URL = SITE + "/feed.xml"
+FEED_LINK_TAG = (f'<link rel="alternate" type="application/rss+xml" '
+                 f'title="ভ্রমণ আর গল্প — RSS ফিড" href="{FEED_URL}">')
+
+def _rfc822(iso):
+    """ISO তারিখ/সময় (Asia/Dhaka) -> RFC 822 (RSS pubDate)।"""
+    import datetime as _dt
+    from email.utils import format_datetime
+    s = (iso or "").strip()
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?", s)
+    if not m:
+        return ""
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    hh, mm = int(m.group(4) or 8), int(m.group(5) or 0)
+    try:
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo("Asia/Dhaka")
+    except Exception:
+        tz = _dt.timezone(_dt.timedelta(hours=6))
+    return format_datetime(_dt.datetime(y, mo, d, hh, mm, tzinfo=tz))
+
+def build_feed(posts, limit=50):
+    """feed.xml — সর্বশেষ `limit`টি লাইভ পোস্ট (posts আগেই নতুন->পুরোনো সাজানো)।"""
+    from xml.sax.saxutils import escape as _x
+    items = []
+    for p in posts[:limit]:
+        url = f"{SITE}/posts/{p['slug']}"
+        desc = (p.get("description") or "").strip()
+        if not desc:
+            body = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", p.get("body", ""))
+            body = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", body)
+            body = re.sub(r"[#>*`_]", " ", body)
+            desc = re.sub(r"\s+", " ", body).strip()[:300]
+        pub = _rfc822(p.get("published") or p.get("date") or "")
+        img, _ = post_card_image(p)
+        if img and img.startswith("/"):
+            img = SITE + img
+        mime = ""
+        if img:
+            ext = img.lower().split("?")[0].rsplit(".", 1)[-1]
+            mime = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png",
+                    "webp": "image/webp", "gif": "image/gif"}.get(ext, "")
+        lines = ["  <item>",
+                 f"    <title>{_x(p['title'])}</title>",
+                 f"    <link>{_x(url)}</link>",
+                 f'    <guid isPermaLink="true">{_x(url)}</guid>']
+        if pub:
+            lines.append(f"    <pubDate>{pub}</pubDate>")
+        lines.append("    <dc:creator>মোঃ আহসান হাবিব ইমন</dc:creator>")
+        if p.get("category"):
+            lines.append(f"    <category>{_x(p['category'])}</category>")
+        if p.get("district"):
+            lines.append(f"    <category>{_x(p['district'])}</category>")
+        lines.append(f"    <description>{_x(desc)}</description>")
+        if img and mime:
+            lines.append(f'    <enclosure url="{_x(img, {chr(34): "&quot;"})}" type="{mime}"/>')
+            lines.append(f'    <media:content url="{_x(img, {chr(34): "&quot;"})}" medium="image" type="{mime}"/>')
+        lines.append("  </item>")
+        items.append("\n".join(lines))
+    latest = _rfc822(max(((p.get("published") or p.get("date") or "")
+                           for p in posts), default=""))
+    feed = "\n".join([
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" '
+        'xmlns:dc="http://purl.org/dc/elements/1.1/" '
+        'xmlns:media="http://search.yahoo.com/mrss/">',
+        "<channel>",
+        "  <title>ভ্রমণ আর গল্প</title>",
+        f"  <link>{SITE}/</link>",
+        "  <description>বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড, হোটেল ও রিসোর্ট, "
+        "ট্রেন-বাসের তথ্য, জরুরি নম্বর আর ভ্রমণ টিপস — সব এক জায়গায়, ভ্রমণ আর গল্পে।</description>",
+        "  <language>bn</language>",
+        f'  <atom:link href="{FEED_URL}" rel="self" type="application/rss+xml"/>',
+        "  <image>",
+        f"    <url>{SITE}/images/logo.png</url>",
+        "    <title>ভ্রমণ আর গল্প</title>",
+        f"    <link>{SITE}/</link>",
+        "  </image>",
+    ] + ([f"  <lastBuildDate>{latest}</lastBuildDate>"] if latest else [])
+      + items + ["</channel>", "</rss>", ""])
+    (ROOT / "feed.xml").write_text(feed, encoding="utf-8")
+    return len(items)
+
 # ---------- SEO finalize (2026-12-20 অডিট) ----------
 # সব তৈরি পেজে শেষ ধাপে SEO ঠিক করা — যাতে কোন builder বানালেও নিয়ম এক থাকে।
 INDEXNOW_KEY = "18396716c2104edfa230c99c332b6afe"
@@ -2524,6 +2610,12 @@ def seo_finalize(posts):
                      f'<link rel="canonical" href="{url}">', txt, count=1)
         if 'rel="canonical"' not in txt and "</head>" in txt:
             txt = txt.replace("</head>", f'<link rel="canonical" href="{url}">\n</head>', 1)
+        # RSS autodiscovery — সব পেজের head-এ feed.xml-এর লিংক
+        if 'type="application/rss+xml"' in txt:
+            txt = re.sub(r'<link rel="alternate" type="application/rss\+xml"[^>]*>',
+                         FEED_LINK_TAG, txt, count=1)
+        elif "</head>" in txt:
+            txt = txt.replace("</head>", FEED_LINK_TAG + "\n</head>", 1)
         # og:url canonical-এর সঙ্গে মিলিয়ে
         txt = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
                      r"\g<1>" + url + r"\g<2>", txt, count=1)
@@ -3020,6 +3112,7 @@ def main():
         sm.append(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if re.match(r"^\d{4}-\d{2}-\d{2}$", d) else "") + "</url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+    feed_count = build_feed(posts)
 
     ensure_district_widgets()
     refresh_district_post_sections()
