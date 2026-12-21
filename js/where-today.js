@@ -28,7 +28,7 @@
       .sort(function (a, b) { return a[0] - b[0]; })
       .map(function (x) { return x[1]; });
   }
-  function suggest() {
+  function suggest(scroll) {
     var from = document.getElementById("whereFrom").value;
     var budget = parseNum(document.getElementById("whereBudget").value);
     var hours = parseFloat(document.getElementById("whereTime").value);
@@ -59,34 +59,44 @@
     scored = shuffle(scored).sort(function (a, b) { return b.score - a.score; });
     var top = scored.slice(0, 6);
     if (!top.length) {
-      out.innerHTML = '<p class="plan-note">এই বাজেটে মিলল না — বাজেট একটু বাড়িয়ে আবার চেষ্টা করুন।</p>';
+      out.innerHTML = '<div class="where-empty"><span class="where-empty-ico" aria-hidden="true">🧭</span><strong>এই বাজেটে মিলল না</strong><br>বাজেট একটু বাড়িয়ে আবার চেষ্টা করুন।</div>';
       return;
     }
     var timeLabel = document.getElementById("whereTime").selectedOptions[0].textContent;
     var cards = top.map(function (x, i) {
       var p = x.p;
       var cost = p.costMin
-        ? taka(p.costMin) + (p.costMax && p.costMax !== p.costMin ? "–" + taka(p.costMax) : "") + " (পোস্টের আনুমানিক হিসাব)"
-        : "পোস্টে দেখুন";
-      return '<article class="where-card">' +
-        (p.cover ? '<a class="where-thumb" href="' + esc(p.url) + '"><img src="' + esc(p.cover) +
-          '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></a>' : "") +
-        '<div class="where-body"><p class="where-rank">' + bnNum(i + 1) + " নম্বর সাজেশন</p>" +
+        ? taka(p.costMin) + (p.costMax && p.costMax !== p.costMin ? "–" + taka(p.costMax) : "")
+        : "গাইডে দেখুন";
+      var tags = x.why.map(function (w) {
+        return '<li class="where-tag">✓ ' + esc(w) + "</li>";
+      }).join("");
+      return '<article class="where-card" style="animation-delay:' + (i * 70) + 'ms">' +
+        '<a class="where-thumb" href="' + esc(p.url) + '" aria-label="' + esc(p.title) + '">' +
+        (p.cover ? '<img src="' + esc(p.cover) + '" alt="' + esc(p.title) +
+          '" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()">' : "") +
+        '<span class="where-rank-badge">' + bnNum(i + 1) + " নম্বর সাজেশন</span>" +
+        '<span class="where-district-badge">📍 ' + esc(p.district) + " জেলা</span></a>" +
+        '<div class="where-body">' +
         '<h3><a href="' + esc(p.url) + '">' + esc(p.title) + "</a></h3>" +
-        '<p class="where-meta">📍 ' + esc(p.district) + " জেলা" +
-        (p.duration ? " · ⏱️ " + esc(p.duration) : "") + "</p>" +
-        '<p class="where-meta">💰 জনপ্রতি প্রায় ' + cost + "</p>" +
-        (x.why.length ? '<p class="where-why">কেন এইটা: ' + esc(x.why.join(" · ")) + "</p>" : "") +
-        '<a class="btn btn-primary where-btn" href="' + esc(p.url) + '">গাইড পড়ুন →</a></div></article>';
+        '<div class="where-facts">' +
+        '<div class="where-fact"><small>💰 জনপ্রতি প্রায়</small><b>' + cost + "</b></div>" +
+        '<div class="where-fact"><small>⏱️ কতক্ষণ লাগবে</small><b>' +
+          esc(p.duration || "গাইডে দেখুন") + "</b></div></div>" +
+        (tags ? '<ul class="where-tags" aria-label="কেন এই জায়গা">' + tags + "</ul>" : "") +
+        '<a class="where-btn" href="' + esc(p.url) + '">গাইড পড়ুন →</a></div></article>';
     }).join("");
-    out.innerHTML = "<h2>🧭 " + esc(from) + " থেকে, জনপ্রতি " + taka(budget) +
-      " বাজেটে, " + esc(timeLabel) + " সময়ে — এই জায়গাগুলো</h2>" +
+    out.innerHTML = '<div class="where-result-head"><p class="kicker">আপনার জন্য সাজেশন</p>' +
+      "<h2>🧭 " + esc(from) + " থেকে · জনপ্রতি <span class=\"where-accent\">" + taka(budget) +
+      "</span> · " + esc(timeLabel) + "</h2>" +
+      '<p class="where-result-sub">বাজেট, সময় আর দূরত্ব মিলিয়ে সেরা ' + bnNum(top.length) +
+      "টি জায়গা — পছন্দ না হলে আরেকবার সাজান।</p></div>" +
       '<div class="where-grid">' + cards + "</div>" +
-      '<div class="plan-links"><button type="button" class="btn btn-outline" id="whereAgain">🔀 আরেকবার সাজান</button>' +
+      '<div class="where-actions"><button type="button" class="btn btn-outline" id="whereAgain">🔀 আরেকবার সাজান</button>' +
       '<button type="button" class="btn btn-outline" id="whereShare">📤 সাজেশন শেয়ার করুন</button></div>' +
-      '<p class="plan-note">খরচ ও সময় প্রতিটি পোস্টে দেওয়া আনুমানিক হিসাব — কোথা থেকে রওনা হচ্ছেন তার ওপর আসল খরচ বদলাবে। ' +
+      '<p class="where-note">খরচ ও সময় প্রতিটি পোস্টে দেওয়া আনুমানিক হিসাব — কোথা থেকে রওনা হচ্ছেন তার ওপর আসল খরচ বদলাবে। ' +
       "রওনা হওয়ার আগে গাইড পড়ে সর্বশেষ তথ্য যাচাই করে নিন। সাজেক ও বান্দরবানের নিষেধাজ্ঞার এলাকা সাজেশনে রাখা হয়নি।</p>";
-    document.getElementById("whereAgain").addEventListener("click", function () { seed++; suggest(); });
+    document.getElementById("whereAgain").addEventListener("click", function () { seed++; suggest(false); });
     document.getElementById("whereShare").addEventListener("click", function () {
       var text = "আজ কোথায় যাব? " + from + " থেকে জনপ্রতি " + taka(budget) + " বাজেটে আমার সাজেশন: " +
         top.slice(0, 3).map(function (x) { return x.p.title; }).join(" · ") +
@@ -98,7 +108,35 @@
         }).catch(function () {});
       }
     });
-    out.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll) out.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  form.addEventListener("submit", function (e) { e.preventDefault(); suggest(); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); suggest(true); });
+  // বাজেট/সময়ের শর্টকাট চিপ
+  function wireChips(attr, apply) {
+    var chips = form.querySelectorAll("[" + attr + "]");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.classList.remove("is-on"); });
+        chip.classList.add("is-on");
+        apply(chip.getAttribute(attr));
+        suggest(false);
+      });
+    });
+  }
+  wireChips("data-budget", function (v) { document.getElementById("whereBudget").value = v; });
+  wireChips("data-time", function (v) { document.getElementById("whereTime").value = v; });
+  document.getElementById("whereBudget").addEventListener("input", function () {
+    form.querySelectorAll("[data-budget]").forEach(function (c) {
+      c.classList.toggle("is-on", c.getAttribute("data-budget") === this.value.trim());
+    }, this);
+  });
+  document.getElementById("whereTime").addEventListener("change", function () {
+    var v = this.value;
+    form.querySelectorAll("[data-time]").forEach(function (c) {
+      c.classList.toggle("is-on", c.getAttribute("data-time") === v);
+    });
+  });
+  document.getElementById("whereFrom").addEventListener("change", function () { suggest(false); });
+  // পেজ খুললেই ডিফল্ট সাজেশন দেখাও (স্ক্রল ছাড়া)
+  suggest(false);
 })();

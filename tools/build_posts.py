@@ -2580,49 +2580,286 @@ def build_where_today(posts):
     title = "আজ কোথায় যাব? বাজেট ও সময় অনুযায়ী জায়গা খুঁজুন"
     desc = ("কোথা থেকে যাবেন, বাজেট কত আর হাতে কতটা সময় — বসালেই বাংলাদেশের "
             "দর্শনীয় জায়গার সাজেশন, পোস্টের আনুমানিক খরচ ও সময়সহ। ভ্রমণ আর গল্প।")
+    bn_places = str(len(places)).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
     main_html = f"""
-<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
+<section class="where-hero">
 <div class="container">
 <p class="breadcrumb"><a href="./">হোম</a> › আজ কোথায় যাব?</p>
-<h1>🧭 আজ কোথায় যাব?</h1>
-<p class="district-hero-sub">বাজেট আর হাতে থাকা সময় বসালেই — কোথায় যাওয়া যায়, সাজিয়ে দিচ্ছি।</p>
+<span class="where-pill">🧭 বাজেট · সময় · যাত্রা শুরুর জেলা</span>
+<h1>আজ <span class="where-accent">কোথায়</span> যাব?</h1>
+<p class="where-hero-sub">কোথা থেকে রওনা হবেন, জনপ্রতি বাজেট কত আর হাতে কতটা সময় — তিনটা বসালেই সাইটের গাইড থেকে মিলিয়ে সেরা জায়গাগুলো সাজিয়ে দিচ্ছি।</p>
+<div class="where-stats">
+<span class="where-stat">📍 <b>{bn_places}টি</b> <span>দর্শনীয় জায়গা</span></span>
+<span class="where-stat">🗺️ <b>৬৪</b> <span>জেলা থেকে রওনা</span></span>
+<span class="where-stat">💰 <b>আনুমানিক</b> <span>খরচ ও সময়সহ</span></span>
+</div>
 </div></section>
-<section class="section"><div class="container">
-<p class="kicker">বাজেট · সময় · যাত্রা শুরুর জেলা</p>
-<h2>তিনটা জিনিস বসান, জায়গা সাজিয়ে দিচ্ছি</h2>
-<p>কোথা থেকে রওনা হবেন, জনপ্রতি বাজেট কত আর হাতে কতটা সময় আছে — সাইটের দর্শনীয় স্থানের গাইড থেকে মিলিয়ে সেরা জায়গাগুলো সাজিয়ে দেবে। খরচ ও সময় প্রতিটি পোস্টে দেওয়া আনুমানিক হিসাব।</p>
+<section class="section where-section"><div class="container">
+<div class="where-form-card">
+<ol class="where-steps">
+<li><span class="where-step-n">১</span> কোথা থেকে যাবেন</li>
+<li><span class="where-step-n">২</span> বাজেট বসান</li>
+<li><span class="where-step-n">৩</span> সময় বেছে নিন</li>
+</ol>
 <form class="plan-form" id="whereForm">
-<label>কোথা থেকে যাবেন?
-<select id="whereFrom" required>{options}</select></label>
-<label>জনপ্রতি বাজেট (৳)
-<input type="text" inputmode="numeric" id="whereBudget" value="২০০০" required></label>
-<label>হাতে কতটা সময়?
+<div class="where-field"><label for="whereFrom"><span class="where-label-ico" aria-hidden="true">📍</span>কোথা থেকে যাবেন?</label>
+<select id="whereFrom" required>{options}</select></div>
+<div class="where-field"><label for="whereBudget"><span class="where-label-ico" aria-hidden="true">💰</span>জনপ্রতি বাজেট (৳)</label>
+<input type="text" inputmode="numeric" id="whereBudget" value="২০০০" required>
+<div class="where-chips" role="group" aria-label="বাজেট শর্টকাট">
+<button type="button" class="where-chip" data-budget="৫০০">৳৫০০</button>
+<button type="button" class="where-chip" data-budget="১০০০">৳১,০০০</button>
+<button type="button" class="where-chip is-on" data-budget="২০০০">৳২,০০০</button>
+<button type="button" class="where-chip" data-budget="৫০০০">৳৫,০০০</button>
+<button type="button" class="where-chip" data-budget="১০০০০">৳১০,০০০</button>
+</div></div>
+<div class="where-field"><label for="whereTime"><span class="where-label-ico" aria-hidden="true">⏱️</span>হাতে কতটা সময়?</label>
 <select id="whereTime" required>
 <option value="3">কয়েক ঘণ্টা</option>
 <option value="5" selected>অর্ধেক দিন</option>
 <option value="9">একদিন</option>
 <option value="20">২ দিন বা বেশি</option>
-</select></label>
-<div class="plan-submit"><button type="submit" class="btn btn-primary">জায়গা সাজান →</button></div>
+</select>
+<div class="where-chips" role="group" aria-label="সময় শর্টকাট">
+<button type="button" class="where-chip" data-time="3">কয়েক ঘণ্টা</button>
+<button type="button" class="where-chip is-on" data-time="5">অর্ধেক দিন</button>
+<button type="button" class="where-chip" data-time="9">একদিন</button>
+<button type="button" class="where-chip" data-time="20">২ দিন+</button>
+</div></div>
+<div class="plan-submit"><button type="submit" class="where-submit-btn">🧭 জায়গা সাজান →</button></div>
 <p class="plan-error" id="whereError" role="alert" aria-live="polite" hidden></p>
 </form>
+</div>
 <div class="plan-result" id="whereResult" aria-live="polite"></div>
-<p class="note" style="margin-top:26px">মনে রাখবেন: খরচ, রুট ও ভাড়া বদলাতে পারে। এখানকার হিসাব শুধু প্রাথমিক ধারণা — ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন। সাজেক পর্যটকদের জন্য বন্ধ এবং বান্দরবানের কিছু এলাকায় নিষেধাজ্ঞা থাকায় সেগুলো সাজেশনে রাখা হয়নি।</p>
+<p class="where-note">⚠️ <strong>মনে রাখবেন:</strong> খরচ, রুট ও ভাড়া বদলাতে পারে। এখানকার হিসাব শুধু প্রাথমিক ধারণা — ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন। সাজেক পর্যটকদের জন্য বন্ধ এবং বান্দরবানের কিছু এলাকায় নিষেধাজ্ঞা থাকায় সেগুলো সাজেশনে রাখা হয়নি।</p>
 </div></section>
 """
     page = shell(title, desc, main_html, prefix="", current="",
                  canonical=f"{SITE}/where-today", og_type="website",
-                 extra_css='<link rel="stylesheet" href="css/planner.min.css?v=20261221audit">',
+                 extra_css='<link rel="stylesheet" href="css/planner.min.css?v=20261221where">',
                  jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
                           "name": title, "url": f"{SITE}/where-today", "inLanguage": "bn",
                           "publisher": ORG},
                          breadcrumb_ld([("হোম", SITE + "/"),
                                         ("আজ কোথায় যাব?", f"{SITE}/where-today")])],
-                 extra_tail=('<script src="js/where-today-data.js?v=20261221audit" defer></script>'
-                             '<script src="js/where-today.js?v=20261221audit" defer></script>\n'))
+                 extra_tail=('<script src="js/where-today-data.js?v=20261221where" defer></script>'
+                             '<script src="js/where-today.js?v=20261221where" defer></script>\n'))
     (ROOT / "where-today.html").write_text(page, encoding="utf-8")
     print(f"where-today: {len(places)} places")
     return len(places)
+
+def build_photocard_quiz_preview():
+    """প্রিভিউ: ফটোকার্ড বানানোর টুল + ভ্রমণ কুইজ (preview-*.html)।
+    অনুমোদন পেলে preview- বাদ দিয়ে আসল পেজ করা যাবে; এখন sitemap/zip-এ যায় না।"""
+    pc_css = """<style>
+.pc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:820px){.pc-wrap{grid-template-columns:1fr}}
+.pc-form{background:#fff;border:1px solid #dbe7f5;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(13,71,161,.08)}
+.pc-form label{display:block;font-weight:600;margin:0 0 14px;color:#123}
+.pc-form input[type=text],.pc-form textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:11px 13px;border:1.5px solid #b9d2ee;border-radius:11px;font:inherit;background:#f7fbff}
+.pc-form input[type=file]{margin-top:6px;font:inherit}
+.pc-stage{background:#0b1526;border-radius:18px;padding:18px;text-align:center}
+.pc-stage canvas{width:min(100%,420px);height:auto;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.pc-btn{display:inline-block;background:#0d47a1;color:#fff;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;cursor:pointer;margin-top:16px}
+.pc-btn:hover{background:#1565c0}
+.qz-card{background:#fff;border:1px solid #dbe7f5;border-radius:20px;padding:28px;max-width:760px;margin:0 auto;box-shadow:0 12px 34px rgba(13,71,161,.10)}
+.qz-meta{display:flex;justify-content:space-between;font-weight:700;color:#0d47a1;margin-bottom:10px}
+.qz-bar{height:10px;background:#e3eefb;border-radius:99px;overflow:hidden;margin-bottom:22px}
+.qz-bar i{display:block;height:100%;background:linear-gradient(90deg,#0d47a1,#42a5f5);border-radius:99px;transition:width .35s}
+.qz-q{font-family:'Noto Serif Bengali',serif;font-size:1.55rem;line-height:1.45;margin:0 0 20px;color:#10233f}
+.qz-opt{display:block;width:100%;text-align:left;box-sizing:border-box;background:#f4f9ff;border:2px solid #c6dcf5;border-radius:14px;padding:14px 18px;margin:0 0 12px;font:inherit;font-size:1.08rem;cursor:pointer}
+.qz-opt:hover{border-color:#0d47a1;background:#e8f2fe}
+.qz-opt.right{background:#0d47a1;border-color:#0d47a1;color:#fff;font-weight:700}
+.qz-opt.wrong{background:#fdecec;border-color:#d32f2f;color:#8e1414}
+.qz-note{min-height:1.6em;font-weight:600;color:#0d47a1}
+</style>"""
+    pc_main = pc_css + """
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
+<div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › ফটোকার্ড বানান</p>
+<h1>🖼️ ফটোকার্ড বানান</h1>
+<p class="district-hero-sub">নিজের ছবি বসান, হেডলাইন লিখুন — ভ্রমণ আর গল্পের স্টাইলে কার্ড তৈরি, তারপর ডাউনলোড করে শেয়ার করুন।</p>
+</div></section>
+<section class="section"><div class="container">
+<div class="pc-wrap">
+<div class="pc-form">
+<label>আপনার ছবি বেছে নিন
+<input type="file" id="pcFile" accept="image/*"></label>
+<label>হেডলাইন (সর্বোচ্চ ২ লাইন)
+<textarea id="pcHead" rows="2">উত্তরা গণভবন — নাটোরের
+রাজকীয় প্রাসাদ</textarea></label>
+<label>নিচের লেখা
+<input type="text" id="pcSub" value="নাটোর ভ্রমণ গাইড · ভ্রমণ আর গল্প"></label>
+<label>তারিখ
+<input type="text" id="pcDate" value="২১ ডিসেম্বর ২০২৬"></label>
+<label>নাম
+<input type="text" id="pcAuthor" value="মোঃ আহসান হাবিব ইমন"></label>
+<button type="button" class="pc-btn" id="pcDownload">⬇️ ফটোকার্ড ডাউনলোড করুন</button>
+<p class="note" style="margin-top:14px">ছবি আপনার ফোন/কম্পিউটারেই থাকে — সার্ভারে আপলোড হয় না। কার্ডের মাপ ১০৮০×১৩৫০, ফেসবুক পোস্টের জন্য ঠিকঠাক।</p>
+</div>
+<div class="pc-stage"><canvas id="pcCanvas" width="1080" height="1350" aria-label="ফটোকার্ড প্রিভিউ"></canvas></div>
+</div>
+</div></section>
+<script>
+(function(){
+var cv=document.getElementById('pcCanvas'),ctx=cv.getContext('2d');
+var img=new Image(),logo=new Image(),ready=0;
+img.src='images/home-cover.jpg';logo.src='images/logo-transparent.png';
+img.onload=logo.onload=function(){if(++ready>=1)draw();};
+function draw(){
+  var W=1080,H=1350;
+  ctx.fillStyle='#0d47a1';ctx.fillRect(0,0,W,H);
+  if(img.complete&&img.naturalWidth){
+    var s=Math.max(W/img.naturalWidth,H/img.naturalHeight);
+    var w=img.naturalWidth*s,h=img.naturalHeight*s;
+    ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+  }
+  var g=ctx.createLinearGradient(0,H*0.52,0,H);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.55,'rgba(0,0,0,0.72)');g.addColorStop(1,'rgba(0,0,0,0.96)');
+  ctx.fillStyle=g;ctx.fillRect(0,H*0.52,W,H*0.48);
+  // তারিখ — উপরে বামে
+  ctx.font='600 34px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+  var d=document.getElementById('pcDate').value||'';
+  var dw=ctx.measureText(d).width+44;
+  ctx.fillStyle='rgba(0,0,0,0.55)';
+  ctx.beginPath();ctx.roundRect(36,36,dw,58,29);ctx.fill();
+  ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.fillText(d,58,66);
+  // লোগো — উপরে ডানে
+  if(logo.complete&&logo.naturalWidth){
+    var lw=330,lh=lw*logo.naturalHeight/logo.naturalWidth;
+    ctx.save();ctx.shadowColor='rgba(255,255,255,0.9)';ctx.shadowBlur=18;
+    ctx.drawImage(logo,W-lw-30,26,lw,lh);ctx.restore();
+  }
+  // হেডলাইন — নিচে, সেরিফ, উজ্জ্বল নীল
+  var lines=(document.getElementById('pcHead').value||'').split(String.fromCharCode(10)).slice(0,2);
+  ctx.fillStyle='#4db2ff';ctx.textBaseline='alphabetic';
+  ctx.font='800 76px "Noto Serif Bengali",serif';
+  var y=H-300;
+  lines.forEach(function(L){ctx.fillText(L.trim(),54,y);y+=96;});
+  // কালো ব্যান্ড — সাবটেক্সট + নাম
+  ctx.fillStyle='#000';ctx.fillRect(0,H-150,W,150);
+  ctx.fillStyle='#4db2ff';ctx.font='600 38px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+  ctx.fillText(document.getElementById('pcSub').value||'',54,H-88);
+  ctx.font='700 36px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+  ctx.fillText('✍️ '+(document.getElementById('pcAuthor').value||''),54,H-38);
+}
+['pcHead','pcSub','pcDate','pcAuthor'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',draw);});
+document.getElementById('pcFile').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){img=new Image();img.onload=draw;img.src=r.result;};
+  r.readAsDataURL(f);
+});
+document.getElementById('pcDownload').addEventListener('click',function(){
+  var a=document.createElement('a');
+  a.download='vromon-ar-golpo-photocard.png';
+  a.href=cv.toDataURL('image/png');a.click();
+});
+draw();
+})();
+</script>
+"""
+    pc_page = shell("ফটোকার্ড বানান — নিজের ছবিতে ভ্রমণের কার্ড",
+                    "নিজের ছবি আর হেডলাইন বসিয়ে ভ্রমণ আর গল্পের স্টাইলে ফটোকার্ড বানান ও ডাউনলোড করুন।",
+                    pc_main, prefix="", current="",
+                    canonical=f"{SITE}/preview-photocard", og_type="website",
+                    robots="noindex,follow")
+    (ROOT / "preview-photocard.html").write_text(pc_page, encoding="utf-8")
+
+    qz_main = pc_css + """
+<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
+<div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › ভ্রমণ কুইজ</p>
+<h1>🧠 ভ্রমণ কুইজ</h1>
+<p class="district-hero-sub">বাংলাদেশ কতটা চেনেন? ১০টা প্রশ্নের উত্তর দিন, স্কোর বন্ধুদের সঙ্গে শেয়ার করুন।</p>
+</div></section>
+<section class="section"><div class="container">
+<div class="qz-card" id="qzCard">
+<div class="qz-meta"><span id="qzStep">প্রশ্ন ১ / ১০</span><span id="qzScore">স্কোর: ০</span></div>
+<div class="qz-bar"><i id="qzBar" style="width:10%"></i></div>
+<p class="qz-q" id="qzQ"></p>
+<div id="qzOpts"></div>
+<p class="qz-note" id="qzNote" aria-live="polite"></p>
+<button type="button" class="pc-btn" id="qzNext" hidden>পরের প্রশ্ন →</button>
+</div>
+<p class="note" style="text-align:center;margin-top:20px">প্রতিদিন নতুন প্রশ্ন আসবে — উত্তরগুলো সাইটের গাইড থেকেই নেওয়া।</p>
+</div></section>
+<script>
+(function(){
+var BN='০১২৩৪৫৬৭৮৯';
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d];});}
+var QS=[
+ {q:'বাংলাদেশের সবচেয়ে লম্বা সমুদ্র সৈকত কোনটি?',o:['কুয়াকাটা','কক্সবাজার','পতেঙ্গা','সেন্ট মার্টিন'],a:1,why:'কক্সবাজার বিশ্বের অন্যতম দীর্ঘ অবিচ্ছিন্ন বালুকাময় সৈকত।'},
+ {q:'দেশের একমাত্র প্রবাল দ্বীপ কোনটি?',o:['নিঝুম দ্বীপ','সোনাদিয়া','সেন্ট মার্টিন','মহেশখালী'],a:2,why:'সেন্ট মার্টিনই বাংলাদেশের একমাত্র প্রবাল দ্বীপ।'},
+ {q:'উত্তরা গণভবন কোন জেলায়?',o:['রাজশাহী','নাটোর','পাবনা','বগুড়া'],a:1,why:'উত্তরা গণভবন নাটোরে, দিঘাপতিয়ার রাজবাড়ি।'},
+ {q:'হার্ডিঞ্জ ব্রিজ কোন নদীর ওপর?',o:['যমুনা','মেঘনা','পদ্মা','ব্রহ্মপুত্র'],a:2,why:'পাকশীতে পদ্মা নদীর ওপর হার্ডিঞ্জ ব্রিজ।'},
+ {q:'একই সৈকতে সূর্যোদয় ও সূর্যাস্ত — কোন জায়গায়?',o:['কুয়াকাটা','ইনানী','হিমছড়ি','কাপ্তাই'],a:0,why:'পটুয়াখালীর কুয়াকাটা থেকে দুটোই দেখা যায়।'},
+ {q:'সুন্দরবন কী ধরনের বন?',o:['শালবন','ম্যানগ্রোভ বন','পাহাড়ি বন','বাঁশবন'],a:1,why:'সুন্দরবন বিশ্বের সবচেয়ে বড় ম্যানগ্রোভ বন।'},
+ {q:'লালবাগ কেল্লা কোথায়?',o:['চট্টগ্রাম','খুলনা','ঢাকা','সিলেট'],a:2,why:'মোগল আমলের লালবাগ কেল্লা পুরান ঢাকায়।'},
+ {q:'রাতারগুল জলাবন কোন জেলায়?',o:['সুনামগঞ্জ','সিলেট','হবিগঞ্জ','মৌলভীবাজার'],a:1,why:'রাতারগুল সিলেটের গোয়াইনঘাটে।'},
+ {q:'বাংলাদেশে মোট কয়টি জেলা?',o:['৬০টি','৬২টি','৬৪টি','৬৬টি'],a:2,why:'বাংলাদেশে ৬৪টি জেলা, ৮টি বিভাগ।'},
+ {q:'আহসান মঞ্জিল কোন নদীর তীরে?',o:['শীতলক্ষ্যা','তুরাগ','বুড়িগঙ্গা','ধলেশ্বরী'],a:2,why:'আহসান মঞ্জিল বুড়িগঙ্গার তীরে, ঢাকায়।'}
+];
+var i=0,score=0,locked=false;
+var el=function(id){return document.getElementById(id);};
+function show(){
+  locked=false;
+  el('qzStep').textContent='প্রশ্ন '+bn(i+1)+' / '+bn(QS.length);
+  el('qzScore').textContent='স্কোর: '+bn(score);
+  el('qzBar').style.width=((i+1)/QS.length*100)+'%';
+  el('qzQ').textContent=QS[i].q;
+  el('qzNote').textContent='';
+  el('qzNext').hidden=true;
+  var box=el('qzOpts');box.innerHTML='';
+  QS[i].o.forEach(function(t,idx){
+    var b=document.createElement('button');
+    b.type='button';b.className='qz-opt';b.textContent=bn(idx+1)+'. '+t;
+    b.onclick=function(){pick(b,idx);};
+    box.appendChild(b);
+  });
+}
+function pick(btn,idx){
+  if(locked)return;locked=true;
+  var right=idx===QS[i].a;
+  if(right)score++;
+  Array.prototype.forEach.call(el('qzOpts').children,function(b,j){
+    if(j===QS[i].a)b.classList.add('right');
+    else if(b===btn)b.classList.add('wrong');
+    b.disabled=true;
+  });
+  el('qzScore').textContent='স্কোর: '+bn(score);
+  el('qzNote').textContent=(right?'✅ ঠিক উত্তর! ':'❌ হলো না। ')+QS[i].why;
+  el('qzNext').hidden=false;
+  el('qzNext').textContent=i===QS.length-1?'ফলাফল দেখুন 🏆':'পরের প্রশ্ন →';
+}
+el('qzNext').onclick=function(){
+  i++;
+  if(i<QS.length){show();return;}
+  var msg='আমি ভ্রমণ আর গল্পের কুইজে '+bn(QS.length)+'টির মধ্যে '+bn(score)+'টি ঠিক করেছি! আপনি কয়টি পারবেন?';
+  el('qzCard').innerHTML='<div style="text-align:center"><div style="font-size:3.4rem">🏆</div>'+
+    '<p class="qz-q">আপনার স্কোর: '+bn(score)+' / '+bn(QS.length)+'</p>'+
+    '<p>'+(score>=8?'দারুণ! আপনি সত্যিকারের ভ্রমণপ্রেমী।':score>=5?'ভালো! আরেকটু ঘুরলেই পাকা ভ্রমণকারী।':'আরও ঘুরতে হবে — গাইডগুলো পড়ে আবার চেষ্টা করুন!')+'</p>'+
+    '<button type="button" class="pc-btn" id="qzShare">📤 স্কোর শেয়ার করুন</button> '+
+    '<button type="button" class="pc-btn" id="qzAgain">↻ আবার খেলুন</button></div>';
+  el('qzShare').onclick=function(){
+    if(navigator.share){navigator.share({title:'ভ্রমণ কুইজ — ভ্রমণ আর গল্প',text:msg,url:location.href});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(msg+' '+location.href);el('qzShare').textContent='✅ কপি হয়েছে';}
+  };
+  el('qzAgain').onclick=function(){location.reload();};
+};
+show();
+})();
+</script>
+"""
+    qz_page = shell("ভ্রমণ কুইজ — বাংলাদেশ কতটা চেনেন?",
+                    "১০টা প্রশ্নের ভ্রমণ কুইজ: কক্সবাজার, সুন্দরবন, সেন্ট মার্টিনসহ বাংলাদেশের বিখ্যাত জায়গা নিয়ে। স্কোর শেয়ার করুন।",
+                    qz_main, prefix="", current="",
+                    canonical=f"{SITE}/preview-quiz", og_type="website",
+                    robots="noindex,follow")
+    (ROOT / "preview-quiz.html").write_text(qz_page, encoding="utf-8")
+    print("preview: photocard + quiz pages")
+
 
 def build_feed(posts, limit=50):
     """feed.xml — সর্বশেষ `limit`টি লাইভ পোস্ট (posts আগেই নতুন->পুরোনো সাজানো)।"""
@@ -2740,7 +2977,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221audit", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221where", txt)
         # hreflang: English জোড়া না থাকলেও নিজের ভাষা ঘোষণা
         if "hreflang=" not in txt and path not in _NOINDEX_PATHS and path != "/404":
             _lang = "en" if path.startswith("/en") else "bn"
@@ -2949,6 +3186,7 @@ def main():
             print(f"stale post page removed (draft/scheduled/deleted): {_old.name}")
     posts.sort(key=lambda p: (p.get("published") or (p.get("date","") + "T00:00")), reverse=True)
     build_where_today(posts)
+    build_photocard_quiz_preview()
     en_posts = load_english_posts(posts)
 
     for p in posts:
