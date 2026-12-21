@@ -2530,7 +2530,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221stops", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221audit", txt)
         # hreflang: English জোড়া না থাকলেও নিজের ভাষা ঘোষণা
         if "hreflang=" not in txt and path not in _NOINDEX_PATHS and path != "/404":
             _lang = "en" if path.startswith("/en") else "bn"
@@ -2579,6 +2579,22 @@ def seo_finalize(posts):
         if m and len(m.group(1)) > 68 and m.group(1).endswith(" | ভ্রমণ আর গল্প"):
             txt = txt.replace(m.group(0),
                               "<title>" + m.group(1)[:-len(" | ভ্রমণ আর গল্প")] + "</title>", 1)
+        # credits: ভাঙা meta description মেরামত (পরের meta ট্যাগ গিলে ফেলেছিল)
+        if path == "/credits":
+            _cd = "ভ্রমণ আর গল্প ওয়েবসাইটে ব্যবহৃত ওপেন সোর্স ও মুক্ত লাইসেন্সের উপকরণ — geoBoundaries, Wikimedia Commons ছবি, মুক্ত ফন্ট ও অন্যান্য সূত্রের কৃতজ্ঞতা।"
+            txt = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{_cd}">', txt, count=1)
+            txt = re.sub(r'<meta property="og:description"[^>]*>', f'<meta property="og:description" content="{_cd}">', txt, count=1)
+            txt = re.sub(r'<meta name="twitter:description"[^>]*>', f'<meta name="twitter:description" content="{_cd}">', txt, count=1)
+            for _tag in ('<meta name="theme-color" content="#0d47a1">',
+                         '<meta property="og:type" content="website">',
+                         f'<meta name="twitter:image" content="{SITE}/images/logo.png">'):
+                _key = _tag.split('"')[1] if 'property=' not in _tag else _tag.split('"')[1]
+                if not re.search(r'<meta (?:name|property)="' + re.escape(_key) + r'" content="[^"]*">', txt):
+                    txt = txt.replace("</head>", _tag + "\n</head>", 1)
+        # English পেজে GA4 (বাংলা পেজের মতোই কুকি সম্মতির পর)
+        if path.startswith("/en") and "G-2X0JY0Y4BD" not in txt:
+            _ga = """<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});window.__vrgLoadGA=function(){if(window.__vrgGALoaded)return;window.__vrgGALoaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2X0JY0Y4BD';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-2X0JY0Y4BD');};try{var __vrgConsent=JSON.parse(localStorage.getItem('vrg-cookie-consent')||'null');if(__vrgConsent&&__vrgConsent.choice==='accepted')window.__vrgLoadGA();}catch(e){}</script>\n"""
+            txt = txt.replace("</head>", _ga + "</head>", 1)
         # meta description: ১৬৮ অক্ষরে ছাঁটা (og/twitter একই)
         for pat in (r'(<meta name="description" content=")([^"]*)(")',
                     r'(<meta property="og:description" content=")([^"]*)(")',
