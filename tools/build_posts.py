@@ -2603,7 +2603,7 @@ def build_where_today(posts):
 </ol>
 <form class="plan-form" id="whereForm">
 <div class="where-field"><label for="whereFrom"><span class="where-label-ico" aria-hidden="true">📍</span>কোথা থেকে যাবেন?</label>
-<select id="whereFrom" required>{options}</select></div>
+<select id="whereFrom" required aria-label="কোথা থেকে যাবেন">{options}</select><small class="where-from-hint">জেলা, উপজেলা ও সব দর্শনীয় স্থানের নাম আছে — বাংলা, English বা Banglish-এ লিখলেই নিচে সাজেশন আসবে, নিজে লিখলেও চলবে।</small></div>
 <div class="where-field"><label for="whereBudget"><span class="where-label-ico" aria-hidden="true">💰</span>জনপ্রতি বাজেট (৳)</label>
 <input type="text" inputmode="numeric" id="whereBudget" value="২০০০" required>
 <div class="where-chips" role="group" aria-label="বাজেট শর্টকাট">
@@ -2636,14 +2636,14 @@ def build_where_today(posts):
 """
     page = shell(title, desc, main_html, prefix="", current="",
                  canonical=f"{SITE}/where-today", og_type="website",
-                 extra_css='<link rel="stylesheet" href="css/planner.min.css?v=20261221where">',
+                 extra_css='<link rel="stylesheet" href="css/planner.min.css?v=20261221from">',
                  jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
                           "name": title, "url": f"{SITE}/where-today", "inLanguage": "bn",
                           "publisher": ORG},
                          breadcrumb_ld([("হোম", SITE + "/"),
                                         ("আজ কোথায় যাব?", f"{SITE}/where-today")])],
-                 extra_tail=('<script src="js/where-today-data.js?v=20261221where" defer></script>'
-                             '<script src="js/where-today.js?v=20261221where" defer></script>\n'))
+                 extra_tail=('<script src="js/where-today-data.js?v=20261221from" defer></script>'
+                             '<script src="js/where-today.js?v=20261221from" defer></script>\n'))
     (ROOT / "where-today.html").write_text(page, encoding="utf-8")
     print(f"where-today: {len(places)} places")
     return len(places)
@@ -2977,7 +2977,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221where", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221from", txt)
         # hreflang: English জোড়া না থাকলেও নিজের ভাষা ঘোষণা
         if "hreflang=" not in txt and path not in _NOINDEX_PATHS and path != "/404":
             _lang = "en" if path.startswith("/en") else "bn"

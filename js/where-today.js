@@ -29,18 +29,31 @@
       .map(function (x) { return x[1]; });
   }
   function suggest(scroll) {
-    var from = document.getElementById("whereFrom").value;
+    var fromSel = document.getElementById("whereFrom");
+    var fromRaw = fromSel.value;
+    // মান হতে পারে জেলা, "উপজেলা (জেলা)", "দর্শনীয় স্থান (জেলা)" বা নিজে লেখা নাম
+    var divisions = window.WHERE_TODAY.divisions || {};
+    var from = divisions[fromRaw] ? fromRaw : "";
+    if (!from) {
+      var m = /\(([^()]*)\)\s*$/.exec(fromRaw);
+      if (m && divisions[m[1].trim()]) from = m[1].trim();
+    }
+    if (!from) {
+      for (var d in divisions) if (fromRaw.indexOf(d) !== -1) { from = d; break; }
+    }
+    var fromLabel = (fromSel.selectedOptions && fromSel.selectedOptions[0]
+      ? fromSel.selectedOptions[0].textContent.trim() : "") || fromRaw;
     var budget = parseNum(document.getElementById("whereBudget").value);
     var hours = parseFloat(document.getElementById("whereTime").value);
     var err = document.getElementById("whereError");
-    if (!from || !(budget > 0) || !(hours > 0)) {
+    if (!fromRaw || !(budget > 0) || !(hours > 0)) {
       err.hidden = false;
       err.textContent = "কোথা থেকে যাবেন, বাজেট আর হাতে সময় — তিনটাই বসান।";
       out.innerHTML = "";
       return;
     }
     err.hidden = true;
-    var fromDiv = (window.WHERE_TODAY.divisions || {})[from] || "";
+    var fromDiv = divisions[from] || "";
     var scored = window.WHERE_TODAY.places.map(function (p) {
       var score = 0, why = [];
       if (p.district === from) { score += 50; why.push("আপনার নিজের জেলায়"); }
@@ -98,7 +111,7 @@
       "রওনা হওয়ার আগে গাইড পড়ে সর্বশেষ তথ্য যাচাই করে নিন। সাজেক ও বান্দরবানের নিষেধাজ্ঞার এলাকা সাজেশনে রাখা হয়নি।</p>";
     document.getElementById("whereAgain").addEventListener("click", function () { seed++; suggest(false); });
     document.getElementById("whereShare").addEventListener("click", function () {
-      var text = "আজ কোথায় যাব? " + from + " থেকে জনপ্রতি " + taka(budget) + " বাজেটে আমার সাজেশন: " +
+      var text = "আজ কোথায় যাব? " + fromLabel + " থেকে জনপ্রতি " + taka(budget) + " বাজেটে আমার সাজেশন: " +
         top.slice(0, 3).map(function (x) { return x.p.title; }).join(" · ") +
         " — ভ্রমণ আর গল্প: https://vromonargolpo.com/where-today";
       if (navigator.share) { navigator.share({ title: "আজ কোথায় যাব?", text: text }).catch(function () {}); }

@@ -90,3 +90,4 @@
 .where-empty .where-empty-ico{font-size:2.4rem;display:block;margin-bottom:8px}
 @media(max-width:640px){.where-hero{padding:42px 0 84px}.where-form-card{margin-top:-52px;padding:20px 16px 16px;border-radius:18px}.where-stats{gap:8px}.where-stat{padding:8px 12px}.where-facts{grid-template-columns:1fr 1fr}.where-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.where-card,.where-thumb img,.where-chip,.where-submit-btn,.where-btn{transition:none;animation:none}}
+.where-from-hint{display:block;margin-top:6px;color:#526c8a;font-size:.85rem;line-height:1.45}

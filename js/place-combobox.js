@@ -4,7 +4,7 @@
 // আবার তালিকা খুলে স্ক্রল করেও বাছা যায়।
 (function () {
   "use strict";
-  var SEL = "#trainFrom,#trainTo,#busFrom,#busTo,.train-widget-field select";
+  var SEL = "#trainFrom,#trainTo,#busFrom,#busTo,#whereFrom,.train-widget-field select";
   function norm(s) {
     return window.TriSearch ? TriSearch.norm(s)
       : String(s || "").toLowerCase().trim();
@@ -68,11 +68,28 @@
       sel.appendChild(o); have[v] = 1;
     });
   }
+  function populatePlaces(sel) {
+    // "আজ কোথায় যাব?" — সব দর্শনীয় স্থানের নামও তালিকায় (জেলাসহ)
+    if (sel.id !== "whereFrom" || !window.WHERE_TODAY) return;
+    var have = {};
+    Array.prototype.forEach.call(sel.options, function (o) { have[o.value] = 1; });
+    (window.WHERE_TODAY.places || []).forEach(function (pl) {
+      var v = pl.title + " (" + pl.district + ")";
+      if (have[v]) return;
+      var o = document.createElement("option");
+      o.value = v; o.textContent = pl.title;
+      // English/Banglish: পোস্টের slug + জেলার নাম/alias
+      o.dataset.en = String(pl.url || "").replace(/^posts\//, "").replace(/-/g, " ") +
+        " " + pl.district + " " + aliasesFor(pl.district, "");
+      sel.appendChild(o); have[v] = 1;
+    });
+  }
   function enhance(sel) {
     if (sel.dataset.comboDone) return;
     sel.dataset.comboDone = "1";
     populateStations(sel);
     populateUpazilas(sel);
+    populatePlaces(sel);
     var opts = [];
     function refreshOpts() { opts = Array.prototype.map.call(sel.options, function (o) {
       return { value: o.value, text: o.textContent.trim(), en: o.dataset ? (o.dataset.en || "") : "" };
@@ -92,7 +109,9 @@
     input.className = "place-combo-input";
     input.autocomplete = "off";
     input.spellcheck = false;
-    input.placeholder = "নাম লিখুন, অথবা তালিকা থেকে পছন্দ করুন";
+    input.placeholder = sel.id === "whereFrom"
+      ? "জেলা, উপজেলা বা জায়গার নাম লিখুন — বাংলা / English / Banglish"
+      : "নাম লিখুন, অথবা তালিকা থেকে পছন্দ করুন";
     input.setAttribute("role", "combobox");
     input.setAttribute("aria-expanded", "false");
     input.setAttribute("aria-autocomplete", "list");
@@ -178,6 +197,16 @@
       var found = opts.filter(function (o) { return o.value && matches(q, o.text, o.en); })
         .sort(function (a, b) { return score(q, a.text, a.en) - score(q, b.text, b.en); });
       if (found.length) choose(found[0], true);
+      else if (sel.id === "whereFrom") {
+        // নিজে লেখা নামও চলবে (তালিকায় না থাকলেও)
+        var custom = { value: q, text: q, en: "" };
+        var exists = opts.some(function (o) { return o.value === q; });
+        if (!exists) {
+          var o = document.createElement("option");
+          o.value = q; o.textContent = q; sel.appendChild(o); refreshOpts();
+        }
+        choose(custom, true);
+      }
       else syncFromSelect();
     }
     input.addEventListener("focus", function () { render(""); input.select(); });
