@@ -58,7 +58,7 @@ service cloud.firestore {
       return d.keys().hasOnly([
           'displayName', 'name', 'email', 'district', 'country', 'timezone',
           'language', 'plan', 'history', 'visited', 'visitedCountries',
-          'visitedPhotos', 'visitedPhotosJson', 'stats', 'updatedAt'])
+          'visitedPhotos', 'visitedPhotosJson', 'stats', 'quiz', 'quizHistory', 'updatedAt'])
         && optStr(d, 'displayName', 100)
         && optStr(d, 'name', 100)
         && optStr(d, 'district', 60)
@@ -88,6 +88,15 @@ service cloud.firestore {
             && optNum(d.stats, 'reviews', 100000)
             && optNum(d.stats, 'photos', 100000)
             && optNum(d.stats, 'points', 1000000)))
+        // কুইজ স্কোর: সারসংক্ষেপ map + আগের স্কোরের তালিকা (সর্বোচ্চ ৫০)
+        && (!('quiz' in d) || (d.quiz is map
+            && d.quiz.keys().hasOnly(['best', 'totalGames', 'totalScore', 'lastScore', 'lastTotal'])
+            && optNum(d.quiz, 'best', 50)
+            && optNum(d.quiz, 'totalGames', 100000)
+            && optNum(d.quiz, 'totalScore', 1000000)
+            && optNum(d.quiz, 'lastScore', 50)
+            && optNum(d.quiz, 'lastTotal', 50)))
+        && optList(d, 'quizHistory', 50)
         && (!('updatedAt' in d) || d.updatedAt is timestamp);
     }
 
@@ -208,6 +217,36 @@ service cloud.firestore {
       allow update: if validDaily(daySlug, request.resource.data)
         && request.resource.data.count == resource.data.count + 1;
       allow delete: if isAdmin();
+    }
+
+    // ভ্রমণ কুইজের লিডারবোর্ড: quizScores/{uid} — শুধু নাম/সেরা/মোট,
+    // ইমেইল নেই। পড়া লগইন থাকলেই, লেখা শুধু নিজেরটা; একবারে এক খেলার
+    // বেশি বাড়ানো যাবে না (totalGames ঠিক +১, পয়েন্ট সর্বোচ্চ +৫০)।
+    function validQuizScore(d) {
+      return d.keys().hasOnly(['name', 'best', 'totalGames', 'totalScore', 'updatedAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && d.best is int && d.best >= 0 && d.best <= 50
+        && d.totalGames is int && d.totalGames >= 1 && d.totalGames <= 100000
+        && d.totalScore is int && d.totalScore >= 0 && d.totalScore <= 1000000
+        && d.updatedAt is timestamp;
+    }
+    match /quizScores/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && validQuizScore(request.resource.data)
+        && request.resource.data.totalGames == 1
+        && request.resource.data.best == request.resource.data.totalScore
+        && request.resource.data.totalScore <= 50;
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && validQuizScore(request.resource.data)
+        && request.resource.data.totalGames == resource.data.totalGames + 1
+        && request.resource.data.totalScore >= resource.data.totalScore
+        && request.resource.data.totalScore <= resource.data.totalScore + 50
+        && request.resource.data.best >= resource.data.best;
+      allow delete: if request.auth != null
+        && (request.auth.uid == userId || isAdmin());
     }
 
     // অন্য সব জায়গায় প্রবেশ বন্ধ

@@ -51,6 +51,7 @@
   var visitedC = uniqStrings(lsGet("vrg-visited-countries", [])).filter(function(s){return COUNTRY_SLUGS.indexOf(s)!==-1;});
   var visitedPhotos = cleanPhotos(lsGet("vrg-visited-photos", {})); // {slug: dataURL jpeg}
   var user = null, districts = null;                // food-data থেকে
+  var quizSummary = null;                           // কুইজ সারসংক্ষেপ (ক্লাউড থেকে)
 
   function stats() {
     var s = profile.stats || {};
@@ -59,8 +60,9 @@
     var ownPhotos = Object.keys(visitedPhotos).filter(function(k){return visited.indexOf(k)!==-1;}).length;
     var places = visited.length + contribPlaces;
     var photos = ownPhotos + contribPhotos;
+    var quizPts = quizSummary ? Math.max(0, Math.floor(Number(quizSummary.totalScore) || 0)) : 0;
     var points = visited.length*10 + visitedC.length*20 + ownPhotos*5 + plan().length*2 +
-      contribPlaces*10 + food*10 + reviews*5 + contribPhotos*2 + (+s.points||0);
+      contribPlaces*10 + food*10 + reviews*5 + contribPhotos*2 + (+s.points||0) + quizPts;
     return { points: points, places: places, food: food, reviews: reviews, photos: photos };
   }
   function displayName() {
@@ -398,11 +400,11 @@
     clearTimeout(t._timer);
     t._timer = setTimeout(function () { t.hidden = true; }, 4500);
   }
-  function prefillEdit() {
+  function prefillEdit(force) {
     var nameEl = document.getElementById("editName");
     var distEl = document.getElementById("editDistrict");
     var headName = (document.getElementById("profileName") || {}).textContent || "";
-    if (nameEl && !nameEl.value.trim()) {
+    if (nameEl && (force || !nameEl.value.trim())) {
       nameEl.value = profile.displayName || (user && user.displayName) ||
         (headName && headName !== "ভ্রমণপ্রেমী" && headName !== "ভ্রমণকারী" ? headName.trim() : "");
     }
@@ -440,6 +442,63 @@
 
   // ---------- সব সংখ্যা/লেখা রিফ্রেশ ----------
   function setText(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
+  function renderQuiz(quiz, history) {
+    quizSummary = (quiz && typeof quiz === "object") ? quiz : null;
+    var box = document.getElementById("profileQuiz");
+    if (!box) { renderDashboard(); return; }
+    function n(v) { v = Math.floor(Number(v) || 0); return v < 0 ? 0 : v; }
+    if (!quiz || !n(quiz.totalGames)) {
+      box.innerHTML = '<p class="profile-empty">এখনো কুইজ খেলেননি — খেললেই আপনার সব স্কোর এখানে সেভ থাকবে।</p>';
+      renderDashboard();
+      return;
+    }
+    var h = '<div class="stats-row">'
+      + '<div class="stat-box"><strong>' + num(n(quiz.best)) + '/১০</strong><span>সেরা স্কোর</span></div>'
+      + '<div class="stat-box"><strong>' + num(n(quiz.totalGames)) + '</strong><span>মোট খেলা</span></div>'
+      + '<div class="stat-box"><strong>' + num(n(quiz.totalScore)) + '</strong><span>মোট পয়েন্ট</span></div>'
+      + '<div class="stat-box"><strong>' + num(n(quiz.lastScore)) + '/' + num(n(quiz.lastTotal) || 10) + '</strong><span>শেষ স্কোর</span></div></div>';
+    var hist = (Array.isArray(history) ? history : []).slice(0, 10);
+    if (hist.length) {
+      h += '<p class="profile-empty">আগের স্কোর: ' + hist.map(function (x) {
+        return "<b>" + num(n(x.score)) + "/" + num(n(x.total)) + "</b>";
+      }).join(" · ") + "</p>";
+    }
+    box.innerHTML = h;
+    renderDashboard();
+  }
+  // ---------- উপরের ড্যাশবোর্ড: লেভেল, অগ্রগতি, সারসংক্ষেপ ----------
+  function renderDashboard() {
+    var s = stats();
+    setText("dashPoints", num(s.points));
+    setText("dashVisited", num(visited.length) + "/৬৪");
+    setText("dashSaved", num(plan().length));
+    var q = quizSummary;
+    var games = q ? Math.max(0, Math.floor(Number(q.totalGames) || 0)) : 0;
+    setText("dashQuiz", games ? num(Math.max(0, Math.floor(Number(q.best) || 0))) + "/১০" : "—");
+    var levels = [[600, "👑 কিংবদন্তি ভ্রমণকারী"], [300, "🏆 অভিজ্ঞ ভ্রমণকারী"],
+                  [150, "🗺️ জেলা অভিযাত্রী"], [50, "🧭 ঘোরাঘুরি শুরু হয়েছে"],
+                  [0, "🌱 নতুন ভ্রমণপ্রেমী"]];
+    var cur = levels[levels.length - 1], next = null;
+    for (var i = 0; i < levels.length; i++) {
+      if (s.points >= levels[i][0]) { cur = levels[i]; next = i > 0 ? levels[i - 1] : null; break; }
+    }
+    setText("profileLevelBadge", cur[1]);
+    setText("profileLevelNote", "জেলা ঘোরা " + num(visited.length) + "/৬৪" +
+      (next ? " · পরের লেভেল “" + next[1].replace(/^\S+\s/, "") + "” পেতে আরও " +
+              num(next[0] - s.points) + " পয়েন্ট" : " · সর্বোচ্চ লেভেলে পৌঁছে গেছেন!"));
+    var bar = document.getElementById("profileDistrictBar");
+    if (bar) bar.style.width = Math.min(100, visited.length / 64 * 100) + "%";
+    var wrap = document.getElementById("profileDistrictProgressWrap");
+    if (wrap) wrap.setAttribute("aria-valuenow", String(Math.min(64, visited.length)));
+    var done = 0, total = 6;
+    if (displayName() && displayName() !== "ভ্রমণপ্রেমী") done++;
+    if (profile.district) done++;
+    if (user && user.photoURL) done++;
+    if (visited.length) done++;
+    if (plan().length) done++;
+    if (games) done++;
+    setText("profileComplete", "প্রোফাইল " + num(Math.round(done / total * 100)) + "% সম্পূর্ণ");
+  }
   function renderAll() {
     var s = stats();
     setText("statPoints", num(s.points));
@@ -459,7 +518,7 @@
       num(visitedC.length) + "/১৬ দেশ ঘোরা · " + num(s.points) + " পয়েন্ট");
     var nameEl = document.getElementById("profileName");
     if (nameEl && (profile.displayName || user)) nameEl.textContent = displayName();
-    renderSaved(); renderVisitedPhotos(); syncVisitedUI();
+    renderSaved(); renderVisitedPhotos(); syncVisitedUI(); renderDashboard();
   }
 
   // ---------- এডিট ----------
@@ -471,9 +530,19 @@
     var btn = document.getElementById("profileEditBtn");
     var form = document.getElementById("profileEditForm");
     if (!btn || !form) return;
-    btn.addEventListener("click", function () {
-      form.hidden = !form.hidden;
-      if (!form.hidden) prefillEdit();
+    function setEditOpen(open) {
+      form.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "✕ বন্ধ করুন" : "✏️ এডিট করুন";
+      if (open) { prefillEdit(true); var n = document.getElementById("editName"); if (n) n.focus(); }
+    }
+    form.hidden = true; // ডিফল্ট বন্ধ — শুধু এডিট বাটনে ক্লিক করলেই খুলবে
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", function () { setEditOpen(form.hidden); });
+    var cancel = document.getElementById("profileEditCancel");
+    if (cancel) cancel.addEventListener("click", function () { prefillEdit(true); setEditOpen(false); btn.focus(); });
+    form.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { prefillEdit(true); setEditOpen(false); btn.focus(); }
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -501,11 +570,11 @@
         if (cloudOk) say("✅ প্রোফাইল সেভ হয়েছে" + (district ? " — " + district + " জেলা" : "") + "।");
         else if (localOk) say("✅ এই ব্রাউজারে সেভ হয়েছে। অ্যাকাউন্টে সিঙ্ক হয়নি — ইন্টারনেট/লগইন দেখে আবার সেভ করুন।");
         else say("সেভ করা যায়নি — ব্রাউজারে জায়গা নেই বা সেটিংসে সমস্যা। অন্য ব্রাউজারে চেষ্টা করুন।", false);
-        if (localOk || cloudOk) form.hidden = true;
+        if (localOk || cloudOk) setEditOpen(false);
       }).catch(function () {
         say(localOk ? "✅ এই ব্রাউজারে সেভ হয়েছে। অ্যাকাউন্টে সিঙ্ক হয়নি — আবার চেষ্টা করুন।"
                     : "সেভ করা যায়নি — আবার চেষ্টা করুন।", localOk);
-        if (localOk) form.hidden = true;
+        if (localOk) setEditOpen(false);
       }).then(function () {
         if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "সেভ করুন"; }
       });
@@ -917,6 +986,11 @@
           // অবস্থায় লোকাল ডেটা যেমন আছে তেমনই থাকে।
           if (lastUid) {
             profile = {}; visited = []; visitedC = []; visitedPhotos = {};
+            quizSummary = null; renderQuiz(null, []);
+            var ef = document.getElementById("profileEditForm");
+            var eb = document.getElementById("profileEditBtn");
+            if (ef) ef.hidden = true;
+            if (eb) { eb.setAttribute("aria-expanded", "false"); eb.textContent = "✏️ এডিট করুন"; }
             dirtyBeforeLoad = false;
             var en = document.getElementById("editName");
             var ed = document.getElementById("editDistrict");
@@ -939,6 +1013,7 @@
           ? window.VRGAuth.prepareLocalForUser(uid) : true;
         if (!maySeed) {
           profile = {}; visited = []; visitedC = []; visitedPhotos = {};
+          quizSummary = null; renderQuiz(null, []);
           dirtyBeforeLoad = false;
           renderHistory();
         }
@@ -955,6 +1030,7 @@
             if (d._hasDistrict) profile.district = d.district;
             else if (maySeed && profile.district) seedNeeded = true;
             profile.stats = d.stats || null;
+            renderQuiz(d.quiz, d.quizHistory);
             if (dirtyBeforeLoad) {
               // ক্লাউড লোডের আগেই ইউজার নিজে বদলেছেন — তার বদলটাই ক্লাউডে যাবে
               seedNeeded = true;

@@ -3,146 +3,474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) — কুকি সম্মতির পরেই লোড হয় -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied',
+    ad_personalization:'denied', analytics_storage:'denied', wait_for_update:500});
+  window.__vrgLoadGA = function(){
+    if (window.__vrgGALoaded) return;
+    window.__vrgGALoaded = true;
+    gtag('consent', 'update', {analytics_storage:'granted'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2X0JY0Y4BD';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-2X0JY0Y4BD');
+  };
+  try {
+    var __vrgConsent = JSON.parse(localStorage.getItem('vrg-cookie-consent') || 'null');
+    if (__vrgConsent && __vrgConsent.choice === 'accepted') window.__vrgLoadGA();
+  } catch (e) {}
+</script>
 <title>Vromon Ar Golpo — Travel Guides to All 64 Districts of Bangladesh</title>
-<meta name="description" content="Travel guides to all 64 districts of Bangladesh: places to see, how to get there, where to stay, what to eat and what a trip may cost — from Vromon Ar Golpo…">
-<meta name="theme-color" content="#0d47a1">
+<meta name="description" content="Bangladeshের 64 Districtsর ভ্রমণ গাইড, Hotels &amp; Resorts, ট্রেন-বাসের তথ্য, Emergency Numbers আর Travel Tips — সব এক জায়গায়, Vromon Ar Golpoে।">
+<meta name="google-adsense-account" content="ca-pub-3547679536082544">
+<meta name="theme-color" content="#1a1a1a">
 <link rel="canonical" href="https://vromonargolpo.com/en/">
-<link rel="alternate" hreflang="en" href="https://vromonargolpo.com/en/">
-<link rel="alternate" hreflang="bn" href="https://vromonargolpo.com/">
-<link rel="alternate" hreflang="x-default" href="https://vromonargolpo.com/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta property="og:title" content="Vromon Ar Golpo — Travel Guides to All 64 Districts of Bangladesh">
-<meta property="og:description" content="Places to see, how to get there, where to stay, what to eat and what a trip may cost — guides to every district of Bangladesh, in one place.">
+<meta property="og:title" content="Vromon Ar Golpo — Travel Guides to All 64 Districts of Bangladesh | Vromon Ar Golpo">
+<meta property="og:description" content="Bangladeshের 64 Districtsর ভ্রমণ গাইড, Hotels &amp; Resorts, ট্রেন-বাসের তথ্য, Emergency Numbers আর Travel Tips — সব এক জায়গায়, Vromon Ar Golpoে।">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vromonargolpo.com/en/">
 <meta property="og:site_name" content="ভ্রমণ আর গল্প">
-<meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s_Bazar_beach_(3991311).jpg?width=1200">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:image" content="https://vromonargolpo.com/images/home-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://commons.wikimedia.org">
+<meta name="twitter:title" content="Vromon Ar Golpo — Travel Guides to All 64 Districts of Bangladesh | Vromon Ar Golpo">
+<meta name="twitter:description" content="Bangladeshের 64 Districtsর ভ্রমণ গাইড, Hotels &amp; Resorts, ট্রেন-বাসের তথ্য, Emergency Numbers আর Travel Tips — সব এক জায়গায়, Vromon Ar Golpoে।">
+<meta name="twitter:image" content="https://vromonargolpo.com/images/home-cover.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "ভ্রমণ আর গল্প", "url": "https://vromonargolpo.com/", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "url": "https://vromonargolpo.com/", "logo": "https://vromonargolpo.com/images/logo.png?v=20261221profile", "founder": {"@type": "Person", "name": "মোঃ আহসান হাবিব ইমন"}, "sameAs": ["https://www.facebook.com/groups/985112460059912", "https://www.youtube.com/@HabibTheBangladeshiTraveler", "https://www.tiktok.com/@bangladeshitravelerhabib"]}, "@id": "https://vromonargolpo.com/#website", "alternateName": ["vromonargolpo.com", "Vromon Ar Golpo"], "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://vromonargolpo.com/search?q={search_term_string}"}, "query-input": "required name=search_term_string"}, "description": "বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড, হোটেল ও রিসোর্ট, ট্রেন-বাসের তথ্য, জরুরি নম্বর আর ভ্রমণ টিপস — সব এক জায়গায়, ভ্রমণ আর গল্পে।", "image": {"@type": "ImageObject", "url": "https://vromonargolpo.com/images/home-cover.jpg", "width": 1200, "height": 630, "caption": "কক্সবাজার সমুদ্র সৈকত — ভ্রমণ আর গল্প"}}, {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "url": "https://vromonargolpo.com/", "logo": "https://vromonargolpo.com/images/logo.png?v=20261221profile", "founder": {"@type": "Person", "name": "মোঃ আহসান হাবিব ইমন"}, "sameAs": ["https://www.facebook.com/groups/985112460059912", "https://www.youtube.com/@HabibTheBangladeshiTraveler", "https://www.tiktok.com/@bangladeshitravelerhabib"], "@context": "https://schema.org", "@id": "https://vromonargolpo.com/#organization", "image": {"@type": "ImageObject", "url": "https://vromonargolpo.com/images/home-cover.jpg", "width": 1200, "height": 630, "caption": "কক্সবাজার সমুদ্র সৈকত — ভ্রমণ আর গল্প"}, "alternateName": ["vromonargolpo.com", "Vromon Ar Golpo"]}]</script>
+<link rel="preconnect" href="https://commons.wikimedia.org"><link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="en.css">
-<link rel="icon" type="image/png" href="../images/avatar.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Vromon Ar Golpo","alternateName":"ভ্রমণ আর গল্প","url":"https://vromonargolpo.com/en/","inLanguage":"en","publisher":{"@type":"Organization","name":"Vromon Ar Golpo","url":"https://vromonargolpo.com/","founder":{"@type":"Person","name":"Md Ahosan Habib Emon"}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.min.css?v=20261221profile">
+<link rel="icon" type="image/png" href="../images/avatar.png?v=20261221profile">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="কক্সবাজার সমুদ্র সৈকত — ভ্রমণ আর গল্প">
+<meta name="twitter:image:alt" content="কক্সবাজার সমুদ্র সৈকত — ভ্রমণ আর গল্প">
+<link rel="preload" as="image" href="../images/home-cover.jpg" fetchpriority="high">
 <meta name="application-name" content="ভ্রমণ আর গল্প">
 <meta name="apple-mobile-web-app-title" content="ভ্রমণ আর গল্প">
-<meta name="twitter:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s_Bazar_beach_(3991311).jpg?width=1200">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});window.__vrgLoadGA=function(){if(window.__vrgGALoaded)return;window.__vrgGALoaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2X0JY0Y4BD';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-2X0JY0Y4BD');};try{var __vrgConsent=JSON.parse(localStorage.getItem('vrg-cookie-consent')||'null');if(__vrgConsent&&__vrgConsent.choice==='accepted')window.__vrgLoadGA();}catch(e){}</script>
+<meta name="yandex-verification" content="8672a796ed5cff26">
 <link rel="alternate" type="application/rss+xml" title="ভ্রমণ আর গল্প — RSS ফিড" href="https://vromonargolpo.com/feed.xml">
+<script src="../js/en-auto.js?v=20261221profile"></script>
+<link rel="alternate" hreflang="bn" href="https://vromonargolpo.com/">
+<link rel="alternate" hreflang="en" href="https://vromonargolpo.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://vromonargolpo.com/">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap">
-<span>Vromon Ar Golpo — travel, write the story, keep the memory</span>
-<a class="bn-link" href="../" hreflang="bn" lang="bn">বাংলা সংস্করণ →</a>
-</div></div>
-<header class="site"><div class="wrap">
-<a class="brand" href="./" aria-label="Vromon Ar Golpo — English home"><img src="../images/logo-transparent.png" alt="ভ্রমণ আর গল্প (Vromon Ar Golpo)" width="305" height="75"></a>
-<nav class="main" aria-label="Main menu">
-<a href="./" aria-current="page">Home</a>
-<a href="districts">All 64 Districts</a>
-<a href="about">About</a>
-<a href="../" hreflang="bn" lang="bn">বাংলা</a>
-</nav>
-</div></header>
+<body><a class="skip-link" href="#main">Skip to content</a><div class="topbar"><div class="container topbar-inner">
+<span class="topbar-text" id="topbarTip" aria-label="Vromon Ar Golpo - ভ্রমণ করি, গল্প লিখি, স্মৃতি গড়ি"><strong class="topbar-brand" aria-hidden="true">Vromon Ar Golpo</strong><span class="topbar-tip-sep" aria-hidden="true"> - </span><span class="tip-typed" id="topbarTipText" aria-hidden="true">Travel • Write the story • Keep the memory</span></span>
+<span class="topbar-social">
+<a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+<a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>
+<a href="https://www.tiktok.com/@bangladeshitravelerhabib" target="_blank" rel="noopener" aria-label="টিকটক"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/></svg></a>
+</span>
+<span class="lang-toggle notranslate" translate="no" role="group" aria-label="Language / ভাষা"><button type="button" data-lang="bn">বাংলা</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="en">EN</button></span></div></div>
+<header class="site-header"><div class="container header-inner">
+<a class="brand notranslate" translate="no" href="." aria-label="Vromon Ar Golpo — Home"><img class="brand-logo" src="../images/logo-transparent.png?v=20261221profile" alt="Vromon Ar Golpo" width="305" height="75"></a>
+<span class="nav-bell-wrap bell-mobile-only" data-bell-wrap><button type="button" class="nav-bell" aria-haspopup="true" aria-expanded="false" aria-label="নোটিফিকেশন"><span aria-hidden="true">🔔</span><span class="nav-bell-badge" hidden></span></button><span class="nav-bell-panel" role="menu" hidden></span></span>
+<button class="menu-btn" id="menuBtn" aria-label="Mayনু খুলুন" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+<nav class="main-nav" id="mainNav" aria-label="প্রধান Mayনু"><a href="." aria-current="page" class="active">Home</a><span class="nav-item has-drop" data-district-menu><a href="districts" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">All Bangladesh <span class="caret" aria-hidden="true">▾</span></a></span><a href="world">World Travel</a><span class="nav-item has-drop has-story" data-story-menu><button type="button" class="nav-drop-toggle story-toggle" aria-haspopup="true" aria-expanded="false">Vromon Ar Golpo <span class="caret" aria-hidden="true">▾</span></button><span class="drop-panel story-panel" role="menu"><a role="menuitem" href="explore"><span class="story-ico" aria-hidden="true">🧭</span><span class="story-txt"><strong>Explore — everything together</strong><small>Places, guides, hotels, food & trains</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="famous"><span class="story-ico" aria-hidden="true">⭐</span><span class="story-txt"><strong>Famous Places to Visit</strong><small>The best places in Bangladesh</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="map"><span class="story-ico" aria-hidden="true">🗺️</span><span class="story-txt"><strong>Find districts on the map</strong><small>64 districts & sight pins</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="food"><span class="story-ico" aria-hidden="true">🍽️</span><span class="story-txt"><strong>Famous food by district</strong><small>Which food, which area, where to find it</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="food-map"><span class="story-ico" aria-hidden="true">🍽️</span><span class="story-txt"><strong>Food Map</strong><small>Famous district food on a map</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="popular"><span class="story-ico" aria-hidden="true">🔥</span><span class="story-txt"><strong>Popular Guides</strong><small>Readers' favourite guides</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="public-holidays"><span class="story-ico" aria-hidden="true">🏖️</span><span class="story-txt"><strong>Public Holidays</strong><small>Upcoming & long-weekend holidays</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="where-today"><span class="story-ico" aria-hidden="true">🧭</span><span class="story-txt"><strong>Where shall I go today?</strong><small>Find places by budget & time</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="quiz"><span class="story-ico" aria-hidden="true">🧠</span><span class="story-txt"><strong>Travel Quiz</strong><small>Log in to play, your score is saved</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="photocard"><span class="story-ico" aria-hidden="true">🖼️</span><span class="story-txt"><strong>Make a Photocard</strong><small>A travel card with your own photo</small></span><span class="story-arrow" aria-hidden="true">→</span></a><a role="menuitem" href="submit"><span class="story-ico" aria-hidden="true">📩</span><span class="story-txt"><strong>Send to Us</strong><small>Send info & photos of your area</small></span><span class="story-arrow" aria-hidden="true">→</span></a></span></span><a href="posts">Travel Posts</a><a href="hotels">Hotels</a><span class="nav-bell-wrap" data-bell-wrap><button type="button" class="nav-bell" aria-haspopup="true" aria-expanded="false" aria-label="নোটিফিকেশন"><span aria-hidden="true">🔔</span><span class="nav-bell-badge" hidden></span></button><span class="nav-bell-panel" role="menu" hidden></span></span><a href="profile" class="nav-profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">My Profile</span></a><a class="nav-mobile-only" href="contact">Contact</a><span class="nav-item has-more" data-more-menu><button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="আরও Mayনু"><span aria-hidden="true">⋮</span></button><span class="more-panel" role="menu"><button type="button" role="menuitem" data-header-search-btn>🔍 Search</button><a role="menuitem" href="explore">🧭 Explore</a><a role="menuitem" href="world">🌍 World Travel — see the world</a><a role="menuitem" href="famous">⭐ Famous Places to Visit</a><a role="menuitem" href="map">🗺️ Find districts on the map</a><a role="menuitem" href="food">🍽️ Famous Food</a><a role="menuitem" href="food-map">🍽️ Food Map</a><a role="menuitem" href="public-holidays">🏖️ Public Holidays</a><a role="menuitem" href="where-today">🧭 Where shall I go today?</a><a role="menuitem" href="quiz">🧠 Travel Quiz</a><a role="menuitem" href="photocard">🖼️ Make a Photocard</a><a role="menuitem" href="submit">📩 Send to Us</a><a role="menuitem" href="train">🚆 Train Information</a><a role="menuitem" href="bus">🚌 Find a Bus</a><a role="menuitem" href="launch">⛴️ Launch / River Routes</a><a role="menuitem" href="emergency">🚨 Emergency Numbers</a><a role="menuitem" href="planner">🗓️ Trip Planner</a><a role="menuitem" href="gallery">🖼️ Photo Gallery</a><a role="menuitem" href="..">🌐 বাংলা</a><a role="menuitem" class="nav-profile" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">My Profile</span></a><a role="menuitem" href="calculator">🧮 Calculator</a><a role="menuitem" href="about">ℹ️ About Us</a><a role="menuitem" href="contact">Contact</a><a role="menuitem" href="credits">Open Source & Credits</a><a role="menuitem" href="privacy-policy">Privacy Policy</a><a role="menuitem" href="terms">Terms</a></span></span></nav>
+</div><form class="header-search post-search" data-site-search data-base="" role="search" hidden><label class="sr-only" for="headerSearchInput">Search the site</label><input id="headerSearchInput" type="search" autocomplete="off" placeholder="🔍 জায়গা, Hotels, ট্রেন, বাস — বাংলা/English/Banglish"><button type="submit">Search</button><div class="search-results" hidden></div></form></header>
 
-<main id="main">
-<section class="hero"><div class="wrap">
-<span class="kicker">Travel guides to all 64 districts of Bangladesh</span>
-<h1>Where shall we travel next? Let the story begin here.</h1>
-<p class="lead">Places to see, how to get there, where to stay, what to eat and roughly what the whole trip will cost — a guide to every district of Bangladesh, gathered in one place by a traveller who has been roaming his own country since 2012.</p>
-<div class="cta-row">
-<a class="btn" href="districts">Browse all 64 districts →</a>
-<a class="btn ghost" href="about">About this site</a>
-</div>
-<figure>
-<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s_Bazar_beach_(3991311).jpg?width=1200" alt="Cox's Bazar sea beach, Bangladesh" width="1200" height="525" fetchpriority="high">
-<figcaption>Cox's Bazar — photo: Wikimedia Commons</figcaption>
-</figure>
-</div></section>
+<main id="main" tabindex="-1">
+  <!-- ===== HERO ===== -->
+  <section class="hero home-hero">
+    <div class="hero-photo" aria-hidden="true"><img id="heroPhotoA" src="../images/home-cover.jpg" alt="Cox's Bazar সমুদ্র সৈকত — Vromon Ar Golpo" width="1200" height="630" fetchpriority="high"><img id="heroPhotoB" alt="Bangladeshের দর্শনীয় জায়গা — Vromon Ar Golpo" width="1200" height="630"></div>
+    <span class="hero-credit" id="heroCredit"></span>
 
-<div class="wrap">
-<div class="stats">
-<div><b>64</b><span>district guides</span></div>
-<div><b>8</b><span>divisions</span></div>
-<div><b>427</b><span>travel posts</span></div>
-<div><b>748</b><span>hotels &amp; resorts listed</span></div>
-</div>
+    <div class="container hero-content">
+      <p class="hero-badge">Complete travel guides to all 64 districts of Bangladesh<span class="hero-badge-world">Stories of travelling Bangladesh & the world</span></p>
+      <h1 id="heroTitle"><span data-type>Where shall we travel next?</span><br><span class="accent" data-type>Let the story begin here.</span></h1>
+      <p class="hero-sub">Places to see, transport, hotels, food and the full cost — a guide to every district, all in one place.</p>
 
-<div class="note"><b>A note on language:</b> this English section is growing. The full, detailed guides are currently written in Bengali (বাংলা) — the district and division links below open those Bengali guides. Place names, maps and photos are easy to follow even if you don't read Bengali, and our <a href="districts">district list</a> gives every name in English alongside its Bengali spelling. For the complete site in Bengali, <a href="../" hreflang="bn">visit the Bengali home page</a>.</div>
+      <!-- HERO-SEARCH-START -->
+      <form class="hero-search ticket-search" id="heroSearch" role="search" data-site-search data-base="">
+        <div class="ticket-main">
+          <div class="ticket-meta"><span class="ticket-label">🎫 Destination</span><span class="ticket-date" data-ticket-date></span></div>
+          <label class="sr-only" for="searchInput">Search a place, hotel or any word</label>
+          <div class="ticket-input"><span class="ticket-pin" aria-hidden="true">📍</span><input id="searchInput" type="search" placeholder="To যেতে চান?" autocomplete="off"></div>
+          <p class="ticket-hint">Place, hotel or any word — type in English, Bangla or Banglish</p>
+        </div>
+        <div class="ticket-stub">
+          <span class="ticket-barcode" aria-hidden="true"></span>
+          <button type="submit" class="ticket-submit">Search <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </form>
+      <div class="hero-tags ticket-routes" aria-label="Popular রুট">
+        <span>Popular routes:</span>
+        <button type="button" data-search="কক্সবাজার">Dhaka → Cox's Bazar</button>
+        <button type="button" data-search="শ্রীমঙ্গল">Dhaka → Sreemangal</button>
+        <button type="button" data-search="সুন্দরবন">Dhaka → Sundarbans</button>
+        <button type="button" data-search="কুয়াকাটা">Dhaka → Kuakata</button>
+        <button type="button" data-search="বান্দরবান">Dhaka → Bandarban</button>
+        <a class="hero-where-link" href="where-today">🧭 Where shall I go today?</a>
+      </div>
+      <!-- HERO-SEARCH-END -->
 
-<section class="block" aria-labelledby="divisions-h">
-<h2 id="divisions-h">Eight divisions, sixty-four district stories</h2>
-<p class="sub">Bangladesh is divided into eight divisions. Each card opens that division's guide on the Bengali site, with links onward to every district in it.</p>
-<div class="grid">
-<a class="card" href="../divisions/dhaka"><h3>Dhaka Division</h3><p>The capital and the riverine heartland around it — Old Dhaka's lanes, the Padma and Meghna rivers, and day trips in every direction.</p><span class="tag">13 districts · guide in Bengali</span></a>
-<a class="card" href="../divisions/chattogram"><h3>Chattogram Division</h3><p>The sea coast and the hills: Cox's Bazar, Saint Martin's Island, Bandarban, Rangamati and the port city of Chattogram.</p><span class="tag">11 districts · guide in Bengali</span></a>
-<a class="card" href="../divisions/khulna"><h3>Khulna Division</h3><p>Gateway to the Sundarbans, the world's largest mangrove forest, plus the great mosque city of Bagerhat.</p><span class="tag">10 districts · guide in Bengali</span></a>
-<a class="card" href="../divisions/rajshahi"><h3>Rajshahi Division</h3><p>Mango country on the Padma — ancient Paharpur and Mahasthangarh, silk, and quiet riverside towns.</p><span class="tag">8 districts · guide in Bengali</span></a>
-<a class="card" href="../divisions/barishal"><h3>Barishal Division</h3><p>A land of rivers and canals: floating guava markets, launch journeys and the quiet beach at Kuakata.</p><span class="tag">6 districts · guide in Bengali</span></a>
-<a class="card" href="../divisions/sylhet"><h3>Sylhet Division</h3><p>Tea gardens, waterfalls and clear rivers — Sreemangal, Jaflong, Ratargul swamp forest and the haor wetlands.</p><span class="tag">4 districts · guide in Bengali</span></a>
-<a class="card" href="../divisions/rangpur"><h3>Rangpur Division</h3><p>The green north: tea gardens of Panchagarh with views towards the Himalayas, old rajbaris and wide rivers.</p><span class="tag">8 districts · guide in Bengali</span></a>
-<a class="card" href="../divisions/mymensingh"><h3>Mymensingh Division</h3><p>Haor wetlands, the Garo hills borderland and Birishiri's blue-water lakes and white clay hills.</p><span class="tag">4 districts · guide in Bengali</span></a>
-</div>
-</section>
+      <ul class="hero-stats"><li><strong data-count="64">64</strong><span>district guides</span></li><li><strong data-count="8">8</strong><span>Division</span></li><li><strong data-stat="posts" data-count="438">438</strong><span>posts</span></li><li><strong data-count="748">748</strong><span>Hotels & Resorts</span></li></ul>
+      <!-- LATEST-STRIP-START -->
+<div class="latest-strip" aria-label="সর্বশেষ 5টি posts"><div class="latest-strip-head"><span>🆕 Latest Posts</span><a href="posts">All posts →</a></div><div class="latest-strip-track"><a class="latest-strip-card" href="posts/hardinge-bridge-pakshi-pabna"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lalon_Shah_Bridge_and_Hardinge_Bridge,_Pakshi,_Pabna.jpg?width=480" alt="হার্ডিঞ্জ ব্রিজ (Pabna)" width="480" height="270" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></span><span class="latest-strip-body"><span class="latest-strip-meta">Places to Visit · 21 December 2026</span><span class="latest-strip-title">হার্ডিঞ্জ ব্রিজ — বিস্তারিত History, নির্মাণ, How to get there ও দেখার সব তথ্য</span><span class="latest-strip-more">Read →</span></span></a><a class="latest-strip-card" href="posts/keru-and-company-darshana-chuadanga"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rest_House_of_Carew_&amp;_Company_Bangladesh_Limited.jpg?width=480" alt="কেরু অ্যান্ড কোং, দর্শনা, Chuadanga (Chuadanga)" width="480" height="270" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></span><span class="latest-strip-body"><span class="latest-strip-meta">Places to Visit · 21 December 2026</span><span class="latest-strip-title">কেরু অ্যান্ড কোং, দর্শনা, Chuadanga — History, কী তৈরি হয়, How to get there</span><span class="latest-strip-more">Read →</span></span></a><a class="latest-strip-card" href="posts/bangladesh-gi-products-list"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dhaka_Sari_Fabric_1.jpg?width=480" alt="Bangladeshের GI পণ্য (Bangladesh)" width="480" height="270" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></span><span class="latest-strip-body"><span class="latest-strip-meta">Travel Tips · 20 December 2026</span><span class="latest-strip-title">Bangladeshের GI পণ্য — 67টি পণ্যের সম্পূর্ণ তালিকা ও Where to find it</span><span class="latest-strip-more">Read →</span></span></a><a class="latest-strip-card" href="posts/budget-honeymoon-bangladesh"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kaptai_lake.jpg?width=480" alt="বাজেটে হানিমুন" width="480" height="270" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></span><span class="latest-strip-body"><span class="latest-strip-meta">Travel Tips · 20 December 2026</span><span class="latest-strip-title">বাজেটে হানিমুন — কম খরচে সেরা জায়গা ও খরচ বাঁচানোর উপায়</span><span class="latest-strip-more">Read →</span></span></a><a class="latest-strip-card" href="posts/best-sunrise-sunset-places-bangladesh"><span class="latest-strip-thumb"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Sunset_in_Chittagong_sea_beach.jpg?width=480" alt="Bangladeshের সেরা সূর্যোদয়-সূর্যাস্তের জায়গা (Bangladesh)" width="480" height="270" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove()"></span><span class="latest-strip-body"><span class="latest-strip-meta">Travel Tips · 20 December 2026</span><span class="latest-strip-title">Bangladeshের সেরা সূর্যোদয়-সূর্যাস্তের জায়গা — To, কখন যাবেন</span><span class="latest-strip-more">Read →</span></span></a></div></div>
+<!-- LATEST-STRIP-END -->
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+  </section>
 
-<section class="block" aria-labelledby="popular-h">
-<h2 id="popular-h">Where travellers go first</h2>
-<p class="sub">A few of the places readers ask about most. Each link opens the full Bengali district guide — sights, transport, hotels, food and an honest cost estimate.</p>
-<div class="grid">
-<a class="card" href="../districts/coxs-bazar"><h3>Cox's Bazar</h3><p>One of the longest natural sea beaches in the world, with Saint Martin's Island a boat ride away.</p><span class="tag">Guide in Bengali</span></a>
-<a class="card" href="../districts/sylhet"><h3>Sylhet</h3><p>Jaflong's stone river, Lalakhal's blue water, Ratargul swamp forest and waterfalls after the rains.</p><span class="tag">Guide in Bengali</span></a>
-<a class="card" href="../districts/moulvibazar"><h3>Sreemangal, Moulvibazar</h3><p>Rolling tea gardens, Lawachara rainforest and the famous seven-layer tea.</p><span class="tag">Guide in Bengali</span></a>
-<a class="card" href="../districts/bandarban"><h3>Bandarban</h3><p>Bangladesh's hill country — Nilgiri, Boga Lake and cloud-level mornings. Check current local notices before you go.</p><span class="tag">Guide in Bengali</span></a>
-<a class="card" href="../districts/bagerhat"><h3>Sundarbans &amp; Bagerhat</h3><p>Mangrove forest boat trips and the 15th-century Sixty Dome Mosque, a UNESCO World Heritage site.</p><span class="tag">Guide in Bengali</span></a>
-<a class="card" href="../districts/patuakhali"><h3>Kuakata, Patuakhali</h3><p>The rare beach where you can watch both sunrise and sunset over the Bay of Bengal.</p><span class="tag">Guide in Bengali</span></a>
-<a class="card" href="../districts/dhaka"><h3>Dhaka</h3><p>Old Dhaka's rickshaw lanes, Lalbagh Fort, Ahsan Manzil and some of the best street food in South Asia.</p><span class="tag">Guide in Bengali</span></a>
-<a class="card" href="../districts/rangamati"><h3>Rangamati</h3><p>Kaptai Lake, hanging bridge and hill markets. Note: Sajek Valley has been closed to tourists since October 2026 until further notice — always check the district administration's latest notice before travelling.</p><span class="tag">Guide in Bengali</span></a>
-</div>
-</section>
+  <!-- ===== POPULAR GUIDES ===== -->
+  <section class="section section-alt" id="popular">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Popular</p>
+          <h2>Popular Right Now</h2>
+          <p class="section-sub">The destinations everyone is looking at now — hand-picked guides.</p>
+        </div>
+        <a class="text-link" href="popular">All popular guides →</a>
+      </div>
+      <div class="card-grid" id="popularGrid"></div>
+    </div>
+  </section>
 
-<section class="block" aria-labelledby="tools-h">
-<h2 id="tools-h">Planning tools on the Bengali site</h2>
-<p class="sub">Beyond the guides, the Bengali site has practical tools. The interfaces are in Bengali, but names and numbers travel well.</p>
-<div class="grid">
-<a class="card" href="../hotels"><h3>🏨 Hotels &amp; resorts</h3><p>Listings by district with approximate room rates and phone numbers.</p><span class="tag">In Bengali</span></a>
-<a class="card" href="../train"><h3>🚆 Train information</h3><p>Routes and stations across the Bangladesh Railway network.</p><span class="tag">In Bengali</span></a>
-<a class="card" href="../bus"><h3>🚌 Bus finder</h3><p>Bus routes and operators for journeys between districts.</p><span class="tag">In Bengali</span></a>
-<a class="card" href="../calculator"><h3>🧮 Trip budget calculator</h3><p>A rough idea of what a trip may cost before you set out.</p><span class="tag">In Bengali</span></a>
-<a class="card" href="../map"><h3>🗺️ District map</h3><p>All 64 districts and famous sights pinned on one map.</p><span class="tag">In Bengali</span></a>
-<a class="card" href="../food"><h3>🍽️ Famous foods by district</h3><p>What each area is known for, and where to try it.</p><span class="tag">In Bengali</span></a>
-</div>
-</section>
-</div>
+  <!-- ===== DIVISIONS ===== -->
+  <section class="section" id="divisions">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Browse by Division</p>
+          <h2>8 divisions, stories of 64 districts</h2>
+        </div>
+        <a class="text-link" href="districts">See all districts →</a>
+      </div>
+      <div class="pop-accordion div-accordion" id="divisionGrid"></div>
+    </div>
+  </section>
+
+
+<!-- ===== TOOLBOX ===== -->
+  <section class="section section-alt" id="toolbox">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Travel Toolbox</p>
+          <h2>Every tool for the road, in one place</h2>
+          <p class="section-sub">Train & bus times, hotel numbers, budget maths and famous food — everything you need before you set out.</p>
+        </div>
+        <span class="toolbox-head-links"><a class="text-link" href="where-today">🧭 Where shall I go today? →</a> <a class="text-link" href="quiz">🧠 Travel Quiz →</a> <a class="text-link" href="photocard">🖼️ Make a Photocard →</a> <a class="text-link" href="explore">See everything together →</a></span>
+      </div>
+      <div class="toolbox-grid">
+        <a class="toolbox-card" href="train"><span class="toolbox-ico" aria-hidden="true">🚆</span><h3>Train Information</h3><p>Stations, timetables & fares</p></a>
+        <a class="toolbox-card" href="bus"><span class="toolbox-ico" aria-hidden="true">🚌</span><h3>Find a Bus</h3><p>Routes, fares & counter numbers</p></a>
+        <a class="toolbox-card" href="hotels"><span class="toolbox-ico" aria-hidden="true">🏨</span><h3>Hotels & Resorts</h3><p>Phone numbers & rates in 64 districts</p></a>
+        <a class="toolbox-card" href="calculator"><span class="toolbox-ico" aria-hidden="true">🧮</span><h3>Budget Calculator</h3><p>Work out your trip cost</p></a>
+        <a class="toolbox-card" href="food"><span class="toolbox-ico" aria-hidden="true">🍽️</span><h3>Famous Food</h3><p>Which food belongs to which area</p></a>
+        <a class="toolbox-card" href="famous"><span class="toolbox-ico" aria-hidden="true">⭐</span><h3>Famous Places</h3><p>The best sights to see</p></a>
+        <a class="toolbox-card" href="world"><span class="toolbox-ico" aria-hidden="true">🌍</span><h3>World Travel</h3><p>See the world — guides by country</p></a>
+        <a class="toolbox-card" href="submit"><span class="toolbox-ico" aria-hidden="true">📩</span><h3>Send to Us</h3><p>Info & photos of your area</p></a>
+      </div>
+    </div>
+  </section>
+<!-- /TOOLBOX -->
+<!-- ===== LATEST ===== -->
+  <section class="section" id="latest">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Travel Stories</p>
+          <h2>Stories & New Guides</h2>
+          <p class="section-sub">The latest published guides and travel stories.</p>
+        </div>
+        <a class="text-link" href="posts">Read all posts →</a>
+      </div>
+      <div class="card-grid" id="latestGrid"></div>
+    </div>
+  </section>
+
+<!-- ===== MAP PREVIEWS ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="homeBdDistricts"><path d="M213,284L201,285L200,283L199,286L204,288L202,291L206,292L205,297L213,306L222,305L220,314L223,318L213,314L210,318L204,317L199,325L203,327L203,333L211,334L216,338L223,324L226,322L232,326L236,325L240,329L244,327L242,322L248,318L243,299L232,300L232,292L224,291L222,284L216,288L213,285Z"/><path d="M244,304L258,295L262,286L260,276L267,276L264,275L265,262L259,259L254,262L243,252L238,258L230,256L220,270L221,276L215,276L213,285L216,288L222,284L224,291L232,292L232,300L243,299L244,304Z"/><path d="M270,313L266,307L261,309L261,302L258,305L257,299L249,299L244,304L248,318L242,322L244,327L240,329L240,334L249,333L255,337L253,331L259,328L260,322L270,323L268,316Z"/><path d="M213,284L215,276L221,276L220,270L228,259L221,252L223,244L219,239L222,237L215,233L211,225L213,220L211,210L207,210L206,204L197,211L192,208L187,209L189,216L173,233L178,258L177,270L181,273L182,278L176,290L184,292L187,288L188,291L196,284L199,287L200,283L201,285L209,285Z"/><path d="M312,260L314,257L311,258L312,254L318,254L316,249L320,248L316,245L316,242L319,242L317,237L310,237L318,228L313,222L314,220L308,220L306,224L298,221L297,224L288,222L278,226L275,234L270,234L268,238L267,233L264,238L256,235L255,240L261,244L258,252L261,260L274,262L275,267L283,273L280,276L290,279L292,284L301,278L294,270L299,265L304,265L304,262L308,262Z"/><path d="M199,286L198,288L196,284L184,292L176,290L178,284L169,290L169,302L176,305L189,322L199,326L204,317L210,318L213,314L223,318L220,314L222,305L213,306L205,297L206,292L202,291L204,288L200,287Z"/><path d="M265,341L267,339L261,332L262,328L253,331L254,337L249,333L242,335L236,325L232,326L226,322L214,338L222,345L251,353L254,341L264,342Z"/><path d="M294,284L290,279L280,276L283,273L275,267L274,262L265,262L264,275L267,276L260,276L262,286L258,295L253,297L258,300L258,305L261,302L261,309L266,307L270,313L273,302L287,302L292,287Z"/><path d="M199,326L180,317L178,321L172,322L174,332L166,332L165,329L163,331L156,330L155,334L150,332L154,337L150,343L153,339L160,343L160,357L164,362L162,362L166,364L163,369L167,368L168,371L174,364L172,361L176,363L182,357L186,359L189,357L191,361L195,359L194,355L200,359L200,363L202,357L208,360L209,345L216,341L211,334L203,333L203,327Z"/><path d="M193,409L200,407L204,396L212,388L210,390L209,381L203,382L200,379L197,382L192,381L202,366L200,359L194,355L195,359L191,361L189,357L186,359L182,357L176,363L172,361L174,364L167,374L169,376L176,374L173,376L173,380L167,380L179,394L179,400L186,404L184,405L191,408Z"/><path d="M232,387L233,379L227,378L221,366L221,355L224,353L220,350L226,346L216,341L209,345L208,360L202,358L201,368L192,381L197,382L200,379L203,382L209,381L210,391L219,386L222,397L230,395L229,388Z"/><path d="M185,317L176,305L157,308L137,297L131,316L136,322L142,321L150,332L155,334L156,330L165,329L166,332L174,332L172,322L183,318Z"/><path d="M247,386L257,371L246,359L255,356L247,351L238,351L228,346L220,350L224,353L221,358L222,370L228,379L233,379L231,386L239,389L238,393L246,390L245,386L252,383L248,384L251,384L250,359L254,358Z"/><path d="M406,462L402,457L406,453L400,435L394,435L395,443L390,448L387,428L385,425L381,425L381,418L374,415L372,418L365,405L364,395L358,395L355,400L353,396L346,399L345,404L340,404L340,420L364,448L373,475L376,472L372,468L379,464L382,456L378,450L381,449L378,450L382,456L390,455L384,455L381,463L373,468L377,471L374,477L377,487L378,483L383,486L380,482L383,483L384,479L390,480L392,484L390,481L384,480L380,483L383,486L377,483L384,514L396,507L409,509L408,505L413,502L406,490L409,487L406,474L407,464L334,454L330,460L335,457L328,439L347,458L350,456L350,450L342,436L336,436L336,444L342,457L328,439L329,434L326,435L326,430L333,433L335,427L328,422L329,427Z"/><path d="M398,509L396,507L385,512L378,532L381,536L383,531L379,545L382,547L378,549L384,555L386,553L383,552L390,551L392,541L387,529L394,540L392,545L394,552L392,550L387,556L396,570L397,585L426,632L418,611L418,598L409,588L411,577L404,563L408,559L412,564L416,562L415,555L408,549L409,542L402,537L401,532L403,527L408,527L409,522L413,522L412,519L409,516L411,522L408,523L400,518L424,648L379,539L378,543L380,507L376,526L377,528L382,514L381,508Z"/><path d="M452,515L443,497L437,472L427,463L406,462L406,474L409,487L406,490L413,502L408,505L409,509L405,510L404,506L398,510L400,519L411,523L410,515L413,522L409,522L408,527L403,527L401,532L402,537L409,542L409,551L415,555L416,562L412,564L408,559L404,563L411,577L409,585L413,580L411,571L417,567L418,560L424,561L429,554L435,566L446,564L450,579L458,575L451,543L452,518Z"/><path d="M452,515L454,512L451,493L447,486L451,486L451,482L443,440L443,429L441,421L438,420L436,405L428,400L430,388L427,382L426,368L431,368L419,326L420,319L416,317L413,324L408,315L400,322L406,348L397,355L404,360L410,383L399,386L404,398L390,411L392,422L385,427L390,448L395,443L394,435L400,435L406,452L402,457L405,462L427,463L437,472L449,512Z"/><path d="M385,426L392,422L390,411L404,398L399,386L410,383L404,360L397,355L406,348L399,325L393,323L388,316L386,321L389,343L386,344L387,347L377,351L369,361L376,384L370,386L371,390L364,395L365,405L372,418L374,415L381,418L381,425L385,425Z"/><path d="M270,320L268,323L260,322L261,332L267,339L265,341L269,349L280,343L291,357L298,369L294,381L299,381L303,386L311,384L326,388L331,386L323,360L326,355L324,356L320,342L315,338L310,323L308,323L299,309L286,312L283,317L276,314L274,321L272,320Z"/><path d="M257,392L256,388L256,391L253,389L254,384L252,387L256,382L255,388L258,390L259,385L256,362L258,365L258,361L259,366L265,341L254,341L252,355L264,360L264,356L265,359L260,358L263,364L260,369L261,395L263,388L269,389L275,385L280,376L285,375L292,380L296,378L298,369L284,345L280,343L270,350L267,345Z"/><path d="M325,288L324,278L321,278L324,275L321,272L326,268L322,266L327,260L324,260L323,264L312,260L304,262L304,265L299,265L294,271L301,278L293,285L288,300L273,302L269,315L270,320L274,321L276,314L283,317L286,312L299,309L308,323L315,325L316,321L310,320L310,315L317,316L320,305L318,295L322,296L324,291Z"/><path d="M340,410L336,413L339,416L351,397L343,377L344,373L335,363L332,374L336,387L320,388L319,405L328,403L328,415L336,419L335,414L340,409L340,404L345,404L346,399L350,399L326,412L327,415L328,410L326,410Z"/><path d="M297,474L299,465L292,454L293,450L289,447L294,446L292,380L290,384L286,386L286,392L295,396L295,399L294,406L285,413L294,419L297,427L294,432L303,447L309,440L304,444L304,450L311,451L315,445L306,448L310,446L310,442L318,444L323,434L321,427L314,422L320,426L324,420L333,418L326,413L326,410L330,409L328,403L319,405L320,388L311,384L303,386L294,379L328,440L326,435L322,440L324,448L328,444L328,422L323,424L326,430L329,416L332,416L303,494L300,494L301,496L296,489L293,494L294,497L300,491L301,462L299,460L297,462L309,460L302,456L302,474L296,487L301,491L311,481L312,459L321,454L297,461L300,453L296,450L296,460Z"/><path d="M289,447L293,444L285,440L261,395L268,406L268,400L280,428L297,439L294,432L296,425L285,413L294,407L295,399L295,396L284,391L288,389L286,386L290,384L291,378L280,376L275,385L269,389L263,388L274,412L272,407L270,409L274,412Z"/><path d="M174,397L165,395L161,398L157,394L151,401L144,393L140,400L135,402L136,411L130,408L126,410L134,422L131,427L127,423L130,433L127,430L125,432L127,436L124,441L129,449L125,453L125,460L128,463L126,463L132,469L130,472L131,476L134,476L134,485L138,489L141,485L137,479L138,485L143,482L137,476L141,477L139,474L142,475L142,472L135,471L142,472L140,468L143,469L137,465L142,468L137,458L142,465L139,457L143,462L143,456L145,456L144,461L148,467L148,456L150,463L146,464L149,471L149,467L152,467L149,467L148,475L152,488L154,489L154,483L155,487L151,497L153,500L158,486L152,478L154,474L153,478L157,473L150,460L158,474L163,460L153,435L156,427L158,428L157,426L160,425L161,417L165,419L167,413L171,412L169,407L174,399L136,530L139,513L135,520L137,525L140,520L137,525L140,529L148,521L147,518L142,519L147,518L140,512L134,521L137,512L132,515L132,517L141,507L139,507L140,514L143,515L145,512L142,511L142,501L138,504L145,512L143,515L147,514L147,510L142,502L149,499L147,494L144,494L142,502L146,509L150,508L146,504L151,506L147,500L150,502L140,493L136,496L139,507L139,499L140,501L142,497L144,500L141,493L150,496L152,491L148,494L151,491L149,490L145,493L128,487L127,490L131,489L135,493L132,488L151,489L148,484L149,489L142,482L138,492L143,496L145,491L142,488L143,484L142,487L145,491L149,490L146,484L134,486L133,480L129,487L135,492L130,493L133,500L135,502L135,496L139,490L136,485L146,476L146,473L140,476L147,482L148,470L145,465L143,462L142,474Z"/><path d="M127,354L121,362L116,364L109,361L106,362L108,356L105,354L105,356L98,359L98,363L92,364L93,371L101,371L89,383L90,392L87,392L88,399L91,398L94,403L101,402L101,399L112,402L113,399L116,415L130,408L135,411L135,402L140,400L144,393L151,401L156,396L145,388L144,381L139,384L138,379L142,379L143,366L137,362L135,363L128,354Z"/><path d="M103,318L105,320L105,317L109,317L108,312L113,316L113,320L123,313L131,316L137,300L132,301L129,298L127,300L123,289L119,289L118,293L111,292L102,275L96,274L90,277L81,274L76,267L77,272L72,276L75,277L75,288L79,289L76,292L80,293L82,290L84,295L89,296L90,299L86,300L90,301L88,305L93,305L93,310L98,308L102,310L102,317Z"/><path d="M93,402L93,406L99,410L93,419L98,426L95,430L98,434L96,440L101,450L100,465L104,468L101,469L109,478L109,483L112,483L106,489L110,493L111,486L110,493L108,493L110,497L116,491L113,486L115,486L110,480L119,491L120,486L115,482L117,477L116,483L120,487L119,491L116,490L119,492L117,495L122,499L126,493L120,485L123,481L119,482L119,475L123,481L122,486L126,475L123,489L127,487L127,481L127,485L132,479L130,472L132,469L129,469L126,463L127,459L125,460L125,452L129,449L124,441L127,436L126,430L129,434L131,431L127,428L127,423L131,427L134,422L126,411L116,415L113,399L112,402L103,399L101,402L94,401L126,532L123,531L122,536L130,532L127,531L128,525L123,526L126,532L130,528L122,518L120,519L123,525L129,525L129,521L124,518L128,517L124,519L129,521L112,522L105,508L106,522L113,529L116,528L114,524L131,516L136,510L131,499L130,518L120,497L116,506L119,507L118,504L122,508L120,517L126,518L125,513L127,517L128,512L124,511L129,509L122,506L125,501L114,494L114,492L111,495L111,506L114,499L113,496L118,493L116,491L110,507L114,505L109,509L113,518L114,511L111,519L118,520L119,516L116,512L119,517L121,508L115,507L115,503L126,489L124,489L126,493L123,498L126,501L122,504L124,505L127,499L124,505L130,509L130,516L133,508L130,506L130,490Z"/><path d="M154,515L154,524L157,529L160,529L158,524L166,513L164,510L163,512L161,505L157,506L156,514L160,511L156,515L161,520L161,524L169,523L162,514L164,509L154,512L157,506L154,503L171,502L170,498L166,515L170,516L171,511L169,515L174,516L172,502L157,505L156,502L160,498L157,495L155,503L184,513L187,509L182,494L183,499L180,500L184,504L180,507L184,510L181,493L177,490L174,494L174,502L171,503L172,505L176,504L172,505L171,509L176,515L178,511L174,510L178,511L177,506L178,513L180,511L176,516L183,514L184,511L180,508L183,504L180,500L183,498L181,494L163,488L157,495L163,496L163,492L164,496L160,496L156,502L158,504L164,503L162,499L166,497L164,489L174,485L171,486L170,491L167,494L170,501L174,502L173,494L177,490L176,487L161,482L160,490L164,489L166,493L165,499L162,499L165,510L169,496L167,494L167,484L162,468L155,477L160,486L161,471L179,400L178,395L169,407L171,412L167,413L165,419L161,417L160,425L157,426L158,428L156,427L153,435L163,462L160,480L167,484L166,490L170,492L170,478L163,473L167,472L164,469L166,470L163,473L167,474L167,477L173,470L170,470L166,461L164,461L170,466L171,462L170,470L173,470L169,478L171,478L171,485L174,485L173,476L174,478L176,472L172,478L174,484L179,492L183,486L180,476L183,486L180,491L184,492L187,487L185,471L189,460L186,455L193,450L187,447L196,446L191,445L195,436L188,429L192,427L185,425L192,423L189,418L193,416L190,415L193,409L184,405L186,404Z"/><path d="M79,354L76,356L77,361L72,363L82,370L83,366L91,370L92,364L98,363L98,359L105,356L104,354L108,356L106,362L121,362L126,357L126,347L131,345L131,336L138,323L126,313L119,314L113,320L113,316L108,312L109,317L105,317L105,320L103,319L100,336L95,337L95,350L90,350L88,354L80,354Z"/><path d="M150,332L142,321L137,323L131,336L131,345L127,347L125,354L135,363L137,362L143,366L148,362L152,364L156,360L164,362L160,357L160,343L153,339L150,343L150,338L154,337L150,334Z"/><path d="M179,400L179,394L167,380L173,380L173,376L176,374L169,376L168,370L163,368L166,364L160,360L156,360L152,364L148,362L143,366L142,379L138,379L139,384L144,381L147,390L161,398L165,395L174,397L178,395L178,397Z"/><path d="M103,318L101,314L102,310L98,308L93,310L93,305L87,306L81,312L80,319L67,326L69,335L77,343L82,341L77,351L80,355L95,350L95,337L100,336L102,320Z"/><path d="M88,305L90,301L86,300L89,297L84,295L82,290L80,293L76,292L76,297L73,296L70,302L61,301L63,307L59,310L61,313L59,325L62,326L61,330L63,330L80,319L81,312L87,306Z"/><path d="M88,276L92,272L88,270L90,263L94,261L87,254L88,249L91,249L91,237L95,234L90,233L98,230L93,220L77,215L73,218L73,221L67,222L65,213L61,216L61,214L53,212L49,216L54,216L52,218L47,217L46,222L34,228L37,240L33,244L38,248L46,247L56,251L59,257L60,253L73,255L78,271L87,274Z"/><path d="M164,177L152,178L142,173L139,177L134,169L131,169L120,182L120,188L112,185L110,195L100,197L98,209L110,204L110,212L116,210L116,222L120,219L123,226L128,221L134,224L134,228L159,229L160,224L155,222L155,213L162,215L167,205L172,203L166,194L168,192L166,183Z"/><path d="M136,300L139,297L147,305L157,308L173,305L168,294L172,286L166,280L153,274L152,267L147,266L146,260L143,261L142,254L137,250L130,253L117,270L106,273L104,270L101,271L109,290L118,293L119,289L123,289L127,300L129,298L132,301L135,299Z"/><path d="M134,228L126,242L129,243L130,249L142,254L143,261L146,260L145,263L152,267L156,276L166,280L172,286L177,285L182,278L181,273L177,270L178,258L173,233L178,227L176,223L179,216L177,207L168,205L162,215L155,213L155,222L160,224L159,229L153,228L152,231L135,228Z"/><path d="M101,197L103,177L96,178L93,163L87,159L83,164L73,160L60,163L47,160L49,178L43,186L47,186L48,190L53,190L53,194L51,198L48,197L42,201L48,200L45,206L53,206L50,210L54,210L61,216L65,213L67,222L82,215L84,219L93,220L97,226L109,231L116,210L110,212L110,205L106,204L98,209L99,198Z"/><path d="M115,215L111,220L111,230L107,231L99,226L98,230L90,233L95,234L91,237L91,249L87,252L94,261L89,264L88,270L92,272L88,276L96,274L102,275L101,271L104,270L106,273L117,270L132,252L129,243L126,242L134,230L134,224L127,221L123,226L120,219L116,222L115,218L118,216L116,216Z"/><path d="M43,186L43,188L40,187L36,190L37,196L32,193L30,195L27,186L18,189L22,197L12,206L6,217L18,234L33,244L37,240L34,228L46,222L47,217L54,217L49,216L54,212L49,208L53,209L53,206L45,206L48,200L42,201L48,197L51,198L53,194L53,190L48,190L47,186Z"/><path d="M129,173L120,162L120,156L111,156L104,152L97,155L94,168L97,179L97,176L103,177L101,197L110,195L112,185L120,188L119,185L126,175Z"/><path d="M221,451L231,450L234,446L240,450L243,442L248,443L251,440L245,438L248,436L247,426L244,430L247,424L240,416L246,421L246,416L241,415L241,406L244,414L245,406L250,402L238,394L240,390L236,388L229,388L230,395L222,397L219,386L212,388L211,393L208,393L202,400L201,413L204,412L206,416L215,420L218,416L223,420L230,431L235,431L232,433L236,436L232,434L232,439L229,438L218,447L222,448L221,450L251,437L249,431L250,438L253,425L249,425L249,432L254,422L253,418L253,424L253,421L249,423L248,414L246,420L249,424L255,414L250,417L250,421L249,406L245,409L262,410L250,405L246,415L247,410L246,414L251,415L260,412L256,403L254,405L243,393L238,394L244,395L245,393L253,404L255,399L248,390L253,389L255,394L256,391L252,387L254,394L253,389L247,388L247,386L246,388Z"/><path d="M213,502L219,501L223,504L225,497L228,501L237,481L241,479L236,487L240,491L247,483L245,477L247,476L247,482L258,465L258,470L262,466L259,452L260,455L261,451L258,449L257,456L256,443L251,440L248,443L243,442L240,450L234,446L231,450L229,448L220,452L216,465L212,463L214,473L220,476L222,472L227,472L226,474L231,471L234,478L231,482L232,488L225,496L220,496L221,493L218,490L217,501L214,500L258,503L258,505L253,501L248,508L254,512L257,503L255,497L254,500L256,501L255,480L245,494L247,504L255,494L254,483L259,473L256,474L254,479L254,439L252,437L255,441L234,516L249,514L245,516L247,519L252,515L250,511L247,513L252,514L244,515L247,509L239,512L228,504L227,500L223,504L214,501L210,509L218,506L207,514L209,518L220,520L235,494L231,500L246,500L244,493L239,496L233,501L229,515L235,513L233,508L236,514L244,508L247,503L245,492L237,493L240,491L237,490L232,497L254,479L258,472Z"/><path d="M252,436L256,439L250,431L250,428L253,431L253,425L249,427L254,424L255,430L250,434L259,440L257,429L259,439L264,443L264,470L258,482L256,495L260,500L267,498L277,486L282,454L273,444L272,435L267,434L262,416L257,414L253,418L254,422L257,413L264,413L262,410L273,514L277,514L278,507L269,514L272,506L268,513L257,507L257,510L258,503L258,505L265,502L260,502L258,511L266,502L281,500L279,503L281,507L282,502L278,505L279,500L274,508L275,496L257,502L259,500L255,497L269,497L272,494L268,498L285,494L285,490L284,493L255,494L257,488L255,480L255,484L255,479L259,478L259,473L288,475L289,469L286,477L287,468L285,473L296,469L295,465L297,468L298,466L292,463L287,492L294,478L296,470L287,469L289,462L287,467L263,463L263,459L285,462L284,457L283,464L294,458L293,455L291,460L294,461L262,456L264,458L263,453L291,450L289,453L292,454L281,442L282,447L258,441L260,448L260,442L262,441L255,441L256,439L289,447L285,440L280,440L288,447L267,420L268,427L268,422Z"/><path d="M221,451L222,448L217,448L210,461L204,464L198,478L195,476L194,481L190,482L189,492L194,505L197,504L196,496L201,491L200,486L204,482L200,479L205,482L202,486L201,494L197,496L200,501L204,502L207,493L220,484L218,488L214,487L201,505L201,511L206,514L213,501L217,501L216,497L219,494L216,490L221,493L220,496L225,496L232,488L231,482L234,478L231,471L226,474L227,472L222,472L220,476L214,473L212,463L216,465L220,452Z"/><path d="M188,480L194,481L195,476L198,478L200,475L204,462L200,460L201,452L205,450L208,452L212,448L205,446L204,438L208,436L208,430L217,420L206,416L204,412L201,413L202,408L193,408L190,415L193,416L189,418L192,423L185,425L192,427L188,429L195,436L191,445L196,446L187,447L193,450L186,455L189,460L185,474Z"/><path d="M217,448L229,438L232,439L232,434L236,436L232,433L234,430L230,431L223,420L217,416L217,421L208,430L209,435L204,438L205,446L212,448L208,452L205,450L201,452L200,460L204,464L208,463L216,451Z"/><path d="M359,222L366,225L376,218L395,219L395,214L400,211L400,207L411,206L411,203L416,201L416,192L421,191L431,198L440,195L439,188L433,185L433,179L411,170L414,170L411,168L408,168L399,162L369,163L368,167L364,165L367,175L360,180L364,188L361,194L363,196L359,198L361,204L357,205L361,208L356,221Z"/><path d="M358,269L360,263L362,270L369,273L368,262L374,265L377,264L378,268L383,273L386,259L384,252L388,250L392,254L389,248L392,246L404,247L406,243L409,242L407,232L413,234L415,232L417,216L421,210L419,200L412,202L411,206L400,207L400,211L395,214L395,219L383,218L371,220L366,225L361,221L359,225L356,224L359,230L355,235L354,244L356,252L355,263Z"/><path d="M325,288L332,290L332,276L352,280L357,277L354,244L355,235L359,230L354,226L359,225L359,222L356,221L359,216L356,218L352,216L351,219L342,217L338,219L337,216L330,215L325,218L324,224L322,224L310,237L317,237L319,242L316,242L316,245L320,248L316,249L318,254L312,254L311,258L314,257L313,260L321,264L325,260L327,261L322,266L326,268L321,272L326,284L324,288Z"/><path d="M358,216L361,208L357,205L361,204L359,198L363,196L361,194L364,188L360,180L367,175L364,166L356,169L354,163L341,168L321,160L302,161L291,166L293,174L288,175L292,178L289,180L293,186L290,188L297,194L300,192L305,194L308,204L312,200L309,211L317,211L319,214L313,221L315,227L324,224L325,218L330,215L337,216L338,219L342,217L351,219L352,216L357,217Z"/><path d="M129,150L135,150L138,135L144,130L144,125L141,125L142,120L147,119L150,121L150,116L154,113L146,99L139,98L129,87L112,80L110,94L96,97L96,110L102,112L103,118L112,122L115,138L121,140L126,145L123,147L127,149Z"/><path d="M66,70L58,74L52,90L44,90L42,93L43,103L49,112L48,119L53,120L57,128L64,127L69,132L83,127L86,143L96,150L102,150L102,154L131,158L126,152L129,150L123,147L124,143L115,138L112,122L103,118L102,112L96,109L96,105L88,100L82,84L77,83L76,75L70,75Z"/><path d="M174,142L177,141L176,136L182,138L184,133L187,117L181,96L188,82L182,82L186,78L183,75L181,77L180,72L178,74L179,72L177,72L179,67L175,65L174,60L167,58L170,58L167,51L163,52L165,59L161,57L159,60L163,64L160,66L163,65L165,69L158,72L158,79L154,79L155,76L152,75L147,79L157,89L153,90L152,97L148,94L145,96L155,116L154,120L169,126L167,130L170,132L168,138L174,141Z"/><path d="M164,177L165,167L170,157L174,157L175,152L172,144L174,141L168,138L170,132L167,130L169,126L154,120L154,113L150,116L150,121L147,119L142,120L141,125L144,125L144,130L138,135L135,150L126,152L131,158L123,157L120,162L126,172L134,169L139,177L142,173L152,178L164,178Z"/><path d="M148,76L143,75L143,71L140,75L135,75L126,69L128,66L124,63L117,62L115,51L111,47L112,43L114,46L115,42L110,42L111,35L101,32L97,28L92,33L97,41L100,39L101,45L107,45L104,56L111,61L113,77L130,88L135,95L146,99L146,95L152,97L153,90L157,89L148,80L140,67L142,67L115,48L116,51L118,48L95,41L97,47L100,44L96,41Z"/><path d="M96,104L96,97L110,94L113,89L111,83L115,80L111,73L111,61L104,56L103,50L98,51L92,46L88,47L90,52L86,52L84,45L78,44L79,51L82,55L78,67L80,70L76,75L77,83L82,84L85,96L95,105Z"/><path d="M76,75L80,70L78,67L82,53L79,51L78,43L71,49L69,46L74,46L70,42L74,43L77,39L73,41L71,36L73,35L65,30L65,26L59,28L52,19L47,19L45,9L37,25L39,29L41,24L52,28L56,38L52,39L49,36L45,43L40,44L37,57L58,56L67,65L66,70L73,76Z"/><path d="M66,70L68,67L65,62L55,55L42,55L41,57L36,54L24,59L20,68L22,73L18,75L13,85L19,99L30,96L46,111L42,93L44,90L52,90L58,74L62,74L64,70Z"/><path d="M261,260L258,252L261,244L254,237L257,235L264,238L267,233L268,238L270,234L275,234L278,226L267,217L267,203L253,202L256,199L253,198L254,194L250,193L251,189L246,182L247,178L257,179L258,163L241,167L224,161L224,172L228,174L221,177L220,185L224,188L221,188L221,194L217,194L217,200L212,205L206,204L207,210L211,210L213,220L211,225L215,233L222,237L219,239L223,244L221,251L224,257L238,258L241,252L250,256L254,262L259,259Z"/><path d="M171,206L177,207L179,216L176,223L180,228L183,220L189,216L187,209L192,208L197,211L202,206L212,205L217,200L218,195L214,192L197,191L189,186L187,178L191,175L187,162L193,150L182,151L182,138L176,136L177,141L172,144L174,157L170,157L164,172L168,192L166,194L172,203Z"/><path d="M314,221L319,214L317,211L309,211L312,200L308,204L305,194L300,192L298,194L291,190L293,186L289,180L292,178L288,174L293,174L290,170L292,164L281,165L274,162L270,166L263,164L263,161L258,163L255,173L257,179L246,180L251,189L250,193L254,194L253,198L256,199L253,202L267,203L266,216L276,227L288,222L297,224L298,221L306,224L308,220L312,220Z"/><path d="M217,194L221,194L221,188L224,188L220,185L222,176L228,174L224,172L224,161L210,158L195,150L189,154L187,162L191,175L187,178L189,186L197,191L214,193Z"/></g></defs></svg>
+  <section class="section home-map-section" id="map-previews">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Roam the Map</p>
+          <h2>Districts, places & food on the map</h2>
+          <p class="section-sub">Click a card to open the full map page — with zoom, search and details.</p>
+        </div>
+      </div>
+      <div class="map-preview-grid">
+        <a class="map-preview-card map-preview-district" href="map">
+          <span class="map-preview-visual" aria-hidden="true">
+            <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <defs><linearGradient id="homeMapSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef5fe"/><stop offset="1" stop-color="#d8e9fc"/></linearGradient></defs>
+              <rect width="560" height="220" fill="url(#homeMapSky)"/>
+              <use href="#homeBdDistricts" class="home-real-map home-real-map-light" transform="translate(196,4) scale(.325)"/>
+              <path class="map-preview-route" d="M273 104Q306 66 320 67Q338 112 324 186" fill="none" stroke="#0d47a1" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+              <g class="map-preview-pins"><circle cx="273" cy="104" r="10"/><circle cx="320" cy="67" r="10"/><circle cx="324" cy="186" r="10"/><circle cx="273" cy="104" r="4"/><circle cx="320" cy="67" r="4"/><circle cx="324" cy="186" r="4"/></g>
+              <g class="map-preview-labels"><text x="248" y="100">Dhaka</text><text x="320" y="48">Sylhet</text><text x="352" y="190">Cox's Bazar</text></g>
+            </svg>
+            <span class="map-preview-badge">64 Districts · 282 পিন</span>
+          </span>
+          <span class="map-preview-body">
+            <span class="map-preview-ico" aria-hidden="true">🗺️</span>
+            <strong>Find districts on the map</strong>
+            <small>64 Districtsর সীমানা ও 282টি Places to Visitের পিন — ক্লিক করলেই গাইড ও Trip plan</small>
+            <span class="map-preview-chips"><i>Zoom in</i><i>District Guides</i><i>Trip plan</i></span>
+            <span class="map-preview-cta">Open the map <b aria-hidden="true">→</b></span>
+          </span>
+        </a>
+        <a class="map-preview-card map-preview-food" href="food-map">
+          <span class="map-preview-visual" aria-hidden="true">
+            <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <rect width="560" height="220" fill="#1c1917"/>
+              <circle cx="472" cy="34" r="92" fill="#0d47a1" opacity=".22"/><circle cx="72" cy="202" r="96" fill="#42a5f5" opacity=".16"/>
+              <use href="#homeBdDistricts" class="home-real-map home-real-map-dark" transform="translate(196,4) scale(.325)"/>
+              <path class="map-preview-route" d="M273 104Q306 66 320 67Q338 112 324 186" fill="none" stroke="#42a5f5" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+              <g class="map-preview-food-plates"><circle cx="273" cy="104" r="17"/><circle cx="273" cy="104" r="10"/><circle cx="320" cy="67" r="15"/><circle cx="320" cy="67" r="8"/><circle cx="324" cy="186" r="15"/><circle cx="324" cy="186" r="8"/></g>
+              <g class="map-preview-food-labels"><text x="240" y="100">Dhaka</text><text x="320" y="42">Sylhet</text><text x="358" y="190">Cox's Bazar</text></g>
+            </svg>
+            <span class="map-preview-badge">64 Districts · 27 GI products</span>
+          </span>
+          <span class="map-preview-body">
+            <span class="map-preview-ico" aria-hidden="true">🍽️</span>
+            <strong>Food Map</strong>
+            <small>64 Districtsর Famous Food Mapে — 27টি GI productsসহ, Where to find it তাও</small>
+            <span class="map-preview-chips"><i>Where to find it</i><i>GI products</i><i>Search by district</i></span>
+            <span class="map-preview-cta">Open the food map <b aria-hidden="true">→</b></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+<!-- /MAP PREVIEWS -->
+<!-- ===== HOLIDAYS HOME ===== -->
+  <section class="section section-alt home-holiday-section" id="holidays-home">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Holiday list 2026–2027</p>
+          <h2>🏖️ Upcoming Public Holidays</h2>
+          <p class="section-sub">The next holidays and 3-day-plus long weekends — for planning your trip.</p>
+        </div>
+        <a class="text-link" href="public-holidays">See all holidays →</a>
+      </div>
+      <div class="holiday-grid" id="homeHolidays"><p class="holiday-empty">Loading holidays…</p></div>
+    </div>
+  </section>
+<!-- /HOLIDAYS HOME -->
 </main>
 
-<footer class="site"><div class="wrap">
-<div class="cols">
-<div>
-<h3>Vromon Ar Golpo</h3>
-<p>Travel guides to all 64 districts of Bangladesh — places, transport, hotels, food and trip costs in one place. Written by Md Ahosan Habib Emon, travelling since 2012.</p>
-</div>
-<div>
-<h3>English section</h3>
-<ul>
-<li><a href="./">Home</a></li>
-<li><a href="districts">All 64 districts</a></li>
-<li><a href="about">About</a></li>
-<li><a href="../" hreflang="bn" lang="bn">বাংলা হোম পেজ</a></li>
-</ul>
-</div>
-<div>
-<h3>Join us</h3>
-<ul>
-<li><a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">Facebook group — ভ্রমণ আর গল্প</a></li>
-<li><a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">YouTube — Habib - The Bangladeshi Traveler</a></li>
-<li><a href="https://www.tiktok.com/@bangladeshitravelerhabib" target="_blank" rel="noopener">TikTok — @bangladeshitravelerhabib</a></li>
-</ul>
-</div>
-</div>
-<p class="fine">Please note: costs, routes and fares can change over time. Figures on this site are a rough guide only — always check the latest information before you travel. © Vromon Ar Golpo. Powered by <a href="https://imaginexcreation.com" target="_blank" rel="noopener">Imaginex Creations</a>.</p>
+<footer class="site-footer"><div class="footer-journey" data-footer-journey aria-label="বাসের রুট: Dhaka থেকে Cox's Bazar, মাঝে Cumilla ও Feni"><div class="footer-journey-scene" aria-hidden="true"></div><div class="footer-route-track"><div class="footer-route-line"></div><span class="route-stop" style="--x:4%"><span class="route-stop-name">Dhaka</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:34.667%"><span class="route-stop-name">Cumilla</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:65.333%"><span class="route-stop-name">Feni</span><span class="route-stop-sign">🚏</span></span><span class="route-stop" style="--x:96%"><span class="route-stop-name">Cox's Bazar</span><span class="route-stop-sign">🚏</span></span><span class="route-bus" aria-hidden="true"><svg viewBox="0 0 150 80" width="128" height="68"><ellipse cx="75" cy="73" rx="66" ry="6" fill="rgba(4,11,20,.35)"/><rect x="5" y="8" width="140" height="52" rx="12" fill="#0d47a1"/><rect x="5" y="8" width="140" height="18" rx="9" fill="#1976d2"/><rect x="14" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="40" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="66" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><rect x="92" y="14" width="20" height="15" rx="3" fill="#eef5fe"/><path d="M120 14h13a7 7 0 0 1 7 7v8h-20Z" fill="#eef5fe"/><rect x="18" y="33" width="96" height="24" rx="6" fill="#ffffff"/><image href="../images/logo-transparent.png?v=20261221profile" x="21" y="34.5" width="90" height="21" preserveAspectRatio="xMidYMid meet"/><circle cx="36" cy="62" r="11" fill="#141414"/><circle cx="36" cy="62" r="5" fill="#d6d3d1"/><circle cx="116" cy="62" r="11" fill="#141414"/><circle cx="116" cy="62" r="5" fill="#d6d3d1"/><circle cx="141" cy="50" r="4.5" fill="#42a5f5"/></svg></span></div></div><div class="container footer-grid">
+<div class="footer-about"><a class="footer-logo notranslate" translate="no" href="." aria-label="Vromon Ar Golpo — Home"><img src="../images/logo-transparent.png?v=20261221profile" alt="Vromon Ar Golpo" width="305" height="75" loading="lazy" decoding="async"></a>
+<p class="footer-tagline">Travel • Write the story • Keep the memory</p>
+<p>Travel guides to all 64 districts of Bangladesh — places to see, hotels, transport and costs in one place. I travel because I love it, and I write about it. Travelling since 2012, I have visited only a few countries including Bangladesh — <strong>Md Ahosan Habib Emon</strong>।</p>
+<a class="footer-cta" href="submit">Send info about your area →</a>
+<div class="footer-social-icons"><a class="brand-fb" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ" title="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a class="brand-yt" href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল" title="ইউটিউব"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9.2v5.6L15 12z"/></svg></a><a class="brand-tt" href="https://www.tiktok.com/@bangladeshitravelerhabib" target="_blank" rel="noopener" aria-label="টিকটক" title="টিকটক"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#000"/><g transform="translate(2.2 2.2) scale(.82)"><path fill="#25F4EE" transform="translate(-.8 -.6)" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/><path fill="#FE2C55" transform="translate(.8 .6)" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/><path fill="#fff" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/></g></svg></a><a class="brand-play" href="https://play.google.com/store/apps/developer?id=Imaginex+Creations&hl=en" target="_blank" rel="noopener" aria-label="গুগল প্লে স্টোর — Imaginex Creations" title="গুগল প্লে স্টোর"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="#00A0FF" d="M4 2.8v18.4L13.2 12z"/><path fill="#00D563" d="M4 2.8 17.4 10.4 13.2 12z"/><path fill="#FFCE00" d="m17.4 10.4 3 1.6-3 1.6-4.2-1.6z"/><path fill="#FF3A44" d="M4 21.2l13.4-7.6L13.2 12z"/></svg></a></div></div>
+<nav class="footer-links" aria-label="Explore"><h3>Explore</h3><a href="districts">District Guides</a><a href="world">World Travel</a><a href="posts">Travel Posts</a><a href="hotels">Hotels & Resorts</a><a href="map">Map</a><a href="food-map">Food Map</a><a href="public-holidays">Public Holidays</a></nav>
+<nav class="footer-links" aria-label="Travel Tools"><h3>Travel Tools</h3><a href="train">Train Information</a><a href="bus">Find a Bus</a><a href="calculator">Budget Calculator</a><a href="where-today">Where shall I go today?</a><a href="quiz">Travel Quiz</a><a href="photocard">Make a Photocard</a><a class="nav-profile" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">My Profile</span></a><a href="popular">Popular Guides</a></nav>
+<nav class="footer-links" aria-label="Vromon Ar Golpo"><h3>Vromon Ar Golpo</h3><a href="about">About Us</a><a href="privacy-policy">Privacy Policy</a><a href="terms">Terms</a><a href="credits">Open Source & Credits</a><a href="contact">Contact</a></nav>
+</div><div class="container footer-bottom">
+<p>Costs, routes and fares can change; the figures here are only a rough idea. Please verify the latest information before travelling.</p>
+<p class="footer-copy">© Vromon Ar Golpo. All rights reserved. Using any writing from this website without permission is unlawful.</p>
+<p class="footer-powered">Vromon Ar Golpo — Powered by <a href="https://imaginexcreation.com" target="_blank" rel="noopener">Imaginex Creations</a></p>
+<nav class="footer-small-links" aria-label="অন্যান্য লিংক"><a href="#" data-cookie-settings>Cookie settings</a></nav>
 </div></footer>
+<nav class="mobile-nav" aria-label="মোবাইল Mayনু">
+<a href="."><span>🏠</span>Home</a><a href="districts"><span>📍</span>Districts</a>
+<a href="hotels"><span>🏨</span>Hotels</a><a href="posts"><span>✍️</span>Travel Posts</a>
+<a class="nav-profile nav-profile-bottom" href="profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">Profile</span></a></nav>
+<script src="../js/menu.js?v=20261221profile" defer></script><script src="../js/tips.js?v=20261221profile" defer></script><script src="../js/footer-bus.js?v=20261221profile" defer></script><script src="../js/lang.js?v=20261221profile" defer></script><script src="../js/auth.js?v=20261221profile" defer></script><script src="../js/notifications.js?v=20261221profile" defer></script><script src="../js/cookie-consent.js?v=20261221profile" defer></script><script src="../js/animations.js?v=20261221profile" defer></script><script src="../js/bandarban-notice.js?v=20261221profile" defer></script>
+
+<script src="../js/guides-data.js?v=20261221profile" defer></script>
+
+<script src="../js/monthly.js?v=20261221profile" defer></script>
+<script src="../js/main.js?v=20261221profile" defer></script><script src="../js/search.js?v=20261221profile" defer></script>
+<script src="../js/holidays.js?v=20261221profile" defer></script>
 </body>
 </html>

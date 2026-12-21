@@ -804,6 +804,8 @@
                     visited: strList(d.visited, 64),
                     visitedCountries: strList(d.visitedCountries, 16),
                     visitedPhotos: photos,
+                    quiz: (d.quiz && typeof d.quiz === "object") ? d.quiz : null,
+                    quizHistory: Array.isArray(d.quizHistory) ? d.quizHistory.slice(0, 50) : [],
                     stats: (d.stats && typeof d.stats === "object") ? d.stats : null };
         try { window.dispatchEvent(new CustomEvent("vrg-profile-data", { detail: out })); } catch (e) {}
         return out;
@@ -815,9 +817,106 @@
       var uid = user.uid;
       return loadSdk().then(function (m) {
         if(!auth.currentUser) throw {code:"auth/requires-recent-login"};
-        return m.fsMod.deleteDoc(m.fsMod.doc(db, "users", uid)).catch(function () {})
+        return Promise.all([
+          m.fsMod.deleteDoc(m.fsMod.doc(db, "users", uid)).catch(function () {}),
+          m.fsMod.deleteDoc(m.fsMod.doc(db, "quizScores", uid)).catch(function () {})
+        ])
           .then(function () { return m.authMod.deleteUser(auth.currentUser); })
           .then(function () { clearLocalUserData(); });
+      });
+    },
+
+    // ----- ভ্রমণ কুইজ: স্কোর সেভ + লিডারবোর্ড -----
+    // নিজের সব স্কোর users/{uid}-এ (quiz সারসংক্ষেপ + quizHistory তালিকা),
+    // লিডারবোর্ডের জন্য quizScores/{uid}-এ শুধু নাম/সেরা/মোট (ইমেইল নয়)।
+    // Rules: quizScores পড়া লগইন থাকলে, লেখা শুধু নিজেরটা।
+    loadQuiz: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      var uid = user.uid;
+      function cleanQuiz(q) {
+        q = (q && typeof q === "object") ? q : {};
+        function n(v, max) { v = Math.floor(Number(v) || 0); return v < 0 ? 0 : Math.min(v, max); }
+        return { best: n(q.best, 50), totalGames: n(q.totalGames, 100000),
+                 totalScore: n(q.totalScore, 1000000),
+                 lastScore: n(q.lastScore, 50), lastTotal: n(q.lastTotal, 50) };
+      }
+      function cleanHist(list) {
+        var out = [];
+        (Array.isArray(list) ? list : []).forEach(function (x) {
+          if (!x || typeof x !== "object") return;
+          var s = Math.floor(Number(x.score) || 0), tt = Math.floor(Number(x.total) || 0);
+          if (tt < 1 || tt > 50 || s < 0 || s > tt) return;
+          out.push({ score: s, total: tt,
+                     at: (typeof x.at === "number" && isFinite(x.at) && x.at > 0) ? x.at : 0 });
+        });
+        return out.slice(0, 50);
+      }
+      return loadSdk().then(function (m) {
+        var mineP = m.fsMod.getDoc(m.fsMod.doc(db, "users", uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          return { mine: cleanQuiz(d.quiz), history: cleanHist(d.quizHistory) };
+        });
+        var boardP = m.fsMod.getDocs(m.fsMod.query(
+          m.fsMod.collection(db, "quizScores"),
+          m.fsMod.orderBy("best", "desc"), m.fsMod.limit(50)
+        )).then(function (snap) {
+          var rows = [];
+          snap.forEach(function (doc) {
+            var v = doc.data() || {};
+            var q = cleanQuiz(v);
+            if (!q.totalGames) return;
+            rows.push({ uid: doc.id,
+                        name: String(v.name || "ভ্রমণপ্রেমী").slice(0, 100),
+                        best: q.best, totalGames: q.totalGames, totalScore: q.totalScore });
+          });
+          rows.sort(function (a, b) {
+            return b.best - a.best || b.totalScore - a.totalScore || a.totalGames - b.totalGames;
+          });
+          return { leaderboard: rows.slice(0, 20), boardError: null };
+        }).catch(function (e) {
+          return { leaderboard: [], boardError: (e && e.code) || "error" };
+        });
+        return Promise.all([mineP, boardP]).then(function (r) {
+          return { mine: r[0].mine, history: r[0].history,
+                   leaderboard: r[1].leaderboard, boardError: r[1].boardError };
+        });
+      });
+    },
+    saveQuizScore: function (score, total, name) {
+      if (!configured || !user) return Promise.reject(new Error("not-logged-in"));
+      score = Math.floor(Number(score) || 0);
+      total = Math.floor(Number(total) || 0);
+      if (total < 1 || total > 50 || score < 0 || score > total) {
+        return Promise.reject(new Error("bad-score"));
+      }
+      var uid = user.uid;
+      var cleanName = String(name || user.displayName || "ভ্রমণপ্রেমী").trim().slice(0, 100) || "ভ্রমণপ্রেমী";
+      return loadSdk().then(function (m) {
+        var userRef = m.fsMod.doc(db, "users", uid);
+        var boardRef = m.fsMod.doc(db, "quizScores", uid);
+        return m.fsMod.runTransaction(db, function (tx) {
+          return Promise.all([tx.get(userRef), tx.get(boardRef)]).then(function (snaps) {
+            var d = snaps[0].exists() ? snaps[0].data() : {};
+            var old = (d.quiz && typeof d.quiz === "object") ? d.quiz : {};
+            function n(v, max) { v = Math.floor(Number(v) || 0); return v < 0 ? 0 : Math.min(v, max); }
+            var quiz = {
+              best: Math.max(n(old.best, 50), score),
+              totalGames: n(old.totalGames, 100000) + 1,
+              totalScore: n(old.totalScore, 1000000) + score,
+              lastScore: score, lastTotal: total
+            };
+            var hist = [{ score: score, total: total, at: Date.now() }];
+            (Array.isArray(d.quizHistory) ? d.quizHistory : []).forEach(function (x) {
+              if (x && typeof x === "object") hist.push(x);
+            });
+            tx.set(userRef, { quiz: quiz, quizHistory: hist.slice(0, 50),
+                              updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+            tx.set(boardRef, { name: cleanName, best: quiz.best,
+                               totalGames: quiz.totalGames, totalScore: quiz.totalScore,
+                               updatedAt: m.fsMod.serverTimestamp() });
+            return quiz;
+          });
+        });
       });
     },
     saveProfile: function (data) {

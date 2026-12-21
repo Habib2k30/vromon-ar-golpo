@@ -295,6 +295,10 @@ def build_search_index(posts):
          "ট্রিপ প্ল্যানার পরিকল্পনা বাজেট প্ল্যান itinerary planner trip plan দিন অনুযায়ী"),
         ("gallery", "ছবির গ্যালারি",
          "ছবির গ্যালারি ছবি ফটো গ্যালারি gallery photo photos chobi"),
+        ("quiz", "ভ্রমণ কুইজ",
+         "ভ্রমণ কুইজ প্রশ্ন উত্তর খেলা স্কোর লিডারবোর্ড quiz game score leaderboard khela"),
+        ("photocard", "ফটোকার্ড বানান",
+         "ফটোকার্ড বানান ছবি কার্ড ডাউনলোড photocard photo card maker chobi card"),
         ("where-today", "আজ কোথায় যাব",
          "আজ কোথায় যাব কোথায় ঘুরতে যাব বাজেট সময় সাজেশন aj kothay jabo where to go today suggestion"),
     ]
@@ -1519,16 +1523,36 @@ def profile_page():
 <img id="profilePhoto" referrerpolicy="no-referrer" alt="আপনার ছবি" width="76" height="76" hidden>
 <div class="profile-user-info"><h3 id="profileName">ভ্রমণপ্রেমী</h3>
 <p id="profileDistrictLine"></p><p id="profileEmail"></p></div>
-<button type="button" class="btn btn-outline profile-edit-btn" id="profileEditBtn">✏️ এডিট করুন</button>
+<button type="button" class="btn btn-outline profile-edit-btn" id="profileEditBtn" aria-expanded="false" aria-controls="profileEditForm">✏️ এডিট করুন</button>
 </div>
 <form id="profileEditForm" class="profile-edit-form" hidden>
 <label>আপনার নাম<input id="editName" type="text" autocomplete="name" placeholder="আপনার নাম লিখুন"></label>
 <label>আপনার জেলা (ঐচ্ছিক)<select id="editDistrict"><option value="">জেলা পছন্দ করুন…</option>{district_options}</select></label>
-<button type="submit" class="btn btn-primary" id="profileSaveBtn">সেভ করুন</button>
+<span class="profile-edit-btns"><button type="submit" class="btn btn-primary" id="profileSaveBtn">সেভ করুন</button>
+<button type="button" class="btn btn-outline" id="profileEditCancel">বাতিল</button></span>
 <p class="profile-save-status" id="profileSaveStatus" role="status" aria-live="polite" hidden></p>
 </form>
-<div class="profile-password-box">
-<h3 class="profile-sec-title" id="changePasswordTitle">🔑 পাসওয়ার্ড বদলান</h3>
+<div class="profile-dashboard" aria-label="আপনার ভ্রমণের সারসংক্ষেপ">
+<div class="profile-level">
+<div class="profile-level-head"><span class="profile-level-badge" id="profileLevelBadge">🌱 নতুন ভ্রমণপ্রেমী</span>
+<span class="profile-complete" id="profileComplete">প্রোফাইল ০% সম্পূর্ণ</span></div>
+<div class="profile-progress" role="progressbar" aria-label="ঘোরা জেলার অগ্রগতি" aria-valuemin="0" aria-valuemax="64" aria-valuenow="0" id="profileDistrictProgressWrap"><span id="profileDistrictBar"></span></div>
+<p class="profile-level-note" id="profileLevelNote">জেলা ঘোরা ০/৬৪</p>
+</div>
+<div class="profile-dash-grid">
+<div class="profile-dash-box"><strong id="dashPoints">০</strong><span>⭐ মোট পয়েন্ট</span></div>
+<div class="profile-dash-box"><strong id="dashVisited">০/৬৪</strong><span>🗺️ ঘোরা জেলা</span></div>
+<div class="profile-dash-box"><strong id="dashSaved">০</strong><span>📍 সেভ করা জায়গা</span></div>
+<div class="profile-dash-box"><strong id="dashQuiz">—</strong><span>🏆 কুইজের সেরা স্কোর</span></div>
+</div>
+<nav class="profile-quick" aria-label="দ্রুত লিংক">
+<a href="quiz">🧠 কুইজ খেলুন</a><a href="where-today">🧭 আজ কোথায় যাব?</a>
+<a href="photocard">🖼️ ফটোকার্ড বানান</a><a href="map#places">🗺️ ট্রিপ প্ল্যান</a>
+<a href="submit">📩 তথ্য পাঠান</a>
+</nav>
+</div>
+<details class="profile-password-box">
+<summary class="profile-sec-title" id="changePasswordTitle">🔑 পাসওয়ার্ড বদলান</summary>
 <p class="profile-empty" id="changePasswordNote"></p>
 <form id="changePasswordForm" class="auth-form" novalidate>
 <label id="currentPasswordRow">বর্তমান পাসওয়ার্ড<input id="currentPassword" type="password" autocomplete="current-password"></label>
@@ -1540,7 +1564,7 @@ def profile_page():
 </div>
 <p class="profile-save-status" id="changePasswordStatus" role="status" aria-live="polite" hidden></p>
 </form>
-</div>
+</details>
 <div class="profile-tabs" role="tablist" aria-label="প্রোফাইল ট্যাব">
 <button type="button" role="tab" aria-selected="true" class="active" data-profile-tab="travel">🧳 আমার ভ্রমণ</button>
 <button type="button" role="tab" aria-selected="false" data-profile-tab="contrib">⭐ অবদান প্রোফাইল</button>
@@ -1575,8 +1599,9 @@ def profile_page():
 <div id="mapPhotoPanel" class="map-photo-panel" hidden></div>
 <details class="visited-details"><summary>🌍 কোন কোন দেশ ঘুরেছেন, পছন্দ করুন</summary>
 <div id="countryPicker" class="visited-picker">{country_chips}</div></details>
-<h3 class="profile-sec-title">🏆 খেলার সেরা স্কোর</h3>
-<p class="profile-empty">শীঘ্রই আসছে — ভ্রমণ কুইজ/খেলা চালু হলে আপনার সেরা স্কোর এখানে দেখাবে।</p>
+<h3 class="profile-sec-title">🏆 ভ্রমণ কুইজের স্কোর</h3>
+<div id="profileQuiz"><p class="profile-empty">স্কোর লোড হচ্ছে…</p></div>
+<p class="profile-empty"><a href="quiz">🧠 ভ্রমণ কুইজ খেলুন →</a> · <a href="photocard">🖼️ ফটোকার্ড বানান →</a></p>
 </div>
 <div data-profile-panel="contrib" hidden>
 <div class="stats-row">
@@ -1586,7 +1611,7 @@ def profile_page():
 <div class="stat-box"><strong id="statReviews">০</strong><span>রিভিউ</span></div>
 <div class="stat-box"><strong id="statPhotos">০</strong><span>ছবি</span></div>
 </div>
-<p class="profile-empty">পয়েন্ট আসে ঘোরা জেলা (১০), ঘোরা দেশ (২০), নিজের ছবি (৫) ও ট্রিপ প্ল্যানের জায়গা (২) থেকে; পাঠানো তথ্য প্রকাশ হলে অবদানের সংখ্যাও বাড়বে। <a href="submit">📩 আপনার এলাকার তথ্য পাঠান →</a></p>
+<p class="profile-empty">পয়েন্ট আসে ঘোরা জেলা (১০), ঘোরা দেশ (২০), নিজের ছবি (৫), ট্রিপ প্ল্যানের জায়গা (২) ও কুইজের মোট স্কোর থেকে; পাঠানো তথ্য প্রকাশ হলে অবদানের সংখ্যাও বাড়বে। <a href="submit">📩 আপনার এলাকার তথ্য পাঠান →</a></p>
 <h3 class="profile-sec-title">🧭 আপনার খোঁজদাতা কার্ড</h3>
 <div class="contrib-card">
 <div class="contrib-card-head"><span class="contrib-logo">ভ্রমণ আর গল্প</span><span class="contrib-card-title">খোঁজদাতা কার্ড</span></div>
@@ -2136,7 +2161,7 @@ def homepage_layout_home():
           <h2>পথের সব সরঞ্জাম, এক জায়গায়</h2>
           <p class="section-sub">ট্রেন-বাসের সময়, হোটেলের নম্বর, বাজেটের হিসাব আর বিখ্যাত খাবার — বেরোনোর আগে যা যা লাগে।</p>
         </div>
-        <span class="toolbox-head-links"><a class="text-link" href="where-today">🧭 আজ কোথায় যাব? →</a> <a class="text-link" href="explore">সব একসাথে দেখুন →</a></span>
+        <span class="toolbox-head-links"><a class="text-link" href="where-today">🧭 আজ কোথায় যাব? →</a> <a class="text-link" href="quiz">🧠 ভ্রমণ কুইজ →</a> <a class="text-link" href="photocard">🖼️ ফটোকার্ড বানান →</a> <a class="text-link" href="explore">সব একসাথে দেখুন →</a></span>
       </div>
       <div class="toolbox-grid">
         <a class="toolbox-card" href="train"><span class="toolbox-ico" aria-hidden="true">🚆</span><h3>ট্রেনের তথ্য</h3><p>স্টেশন, সময়সূচী ও ভাড়া</p></a>
@@ -2648,9 +2673,11 @@ def build_where_today(posts):
     print(f"where-today: {len(places)} places")
     return len(places)
 
-def build_photocard_quiz_preview():
-    """প্রিভিউ: ফটোকার্ড বানানোর টুল + ভ্রমণ কুইজ (preview-*.html)।
-    অনুমোদন পেলে preview- বাদ দিয়ে আসল পেজ করা যাবে; এখন sitemap/zip-এ যায় না।"""
+def build_photocard_quiz():
+    """আসল পেজ: ফটোকার্ড বানানোর টুল (/photocard) + ভ্রমণ কুইজ (/quiz)।
+    কুইজে লগইন বাধ্যতামূলক — স্কোর Firestore-এ সেভ হয় (js/auth.js
+    loadQuiz/saveQuizScore), লিডারবোর্ড quizScores কালেকশন থেকে।
+    পুরনো preview-*.html থাকলে মুছে ফেলা হয়।"""
     pc_css = """<style>
 .pc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 @media(max-width:820px){.pc-wrap{grid-template-columns:1fr}}
@@ -2672,6 +2699,27 @@ def build_photocard_quiz_preview():
 .qz-opt.right{background:#0d47a1;border-color:#0d47a1;color:#fff;font-weight:700}
 .qz-opt.wrong{background:#fdecec;border-color:#d32f2f;color:#8e1414}
 .qz-note{min-height:1.6em;font-weight:600;color:#0d47a1}
+.qz-hello{font-weight:700;color:#0d47a1;margin:0 0 14px}
+.qz-mine{margin:0 0 22px}
+.qz-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:560px){.qz-stats{grid-template-columns:repeat(2,1fr)}}
+.qz-stats div{background:#eef5fe;border:1px solid #c6dcf5;border-radius:14px;padding:12px;text-align:center}
+.qz-stats strong{display:block;font-size:1.35rem;color:#0d47a1}
+.qz-stats span{font-size:.9rem;color:#335}
+.qz-hist-title{font-weight:700;margin:16px 0 6px;color:#10233f}
+.qz-hist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.qz-hist li{background:#f4f9ff;border:1px solid #c6dcf5;border-radius:999px;padding:5px 13px}
+.qz-hist span{color:#567;font-size:.88rem}
+.qz-board{margin-top:26px}
+.qz-board-title{font-family:'Noto Serif Bengali',serif;color:#10233f;margin:0 0 16px}
+.qz-rows{list-style:none;margin:0;padding:0}
+.qz-rows li{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid #e3eefb}
+.qz-rows li.is-me{background:#e8f2fe;border-radius:12px;border-bottom-color:transparent;font-weight:600}
+.qz-rank{min-width:2.2em;text-align:center;font-weight:800;color:#0d47a1}
+.qz-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.qz-best{font-weight:800;color:#0d47a1;white-space:nowrap}
+.qz-games{color:#567;font-size:.9rem;white-space:nowrap}
+@media(max-width:560px){.qz-games{display:none}}
 </style>"""
     pc_main = pc_css + """
 <section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
@@ -2756,26 +2804,49 @@ document.getElementById('pcDownload').addEventListener('click',function(){
   a.download='vromon-ar-golpo-photocard.png';
   a.href=cv.toDataURL('image/png');a.click();
 });
+(function(){var M=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+var BN='০১২৩৪৫৬৭৮৯',d=new Date();
+function bn(n){return String(n).replace(/[0-9]/g,function(x){return BN[x];});}
+document.getElementById('pcDate').value=bn(d.getDate())+' '+M[d.getMonth()]+' '+bn(d.getFullYear());})();
 draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 })();
 </script>
+<p class="note" style="text-align:center;margin-top:4px"><a href="quiz">🧠 ভ্রমণ কুইজ খেলুন — স্কোর সেভ থাকবে →</a></p>
 """
     pc_page = shell("ফটোকার্ড বানান — নিজের ছবিতে ভ্রমণের কার্ড",
                     "নিজের ছবি আর হেডলাইন বসিয়ে ভ্রমণ আর গল্পের স্টাইলে ফটোকার্ড বানান ও ডাউনলোড করুন।",
-                    pc_main, prefix="", current="",
-                    canonical=f"{SITE}/preview-photocard", og_type="website",
-                    robots="noindex,follow")
-    (ROOT / "preview-photocard.html").write_text(pc_page, encoding="utf-8")
+                    pc_main, prefix="", current="photocard",
+                    canonical=f"{SITE}/photocard", og_type="website",
+                    jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
+                             "name": "ফটোকার্ড বানান", "url": f"{SITE}/photocard",
+                             "inLanguage": "bn", "publisher": ORG},
+                            breadcrumb_ld([("হোম", SITE + "/"),
+                                           ("ফটোকার্ড বানান", f"{SITE}/photocard")])])
+    (ROOT / "photocard.html").write_text(pc_page, encoding="utf-8")
 
     qz_main = pc_css + """
 <section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
 <div class="container">
 <p class="breadcrumb"><a href="./">হোম</a> › ভ্রমণ কুইজ</p>
 <h1>🧠 ভ্রমণ কুইজ</h1>
-<p class="district-hero-sub">বাংলাদেশ কতটা চেনেন? ১০টা প্রশ্নের উত্তর দিন, স্কোর বন্ধুদের সঙ্গে শেয়ার করুন।</p>
+<p class="district-hero-sub">বাংলাদেশ কতটা চেনেন? লগইন করে ১০টা প্রশ্নের উত্তর দিন — আপনার সব স্কোর অ্যাকাউন্টে সেভ থাকবে, লিডারবোর্ডে নাম উঠবে।</p>
 </div></section>
 <section class="section"><div class="container">
-<div class="qz-card" id="qzCard">
+<div class="qz-card" id="qzGate">
+<div style="text-align:center">
+<div style="font-size:3.2rem" aria-hidden="true">🔐</div>
+<p class="qz-q">কুইজ খেলতে লগইন করুন</p>
+<p>স্কোর যাতে আপনার অ্যাকাউন্টে সেভ থাকে আর লিডারবোর্ডে নাম ওঠে, তাই লগইন ছাড়া কুইজ খেলা যাবে না।</p>
+<button type="button" class="pc-btn" id="qzGoogle">G&nbsp; Google দিয়ে লগইন করুন</button>
+<p style="margin-top:14px"><a href="profile">✉️ ইমেইল দিয়ে লগইন / নতুন অ্যাকাউন্ট খুলুন →</a></p>
+<p class="qz-note" id="qzGateNote" aria-live="polite">লগইন আছে কিনা দেখা হচ্ছে…</p>
+</div>
+</div>
+<div class="qz-card" id="qzPlay" hidden>
+<p class="qz-hello" id="qzHello"></p>
+<div class="qz-mine" id="qzMine"></div>
+<div id="qzGame">
 <div class="qz-meta"><span id="qzStep">প্রশ্ন ১ / ১০</span><span id="qzScore">স্কোর: ০</span></div>
 <div class="qz-bar"><i id="qzBar" style="width:10%"></i></div>
 <p class="qz-q" id="qzQ"></p>
@@ -2783,12 +2854,20 @@ draw();
 <p class="qz-note" id="qzNote" aria-live="polite"></p>
 <button type="button" class="pc-btn" id="qzNext" hidden>পরের প্রশ্ন →</button>
 </div>
-<p class="note" style="text-align:center;margin-top:20px">প্রতিদিন নতুন প্রশ্ন আসবে — উত্তরগুলো সাইটের গাইড থেকেই নেওয়া।</p>
+<div id="qzResult" hidden></div>
+</div>
+<div class="qz-card qz-board" id="qzBoardCard" hidden>
+<h2 class="qz-board-title">🏆 লিডারবোর্ড — সেরা স্কোর</h2>
+<div id="qzBoard"><p class="qz-note">লোড হচ্ছে…</p></div>
+</div>
+<p class="note" style="text-align:center;margin-top:20px">প্রতিদিন নতুন প্রশ্ন আসবে — উত্তরগুলো সাইটের গাইড থেকেই নেওয়া। <a href="photocard">🖼️ ফটোকার্ড বানান →</a></p>
 </div></section>
 <script>
 (function(){
 var BN='০১২৩৪৫৬৭৮৯';
 function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d];});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var QS=[
  {q:'বাংলাদেশের সবচেয়ে লম্বা সমুদ্র সৈকত কোনটি?',o:['কুয়াকাটা','কক্সবাজার','পতেঙ্গা','সেন্ট মার্টিন'],a:1,why:'কক্সবাজার বিশ্বের অন্যতম দীর্ঘ অবিচ্ছিন্ন বালুকাময় সৈকত।'},
  {q:'দেশের একমাত্র প্রবাল দ্বীপ কোনটি?',o:['নিঝুম দ্বীপ','সোনাদিয়া','সেন্ট মার্টিন','মহেশখালী'],a:2,why:'সেন্ট মার্টিনই বাংলাদেশের একমাত্র প্রবাল দ্বীপ।'},
@@ -2801,8 +2880,67 @@ var QS=[
  {q:'বাংলাদেশে মোট কয়টি জেলা?',o:['৬০টি','৬২টি','৬৪টি','৬৬টি'],a:2,why:'বাংলাদেশে ৬৪টি জেলা, ৮টি বিভাগ।'},
  {q:'আহসান মঞ্জিল কোন নদীর তীরে?',o:['শীতলক্ষ্যা','তুরাগ','বুড়িগঙ্গা','ধলেশ্বরী'],a:2,why:'আহসান মঞ্জিল বুড়িগঙ্গার তীরে, ঢাকায়।'}
 ];
-var i=0,score=0,locked=false;
+var i=0,score=0,locked=false,user=null,saved=false,saving=false;
 var el=function(id){return document.getElementById(id);};
+function myName(){
+  if(!user)return '';
+  var savedName='';
+  try{savedName=(JSON.parse(localStorage.getItem('vrg-profile')||'{}').displayName)||'';}catch(e){}
+  return savedName||user.displayName||(user.email?user.email.split('@')[0]:'ভ্রমণপ্রেমী');
+}
+function fmtDate(t){
+  if(!t)return '';
+  try{return new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric'}).format(new Date(t));}
+  catch(e){return '';}
+}
+function renderMine(mine,history){
+  var box=el('qzMine');
+  if(!mine||!mine.totalGames){
+    box.innerHTML='<p class="qz-note">এটাই আপনার প্রথম কুইজ — শেষ করলেই স্কোর অ্যাকাউন্টে সেভ হয়ে যাবে।</p>';
+    return;
+  }
+  var h='<div class="qz-stats">'
+    +'<div><strong>'+bn(mine.best)+'/'+bn(QS.length)+'</strong><span>সেরা স্কোর</span></div>'
+    +'<div><strong>'+bn(mine.totalGames)+'</strong><span>মোট খেলা</span></div>'
+    +'<div><strong>'+bn(mine.totalScore)+'</strong><span>মোট পয়েন্ট</span></div>'
+    +'<div><strong>'+bn(mine.lastScore)+'/'+bn(mine.lastTotal||QS.length)+'</strong><span>শেষ স্কোর</span></div></div>';
+  if(history&&history.length){
+    h+='<p class="qz-hist-title">আপনার আগের স্কোর</p><ul class="qz-hist">'
+      +history.slice(0,10).map(function(x){
+        return '<li><b>'+bn(x.score)+'/'+bn(x.total)+'</b> <span>'+esc(fmtDate(x.at))+'</span></li>';
+      }).join('')+'</ul>';
+  }
+  box.innerHTML=h;
+}
+function renderBoard(rows,err){
+  var box=el('qzBoard');
+  if(err){
+    box.innerHTML='<p class="qz-note">লিডারবোর্ড এখন লোড করা যাচ্ছে না।'
+      +(err==='permission-denied'?' (ওয়েবসাইটের মালিককে Firebase Rules আপডেট করে Publish করতে হবে।)':'')
+      +'</p>';
+    return;
+  }
+  if(!rows||!rows.length){
+    box.innerHTML='<p class="qz-note">এখনো কেউ কুইজ শেষ করেননি — প্রথম নামটা আপনারই হোক!</p>';
+    return;
+  }
+  var medals=['🥇','🥈','🥉'];
+  box.innerHTML='<ol class="qz-rows">'+rows.map(function(r,idx){
+    var me=user&&r.uid===user.uid;
+    return '<li class="'+(me?'is-me':'')+'"><span class="qz-rank">'+(medals[idx]||bn(idx+1))+'</span>'
+      +'<span class="qz-name">'+esc(r.name)+(me?' <b>(আপনি)</b>':'')+'</span>'
+      +'<span class="qz-best">'+bn(r.best)+'/'+bn(QS.length)+'</span>'
+      +'<span class="qz-games">'+bn(r.totalGames)+' খেলা · '+bn(r.totalScore)+' পয়েন্ট</span></li>';
+  }).join('')+'</ol>';
+}
+function refreshScores(){
+  if(!user||!window.VRGAuth||!window.VRGAuth.loadQuiz)return;
+  window.VRGAuth.loadQuiz().then(function(d){
+    if(!d)return;
+    renderMine(d.mine,d.history);
+    renderBoard(d.leaderboard,d.boardError);
+  }).catch(function(){});
+}
 function show(){
   locked=false;
   el('qzStep').textContent='প্রশ্ন '+bn(i+1)+' / '+bn(QS.length);
@@ -2820,7 +2958,7 @@ function show(){
   });
 }
 function pick(btn,idx){
-  if(locked)return;locked=true;
+  if(locked||!user)return;locked=true;
   var right=idx===QS[i].a;
   if(right)score++;
   Array.prototype.forEach.call(el('qzOpts').children,function(b,j){
@@ -2833,32 +2971,108 @@ function pick(btn,idx){
   el('qzNext').hidden=false;
   el('qzNext').textContent=i===QS.length-1?'ফলাফল দেখুন 🏆':'পরের প্রশ্ন →';
 }
-el('qzNext').onclick=function(){
-  i++;
-  if(i<QS.length){show();return;}
+function saveScore(){
+  if(saved||saving||!user)return;
+  saving=true;
+  var st=el('qzSaveState');
+  if(st)st.textContent='💾 স্কোর আপনার অ্যাকাউন্টে সেভ হচ্ছে…';
+  window.VRGAuth.saveQuizScore(score,QS.length,myName()).then(function(mine){
+    saving=false;saved=true;
+    if(st)st.textContent='✅ স্কোর সেভ হয়েছে — সেরা '+bn(mine.best)+'/'+bn(QS.length)
+      +' · মোট '+bn(mine.totalGames)+' খেলা · '+bn(mine.totalScore)+' পয়েন্ট।';
+    var rb=el('qzRetry');if(rb)rb.hidden=true;
+    refreshScores();
+  }).catch(function(e){
+    saving=false;
+    var code=(e&&e.code)||'';
+    if(st)st.textContent='⚠️ স্কোর সেভ হয়নি।'
+      +(code==='permission-denied'
+        ?' ওয়েবসাইটের মালিককে Firebase Console-এ Firestore Rules আপডেট করে Publish করতে হবে, তারপর আবার চেষ্টা করুন।'
+        :' ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+    var rb=el('qzRetry');if(rb)rb.hidden=false;
+  });
+}
+function finish(){
+  el('qzGame').hidden=true;
   var msg='আমি ভ্রমণ আর গল্পের কুইজে '+bn(QS.length)+'টির মধ্যে '+bn(score)+'টি ঠিক করেছি! আপনি কয়টি পারবেন?';
-  el('qzCard').innerHTML='<div style="text-align:center"><div style="font-size:3.4rem">🏆</div>'+
-    '<p class="qz-q">আপনার স্কোর: '+bn(score)+' / '+bn(QS.length)+'</p>'+
-    '<p>'+(score>=8?'দারুণ! আপনি সত্যিকারের ভ্রমণপ্রেমী।':score>=5?'ভালো! আরেকটু ঘুরলেই পাকা ভ্রমণকারী।':'আরও ঘুরতে হবে — গাইডগুলো পড়ে আবার চেষ্টা করুন!')+'</p>'+
-    '<button type="button" class="pc-btn" id="qzShare">📤 স্কোর শেয়ার করুন</button> '+
-    '<button type="button" class="pc-btn" id="qzAgain">↻ আবার খেলুন</button></div>';
+  var r=el('qzResult');
+  r.hidden=false;
+  r.innerHTML='<div style="text-align:center"><div style="font-size:3.4rem">🏆</div>'
+    +'<p class="qz-q">আপনার স্কোর: '+bn(score)+' / '+bn(QS.length)+'</p>'
+    +'<p>'+(score>=8?'দারুণ! আপনি সত্যিকারের ভ্রমণপ্রেমী।':score>=5?'ভালো! আরেকটু ঘুরলেই পাকা ভ্রমণকারী।':'আরও ঘুরতে হবে — গাইডগুলো পড়ে আবার চেষ্টা করুন!')+'</p>'
+    +'<p class="qz-note" id="qzSaveState" aria-live="polite"></p>'
+    +'<button type="button" class="pc-btn" id="qzRetry" hidden>💾 আবার সেভ করুন</button> '
+    +'<button type="button" class="pc-btn" id="qzShare">📤 স্কোর শেয়ার করুন</button> '
+    +'<button type="button" class="pc-btn" id="qzAgain">↻ আবার খেলুন</button></div>';
+  el('qzRetry').onclick=saveScore;
   el('qzShare').onclick=function(){
     if(navigator.share){navigator.share({title:'ভ্রমণ কুইজ — ভ্রমণ আর গল্প',text:msg,url:location.href});}
     else if(navigator.clipboard){navigator.clipboard.writeText(msg+' '+location.href);el('qzShare').textContent='✅ কপি হয়েছে';}
   };
-  el('qzAgain').onclick=function(){location.reload();};
+  el('qzAgain').onclick=function(){
+    i=0;score=0;saved=false;saving=false;
+    r.hidden=true;r.innerHTML='';
+    el('qzGame').hidden=false;
+    show();
+  };
+  saveScore();
+}
+el('qzNext').onclick=function(){
+  i++;
+  if(i<QS.length)show();else finish();
 };
-show();
+function onUser(u){
+  user=u||null;
+  if(user){
+    el('qzGate').hidden=true;
+    el('qzPlay').hidden=false;
+    el('qzBoardCard').hidden=false;
+    el('qzHello').textContent='👋 '+myName()+' — কুইজ শুরু করুন, স্কোর নিজে নিজে সেভ হবে।';
+    refreshScores();
+    if(el('qzResult').hidden&&!el('qzOpts').children.length)show();
+  }else{
+    el('qzGate').hidden=false;
+    el('qzPlay').hidden=true;
+    el('qzBoardCard').hidden=true;
+    el('qzGateNote').textContent='লগইন করলেই কুইজ খুলবে — স্কোর আপনার অ্যাকাউন্টেই সেভ থাকবে।';
+  }
+}
+el('qzGoogle').onclick=function(){
+  if(!window.VRGAuth){el('qzGateNote').textContent='একটু অপেক্ষা করুন, লোড হচ্ছে…';return;}
+  el('qzGateNote').textContent='Google লগইনের জানালা খুলছে…';
+  window.VRGAuth.signIn(function(){
+    el('qzGateNote').textContent='Google-এর পেজে যাওয়া হচ্ছে — লগইন শেষে এখানেই ফিরে আসবেন।';
+  }).catch(function(e){
+    el('qzGateNote').textContent='⚠️ '+(window.VRGAuth.googleErrorMessage
+      ?window.VRGAuth.googleErrorMessage(e):'লগইন হয়নি — আবার চেষ্টা করুন।');
+  });
+};
+function boot(tries){
+  if(window.VRGAuth&&window.VRGAuth.onUser){window.VRGAuth.onUser(onUser);return;}
+  if(tries>40){el('qzGateNote').textContent='লগইন ব্যবস্থা লোড হয়নি — পেজটি রিফ্রেশ করুন।';return;}
+  setTimeout(function(){boot(tries+1);},150);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){boot(0);});
+else boot(0);
 })();
 </script>
 """
     qz_page = shell("ভ্রমণ কুইজ — বাংলাদেশ কতটা চেনেন?",
-                    "১০টা প্রশ্নের ভ্রমণ কুইজ: কক্সবাজার, সুন্দরবন, সেন্ট মার্টিনসহ বাংলাদেশের বিখ্যাত জায়গা নিয়ে। স্কোর শেয়ার করুন।",
-                    qz_main, prefix="", current="",
-                    canonical=f"{SITE}/preview-quiz", og_type="website",
-                    robots="noindex,follow")
-    (ROOT / "preview-quiz.html").write_text(qz_page, encoding="utf-8")
-    print("preview: photocard + quiz pages")
+                    "১০টা প্রশ্নের ভ্রমণ কুইজ: কক্সবাজার, সুন্দরবন, সেন্ট মার্টিনসহ বাংলাদেশের বিখ্যাত জায়গা নিয়ে। লগইন করে খেলুন — সব স্কোর সেভ থাকবে, লিডারবোর্ডে নাম উঠবে।",
+                    qz_main, prefix="", current="quiz",
+                    canonical=f"{SITE}/quiz", og_type="website",
+                    jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
+                             "name": "ভ্রমণ কুইজ", "url": f"{SITE}/quiz",
+                             "inLanguage": "bn", "publisher": ORG},
+                            breadcrumb_ld([("হোম", SITE + "/"),
+                                           ("ভ্রমণ কুইজ", f"{SITE}/quiz")])])
+    (ROOT / "quiz.html").write_text(qz_page, encoding="utf-8")
+    for _old in ("preview-photocard.html", "preview-quiz.html"):
+        _p = ROOT / _old
+        if _p.exists():
+            _p.unlink()
+            print(f"old preview removed: {_old}")
+    print("photocard + quiz pages (quiz: login + saved scores + leaderboard)")
 
 
 def build_feed(posts, limit=50):
@@ -2977,13 +3191,20 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221from", txt)
-        # hreflang: English জোড়া না থাকলেও নিজের ভাষা ঘোষণা
-        if "hreflang=" not in txt and path not in _NOINDEX_PATHS and path != "/404":
-            _lang = "en" if path.startswith("/en") else "bn"
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221profile", txt)
+        # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
+        if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
+            txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
+            _bn_path = path[3:] if path.startswith("/en/") else ("/" if path == "/en" else path)
+            if not _bn_path.startswith("/"):
+                _bn_path = "/" + _bn_path
+            _bn, _en = SITE + _bn_path, SITE + "/en" + ("" if _bn_path == "/" else _bn_path)
+            if _bn_path == "/":
+                _en = SITE + "/en/"
             txt = txt.replace("</head>",
-                f'<link rel="alternate" hreflang="{_lang}" href="{url}">\n'
-                f'<link rel="alternate" hreflang="x-default" href="{url}">\n</head>', 1)
+                f'<link rel="alternate" hreflang="bn" href="{_bn}">\n'
+                f'<link rel="alternate" hreflang="en" href="{_en}">\n'
+                f'<link rel="alternate" hreflang="x-default" href="{_bn}">\n</head>', 1)
         # twitter:image না থাকলে og:image থেকে
         if 'name="twitter:image"' not in txt:
             _og = re.search(r'<meta property="og:image" content="([^"]*)"', txt)
@@ -3014,13 +3235,6 @@ def seo_finalize(posts):
             txt = re.sub(r'<meta name="robots" content="index,follow">',
                          '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
                          txt, count=1)
-        # hreflang: বাংলা পেজে English জোড়া থাকলে দুই দিকেই
-        if path in _HREFLANG_PAIRS and 'hreflang="en"' not in txt:
-            bn, en = _HREFLANG_PAIRS[path]
-            tags = (f'<link rel="alternate" hreflang="bn" href="{bn}">\n'
-                    f'<link rel="alternate" hreflang="en" href="{en}">\n'
-                    f'<link rel="alternate" hreflang="x-default" href="{bn}">\n')
-            txt = txt.replace("</head>", tags + "</head>", 1)
         # title: খুব লম্বা হলে ব্র্যান্ড suffix বাদ (Google-এ কেটে যাওয়া কমবে)
         m = re.search(r"<title>(.*?)</title>", txt, re.S)
         if m and len(m.group(1)) > 68 and m.group(1).endswith(" | ভ্রমণ আর গল্প"):
@@ -3138,6 +3352,35 @@ def seo_finalize(posts):
                 return ('<script type="application/ld+json">'
                         + json.dumps(data, ensure_ascii=False) + "</script>")
             txt = re.sub(r'<script type="application/ld\+json">(.*?)</script>', _ld, txt, flags=re.S)
+        # মেনু/ফুটারে কুইজ-ফটোকার্ড-আজ কোথায় যাব লিংক — যেসব পেজ অন্য
+        # বিল্ডারে তৈরি (header পুরোনো), সেখানেও নিজে বসে; duplicate হয় না
+        _sm = re.search(r'<a role="menuitem" href="([^"]*)submit"><span class="story-ico"', txt)
+        if _sm and not path.startswith('/en') and '<strong>ভ্রমণ কুইজ</strong>' not in txt:
+            _p = _sm.group(1)
+            def _si(u, ico, title, sub):
+                return (f'<a role="menuitem" href="{_p}{u}"><span class="story-ico" aria-hidden="true">{ico}</span>'
+                        f'<span class="story-txt"><strong>{title}</strong><small>{sub}</small></span>'
+                        f'<span class="story-arrow" aria-hidden="true">→</span></a>')
+            txt = txt.replace(_sm.group(0),
+                _si("where-today", "🧭", "আজ কোথায় যাব?", "বাজেট ও সময় অনুযায়ী জায়গা খুঁজুন")
+                + _si("quiz", "🧠", "ভ্রমণ কুইজ", "লগইন করে খেলুন, স্কোর সেভ থাকবে")
+                + _si("photocard", "🖼️", "ফটোকার্ড বানান", "নিজের ছবিতে ভ্রমণের কার্ড")
+                + _sm.group(0), 1)
+        _mm = re.search(r'<a role="menuitem" href="([^"]*)submit">📩 আমাদেরকে পাঠান</a>', txt)
+        if _mm and not path.startswith('/en') and '>🧠 ভ্রমণ কুইজ</a>' not in txt:
+            _p = _mm.group(1)
+            txt = txt.replace(_mm.group(0),
+                f'<a role="menuitem" href="{_p}where-today">🧭 আজ কোথায় যাব?</a>'
+                f'<a role="menuitem" href="{_p}quiz">🧠 ভ্রমণ কুইজ</a>'
+                f'<a role="menuitem" href="{_p}photocard">🖼️ ফটোকার্ড বানান</a>'
+                + _mm.group(0), 1)
+        _fm = re.search(r'<a href="([^"]*)calculator">বাজেট ক্যালকুলেটর</a>', txt)
+        if _fm and not path.startswith('/en') and f'href="{_fm.group(1)}quiz">ভ্রমণ কুইজ</a>' not in txt:
+            _p = _fm.group(1)
+            txt = txt.replace(_fm.group(0), _fm.group(0)
+                + f'<a href="{_p}where-today">আজ কোথায় যাব?</a>'
+                + f'<a href="{_p}quiz">ভ্রমণ কুইজ</a>'
+                + f'<a href="{_p}photocard">ফটোকার্ড বানান</a>', 1)
         if txt != orig:
             f.write_text(txt, encoding="utf-8")
             changed += 1
@@ -3186,7 +3429,7 @@ def main():
             print(f"stale post page removed (draft/scheduled/deleted): {_old.name}")
     posts.sort(key=lambda p: (p.get("published") or (p.get("date","") + "T00:00")), reverse=True)
     build_where_today(posts)
-    build_photocard_quiz_preview()
+    build_photocard_quiz()
     en_posts = load_english_posts(posts)
 
     for p in posts:
@@ -3480,6 +3723,9 @@ def main():
     monthly_home(posts)
     place_map_home(posts)
     homepage_layout_home()
+    # English version: সব বাংলা পেজের হুবহু mirror /en/-এ (tools/build_english.py)
+    from build_english import build_english
+    build_english()
     seo_finalize(posts)
     print(f"posts built: {len(posts)} (+{en_count} english) (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}, explore {explore_count}; + hotels.html, popular.html, famous.html, explore.html, posts-index, search-index {search_docs} docs, sitemap)")
 
