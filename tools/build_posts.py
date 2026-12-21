@@ -2633,6 +2633,13 @@ def seo_finalize(posts):
                         r'(<meta property="og:description" content=")[^"]*(")',
                         r'(<meta name="twitter:description" content=")[^"]*(")'):
                 txt = re.sub(pat, r"\g<1>" + _home_desc + r"\g<2>", txt, count=1)
+            # Yandex Webmaster যাচাই (শুধু হোমপেজ head-এ)
+            _yandex = '<meta name="yandex-verification" content="8672a796ed5cff26">'
+            if 'name="yandex-verification"' in txt:
+                txt = re.sub(r'<meta name="yandex-verification" content="[^"]*">',
+                             _yandex, txt, count=1)
+            elif "</head>" in txt:
+                txt = txt.replace("</head>", _yandex + "\n</head>", 1)
             # হোমপেজ প্রধান ছবি: নিজের ডোমেইনে 1200x630 (Google thumbnail/og)
             _cover = SITE + "/images/home-cover.jpg"
             for pat in (r'(<meta property="og:image" content=")[^"]*(")',
