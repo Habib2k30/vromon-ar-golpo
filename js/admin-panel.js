@@ -956,12 +956,37 @@
       ev.target.reset();
     }).catch(function (e) { say("apHotelStatus", ghError(e, "হোটেল যোগ")); });
   }
+  function counterStopRow() {
+    var row = document.createElement("div");
+    row.className = "ap-stop-row";
+    row.innerHTML =
+      '<div><label>মাঝের জায়গা / কাউন্টার</label><input class="ap-stop-place" placeholder="যেমন: মাগুরা"></div>' +
+      '<div><label>কাউন্টারের ঠিকানা (ঐচ্ছিক)</label><input class="ap-stop-address"></div>' +
+      '<div><label>কাউন্টারের নম্বর (ঐচ্ছিক)</label><input class="ap-stop-phone" inputmode="tel"></div>' +
+      '<button class="ap-btn ap-btn-danger" type="button">বাদ দিন</button>';
+    row.querySelector("button").addEventListener("click", function () { row.remove(); });
+    return row;
+  }
+  function resetCounterStops() {
+    var box = $("apCounterStops"); if (!box) return;
+    box.innerHTML = ""; box.appendChild(counterStopRow());
+  }
+  function counterStops() {
+    return Array.prototype.map.call(document.querySelectorAll("#apCounterStops .ap-stop-row"), function (row) {
+      return {
+        place: row.querySelector(".ap-stop-place").value.trim(),
+        counter_address: row.querySelector(".ap-stop-address").value.trim(),
+        phone: row.querySelector(".ap-stop-phone").value.trim()
+      };
+    }).filter(function (x) { return x.place; });
+  }
   function counterSubmit(ev) {
     ev.preventDefault();
     if (!canWrite()) { say("apCounterStatus", "আপনার রোলে এটা যোগ করা যাবে না।"); return; }
     var item = {
       route_from: $("apCounterFrom").value.trim(),
       route_to: $("apCounterTo").value.trim(),
+      route_stops: counterStops(),
       operator: $("apCounterOperator").value.trim(),
       area: $("apCounterArea").value.trim(),
       counter_name: $("apCounterName").value.trim(),
@@ -977,7 +1002,7 @@
     appendJson("content/counters.json", item, "কাউন্টার/রুট যোগ: " + item.operator + " " + item.route_from + "–" + item.route_to)
       .then(function () {
         say("apCounterStatus", "✅ যোগ হয়েছে — বাস সেকশন ও সার্চে অটো যাবে, এলাকার নাম সার্চেও আসবে (~১ মিনিট)।", true);
-        ev.target.reset();
+        ev.target.reset(); resetCounterStops();
       }).catch(function (e) { say("apCounterStatus", ghError(e, "কাউন্টার যোগ")); });
   }
   function stationSubmit(ev) {
@@ -1161,6 +1186,10 @@
     });
     $("apHotelForm").addEventListener("submit", hotelSubmit);
     $("apCounterForm").addEventListener("submit", counterSubmit);
+    resetCounterStops();
+    $("apCounterStopAdd").addEventListener("click", function () {
+      $("apCounterStops").appendChild(counterStopRow());
+    });
     $("apStationForm").addEventListener("submit", stationSubmit);
     // অটোসেভ ড্রাফট ফেরত
     var restored = false;

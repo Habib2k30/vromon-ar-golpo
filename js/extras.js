@@ -71,16 +71,27 @@
     var grid = document.getElementById("busGrid");
     if (!grid) return;
     list.forEach(function (c) {
+      var stops = (Array.isArray(c.route_stops) ? c.route_stops : [])
+        .map(function (x) { return typeof x === "string" ? { place: x } : x; })
+        .filter(function (x) { return x && x.place; });
+      var stopPlaces = stops.map(function (x) { return x.place; });
       var card = document.createElement("article");
       card.className = "bus-card bus-extra-card";
       card.setAttribute("data-from", c.route_from || "");
       card.setAttribute("data-to", c.route_to || "");
-      card.setAttribute("data-stops", c.area || "");
+      card.setAttribute("data-stops", stopPlaces.concat(c.area ? [c.area] : []).join("|"));
       card.setAttribute("data-search", [c.route_from, c.route_to, c.operator, c.area,
-        c.counter_name, c.counter_address, "বাস bus কাউন্টার"].join(" "));
+        c.counter_name, c.counter_address].concat(stops.map(function (x) {
+          return [x.place, x.counter_name, x.counter_address, x.phone].join(" ");
+        }), ["বাস bus কাউন্টার"]).join(" "));
       card.innerHTML = '<div class="bus-card-head"><span class="bus-card-ico" aria-hidden="true">🚌</span>' +
-        "<h3>" + esc(c.route_from) + " → " + esc(c.route_to) + "</h3></div>" +
+        "<h3>" + esc([c.route_from].concat(stopPlaces, [c.route_to]).filter(Boolean).join(" → ")) + "</h3></div>" +
         "<p><b>" + esc(c.operator) + "</b>" +
+        (stops.length ? "<br>মাঝের কাউন্টার: " + stops.map(function (x) {
+          return esc(x.place) +
+            (x.counter_address ? " (" + esc(x.counter_address) + ")" : "") +
+            (x.phone ? " — 📞 " + telLink(x.phone) : "");
+        }).join(" · ") : "") +
         (c.area ? "<br>এলাকা: " + esc(c.area) : "") +
         (c.counter_name ? "<br>কাউন্টার: " + esc(c.counter_name) : "") +
         (c.counter_address ? "<br>" + esc(c.counter_address) : "") +
@@ -94,7 +105,9 @@
       var have = {};
       Array.prototype.forEach.call(sel.options, function (o) { have[o.value] = 1; });
       list.forEach(function (c) {
-        [c.route_from, c.route_to, c.area].forEach(function (v) {
+        var stopPlaces = (Array.isArray(c.route_stops) ? c.route_stops : [])
+          .map(function (x) { return typeof x === "string" ? x : x && x.place; });
+        [c.route_from, c.route_to, c.area].concat(stopPlaces).forEach(function (v) {
           if (v && !have[v]) {
             var o = document.createElement("option");
             o.value = v; o.textContent = v; sel.appendChild(o); have[v] = 1;

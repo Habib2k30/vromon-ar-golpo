@@ -332,14 +332,27 @@ def build_search_index(posts):
                              f"{_it['name']} হোটেলের ঠিকানা ও ফোন নম্বর (আনুমানিক ভাড়া, যাচাই করে নিন)।",
                              norm_text(_txt + " হোটেল hotel phone number"), "", "", "", 1, ""])
             elif _kind == "counter" and _it.get("operator"):
+                _stops = []
+                for _x in _it.get("route_stops") or []:
+                    if isinstance(_x, str) and _x.strip():
+                        _stops.append({"place": _x.strip()})
+                    elif isinstance(_x, dict) and str(_x.get("place", "")).strip():
+                        _stops.append(_x)
+                _places = [str(_x["place"]).strip() for _x in _stops]
+                _route = " → ".join(x for x in [_it.get("route_from", "")] + _places +
+                                     [_it.get("route_to", "")] if x)
                 _txt = " ".join(str(_it.get(k, "")) for k in
                                 ("route_from", "route_to", "operator", "area",
                                  "counter_name", "counter_address", "phone"))
+                _txt += " " + " ".join(" ".join(str(_x.get(k, "")) for k in
+                                        ("place", "counter_name", "counter_address", "phone"))
+                                        for _x in _stops)
                 docs.append([f"{_it['operator']} — {_it.get('route_from','')} থেকে {_it.get('route_to','')} বাস",
                              "bus", "", "বাসের তথ্য",
-                             f"{_it.get('route_from','')}–{_it.get('route_to','')} রুটের বাস ও কাউন্টার নম্বর (যাচাই করে নিন)।",
+                             f"{_route} রুটের বাস ও মাঝের কাউন্টারসহ নম্বর (যাচাই করে নিন)।",
                              norm_text(_txt + " বাস bus কাউন্টার counter"),
-                             "|".join(x for x in (_it.get("route_from",""), _it.get("route_to",""), _it.get("area","")) if x),
+                             "|".join(x for x in [_it.get("route_from","")] + _places +
+                                      [_it.get("route_to",""), _it.get("area","")] if x),
                              "", "", 1, ""])
     for d in docs:
         extra = d[6] if len(d) > 6 else ""
@@ -464,7 +477,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
                      f'<script src="{prefix}js/place-combobox.js?v=20261221hardinge" defer></script>'
                      f'<script src="{prefix}js/toc.js?v=20261221hardinge" defer></script>'
                      f'<script src="{prefix}js/views.js?v=20261221hardinge" defer></script>'
-                     f'<script src="{prefix}js/extras.js?v=20261221hardinge" defer></script>'
+                     f'<script src="{prefix}js/extras.js?v=20261221stops" defer></script>'
                      f'<script src="{prefix}js/push.js?v=20261221hardinge" defer></script>\n')
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -2517,7 +2530,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221seo", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221stops", txt)
         # hreflang: English জোড়া না থাকলেও নিজের ভাষা ঘোষণা
         if "hreflang=" not in txt and path not in _NOINDEX_PATHS and path != "/404":
             _lang = "en" if path.startswith("/en") else "bn"
@@ -2861,7 +2874,7 @@ def main():
 <a class="btn btn-primary" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপে জানান</a></div>
 </div></section>
 <script src="js/aliases.js?v=20261221hardinge" defer></script><script src="js/trilingual-search.js?v=20261221hardinge" defer></script>
-<script src="js/extras.js?v=20261221hardinge" defer></script><script src="js/hotels.js?v=20261221hardinge" defer></script>"""
+<script src="js/extras.js?v=20261221stops" defer></script><script src="js/hotels.js?v=20261221hardinge" defer></script>"""
     (ROOT / "hotels.html").write_text(
         shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
               "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",

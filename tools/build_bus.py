@@ -1118,7 +1118,7 @@ def main():
 {header("", "bus")}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261220seodesc" defer></script><script src="js/trilingual-search.js?v=20261220seodesc" defer></script><script src="js/upazilas-data.js?v=20261220seodesc" defer></script><script src="js/place-combobox.js?v=20261220seodesc" defer></script><script src="js/extras.js?v=20261220seodesc" defer></script><script src="js/bus.js?v=20261220seodesc" defer></script>
+<script src="js/aliases.js?v=20261220seodesc" defer></script><script src="js/trilingual-search.js?v=20261220seodesc" defer></script><script src="js/upazilas-data.js?v=20261220seodesc" defer></script><script src="js/place-combobox.js?v=20261220seodesc" defer></script><script src="js/extras.js?v=20261221stops" defer></script><script src="js/bus.js?v=20261220seodesc" defer></script>
 </body></html>'''
     (ROOT / "bus.html").write_text(page, encoding="utf-8")
     print(f"bus.html built: {len(ROUTES)} routes, {len(OPERATORS)} operators")

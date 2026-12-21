@@ -50,6 +50,9 @@ textarea{min-height:90px}
 .ap-row-btns{display:flex;gap:8px;flex-wrap:wrap}
 .ap-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
 .ap-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ap-stop-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f8fbff}
+.ap-stop-row label{margin-top:0}
+@media(max-width:720px){.ap-stop-row{grid-template-columns:1fr}}
 .ap-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .ap-toolbar button{background:#e8f1fc;color:var(--blue);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
 .ap-check{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px;margin-top:16px}
@@ -509,6 +512,12 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
             <div><label for="apCounterFrom">রুট: কোথা থেকে *</label><input id="apCounterFrom" placeholder="ঢাকা" required></div>
             <div><label for="apCounterTo">রুট: কোথায় *</label><input id="apCounterTo" placeholder="শৈলকুপা" required></div>
           </div>
+          <div id="apCounterStopsWrap">
+            <label>মাঝের কাউন্টার (ঐচ্ছিক) — রুটে যেসব জায়গায় থামে</label>
+            <div id="apCounterStops"></div>
+            <div class="ap-btn-row"><button class="ap-btn ap-btn-ghost" type="button" id="apCounterStopAdd">＋ মাঝের কাউন্টার যোগ করুন</button></div>
+            <p class="ap-note">যতগুলো দরকার যোগ করুন (৩/৪টা বা আরও); ভুল হলে পাশের “বাদ দিন” চাপুন। জায়গার নাম দিলেই হবে, ঠিকানা/নম্বর জানা থাকলে দিন।</p>
+          </div>
           <label for="apCounterOperator">গাড়ি/অপারেটরের নাম *</label><input id="apCounterOperator" required>
           <div class="ap-grid2">
             <div><label for="apCounterArea">এলাকা</label><input id="apCounterArea"></div>
@@ -625,6 +634,6 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 <script src="../js/post-editor.js?v=20261221seo"></script>
 <script src="../js/auth.js?v=20261221seo"></script>
 <script src="../js/admin-stats.js?v=20261221seo"></script>
-<script src="../js/admin-panel.js?v=20261221reset"></script>
+<script src="../js/admin-panel.js?v=20261221stops"></script>
 </body>
 </html>

@@ -649,7 +649,7 @@ def main():
 {header("", "train")}
 <main id="main" tabindex="-1">{main_html}</main>
 {footer("")}
-<script src="js/aliases.js?v=20261220seodesc" defer></script><script src="js/trilingual-search.js?v=20261220seodesc" defer></script><script src="js/stations-data.js?v=20261220seodesc" defer></script><script src="js/place-combobox.js?v=20261220seodesc" defer></script><script src="js/extras.js?v=20261220seodesc" defer></script><script src="js/train.js?v=20261220seodesc" defer></script>
+<script src="js/aliases.js?v=20261220seodesc" defer></script><script src="js/trilingual-search.js?v=20261220seodesc" defer></script><script src="js/stations-data.js?v=20261220seodesc" defer></script><script src="js/place-combobox.js?v=20261220seodesc" defer></script><script src="js/extras.js?v=20261221stops" defer></script><script src="js/train.js?v=20261220seodesc" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
     print(f"train.html built: {len(ROUTES)} routes, {total} trains")
