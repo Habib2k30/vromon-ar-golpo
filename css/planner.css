@@ -91,3 +91,26 @@
 @media(max-width:640px){.where-hero{padding:42px 0 84px}.where-form-card{margin-top:-52px;padding:20px 16px 16px;border-radius:18px}.where-stats{gap:8px}.where-stat{padding:8px 12px}.where-facts{grid-template-columns:1fr 1fr}.where-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.where-card,.where-thumb img,.where-chip,.where-submit-btn,.where-btn{transition:none;animation:none}}
 .where-from-hint{display:block;margin-top:6px;color:#526c8a;font-size:.85rem;line-height:1.45}
+/* আজ কোথায় যাব? — তারিখ ও সরকারি ছুটির প্যানেল */
+.where-holiday{margin-top:20px;background:linear-gradient(180deg,#f0f6fe,#f8fbff);border:1px solid #b9d2ef;border-left:5px solid #0d47a1;border-radius:16px;padding:18px 20px}
+.where-hol-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.where-hol-title{font-size:1.15rem;font-weight:800;color:#0a2a5c}
+.where-hol-status{font-weight:800;border-radius:999px;padding:6px 15px;font-size:.93rem;background:#fff;border:1.5px solid #b9d2ef;color:#33506f}
+.where-hol-status.is-holiday{background:#0d47a1;border-color:#0d47a1;color:#fff;box-shadow:0 6px 14px rgba(13,71,161,.30)}
+.where-hol-status.is-weekend{background:#e8f2fd;border-color:#0d47a1;color:#0d47a1}
+.where-hol-break{margin:12px 0 0;color:#243b57;line-height:1.7}
+.where-hol-sub{margin:16px 0 8px;font-weight:800;color:#0a2a5c}
+.where-hol-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.where-hol-list li{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #d7e6f7;border-radius:13px;padding:10px 14px}
+.where-hol-list li.is-on-day{border-color:#0d47a1;box-shadow:0 8px 20px rgba(13,71,161,.18)}
+.where-hol-date{flex:0 0 auto;width:56px;text-align:center;background:#f0f6fe;border:1px solid #d7e6f7;border-radius:11px;padding:5px 2px}
+.where-hol-date b{display:block;font-size:1.25rem;line-height:1.15;color:#0d47a1}
+.where-hol-date small{font-size:.78rem;font-weight:700;color:#5b7ba3}
+.where-hol-name{flex:1;min-width:0}
+.where-hol-name strong{display:block;color:#141414;line-height:1.45}
+.where-hol-name small{color:#526c8a;line-height:1.5}
+.where-hol-rel{flex:0 0 auto;font-weight:800;color:#0d47a1;background:#e8f2fd;border-radius:999px;padding:5px 13px;font-size:.88rem;white-space:nowrap}
+.where-hol-none{margin:0;color:#4e5c6b;line-height:1.7}
+.where-hol-foot{margin:13px 0 0;color:#526c8a;font-size:.9rem;line-height:1.6}
+.where-hol-foot a{color:#0d47a1;font-weight:800}
+@media(max-width:640px){.where-holiday{padding:15px 14px}.where-hol-list li{gap:10px;padding:9px 11px}.where-hol-date{width:48px}.where-hol-rel{padding:4px 10px;font-size:.82rem}}

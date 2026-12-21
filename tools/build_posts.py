@@ -2552,21 +2552,19 @@ def _post_duration(body):
     if not m:
         return "", 0
     text = m.group(1).strip().rstrip("।")
-    nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", text.translate(_BN_DIGITS))]
-    hours = 0
-    if "দিন" in text and nums:
-        hours = max(nums) * 10
-    elif "ঘণ্টা" in text and nums:
-        hours = max(nums)
-        mins = re.findall(r"([০-৯]+)\s*মিনিট", text)
-        if mins:
-            hours = max(hours, max(_bn_to_num(x) for x in mins) / 60)
-    elif "মিনিট" in text and nums:
-        hours = max(nums) / 60
-    elif "অর্ধেক" in text or "আধা" in text:
-        hours = 5
-    elif "সারাদিন" in text or "পুরো দিন" in text or "একদিন" in text or "এক দিন" in text:
-        hours = 9
+    # সংখ্যা শুধু তার এককের সঙ্গে মেলানো হয় — আগে "৪৫ মিনিট–১.৫ ঘণ্টা"র
+    # ৪৫-কে ৪৫ ঘণ্টা ধরা হতো, ফলে where-today ranking ভুল হতো।
+    t = text.translate(_BN_DIGITS)
+    candidates = []
+    for unit, factor in (("দিন", 10), ("ঘণ্টা", 1), ("মিনিট", 1 / 60)):
+        for lo, hi in re.findall(
+                r"(\d+(?:\.\d+)?)(?:\s*[–—-]\s*(\d+(?:\.\d+)?))?\s*" + unit, t):
+            candidates.append(max(float(lo), float(hi) if hi else 0) * factor)
+    if "অর্ধেক" in text or "আধা" in text:
+        candidates.append(5)
+    if "সারাদিন" in text or "পুরো দিন" in text or "একদিন" in text or "এক দিন" in text:
+        candidates.append(9)
+    hours = max(candidates) if candidates else 0
     return text[:60], round(hours, 2)
 
 # বন্ধ/নিষেধাজ্ঞার জায়গা সাজেশনে নয় (সাজেক বন্ধ; বান্দরবানে রুমা/থানচি/
@@ -2602,17 +2600,18 @@ def build_where_today(posts):
     options = "".join(
         f'<option value="{html.escape(d)}"{" selected" if d == "ঢাকা" else ""}>{html.escape(d)}</option>'
         for d in DISTRICT_SLUG)
-    title = "আজ কোথায় যাব? বাজেট ও সময় অনুযায়ী জায়গা খুঁজুন"
-    desc = ("কোথা থেকে যাবেন, বাজেট কত আর হাতে কতটা সময় — বসালেই বাংলাদেশের "
-            "দর্শনীয় জায়গার সাজেশন, পোস্টের আনুমানিক খরচ ও সময়সহ। ভ্রমণ আর গল্প।")
+    title = "আজ কোথায় যাব? তারিখ, বাজেট ও সময় অনুযায়ী জায়গা খুঁজুন"
+    desc = ("কোথা থেকে যাবেন, কোন তারিখে, বাজেট কত আর হাতে কতটা সময় — বসালেই "
+            "আশেপাশের সরকারি ছুটিসহ বাংলাদেশের দর্শনীয় জায়গার সাজেশন, "
+            "পোস্টের আনুমানিক খরচ ও সময়সহ। ভ্রমণ আর গল্প।")
     bn_places = str(len(places)).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
     main_html = f"""
 <section class="where-hero">
 <div class="container">
 <p class="breadcrumb"><a href="./">হোম</a> › আজ কোথায় যাব?</p>
-<span class="where-pill">🧭 বাজেট · সময় · যাত্রা শুরুর জেলা</span>
+<span class="where-pill">🧭 তারিখ · বাজেট · সময় · সরকারি ছুটি</span>
 <h1>আজ <span class="where-accent">কোথায়</span> যাব?</h1>
-<p class="where-hero-sub">কোথা থেকে রওনা হবেন, জনপ্রতি বাজেট কত আর হাতে কতটা সময় — তিনটা বসালেই সাইটের গাইড থেকে মিলিয়ে সেরা জায়গাগুলো সাজিয়ে দিচ্ছি।</p>
+<p class="where-hero-sub">কোথা থেকে রওনা হবেন, কোন তারিখে যাবেন, জনপ্রতি বাজেট কত আর হাতে কতটা সময় — বসালেই আশেপাশের সরকারি ছুটি দেখিয়ে সাইটের গাইড থেকে মিলিয়ে সেরা জায়গাগুলো সাজিয়ে দিচ্ছি।</p>
 <div class="where-stats">
 <span class="where-stat">📍 <b>{bn_places}টি</b> <span>দর্শনীয় জায়গা</span></span>
 <span class="where-stat">🗺️ <b>৬৪</b> <span>জেলা থেকে রওনা</span></span>
@@ -2623,12 +2622,21 @@ def build_where_today(posts):
 <div class="where-form-card">
 <ol class="where-steps">
 <li><span class="where-step-n">১</span> কোথা থেকে যাবেন</li>
-<li><span class="where-step-n">২</span> বাজেট বসান</li>
-<li><span class="where-step-n">৩</span> সময় বেছে নিন</li>
+<li><span class="where-step-n">২</span> তারিখ বেছে নিন</li>
+<li><span class="where-step-n">৩</span> বাজেট বসান</li>
+<li><span class="where-step-n">৪</span> সময় বেছে নিন</li>
 </ol>
 <form class="plan-form" id="whereForm">
 <div class="where-field"><label for="whereFrom"><span class="where-label-ico" aria-hidden="true">📍</span>কোথা থেকে যাবেন?</label>
-<select id="whereFrom" required aria-label="কোথা থেকে যাবেন">{options}</select><small class="where-from-hint">জেলা, উপজেলা ও সব দর্শনীয় স্থানের নাম আছে — বাংলা, English বা Banglish-এ লিখলেই নিচে সাজেশন আসবে, নিজে লিখলেও চলবে।</small></div>
+<select id="whereFrom" required aria-label="কোথা থেকে যাবেন">{options}</select><small class="where-from-hint">জেলা, উপজেলা/থানা ও সব দর্শনীয় স্থানের নাম আছে — বাংলা, English বা Banglish-এ লিখলেই নিচে সাজেশন আসবে, নিজে লিখলেও চলবে।</small></div>
+<div class="where-field"><label for="whereDate"><span class="where-label-ico" aria-hidden="true">📅</span>কোন তারিখে যাবেন?</label>
+<input type="date" id="whereDate" aria-label="ভ্রমণের তারিখ বেছে নিন">
+<div class="where-chips" role="group" aria-label="তারিখ শর্টকাট">
+<button type="button" class="where-chip" data-date-chip="today">আজ</button>
+<button type="button" class="where-chip" data-date-chip="tomorrow">আগামীকাল</button>
+<button type="button" class="where-chip" data-date-chip="friday">পরের শুক্রবার</button>
+<button type="button" class="where-chip" data-date-chip="holiday">পরের সরকারি ছুটি</button>
+</div><small class="where-from-hint">তারিখ বাছলেই ওই দিন ও আশেপাশে সরকারি ছুটি আছে কিনা নিচে দেখাবে।</small></div>
 <div class="where-field"><label for="whereBudget"><span class="where-label-ico" aria-hidden="true">💰</span>জনপ্রতি বাজেট (৳)</label>
 <input type="text" inputmode="numeric" id="whereBudget" value="২০০০" required>
 <div class="where-chips" role="group" aria-label="বাজেট শর্টকাট">
@@ -2654,6 +2662,7 @@ def build_where_today(posts):
 <div class="plan-submit"><button type="submit" class="where-submit-btn">🧭 জায়গা সাজান →</button></div>
 <p class="plan-error" id="whereError" role="alert" aria-live="polite" hidden></p>
 </form>
+<div class="where-holiday" id="whereHoliday" aria-live="polite"></div>
 </div>
 <div class="plan-result" id="whereResult" aria-live="polite"></div>
 <p class="where-note">⚠️ <strong>মনে রাখবেন:</strong> খরচ, রুট ও ভাড়া বদলাতে পারে। এখানকার হিসাব শুধু প্রাথমিক ধারণা — ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন। সাজেক পর্যটকদের জন্য বন্ধ এবং বান্দরবানের কিছু এলাকায় নিষেধাজ্ঞা থাকায় সেগুলো সাজেশনে রাখা হয়নি।</p>
@@ -2661,14 +2670,15 @@ def build_where_today(posts):
 """
     page = shell(title, desc, main_html, prefix="", current="",
                  canonical=f"{SITE}/where-today", og_type="website",
-                 extra_css='<link rel="stylesheet" href="css/planner.min.css?v=20261221from">',
+                 extra_css='<link rel="stylesheet" href="css/planner.min.css?v=20261221date">',
                  jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
                           "name": title, "url": f"{SITE}/where-today", "inLanguage": "bn",
                           "publisher": ORG},
                          breadcrumb_ld([("হোম", SITE + "/"),
                                         ("আজ কোথায় যাব?", f"{SITE}/where-today")])],
-                 extra_tail=('<script src="js/where-today-data.js?v=20261221from" defer></script>'
-                             '<script src="js/where-today.js?v=20261221from" defer></script>\n'))
+                 extra_tail=('<script src="js/holidays.js?v=20261221date" defer></script>'
+                             '<script src="js/where-today-data.js?v=20261221date" defer></script>'
+                             '<script src="js/where-today.js?v=20261221date" defer></script>\n'))
     (ROOT / "where-today.html").write_text(page, encoding="utf-8")
     print(f"where-today: {len(places)} places")
     return len(places)
@@ -3191,7 +3201,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221profile", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221date", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)

@@ -68,6 +68,41 @@
       sel.appendChild(o); have[v] = 1;
     });
   }
+  // ঢাকা মহানগর পুলিশের ৫০ থানা (উপজেলা তালিকায় নেই) — DMP তালিকা যাচাই করা
+  var DMP_THANAS = [
+    ["আদাবর","Adabor"],["বিমানবন্দর","Airport"],["বাড্ডা","Badda"],["বনানী","Banani"],
+    ["বংশাল","Bangshal"],["ভাষানটেক","Bhashantek"],["ক্যান্টনমেন্ট","Cantonment"],
+    ["চকবাজার","Chawkbazar"],["দক্ষিণখান","Dakshinkhan"],["দারুসসালাম","Darussalam"],
+    ["ডেমরা","Demra"],["ধানমন্ডি","Dhanmondi"],["গেন্ডারিয়া","Gandaria"],["গুলশান","Gulshan"],
+    ["হাতিরঝিল","Hatirjheel"],["হাজারীবাগ","Hazaribagh"],["যাত্রাবাড়ী","Jatrabari"],
+    ["কদমতলী","Kadamtoli"],["কাফরুল","Kafrul"],["কলাবাগান","Kalabagan"],
+    ["কামরাঙ্গীরচর","Kamrangirchar"],["খিলগাঁও","Khilgaon"],["খিলক্ষেত","Khilkhet"],
+    ["কোতোয়ালী","Kotwali"],["লালবাগ","Lalbagh"],["মিরপুর মডেল","Mirpur Model"],
+    ["মোহাম্মদপুর","Mohammadpur"],["মতিঝিল","Motijheel"],["মুগদা","Mugda"],
+    ["নিউমার্কেট","New Market"],["পল্লবী","Pallabi"],["পল্টন মডেল","Paltan Model"],
+    ["রমনা মডেল","Ramna Model"],["রামপুরা","Rampura"],["রূপনগর","Rupnagar"],
+    ["সবুজবাগ","Sabujbag"],["শাহ আলী","Shah Ali"],["শাহবাগ","Shahbag"],
+    ["শাহজাহানপুর","Shahjahanpur"],["শেরেবাংলা নগর","Sher-e-Bangla Nagar"],
+    ["শ্যামপুর","Shyampur"],["সূত্রাপুর","Sutrapur"],["তেজগাঁও","Tejgaon"],
+    ["তেজগাঁও শিল্পাঞ্চল","Tejgaon Industrial"],["তুরাগ","Turag"],["উত্তরখান","Uttarkhan"],
+    ["উত্তরা পূর্ব","Uttara East"],["উত্তরা পশ্চিম","Uttara West"],["ভাটারা","Vatara"],["ওয়ারী","Wari"]
+  ];
+  function populateThanas(sel) {
+    // "আজ কোথায় যাব?" — থানার নামেও খোঁজা যাবে: প্রতিটি উপজেলার থানা
+    // ("মোংলা থানা (বাগেরহাট)") + ঢাকা মহানগরের ৫০ থানা ("মিরপুর মডেল থানা (ঢাকা)")
+    if (sel.id !== "whereFrom") return;
+    var have = {};
+    Array.prototype.forEach.call(sel.options, function (o) { have[o.value] = 1; });
+    function add(name, en, district) {
+      var v = name + " থানা (" + district + ")";
+      if (have[v]) return;
+      var o = document.createElement("option");
+      o.value = v; o.textContent = v; o.dataset.en = en + " Thana";
+      sel.appendChild(o); have[v] = 1;
+    }
+    (window.UPAZILAS || []).forEach(function (u) { add(u[0], u[1], u[2]); });
+    DMP_THANAS.forEach(function (t) { add(t[0], t[1], "ঢাকা"); });
+  }
   function populatePlaces(sel) {
     // "আজ কোথায় যাব?" — সব দর্শনীয় স্থানের নামও তালিকায় (জেলাসহ)
     if (sel.id !== "whereFrom" || !window.WHERE_TODAY) return;
@@ -89,6 +124,7 @@
     sel.dataset.comboDone = "1";
     populateStations(sel);
     populateUpazilas(sel);
+    populateThanas(sel);
     populatePlaces(sel);
     var opts = [];
     function refreshOpts() { opts = Array.prototype.map.call(sel.options, function (o) {
@@ -110,7 +146,7 @@
     input.autocomplete = "off";
     input.spellcheck = false;
     input.placeholder = sel.id === "whereFrom"
-      ? "জেলা, উপজেলা বা জায়গার নাম লিখুন — বাংলা / English / Banglish"
+      ? "জেলা, উপজেলা/থানা বা জায়গার নাম লিখুন — বাংলা / English / Banglish"
       : "নাম লিখুন, অথবা তালিকা থেকে পছন্দ করুন";
     input.setAttribute("role", "combobox");
     input.setAttribute("aria-expanded", "false");
