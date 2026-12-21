@@ -2516,8 +2516,22 @@ def seo_finalize(posts):
                      r"\g<1>" + url + r"\g<2>", txt, count=1)
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
-        txt = txt.replace("20261220seoimage", "20261221hardinge").replace(
-            "20261220seodesc", "20261221hardinge")
+        # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221seo", txt)
+        # hreflang: English জোড়া না থাকলেও নিজের ভাষা ঘোষণা
+        if "hreflang=" not in txt and path not in _NOINDEX_PATHS and path != "/404":
+            _lang = "en" if path.startswith("/en") else "bn"
+            txt = txt.replace("</head>",
+                f'<link rel="alternate" hreflang="{_lang}" href="{url}">\n'
+                f'<link rel="alternate" hreflang="x-default" href="{url}">\n</head>', 1)
+        # twitter:image না থাকলে og:image থেকে
+        if 'name="twitter:image"' not in txt:
+            _og = re.search(r'<meta property="og:image" content="([^"]*)"', txt)
+            if _og:
+                txt = txt.replace("</head>",
+                    f'<meta name="twitter:image" content="{_og.group(1)}">\n</head>', 1)
+        txt = txt.replace('<img id="heroPhotoB" alt="">',
+            '<img id="heroPhotoB" alt="বাংলাদেশের দর্শনীয় জায়গা — ভ্রমণ আর গল্প" width="1200" height="630">')
         if 'property="og:site_name"' in txt:
             txt = re.sub(r'<meta property="og:site_name" content="[^"]*">',
                          '<meta property="og:site_name" content="ভ্রমণ আর গল্প">', txt, count=1)
