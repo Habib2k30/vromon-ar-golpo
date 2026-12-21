@@ -220,7 +220,8 @@ service cloud.firestore {
     }
 
     // ভ্রমণ কুইজের লিডারবোর্ড: quizScores/{uid} — শুধু নাম/সেরা/মোট,
-    // ইমেইল নেই। পড়া লগইন থাকলেই, লেখা শুধু নিজেরটা; একবারে এক খেলার
+    // ইমেইল নেই। পড়া সবার জন্য খোলা (গ্লোবাল স্কোর হোমপেজেও দেখায়),
+    // লেখা শুধু নিজেরটা; একবারে এক খেলার
     // বেশি বাড়ানো যাবে না (totalGames ঠিক +১, পয়েন্ট সর্বোচ্চ +৫০)।
     function validQuizScore(d) {
       return d.keys().hasOnly(['name', 'best', 'totalGames', 'totalScore', 'updatedAt'])
@@ -231,7 +232,7 @@ service cloud.firestore {
         && d.updatedAt is timestamp;
     }
     match /quizScores/{userId} {
-      allow read: if request.auth != null;
+      allow read: if true;
       allow create: if request.auth != null
         && request.auth.uid == userId
         && validQuizScore(request.resource.data)

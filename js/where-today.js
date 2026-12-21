@@ -1,7 +1,8 @@
 // আজ কোথায় যাব? — বাজেট, হাতে সময় আর যাত্রা শুরুর জেলা অনুযায়ী
 // সাইটের নিজের দর্শনীয় স্থানের পোস্ট থেকে সাজেশন (js/where-today-data.js,
-// tools/build_posts.py দিয়ে তৈরি)। খরচ/সময় পোস্টে দেওয়া আনুমানিক হিসাব —
-// যাত্রা শুরুর জায়গা অনুযায়ী বদলাতে পারে, যাচাইয়ের সতর্কতাসহ।
+// tools/build_posts.py দিয়ে তৈরি)। পোস্টের খরচ ঢাকা থেকে ধরা আনুমানিক
+// হিসাব — এখানে যাত্রা শুরুর জায়গা (যেমন ঝিনাইদহ) থেকে দূরত্ব অনুযায়ী
+// খরচ বদলে দেখানো হয়, লেবেলেও শুরুর জায়গার নাম থাকে।
 (function () {
   "use strict";
   var form = document.getElementById("whereForm");
@@ -182,6 +183,34 @@
     }
     err.hidden = true;
     var fromDiv = divisions[from] || "";
+
+    // --- খরচ: পোস্টের হিসাব ঢাকা থেকে ধরা; শুরুর জায়গা অনুযায়ী বদল ---
+    // আনুমানিক সড়ক দূরত্ব = সরলরেখার দূরত্ব x ১.৩, যাওয়া-আসা ভাড়া
+    // কিলোমিটারে প্রায় ৳৪ ধরে: বদল = (শুরু->জায়গা - ঢাকা->জায়গা) x ৳৪।
+    var coords = window.WHERE_TODAY.coords || {};
+    function roadKm(a, b) {
+      if (!coords[a] || !coords[b]) return null;
+      var R = 6371, p1 = coords[a][0] * Math.PI / 180, p2 = coords[b][0] * Math.PI / 180;
+      var dp = (coords[b][0] - coords[a][0]) * Math.PI / 180;
+      var dl = (coords[b][1] - coords[a][1]) * Math.PI / 180;
+      var h = Math.sin(dp / 2) * Math.sin(dp / 2)
+        + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+      return 2 * R * Math.asin(Math.sqrt(h)) * 1.3;
+    }
+    function adjCost(p) {
+      // ফেরত: {min, max, km} — km শুরুর জায়গা থেকে আনুমানিক সড়ক দূরত্ব
+      if (!p.costMin) return { min: 0, max: 0, km: null };
+      var kmFrom = from ? roadKm(from, p.district) : null;
+      var kmDhaka = roadKm("ঢাকা", p.district);
+      if (kmFrom == null || kmDhaka == null || from === "ঢাকা") {
+        return { min: p.costMin, max: p.costMax || p.costMin, km: kmFrom };
+      }
+      var delta = Math.round((kmFrom - kmDhaka) * 4 / 10) * 10;
+      var mn = Math.max(200, p.costMin + delta);
+      var mx = Math.max(mn + 100, (p.costMax || p.costMin) + delta);
+      return { min: mn, max: mx, km: kmFrom };
+    }
+    var originLabel = from ? fromLabel : "";
     // সফরের মাপ (0–1): বাজেট ও সময় দুটোই বড় হলেই বড়/দূরের সফর।
     // আগে নিজের জেলা সবসময় +৫০ পেত, তাই ৳১০,০০০ ও ২ দিন দিলেও
     // শুধু নিজের জেলার জায়গাই আসত। এখন মাপ বাড়লে কাছের ওজন কমে,
@@ -202,24 +231,26 @@
         score += -20 + 55 * scale * scale;
         if (scale >= 0.5) why.push("দূরে বড় সফরের মতো");
       }
-      var mid = p.costMax ? (p.costMin + p.costMax) / 2 : 0;
-      if (p.costMax && p.costMax <= budget) {
+      var ac = adjCost(p);
+      var mid = ac.max ? (ac.min + ac.max) / 2 : 0;
+      if (ac.max && ac.max <= budget) {
         score += 18 + 22 * clamp01(mid / budget) * (0.3 + 0.7 * scale);
         why.push("বাজেটের মধ্যে");
-      } else if (p.costMin && p.costMin <= budget) {
+      } else if (ac.min && ac.min <= budget) {
         score += 12 + 10 * clamp01(mid / budget) * (0.3 + 0.7 * scale);
         why.push("বাজেটের কাছাকাছি");
-      } else if (!p.costMin) { score += 5; }
+      } else if (!ac.min) { score += 5; }
       if (p.hours && p.hours <= hours) {
         score += 10 + 18 * clamp01(p.hours / hours) * (0.3 + 0.7 * scale);
         why.push("হাতে থাকা সময়ে ঘোরা যাবে");
       } else if (!p.hours) { score += 5; }
       else { score -= 25 * clamp01((p.hours - hours) / hours); }
       if (p.popular) score += 5 + 10 * scale;
-      return { p: p, score: score, why: why };
+      return { p: p, score: score, why: why, ac: ac };
     }).filter(function (x) {
-      // বাজেটের একদম বাইরে (সর্বনিম্ন খরচও বাজেটের দেড় গুণের বেশি) বাদ
-      return !x.p.costMin || x.p.costMin <= budget * 1.5;
+      // বাজেটের একদম বাইরে (শুরুর জায়গা থেকে সর্বনিম্ন খরচও
+      // বাজেটের দেড় গুণের বেশি) বাদ
+      return !x.ac.min || x.ac.min <= budget * 1.5;
     });
     scored = shuffle(scored).sort(function (a, b) { return b.score - a.score; });
     // এক জেলার জায়গা দিয়ে পুরো তালিকা ভরবে না (বড় সফরে জেলাপ্রতি সর্বোচ্চ ২)
@@ -242,9 +273,16 @@
     var timeLabel = document.getElementById("whereTime").selectedOptions[0].textContent;
     var cards = top.map(function (x, i) {
       var p = x.p;
-      var cost = p.costMin
-        ? taka(p.costMin) + (p.costMax && p.costMax !== p.costMin ? "–" + taka(p.costMax) : "")
+      var ac = x.ac;
+      var cost = ac.min
+        ? taka(ac.min) + (ac.max && ac.max !== ac.min ? "–" + taka(ac.max) : "")
         : "গাইডে দেখুন";
+      var costLabel = originLabel
+        ? "💰 " + esc(originLabel) + " থেকে জনপ্রতি প্রায়"
+        : "💰 জনপ্রতি প্রায় (ঢাকা থেকে ধরা)";
+      var distLine = (originLabel && ac.km != null)
+        ? '<p class="where-dist">📍 ' + esc(originLabel) + " থেকে আনুমানিক "
+          + bnNum(Math.round(ac.km / 5) * 5) + " কিমি</p>" : "";
       var tags = x.why.map(function (w) {
         return '<li class="where-tag">✓ ' + esc(w) + "</li>";
       }).join("");
@@ -257,14 +295,14 @@
         '<div class="where-body">' +
         '<h3><a href="' + esc(p.url) + '">' + esc(p.title) + "</a></h3>" +
         '<div class="where-facts">' +
-        '<div class="where-fact"><small>💰 জনপ্রতি প্রায়</small><b>' + cost + "</b></div>" +
+        '<div class="where-fact"><small>' + costLabel + "</small><b>" + cost + "</b></div>" +
         '<div class="where-fact"><small>⏱️ কতক্ষণ লাগবে</small><b>' +
-          esc(p.duration || "গাইডে দেখুন") + "</b></div></div>" +
+          esc(p.duration || "গাইডে দেখুন") + "</b></div></div>" + distLine +
         (tags ? '<ul class="where-tags" aria-label="কেন এই জায়গা">' + tags + "</ul>" : "") +
         '<a class="where-btn" href="' + esc(p.url) + '">গাইড পড়ুন →</a></div></article>';
     }).join("");
     out.innerHTML = '<div class="where-result-head"><p class="kicker">আপনার জন্য সাজেশন</p>' +
-      "<h2>🧭 " + (hol ? "📅 " + fmtDate(hol.date) + " · " : "") + esc(from) + " থেকে · জনপ্রতি <span class=\"where-accent\">" + taka(budget) +
+      "<h2>🧭 " + (hol ? "📅 " + fmtDate(hol.date) + " · " : "") + esc(fromLabel || from) + " থেকে · জনপ্রতি <span class=\"where-accent\">" + taka(budget) +
       "</span> · " + esc(timeLabel) + "</h2>" +
       '<p class="where-result-sub">' +
       (scale >= 0.7 ? "বাজেট ও সময় বড় বলে দূরের বড় সফর আগে রাখা হয়েছে — সেরা "
@@ -274,7 +312,11 @@
       '<div class="where-grid">' + cards + "</div>" +
       '<div class="where-actions"><button type="button" class="btn btn-outline" id="whereAgain">🔀 আরেকবার সাজান</button>' +
       '<button type="button" class="btn btn-outline" id="whereShare">📤 সাজেশন শেয়ার করুন</button></div>' +
-      '<p class="where-note">খরচ ও সময় প্রতিটি পোস্টে দেওয়া আনুমানিক হিসাব — কোথা থেকে রওনা হচ্ছেন তার ওপর আসল খরচ বদলাবে। ' +
+      '<p class="where-note">' + (originLabel && from !== "ঢাকা"
+        ? "খরচের হিসাব পোস্টে ঢাকা থেকে ধরা — এখানে <b>" + esc(originLabel)
+          + "</b> থেকে দূরত্ব অনুযায়ী আনুমানিক বদলে দেখানো হয়েছে (যাওয়া-আসার ভাড়া কিলোমিটারে প্রায় ৳৪ ধরে)। "
+        : "খরচ ও সময় প্রতিটি পোস্টে দেওয়া আনুমানিক হিসাব (ঢাকা থেকে ধরা)। ")
+      + "আসল খরচ রুট ও যানবাহনভেদে বদলাবে। " +
       "রওনা হওয়ার আগে গাইড পড়ে সর্বশেষ তথ্য যাচাই করে নিন। সাজেক ও বান্দরবানের নিষেধাজ্ঞার এলাকা সাজেশনে রাখা হয়নি।</p>";
     document.getElementById("whereAgain").addEventListener("click", function () { seed++; suggest(false); });
     document.getElementById("whereShare").addEventListener("click", function () {

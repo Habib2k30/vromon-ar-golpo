@@ -114,3 +114,4 @@
 .where-hol-foot{margin:13px 0 0;color:#526c8a;font-size:.9rem;line-height:1.6}
 .where-hol-foot a{color:#0d47a1;font-weight:800}
 @media(max-width:640px){.where-holiday{padding:15px 14px}.where-hol-list li{gap:10px;padding:9px 11px}.where-hol-date{width:48px}.where-hol-rel{padding:4px 10px;font-size:.82rem}}
+.where-dist{margin:10px 0 0;color:#456;font-size:.95rem}

@@ -829,10 +829,12 @@
     // ----- ভ্রমণ কুইজ: স্কোর সেভ + লিডারবোর্ড -----
     // নিজের সব স্কোর users/{uid}-এ (quiz সারসংক্ষেপ + quizHistory তালিকা),
     // লিডারবোর্ডের জন্য quizScores/{uid}-এ শুধু নাম/সেরা/মোট (ইমেইল নয়)।
-    // Rules: quizScores পড়া লগইন থাকলে, লেখা শুধু নিজেরটা।
+    // Rules: quizScores পড়া সবার জন্য খোলা (গ্লোবাল লিডারবোর্ড হোমপেজেও
+    // দেখায়; শুধু নাম/স্কোর, ইমেইল নয়), লেখা শুধু নিজেরটা।
+    // লগইন না থাকলে mine=null, শুধু লিডারবোর্ড আসে।
     loadQuiz: function () {
-      if (!configured || !user) return Promise.resolve(null);
-      var uid = user.uid;
+      if (!configured) return Promise.resolve(null);
+      var uid = user ? user.uid : null;
       function cleanQuiz(q) {
         q = (q && typeof q === "object") ? q : {};
         function n(v, max) { v = Math.floor(Number(v) || 0); return v < 0 ? 0 : Math.min(v, max); }
@@ -852,7 +854,8 @@
         return out.slice(0, 50);
       }
       return loadSdk().then(function (m) {
-        var mineP = m.fsMod.getDoc(m.fsMod.doc(db, "users", uid)).then(function (snap) {
+        var mineP = !uid ? Promise.resolve({ mine: null, history: [] })
+          : m.fsMod.getDoc(m.fsMod.doc(db, "users", uid)).then(function (snap) {
           var d = snap.exists() ? snap.data() : {};
           return { mine: cleanQuiz(d.quiz), history: cleanHist(d.quizHistory) };
         });
@@ -872,7 +875,7 @@
           rows.sort(function (a, b) {
             return b.best - a.best || b.totalScore - a.totalScore || a.totalGames - b.totalGames;
           });
-          return { leaderboard: rows.slice(0, 20), boardError: null };
+          return { leaderboard: rows.slice(0, 50), boardError: null };
         }).catch(function (e) {
           return { leaderboard: [], boardError: (e && e.code) || "error" };
         });

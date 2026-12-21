@@ -4442,3 +4442,32 @@ main{animation:vrgPageIn .55s ease both}
 .profile-password-box[open]>summary::after{content:" ▴"}
 @media(max-width:720px){.profile-dash-grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.profile-progress span,.profile-quick a{transition:none}}
+
+/* ===== হোমপেজ ভ্রমণ কুইজ সেকশন (2026-12-21) ===== */
+.quiz-home-section{position:relative}
+.quiz-home-card{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border-radius:26px;overflow:hidden;border:1px solid #c6dcf5;box-shadow:0 20px 48px rgba(13,71,161,.16);background:#fff}
+.quiz-home-pitch{padding:38px 40px;background:linear-gradient(145deg,#10233f,#0d47a1 72%,#1565c0);color:#fff;position:relative;overflow:hidden}
+.quiz-home-pitch::after{content:"🧠🎲🏆";position:absolute;right:14px;bottom:-16px;font-size:4.4rem;opacity:.15;letter-spacing:6px;pointer-events:none}
+.quiz-home-pitch .kicker{color:#bfe0ff}
+.quiz-home-pitch h2{color:#fff;margin:.1em 0 .35em}
+.quiz-home-pitch .section-sub{color:#d6e9ff;max-width:34em}
+.quiz-home-chips{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 24px;position:relative;z-index:1}
+.quiz-home-chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem}
+.quiz-home-cta{display:inline-block;background:#fff;color:#0d47a1;font-weight:800;font-size:1.08rem;border-radius:999px;padding:14px 32px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .2s ease;position:relative;z-index:1}
+.quiz-home-cta:hover{transform:translateY(-3px);text-decoration:none}
+.quiz-home-score{padding:30px 32px;background:linear-gradient(180deg,#f4f9ff,#fff)}
+.quiz-home-score h3{margin:0 0 14px;font-size:1.25rem;color:#10233f}
+.quiz-home-score h4{margin:20px 0 8px;color:#10233f}
+.quiz-home-global{background:linear-gradient(145deg,#0d47a1,#1565c0);color:#fff;border-radius:16px;padding:16px 18px;text-align:center}
+.quiz-home-global span{display:block;color:#bfe0ff;font-weight:700}
+.quiz-home-global strong{display:block;font-size:1.9rem;line-height:1.2}
+.quiz-home-global small{color:#d6e9ff}
+.quiz-home-note{color:#456;line-height:1.6;margin:0}
+.quiz-home-rows{list-style:none;margin:0 0 12px;padding:0}
+.quiz-home-rows li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #e3eefb}
+.quiz-home-rows li.is-me{background:#e8f2fe;border-radius:10px;border-bottom-color:transparent;font-weight:700}
+.quiz-home-rank{min-width:2em;text-align:center;font-weight:800;color:#0d47a1}
+.quiz-home-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.quiz-home-pts{font-weight:800;color:#0d47a1;white-space:nowrap}
+@media(max-width:900px){.quiz-home-card{grid-template-columns:1fr}.quiz-home-pitch{padding:30px 24px}.quiz-home-score{padding:24px}}
+@media(prefers-reduced-motion:reduce){.quiz-home-cta{transition:none}.quiz-home-cta:hover{transform:none}}

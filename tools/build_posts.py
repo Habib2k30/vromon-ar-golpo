@@ -296,7 +296,7 @@ def build_search_index(posts):
         ("gallery", "ছবির গ্যালারি",
          "ছবির গ্যালারি ছবি ফটো গ্যালারি gallery photo photos chobi"),
         ("quiz", "ভ্রমণ কুইজ",
-         "ভ্রমণ কুইজ প্রশ্ন উত্তর খেলা স্কোর লিডারবোর্ড quiz game score leaderboard khela"),
+         "ভ্রমণ কুইজ প্রশ্ন উত্তর খেলা গ্লোবাল স্কোর লিডারবোর্ড যতবার খুশি নতুন প্রশ্ন quiz game score leaderboard khela"),
         ("photocard", "ফটোকার্ড বানান",
          "ফটোকার্ড বানান ছবি কার্ড ডাউনলোড photocard photo card maker chobi card"),
         ("where-today", "আজ কোথায় যাব",
@@ -2152,6 +2152,8 @@ def homepage_layout_home():
     text = text.replace('<section class="hero">', '<section class="hero home-hero">', 1)
     # আগের টুলবক্স সরিয়ে নতুন করে বসানো হবে
     text = re.sub(r"<!-- ===== TOOLBOX ===== -->.*?<!-- /TOOLBOX -->\n\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- ===== QUIZ HOME ===== -->.*?<!-- /QUIZ HOME -->\n\s*", "", text, flags=re.S)
+    text = re.sub(r'<script src="js/quiz-home\.js[^>]*></script>\n?', "", text)
     toolbox = """<!-- ===== TOOLBOX ===== -->
   <section class="section section-alt" id="toolbox">
     <div class="container">
@@ -2202,6 +2204,35 @@ def homepage_layout_home():
     pin_count = pins_file.read_text(encoding="utf-8").count('"slug":') if pins_file.exists() else 0
     bn_digits = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
     real_map_defs = _real_bd_map_defs()
+
+    _qz_data = ROOT / "js" / "quiz-data.js"
+    _qz_m = re.search(r'"total":(\d+)', _qz_data.read_text(encoding="utf-8")) if _qz_data.exists() else None
+    _qz_total_bn = (_qz_m.group(1) if _qz_m else "500").translate(bn_digits)
+    quiz_home = f"""<!-- ===== QUIZ HOME ===== -->
+  <section class="section quiz-home-section" id="quiz-home">
+    <div class="container">
+      <div class="quiz-home-card">
+        <div class="quiz-home-pitch">
+          <p class="kicker">🧠 ভ্রমণ কুইজ</p>
+          <h2>বাংলাদেশ কতটা চেনেন?</h2>
+          <p class="section-sub">যতবার খুশি খেলুন — প্রতিবার নতুন নতুন প্রশ্ন আসবে আমাদের সাইটের গাইড থেকেই। কোন জায়গা কোন জেলায়, কোন জেলা কোন বিভাগে — পারবেন তো?</p>
+          <div class="quiz-home-chips">
+            <span>🎲 {_qz_total_bn}টি প্রশ্নের ব্যাংক</span><span>❓ প্রতি খেলায় ১০টি</span><span>♾️ যতবার খুশি</span>
+          </div>
+          <a class="quiz-home-cta" href="quiz">▶️ কুইজ খেলুন</a>
+        </div>
+        <div class="quiz-home-score">
+          <h3>🌍 গ্লোবাল স্কোর</h3>
+          <div id="quizHomeMine"><p class="quiz-home-note">স্কোর লোড হচ্ছে…</p></div>
+          <h4>🏆 সেরা খেলোয়াড়</h4>
+          <div id="quizHomeBoard"><p class="quiz-home-note">লিডারবোর্ড লোড হচ্ছে…</p></div>
+          <a class="text-link" href="quiz">পুরো লিডারবোর্ড দেখুন →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- /QUIZ HOME -->
+"""
     previews = f"""<!-- ===== MAP PREVIEWS ===== -->
   {real_map_defs}
   <section class="section home-map-section" id="map-previews">
@@ -2288,17 +2319,18 @@ def homepage_layout_home():
                  "<h2>গল্প ও নতুন গাইড</h2>\n          "
                  '<p class="section-sub">সর্বশেষ প্রকাশিত গাইড আর ভ্রমণের গল্প।</p>'))
     ordered = (blocks["popular"] + blocks["divisions"] + blocks["monthly"] +
-               toolbox + blocks["latest"] + previews)
+               toolbox + quiz_home + blocks["latest"] + previews)
     if "</main>" in text:
         text = text.replace("</main>", ordered + "</main>", 1)
         # ফাঁকা লাইনের ভিড় কমানো
         text = re.sub(r"\n{4,}", "\n\n", text)
+        text = text.replace("</body>", '<script src="js/quiz-home.js?v=20261221quizplay" defer></script>\n</body>', 1)
         if "js/holidays.js" in text:
             text = re.sub(r'js/holidays\.js\?v=[^"\']+', 'js/holidays.js?v=20261221hardinge', text, count=1)
         else:
             text = text.replace("</body>", '<script src="js/holidays.js?v=20261221hardinge" defer></script>\n</body>', 1)
         idx.write_text(text, encoding="utf-8")
-        print("homepage layout: hero>popular>divisions>monthly>toolbox>stories>map-previews>holidays")
+        print("homepage layout: hero>popular>divisions>monthly>toolbox>quiz>stories>map-previews>holidays")
 
 
 # ---------- English version of posts (admin panel English fields) ----------
@@ -2592,7 +2624,16 @@ def build_where_today(posts):
             "duration": duration, "hours": hours,
             "cover": cover or "", "popular": p.get("popular", "").lower() == "true",
         })
-    data = {"divisions": DISTRICT_DIVISION, "places": places}
+    # জেলার স্থানাঙ্ক (js/weather.js-এর তালিকা থেকে) — খরচ যাত্রা শুরুর
+    # জায়গা অনুযায়ী বদলাতে দূরত্বের হিসাব লাগে (js/where-today.js)
+    _coords = {}
+    _weather = ROOT / "js" / "weather.js"
+    if _weather.exists():
+        for _m in re.finditer(r'\["([^"]+)",\s*"[a-z-]+",\s*([0-9.]+),\s*([0-9.]+)\]',
+                              _weather.read_text(encoding="utf-8")):
+            if _m.group(1) in DISTRICT_DIVISION:
+                _coords[_m.group(1)] = [float(_m.group(2)), float(_m.group(3))]
+    data = {"divisions": DISTRICT_DIVISION, "places": places, "coords": _coords}
     (ROOT / "js" / "where-today-data.js").write_text(
         "// আজ কোথায় যাব? সাজেশনের ডেটা — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
         "window.WHERE_TODAY = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -2683,7 +2724,120 @@ def build_where_today(posts):
     print(f"where-today: {len(places)} places")
     return len(places)
 
-def build_photocard_quiz():
+
+_QUIZ_CURATED = [
+    ("বাংলাদেশের সবচেয়ে লম্বা সমুদ্র সৈকত কোনটি?",
+     ["কুয়াকাটা", "কক্সবাজার", "পতেঙ্গা", "সেন্ট মার্টিন"], 1,
+     "কক্সবাজার বিশ্বের অন্যতম দীর্ঘ অবিচ্ছিন্ন বালুকাময় সৈকত।", "posts/coxs-bazar-sea-beach"),
+    ("দেশের একমাত্র প্রবাল দ্বীপ কোনটি?",
+     ["নিঝুম দ্বীপ", "সোনাদিয়া", "সেন্ট মার্টিন", "মহেশখালী"], 2,
+     "সেন্ট মার্টিনই বাংলাদেশের একমাত্র প্রবাল দ্বীপ।", ""),
+    ("উত্তরা গণভবন কোন জেলায়?",
+     ["রাজশাহী", "নাটোর", "পাবনা", "বগুড়া"], 1,
+     "উত্তরা গণভবন নাটোরে, দিঘাপতিয়ার রাজবাড়ি।", "posts/uttara-ganabhaban-natore"),
+    ("হার্ডিঞ্জ ব্রিজ কোন নদীর ওপর?",
+     ["যমুনা", "মেঘনা", "পদ্মা", "ব্রহ্মপুত্র"], 2,
+     "পাকশীতে পদ্মা নদীর ওপর হার্ডিঞ্জ ব্রিজ।", "posts/hardinge-bridge-pakshi-pabna"),
+    ("একই সৈকতে সূর্যোদয় ও সূর্যাস্ত — কোন জায়গায়?",
+     ["কুয়াকাটা", "ইনানী", "হিমছড়ি", "কাপ্তাই"], 0,
+     "পটুয়াখালীর কুয়াকাটা থেকে দুটোই দেখা যায়।", ""),
+    ("সুন্দরবন কী ধরনের বন?",
+     ["শালবন", "ম্যানগ্রোভ বন", "পাহাড়ি বন", "বাঁশবন"], 1,
+     "সুন্দরবন বিশ্বের সবচেয়ে বড় ম্যানগ্রোভ বন।", ""),
+    ("লালবাগ কেল্লা কোথায়?",
+     ["চট্টগ্রাম", "খুলনা", "ঢাকা", "সিলেট"], 2,
+     "মোগল আমলের লালবাগ কেল্লা পুরান ঢাকায়।", ""),
+    ("রাতারগুল জলাবন কোন জেলায়?",
+     ["সুনামগঞ্জ", "সিলেট", "হবিগঞ্জ", "মৌলভীবাজার"], 1,
+     "রাতারগুল সিলেটের গোয়াইনঘাটে।", ""),
+    ("বাংলাদেশে মোট কয়টি জেলা?",
+     ["৬০টি", "৬২টি", "৬৪টি", "৬৬টি"], 2,
+     "বাংলাদেশে ৬৪টি জেলা, ৮টি বিভাগ।", "districts/"),
+    ("আহসান মঞ্জিল কোন নদীর তীরে?",
+     ["শীতলক্ষ্যা", "তুরাগ", "বুড়িগঙ্গা", "ধলেশ্বরী"], 2,
+     "আহসান মঞ্জিল বুড়িগঙ্গার তীরে, ঢাকায়।", "posts/ahsan-manzil"),
+]
+
+def _quiz_place_name(title):
+    """পোস্টের শিরোনাম থেকে জায়গার নাম (জেলার নাম থাকলে বাদ — উত্তর ফাঁস হবে)।"""
+    name = re.split(r"\s+—\s+|\s+–\s+", title or "")[0]
+    name = name.split(",")[0].strip()
+    name = re.split(r"\s*[:：]\s*", name)[0].strip()
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+    return name
+
+def build_quiz_data(posts):
+    """কুইজের প্রশ্ন-ব্যাংক (js/quiz-data.js) — সাইটের নিজের কনটেন্ট থেকে:
+    দর্শনীয় স্থান কোন জেলায়, কোনটি কোন জেলার জায়গা, জেলা কোন বিভাগে,
+    আর হাতে-বাছাই সাধারণ প্রশ্ন। নতুন পোস্ট এলেই rebuild-এ প্রশ্ন বাড়বে।
+    সাজেক/বান্দরবান (বন্ধ/নিষেধাজ্ঞা) প্রশ্নে রাখা হয়নি।"""
+    import random as _random
+    import zlib as _zlib
+    places, seen_names = [], set()
+    for post in posts or []:
+        district = re.sub(r"\s*\(.*?\)\s*$", "", post.get("district", "")).strip()
+        if post.get("category") != "দর্শনীয় স্থান" or district not in DISTRICT_DIVISION:
+            continue
+        if district == "বান্দরবান" or any(w in post["title"] for w in _WHERE_EXCLUDE_WORDS):
+            continue
+        name = _quiz_place_name(post["title"])
+        if not (3 <= len(name) <= 55) or district in name or name in seen_names:
+            continue
+        seen_names.add(name)
+        cover, _ = post_card_image(post)
+        places.append({"name": name, "district": district, "slug": post["slug"],
+                       "url": f"posts/{post['slug']}", "img": cover or ""})
+    districts = [d for d in DISTRICT_DIVISION if d != "বান্দরবান"]
+    divisions = sorted(set(DISTRICT_DIVISION.values()))
+    questions = []
+
+    def _opts(rng, correct, pool):
+        wrong = rng.sample([x for x in pool if x != correct], 3)
+        opts = wrong + [correct]
+        rng.shuffle(opts)
+        return opts, opts.index(correct)
+
+    for pl in places:
+        rng = _random.Random(_zlib.crc32(("d:" + pl["slug"]).encode()))
+        opts, ans = _opts(rng, pl["district"], districts)
+        questions.append({
+            "id": f"place-district:{pl['slug']}",
+            "q": f"“{pl['name']}” কোন জেলায় অবস্থিত?",
+            "o": opts, "a": ans, "tag": "কোন জেলায়?",
+            "why": f"{pl['name']} {pl['district']} জেলায় ({DISTRICT_DIVISION[pl['district']]} বিভাগ)।",
+            "url": pl["url"], "img": pl["img"]})
+        others = [x["name"] for x in places
+                  if x["district"] != pl["district"] and pl["district"] not in x["name"]]
+        rng = _random.Random(_zlib.crc32(("p:" + pl["slug"]).encode()))
+        opts, ans = _opts(rng, pl["name"], others)
+        questions.append({
+            "id": f"district-place:{pl['slug']}",
+            "q": f"নিচের কোনটি {pl['district']} জেলার দর্শনীয় স্থান?",
+            "o": opts, "a": ans, "tag": "জেলার জায়গা চিনুন",
+            "why": f"{pl['name']} {pl['district']} জেলার দর্শনীয় স্থান।",
+            "url": pl["url"], "img": ""})
+    for district, division in DISTRICT_DIVISION.items():
+        rng = _random.Random(_zlib.crc32(("v:" + district).encode()))
+        opts, ans = _opts(rng, division, divisions)
+        questions.append({
+            "id": f"district-division:{DISTRICT_SLUG[district]}",
+            "q": f"{district} জেলা কোন বিভাগে?",
+            "o": opts, "a": ans, "tag": "জেলা ও বিভাগ",
+            "why": f"{district} জেলা {division} বিভাগে।",
+            "url": f"districts/{DISTRICT_SLUG[district]}", "img": ""})
+    for idx, (q, opts, ans, why, url) in enumerate(_QUIZ_CURATED):
+        questions.append({"id": f"curated:{idx}", "q": q, "o": opts, "a": ans,
+                          "tag": "সাধারণ ভ্রমণ জ্ঞান", "why": why, "url": url, "img": ""})
+    data = {"total": len(questions), "perGame": 10, "questions": questions}
+    (ROOT / "js" / "quiz-data.js").write_text(
+        "// ভ্রমণ কুইজের প্রশ্ন-ব্যাংক — tools/build_posts.py দিয়ে সাইটের পোস্ট থেকে তৈরি, হাতে বদলাবেন না\n"
+        "window.VRG_QUIZ = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+    print(f"quiz bank: {len(questions)} questions ({len(places)} places x2 + "
+          f"{len(DISTRICT_DIVISION)} division + {len(_QUIZ_CURATED)} curated)")
+    return len(questions)
+
+def build_photocard_quiz(posts=None):
     """আসল পেজ: ফটোকার্ড বানানোর টুল (/photocard) + ভ্রমণ কুইজ (/quiz)।
     কুইজে লগইন বাধ্যতামূলক — স্কোর Firestore-এ সেভ হয় (js/auth.js
     loadQuiz/saveQuizScore), লিডারবোর্ড quizScores কালেকশন থেকে।
@@ -2730,6 +2884,49 @@ def build_photocard_quiz():
 .qz-best{font-weight:800;color:#0d47a1;white-space:nowrap}
 .qz-games{color:#567;font-size:.9rem;white-space:nowrap}
 @media(max-width:560px){.qz-games{display:none}}
+.qz-hero{position:relative;overflow:hidden}
+.qz-hero::after{content:"🧠🏆🎲";position:absolute;right:2%;bottom:-18px;font-size:5.2rem;opacity:.16;letter-spacing:8px;pointer-events:none}
+.qz-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
+.qz-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 16px;font-weight:600}
+.qz-chip b{color:#bfe0ff}
+.qz-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;align-items:start}
+@media(max-width:960px){.qz-layout{grid-template-columns:1fr}}
+.qz-layout .qz-card{max-width:none;margin:0}
+.qz-side{display:grid;gap:24px}
+.qz-side .qz-board{margin-top:0}
+.qz-global-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qz-global-grid>div{background:#eef5fe;border:1px solid #c6dcf5;border-radius:14px;padding:12px;text-align:center}
+.qz-global-grid strong{display:block;font-size:1.3rem;color:#0d47a1}
+.qz-global-grid span{font-size:.9rem;color:#335}
+.qz-global-main{grid-column:1/-1;background:linear-gradient(145deg,#0d47a1,#1565c0)!important;border-color:#0d47a1!important;color:#fff}
+.qz-global-main span{color:#bfe0ff;font-weight:700}
+.qz-global-main strong{font-size:2.1rem;color:#fff;line-height:1.15}
+.qz-global-main small{color:#d6e9ff}
+.qz-global-empty{margin:0;color:#335;line-height:1.6}
+.qz-start{text-align:center;padding:14px 0 6px}
+.qz-start-ico{font-size:3.6rem;line-height:1}
+.qz-btn-main{background:linear-gradient(145deg,#0d47a1,#1e88e5);font-size:1.12rem;padding:15px 34px;box-shadow:0 12px 28px rgba(13,71,161,.30)}
+.qz-btn-main:hover{background:linear-gradient(145deg,#1565c0,#42a5f5)}
+.qz-btn-ghost{background:#fff;color:#0d47a1;border:2px solid #0d47a1}
+.qz-btn-ghost:hover{background:#e8f2fe}
+.qz-tag{display:inline-block;background:#e8f2fe;color:#0d47a1;border:1px solid #c6dcf5;border-radius:999px;padding:3px 13px;font-weight:700;font-size:.92rem;margin-bottom:12px}
+.qz-img{margin:0 0 18px;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(13,71,161,.18)}
+.qz-img img{display:block;width:100%;height:250px;object-fit:cover}
+@media(max-width:560px){.qz-img img{height:185px}}
+.qz-opt{display:flex;align-items:center;gap:14px;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.qz-opt:not(:disabled):hover{transform:translateX(4px)}
+.qz-letter{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#0d47a1;color:#fff;font-weight:800;display:grid;place-items:center}
+.qz-opt.right .qz-letter{background:#fff;color:#0d47a1}
+.qz-opt.wrong .qz-letter{background:#d32f2f;color:#fff}
+.qz-opt.dim{opacity:.55}
+.qz-pop{animation:qzPop .35s ease}
+@keyframes qzPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.qz-pop{animation:none}.qz-opt{transition:none}}
+.qz-result-box{text-align:center;padding:10px 0}
+.qz-trophy{font-size:4rem;line-height:1;animation:qzPop .5s ease}
+.qz-result-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}
+.qz-board-note{color:#567;font-size:.92rem;margin:14px 0 0}
+.qz-bank-note{text-align:center;color:#456;margin-top:22px}
 </style>"""
     pc_main = pc_css + """
 <section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
@@ -2835,254 +3032,90 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
                                            ("ফটোকার্ড বানান", f"{SITE}/photocard")])])
     (ROOT / "photocard.html").write_text(pc_page, encoding="utf-8")
 
+    qz_total = build_quiz_data(posts)
+    qz_bn_total = str(qz_total).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
     qz_main = pc_css + """
-<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
+<section class="district-hero qz-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
 <div class="container">
 <p class="breadcrumb"><a href="./">হোম</a> › ভ্রমণ কুইজ</p>
 <h1>🧠 ভ্রমণ কুইজ</h1>
-<p class="district-hero-sub">বাংলাদেশ কতটা চেনেন? লগইন করে ১০টা প্রশ্নের উত্তর দিন — আপনার সব স্কোর অ্যাকাউন্টে সেভ থাকবে, লিডারবোর্ডে নাম উঠবে।</p>
+<p class="district-hero-sub">বাংলাদেশ কতটা চেনেন? যতবার খুশি খেলুন — প্রতিবার প্রশ্ন-ব্যাংক থেকে নতুন নতুন প্রশ্ন আসবে, সবই আমাদের সাইটের গাইড থেকে। প্রতিটি খেলার পয়েন্ট আপনার গ্লোবাল স্কোরে যোগ হবে।</p>
+<div class="qz-chips">
+<span class="qz-chip">🎲 প্রশ্ন-ব্যাংক <b>__QZ_TOTAL__টি</b></span>
+<span class="qz-chip">❓ প্রতি খেলায় <b>১০টি</b> প্রশ্ন</span>
+<span class="qz-chip">♾️ <b>যতবার খুশি</b> খেলুন</span>
+<span class="qz-chip">🌍 গ্লোবাল স্কোর <b>সেভ থাকবে</b></span>
+</div>
 </div></section>
 <section class="section"><div class="container">
+<div class="qz-layout">
+<div>
 <div class="qz-card" id="qzGate">
 <div style="text-align:center">
 <div style="font-size:3.2rem" aria-hidden="true">🔐</div>
 <p class="qz-q">কুইজ খেলতে লগইন করুন</p>
-<p>স্কোর যাতে আপনার অ্যাকাউন্টে সেভ থাকে আর লিডারবোর্ডে নাম ওঠে, তাই লগইন ছাড়া কুইজ খেলা যাবে না।</p>
-<button type="button" class="pc-btn" id="qzGoogle">G&nbsp; Google দিয়ে লগইন করুন</button>
+<p>স্কোর যাতে আপনার অ্যাকাউন্টে সেভ থাকে, গ্লোবাল স্কোরে যোগ হয় আর লিডারবোর্ডে নাম ওঠে — তাই লগইন ছাড়া কুইজ খেলা যাবে না। একবার লগইন করলেই যতবার খুশি খেলতে পারবেন।</p>
+<button type="button" class="pc-btn qz-btn-main" id="qzGoogle">G&nbsp; Google দিয়ে লগইন করুন</button>
 <p style="margin-top:14px"><a href="profile">✉️ ইমেইল দিয়ে লগইন / নতুন অ্যাকাউন্ট খুলুন →</a></p>
 <p class="qz-note" id="qzGateNote" aria-live="polite">লগইন আছে কিনা দেখা হচ্ছে…</p>
 </div>
 </div>
 <div class="qz-card" id="qzPlay" hidden>
 <p class="qz-hello" id="qzHello"></p>
+<div id="qzGlobal"></div>
 <div class="qz-mine" id="qzMine"></div>
-<div id="qzGame">
-<div class="qz-meta"><span id="qzStep">প্রশ্ন ১ / ১০</span><span id="qzScore">স্কোর: ০</span></div>
+<div id="qzStart" class="qz-start">
+<div class="qz-start-ico" aria-hidden="true">🎲</div>
+<p class="qz-q">নতুন ১০টি প্রশ্নের জন্য তৈরি?</p>
+<p>প্রশ্ন আসবে সাইটের গাইড থেকে — কোন জায়গা কোন জেলায়, কোন জেলা কোন বিভাগে। আগের খেলার প্রশ্ন আবার আসবে না।</p>
+<button type="button" class="pc-btn qz-btn-main" id="qzStartBtn">▶️ কুইজ শুরু করুন</button>
+<p class="qz-note" id="qzBankLeft"></p>
+</div>
+<div id="qzGame" hidden>
+<div class="qz-meta"><span id="qzStep">প্রশ্ন ১ / ১০</span><span id="qzScore">⭐ স্কোর: ০</span></div>
 <div class="qz-bar"><i id="qzBar" style="width:10%"></i></div>
+<span class="qz-tag" id="qzTag"></span>
+<figure class="qz-img" id="qzImg" hidden></figure>
 <p class="qz-q" id="qzQ"></p>
 <div id="qzOpts"></div>
 <p class="qz-note" id="qzNote" aria-live="polite"></p>
-<button type="button" class="pc-btn" id="qzNext" hidden>পরের প্রশ্ন →</button>
+<button type="button" class="pc-btn qz-btn-main" id="qzNext" hidden>পরের প্রশ্ন →</button>
 </div>
 <div id="qzResult" hidden></div>
 </div>
-<div class="qz-card qz-board" id="qzBoardCard" hidden>
-<h2 class="qz-board-title">🏆 লিডারবোর্ড — সেরা স্কোর</h2>
+</div>
+<aside class="qz-side">
+<div class="qz-card">
+<h2 class="qz-board-title">🌍 গ্লোবাল স্কোর</h2>
+<div id="qzGlobalSide"><p class="qz-note">লোড হচ্ছে…</p></div>
+</div>
+<div class="qz-card qz-board">
+<h2 class="qz-board-title">🏆 লিডারবোর্ড — সবার গ্লোবাল স্কোর</h2>
 <div id="qzBoard"><p class="qz-note">লোড হচ্ছে…</p></div>
 </div>
-<p class="note" style="text-align:center;margin-top:20px">প্রতিদিন নতুন প্রশ্ন আসবে — উত্তরগুলো সাইটের গাইড থেকেই নেওয়া। <a href="photocard">🖼️ ফটোকার্ড বানান →</a></p>
+</aside>
+</div>
+<p class="qz-bank-note">প্রশ্ন-ব্যাংকে মোট <b id="qzBankTotal">__QZ_TOTAL__</b>টি প্রশ্ন — সাইটে নতুন গাইড এলেই প্রশ্নও বাড়বে। উত্তর জানতে প্রতিটি প্রশ্নের গাইডের লিংকও দেওয়া থাকে। <a href="photocard">🖼️ ফটোকার্ড বানান →</a></p>
 </div></section>
-<script>
-(function(){
-var BN='০১২৩৪৫৬৭৮৯';
-function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d];});}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
-  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-var QS=[
- {q:'বাংলাদেশের সবচেয়ে লম্বা সমুদ্র সৈকত কোনটি?',o:['কুয়াকাটা','কক্সবাজার','পতেঙ্গা','সেন্ট মার্টিন'],a:1,why:'কক্সবাজার বিশ্বের অন্যতম দীর্ঘ অবিচ্ছিন্ন বালুকাময় সৈকত।'},
- {q:'দেশের একমাত্র প্রবাল দ্বীপ কোনটি?',o:['নিঝুম দ্বীপ','সোনাদিয়া','সেন্ট মার্টিন','মহেশখালী'],a:2,why:'সেন্ট মার্টিনই বাংলাদেশের একমাত্র প্রবাল দ্বীপ।'},
- {q:'উত্তরা গণভবন কোন জেলায়?',o:['রাজশাহী','নাটোর','পাবনা','বগুড়া'],a:1,why:'উত্তরা গণভবন নাটোরে, দিঘাপতিয়ার রাজবাড়ি।'},
- {q:'হার্ডিঞ্জ ব্রিজ কোন নদীর ওপর?',o:['যমুনা','মেঘনা','পদ্মা','ব্রহ্মপুত্র'],a:2,why:'পাকশীতে পদ্মা নদীর ওপর হার্ডিঞ্জ ব্রিজ।'},
- {q:'একই সৈকতে সূর্যোদয় ও সূর্যাস্ত — কোন জায়গায়?',o:['কুয়াকাটা','ইনানী','হিমছড়ি','কাপ্তাই'],a:0,why:'পটুয়াখালীর কুয়াকাটা থেকে দুটোই দেখা যায়।'},
- {q:'সুন্দরবন কী ধরনের বন?',o:['শালবন','ম্যানগ্রোভ বন','পাহাড়ি বন','বাঁশবন'],a:1,why:'সুন্দরবন বিশ্বের সবচেয়ে বড় ম্যানগ্রোভ বন।'},
- {q:'লালবাগ কেল্লা কোথায়?',o:['চট্টগ্রাম','খুলনা','ঢাকা','সিলেট'],a:2,why:'মোগল আমলের লালবাগ কেল্লা পুরান ঢাকায়।'},
- {q:'রাতারগুল জলাবন কোন জেলায়?',o:['সুনামগঞ্জ','সিলেট','হবিগঞ্জ','মৌলভীবাজার'],a:1,why:'রাতারগুল সিলেটের গোয়াইনঘাটে।'},
- {q:'বাংলাদেশে মোট কয়টি জেলা?',o:['৬০টি','৬২টি','৬৪টি','৬৬টি'],a:2,why:'বাংলাদেশে ৬৪টি জেলা, ৮টি বিভাগ।'},
- {q:'আহসান মঞ্জিল কোন নদীর তীরে?',o:['শীতলক্ষ্যা','তুরাগ','বুড়িগঙ্গা','ধলেশ্বরী'],a:2,why:'আহসান মঞ্জিল বুড়িগঙ্গার তীরে, ঢাকায়।'}
-];
-var i=0,score=0,locked=false,user=null,saved=false,saving=false;
-var el=function(id){return document.getElementById(id);};
-function myName(){
-  if(!user)return '';
-  var savedName='';
-  try{savedName=(JSON.parse(localStorage.getItem('vrg-profile')||'{}').displayName)||'';}catch(e){}
-  return savedName||user.displayName||(user.email?user.email.split('@')[0]:'ভ্রমণপ্রেমী');
-}
-function fmtDate(t){
-  if(!t)return '';
-  try{return new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric'}).format(new Date(t));}
-  catch(e){return '';}
-}
-function renderMine(mine,history){
-  var box=el('qzMine');
-  if(!mine||!mine.totalGames){
-    box.innerHTML='<p class="qz-note">এটাই আপনার প্রথম কুইজ — শেষ করলেই স্কোর অ্যাকাউন্টে সেভ হয়ে যাবে।</p>';
-    return;
-  }
-  var h='<div class="qz-stats">'
-    +'<div><strong>'+bn(mine.best)+'/'+bn(QS.length)+'</strong><span>সেরা স্কোর</span></div>'
-    +'<div><strong>'+bn(mine.totalGames)+'</strong><span>মোট খেলা</span></div>'
-    +'<div><strong>'+bn(mine.totalScore)+'</strong><span>মোট পয়েন্ট</span></div>'
-    +'<div><strong>'+bn(mine.lastScore)+'/'+bn(mine.lastTotal||QS.length)+'</strong><span>শেষ স্কোর</span></div></div>';
-  if(history&&history.length){
-    h+='<p class="qz-hist-title">আপনার আগের স্কোর</p><ul class="qz-hist">'
-      +history.slice(0,10).map(function(x){
-        return '<li><b>'+bn(x.score)+'/'+bn(x.total)+'</b> <span>'+esc(fmtDate(x.at))+'</span></li>';
-      }).join('')+'</ul>';
-  }
-  box.innerHTML=h;
-}
-function renderBoard(rows,err){
-  var box=el('qzBoard');
-  if(err){
-    box.innerHTML='<p class="qz-note">লিডারবোর্ড এখন লোড করা যাচ্ছে না।'
-      +(err==='permission-denied'?' (ওয়েবসাইটের মালিককে Firebase Rules আপডেট করে Publish করতে হবে।)':'')
-      +'</p>';
-    return;
-  }
-  if(!rows||!rows.length){
-    box.innerHTML='<p class="qz-note">এখনো কেউ কুইজ শেষ করেননি — প্রথম নামটা আপনারই হোক!</p>';
-    return;
-  }
-  var medals=['🥇','🥈','🥉'];
-  box.innerHTML='<ol class="qz-rows">'+rows.map(function(r,idx){
-    var me=user&&r.uid===user.uid;
-    return '<li class="'+(me?'is-me':'')+'"><span class="qz-rank">'+(medals[idx]||bn(idx+1))+'</span>'
-      +'<span class="qz-name">'+esc(r.name)+(me?' <b>(আপনি)</b>':'')+'</span>'
-      +'<span class="qz-best">'+bn(r.best)+'/'+bn(QS.length)+'</span>'
-      +'<span class="qz-games">'+bn(r.totalGames)+' খেলা · '+bn(r.totalScore)+' পয়েন্ট</span></li>';
-  }).join('')+'</ol>';
-}
-function refreshScores(){
-  if(!user||!window.VRGAuth||!window.VRGAuth.loadQuiz)return;
-  window.VRGAuth.loadQuiz().then(function(d){
-    if(!d)return;
-    renderMine(d.mine,d.history);
-    renderBoard(d.leaderboard,d.boardError);
-  }).catch(function(){});
-}
-function show(){
-  locked=false;
-  el('qzStep').textContent='প্রশ্ন '+bn(i+1)+' / '+bn(QS.length);
-  el('qzScore').textContent='স্কোর: '+bn(score);
-  el('qzBar').style.width=((i+1)/QS.length*100)+'%';
-  el('qzQ').textContent=QS[i].q;
-  el('qzNote').textContent='';
-  el('qzNext').hidden=true;
-  var box=el('qzOpts');box.innerHTML='';
-  QS[i].o.forEach(function(t,idx){
-    var b=document.createElement('button');
-    b.type='button';b.className='qz-opt';b.textContent=bn(idx+1)+'. '+t;
-    b.onclick=function(){pick(b,idx);};
-    box.appendChild(b);
-  });
-}
-function pick(btn,idx){
-  if(locked||!user)return;locked=true;
-  var right=idx===QS[i].a;
-  if(right)score++;
-  Array.prototype.forEach.call(el('qzOpts').children,function(b,j){
-    if(j===QS[i].a)b.classList.add('right');
-    else if(b===btn)b.classList.add('wrong');
-    b.disabled=true;
-  });
-  el('qzScore').textContent='স্কোর: '+bn(score);
-  el('qzNote').textContent=(right?'✅ ঠিক উত্তর! ':'❌ হলো না। ')+QS[i].why;
-  el('qzNext').hidden=false;
-  el('qzNext').textContent=i===QS.length-1?'ফলাফল দেখুন 🏆':'পরের প্রশ্ন →';
-}
-function saveScore(){
-  if(saved||saving||!user)return;
-  saving=true;
-  var st=el('qzSaveState');
-  if(st)st.textContent='💾 স্কোর আপনার অ্যাকাউন্টে সেভ হচ্ছে…';
-  window.VRGAuth.saveQuizScore(score,QS.length,myName()).then(function(mine){
-    saving=false;saved=true;
-    if(st)st.textContent='✅ স্কোর সেভ হয়েছে — সেরা '+bn(mine.best)+'/'+bn(QS.length)
-      +' · মোট '+bn(mine.totalGames)+' খেলা · '+bn(mine.totalScore)+' পয়েন্ট।';
-    var rb=el('qzRetry');if(rb)rb.hidden=true;
-    refreshScores();
-  }).catch(function(e){
-    saving=false;
-    var code=(e&&e.code)||'';
-    if(st)st.textContent='⚠️ স্কোর সেভ হয়নি।'
-      +(code==='permission-denied'
-        ?' ওয়েবসাইটের মালিককে Firebase Console-এ Firestore Rules আপডেট করে Publish করতে হবে, তারপর আবার চেষ্টা করুন।'
-        :' ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
-    var rb=el('qzRetry');if(rb)rb.hidden=false;
-  });
-}
-function finish(){
-  el('qzGame').hidden=true;
-  var msg='আমি ভ্রমণ আর গল্পের কুইজে '+bn(QS.length)+'টির মধ্যে '+bn(score)+'টি ঠিক করেছি! আপনি কয়টি পারবেন?';
-  var r=el('qzResult');
-  r.hidden=false;
-  r.innerHTML='<div style="text-align:center"><div style="font-size:3.4rem">🏆</div>'
-    +'<p class="qz-q">আপনার স্কোর: '+bn(score)+' / '+bn(QS.length)+'</p>'
-    +'<p>'+(score>=8?'দারুণ! আপনি সত্যিকারের ভ্রমণপ্রেমী।':score>=5?'ভালো! আরেকটু ঘুরলেই পাকা ভ্রমণকারী।':'আরও ঘুরতে হবে — গাইডগুলো পড়ে আবার চেষ্টা করুন!')+'</p>'
-    +'<p class="qz-note" id="qzSaveState" aria-live="polite"></p>'
-    +'<button type="button" class="pc-btn" id="qzRetry" hidden>💾 আবার সেভ করুন</button> '
-    +'<button type="button" class="pc-btn" id="qzShare">📤 স্কোর শেয়ার করুন</button> '
-    +'<button type="button" class="pc-btn" id="qzAgain">↻ আবার খেলুন</button></div>';
-  el('qzRetry').onclick=saveScore;
-  el('qzShare').onclick=function(){
-    if(navigator.share){navigator.share({title:'ভ্রমণ কুইজ — ভ্রমণ আর গল্প',text:msg,url:location.href});}
-    else if(navigator.clipboard){navigator.clipboard.writeText(msg+' '+location.href);el('qzShare').textContent='✅ কপি হয়েছে';}
-  };
-  el('qzAgain').onclick=function(){
-    i=0;score=0;saved=false;saving=false;
-    r.hidden=true;r.innerHTML='';
-    el('qzGame').hidden=false;
-    show();
-  };
-  saveScore();
-}
-el('qzNext').onclick=function(){
-  i++;
-  if(i<QS.length)show();else finish();
-};
-function onUser(u){
-  user=u||null;
-  if(user){
-    el('qzGate').hidden=true;
-    el('qzPlay').hidden=false;
-    el('qzBoardCard').hidden=false;
-    el('qzHello').textContent='👋 '+myName()+' — কুইজ শুরু করুন, স্কোর নিজে নিজে সেভ হবে।';
-    refreshScores();
-    if(el('qzResult').hidden&&!el('qzOpts').children.length)show();
-  }else{
-    el('qzGate').hidden=false;
-    el('qzPlay').hidden=true;
-    el('qzBoardCard').hidden=true;
-    el('qzGateNote').textContent='লগইন করলেই কুইজ খুলবে — স্কোর আপনার অ্যাকাউন্টেই সেভ থাকবে।';
-  }
-}
-el('qzGoogle').onclick=function(){
-  if(!window.VRGAuth){el('qzGateNote').textContent='একটু অপেক্ষা করুন, লোড হচ্ছে…';return;}
-  el('qzGateNote').textContent='Google লগইনের জানালা খুলছে…';
-  window.VRGAuth.signIn(function(){
-    el('qzGateNote').textContent='Google-এর পেজে যাওয়া হচ্ছে — লগইন শেষে এখানেই ফিরে আসবেন।';
-  }).catch(function(e){
-    el('qzGateNote').textContent='⚠️ '+(window.VRGAuth.googleErrorMessage
-      ?window.VRGAuth.googleErrorMessage(e):'লগইন হয়নি — আবার চেষ্টা করুন।');
-  });
-};
-function boot(tries){
-  if(window.VRGAuth&&window.VRGAuth.onUser){window.VRGAuth.onUser(onUser);return;}
-  if(tries>40){el('qzGateNote').textContent='লগইন ব্যবস্থা লোড হয়নি — পেজটি রিফ্রেশ করুন।';return;}
-  setTimeout(function(){boot(tries+1);},150);
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){boot(0);});
-else boot(0);
-})();
-</script>
-"""
+""".replace("__QZ_TOTAL__", qz_bn_total)
     qz_page = shell("ভ্রমণ কুইজ — বাংলাদেশ কতটা চেনেন?",
-                    "১০টা প্রশ্নের ভ্রমণ কুইজ: কক্সবাজার, সুন্দরবন, সেন্ট মার্টিনসহ বাংলাদেশের বিখ্যাত জায়গা নিয়ে। লগইন করে খেলুন — সব স্কোর সেভ থাকবে, লিডারবোর্ডে নাম উঠবে।",
+                    "যতবার খুশি খেলুন — প্রতিবার নতুন প্রশ্ন। সাইটের গাইড থেকে তৈরি বড় প্রশ্ন-ব্যাংক: কোন জায়গা কোন জেলায়, কোন জেলা কোন বিভাগে। লগইন করে খেলুন, গ্লোবাল স্কোর সেভ থাকবে, লিডারবোর্ডে নাম উঠবে।",
                     qz_main, prefix="", current="quiz",
                     canonical=f"{SITE}/quiz", og_type="website",
                     jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
                              "name": "ভ্রমণ কুইজ", "url": f"{SITE}/quiz",
                              "inLanguage": "bn", "publisher": ORG},
                             breadcrumb_ld([("হোম", SITE + "/"),
-                                           ("ভ্রমণ কুইজ", f"{SITE}/quiz")])])
+                                           ("ভ্রমণ কুইজ", f"{SITE}/quiz")])],
+                    extra_tail=('<script src="js/quiz-data.js?v=20261221quizplay" defer></script>'
+                                '<script src="js/quiz.js?v=20261221quizplay" defer></script>\n'))
     (ROOT / "quiz.html").write_text(qz_page, encoding="utf-8")
     for _old in ("preview-photocard.html", "preview-quiz.html"):
         _p = ROOT / _old
         if _p.exists():
             _p.unlink()
             print(f"old preview removed: {_old}")
-    print("photocard + quiz pages (quiz: login + saved scores + leaderboard)")
+    print("photocard + quiz pages (quiz: unlimited new questions + global score + leaderboard)")
 
 
 def build_feed(posts, limit=50):
@@ -3201,7 +3234,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221date", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221quizplay", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -3439,7 +3472,7 @@ def main():
             print(f"stale post page removed (draft/scheduled/deleted): {_old.name}")
     posts.sort(key=lambda p: (p.get("published") or (p.get("date","") + "T00:00")), reverse=True)
     build_where_today(posts)
-    build_photocard_quiz()
+    build_photocard_quiz(posts)
     en_posts = load_english_posts(posts)
 
     for p in posts:
