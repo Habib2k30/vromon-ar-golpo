@@ -401,10 +401,21 @@ def build_search_index(posts):
         n -= 1276
         return _A62[56 + n // 3844] + _A62[(n // 62) % 62] + _A62[n % 62]
     assert len(words) <= 24340, len(words)
+    # স্কোর ফিক্স 2026-12-22: একই শব্দ এক পোস্টে সর্বোচ্চ ৩ বার রাখা —
+    # সব আলাদা শব্দই থাকে (খুঁজে পাওয়া বদলায় না), শুধু বাড়তি পুনরাবৃত্তি
+    # বাদে ইনডেক্স ~১.২MB ছোট হয়, ধীর নেটে সার্চ দ্রুত খোলে
+    def _enc_body(text):
+        seen = {}
+        out = []
+        for w in text.split():
+            seen[w] = seen.get(w, 0) + 1
+            if seen[w] <= 3:
+                out.append(enc_id(ids[w]))
+        return "".join(out)
     index = {"f": 2, "v": " ".join(words),
              # d[10] = কভার ক্রেডিট (শুধু ডেটায়; thumbnail-এ দেখানো হয় না)
              "d": [[d[0], d[1], d[2], d[3], d[4], d[6], d[7], d[8], d[9], d[10], d[11]] for d in docs],
-             "b": ["".join(enc_id(ids[w]) for w in d[5].split()) for d in docs]}
+             "b": [_enc_body(d[5]) for d in docs]}
     (ROOT / "js" / "search-index.js").write_text(
         "// ফুল-টেক্সট সার্চ ইনডেক্স — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না" + chr(10)
         + "window.SEARCH_INDEX = " + json.dumps(index, ensure_ascii=False, separators=(",", ":")) + ";" + chr(10),
@@ -509,7 +520,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
         if f"js/{_tail_js}.js" not in main_html:
             tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
-                             f'?v=20261222seo2" defer></script>')
+                             f'?v=20261222score" defer></script>')
     tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -5851,15 +5862,15 @@ def build_smart_tools(posts):
 """
     _raw_main_html = main_html
     main_html = _organize_smart_tools(main_html)
-    _st_scripts = ('<script src="js/food-data.js?v=20261222seo2" defer></script>'
-                   '<script src="js/smart-tools-data.js?v=20261222seo2" defer></script>'
-                   '<script src="js/emergency-data.js?v=20261222seo2" defer></script>'
-                   '<script src="js/holidays.js?v=20261222seo2" defer></script>'
-                   '<script src="js/travel-grade-data.js?v=20261222seo2" defer></script>'
-                   '<script src="js/where-today-data.js?v=20261222seo2" defer></script>'
-                   '<script src="js/bd-district-paths.js?v=20261222seo2" defer></script>'
-                   '<script src="js/quiz-data.js?v=20261222seo2" defer></script>'
-                   '<script src="js/smart-tools-bundle.js?v=20261222seo2" defer></script>\n')
+    _st_scripts = ('<script src="js/food-data.js?v=20261222score" defer></script>'
+                   '<script src="js/smart-tools-data.js?v=20261222score" defer></script>'
+                   '<script src="js/emergency-data.js?v=20261222score" defer></script>'
+                   '<script src="js/holidays.js?v=20261222score" defer></script>'
+                   '<script src="js/travel-grade-data.js?v=20261222score" defer></script>'
+                   '<script src="js/where-today-data.js?v=20261222score" defer></script>'
+                   '<script src="js/bd-district-paths.js?v=20261222score" defer></script>'
+                   '<script src="js/quiz-data.js?v=20261222score" defer></script>'
+                   '<script src="js/smart-tools-bundle.js?v=20261222score" defer></script>\n')
     _tool_ids_js = ",".join(
         '"' + cid + '"' for _g in SMART_GROUPS for cid in _g[4])
     _hub_scripts = (
@@ -6040,7 +6051,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222seo2", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222score", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6075,7 +6086,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222seo2", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222score", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6352,6 +6363,37 @@ def seo_finalize(posts):
                 add += ' decoding="async"'
             return tag[:-1].rstrip() + add + '>'
         txt = re.sub(r'<img\b[^>]*>', _lazy_img, txt)
+        # স্কোর ফিক্স 2026-12-22: ভারী তালিকা-পেজে JS চালু হওয়ার আগেই
+        # বাড়তি কার্ড লুকানো — নইলে explore-এ ৪৩৮, train/bus-এ সব কার্ড
+        # একবার রেন্ডার হয়ে তারপর JS লুকায় (মোবাইলে ধীর + লেআউট লাফ)।
+        # explore: প্রথম ২৪টি দেখা যাবে (js/explore.js পরে এলোমেলো করে
+        # ঠিক ২৪টিই দেখায়); train/bus সার্চ-ফার্স্ট — শুরুতে কোনো কার্ডই
+        # নয়, রুট বাছলেই js/train.js|bus.js display ফিরিয়ে দেয়।
+        _heavy = path[3:] if path.startswith("/en/") else path
+        if _heavy == "/explore":
+            _seen = [0]
+            def _hide_explore(m):
+                _seen[0] += 1
+                tag = m.group(0)
+                if _seen[0] > 24 and " hidden" not in tag:
+                    return tag[:-1].rstrip() + " hidden>"
+                return tag
+            txt = re.sub(r'<article class="guide-card post-card explore-card"[^>]*>',
+                         _hide_explore, txt)
+        elif _heavy in ("/train", "/bus"):
+            def _hide_card(m):
+                tag = m.group(0)
+                if 'style="' in tag:
+                    return tag
+                return tag[:-1].rstrip() + ' style="display:none">'
+            txt = re.sub(r'<article class="(?:train|bus)-card"[^>]*>', _hide_card, txt)
+            txt = re.sub(r'<section[^>]*data-route-section="[^"]*"[^>]*>', _hide_card, txt)
+            txt = re.sub(r'<[a-z][^>]*class="[^"]*(?:train|bus)-extra[^"]*"[^>]*>',
+                         _hide_card, txt)
+        # ফুটারের বাস অ্যানিমেশন (৮০KB) শুধু ফুটার কাছে এলেই লোড হবে —
+        # js/animations.js-এর lazy loader চালায়; স্ক্রল না করলে ওজন নেই
+        txt = re.sub(r'<script src="([^"]*js/footer-bus\.js\?v=[^"]*)" defer></script>',
+                     r'<script type="text/plain" data-lazy-src="\1"></script>', txt)
         # ভারী পেজ হালকা: ট্যাগের মাঝের newline/indent বাদ (script/style/
         # pre/textarea-র ভেতরে হাত নয়; লেখার মাঝের space অপরিবর্তিত)
         if "<pre" not in txt and "<textarea" not in txt:

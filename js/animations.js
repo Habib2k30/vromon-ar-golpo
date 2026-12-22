@@ -44,3 +44,30 @@
     });
   }, 4000);
 })();
+
+/* ফুটারের বাস অ্যানিমেশন lazy-load (স্কোর ফিক্স 2026-12-22):
+   footer-bus.js (৮০KB) শুধু ফুটার কাছে এলেই লোড হয় — পেজ খোলার
+   সময় ওজন নেই, স্ক্রল না করলে লোডই হয় না। */
+(function () {
+  "use strict";
+  var tag = document.querySelector('script[data-lazy-src*="footer-bus"]');
+  if (!tag) return;
+  var done = false;
+  function load() {
+    if (done) return;
+    done = true;
+    var s = document.createElement("script");
+    s.src = tag.getAttribute("data-lazy-src");
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+  var foot = document.querySelector("footer");
+  if (!foot || !("IntersectionObserver" in window)) { load(); return; }
+  var io = new IntersectionObserver(function (es) {
+    if (es.some(function (e) { return e.isIntersecting; })) {
+      io.disconnect();
+      load();
+    }
+  }, { rootMargin: "600px 0px" });
+  io.observe(foot);
+})();

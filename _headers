@@ -17,3 +17,11 @@
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+# স্ট্যাটিক ফাইল ক্যাশ (JS/CSS-এ ?v= সংস্করণ থাকে, তাই লম্বা ক্যাশ নিরাপদ)
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/*
+  Cache-Control: public, max-age=2592000

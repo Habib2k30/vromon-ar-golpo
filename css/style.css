@@ -5623,3 +5623,7 @@ a,button{-webkit-tap-highlight-color:transparent}
  .smart-split-tools .smart-group-grid{grid-template-columns:1fr}
  .smart-split-tools .smart-group-grid a{min-height:0}
 }
+
+/* স্কোর ফিক্স 2026-12-22: স্ক্রিনের বাইরের ভারী কার্ড পরে রেন্ডার */
+.explore-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
+.train-route,.bus-block{content-visibility:auto;contain-intrinsic-size:auto 600px}
