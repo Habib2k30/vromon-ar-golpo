@@ -107,7 +107,12 @@ def district_card_image(slug):
     """(url, credit) — জেলা পেজের প্রথম ছবি, না থাকলে override।"""
     page = OUT / f"{slug}.html"
     if page.exists():
-        imgs = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', page.read_text(encoding="utf-8")) if "logo" not in u]
+        # অডিট ২০২৬-১২-২২: locator-map SVG কভার/OG ছবি হতে পারে না
+        # (Gazipur/Gopalganj/Munshiganj/Nilphamari/Shariatpur-এ প্রথম ছবিই
+        # SVG ছিল বলে হোটেল পোস্টে লোগো আসত) — প্রথম আসল ছবিটাই নেওয়া হয়।
+        imgs = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', page.read_text(encoding="utf-8"))
+                if "logo" not in u and "avatar" not in u
+                and not u.lower().split("?")[0].endswith(".svg")]
         if imgs: return card_img_url(imgs[0]), ""
     if slug in CARD_IMAGE_OVERRIDE:
         fname, credit = CARD_IMAGE_OVERRIDE[slug]

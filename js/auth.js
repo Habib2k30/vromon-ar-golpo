@@ -60,7 +60,8 @@
   // কুকি সম্মতি (vrg-cookie-consent) ও ভাষার পছন্দ (vag-lang) রাখা হয়।
   var DATA_UID_KEY = "vrg-data-uid";
   var LOCAL_USER_KEYS = ["vrg-profile", "vrg-history", "vrg-trip-plan",
-    "vrg-visited-districts", "vrg-visited-countries", "vrg-visited-photos",
+    "vrg-visited-districts", "vrg-visited-countries", "vrg-visited-photos", "vrg-card-history",
+    "vrg-travel-grade",
     DATA_UID_KEY];
   function clearLocalUserData() {
     LOCAL_USER_KEYS.forEach(function (k) {
@@ -454,6 +455,166 @@
     return /^https:\/\/habib2k30\.github\.io\/vromon-ar-golpo(\/[^\s]*)?$/.test(link);
   }
 
+  // ভ্রমণ গ্রেডের ডেটা পরিষ্কার করা (load/save দুই জায়গাতেই এক নিয়ম)
+  function cleanTravelGrade(g) {
+    g = (g && typeof g === "object") ? g : {};
+    var visited = [];
+    (Array.isArray(g.visited) ? g.visited : []).forEach(function (x) {
+      if (typeof x === "string" && /^[A-Za-z0-9][A-Za-z0-9-]*$/.test(x) &&
+          visited.indexOf(x) === -1) visited.push(x.slice(0, 80));
+    });
+    var pts = Number(g.points) || 0;
+    function strList(v,max){var o=[];(Array.isArray(v)?v:[]).forEach(function(x){if(typeof x==="string"&&/^[A-Za-z0-9][A-Za-z0-9-|]*$/.test(x)&&o.indexOf(x)===-1)o.push(x.slice(0,100));});return o.slice(0,max);}
+    function jsonStr(v,max,isArr){if(typeof v!=="string"||v.length>max)return "";try{var x=JSON.parse(v);return (isArr?Array.isArray(x):(x&&typeof x==="object"&&!Array.isArray(x)))?v:"";}catch(e){return "";}}
+    return {
+      visited: visited.slice(0, 400),
+      nameMode: g.nameMode === "custom" ? "custom" : "account",
+      customName: String(g.customName || "").slice(0, 100),
+      area: String(g.area || "").slice(0, 30),
+      points: Math.max(0, Math.min(100, Math.round(pts * 100) / 100)),
+      grade: ["A+", "A", "A-", "B", "C", "D"].indexOf(g.grade) !== -1 ? g.grade : "D",
+      visitedAt: strList(g.visitedAt,400), badges: strList(g.badges,400),
+      challengeDone: strList(g.challengeDone,60),
+      district: String(g.district||"").slice(0,60), rankOptIn: g.rankOptIn===true,
+      groupTripJson: jsonStr(g.groupTripJson,6000,false),
+      diaryJson: jsonStr(g.diaryJson,20000,true),
+      reminderJson: jsonStr(g.reminderJson,1000,false),
+      photoQuizJson: jsonStr(g.photoQuizJson,1000,false),
+      rewardJson: jsonStr(g.rewardJson,2000,false),
+      future9Json: jsonStr(g.future9Json,20000,false),
+      future10Json: jsonStr(g.future10Json,30000,false),
+      future12Json: jsonStr(g.future12Json,10000,false),
+      future13Json: jsonStr(g.future13Json,5000,false),
+      future14Json: jsonStr(g.future14Json,20000,false),
+      future15Json: jsonStr(g.future15Json,20000,false),
+      future16Json: jsonStr(g.future16Json,20000,false),
+      future17Json: jsonStr(g.future17Json,20000,false),
+      future18Json: jsonStr(g.future18Json,20000,false),
+      future19Json: jsonStr(g.future19Json,20000,false),
+      future20Json: jsonStr(g.future20Json,20000,false)
+    };
+  }
+
+  // ----- সব পোস্টে পাঠকের স্টার রেটিং -----
+  // নিজের রেটিং: postRatings/{slug}__{uid} (শুধু নিজে পড়তে পারবে),
+  // সবার গড়: postRatingStats/{slug} (sum/count, সবাই পড়তে পারবে)।
+  // দুটোই এক transaction-এ বদলায়; firestore.rules-এও একই হিসাব
+  // যাচাই হয়, তাই গড়ে ভুয়া সংখ্যা বসানো যায় না। নাম/ইমেইল সেভ হয় না।
+  function validPostSlug(slug) {
+    return /^[a-z0-9][a-z0-9-]{0,119}$/.test(String(slug || ""));
+  }
+  function cleanPostRating(stats, mine) {
+    var sum = Math.max(0, Math.floor(Number(stats && stats.sum) || 0));
+    var count = Math.max(0, Math.floor(Number(stats && stats.count) || 0));
+    if (count && (sum < count || sum > count * 5)) { sum = 0; count = 0; }
+    return {
+      sum: sum,
+      count: count,
+      average: count ? Math.round((sum / count) * 10) / 10 : 0,
+      mine: Math.max(0, Math.min(5, Math.floor(Number(mine) || 0)))
+    };
+  }
+  function loadPostRating(slug) {
+    if (!configured || !validPostSlug(slug)) return Promise.reject(new Error("bad-post-rating"));
+    var uid = user ? user.uid : null;
+    return loadSdk().then(function (m) {
+      var statsP = m.fsMod.getDoc(m.fsMod.doc(db, "postRatingStats", slug));
+      var mineP = uid
+        ? m.fsMod.getDoc(m.fsMod.doc(db, "postRatings", slug + "__" + uid))
+        : Promise.resolve(null);
+      return Promise.all([statsP, mineP]);
+    }).then(function (snaps) {
+      var stats = snaps[0].exists() ? snaps[0].data() : null;
+      var mine = snaps[1] && snaps[1].exists() ? snaps[1].data().stars : 0;
+      return cleanPostRating(stats, mine);
+    });
+  }
+  function ratePost(slug, stars) {
+    stars = Math.floor(Number(stars) || 0);
+    if (!configured || !user) return Promise.reject(new Error("login-required"));
+    if (!validPostSlug(slug) || stars < 1 || stars > 5) {
+      return Promise.reject(new Error("bad-post-rating"));
+    }
+    var uid = user.uid;
+    return loadSdk().then(function (m) {
+      var ratingRef = m.fsMod.doc(db, "postRatings", slug + "__" + uid);
+      var statsRef = m.fsMod.doc(db, "postRatingStats", slug);
+      return m.fsMod.runTransaction(db, function (tx) {
+        return Promise.all([tx.get(ratingRef), tx.get(statsRef)]).then(function (snaps) {
+          var oldMine = snaps[0].exists()
+            ? Math.max(0, Math.min(5, Math.floor(Number(snaps[0].data().stars) || 0))) : 0;
+          var old = cleanPostRating(snaps[1].exists() ? snaps[1].data() : null, oldMine);
+          var next = {
+            sum: old.sum - oldMine + stars,
+            count: old.count + (oldMine ? 0 : 1)
+          };
+          tx.set(ratingRef, {
+            slug: slug, uid: uid, stars: stars,
+            updatedAt: m.fsMod.serverTimestamp()
+          });
+          tx.set(statsRef, {
+            slug: slug, sum: next.sum, count: next.count,
+            updatedAt: m.fsMod.serverTimestamp()
+          });
+          return cleanPostRating(next, stars);
+        });
+      });
+    });
+  }
+  function removePostRating(slug) {
+    if (!configured || !user) return Promise.reject(new Error("login-required"));
+    if (!validPostSlug(slug)) return Promise.reject(new Error("bad-post-rating"));
+    var uid = user.uid;
+    return loadSdk().then(function (m) {
+      var ratingRef = m.fsMod.doc(db, "postRatings", slug + "__" + uid);
+      var statsRef = m.fsMod.doc(db, "postRatingStats", slug);
+      return m.fsMod.runTransaction(db, function (tx) {
+        return Promise.all([tx.get(ratingRef), tx.get(statsRef)]).then(function (snaps) {
+          if (!snaps[0].exists()) {
+            return cleanPostRating(snaps[1].exists() ? snaps[1].data() : null, 0);
+          }
+          var oldMine = Math.max(0, Math.min(5,
+            Math.floor(Number(snaps[0].data().stars) || 0)));
+          var old = cleanPostRating(snaps[1].exists() ? snaps[1].data() : null, oldMine);
+          var next = { sum: old.sum - oldMine, count: old.count - 1 };
+          tx.delete(ratingRef);
+          if (next.count > 0) {
+            tx.set(statsRef, {
+              slug: slug, sum: next.sum, count: next.count,
+              updatedAt: m.fsMod.serverTimestamp()
+            });
+          } else {
+            next = { sum: 0, count: 0 };
+            if (snaps[1].exists()) tx.delete(statsRef);
+          }
+          return cleanPostRating(next, 0);
+        });
+      });
+    });
+  }
+  function deleteAllPostRatings(uid) {
+    if (!configured || !uid) return Promise.resolve();
+    return loadSdk().then(function (m) {
+      var q = m.fsMod.query(
+        m.fsMod.collection(db, "postRatings"),
+        m.fsMod.where("uid", "==", uid),
+        m.fsMod.limit(1000));
+      return m.fsMod.getDocs(q).then(function (snap) {
+        var slugs = [];
+        snap.forEach(function (d) {
+          var slug = d.data() && d.data().slug;
+          if (validPostSlug(slug)) slugs.push(slug);
+        });
+        // একটার পর একটা — প্রতিটায় গড়ের হিসাবও ঠিক থাকে।
+        return slugs.reduce(function (chain, slug) {
+          return chain.then(function () {
+            return removePostRating(slug).catch(function () {});
+          });
+        }, Promise.resolve());
+      });
+    }).catch(function () {});
+  }
+
   window.VRGAuth = {
     configured: configured,
     ADMIN_EMAILS: ADMIN_EMAILS,
@@ -637,6 +798,122 @@
         return out;
       });
     },
+    // কার্ড ডাউনলোড গণনা (আনুমানিক): Firestore downloads/{cardId} count +১,
+    // সঙ্গে দৈনিক রেকর্ড downloadsDaily/{তারিখ_cardId} (অ্যাডমিনের তারিখের
+    // রিপোর্টের জন্য)। লগইন লাগে না; Rules-এ শুধু ঠিক +১ অনুমোদিত,
+    // সংখ্যা পড়া শুধু মূল অ্যাডমিনের। ডাউনলোড বাটনে চাপ পড়লেই গোনা হয় —
+    // ফাইল সেভ বাতিল করলে/শেয়ার (Save Image) করলে গোনা নাও হতে পারে।
+    countDownload: function (cardId) {
+      cardId = String(cardId || "");
+      if (!configured || !/^[a-z0-9][a-z0-9-]{0,119}$/.test(cardId)) return Promise.resolve(false);
+      var today;
+      try {
+        today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka",
+          year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      } catch (e) { today = new Date().toISOString().slice(0, 10); }
+      return loadSdk().then(function (m) {
+        var total = m.fsMod.setDoc(m.fsMod.doc(db, "downloads", cardId), {
+          count: m.fsMod.increment(1), updatedAt: m.fsMod.serverTimestamp()
+        }, { merge: true });
+        var daily = m.fsMod.setDoc(m.fsMod.doc(db, "downloadsDaily", today + "_" + cardId), {
+          date: today, card: cardId,
+          count: m.fsMod.increment(1), updatedAt: m.fsMod.serverTimestamp()
+        }, { merge: true });
+        return Promise.allSettled([total, daily]);
+      }).then(function (r) {
+        return r.some(function (x) { return x.status === "fulfilled"; });
+      }).catch(function () { return false; });
+    },
+    // শুধু মূল অ্যাডমিন: সব কার্ডের মোট ডাউনলোড
+    loadDownloads: function () {
+      if (!configured || !user || !canSeeViews()) return Promise.reject(new Error("not-allowed"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db, "downloads"), m.fsMod.limit(1000)));
+      }).then(function (snap) {
+        var out = {};
+        snap.forEach(function (d) { var v = d.data() || {}; out[d.id] = Number(v.count) || 0; });
+        return out;
+      });
+    },
+    // শুধু মূল অ্যাডমিন: তারিখের রেঞ্জে দৈনিক ডাউনলোড (রিপোর্টের জন্য)
+    loadDownloadsDaily: function (from, to) {
+      if (!configured || !user || !canSeeViews()) return Promise.reject(new Error("not-allowed"));
+      var dRe = /^\d{4}-\d{2}-\d{2}$/;
+      if (!dRe.test(String(from || "")) || !dRe.test(String(to || "")) || from > to) {
+        return Promise.reject(new Error("bad-range"));
+      }
+      return loadSdk().then(function (m) {
+        var q = m.fsMod.query(m.fsMod.collection(db, "downloadsDaily"),
+          m.fsMod.where("date", ">=", from), m.fsMod.where("date", "<=", to),
+          m.fsMod.limit(5000));
+        return m.fsMod.getDocs(q);
+      }).then(function (snap) {
+        var out = {};
+        snap.forEach(function (d) {
+          var v = d.data() || {};
+          if (v.card) out[v.card] = (out[v.card] || 0) + (Number(v.count) || 0);
+        });
+        return out;
+      });
+    },
+    // কার্ড দেখার গণনা (আনুমানিক): Firestore cardViews/{cardId} count +১,
+    // সঙ্গে দৈনিক রেকর্ড cardViewsDaily/{তারিখ_cardId}। ক্যালেন্ডারের
+    // সেকশন/রঙের প্রিভিউ চোখে পড়লেই গোনা হয় (নিচের trackCardViews);
+    // একই ব্রাউজারে একই কার্ড দিনে একবারই গুনবে। লগইন লাগে না;
+    // Rules-এ শুধু ঠিক +১, সংখ্যা পড়া শুধু মূল অ্যাডমিনের।
+    countCardView: function (cardId) {
+      cardId = String(cardId || "");
+      if (!configured || !/^[a-z0-9][a-z0-9-]{0,119}$/.test(cardId)) return Promise.resolve(false);
+      var today;
+      try {
+        today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka",
+          year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      } catch (e) { today = new Date().toISOString().slice(0, 10); }
+      return loadSdk().then(function (m) {
+        var total = m.fsMod.setDoc(m.fsMod.doc(db, "cardViews", cardId), {
+          count: m.fsMod.increment(1), updatedAt: m.fsMod.serverTimestamp()
+        }, { merge: true });
+        var daily = m.fsMod.setDoc(m.fsMod.doc(db, "cardViewsDaily", today + "_" + cardId), {
+          date: today, card: cardId,
+          count: m.fsMod.increment(1), updatedAt: m.fsMod.serverTimestamp()
+        }, { merge: true });
+        return Promise.allSettled([total, daily]);
+      }).then(function (r) {
+        return r.some(function (x) { return x.status === "fulfilled"; });
+      }).catch(function () { return false; });
+    },
+    // শুধু মূল অ্যাডমিন: সব কার্ডের মোট ভিউ (কতজন দেখেছেন, আনুমানিক)
+    loadCardViews: function () {
+      if (!configured || !user || !canSeeViews()) return Promise.reject(new Error("not-allowed"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db, "cardViews"), m.fsMod.limit(1000)));
+      }).then(function (snap) {
+        var out = {};
+        snap.forEach(function (d) { var v = d.data() || {}; out[d.id] = Number(v.count) || 0; });
+        return out;
+      });
+    },
+    // শুধু মূল অ্যাডমিন: তারিখের রেঞ্জে দৈনিক কার্ড ভিউ (রিপোর্টের জন্য)
+    loadCardViewsDaily: function (from, to) {
+      if (!configured || !user || !canSeeViews()) return Promise.reject(new Error("not-allowed"));
+      var dRe = /^\d{4}-\d{2}-\d{2}$/;
+      if (!dRe.test(String(from || "")) || !dRe.test(String(to || "")) || from > to) {
+        return Promise.reject(new Error("bad-range"));
+      }
+      return loadSdk().then(function (m) {
+        var q = m.fsMod.query(m.fsMod.collection(db, "cardViewsDaily"),
+          m.fsMod.where("date", ">=", from), m.fsMod.where("date", "<=", to),
+          m.fsMod.limit(5000));
+        return m.fsMod.getDocs(q);
+      }).then(function (snap) {
+        var out = {};
+        snap.forEach(function (d) {
+          var v = d.data() || {};
+          if (v.card) out[v.card] = (out[v.card] || 0) + (Number(v.count) || 0);
+        });
+        return out;
+      });
+    },
     // শুধু মূল অ্যাডমিন: নোটিফিকেশন সাবস্ক্রাইবার (pushTokens) সংখ্যা
     loadPushCount: function () {
       if (!configured || !user || !canSeeStats()) return Promise.reject(new Error("not-allowed"));
@@ -646,6 +923,10 @@
     },
     user: function () { return user; },
     onUser: function (fn) { listeners.push(fn); fn(user); },
+    // পোস্ট রেটিং: গড় সবাই দেখবে, দিতে/বদলাতে/সরাতে লগইন লাগবে।
+    loadPostRating: loadPostRating,
+    ratePost: ratePost,
+    removePostRating: removePostRating,
     googleErrorMessage: googleErrorMessage,
     hasPasswordProvider: function () { return hasPasswordProvider(user); },
     onAuthError: function (fn) {
@@ -806,6 +1087,9 @@
                     visitedPhotos: photos,
                     quiz: (d.quiz && typeof d.quiz === "object") ? d.quiz : null,
                     quizHistory: Array.isArray(d.quizHistory) ? d.quizHistory.slice(0, 50) : [],
+                    cardHistory: Array.isArray(d.cardHistory) ? d.cardHistory.slice(0, 100) : [],
+                    travelGrade: (d.travelGrade && typeof d.travelGrade === "object")
+                      ? cleanTravelGrade(d.travelGrade) : null,
                     stats: (d.stats && typeof d.stats === "object") ? d.stats : null };
         try { window.dispatchEvent(new CustomEvent("vrg-profile-data", { detail: out })); } catch (e) {}
         return out;
@@ -817,10 +1101,14 @@
       var uid = user.uid;
       return loadSdk().then(function (m) {
         if(!auth.currentUser) throw {code:"auth/requires-recent-login"};
-        return Promise.all([
-          m.fsMod.deleteDoc(m.fsMod.doc(db, "users", uid)).catch(function () {}),
-          m.fsMod.deleteDoc(m.fsMod.doc(db, "quizScores", uid)).catch(function () {})
-        ])
+        // আগে নিজের পোস্ট রেটিংগুলো গড় থেকে সরানো হয়, তারপর বাকি ডেটা।
+        return deleteAllPostRatings(uid).then(function () {
+          return Promise.all([
+            m.fsMod.deleteDoc(m.fsMod.doc(db, "users", uid)).catch(function () {}),
+            m.fsMod.deleteDoc(m.fsMod.doc(db, "quizScores", uid)).catch(function () {}),
+            m.fsMod.deleteDoc(m.fsMod.doc(db, "gradeScores", uid)).catch(function () {})
+          ]);
+        })
           .then(function () { return m.authMod.deleteUser(auth.currentUser); })
           .then(function () { clearLocalUserData(); });
       });
@@ -870,7 +1158,12 @@
             if (!q.totalGames) return;
             rows.push({ uid: doc.id,
                         name: String(v.name || "ভ্রমণপ্রেমী").slice(0, 100),
-                        best: q.best, totalGames: q.totalGames, totalScore: q.totalScore });
+                        photo: /^https:\/\//.test(v.photo || "") ? String(v.photo).slice(0, 500) : "",
+                        best: q.best, totalGames: q.totalGames, totalScore: q.totalScore,
+                        weekKey: /^\d{4}-\d{2}-\d{2}$/.test(v.weekKey || "") ? v.weekKey : "",
+                        weekScore: Math.max(0, Math.min(100000, Math.floor(Number(v.weekScore) || 0))),
+                        weekGames: Math.max(0, Math.min(100000, Math.floor(Number(v.weekGames) || 0))),
+                        bestStreak: Math.max(0, Math.min(50, Math.floor(Number(v.bestStreak) || 0))) });
           });
           rows.sort(function (a, b) {
             return b.best - a.best || b.totalScore - a.totalScore || a.totalGames - b.totalGames;
@@ -885,7 +1178,7 @@
         });
       });
     },
-    saveQuizScore: function (score, total, name) {
+    saveQuizScore: function (score, total, name, bestStreak) {
       if (!configured || !user) return Promise.reject(new Error("not-logged-in"));
       score = Math.floor(Number(score) || 0);
       total = Math.floor(Number(total) || 0);
@@ -914,13 +1207,477 @@
             });
             tx.set(userRef, { quiz: quiz, quizHistory: hist.slice(0, 50),
                               updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
-            tx.set(boardRef, { name: cleanName, best: quiz.best,
+            var oldBoard = snaps[1].exists() ? snaps[1].data() : {};
+            var wkDate = new Date(Date.now() + 6 * 3600 * 1000);
+            wkDate.setUTCDate(wkDate.getUTCDate() - ((wkDate.getUTCDay() + 6) % 7));
+            var wk = wkDate.toISOString().slice(0, 10);
+            var sameWeek = oldBoard.weekKey === wk;
+            var streakNow = Math.max(0, Math.min(50, Math.floor(Number(bestStreak) || 0)));
+            var photo = String(user.photoURL || "");
+            if (!/^https:\/\/[A-Za-z0-9.-]+\//.test(photo) || photo.length > 500) photo = "";
+            tx.set(boardRef, { name: cleanName, photo: photo, best: quiz.best,
                                totalGames: quiz.totalGames, totalScore: quiz.totalScore,
+                               weekKey: wk,
+                               weekScore: (sameWeek ? Math.floor(Number(oldBoard.weekScore) || 0) : 0) + score,
+                               weekGames: (sameWeek ? Math.floor(Number(oldBoard.weekGames) || 0) : 0) + 1,
+                               bestStreak: sameWeek
+                                 ? Math.max(Math.floor(Number(oldBoard.bestStreak) || 0), streakNow)
+                                 : streakNow,
                                updatedAt: m.fsMod.serverTimestamp() });
             return quiz;
           });
         });
       });
+    },
+    // পোস্টার/ভাইরাল কার্ড হিস্ট্রি — অ্যাকাউন্টে থাকে (users/{uid}.cardHistory)
+    loadCardHistory: function () {
+      if (!configured || !user) return Promise.resolve([]);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        return Array.isArray(d.cardHistory) ? d.cardHistory.slice(0, 100) : [];
+      }).catch(function () { return []; });
+    },
+    saveCardHistory: function (list) {
+      if (!configured || !user) return Promise.resolve(false);
+      var clean = (Array.isArray(list) ? list : []).slice(0, 100).map(function (x) {
+        x = (x && typeof x === "object") ? x : {};
+        return { mode: String(x.mode || "poster").slice(0, 30),
+                 icon: String(x.icon || "").slice(0, 8),
+                 title: String(x.title || "").slice(0, 80),
+                 loc: String(x.loc || "").slice(0, 80),
+                 when: String(x.when || "").slice(0, 40),
+                 at: (typeof x.at === "number" && isFinite(x.at)) ? x.at : 0 };
+      });
+      return loadSdk().then(function (m) {
+        return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+          { cardHistory: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    // আমার ভ্রমণ গ্রেড — অ্যাকাউন্টে থাকে (users/{uid}.travelGrade):
+    // ঘোরা জায়গার slug তালিকা + কার্ডের নাম/ছবির এলাকা + পয়েন্ট/গ্রেড।
+    // অ্যাকাউন্টে আগে কিছু না থাকলে loadTravelGrade null ফেরত দেয় —
+    // তখন এই ব্রাউজারের টিকগুলো saveTravelGrade দিয়ে অ্যাকাউন্টে ওঠে।
+    loadTravelGrade: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        if (!g || !Array.isArray(g.visited)) return null;
+        return cleanTravelGrade(g);
+      }).catch(function () { return null; });
+    },
+    saveTravelGrade: function (data) {
+      if (!configured || !user) return Promise.resolve(false);
+      var clean = cleanTravelGrade(data);
+      return loadSdk().then(function (m) {
+        // গ্রেড সেভে অন্য টুলের অ্যাকাউন্ট ডেটা (রিওয়ার্ড/future9/10/12) মুছবে না
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var old = cleanTravelGrade(d.travelGrade || {});
+          ["rewardJson","future9Json","future10Json","future12Json","future13Json","future14Json","future15Json","future16Json","future17Json","future18Json","future19Json","future20Json"].forEach(function (k) {
+            if (!clean[k] && old[k]) clean[k] = old[k];
+          });
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture9: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future9Json === "string" ? g.future9Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture9: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 20000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future9Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture10: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future10Json === "string" ? g.future10Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture10: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 30000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future10Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture12: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future12Json === "string" ? g.future12Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture12: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 10000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future12Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture13: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future13Json === "string" ? g.future13Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture13: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 5000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future13Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture14: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future14Json === "string" ? g.future14Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture14: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 20000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future14Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture15: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future15Json === "string" ? g.future15Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture15: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 20000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future15Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture16: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future16Json === "string" ? g.future16Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture16: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 20000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future16Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture17: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future17Json === "string" ? g.future17Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture17: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 20000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future17Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture18: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future18Json === "string" ? g.future18Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture18: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 20000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future18Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture19: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future19Json === "string" ? g.future19Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture19: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 20000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future19Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadFuture20: function () {
+      if (!configured || !user) return Promise.resolve(null);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid));
+      }).then(function (snap) {
+        var d = snap.exists() ? snap.data() : {};
+        var g = (d.travelGrade && typeof d.travelGrade === "object") ? d.travelGrade : null;
+        return g && typeof g.future20Json === "string" ? g.future20Json : null;
+      }).catch(function () { return null; });
+    },
+    saveFuture20: function (json) {
+      if (!configured || !user) return Promise.resolve(false);
+      if (typeof json !== "string" || json.length > 20000) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "users", user.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          var clean = cleanTravelGrade(d.travelGrade || {});
+          clean.future20Json = json;
+          return m.fsMod.setDoc(m.fsMod.doc(db, "users", user.uid),
+            { travelGrade: clean, updatedAt: m.fsMod.serverTimestamp() }, { merge: true });
+        });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    // রুম-সদস্য হওয়া: groupRooms/locationRooms-এর members/{uid} ডক।
+    // rules-এ সদস্য ছাড়া রুমের মেসেজ/লোকেশন পড়া যায় না (অডিট ঠিক)।
+    _joinRoom: function (kind, room) {
+      return loadSdk().then(function (m) {
+        return m.fsMod.setDoc(
+          m.fsMod.doc(db, kind, room, "members", user.uid),
+          { room: room, uid: user.uid, joinedAt: m.fsMod.serverTimestamp() });
+      });
+    },
+    // বন্ধুর লোকেশন শেয়ার: locationRooms/{room}/shares/{uid} — সদস্য
+    // বন্ধুরাই দেখতে পারবে; নিজেরটা নিজে মুছতে পারবে (rules লাগবে)।
+    saveLocationShare: function (room, lat, lng, expiresAt) {
+      if (!configured || !user) return Promise.resolve(false);
+      room = String(room || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      lat = Number(lat); lng = Number(lng); expiresAt = Number(expiresAt) || 0;
+      if (room.length < 4 || !isFinite(lat) || !isFinite(lng) ||
+          lat < -90 || lat > 90 || lng < -180 || lng > 180 ||
+          expiresAt < Date.now() || expiresAt > Date.now() + 7 * 86400000)
+        return Promise.resolve(false);
+      var photo = String(user.photoURL || "");
+      if (!/^https:\/\/[A-Za-z0-9.-]+\//.test(photo) || photo.length > 500) photo = "";
+      return this._joinRoom("locationRooms", room).then(function () {
+        return loadSdk();
+      }).then(function (m) {
+        return m.fsMod.setDoc(m.fsMod.doc(db, "locationRooms", room, "shares", user.uid), {
+          uid: user.uid,
+          name: String(user.displayName || "ভ্রমণপ্রেমী").slice(0, 100),
+          photo: photo, lat: lat, lng: lng, expiresAt: Math.round(expiresAt),
+          updatedAt: m.fsMod.serverTimestamp() });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    loadLocationShares: function (room) {
+      if (!configured || !user) return Promise.resolve(null);
+      room = String(room || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      if (room.length < 4) return Promise.resolve([]);
+      return this._joinRoom("locationRooms", room).then(function () {
+        return loadSdk();
+      }).then(function (m) {
+        return m.fsMod.getDocs(m.fsMod.query(
+          m.fsMod.collection(db, "locationRooms", room, "shares"),
+          m.fsMod.limit(50)));
+      }).then(function (snap) {
+        var out = [];
+        snap.forEach(function (d) {
+          var v = d.data() || {};
+          out.push({ uid: String(v.uid || ""), mine: v.uid === user.uid,
+            name: String(v.name || ""),
+            photo: /^https:\/\//.test(v.photo || "") ? String(v.photo).slice(0, 500) : "",
+            lat: Number(v.lat), lng: Number(v.lng),
+            expiresAt: Number(v.expiresAt) || 0,
+            updatedAtMs: v.updatedAt && v.updatedAt.toMillis ? v.updatedAt.toMillis() : 0 });
+        });
+        return out.sort(function (a, b) { return b.updatedAtMs - a.updatedAtMs; });
+      }).catch(function () { return null; });
+    },
+    deleteLocationShare: function (room) {
+      if (!configured || !user) return Promise.resolve(false);
+      room = String(room || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      if (room.length < 4) return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.deleteDoc(m.fsMod.doc(db, "locationRooms", room, "shares", user.uid));
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    // জেলা র‍্যাংক বোর্ড: gradeScores/{uid} — শুধু নাম/ছবি/জেলা/পয়েন্ট,
+    // ইমেইল নয়। পড়া সবার জন্য, লেখা শুধু নিজের (rules Publish লাগবে)।
+    loadGradeBoard: function () {
+      if (!configured) return Promise.resolve(null);
+      return loadSdk().then(function(m){
+        return m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db,"gradeScores"),m.fsMod.limit(500)));
+      }).then(function(snap){var out=[];snap.forEach(function(d){var v=d.data()||{};v.uid=d.id;out.push(v);});
+        return out.sort(function(a,b){return (b.points||0)-(a.points||0);});}).catch(function(){return null;});
+    },
+    saveGradeScore: function (data) {
+      if (!configured || !user) return Promise.resolve(false);
+      data=data||{};
+      var photo=String(data.photo||"");
+      if(!/^https:\/\/[A-Za-z0-9.-]+\//.test(photo)||photo.length>500) photo="";
+      var clean={name:String(data.name||user.displayName||"ভ্রমণপ্রেমী").slice(0,100),
+        photo:photo,district:String(data.district||"").slice(0,60),
+        points:Math.max(0,Math.min(100,Math.round((Number(data.points)||0)*100)/100)),
+        grade:["A+","A","A-","B","C","D"].indexOf(data.grade)!==-1?data.grade:"D",
+        visited:Math.max(0,Math.min(400,Math.round(Number(data.visited)||0))),
+        districts:Math.max(0,Math.min(64,Math.round(Number(data.districts)||0))),
+        weekPoints:Math.max(0,Math.min(100,Math.round((Number(data.weekPoints)||0)*100)/100)),
+        weekVisited:Math.max(0,Math.min(400,Math.round(Number(data.weekVisited)||0))),
+        weekKey:/^\d{4}-\d{2}-\d{2}$/.test(data.weekKey||"")?data.weekKey:""};
+      return loadSdk().then(function(m){
+        clean.updatedAt=m.fsMod.serverTimestamp();
+        return m.fsMod.setDoc(m.fsMod.doc(db,"gradeScores",user.uid),clean);
+      }).then(function(){return true;}).catch(function(){return false;});
+    },
+    // গ্রুপ চ্যাট: groupRooms/{room}/messages — লগইন + রুমের সদস্য হলেই
+    // মেসেজ দেখা/পাঠানো যাবে (rules Publish লাগবে)।
+    loadGroupMessages: function (room) {
+      if (!configured || !user) return Promise.resolve(null);
+      room = String(room || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      if (room.length < 4) return Promise.resolve([]);
+      return this._joinRoom("groupRooms", room).then(function () {
+        return loadSdk();
+      }).then(function (m) {
+        return m.fsMod.getDocs(m.fsMod.query(
+          m.fsMod.collection(db, "groupRooms", room, "messages"),
+          m.fsMod.limit(200)));
+      }).then(function (snap) {
+        var out = [];
+        snap.forEach(function (d) {
+          var v = d.data() || {};
+          out.push({ id: d.id, uid: String(v.uid || ""), name: String(v.name || ""),
+            photo: /^https:\/\//.test(v.photo || "") ? String(v.photo).slice(0, 500) : "",
+            text: String(v.text || "").slice(0, 500),
+            createdAtMs: v.createdAt && v.createdAt.toMillis ? v.createdAt.toMillis() : 0 });
+        });
+        return out.sort(function (a, b) { return a.createdAtMs - b.createdAtMs; }).slice(-100);
+      }).catch(function () { return null; });
+    },
+    sendGroupMessage: function (room, text) {
+      if (!configured || !user) return Promise.resolve(false);
+      room = String(room || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      text = String(text || "").trim().slice(0, 500);
+      if (room.length < 4 || !text) return Promise.resolve(false);
+      var photo = String(user.photoURL || "");
+      if (!/^https:\/\/[A-Za-z0-9.-]+\//.test(photo) || photo.length > 500) photo = "";
+      return this._joinRoom("groupRooms", room).then(function () {
+        return loadSdk();
+      }).then(function (m) {
+        return m.fsMod.addDoc(m.fsMod.collection(db, "groupRooms", room, "messages"), {
+          uid: user.uid,
+          name: String(user.displayName || "ভ্রমণপ্রেমী").slice(0, 100),
+          photo: photo, text: text, createdAt: m.fsMod.serverTimestamp() });
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    deleteGroupMessage: function (room, id) {
+      room = String(room || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      if (!configured || !user || room.length < 4 ||
+          !/^[A-Za-z0-9]{1,64}$/.test(String(id || "")))
+        return Promise.resolve(false);
+      return loadSdk().then(function (m) {
+        return m.fsMod.deleteDoc(m.fsMod.doc(db, "groupRooms", room, "messages", String(id)));
+      }).then(function () { return true; }).catch(function () { return false; });
     },
     saveProfile: function (data) {
       if (!configured || !user) return Promise.resolve(false);
@@ -974,6 +1731,77 @@
       }).then(function () { return true; }).catch(function () { return false; });
     }
   };
+
+  // ---------- কার্ড ডাউনলোড গণনা (সব পেজে অটো) ----------
+  // যেকোনো ডাউনলোড লিংকে চাপ পড়লেই গোনা হয়:
+  // - data-download-card থাকলে সেটাই কার্ডের পরিচয় (যেমন ছুটির
+  //   ক্যালেন্ডার রঙ/ফরম্যাট অনুযায়ী আলাদা: holiday-calendar-2027-blue-png)
+  // - না থাকলে download ফাইলের নাম থেকে পরিচয় (পোস্টার/গ্রেড/স্মার্ট
+  //   টুলের কার্ডগুলো এভাবেই গোনা হয়)
+  // অ্যাডমিন পেজের নিজের ডাউনলোড গোনা হয় না। শেয়ার (Save Image) গোনা
+  // হয় না — শুধু আসল ডাউনলোড বাটন। হিসাব অ্যাডমিনের "ডাউনলোড" ট্যাবে।
+  (function trackDownloads() {
+    if (/\/admin(\/|$)/.test(location.pathname)) return;
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[download]") : null;
+      if (!a) return;
+      var cardId = a.getAttribute("data-download-card") || "";
+      if (!cardId) {
+        var name = a.getAttribute("download") || "";
+        cardId = name.replace(/\.[a-z0-9]+$/i, "").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 120);
+      }
+      if (cardId) window.VRGAuth.countDownload(cardId);
+    }, true);
+  })();
+
+  // ---------- কার্ড দেখার গণনা (সব পেজে অটো) ----------
+  // data-view-card থাকা অংশ পর্দায় এলেই (অন্তত ~৩৫% দেখা গেলে) সেই
+  // কার্ডের ভিউ গোনা হয় — যেমন ছুটির ক্যালেন্ডার সেকশন
+  // (holiday-calendar-2027) ও রঙের প্রিভিউ (holiday-calendar-2027-blue)।
+  // একই ব্রাউজারে একই কার্ড দিনে একবারই গুনবে (localStorage), তাই
+  // সংখ্যাটা মোটামুটি "কতজন দেখেছেন"। রঙ বদলালে holidays.js
+  // VRGAuth.markCardView ডাকে। অ্যাডমিন পেজে গোনা হয় না।
+  (function trackCardViews() {
+    if (/\/admin(\/|$)/.test(location.pathname)) return;
+    function markCardView(cardId) {
+      cardId = String(cardId || "");
+      if (!/^[a-z0-9][a-z0-9-]{0,119}$/.test(cardId)) return;
+      try {
+        var today;
+        try {
+          today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka",
+            year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+        } catch (e) { today = new Date().toISOString().slice(0, 10); }
+        var key = "vrg-card-viewed-" + today;
+        var seen = JSON.parse(localStorage.getItem(key) || "[]");
+        if (seen.indexOf(cardId) !== -1) return;
+        seen.push(cardId);
+        localStorage.setItem(key, JSON.stringify(seen.slice(-100)));
+        for (var i = localStorage.length - 1; i >= 0; i--) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf("vrg-card-viewed-") === 0 && k !== key) localStorage.removeItem(k);
+        }
+      } catch (e) {}
+      window.VRGAuth.countCardView(cardId);
+    }
+    window.VRGAuth.markCardView = markCardView;
+    var els = document.querySelectorAll("[data-view-card]");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) { markCardView(el.getAttribute("data-view-card")); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && en.intersectionRatio >= 0.35) {
+          markCardView(en.target.getAttribute("data-view-card"));
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: [0.35] });
+    els.forEach(function (el) { io.observe(el); });
+  })();
 
   // ---------- প্রোফাইল পেজের UI ----------
   function initProfile() {
@@ -1082,6 +1910,26 @@
       if (code === "auth/operation-not-allowed") return "ইমেইল লগইন এখনো চালু হয়নি — ওয়েবসাইটের মালিককে Firebase-এ Email/Password চালু করতে হবে।";
       return "হয়নি — আবার চেষ্টা করুন। (" + (code || (e && e.message) || "") + ")";
     }
+
+    // লগইন সীমা (২০২৬-১২-২২): একই ব্রাউজারে বারবার ভুল পাসওয়ার্ড দিলে
+    // কিছুক্ষণ থামিয়ে দেওয়া হয়। এটা ব্রাউজারের দিকের বাধা — আসল সার্ভার
+    // সীমা Firebase-এর নিজেরই আছে (auth/too-many-requests)।
+    function loginGuard(key, maxFails, lockMs) {
+      var data = { fails: 0, until: 0 };
+      try { data = JSON.parse(localStorage.getItem(key) || "{}") || data; } catch (e) {}
+      return {
+        waitMinutes: function () {
+          var left = (data.until || 0) - Date.now();
+          return left > 0 ? Math.max(1, Math.ceil(left / 60000)) : 0;
+        },
+        fail: function () {
+          data.fails = (data.fails || 0) + 1;
+          if (data.fails >= maxFails) { data.until = Date.now() + lockMs; data.fails = 0; }
+          try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+        },
+        clear: function () { try { localStorage.removeItem(key); } catch (e) {} }
+      };
+    }
     function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || "").trim()); }
     if (emailForm) emailForm.addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -1091,11 +1939,18 @@
       if (emailMode === "register" && !name.trim()) { say("আপনার নাম লিখুন।"); return; }
       if (!validEmail(email)) { say("সঠিক ইমেইল ঠিকানা লিখুন।"); return; }
       if (!password || password.length < 6) { say("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।"); return; }
+      var guard = loginGuard("vrg-login-guard", 5, 5 * 60 * 1000);
+      if (emailMode === "login" && guard.waitMinutes()) {
+        say("অনেকবার ভুল পাসওয়ার্ড দেওয়া হয়েছে — নিরাপত্তার জন্য প্রায় " + guard.waitMinutes() + " মিনিট পরে আবার চেষ্টা করুন। পাসওয়ার্ড মনে না থাকলে নিচে “পাসওয়ার্ড ভুলে গেছেন?” থেকে নতুন লিংক পাঠান।");
+        if (forgotBox) forgotBox.hidden = false;
+        return;
+      }
       if (emailSubmit) emailSubmit.disabled = true;
       var work = emailMode === "register"
         ? window.VRGAuth.registerEmail(name.trim(), email, password)
         : window.VRGAuth.signInEmail(email, password);
       work.then(function (cred) {
+        guard.clear();
         if (emailMode === "register") {
           say(cred && cred.verificationSent
             ? "অ্যাকাউন্ট খোলা হয়েছে — স্বাগতম! আপনার ইমেইলে যাচাইকরণ (verification) লিংক পাঠানো হয়েছে, ইনবক্স (ও স্প্যাম ফোল্ডার) দেখে লিংকে ক্লিক করে ইমেইল যাচাই করুন।"
@@ -1104,6 +1959,7 @@
           say("লগইন হয়েছে — স্বাগতম!");
         }
       }).catch(function (e) {
+        if (emailMode === "login") guard.fail();
         say(authError(e, emailMode));
         if (emailMode === "login" && forgotBox) forgotBox.hidden = false;
       }).then(function () { if (emailSubmit) emailSubmit.disabled = false; });
@@ -1162,6 +2018,12 @@
     if (resetBtn) resetBtn.addEventListener("click", function () {
       var em = (document.getElementById("resetEmail") || {}).value || "";
       if (!validEmail(em)) { say("যে ইমেইল দিয়ে অ্যাকাউন্ট খুলেছিলেন, সেটি লিখুন।"); return; }
+      var resetGuard = loginGuard("vrg-reset-guard", 3, 10 * 60 * 1000);
+      if (resetGuard.waitMinutes()) {
+        say("অনেকবার লিংক পাঠানো হয়েছে — প্রায় " + resetGuard.waitMinutes() + " মিনিট পরে আবার চেষ্টা করুন। আগের মেইলটি ইনবক্স ও স্প্যাম ফোল্ডারে দেখুন।");
+        return;
+      }
+      resetGuard.fail();
       resetBtn.disabled = true;
       window.VRGAuth.resetPassword(em).then(function () {
         say("পাসওয়ার্ড বদলানোর লিংক আপনার ইমেইলে পাঠানো হয়েছে — ইনবক্স (ও স্প্যাম ফোল্ডার) দেখুন। মেইলটি “ভ্রমণ আর গল্প” নাম থেকে আসবে।");

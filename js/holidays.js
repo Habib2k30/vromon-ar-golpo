@@ -268,4 +268,30 @@ if(page){
  yearBtns.forEach(function(b){b.addEventListener("click",function(){renderYear(+b.getAttribute("data-hol-year"));});});
  renderYear(selectedYear);
 }
+// A4 ক্যালেন্ডার ডাউনলোড: রঙ বাছলেই প্রিভিউ + PNG/PDF লিংক বদলে যায়
+var calBtns=document.querySelectorAll("[data-cal-theme]");
+if(calBtns.length){
+  var calImg=document.getElementById("holCalPreview"),
+      calPng=document.getElementById("holCalPng"),
+      calPdf=document.getElementById("holCalPdf"),
+      calName=document.getElementById("holCalThemeName");
+  var calBase=(calImg.getAttribute("src")||"").replace(/[^\/]+$/,"");
+  calBtns.forEach(function(b){b.addEventListener("click",function(){
+    var theme=b.getAttribute("data-cal-theme"),label=b.getAttribute("data-cal-label")||"";
+    calBtns.forEach(function(x){var on=x===b;x.classList.toggle("is-active",on);x.setAttribute("aria-pressed",on?"true":"false");});
+    calImg.src=calBase+"holiday-calendar-2027-"+theme+"-thumb.jpg";
+    calImg.alt="২০২৭ সালের সরকারি ছুটির A4 ক্যালেন্ডার — "+label+" রঙ";
+    calPng.href=calBase+"holiday-calendar-2027-"+theme+".png";
+    calPng.setAttribute("download","vromon-ar-golpo-holiday-calendar-2027-"+theme+".png");
+    calPng.setAttribute("data-download-card","holiday-calendar-2027-"+theme+"-png");
+    calPdf.href=calBase+"holiday-calendar-2027-"+theme+".pdf";
+    calPdf.setAttribute("download","vromon-ar-golpo-holiday-calendar-2027-"+theme+".pdf");
+    calPdf.setAttribute("data-download-card","holiday-calendar-2027-"+theme+"-pdf");
+    if(calName)calName.textContent=label+" রঙের ক্যালেন্ডার বেছে নিয়েছেন";
+    var wrap=document.getElementById("holCalPreviewWrap");
+    if(wrap)wrap.setAttribute("data-view-card","holiday-calendar-2027-"+theme);
+    if(window.VRGAuth&&VRGAuth.markCardView)VRGAuth.markCardView("holiday-calendar-2027-"+theme);
+  });});
+}
+
 })();

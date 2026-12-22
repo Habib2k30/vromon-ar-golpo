@@ -276,9 +276,9 @@
                (!term || matchedDistricts[card.getAttribute("data-district")] ||
                 (window.TriSearch
                   ? TriSearch.matches(search.value,
-                      card._prep || (card._prep = TriSearch.prepare(card.getAttribute("data-search") || "")))
+                      card._prep || (card._prep = TriSearch.prepare(card.getAttribute("data-search") || card.textContent || "")))
                   : termTokens.every(function (tok) {
-                      return normQ(card.getAttribute("data-search")).indexOf(tok) !== -1;
+                      return normQ(card.getAttribute("data-search") || card.textContent || "").indexOf(tok) !== -1;
                     })));
       var display = ok ? "" : "none";
       if (card.style.display !== display) card.style.display = display;

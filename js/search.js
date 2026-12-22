@@ -289,18 +289,39 @@
       var idx = window.SEARCH_INDEX;
       if (!idx || !idx.d) throw new Error("search index missing");
       var vocab = idx.v.split(" ");
-      var idCache = new Map(); // base36 id -> শব্দ (parseInt বারবার নয়)
-      var wordOf = function (id) {
-        var w = idCache.get(id);
-        if (w === undefined) { w = vocab[parseInt(id, 36)] || ""; idCache.set(id, w); }
-        return w;
+      // body encoding v2 (tools/build_posts.py enc_id): space-ছাড়া
+      // variable-length code, প্রথম অক্ষরেই দৈর্ঘ্য বোঝা যায়।
+      var A62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      var decodeBody = function (code) {
+        if (!code) return "";
+        if (idx.f !== 2) { // পুরোনো base36 space-আলাদা ফরম্যাট
+          return code.split(" ").map(function (id) {
+            return vocab[parseInt(id, 36)] || "";
+          }).join(" ");
+        }
+        var out = [], i = 0;
+        while (i < code.length) {
+          var a = A62.indexOf(code.charAt(i));
+          if (a < 0) { i++; continue; }
+          if (a < 36) { out.push(vocab[a] || ""); i += 1; }
+          else if (a < 56) {
+            out.push(vocab[36 + (a - 36) * 62 + A62.indexOf(code.charAt(i + 1))] || "");
+            i += 2;
+          } else {
+            out.push(vocab[1276 + (a - 56) * 3844 +
+              A62.indexOf(code.charAt(i + 1)) * 62 +
+              A62.indexOf(code.charAt(i + 2))] || "");
+            i += 3;
+          }
+        }
+        return out.join(" ");
       };
       var list = idx.d.map(function (d, i) {
         return {
           title: d[0], url: d[1], district: d[2], category: d[3], desc: d[4],
           aliases: d[5] || "", extra: d[6] || "",
           cover: d[7] || "", date: d[8] || "", minutes: d[9] || 1, credit: d[10] || "", credit: d[10] || "",
-          body: idx.b[i] ? idx.b[i].split(" ").map(wordOf).join(" ") : ""
+          body: decodeBody(idx.b[i] || "")
         };
       });
       return prepareAll(list);

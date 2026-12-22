@@ -47,12 +47,13 @@
     var fresh = BANK.filter(function (q) { return !seen[q.id]; });
     if (fresh.length < PER_GAME) fresh = BANK.slice(); // প্রায় শেষ — পুরো ব্যাংক থেকে
     // এক খেলায় একই জায়গা/জেলা বারবার নয় (id-র মাঝের অংশ = slug/জেলা)
-    var picked = [], usedKey = {};
+    var picked = [], usedKey = {}, usedQ = {};
     shuffle(fresh).forEach(function (q) {
       if (picked.length >= PER_GAME) return;
       var key = q.id.split(":")[1] || q.id;
-      if (usedKey[key]) return;
-      usedKey[key] = 1; picked.push(q);
+      // একই প্রশ্নের লেখা (ভিন্ন সঠিক উত্তরসহ) এক খেলায় দুবার নয়
+      if (usedKey[key] || usedQ[q.q]) return;
+      usedKey[key] = 1; usedQ[q.q] = 1; picked.push(q);
     });
     if (picked.length < PER_GAME) {
       shuffle(fresh).forEach(function (q) {
@@ -225,7 +226,7 @@
     saving = true;
     var st = el("qzSaveState");
     if (st) st.textContent = "💾 স্কোর আপনার অ্যাকাউন্টে সেভ হচ্ছে…";
-    window.VRGAuth.saveQuizScore(score, QS.length, myName()).then(function (mine) {
+    window.VRGAuth.saveQuizScore(score, QS.length, myName(), bestStreak).then(function (mine) {
       saving = false; saved = true;
       myGlobal = mine;
       if (st) st.innerHTML = "✅ স্কোর সেভ হয়েছে — আপনার গ্লোবাল স্কোর এখন <b>" + bn(mine.totalScore)

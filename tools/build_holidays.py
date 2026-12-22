@@ -358,6 +358,32 @@ if(page){
  yearBtns.forEach(function(b){b.addEventListener("click",function(){renderYear(+b.getAttribute("data-hol-year"));});});
  renderYear(selectedYear);
 }
+// A4 ক্যালেন্ডার ডাউনলোড: রঙ বাছলেই প্রিভিউ + PNG/PDF লিংক বদলে যায়
+var calBtns=document.querySelectorAll("[data-cal-theme]");
+if(calBtns.length){
+  var calImg=document.getElementById("holCalPreview"),
+      calPng=document.getElementById("holCalPng"),
+      calPdf=document.getElementById("holCalPdf"),
+      calName=document.getElementById("holCalThemeName");
+  var calBase=(calImg.getAttribute("src")||"").replace(/[^\/]+$/,"");
+  calBtns.forEach(function(b){b.addEventListener("click",function(){
+    var theme=b.getAttribute("data-cal-theme"),label=b.getAttribute("data-cal-label")||"";
+    calBtns.forEach(function(x){var on=x===b;x.classList.toggle("is-active",on);x.setAttribute("aria-pressed",on?"true":"false");});
+    calImg.src=calBase+"holiday-calendar-2027-"+theme+"-thumb.jpg";
+    calImg.alt="২০২৭ সালের সরকারি ছুটির A4 ক্যালেন্ডার — "+label+" রঙ";
+    calPng.href=calBase+"holiday-calendar-2027-"+theme+".png";
+    calPng.setAttribute("download","vromon-ar-golpo-holiday-calendar-2027-"+theme+".png");
+    calPng.setAttribute("data-download-card","holiday-calendar-2027-"+theme+"-png");
+    calPdf.href=calBase+"holiday-calendar-2027-"+theme+".pdf";
+    calPdf.setAttribute("download","vromon-ar-golpo-holiday-calendar-2027-"+theme+".pdf");
+    calPdf.setAttribute("data-download-card","holiday-calendar-2027-"+theme+"-pdf");
+    if(calName)calName.textContent=label+" রঙের ক্যালেন্ডার বেছে নিয়েছেন";
+    var wrap=document.getElementById("holCalPreviewWrap");
+    if(wrap)wrap.setAttribute("data-view-card","holiday-calendar-2027-"+theme);
+    if(window.VRGAuth&&VRGAuth.markCardView)VRGAuth.markCardView("holiday-calendar-2027-"+theme);
+  });});
+}
+
 })();
 """
 
@@ -423,6 +449,7 @@ def main():
           <div class="hol-hero-actions">
             <a class="hol-btn hol-btn-primary" href="#holidayCalendarSection">📅 ক্যালেন্ডার দেখুন</a>
             <a class="hol-btn" href="#holidayLongSection">🧳 টানা ছুটি দেখুন</a>
+            <a class="hol-btn" href="#holidayDownloadSection">🖨️ A4 ক্যালেন্ডার ডাউনলোড</a>
           </div>
         </div>
         <div class="hol-hang-wrap" aria-live="polite">
@@ -451,6 +478,33 @@ def main():
         </div>
         <div class="hol-cal-controls"><button type="button" id="holCalPrev" aria-label="আগের মাস">‹ আগের মাস</button><strong id="holCalLabel" aria-live="polite"></strong><button type="button" id="holCalNext" aria-label="পরের মাস">পরের মাস ›</button></div>
         <div class="hol-calendar-grid" id="holidayCalendar" tabindex="0" aria-label="মাসের ক্যালেন্ডার, বামে ডানে সোয়াইপ করুন"><p class="holiday-empty">ক্যালেন্ডার তৈরি হচ্ছে…</p></div>
+      </section>
+
+
+      <section class="hol-block" id="holidayDownloadSection" aria-labelledby="holDownloadTitle" data-view-card="holiday-calendar-2027">
+        <div class="hol-block-head">
+          <div><p class="kicker">A4 প্রিন্ট · ফ্রি ডাউনলোড</p><h2 id="holDownloadTitle">২০২৭ সালের ছুটির ক্যালেন্ডার ডাউনলোড</h2></div>
+          <p>১২ মাসের ক্যালেন্ডার এক পেজে — ছুটির দিনে লাল দাগ, নিচে ছুটির বিস্তারিত। <strong>পছন্দের রঙ</strong> বেছে PNG বা PDF ডাউনলোড করুন, বাসা/অফিসে প্রিন্ট করে টাঙিয়ে রাখুন।</p>
+        </div>
+        <div class="hol-dl">
+          <figure class="hol-dl-preview" id="holCalPreviewWrap" data-view-card="holiday-calendar-2027-blue"><img id="holCalPreview" src="images/calendar-2027/holiday-calendar-2027-blue-thumb.jpg" alt="২০২৭ সালের সরকারি ছুটির A4 ক্যালেন্ডার — নীল রঙ" width="480" height="679" loading="lazy"></figure>
+          <div class="hol-dl-side">
+            <p class="hol-dl-label">🎨 রঙ পছন্দ করুন</p>
+            <div class="hol-dl-themes" role="group" aria-label="ক্যালেন্ডারের রঙ পছন্দ করুন">
+              <button type="button" data-cal-theme="blue" data-cal-label="নীল" class="is-active" aria-pressed="true"><i style="--sw:#0d47a1"></i>নীল</button>
+              <button type="button" data-cal-theme="green" data-cal-label="সবুজ" aria-pressed="false"><i style="--sw:#00695c"></i>সবুজ</button>
+              <button type="button" data-cal-theme="maroon" data-cal-label="মেরুন" aria-pressed="false"><i style="--sw:#880e4f"></i>মেরুন</button>
+              <button type="button" data-cal-theme="purple" data-cal-label="বেগুনি" aria-pressed="false"><i style="--sw:#4527a0"></i>বেগুনি</button>
+              <button type="button" data-cal-theme="bw" data-cal-label="সাদা-কালো" aria-pressed="false"><i style="--sw:linear-gradient(135deg,#111 50%,#fff 50%)"></i>সাদা-কালো</button>
+            </div>
+            <p class="hol-dl-chosen" id="holCalThemeName" aria-live="polite">নীল রঙের ক্যালেন্ডার বেছে নিয়েছেন</p>
+            <div class="hol-dl-actions">
+              <a class="hol-btn hol-btn-primary" id="holCalPng" href="images/calendar-2027/holiday-calendar-2027-blue.png" download="vromon-ar-golpo-holiday-calendar-2027-blue.png" data-download-card="holiday-calendar-2027-blue-png">⬇ PNG ডাউনলোড (A4)</a>
+              <a class="hol-btn" id="holCalPdf" href="images/calendar-2027/holiday-calendar-2027-blue.pdf" download="vromon-ar-golpo-holiday-calendar-2027-blue.pdf" data-download-card="holiday-calendar-2027-blue-pdf">⬇ PDF ডাউনলোড (প্রিন্ট)</a>
+            </div>
+            <small class="hol-dl-note">A4 সাইজ, ৩০০ dpi — প্রিন্টে ঝাপসা হবে না। সাদা-কালোটা কম খরচে প্রিন্টের জন্য। * চাঁদ দেখা সাপেক্ষে কিছু তারিখ বদলাতে পারে।</small>
+          </div>
+        </div>
       </section>
 
       <div class="holiday-note">

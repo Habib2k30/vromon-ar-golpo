@@ -1,5 +1,5 @@
 // ভ্রমণ আর গল্প — অ্যাডমিন প্যানেল (/admin)
-// লগইন: Firebase; শুধু মূল অ্যাডমিন (habibexpress4@gmail.com, যাচাই করা)
+// লগইন: Firebase; শুধু মূল অ্যাডমিন (যাচাই করা ইমেইল)
 // ঢুকতে পারবেন — অন্য ইমেইল, রোল থাকলেও, ঢুকতে পারবে না (2026-12-20)।
 // প্রকাশ: GitHub Contents API
 // দিয়ে স্ট্যাটিক ফাইল → অটো বিল্ড (SEO/AdSense নিরাপদ)। GitHub টোকেন শুধু
@@ -19,10 +19,10 @@
   var ROLE_LABEL = { owner: "👑 মূল অ্যাডমিন", admin: "🛡️ Admin",
     moderator: "🧑‍💼 Moderator", audit: "🔍 Audit" };
   var ROLE_TABS = {
-    owner: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "trash", "roles"],
-    admin: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "trash"],
-    moderator: ["dash", "posts", "editor", "hotel", "counter", "station", "views"],
-    audit: ["dash", "views"]
+    owner: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "downloads", "trash", "roles"],
+    admin: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "downloads", "trash"],
+    moderator: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "downloads"],
+    audit: ["dash", "views", "downloads"]
   };
   function canWrite() { return myRole === "owner" || myRole === "admin" || myRole === "moderator"; }
   function canDelete() { return myRole === "owner" || myRole === "admin"; }
@@ -132,7 +132,7 @@
         $("apDeniedMsg").textContent =
           r.error === "email-not-verified"
             ? "মূল অ্যাডমিনের ইমেইল হলেও আগে ইমেইল যাচাই করতে হবে — যাচাইয়ের লিংক আপনার ইমেইলে গেছে। যাচাই না হলে প্যানেল খুলবে না।"
-            : "এই অ্যাডমিন প্যানেলে শুধু মূল অ্যাডমিন (habibexpress4@gmail.com) ঢুকতে পারবেন। অন্য কোনো ইমেইল দিয়ে লগইন করলে প্যানেল খুলবে না — রোল (Admin / Moderator / Audit) দেওয়া থাকলেও নয়। সাধারণ ব্যবহারকারী হিসেবে সাইটের বাকি সব আগের মতোই ব্যবহার করতে পারবেন।";
+            : "এই অ্যাডমিন প্যানেলে শুধু মূল অ্যাডমিন ঢুকতে পারবেন। অন্য কোনো ইমেইল দিয়ে লগইন করলে প্যানেল খুলবে না — রোল (Admin / Moderator / Audit) দেওয়া থাকলেও নয়। সাধারণ ব্যবহারকারী হিসেবে সাইটের বাকি সব আগের মতোই ব্যবহার করতে পারবেন।";
       }
     });
   }
@@ -163,6 +163,7 @@
     if (name === "posts") renderPosts();
     if (name === "trash") renderTrash();
     if (name === "views") renderViews();
+    if (name === "downloads") renderDownloads();
     if (name === "roles") renderRoles();
   }
 
@@ -223,6 +224,12 @@
       VRGAuth.loadPushCount().then(function (n) {
         setStat("apStatPush", bnNum(n));
       }).catch(function () { setStat("apStatPush", "—"); });
+    }
+    if (window.VRGAuth && VRGAuth.loadDownloads) {
+      VRGAuth.loadDownloads().then(function (dl) {
+        var total = Object.keys(dl).reduce(function (a, k) { return a + (Number(dl[k]) || 0); }, 0);
+        setStat("apStatDownloads", bnNum(total));
+      }).catch(function () { setStat("apStatDownloads", "—"); });
     }
     // ট্র্যাশের সংখ্যা — Admin/মূল অ্যাডমিনের জন্য, GitHub টোকেন থাকলেই পড়া যায়
     if (!canDelete()) {
@@ -832,6 +839,171 @@
       $("apViewCats").innerHTML = '<p class="ap-empty">ভিউ পড়া যায়নি।</p>';
     });
   }
+  // ---------- কার্ড দেখা ও ডাউনলোডের হিসাব ----------
+  // downloads/{cardId} + downloadsDaily (ডাউনলোড) আর cardViews/{cardId}
+  // + cardViewsDaily (কতজন দেখেছেন) — দুটোই auth.js গোনে।
+  // ছুটির ক্যালেন্ডার রঙ/ফরম্যাট অনুযায়ী আলাদা কার্ড; বাকি কার্ড ফাইলের
+  // নাম অনুযায়ী। এখানে শুধু পড়া হয় — সংখ্যা বদলানো যায় না।
+  var DL_CAL_THEMES = [
+    { id: "blue", label: "নীল", sw: "#0d47a1" },
+    { id: "green", label: "সবুজ", sw: "#00695c" },
+    { id: "maroon", label: "মেরুন", sw: "#880e4f" },
+    { id: "purple", label: "বেগুনি", sw: "#4527a0" },
+    { id: "bw", label: "সাদা-কালো", sw: "#111111" }
+  ];
+  var DL_KNOWN = {
+    "amar-vromon-grade": "আমার ভ্রমণ গ্রেড কার্ড",
+    "vromon-ar-golpo-card": "কার্ড (পোস্টার/স্মার্ট টুল)",
+    "vromonargolpo-photo": "ফটোকার্ড ছবি",
+    "location-tag": "লোকেশন ট্যাগ কার্ড",
+    "photo-contest": "ছবি প্রতিযোগিতার কার্ড",
+    "vromon-trip": "ট্রিপ ক্যালেন্ডার ফাইল (.ics)"
+  };
+  function dlCardLabel(cardId) {
+    var m = /^holiday-calendar-2027-(blue|green|maroon|purple|bw)-(png|pdf)$/.exec(cardId);
+    if (m) {
+      var t = DL_CAL_THEMES.filter(function (x) { return x.id === m[1]; })[0];
+      return "ছুটির ক্যালেন্ডার ২০২৭ — " + (t ? t.label : m[1]) + " (" + m[2].toUpperCase() + ")";
+    }
+    if (DL_KNOWN[cardId]) return DL_KNOWN[cardId];
+    return cardId.replace(/-/g, " ");
+  }
+  var dlRows = null;
+  var dlPeriod = { kind: "all", from: "", to: "", label: "সব সময় (মোট ডাউনলোড)" };
+  function setDlPeriod(kind, from, to) {
+    document.querySelectorAll("[data-ap-dl-period]").forEach(function (b) {
+      b.classList.toggle("ap-tab-on", b.getAttribute("data-ap-dl-period") === kind);
+    });
+    $("apDlCustomRange").hidden = kind !== "custom";
+    if (kind === "all") {
+      dlPeriod = { kind: "all", from: "", to: "", label: "সব সময় (মোট ডাউনলোড)" };
+    } else if (kind === "custom") {
+      dlPeriod = { kind: "custom", from: from || "", to: to || "",
+        label: "তারিখ: " + (from || "…") + " থেকে " + (to || "…") };
+    } else {
+      var r = periodRange(kind);
+      dlPeriod = { kind: kind, from: r.from, to: r.to, label: r.label };
+    }
+    renderDownloads();
+  }
+  function drawDlCalendar(byCard, byView) {
+    var box = $("apDlCalendar");
+    byView = byView || {};
+    var rows = DL_CAL_THEMES.map(function (t) {
+      var png = byCard["holiday-calendar-2027-" + t.id + "-png"] || 0;
+      var pdf = byCard["holiday-calendar-2027-" + t.id + "-pdf"] || 0;
+      var views = byView["holiday-calendar-2027-" + t.id] || 0;
+      return { theme: t, png: png, pdf: pdf, total: png + pdf, views: views };
+    });
+    var calTotal = rows.reduce(function (a, r) { return a + r.total; }, 0);
+    var calViews = byView["holiday-calendar-2027"] || 0;
+    var max = rows.reduce(function (a, r) { return Math.max(a, r.total); }, 0) || 1;
+    setViewStat("apDlCalTotal", bnNum(calTotal));
+    setViewStat("apDlViews", bnNum(calViews));
+    box.innerHTML = rows.map(function (r) {
+      return '<div class="ap-cat-row"><div class="ap-cat-head"><b>' +
+        '<i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:' +
+        r.theme.sw + ';margin-right:6px"></i>' + esc(r.theme.label) + "</b>" +
+        "<span>👀 <b>" + bnNum(r.views) + "</b> দেখেছেন · ⬇️ <b>" + bnNum(r.total) + "</b> ডাউনলোড" +
+        (calTotal ? " · ক্যালেন্ডারের মোটের " + bnPct(r.total, calTotal) : "") + "</span></div>" +
+        "<small>PNG " + bnNum(r.png) + " · PDF " + bnNum(r.pdf) +
+        (r.views ? " · দেখার পর ডাউনলোড " + bnPct(r.total, r.views) : "") + "</small>" +
+        '<div class="ap-bar"><i style="width:' +
+        (r.total ? Math.max(3, Math.round((r.total / max) * 100)) : 0) + '%"></i></div></div>';
+    }).join("") +
+      ((calTotal || calViews) ? "" : '<p class="ap-empty">এই সময়ে ক্যালেন্ডার দেখা/ডাউনলোডের হিসাব এখনো জমেনি। Firestore Rules Publish করা না থাকলে হিসাব জমবে না — উপরের নোট দেখুন।</p>');
+  }
+  function drawDlList() {
+    var box = $("apDlList");
+    if (!dlRows) return;
+    var q = (($("apDlSearch") || {}).value || "").trim().toLowerCase();
+    var rows = dlRows.filter(function (r) {
+      if (!q) return true;
+      return (r.label + " " + r.card).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!dlRows.length) {
+      box.innerHTML = '<p class="ap-empty">' + (dlPeriod.kind === "all"
+        ? "এখনো ডাউনলোডের হিসাব জমেনি। Firestore Rules Publish করা না থাকলে হিসাব জমবে না — উপরের নোট দেখুন।"
+        : "এই সময়ে দৈনিক ডাউনলোড রেকর্ড নেই। হিসাব চালু হওয়ার আগের ডাউনলোড তারিখের রিপোর্টে আসবে না — “সব সময়”তে মোট সংখ্যা দেখুন।") + "</p>";
+      return;
+    }
+    if (!rows.length) {
+      box.innerHTML = '<p class="ap-empty">এই খোঁজে কোনো কার্ড মিলল না।</p>';
+      return;
+    }
+    var total = dlRows.reduce(function (a, r) { return a + r.count; }, 0);
+    var max = dlRows[0].count || 1;
+    box.innerHTML =
+      (q ? '<p class="ap-note">খোঁজে মিলেছে ' + bnNum(rows.length) + "টি কার্ড।</p>" : "") +
+      rows.slice(0, 100).map(function (r) {
+        return '<div class="ap-view-row">' +
+          '<span class="ap-view-rank">' + bnNum(r.rank) + "</span>" +
+          '<div class="ap-view-main"><b>' + esc(r.label) + "</b>" +
+          "<small>" + esc(r.card) + (function () {
+            var m = /^holiday-calendar-2027-(blue|green|maroon|purple|bw)-(png|pdf)$/.exec(r.card);
+            var v = m ? (dlViews["holiday-calendar-2027-" + m[1]] || 0) : (dlViews[r.card] || 0);
+            return v ? " · 👀 " + bnNum(v) + " জন এই রঙ দেখেছেন" : "";
+          })() + "</small>" +
+          '<div class="ap-bar"><i style="width:' + Math.max(3, Math.round((r.count / max) * 100)) + '%"></i></div></div>' +
+          '<div class="ap-view-num"><b>' + bnNum(r.count) + "</b><small>মোটের " + bnPct(r.count, total) + "</small></div>" +
+          "</div>";
+      }).join("") +
+      (rows.length > 100 ? '<p class="ap-note">প্রথম ১০০টি দেখানো হচ্ছে — বাকিগুলো সার্চে খুঁজুন।</p>' : "");
+  }
+  var dlViews = {};
+  function drawDownloads(byCard, byView) {
+    dlViews = byView || {};
+    var clean = {};
+    Object.keys(byCard || {}).forEach(function (k) { clean[k] = Number(byCard[k]) || 0; });
+    dlRows = Object.keys(clean)
+      .filter(function (k) { return clean[k] > 0; })
+      .map(function (k) { return { card: k, count: clean[k], label: dlCardLabel(k) }; })
+      .sort(function (a, b) { return b.count - a.count; });
+    dlRows.forEach(function (r, i) { r.rank = i + 1; });
+    var total = dlRows.reduce(function (a, r) { return a + r.count; }, 0);
+    setViewStat("apDlTotal", bnNum(total));
+    setViewStat("apDlCards", bnNum(dlRows.length));
+    setViewStat("apDlTop", dlRows.length ? bnNum(dlRows[0].count) : "—");
+    setViewStat("apDlTopNote", dlRows.length ? dlRows[0].label : "");
+    setViewStat("apDlUpdated", "রিপোর্ট: " + dlPeriod.label +
+      " · সর্বশেষ হালনাগাদ: এইমাত্র · হিসাব Firestore থেকে লাইভ পড়া।");
+    drawDlCalendar(clean, dlViews);
+    drawDlList();
+  }
+  function renderDownloads() {
+    var box = $("apDlList");
+    if (!box) return;
+    if (!window.VRGAuth || !VRGAuth.loadDownloads) {
+      box.innerHTML = '<p class="ap-empty">ডাউনলোডের হিসাব পাওয়া যাচ্ছে না।</p>';
+      $("apDlCalendar").innerHTML = '<p class="ap-empty">ডাউনলোডের হিসাব পাওয়া যাচ্ছে না।</p>';
+      return;
+    }
+    box.innerHTML = '<p class="ap-empty">লোড হচ্ছে…</p>';
+    $("apDlCalendar").innerHTML = '<p class="ap-empty">লোড হচ্ছে…</p>';
+    var loadDl = dlPeriod.kind === "all"
+      ? VRGAuth.loadDownloads()
+      : VRGAuth.loadDownloadsDaily(dlPeriod.from, dlPeriod.to);
+    var loadVw = !VRGAuth.loadCardViews ? Promise.resolve({})
+      : (dlPeriod.kind === "all"
+        ? VRGAuth.loadCardViews()
+        : VRGAuth.loadCardViewsDaily(dlPeriod.from, dlPeriod.to));
+    Promise.allSettled([loadDl, loadVw]).then(function (res) {
+      if (res[0].status !== "fulfilled") throw res[0].reason;
+      // ভিউ পড়া না গেলে (Rules Publish বাকি) ডাউনলোডের হিসাব তবু দেখাবে
+      drawDownloads(res[0].value, res[1].status === "fulfilled" ? res[1].value : {});
+    }).catch(function (e) {
+      dlRows = null;
+      ["apDlTotal", "apDlCards", "apDlTop", "apDlCalTotal", "apDlViews"].forEach(function (id) { setViewStat(id, "—"); });
+      setViewStat("apDlTopNote", "");
+      setViewStat("apDlUpdated", "");
+      var msg = e && e.message === "bad-range"
+        ? "তারিখ ঠিক করে বাছুন — শুরুর তারিখ শেষের তারিখের আগে হতে হবে।"
+        : "ডাউনলোডের হিসাব পড়া যায়নি — Firestore Rules Publish করা হয়েছে কিনা দেখুন (উপরের নোট)। তারিখের রিপোর্টের জন্য নতুন Rules লাগবেই।";
+      box.innerHTML = '<p class="ap-empty">' + esc(msg) + "</p>";
+      $("apDlCalendar").innerHTML = '<p class="ap-empty">ডাউনলোডের হিসাব পড়া যায়নি।</p>';
+    });
+  }
+
   // PDF ডাউনলোড: ব্রাউজারের print → "PDF হিসেবে সেভ" (আলাদা লাইব্রেরি নয়,
   // সাইট ধীর হবে না)। Audit রোলও পারবে।
   function downloadPdf() {
@@ -1096,6 +1268,26 @@
       setPeriod("custom", $("apFromDate").value, $("apToDate").value);
     });
     $("apPdfBtn").addEventListener("click", downloadPdf);
+    document.querySelectorAll("[data-ap-dl-period]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-ap-dl-period");
+        if (kind === "custom") {
+          document.querySelectorAll("[data-ap-dl-period]").forEach(function (x) {
+            x.classList.toggle("ap-tab-on", x === b);
+          });
+          $("apDlCustomRange").hidden = false;
+          if (!$("apDlFromDate").value) $("apDlFromDate").value = addDays(dhakaToday(), -6);
+          if (!$("apDlToDate").value) $("apDlToDate").value = dhakaToday();
+          return;
+        }
+        setDlPeriod(kind);
+      });
+    });
+    $("apDlCustomGo").addEventListener("click", function () {
+      setDlPeriod("custom", $("apDlFromDate").value, $("apDlToDate").value);
+    });
+    $("apDlSearch").addEventListener("input", drawDlList);
+    $("apDlRefresh").addEventListener("click", renderDownloads);
     $("apRoleForm").addEventListener("submit", roleSubmit);
     $("apRoleRefresh").addEventListener("click", renderRoles);
     document.addEventListener("change", function (ev) {

@@ -963,11 +963,10 @@ def main():
         _upz = json.loads((pathlib.Path(__file__).parent / "upazilas.json").read_text(encoding="utf-8"))
     except Exception:
         pass
+    # ভারী পেজ হালকা (অডিট ২০২৬-১২-২২): ৫০৩ উপজেলার <option> দুই select-এ
+    # HTML-এ নয় — js/place-combobox.js upazilas-data.js থেকে নিজেই বসায়,
+    # আর URL-এর থানা js/bus.js UPAZILAS থেকে মেলায়। HTML-এ শুধু মূল জায়গা।
     opts = "".join(f'<option value="{esc(p)}">{esc(p)}</option>' for p in PLACES)
-    opts += "".join(
-        f'<option value="{esc(u["bn"])} ({esc(u["district_bn"])})" data-en="{esc(u["en"])}">'
-        f'{esc(u["bn"])} ({esc(u["district_bn"])})</option>'
-        for u in _upz if u["bn"] not in PLACES)
     chips = "".join(
         f'<button type="button" class="bus-chip" data-bus-from="{esc(a)}" data-bus-to="{esc(b)}">🚌 {esc(a)} → {esc(b)}</button>'
         for a, b in POPULAR)

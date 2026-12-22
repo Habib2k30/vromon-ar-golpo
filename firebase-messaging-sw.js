@@ -71,3 +71,29 @@ self.addEventListener("notificationclick", function (event) {
     })
   );
 });
+
+// অফলাইন প্যাক: স্মার্ট টুলস থেকে সেভ করা পেজ ইন্টারনেট ছাড়া খুলবে।
+// শুধু নিজের সাইটের GET অনুরোধ; admin/বাইরের লিংক ক্যাশ হয় না।
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
+  if (req.method !== "GET") return;
+  var url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf("/admin") >= 0) return;
+  event.respondWith(
+    caches.open("vrg-offline-v1").then(function (cache) {
+      return cache.match(req, { ignoreSearch: true }).then(function (cached) {
+        var network = fetch(req).then(function (res) {
+          if (res && res.ok && (req.mode === "navigate" ||
+              /\.(?:css|js|png|jpg|jpeg|webp|svg|ico)$/i.test(url.pathname))) {
+            cache.put(req, res.clone());
+          }
+          return res;
+        }).catch(function () { return cached; });
+        // সেভ করা পেজ থাকলে আগে সেটাই (অফলাইনে চলবে), পেছনে হালনাগাদ
+        return cached || network;
+      });
+    })
+  );
+});

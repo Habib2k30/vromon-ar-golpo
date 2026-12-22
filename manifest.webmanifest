@@ -1,0 +1,31 @@
+{
+  "name": "ভ্রমণ আর গল্প",
+  "short_name": "ভ্রমণ আর গল্প",
+  "description": "বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড, হোটেল, ট্রেন-বাস ও ভ্রমণ টুলস",
+  "lang": "bn",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d47a1",
+  "icons": [
+    {
+      "src": "/images/avatar.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/avatar.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/home-cover.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

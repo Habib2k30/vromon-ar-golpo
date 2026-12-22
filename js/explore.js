@@ -27,7 +27,7 @@
   function ensurePrep() {
     if (prepDone || !window.TriSearch) return;
     prepDone = true;
-    cards.forEach(function (c) { c._prep = TriSearch.prepare((c.dataset.search || "") + " " + titleOf(c) + " " + (c.dataset.category || "") + " " + (c.dataset.division || "")); });
+    cards.forEach(function (c) { c._prep = TriSearch.prepare((c.dataset.search || "") + " " + (c.textContent || "") + " " + (c.dataset.category || "") + " " + (c.dataset.division || "")); });
   }
   function apply() {
     var q = norm(search.value), words = q ? q.split(" ") : [];

@@ -35,10 +35,28 @@
     grid.parentNode.insertBefore(moreBtn, grid.nextSibling);
     moreBtn.addEventListener("click", function () { shownLimit += PAGE; apply(false, true); });
   }
+  function ensureOption(value, en) {
+    [fromSel, toSel].forEach(function (sel) {
+      var have = Array.prototype.some.call(sel.options, function (o) { return o.value === value; });
+      if (!have) {
+        var o = document.createElement("option");
+        o.value = value; o.textContent = value;
+        if (en) o.dataset.en = en;
+        sel.appendChild(o);
+      }
+    });
+    if (window.PlaceCombobox) { PlaceCombobox.refresh(fromSel); PlaceCombobox.refresh(toSel); }
+  }
   function resolvePlace(v) {
     if (!v) return "";
     var opts = Array.prototype.map.call(fromSel.options, function (o) { return o.value; });
     if (opts.indexOf(v) !== -1) return v;
+    // উপজেলা/থানা: option এখনো বসেনি (combobox পরে বসায়) — UPAZILAS থেকে মেলানো
+    var upz = window.UPAZILAS || [];
+    for (var u = 0; u < upz.length; u++) {
+      var full = upz[u][0] + " (" + upz[u][2] + ")";
+      if (v === upz[u][0] || v === full) { ensureOption(full, upz[u][1]); return full; }
+    }
     // শুধু থানার নাম এলেও (যেমন ?to=শৈলকুপা) ওই উপজেলা বাছাই হবে
     for (var j = 0; j < opts.length; j++) {
       if (opts[j].indexOf(v + " (") === 0) return opts[j];

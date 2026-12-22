@@ -1,0 +1,19 @@
+# ভ্রমণ আর গল্প — সিকিউরিটি হেডার (২০২৬-১২-২২)
+# GitHub Pages এই ফাইল পড়ে না। Cloudflare Pages/Netlify-তে গেলে, বা
+# Cloudflare-কে সামনে বসিয়ে Transform Rules-এ এই হেডারগুলো বসালে
+# এগুলো কাজ করবে। এখন ব্রাউজারে কাজ করা অংশটা প্রতিটা পেজের মেটা
+# ট্যাগে আছে (tools/build_posts.py-এর SECURITY_META)।
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), geolocation=(self), microphone=(self), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-site
+  Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https:; media-src 'self' https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.google.com https://cse.google.com https://translate.google.com; frame-ancestors 'self'; upgrade-insecure-requests
+
+# অ্যাডমিন পেজ কোনো সার্চ ইঞ্জিনে নয়, ক্যাশেও নয়
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

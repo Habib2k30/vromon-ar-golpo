@@ -4,8 +4,6 @@ category: "জেলা গাইড"
 district: "ফেনী"
 date: 2026-11-28
 description: "ফেনী ঘুরে দেখা: মুহুরী প্রজেক্ট, বিজয় সিংহ দিঘি, শমসের গাজীর ইতিহাস, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/DinggiNaiaka.jpg?width=900"
-cover_credit: "মুহুরী প্রজেক্টের পাশে বায়ু বিদ্যুৎ কেন্দ্র, সোনাগাজী, ফেনী — মুহুরী প্রজেক্টের পাশে বায়ু বিদ্যুৎ কেন্দ্র, সোনাগাজী — ছবি: Nibid Anowar, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:DinggiNaiaka.jpg)"
 popular: false
 draft: false
 ---

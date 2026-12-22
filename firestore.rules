@@ -7,7 +7,7 @@ rules_version = '2';
 // তাও শুধু নিচের অনুমোদিত ফিল্ডগুলো, নির্দিষ্ট আকারের মধ্যে।
 // মূল অ্যাডমিন (habibexpress4@gmail.com, ইমেইল যাচাই করা থাকতে হবে):
 // একমাত্র তিনিই অ্যাডমিন-সংক্রান্ত সব পড়তে পারবেন (সব ইউজারের তথ্য,
-// ভিউ/দৈনিক ভিউ, রোলের তালিকা, সাবস্ক্রাইবার), নোটিফিকেশন
+// ভিউ/দৈনিক ভিউ, কার্ড ডাউনলোডের হিসাব, রোলের তালিকা, সাবস্ক্রাইবার), নোটিফিকেশন
 // পাঠাতে/মুছতে পারবেন এবং টিমের রোল (roles) যোগ/বদল/সরাতে পারবেন।
 // ⚠️ মালিকের নির্দেশ (2026-12-20): অন্য কোনো ইমেইল দিয়ে অ্যাডমিনে
 // ঢোকা যাবে না — রোল (admin/moderator/audit) দেওয়া থাকলেও নয়।
@@ -58,7 +58,8 @@ service cloud.firestore {
       return d.keys().hasOnly([
           'displayName', 'name', 'email', 'district', 'country', 'timezone',
           'language', 'plan', 'history', 'visited', 'visitedCountries',
-          'visitedPhotos', 'visitedPhotosJson', 'stats', 'quiz', 'quizHistory', 'updatedAt'])
+          'visitedPhotos', 'visitedPhotosJson', 'stats', 'quiz', 'quizHistory', 'cardHistory',
+          'travelGrade', 'updatedAt'])
         && optStr(d, 'displayName', 100)
         && optStr(d, 'name', 100)
         && optStr(d, 'district', 60)
@@ -97,6 +98,41 @@ service cloud.firestore {
             && optNum(d.quiz, 'lastScore', 50)
             && optNum(d.quiz, 'lastTotal', 50)))
         && optList(d, 'quizHistory', 50)
+        && optList(d, 'cardHistory', 100)
+        // আমার ভ্রমণ গ্রেড: ঘোরা জায়গার slug তালিকা (সর্বোচ্চ ৪০০) +
+        // কার্ডের নাম/এলাকা + পয়েন্ট (০–১০০) ও গ্রেড
+        && (!('travelGrade' in d) || (d.travelGrade is map
+            && d.travelGrade.keys().hasOnly(
+                 ['visited', 'nameMode', 'customName', 'area', 'points', 'grade',
+                  'visitedAt', 'badges', 'challengeDone', 'district', 'rankOptIn',
+                  'groupTripJson', 'diaryJson', 'reminderJson', 'photoQuizJson', 'rewardJson', 'future9Json', 'future10Json', 'future12Json', 'future13Json', 'future14Json', 'future15Json', 'future16Json', 'future17Json', 'future18Json', 'future19Json', 'future20Json'])
+            && optList(d.travelGrade, 'visited', 400)
+            && optList(d.travelGrade, 'visitedAt', 400)
+            && optList(d.travelGrade, 'badges', 400)
+            && optList(d.travelGrade, 'challengeDone', 60)
+            && optStr(d.travelGrade, 'nameMode', 10)
+            && optStr(d.travelGrade, 'customName', 100)
+            && optStr(d.travelGrade, 'area', 30)
+            && optNum(d.travelGrade, 'points', 100)
+            && optStr(d.travelGrade, 'grade', 3)
+            && optStr(d.travelGrade, 'district', 60)
+            && (!('rankOptIn' in d.travelGrade) || d.travelGrade.rankOptIn is bool)
+            && optStr(d.travelGrade, 'groupTripJson', 6000)
+            && optStr(d.travelGrade, 'diaryJson', 20000)
+            && optStr(d.travelGrade, 'reminderJson', 1000)
+            && optStr(d.travelGrade, 'photoQuizJson', 1000)
+            && optStr(d.travelGrade, 'rewardJson', 2000)
+            && optStr(d.travelGrade, 'future9Json', 20000)
+            && optStr(d.travelGrade, 'future10Json', 30000)
+            && optStr(d.travelGrade, 'future12Json', 10000)
+            && optStr(d.travelGrade, 'future13Json', 5000)
+            && optStr(d.travelGrade, 'future14Json', 20000)
+            && optStr(d.travelGrade, 'future15Json', 20000)
+            && optStr(d.travelGrade, 'future16Json', 20000)
+            && optStr(d.travelGrade, 'future17Json', 20000)
+            && optStr(d.travelGrade, 'future18Json', 20000)
+            && optStr(d.travelGrade, 'future19Json', 20000)
+            && optStr(d.travelGrade, 'future20Json', 20000)))
         && (!('updatedAt' in d) || d.updatedAt is timestamp);
     }
 
@@ -219,16 +255,98 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // কার্ড ডাউনলোড (আনুমানিক): downloads/{cardId} — যে কেউ শুধু count
+    // ঠিক +১ করতে পারবে (লগইন ছাড়াই), সংখ্যা পড়া ও মুছা শুধু মূল অ্যাডমিন।
+    // cardId যেমন holiday-calendar-2027-blue-png (রঙ/ফরম্যাট অনুযায়ী আলাদা)।
+    match /downloads/{cardId} {
+      allow read: if isAdmin();
+      allow create: if cardId.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+        && request.resource.data.count == 1
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if cardId.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if isAdmin();
+    }
+
+    // দৈনিক ডাউনলোড রেকর্ড (তারিখের রিপোর্টের জন্য):
+    // downloadsDaily/{তারিখ_cardId} — যে কেউ শুধু count ঠিক +১ করতে
+    // পারবে; পড়া শুধু মূল অ্যাডমিন।
+    function validDownloadDaily(id, d) {
+      return d.keys().hasOnly(['date', 'card', 'count', 'updatedAt'])
+        && d.date is string
+        && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.card is string
+        && d.card.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && id == d.date + '_' + d.card
+        && d.updatedAt is timestamp;
+    }
+    match /downloadsDaily/{dayCard} {
+      allow read: if isAdmin();
+      allow create: if validDownloadDaily(dayCard, request.resource.data)
+        && request.resource.data.count == 1;
+      allow update: if validDownloadDaily(dayCard, request.resource.data)
+        && request.resource.data.count == resource.data.count + 1;
+      allow delete: if isAdmin();
+    }
+
+    // কার্ড দেখা (আনুমানিক): cardViews/{cardId} — যে কেউ শুধু count
+    // ঠিক +১ করতে পারবে (লগইন ছাড়াই), সংখ্যা পড়া ও মুছা শুধু মূল
+    // অ্যাডমিন। cardId যেমন holiday-calendar-2027 (পুরো সেকশন) বা
+    // holiday-calendar-2027-blue (রঙের প্রিভিউ)।
+    match /cardViews/{cardId} {
+      allow read: if isAdmin();
+      allow create: if cardId.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+        && request.resource.data.count == 1
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if cardId.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if isAdmin();
+    }
+
+    // দৈনিক কার্ড-ভিউ রেকর্ড (তারিখের রিপোর্টের জন্য):
+    // cardViewsDaily/{তারিখ_cardId} — যে কেউ শুধু count ঠিক +১ করতে
+    // পারবে; পড়া শুধু মূল অ্যাডমিন।
+    function validCardViewDaily(id, d) {
+      return d.keys().hasOnly(['date', 'card', 'count', 'updatedAt'])
+        && d.date is string
+        && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.card is string
+        && d.card.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && id == d.date + '_' + d.card
+        && d.updatedAt is timestamp;
+    }
+    match /cardViewsDaily/{dayCard} {
+      allow read: if isAdmin();
+      allow create: if validCardViewDaily(dayCard, request.resource.data)
+        && request.resource.data.count == 1;
+      allow update: if validCardViewDaily(dayCard, request.resource.data)
+        && request.resource.data.count == resource.data.count + 1;
+      allow delete: if isAdmin();
+    }
+
     // ভ্রমণ কুইজের লিডারবোর্ড: quizScores/{uid} — শুধু নাম/সেরা/মোট,
     // ইমেইল নেই। পড়া সবার জন্য খোলা (গ্লোবাল স্কোর হোমপেজেও দেখায়),
     // লেখা শুধু নিজেরটা; একবারে এক খেলার
     // বেশি বাড়ানো যাবে না (totalGames ঠিক +১, পয়েন্ট সর্বোচ্চ +৫০)।
     function validQuizScore(d) {
-      return d.keys().hasOnly(['name', 'best', 'totalGames', 'totalScore', 'updatedAt'])
+      return d.keys().hasOnly(['name', 'photo', 'best', 'totalGames', 'totalScore',
+                                'weekKey', 'weekScore', 'weekGames', 'bestStreak', 'updatedAt'])
         && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && optStr(d, 'photo', 500)
+        && (!('photo' in d) || d.photo == '' || d.photo.matches('^https://.*'))
         && d.best is int && d.best >= 0 && d.best <= 50
         && d.totalGames is int && d.totalGames >= 1 && d.totalGames <= 100000
         && d.totalScore is int && d.totalScore >= 0 && d.totalScore <= 1000000
+        && optStr(d, 'weekKey', 10)
+        && optNum(d, 'weekScore', 100000)
+        && optNum(d, 'weekGames', 100000)
+        && optNum(d, 'bestStreak', 50)
         && d.updatedAt is timestamp;
     }
     match /quizScores/{userId} {
@@ -245,9 +363,213 @@ service cloud.firestore {
         && request.resource.data.totalGames == resource.data.totalGames + 1
         && request.resource.data.totalScore >= resource.data.totalScore
         && request.resource.data.totalScore <= resource.data.totalScore + 50
-        && request.resource.data.best >= resource.data.best;
+        && request.resource.data.best >= resource.data.best
+        && (!('weekScore' in request.resource.data)
+            || (('weekKey' in resource.data)
+                && request.resource.data.weekKey == resource.data.weekKey
+                && request.resource.data.weekScore >= resource.data.get('weekScore', 0)
+                && request.resource.data.weekScore <= resource.data.get('weekScore', 0) + 50)
+            || request.resource.data.weekScore <= 50);
       allow delete: if request.auth != null
         && (request.auth.uid == userId || isAdmin());
+    }
+
+    // জেলা র‍্যাংক বোর্ড: gradeScores/{uid} — নাম/ছবি/জেলা/পয়েন্ট/গ্রেড,
+    // ইমেইল নেই। পড়া সবার জন্য, লেখা শুধু নিজেরটা (অপ্ট-ইন করে)।
+    function validGradeScore(d) {
+      return d.keys().hasOnly(['name','photo','district','points','grade','visited','districts','weekPoints','weekVisited','weekKey','updatedAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && optStr(d, 'photo', 500)
+        && (!('photo' in d) || d.photo == '' || d.photo.matches('^https://.*'))
+        && optStr(d, 'district', 60)
+        && (d.points is int || d.points is float) && d.points >= 0 && d.points <= 100
+        && d.grade in ['A+','A','A-','B','C','D']
+        && d.visited is int && d.visited >= 0 && d.visited <= 400
+        && d.districts is int && d.districts >= 0 && d.districts <= 64
+        && (!('weekPoints' in d) || ((d.weekPoints is int || d.weekPoints is float) && d.weekPoints >= 0 && d.weekPoints <= 100))
+        && (!('weekVisited' in d) || (d.weekVisited is int && d.weekVisited >= 0 && d.weekVisited <= 400))
+        && optStr(d, 'weekKey', 10)
+        && d.updatedAt is timestamp;
+    }
+    match /gradeScores/{userId} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId && validGradeScore(request.resource.data);
+      allow delete: if request.auth != null
+        && (request.auth.uid == userId || isAdmin());
+    }
+
+    // গ্রুপ চ্যাট ও লোকেশন শেয়ার — রুম-সদস্য যাচাই (অডিট ২০২৬-১২-২১):
+    // groupRooms/{room}/members/{uid} ও locationRooms/{room}/members/{uid}
+    // থাকলেই সেই রুমের মেসেজ/লোকেশন পড়া যাবে। রুম কোড জানা (আমন্ত্রণ
+    // লিংক পাওয়া) লগইন করা বন্ধু নিজে সদস্য হতে পারবে; কোড না জানলে
+    // কোনো রুমের তথ্যই পড়া যাবে না। পুরোনো groupMessages/locationShares
+    // সংগ্রহ সম্পূর্ণ বন্ধ (সেখানে সবাই সব পড়তে পারত)।
+    function validRoomMember(room, memberId, d) {
+      return request.auth != null
+        && memberId == request.auth.uid
+        && room.matches('^[A-Z0-9-]{4,24}$')
+        && d.keys().hasOnly(['room', 'uid', 'joinedAt'])
+        && d.room == room && d.uid == request.auth.uid
+        && d.joinedAt is timestamp;
+    }
+    function isGroupMember(room) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/groupRooms/$(room)/members/$(request.auth.uid));
+    }
+    function isLocationMember(room) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/locationRooms/$(room)/members/$(request.auth.uid));
+    }
+    function validGroupMessage(d) {
+      return d.keys().hasOnly(['uid','name','photo','text','createdAt'])
+        && d.uid == request.auth.uid
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && optStr(d, 'photo', 500)
+        && (!('photo' in d) || d.photo == '' || d.photo.matches('^https://.*'))
+        && d.text is string && d.text.size() > 0 && d.text.size() <= 500
+        && d.createdAt is timestamp;
+    }
+    match /groupRooms/{room} {
+      allow read, write: if false;
+      match /members/{memberId} {
+        allow read: if isGroupMember(room) || memberId == request.auth.uid;
+        allow create, update: if validRoomMember(room, memberId, request.resource.data);
+        allow delete: if request.auth != null
+          && (memberId == request.auth.uid || isAdmin());
+      }
+      match /messages/{msgId} {
+        allow read: if isGroupMember(room);
+        allow create: if isGroupMember(room)
+          && validGroupMessage(request.resource.data);
+        allow update: if false;
+        allow delete: if isGroupMember(room)
+          && (resource.data.uid == request.auth.uid || isAdmin());
+      }
+    }
+    function validLocationShare(d) {
+      return d.keys().hasOnly(['uid','name','photo','lat','lng','expiresAt','updatedAt'])
+        && d.uid == request.auth.uid
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && optStr(d, 'photo', 500)
+        && (!('photo' in d) || d.photo == '' || d.photo.matches('^https://.*'))
+        && d.lat is number && d.lat >= -90 && d.lat <= 90
+        && d.lng is number && d.lng >= -180 && d.lng <= 180
+        && d.expiresAt is number
+        && d.expiresAt > request.time.toMillis()
+        && d.expiresAt < request.time.toMillis() + 604800000
+        && d.updatedAt is timestamp;
+    }
+    match /locationRooms/{room} {
+      allow read, write: if false;
+      match /members/{memberId} {
+        allow read: if isLocationMember(room) || memberId == request.auth.uid;
+        allow create, update: if validRoomMember(room, memberId, request.resource.data);
+        allow delete: if request.auth != null
+          && (memberId == request.auth.uid || isAdmin());
+      }
+      match /shares/{shareId} {
+        // মেয়াদ শেষ হলে আর পড়া যাবে না (নিজেরটা মোছা যাবে)
+        allow read: if isLocationMember(room)
+          && resource.data.expiresAt > request.time.toMillis();
+        allow create, update: if isLocationMember(room)
+          && shareId == request.auth.uid
+          && validLocationShare(request.resource.data);
+        allow delete: if request.auth != null
+          && (shareId == request.auth.uid || isAdmin());
+      }
+    }
+    // পুরোনো সংগ্রহ বন্ধ — নতুন সাব-কালেকশনই ব্যবহার হবে
+    match /groupMessages/{msgId} { allow read, write: if false; }
+    match /locationShares/{shareId} { allow read, write: if false; }
+
+    // সব পোস্টে পাঠকের স্টার রেটিং:
+    // - postRatings/{slug}__{uid}: নিজের রেটিং, শুধু নিজে পড়তে পারবে।
+    // - postRatingStats/{slug}: sum/count, গড় দেখাতে সবাই পড়তে পারবে।
+    // দুটো ডক একই transaction-এ বদলাতে হবে এবং নিচের হিসাব মিললেই
+    // লেখা যাবে — তাই একজন এক পোস্টে একটার বেশি রেটিং দিতে বা গড়ে
+    // ভুয়া সংখ্যা বসাতে পারবে না। নাম/ইমেইল সেভ হয় না।
+    function validPostRatingChange(slug) {
+      let ratingId = slug + '__' + request.auth.uid;
+      let ratingPath = /databases/$(database)/documents/postRatings/$(ratingId);
+      let statsPath = /databases/$(database)/documents/postRatingStats/$(slug);
+      let hadRating = exists(ratingPath);
+      let hadStats = exists(statsPath);
+      let oldStars = hadRating ? get(ratingPath).data.stars : 0;
+      let oldSum = hadStats ? get(statsPath).data.sum : 0;
+      let oldCount = hadStats ? get(statsPath).data.count : 0;
+      let ratingAfter = existsAfter(ratingPath) ? getAfter(ratingPath).data : {};
+      let statsAfter = existsAfter(statsPath) ? getAfter(statsPath).data : {};
+      return request.auth != null
+        && slug is string
+        && slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && existsAfter(ratingPath)
+        && existsAfter(statsPath)
+        && ratingAfter.keys().hasOnly(['slug', 'uid', 'stars', 'updatedAt'])
+        && ratingAfter.slug == slug
+        && ratingAfter.uid == request.auth.uid
+        && ratingAfter.stars is int
+        && ratingAfter.stars >= 1 && ratingAfter.stars <= 5
+        && ratingAfter.updatedAt is timestamp
+        && statsAfter.keys().hasOnly(['slug', 'sum', 'count', 'updatedAt'])
+        && statsAfter.slug == slug
+        && statsAfter.sum is int
+        && statsAfter.count is int
+        && statsAfter.count == oldCount + (hadRating ? 0 : 1)
+        && statsAfter.sum == oldSum - oldStars + ratingAfter.stars
+        && statsAfter.count >= 1
+        && statsAfter.sum >= statsAfter.count
+        && statsAfter.sum <= statsAfter.count * 5
+        && statsAfter.updatedAt is timestamp;
+    }
+    function validPostRatingDelete(slug) {
+      let ratingId = slug + '__' + request.auth.uid;
+      let ratingPath = /databases/$(database)/documents/postRatings/$(ratingId);
+      let statsPath = /databases/$(database)/documents/postRatingStats/$(slug);
+      let oldStars = exists(ratingPath) ? get(ratingPath).data.stars : 0;
+      let oldSum = exists(statsPath) ? get(statsPath).data.sum : 0;
+      let oldCount = exists(statsPath) ? get(statsPath).data.count : 0;
+      let statsAfter = existsAfter(statsPath) ? getAfter(statsPath).data : {};
+      return request.auth != null
+        && slug is string
+        && slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && exists(ratingPath)
+        && exists(statsPath)
+        && !existsAfter(ratingPath)
+        && oldStars is int && oldStars >= 1 && oldStars <= 5
+        && oldSum is int && oldCount is int && oldCount >= 1
+        && ((oldCount == 1 && !existsAfter(statsPath))
+            || (oldCount > 1
+                && existsAfter(statsPath)
+                && statsAfter.keys().hasOnly(['slug', 'sum', 'count', 'updatedAt'])
+                && statsAfter.slug == slug
+                && statsAfter.sum is int
+                && statsAfter.count is int
+                && statsAfter.count == oldCount - 1
+                && statsAfter.sum == oldSum - oldStars
+                && statsAfter.sum >= statsAfter.count
+                && statsAfter.sum <= statsAfter.count * 5
+                && statsAfter.updatedAt is timestamp));
+    }
+    match /postRatings/{ratingId} {
+      allow get: if request.auth != null
+        && (resource.data.uid == request.auth.uid || isAdmin());
+      // অ্যাকাউন্ট মোছার সময় নিজের সব রেটিং খুঁজতে (query-তে uid == নিজেরটা)
+      allow list: if request.auth != null
+        && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create, update: if request.auth != null
+        && ratingId == request.resource.data.slug + '__' + request.auth.uid
+        && validPostRatingChange(request.resource.data.slug);
+      allow delete: if isAdmin()
+        || (request.auth != null
+            && resource.data.uid == request.auth.uid
+            && validPostRatingDelete(resource.data.slug));
+    }
+    match /postRatingStats/{slug} {
+      // গড় রেটিং সবাই দেখতে পারবে (শুধু sum/count, কারো নাম/ইমেইল নেই)
+      allow read: if true;
+      allow create, update: if validPostRatingChange(slug);
+      allow delete: if isAdmin() || validPostRatingDelete(slug);
     }
 
     // অন্য সব জায়গায় প্রবেশ বন্ধ

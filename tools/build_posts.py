@@ -212,7 +212,7 @@ def doc_aliases(text):
     for bn_name, eng_names in PLACE_ALIASES.items():
         if norm_text(bn_name) in text:
             found.extend(eng_names)
-    return " ".join(found)
+    return " ".join(dict.fromkeys(found))
 
 def build_search_index(posts):
     """সব পোস্ট + জেলা গাইডের ফুল-টেক্সট ইনডেক্স (js/search-index.js)।
@@ -298,9 +298,13 @@ def build_search_index(posts):
         ("quiz", "ভ্রমণ কুইজ",
          "ভ্রমণ কুইজ প্রশ্ন উত্তর খেলা গ্লোবাল স্কোর লিডারবোর্ড যতবার খুশি নতুন প্রশ্ন quiz game score leaderboard khela"),
         ("photocard", "ফটোকার্ড বানান",
-         "ফটোকার্ড বানান ছবি কার্ড ডাউনলোড photocard photo card maker chobi card"),
+         "ফটোকার্ড বানান ভ্রমণ পোস্টার কার্ড ছবির ফ্রেম ডাউনলোড photocard poster card maker chobi frame"),
         ("where-today", "আজ কোথায় যাব",
          "আজ কোথায় যাব কোথায় ঘুরতে যাব বাজেট সময় সাজেশন aj kothay jabo where to go today suggestion"),
+        ("smart-tools", "স্মার্ট ভ্রমণ টুলস",
+         "স্মার্ট ভ্রমণ টুলস AR পোস্টকার্ড ক্যামেরা ভয়েস গাইড অফলাইন ম্যাপ খাবার ম্যাপ ছবি থেকে জায়গা চেনা smart travel tools ar postcard voice guide offline map food map photo recognize"),
+        ("travel-grade", "আমার ভ্রমণ গ্রেড",
+         "আমার ভ্রমণ গ্রেড বাংলাদেশ পর্যটন স্থান তালিকা কয়টা জায়গা ঘুরেছেন পয়েন্ট গ্রেডিং A+ travel grade bangladesh tourist places checklist vromon grade"),
     ]
     for _slug, _cat, _kw in _feature_pages:
         _page = ROOT / f"{_slug}.html"
@@ -369,17 +373,23 @@ def build_search_index(posts):
     vocab = collections.Counter(w for d in docs for w in d[5].split())
     words = [w for w, _ in vocab.most_common()]
     ids = {w: i for i, w in enumerate(words)}
-    def b36(n):
-        s = ""
-        while True:
-            s = "0123456789abcdefghijklmnopqrstuvwxyz"[n % 36] + s
-            n //= 36
-            if not n:
-                return s
-    index = {"v": " ".join(words),
+    # body encoding v2 (অডিট ২০২৬-১২-২২): space-ছাড়া variable-length code —
+    # প্রথম অক্ষরই দৈর্ঘ্য বলে দেয় (js/search.js decode করে, "f":2 চিহ্ন)।
+    # id<36: ১ অক্ষর, id<1276: ২ অক্ষর, তারপর ৩ অক্ষর (সর্বোচ্চ ২৪৩৩৯ শব্দ)।
+    _A62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    def enc_id(n):
+        if n < 36:
+            return _A62[n]
+        if n < 1276:
+            n -= 36
+            return _A62[36 + n // 62] + _A62[n % 62]
+        n -= 1276
+        return _A62[56 + n // 3844] + _A62[(n // 62) % 62] + _A62[n % 62]
+    assert len(words) <= 24340, len(words)
+    index = {"f": 2, "v": " ".join(words),
              # d[10] = কভার ক্রেডিট (শুধু ডেটায়; thumbnail-এ দেখানো হয় না)
              "d": [[d[0], d[1], d[2], d[3], d[4], d[6], d[7], d[8], d[9], d[10], d[11]] for d in docs],
-             "b": [" ".join(b36(ids[w]) for w in d[5].split()) for d in docs]}
+             "b": ["".join(enc_id(ids[w]) for w in d[5].split()) for d in docs]}
     (ROOT / "js" / "search-index.js").write_text(
         "// ফুল-টেক্সট সার্চ ইনডেক্স — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না" + chr(10)
         + "window.SEARCH_INDEX = " + json.dumps(index, ensure_ascii=False, separators=(",", ":")) + ";" + chr(10),
@@ -478,13 +488,14 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         tail_scripts += f'<script src="{prefix}js/aliases.js?v=20261221hardinge" defer></script>'
     if "js/trilingual-search.js" not in main_html:
         tail_scripts += f'<script src="{prefix}js/trilingual-search.js?v=20261221hardinge" defer></script>'
-    tail_scripts += (f'<script src="{prefix}js/stations-data.js?v=20261221hardinge" defer></script>'
-                     f'<script src="{prefix}js/upazilas-data.js?v=20261221hardinge" defer></script>'
-                     f'<script src="{prefix}js/place-combobox.js?v=20261221hardinge" defer></script>'
-                     f'<script src="{prefix}js/toc.js?v=20261221hardinge" defer></script>'
-                     f'<script src="{prefix}js/views.js?v=20261221hardinge" defer></script>'
-                     f'<script src="{prefix}js/extras.js?v=20261221stops" defer></script>'
-                     f'<script src="{prefix}js/push.js?v=20261221hardinge" defer></script>\n')
+    for _tail_js in ("stations-data", "upazilas-data", "place-combobox",
+                     "toc", "views", "extras", "push"):
+        # পেজের main_html-এ আগে থেকে থাকলে দ্বিতীয়বার যোগ নয়
+        # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
+        if f"js/{_tail_js}.js" not in main_html:
+            tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
+                             f'?v=20261222security" defer></script>')
+    tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -555,6 +566,48 @@ def disclaimer_box(p):
     return ('<div class="guide-cta post-disclaimer"><h2>বিঃদ্রঃ</h2>'
             '<p>সময়ের সঙ্গে সঙ্গে খরচ, রুট, ভাড়া, মৌসুম ও সরকারি নির্দেশনা বদলে যেতে পারে। '
             'এখানে দেওয়া খরচগুলো শুধু একটা প্রাথমিক ধারণা — রওনা হওয়ার আগে সর্বশেষ তথ্য ও নির্দেশনা যাচাই করে নিন।</p></div>')
+
+def post_rating_widget(p, lang="bn", prefix="../"):
+    """সব পোস্টের নিচে পাঠকের স্টার রেটিং — গড় সবাই দেখবে,
+    রেটিং দিতে/বদলাতে/সরাতে লগইন লাগবে (js/post-rating.js)।"""
+    slug = html.escape(p["slug"], quote=True)
+    if lang == "en":
+        kicker = "⭐ Reader rating"
+        heading = "How did you like this post?"
+        average = "Loading average rating…"
+        status = "Checking sign-in…"
+        group_label = "Rate this post"
+        login = "G  Sign in with Google"
+        email = "Sign in with email"
+        remove = "Remove my rating"
+    else:
+        kicker = "⭐ পাঠকের রেটিং"
+        heading = "এই পোস্টটি কেমন লাগল?"
+        average = "গড় রেটিং লোড হচ্ছে…"
+        status = "লগইন যাচাই হচ্ছে…"
+        group_label = "এই পোস্টে রেটিং দিন"
+        login = "G  Google দিয়ে লগইন করুন"
+        email = "ইমেইল দিয়ে লগইন"
+        remove = "আমার রেটিং সরান"
+    stars = "".join(
+        f'<button type="button" class="post-rating-star" data-rating-star="{i}" '
+        f'aria-label="{i} স্টার রেটিং দিন" aria-pressed="false" disabled>★</button>'
+        for i in range(1, 6))
+    return f"""
+<section class="post-rating" data-post-rating data-slug="{slug}" data-lang="{lang}" aria-labelledby="postRatingTitle-{slug}">
+<p class="post-rating-kicker">{kicker}</p>
+<h2 id="postRatingTitle-{slug}">{heading}</h2>
+<p class="post-rating-average" data-rating-average aria-live="polite">{average}</p>
+<div class="post-rating-control">
+<div class="post-rating-stars" role="group" aria-label="{group_label}">{stars}</div>
+<p class="post-rating-status" data-rating-status aria-live="polite">{status}</p>
+<div class="post-rating-actions">
+<button type="button" class="post-rating-login" data-rating-login hidden>{login}</button>
+<a class="post-rating-email" data-rating-email href="{prefix}profile" hidden>{email}</a>
+<button type="button" class="post-rating-remove" data-rating-remove hidden>{remove}</button>
+</div>
+</div>
+</section>"""
 
 def train_widget(p):
     """পোস্টের একদম শেষে ট্রেন রুট বাছাই — সার্চে সরাসরি ট্রেন পেজে
@@ -782,7 +835,6 @@ def post_cards(items, prefix="", strip_pool=None):
     out = []
     for p in items:
         div = DISTRICT_DIVISION.get(p.get("district", ""), "")
-        search = html.escape(f"{p['title']} {p.get('district','')} {div} {p['category']}")
         chips = f'<span class="chip">{html.escape(p["category"])}</span>'
         if p.get("district"):
             chips += f'<span class="chip">📍 {html.escape(p["district"])}</span>'
@@ -795,7 +847,7 @@ def post_cards(items, prefix="", strip_pool=None):
                  + f'<span class="place">{html.escape(place)}</span>'
                  + '</a>')
         out.append(f"""
-<article class="guide-card post-card" data-division="{html.escape(div)}" data-district="{html.escape(p.get('district',''))}" data-search="{search}">{thumb}<div class="guide-body">
+<article class="guide-card post-card" data-division="{html.escape(div)}" data-district="{html.escape(p.get('district',''))}">{thumb}<div class="guide-body">
 <div class="guide-meta">{chips}</div>
 <h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
 <a class="guide-link" href="{prefix}{p['slug']}">পড়ুন →</a>
@@ -1130,8 +1182,7 @@ def famous_page(posts):
         division = DISTRICT_DIVISION.get(district, "")
         img, onerror = post_card_image(p)
         search = html.escape(norm_text(
-            f"{p['title']} {district} {division} {p.get('description','')} "
-            + doc_aliases(norm_text(f"{p['title']} {district}"))))
+            f"{p['title']} {district} {division} দর্শনীয় স্থান"))
         thumb = (f'<a class="guide-thumb famous-thumb" href="posts/{p["slug"]}">'
                  + (f'<img src="{html.escape(img)}" alt="{html.escape(card_alt(p))}" width="480" height="270" loading="lazy" decoding="async" onerror="{onerror}">' if img else "")
                  + f'<span class="place">📍 {html.escape(district)}</span>'
@@ -1215,9 +1266,11 @@ def explore_page(posts):
         district = _clean_district(p.get("district", ""))
         division = DISTRICT_DIVISION.get(district, "")
         img, onerror = post_card_image(p)
+        # ভারী পেজ হালকা (অডিট ২০২৬-১২-২২): data-search-এ শুধু নাম/জেলা/
+        # বিভাগ/ক্যাটাগরি — description কার্ডের <p>-তেই আছে, alias TriSearch
+        # নিজে বাড়ায় (js/explore.js কার্ডের লেখা মিলিয়ে prep করে)
         search = html.escape(norm_text(
-            f"{p['title']} {district} {division} {p['category']} {p.get('description','')} "
-            + doc_aliases(norm_text(f"{p['title']} {district} {p['category']}"))))
+            f"{p['title']} {district} {division} {p['category']}"))
         star = '<span class="famous-star" title="জনপ্রিয়">⭐</span>' if p.get("popular", "").lower() == "true" else ""
         place = f'<span class="place">📍 {html.escape(district)}</span>' if district else ""
         thumb = (f'<a class="guide-thumb famous-thumb" href="posts/{p["slug"]}">'
@@ -1547,9 +1600,43 @@ def profile_page():
 </div>
 <nav class="profile-quick" aria-label="দ্রুত লিংক">
 <a href="quiz">🧠 কুইজ খেলুন</a><a href="where-today">🧭 আজ কোথায় যাব?</a>
-<a href="photocard">🖼️ ফটোকার্ড বানান</a><a href="map#places">🗺️ ট্রিপ প্ল্যান</a>
+<a href="photocard">🖼️ ফটোকার্ড বানান</a><a href="travel-grade">🏆 আমার ভ্রমণ গ্রেড</a><a href="map#places">🗺️ ট্রিপ প্ল্যান</a>
 <a href="submit">📩 তথ্য পাঠান</a>
 </nav>
+<section class="account-map account-map-profile" aria-label="আমার অ্যাকাউন্টে কী কী থাকে">
+<h3>🔐 আমার অ্যাকাউন্টে যা যা যুক্ত আছে</h3>
+<p class="account-map-sub">সব একই অ্যাকাউন্টে — এক জায়গায় টিক/স্কোর দিলে সম্পর্কিত জায়গায় নিজে নিজে দেখা যায়।</p>
+<div class="account-map-grid">
+<div class="account-map-box account-map-save"><h3>🔐 অ্যাকাউন্টে সেভ</h3><ul>
+<li><a href="travel-grade">ভ্রমণ গ্রেড</a> — টিক, পয়েন্ট, ব্যাজ, চ্যালেঞ্জ</li>
+<li><a href="quiz">কুইজের স্কোর</a> ও ইতিহাস</li>
+<li><a href="photocard">কার্ডের হিস্ট্রি</a></li>
+<li>ঘোরা জেলা, দেশ ও জেলার ছবি</li>
+<li>গ্রুপ ট্রিপ, ডায়েরি, রিমাইন্ডার, ছবি কুইজের স্কোর</li>
+<li><a href="smart-tools#travel-reward">রিওয়ার্ড পয়েন্ট</a> · <a href="smart-tools#calendar-share">ক্যালেন্ডার</a> · <a href="smart-tools#trip-budget-alert">বাজেট</a> · <a href="smart-tools#friend-review">রিভিউ</a></li>
+<li><a href="smart-tools#trip-note">ট্রিপ নোট</a> · <a href="smart-tools#travel-story">ভ্রমণ গল্প</a></li>
+<li><a href="smart-tools#travel-wishlist">ভ্রমণ উইশলিস্ট</a> · <a href="smart-tools#district-quiz">জেলা কুইজের স্কোর</a> · <a href="smart-tools#photo-caption-card">ক্যাপশন সেটিং</a></li>
+<li><a href="smart-tools#packing-list">প্যাকিং লিস্টের টিক</a> · <a href="smart-tools#my-trip-card">ট্রিপ কার্ডের লেখা</a> · <a href="smart-tools#my-best-photo">সেরা ছবির ভোট-রেটিং</a> · <a href="smart-tools#weekly-best-story">সপ্তাহের সেরা গল্প</a> · <a href="smart-tools#travel-cinema-card">সিনেমা কার্ডের লেখা</a> · <a href="smart-tools#quiz-challenge">কুইজ চ্যালেঞ্জের ইতিহাস</a></li>
+<li><a href="posts/">সব পোস্টে আমার স্টার রেটিং</a> — গড় রেটিং সবাই দেখতে পায়</li>
+</ul></div>
+<div class="account-map-box account-map-login"><h3>🏆 গ্রেড থেকে নিজে নিজে তৈরি</h3><ul>
+<li><a href="smart-tools#bangladesh-rank">বাংলাদেশ র‍্যাংক</a></li>
+<li><a href="smart-tools#district-certificate">৬৪ জেলা সার্টিফিকেট</a></li>
+<li><a href="smart-tools#my-map-poster">আমার ম্যাপ পোস্টার</a></li>
+<li><a href="smart-tools#district-passport">জেলা পাসপোর্ট</a> — ঘোরা জেলার স্ট্যাম্প</li>
+<li><a href="smart-tools#district-badge-collection">জেলা ব্যাজ সংগ্রহ</a> · <a href="smart-tools#travel-year-calendar">ভ্রমণ বছর ক্যালেন্ডার</a></li>
+<li><a href="smart-tools#travel-year-recap">ভ্রমণ বছর রিক্যাপ</a></li>
+<li><a href="smart-tools#travel-quiz-league">কুইজ লিগে</a> নিজের অবস্থান</li>
+<li><a href="smart-tools#quiz-challenge">কুইজ চ্যালেঞ্জে</a> বন্ধুর সঙ্গে স্কোরের লড়াই</li>
+</ul></div>
+<div class="account-map-box account-map-phone"><h3>📱 শুধু এই ফোনে</h3><ul>
+<li>নিজের ছবি (পোস্টার, ফিল্টার, অ্যালবাম, ডায়েরির ছবি)</li>
+<li><a href="smart-tools#offline-map">অফলাইন প্যাক</a></li>
+<li>সম্প্রতি দেখা ও সেভ করা জায়গা</li>
+</ul>
+<p style="margin:12px 0 0"><a class="text-link" href="smart-tools#account-map">পুরো অ্যাকাউন্ট ম্যাপ দেখুন →</a></p></div>
+</div>
+</section>
 </div>
 <details class="profile-password-box">
 <summary class="profile-sec-title" id="changePasswordTitle">🔑 পাসওয়ার্ড বদলান</summary>
@@ -2151,8 +2238,11 @@ def homepage_layout_home():
     text = idx.read_text(encoding="utf-8")
     text = text.replace('<section class="hero">', '<section class="hero home-hero">', 1)
     # আগের টুলবক্স সরিয়ে নতুন করে বসানো হবে
-    text = re.sub(r"<!-- ===== TOOLBOX ===== -->.*?<!-- /TOOLBOX -->\n\s*", "", text, flags=re.S)
-    text = re.sub(r"<!-- ===== QUIZ HOME ===== -->.*?<!-- /QUIZ HOME -->\n\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- ===== TOOLBOX ===== -->.*?<!-- /TOOLBOX -->\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- ===== QUIZ HOME ===== -->.*?<!-- /QUIZ HOME -->\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- ===== POSTER HOME ===== -->.*?<!-- /POSTER HOME -->\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- ===== GRADE HOME ===== -->.*?<!-- /GRADE HOME -->\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- ===== SMART HOME ===== -->.*?<!-- /SMART HOME -->\s*", "", text, flags=re.S)
     text = re.sub(r'<script src="js/quiz-home\.js[^>]*></script>\n?', "", text)
     toolbox = """<!-- ===== TOOLBOX ===== -->
   <section class="section section-alt" id="toolbox">
@@ -2163,7 +2253,7 @@ def homepage_layout_home():
           <h2>পথের সব সরঞ্জাম, এক জায়গায়</h2>
           <p class="section-sub">ট্রেন-বাসের সময়, হোটেলের নম্বর, বাজেটের হিসাব আর বিখ্যাত খাবার — বেরোনোর আগে যা যা লাগে।</p>
         </div>
-        <span class="toolbox-head-links"><a class="text-link" href="where-today">🧭 আজ কোথায় যাব? →</a> <a class="text-link" href="quiz">🧠 ভ্রমণ কুইজ →</a> <a class="text-link" href="photocard">🖼️ ফটোকার্ড বানান →</a> <a class="text-link" href="explore">সব একসাথে দেখুন →</a></span>
+        <span class="toolbox-head-links"><a class="text-link" href="where-today">🧭 আজ কোথায় যাব? →</a> <a class="text-link" href="quiz">🧠 ভ্রমণ কুইজ →</a> <a class="text-link" href="photocard">🖼️ ফটোকার্ড বানান →</a> <a class="text-link" href="travel-grade">🏆 আমার ভ্রমণ গ্রেড →</a> <a class="text-link" href="smart-tools">✨ স্মার্ট টুলস →</a> <a class="text-link" href="explore">সব একসাথে দেখুন →</a></span>
       </div>
       <div class="toolbox-grid">
         <a class="toolbox-card" href="train"><span class="toolbox-ico" aria-hidden="true">🚆</span><h3>ট্রেনের তথ্য</h3><p>স্টেশন, সময়সূচী ও ভাড়া</p></a>
@@ -2191,10 +2281,10 @@ def homepage_layout_home():
         text = text[:m.start()] + text[m.end():]
         return block
     # পুরোনো বড় ম্যাপ/প্রিভিউ/ছুটি সেকশন ও ম্যাপ লোডার সরানো (আলাদা পেজে গেছে)
-    text = re.sub(r"<!-- ===== MAP PREVIEWS ===== -->.*?<!-- /MAP PREVIEWS -->\n\s*", "", text, flags=re.S)
-    text = re.sub(r"<!-- ===== HOLIDAYS HOME ===== -->.*?<!-- /HOLIDAYS HOME -->\n\s*", "", text, flags=re.S)
-    text = re.sub(r"<!-- TRIP PLAN MODAL -->.*?<!-- /TRIP PLAN MODAL -->\n\s*", "", text, flags=re.S)
-    text = re.sub(r"<!-- FOOD MAP LOADER -->.*?<!-- /FOOD MAP LOADER -->\n", "", text, flags=re.S)
+    text = re.sub(r"<!-- ===== MAP PREVIEWS ===== -->.*?<!-- /MAP PREVIEWS -->\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- ===== HOLIDAYS HOME ===== -->.*?<!-- /HOLIDAYS HOME -->\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- TRIP PLAN MODAL -->.*?<!-- /TRIP PLAN MODAL -->\s*", "", text, flags=re.S)
+    text = re.sub(r"<!-- FOOD MAP LOADER -->.*?<!-- /FOOD MAP LOADER -->\s*", "", text, flags=re.S)
     text = re.sub(r"<script>\n\(function\(\)\{var done=false;function load\(\)\{if\(done\)return;done=true;\[\"js/posts-index\.js.*?\}\)\(\);\n</script>\n", "", text, flags=re.S)
     text = re.sub(r'<script src="js/holidays\.js[^>]*></script>\n?', "", text)
     blocks = {sid: extract(sid) for sid in
@@ -2232,6 +2322,173 @@ def homepage_layout_home():
     </div>
   </section>
 <!-- /QUIZ HOME -->
+"""
+
+    poster_home = """<!-- ===== POSTER HOME ===== -->
+  <section class="section poster-home-section" id="poster-home">
+    <div class="container">
+      <div class="poster-home-card">
+        <div class="poster-home-pitch">
+          <p class="kicker">🖼️ ভ্রমণ পোস্টার কার্ড</p>
+          <h2>নিজের ছবি, সিনেমার পোস্টারের মতো কার্ড</h2>
+          <p class="section-sub">ভ্রমণের ছবি বসিয়ে জায়গার নাম, লোকেশন, তারিখ আর উক্তি সাজান — থিম, ফন্ট আর রঙ নিজের মতো বদলে HD PNG ডাউনলোড করে ফেসবুকে শেয়ার করুন। ছবি আপনার ফোনেই থাকবে।</p>
+          <div class="poster-home-chips">
+            <span>📸 নিজের ছবি</span><span>🎨 ৬ থিম</span><span>🔤 ৯ ফন্ট স্টাইল</span><span>📐 ৩ মাপ</span><span>⬇️ HD PNG</span>
+          </div>
+          <ol class="poster-home-steps">
+            <li><b>১</b> ছবি বেছে নিন</li>
+            <li><b>২</b> লেখা ও স্টাইল সাজান</li>
+            <li><b>৩</b> ডাউনলোড ও শেয়ার</li>
+          </ol>
+          <a class="poster-home-cta" href="photocard">🖼️ পোস্টার কার্ড বানান →</a>
+        </div>
+        <a class="poster-home-visual" href="photocard" aria-label="ভ্রমণ পোস্টার কার্ড বানান">
+          <span class="poster-mock">
+            <img class="poster-mock-photo" src="images/poster-sample-sajek.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড" width="1080" height="1350" loading="lazy">
+            <span class="poster-mock-date">২১ ডিসেম্বর ২০২৬</span>
+            <img class="poster-mock-logo" src="images/logo-transparent.png" alt="ভ্রমণ আর গল্প লোগো" width="220" height="220" loading="lazy">
+            <span class="poster-mock-bottom">
+              <strong>সাজেক ভ্যালি</strong>
+              <i></i>
+              <small>মেঘের দেশে একটা দিন, সারাজীবনের স্মৃতি</small>
+              <em>📍 রাঙামাটি, বাংলাদেশ</em>
+              <b>vromonargolpo.com</b>
+            </span>
+          </span>
+          <span class="poster-home-badge poster-home-badge-a">🎨 ৬ থিম · ৯ ফন্ট</span>
+          <span class="poster-home-badge poster-home-badge-b">📤 ফেসবুকে শেয়ার</span>
+        </a>
+      </div>
+    </div>
+  </section>
+<!-- /POSTER HOME -->
+"""
+    _tg_data = ROOT / "js" / "travel-grade-data.js"
+    _tg_count = (_tg_data.read_text(encoding="utf-8").count('"slug":')
+                 if _tg_data.exists() else 282)
+    _tg_bn = str(_tg_count).translate(bn_digits)
+    grade_home = f"""<!-- ===== GRADE HOME ===== -->
+  <section class="section grade-home-section" id="grade-home">
+    <div class="container">
+      <div class="grade-home-card">
+        <div class="grade-home-pitch">
+          <p class="kicker">🏆 আমার ভ্রমণ গ্রেড</p>
+          <h2>বাংলাদেশের কয়টা জায়গা ঘুরেছেন?</h2>
+          <p class="section-sub">৬৪ জেলার সব {_tg_bn}টি পর্যটন স্থানের তালিকায় ঘোরা জায়গায় টিক দিন — প্রতিটা জায়গার আলাদা পয়েন্ট, মোট ১০০ পয়েন্টে আপনার গ্রেড A+ থেকে D। কার্ড ডাউনলোড করে ফেসবুকে শেয়ার করুন, লগইন থাকলে অ্যাকাউন্টে সেভ থাকবে।</p>
+          <div class="grade-home-chips">
+            <span>📍 {_tg_bn}টি পর্যটন স্থান</span><span>⭐ মোট ১০০ পয়েন্ট</span><span>🏆 A+ থেকে D গ্রেড</span><span>⬇️ কার্ড ডাউনলোড</span><span>👑 সাপ্তাহিক লিডারবোর্ড</span><span>📸 ছবি কুইজ</span><span>📔 ভ্রমণ ডায়েরি</span>
+          </div>
+          <ol class="grade-home-steps">
+            <li><b>১</b> ঘোরা জায়গায় টিক দিন</li>
+            <li><b>২</b> পয়েন্ট ও গ্রেড দেখুন</li>
+            <li><b>৩</b> কার্ড শেয়ার করুন</li>
+          </ol>
+          <a class="grade-home-cta" href="travel-grade">🏆 নিজের গ্রেড জানুন →</a>
+        </div>
+        <a class="grade-home-visual" href="travel-grade" aria-label="আমার ভ্রমণ গ্রেড জানুন">
+          <span class="grade-mock">
+            <img class="grade-mock-photo" src="images/home-cover.jpg" alt="নমুনা ভ্রমণ গ্রেড কার্ড" width="1200" height="630" loading="lazy">
+            <span class="grade-mock-date">নমুনা কার্ড</span>
+            <img class="grade-mock-logo" src="images/logo-transparent.png" alt="ভ্রমণ আর গল্প লোগো" width="220" height="220" loading="lazy">
+            <span class="grade-mock-center">
+              <strong>আমার ভ্রমণ গ্রেড</strong>
+              <span class="grade-mock-ring">A-</span>
+              <small>৬২.৪ / ১০০ পয়েন্ট</small>
+            </span>
+            <span class="grade-mock-bottom">
+              <span>নিজের গ্রেড জানতে আসুন</span>
+              <b>vromonargolpo<i>.com</i></b>
+            </span>
+          </span>
+          <span class="grade-home-badge grade-home-badge-a">⭐ ১০০ পয়েন্ট</span>
+          <span class="grade-home-badge grade-home-badge-b">📤 ফেসবুকে শেয়ার</span>
+        </a>
+      </div>
+    </div>
+  </section>
+<!-- /GRADE HOME -->
+"""
+
+    smart_home = """<!-- ===== SMART HOME ===== -->
+  <section class="section smart-home-section" id="smart-home">
+    <div class="container">
+      <div class="smart-home-card">
+        <div class="smart-home-pitch">
+          <p class="kicker">✨ স্মার্ট ভ্রমণ টুলস</p>
+          <h2>সব টুল গ্রুপ অনুযায়ী সাজানো — প্ল্যান থেকে র‍্যাংক</h2>
+          <p class="section-sub">সম্পর্কিত টুল একসাথে: প্ল্যান ও রুট, আবহাওয়া ও নিরাপত্তা, হোটেল ও খরচ, ছবি ও কার্ড, গ্রেড ও র‍্যাংক, বন্ধুদের সঙ্গে। লগইন থাকলে গ্রেড, স্কোর, কার্ড হিস্ট্রি, ডায়েরি ও পয়েন্ট অ্যাকাউন্টে সেভ থাকে — ছবি ফোনেই থাকবে।</p>
+          <div class="smart-home-list">
+            <p class="smart-home-group">🧭 প্ল্যান, রুট ও গাইড <span>১৫টি</span></p>
+            <a href="smart-tools#travel-wishlist">🧳 ভ্রমণ উইশলিস্ট<small>যেখানে যেতে চান, মাস ও খরচসহ</small></a>
+            <a href="smart-tools#packing-list">🎒 প্যাকিং লিস্ট<small>ধরন অনুযায়ী গোছানোর তালিকা</small></a>
+            <a href="smart-tools#travel-mood-card">🌊 ভ্রমণ মুড কার্ড<small>মুড অনুযায়ী জায়গা</small></a>
+            <a href="smart-tools#ai-budget-plan">🤖 বাজেট প্ল্যান<small>বাজেট বললেই দিনের প্ল্যান</small></a>
+            <a href="smart-tools#route-map">🗺️ রুট ম্যাপ<small>পথে কী কী জায়গা পড়বে</small></a>
+            <a href="smart-tools#river-plan">⛴️ নদী ভ্রমণ প্ল্যান<small>লঞ্চ রুট, ঘাট ও আনুমানিক খরচ</small></a>
+            <a href="smart-tools#festival-calendar">🎉 উৎসব ক্যালেন্ডার<small>ছুটি, লম্বা ছুটি ও কাউন্টডাউন</small></a>
+            <a href="smart-tools#local-events">🎪 স্থানীয় ইভেন্ট<small>ছুটি ও উৎসবের দিন</small></a>
+            <a href="smart-tools#calendar-share">📅 ক্যালেন্ডার শেয়ার<small>ট্রিপের তারিখ বন্ধুদের পাঠান</small></a>
+            <a href="smart-tools#trip-note">🗒️ ট্রিপ নোট<small>হোটেল-বাস-চেকলিস্ট সেভ</small></a>
+            <a href="smart-tools#travel-companion">🧑‍🤝‍🧑 ভ্রমণ সঙ্গী<small>বন্ধুর প্ল্যানের সঙ্গে মিল</small></a>
+            <a href="smart-tools#crowd-meter">👥 ভিড় মিটার<small>কখন গেলে কম ভিড়</small></a>
+            <a href="smart-tools#local-guide">🧭 স্থানীয় গাইড<small>জেলার সব লিংক একসাথে</small></a>
+            <a href="smart-tools#food-map-tool">🍽️ খাবার ম্যাপ<small>জেলার বিখ্যাত খাবার</small></a>
+            <a href="smart-tools#voice-guide">🎧 ভয়েস গাইড<small>বাংলায় গল্প শুনুন</small></a>
+            <p class="smart-home-group">🌦️ আবহাওয়া, আকাশ ও নিরাপত্তা <span>৬টি</span></p>
+            <a href="smart-tools#weather-alert">🌦️ আবহাওয়া অ্যালার্ট<small>বৃষ্টি-ঝড়ের সতর্কতা</small></a>
+            <a href="smart-tools#local-weather-report">🌦️ আবহাওয়া রিপোর্ট<small>যাওয়ার আগে জেলার খবর</small></a>
+            <a href="smart-tools#sunrise-timer">🌅 সূর্যোদয় টাইমার<small>সূর্যোদয়-সূর্যাস্তের সময় ও কাউন্টডাউন</small></a>
+            <a href="smart-tools#star-map">🔭 তারা দেখার ম্যাপ<small>চাঁদ, মেঘ আর নক্ষত্রের খবর</small></a>
+            <a href="smart-tools#emergency-sos">🆘 জরুরি SOS<small>এক চাপে ৯৯৯ ও লোকেশন</small></a>
+            <a href="smart-tools#offline-map">🗺️ অফলাইন ম্যাপ<small>ইন্টারনেট ছাড়াই গাইড</small></a>
+            <p class="smart-home-group">🏨 হোটেল ও খরচ <span>৩টি</span></p>
+            <a href="smart-tools#hotel-compare">🏨 হোটেল তুলনা<small>দাম পাশাপাশি দেখুন</small></a>
+            <a href="smart-tools#expense-split">🧮 খরচ ভাগ<small>কে কাকে কত দেবেন</small></a>
+            <a href="smart-tools#trip-budget-alert">🔔 বাজেট অ্যালার্ট<small>খরচ বাড়লেই খবর</small></a>
+            <p class="smart-home-group">📸 ছবি, কার্ড ও গল্প <span>১৩টি</span></p>
+            <a href="smart-tools#travel-cinema-card">🎬 আমার ভ্রমণ সিনেমা কার্ড<small>ছবি দিলেই সিনেমার পোস্টারের মতো কার্ড</small></a>
+            <a href="smart-tools#photo-caption-card">💬 ছবি ক্যাপশন কার্ড<small>ছবিতে সুন্দর ক্যাপশন ও হ্যাশট্যাগ</small></a>
+            <a href="smart-tools#my-trip-card">✈️ আমার ট্রিপ কার্ড<small>রুট, তারিখ ও খরচসহ শেয়ার কার্ড</small></a>
+            <a href="smart-tools#my-best-photo">🏆 আমার সেরা ছবি<small>৪টি ছবি থেকে সেরা বাছুন, ভোট নিন</small></a>
+            <a href="smart-tools#ar-postcard">📸 এআর পোস্টকার্ড<small>ক্যামেরায় জায়গার গল্প</small></a>
+            <a href="smart-tools#photo-poster">🖼️ ছবি থেকে পোস্টার<small>নিজের ছবি, পোস্টার কার্ড</small></a>
+            <a href="smart-tools#photo-filter">🎨 ছবি ফিল্টার<small>এক ক্লিকে ছবি সুন্দর</small></a>
+            <a href="smart-tools#photo-location-tag">📍 ছবি লোকেশন ট্যাগ<small>ছবিতে জায়গা ও তারিখ</small></a>
+            <a href="smart-tools#photo-album">📸 ছবি অ্যালবাম<small>ট্রিপের ছবি এক কার্ডে</small></a>
+            <a href="smart-tools#photo-recognize">🔍 ছবি থেকে জায়গা<small>ছবি দিলেই সাজেশন</small></a>
+            <a href="smart-tools#photo-contest">📸 ছবি প্রতিযোগিতা<small>সাপ্তাহিক থিমে ছবি ও ভোট</small></a>
+            <a href="smart-tools#travel-story">✍️ ভ্রমণ গল্প<small>নিজের কথায় গল্প লিখুন</small></a>
+            <a href="smart-tools#weekly-best-story">🏆 সপ্তাহের সেরা গল্প<small>গল্পে ভোট নিন, সেরা কার্ড শেয়ার করুন</small></a>
+            <p class="smart-home-group">🏆 গ্রেড, র‍্যাংক ও খেলা <span>১৪টি</span></p>
+            <a href="smart-tools#bangladesh-rank">🇧🇩 বাংলাদেশ র‍্যাংক<small>গ্রেড, পয়েন্ট ও অবস্থান</small></a>
+            <a href="smart-tools#district-certificate">🏅 ৬৪ জেলা সার্টিফিকেট<small>লোগোসহ সম্মাননা কার্ড</small></a>
+            <a href="smart-tools#my-map-poster">🗺️ আমার ম্যাপ পোস্টার<small>ঘোরা জেলা রঙে ভরুন</small></a>
+            <a href="smart-tools#district-passport">🛂 জেলা পাসপোর্ট<small>ঘোরা জেলার স্ট্যাম্প সংগ্রহ</small></a>
+            <a href="smart-tools#district-badge-collection">🏅 জেলা ব্যাজ সংগ্রহ<small>ঘোরা জেলার ব্যাজ জমা হবে অ্যাকাউন্টে</small></a>
+            <a href="smart-tools#travel-year-calendar">📅 ভ্রমণ বছর ক্যালেন্ডার<small>১২ মাসের ভ্রমণ এক কার্ডে</small></a>
+            <a href="smart-tools#travel-year-recap">📅 বছর রিক্যাপ<small>এক বছরের ভ্রমণ এক কার্ডে</small></a>
+            <a href="smart-tools#friend-challenge">⚔️ বন্ধু চ্যালেঞ্জ<small>কার গ্রেড বেশি?</small></a>
+            <a href="smart-tools#friend-challenge-card">⚔️ চ্যালেঞ্জ কার্ড<small>বন্ধুকে কার্ড পাঠান</small></a>
+            <a href="smart-tools#travel-quiz-league">🏆 কুইজ লিগ<small>সাপ্তাহিক পোডিয়াম</small></a>
+            <a href="smart-tools#quiz-challenge">⚔️ কুইজ চ্যালেঞ্জ<small>বন্ধু বনাম বন্ধু — ১০ প্রশ্ন, ২ মিনিট</small></a>
+            <a href="smart-tools#district-quiz">🧠 জেলা কুইজ<small>ছবি দেখে জেলা চিনুন</small></a>
+            <a href="smart-tools#travel-reward">⭐ পয়েন্ট রিওয়ার্ড<small>প্রতিদিন পয়েন্ট জমান</small></a>
+            <a href="smart-tools#friend-review">⭐ বন্ধু রিভিউ<small>রেটিং ও মতামত এক জায়গায়</small></a>
+            <p class="smart-home-group">👨‍👩‍👧‍👦 বন্ধুদের সঙ্গে <span>২টি</span></p>
+            <a href="smart-tools#group-chat">💬 গ্রুপ চ্যাট<small>বন্ধুদের সঙ্গে ট্রিপের কথা</small></a>
+            <a href="smart-tools#friend-location-share">📍 লোকেশন শেয়ার<small>বন্ধুর অবস্থান ম্যাপে</small></a>
+            <p class="smart-home-group"><a href="smart-tools#account-map" style="background:none;border:0;padding:0">🔐 অ্যাকাউন্টে কী কী সেভ থাকে? →</a></p>
+          </div>
+          <a class="smart-home-cta" href="smart-tools">✨ স্মার্ট টুলস খুলুন →</a>
+        </div>
+        <a class="smart-home-visual" href="smart-tools" aria-label="স্মার্ট ভ্রমণ টুলস খুলুন">
+          <img src="images/home-cover.jpg" alt="কক্সবাজার সমুদ্র সৈকত — স্মার্ট ভ্রমণ টুলস" width="1200" height="630" loading="lazy">
+          <span>✨ ৫৩টি স্মার্ট টুল</span>
+        </a>
+      </div>
+    </div>
+  </section>
+<!-- /SMART HOME -->
 """
     previews = f"""<!-- ===== MAP PREVIEWS ===== -->
   {real_map_defs}
@@ -2299,6 +2556,7 @@ def homepage_layout_home():
           <p class="section-sub">পরের ছুটিগুলো আর ৩ দিন বা তার বেশি টানা ছুটির সুযোগ — ভ্রমণের প্ল্যান সাজাতে।</p>
         </div>
         <a class="text-link" href="public-holidays">সব ছুটি দেখুন →</a>
+        <a class="text-link" href="public-holidays#holidayDownloadSection">🖨️ ২০২৭ ক্যালেন্ডার ডাউনলোড →</a>
       </div>
       <div class="holiday-grid" id="homeHolidays"><p class="holiday-empty">ছুটির হিসাব লোড হচ্ছে…</p></div>
     </div>
@@ -2319,7 +2577,7 @@ def homepage_layout_home():
                  "<h2>গল্প ও নতুন গাইড</h2>\n          "
                  '<p class="section-sub">সর্বশেষ প্রকাশিত গাইড আর ভ্রমণের গল্প।</p>'))
     ordered = (blocks["popular"] + blocks["divisions"] + blocks["monthly"] +
-               toolbox + quiz_home + blocks["latest"] + previews)
+               toolbox + poster_home + grade_home + smart_home + quiz_home + blocks["latest"] + previews)
     if "</main>" in text:
         text = text.replace("</main>", ordered + "</main>", 1)
         # ফাঁকা লাইনের ভিড় কমানো
@@ -2330,7 +2588,7 @@ def homepage_layout_home():
         else:
             text = text.replace("</body>", '<script src="js/holidays.js?v=20261221hardinge" defer></script>\n</body>', 1)
         idx.write_text(text, encoding="utf-8")
-        print("homepage layout: hero>popular>divisions>monthly>toolbox>quiz>stories>map-previews>holidays")
+        print("homepage layout: hero>popular>divisions>monthly>toolbox>poster>grade>quiz>stories>map-previews>holidays")
 
 
 # ---------- English version of posts (admin panel English fields) ----------
@@ -2445,6 +2703,7 @@ def english_post_page(p, meta):
 {cover_html}
 {article}
 <div class="note"><b>Please note:</b> costs, routes, fares, seasons and official rules can change over time. Figures here are a rough guide only — always check the latest information before you travel.</div>
+{post_rating_widget(p, lang="en", prefix="../../")}
 <p><b>Join us:</b> <a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">Facebook group — ভ্রমণ আর গল্প</a> · <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">YouTube — Habib - The Bangladeshi Traveler</a></p>
 </article>
 </div></main>
@@ -2463,6 +2722,8 @@ def english_post_page(p, meta):
 </div>
 <p class="fine">© Vromon Ar Golpo. Powered by <a href="https://imaginexcreation.com" target="_blank" rel="noopener">Imaginex Creations</a>.</p>
 </div></footer>
+<script src="../../js/auth.js?v=20261221postrating" defer></script>
+<script src="../../js/post-rating.js?v=20261221postrating" defer></script>
 </body>
 </html>"""
 
@@ -2927,103 +3188,580 @@ def build_photocard_quiz(posts=None):
 .qz-result-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}
 .qz-board-note{color:#567;font-size:.92rem;margin:14px 0 0}
 .qz-bank-note{text-align:center;color:#456;margin-top:22px}
+.pc-form input[type=date]{width:100%;box-sizing:border-box;margin-top:6px;padding:11px 13px;border:1.5px solid #b9d2ee;border-radius:11px;font:inherit;background:#f7fbff}
+.pc-form input[type=range]{width:100%;margin-top:8px;accent-color:#0d47a1}
+.pc-hint{color:#567;font-size:.92rem;margin:-6px 0 14px;line-height:1.55}
+.pc-field{margin:0 0 16px}
+.pc-label{display:block;font-weight:600;color:#123;margin-bottom:8px}
+.pc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pc-chip{background:#f4f9ff;border:2px solid #c6dcf5;color:#0d47a1;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.pc-chip:hover{border-color:#0d47a1}
+.pc-chip.on{background:#0d47a1;border-color:#0d47a1;color:#fff}
+.pc-stage{position:sticky;top:16px}
+@media(max-width:820px){.pc-stage{position:static}}
+.pc-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.pc-actions .pc-btn{margin-top:0;min-height:50px}
+.pc-btn-ghost{background:#fff;color:#0d47a1;border:2px solid #0d47a1}
+.pc-btn-ghost:hover{background:#e8f2fe}
+.pc-btn-fb{background:#1877f2}
+.pc-btn-fb:hover{background:#1466d6}
+.pc-status{color:#bfe0ff;font-weight:600;min-height:1.5em;margin:12px 0 0}
+.pc-modal{position:fixed;inset:0;background:rgba(4,16,36,.82);z-index:999;display:grid;place-items:center;padding:18px}
+.pc-modal[hidden]{display:none}
+.pc-modal-box{background:#fff;border-radius:18px;padding:20px;max-width:440px;width:100%;text-align:center;max-height:92vh;overflow:auto}
+.pc-modal-box img{width:100%;height:auto;border-radius:12px;margin:12px 0}
+.pc-color-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pc-color-row input[type=color]{width:56px;height:46px;padding:3px;border:1.5px solid #b9d2ee;border-radius:11px;background:#fff;cursor:pointer}
+.pc-swatches{display:flex;gap:8px;flex-wrap:wrap}
+.pc-swatch{width:38px;height:38px;border-radius:50%;border:2px solid #c6dcf5;cursor:pointer;padding:0}
+.pc-swatch.on{border-color:#0d47a1;box-shadow:0 0 0 3px #bbdefb}
+.pc-font-chip{font-size:1.05rem}
+
+/* ===== পোস্টার কার্ড পেজ — সুন্দর UI (2026-12-21) ===== */
+.pc-hero{position:relative;overflow:hidden;background:radial-gradient(720px 340px at 88% -10%,rgba(66,165,245,.55),transparent 60%),radial-gradient(520px 300px at 4% 115%,rgba(255,143,0,.34),transparent 60%),linear-gradient(145deg,#071426,#0d47a1 72%,#1565c0)!important}
+.pc-hero::before{content:"";position:absolute;width:340px;height:340px;border:46px solid rgba(255,255,255,.07);border-radius:50%;right:-110px;top:-150px;pointer-events:none}
+.pc-hero::after{content:"🖼️";position:absolute;right:4%;bottom:-34px;font-size:8.5rem;opacity:.13;transform:rotate(-8deg);pointer-events:none}
+.pc-hero .container{position:relative;z-index:1}
+.pc-hero h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.25;text-shadow:0 4px 22px rgba(0,0,0,.35)}
+.pc-hero .district-hero-sub{font-size:1.08rem;max-width:680px;line-height:1.75;color:#dcecfb}
+.pc-hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pc-hero-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:8px 17px;font-weight:700;backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.pc-hero-chip b{color:#ffd180}
+.pc-wrap{grid-template-columns:minmax(0,1.06fr) minmax(370px,.94fr);gap:26px}
+@media(max-width:920px){.pc-wrap{grid-template-columns:1fr}}
+.pc-form{background:transparent;border:0;box-shadow:none;padding:0;display:grid;gap:20px;align-content:start}
+.pc-sec{position:relative;overflow:hidden;background:#fff;border:1px solid #d7e6f7;border-radius:24px;padding:26px 24px 22px;box-shadow:0 14px 38px rgba(13,71,161,.10)}
+.pc-sec::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#0d47a1,#42a5f5,#ffb74d)}
+.pc-sec-head{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.pc-step{flex:0 0 auto;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#0d47a1,#1e88e5);color:#fff;font-size:1.25rem;font-weight:800;box-shadow:0 10px 22px rgba(13,71,161,.32)}
+.pc-sec-head h2{font-family:'Noto Serif Bengali',serif;font-size:1.32rem;line-height:1.35;margin:0;color:#0b2547}
+.pc-sec-head p{margin:3px 0 0;color:#5b718c;font-size:.94rem;line-height:1.5}
+.pc-form label{color:#17365e;margin-bottom:16px}
+.pc-form input[type=text],.pc-form textarea,.pc-form input[type=date]{padding:13px 15px;border:1.5px solid #c9dcf2;border-radius:14px;background:#f8fbff;transition:border-color .15s,box-shadow .15s,background .15s}
+.pc-form input[type=text]:focus,.pc-form textarea:focus,.pc-form input[type=date]:focus{outline:none;border-color:#0d47a1;background:#fff;box-shadow:0 0 0 4px rgba(13,71,161,.14)}
+.pc-form textarea{resize:vertical;line-height:1.65}
+.pc-upload{display:block;border:2.5px dashed #7fb0e8;background:linear-gradient(150deg,#eaf4ff,#fff 75%);border-radius:20px;padding:26px 20px 22px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;margin-bottom:8px}
+.pc-upload:hover{border-color:#0d47a1;background:linear-gradient(150deg,#dcecfb,#fff 75%);transform:translateY(-2px)}
+.pc-upload-icon{display:block;font-size:2.7rem;line-height:1.1}
+.pc-upload strong{display:block;color:#0d47a1;font-size:1.18rem;margin:8px 0 4px}
+.pc-upload small{display:block;color:#5b718c;line-height:1.6;font-size:.94rem}
+.pc-upload input[type=file]{display:block;margin:14px auto 0;max-width:100%;font:inherit;color:#335}
+.pc-upload input[type=file]::file-selector-button{background:linear-gradient(145deg,#0d47a1,#1e88e5);color:#fff;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer;margin-right:10px;box-shadow:0 8px 18px rgba(13,71,161,.28)}
+.pc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.pc-two{grid-template-columns:1fr}}
+.pc-shuffle-row{display:flex;justify-content:flex-end;margin:-6px 0 4px}
+.pc-shuffle-row .pc-btn{margin-top:0;padding:10px 22px}
+.pc-chip{background:#fff;border:1.5px solid #c6dcf5;border-radius:14px;padding:10px 17px;box-shadow:0 4px 12px rgba(13,71,161,.07);transition:transform .15s,border-color .15s,background .15s,color .15s}
+.pc-chip:hover{border-color:#0d47a1;transform:translateY(-2px)}
+.pc-chip.on{background:linear-gradient(145deg,#0d47a1,#1e88e5);border-color:#0d47a1;color:#fff;box-shadow:0 10px 22px rgba(13,71,161,.30)}
+.pc-chip:focus-visible,.pc-swatch:focus-visible,.pc-btn:focus-visible{outline:3px solid #ffb74d;outline-offset:2px}
+.pc-swatch{width:40px;height:40px;border:3px solid #fff;box-shadow:0 0 0 1.5px #c6dcf5,0 5px 12px rgba(11,37,71,.16);transition:transform .15s,box-shadow .15s}
+.pc-swatch:hover{transform:scale(1.14)}
+.pc-swatch.on{border-color:#fff;box-shadow:0 0 0 3px #0d47a1,0 8px 18px rgba(13,71,161,.35);transform:scale(1.1)}
+.pc-color-row input[type=color]{width:62px;height:50px;border:1.5px solid #c9dcf2;border-radius:14px;box-shadow:0 5px 14px rgba(13,71,161,.10)}
+.pc-form input[type=range]{-webkit-appearance:none;appearance:none;height:9px;border-radius:99px;background:linear-gradient(90deg,#90caf9,#0d47a1);margin-top:14px;cursor:pointer}
+.pc-form input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:27px;height:27px;border-radius:50%;background:#fff;border:3.5px solid #0d47a1;box-shadow:0 6px 16px rgba(13,71,161,.35);cursor:grab}
+.pc-form input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3.5px solid #0d47a1;box-shadow:0 6px 16px rgba(13,71,161,.35);cursor:grab}
+.pc-privacy{background:linear-gradient(145deg,#eef6ff,#fff);border:1px solid #c6dcf5;border-left:6px solid #0d47a1;border-radius:16px;padding:15px 18px;color:#335;line-height:1.75;margin:4px 0 0}
+.pc-privacy b{color:#0d47a1}
+.pc-stage{background:radial-gradient(560px 300px at 50% -8%,rgba(66,165,245,.38),transparent 62%),linear-gradient(165deg,#0a1c36,#050e1d);border:1px solid rgba(144,202,249,.28);border-radius:28px;padding:24px 22px 22px;box-shadow:0 26px 60px rgba(5,20,43,.42)}
+.pc-stage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;color:#fff}
+.pc-live{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:1.05rem}
+.pc-live i{width:11px;height:11px;border-radius:50%;background:#ffb74d;box-shadow:0 0 0 5px rgba(255,183,77,.22);animation:pcPulse 1.8s ease-in-out infinite}
+@keyframes pcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+.pc-hd{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:6px 15px;font-weight:700;font-size:.9rem;color:#dcecfb}
+.pc-stage canvas{width:min(100%,440px);border-radius:17px;border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 55px rgba(0,0,0,.58)}
+.pc-drag-hint{display:inline-block;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#dcecfb;border-radius:999px;padding:8px 18px;margin:16px 0 0;line-height:1.55;font-size:.94rem}
+.pc-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media(max-width:460px){.pc-actions{grid-template-columns:1fr}}
+.pc-actions .pc-btn{margin-top:0;min-height:56px;border-radius:16px;font-size:1.05rem;padding:14px 16px;transition:transform .15s,box-shadow .15s,background .15s}
+.pc-actions .pc-btn:hover{transform:translateY(-2px)}
+#pcDownload{background:linear-gradient(145deg,#ff9800,#f4511e);box-shadow:0 14px 30px rgba(244,81,30,.38)}
+#pcDownload:hover{background:linear-gradient(145deg,#ffa726,#ff5722)}
+#pcShare{background:linear-gradient(145deg,#0d47a1,#1e88e5);box-shadow:0 14px 30px rgba(13,71,161,.42)}
+.pc-btn-fb{box-shadow:0 14px 30px rgba(24,119,242,.34)}
+.pc-actions .pc-btn-ghost{box-shadow:0 10px 24px rgba(0,0,0,.24)}
+.pc-brand-note{color:#9fc3ea;line-height:1.7;margin:15px 0 0;font-size:.94rem}
+.pc-brand-note b{color:#fff}
+.pc-how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+@media(max-width:760px){.pc-how{grid-template-columns:1fr}}
+.pc-how-card{background:#fff;border:1px solid #d7e6f7;border-radius:22px;padding:24px 22px;text-align:center;box-shadow:0 12px 32px rgba(13,71,161,.09)}
+.pc-how-ico{width:62px;height:62px;margin:0 auto 13px;border-radius:20px;display:grid;place-items:center;font-size:1.85rem;background:linear-gradient(150deg,#e3f0fe,#fff);border:1px solid #c6dcf5;box-shadow:inset 0 0 0 4px #fff,0 10px 22px rgba(13,71,161,.13)}
+.pc-how-card h3{font-family:'Noto Serif Bengali',serif;color:#0b2547;margin:0 0 7px;font-size:1.18rem}
+.pc-how-card p{color:#5b718c;line-height:1.7;margin:0}
+
+/* ===== পোস্টার হিরো — সুন্দর রূপ (2026-12-21) ===== */
+.pc-hero{padding:54px 0 58px}
+.pc-hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);gap:44px;align-items:center}
+@media(max-width:900px){.pc-hero-grid{grid-template-columns:1fr;gap:34px}.pc-hero{padding:40px 0 46px}}
+.pc-hero-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,183,77,.16);border:1px solid rgba(255,183,77,.55);color:#ffd180;border-radius:999px;padding:7px 16px;font-weight:800;margin:14px 0 4px}
+.pc-hero h1{margin:.25em 0 .3em}
+.pc-hero h1 .pc-hero-accent{background:linear-gradient(90deg,#ffd180,#ffb74d 45%,#90caf9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc-hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:26px;position:relative;z-index:1}
+.pc-hero-cta{display:inline-block;background:linear-gradient(145deg,#ff9800,#f4511e);color:#fff;font-weight:800;font-size:1.1rem;border-radius:999px;padding:15px 32px;text-decoration:none;box-shadow:0 16px 34px rgba(244,81,30,.42);transition:transform .18s}
+.pc-hero-cta:hover{transform:translateY(-3px);text-decoration:none;color:#fff}
+.pc-hero-note{display:inline-flex;align-items:center;color:#dcecfb;font-weight:600}
+.pc-hero-visual{position:relative;justify-self:center;width:min(100%,350px)}
+.pc-hero-mock{position:relative;display:block;border-radius:24px;overflow:hidden;aspect-ratio:4/5;transform:rotate(2.5deg);border:1px solid rgba(255,255,255,.35);box-shadow:0 34px 70px rgba(0,0,0,.55)}
+.pc-hero-mock::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.42) 45%,rgba(0,0,0,.86))}
+.pc-hero-mock-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc-hero-mock-date{position:absolute;top:16px;left:18px;z-index:2;color:#fff;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.75)}
+.pc-hero-mock-logo{position:absolute;top:10px;right:12px;z-index:2;width:74px;height:auto;filter:drop-shadow(0 3px 10px rgba(0,0,0,.55))}
+.pc-hero-mock-bottom{position:absolute;left:18px;right:18px;bottom:20px;z-index:2;text-align:center;color:#fff;display:grid;gap:5px;justify-items:center}
+.pc-hero-mock-bottom strong{font-family:'Noto Serif Bengali',serif;font-size:2.15rem;line-height:1.2;text-shadow:0 3px 16px rgba(0,0,0,.7)}
+.pc-hero-mock-bottom i{width:64px;height:4px;border-radius:99px;background:#ffb74d}
+.pc-hero-mock-bottom small{font-size:.98rem;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.pc-hero-mock-bottom em{font-style:normal;font-weight:800;font-size:1.28rem;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.pc-hero-mock-bottom b{font-size:.92rem;letter-spacing:.02em;color:#dcecfb;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.pc-hero-badge{position:absolute;z-index:3;background:rgba(255,255,255,.94);color:#0b2547;font-weight:800;border-radius:999px;padding:9px 17px;box-shadow:0 16px 34px rgba(0,0,0,.35);white-space:nowrap}
+.pc-hero-badge-a{left:-34px;top:12%}
+.pc-hero-badge-b{right:-26px;bottom:14%}
+@media(max-width:560px){.pc-hero-badge-a{left:-4px}.pc-hero-badge-b{right:-4px}.pc-hero-visual{width:min(100%,320px)}}
+@media(prefers-reduced-motion:reduce){.pc-hero-cta{transition:none}.pc-hero-cta:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.pc-live i{animation:none}.pc-chip,.pc-swatch,.pc-actions .pc-btn,.pc-upload{transition:none}}
 </style>"""
     pc_main = pc_css + """
-<section class="district-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
-<div class="container">
-<p class="breadcrumb"><a href="./">হোম</a> › ফটোকার্ড বানান</p>
-<h1>🖼️ ফটোকার্ড বানান</h1>
-<p class="district-hero-sub">নিজের ছবি বসান, হেডলাইন লিখুন — ভ্রমণ আর গল্পের স্টাইলে কার্ড তৈরি, তারপর ডাউনলোড করে শেয়ার করুন।</p>
+<link href="https://fonts.googleapis.com/css2?family=Atma:wght@500;600;700&family=Anek+Bangla:wght@500;600;700;800&family=Baloo+Da+2:wght@500;600;700;800&family=Galada&family=Mina:wght@400;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<section class="district-hero pc-hero" style="background:linear-gradient(145deg,#1a1a1a,#0d47a1)">
+<div class="container pc-hero-grid">
+<div>
+<p class="breadcrumb"><a href="./">হোম</a> › ভ্রমণ পোস্টার কার্ড</p>
+<p class="pc-hero-kicker">🖼️ ফ্রি টুল · ছবি ফোনেই থাকবে</p>
+<h1>নিজের ছবি, <span class="pc-hero-accent">সিনেমার পোস্টারের</span> মতো কার্ড</h1>
+<p class="district-hero-sub">ভ্রমণের ছবি বসিয়ে জায়গার নাম, মাঝখানে বড় করে লোকেশন, তারিখ আর উক্তি সাজান। থিম, লেআউট, ফন্ট, লেখা ও ছায়ার রঙ — সব নিজের মতো বদলে HD PNG ডাউনলোড করে ফেসবুকে শেয়ার করুন।</p>
+<div class="pc-hero-chips"><span class="pc-hero-chip">📸 নিজের ছবি</span><span class="pc-hero-chip">🎨 <b>৬</b> থিম</span><span class="pc-hero-chip">🧩 <b>৩</b> লেআউট</span><span class="pc-hero-chip">🔤 <b>৯</b> ফন্ট স্টাইল</span><span class="pc-hero-chip">📐 <b>৩</b> মাপ</span><span class="pc-hero-chip">⬇️ HD PNG</span><span class="pc-hero-chip">🛂 স্ট্যাম্প · 🗺️ ম্যাপ · 🏅 ব্যাজ</span></div>
+<div class="pc-hero-actions"><a class="pc-hero-cta" href="#poster-maker">🖼️ এখনই কার্ড বানান ↓</a><span class="pc-hero-note">🔒 ছবি সার্ভারে যায় না</span></div>
+</div>
+<div class="pc-hero-visual" aria-hidden="true">
+<span class="pc-hero-mock">
+<img class="pc-hero-mock-photo" src="images/poster-sample-sajek.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড" width="1080" height="1350">
+<span class="pc-hero-mock-date">২১ ডিসেম্বর ২০২৬</span>
+<img class="pc-hero-mock-logo" src="images/logo-transparent.png" alt="ভ্রমণ আর গল্প লোগো" width="220" height="220">
+<span class="pc-hero-mock-bottom"><strong>সাজেক ভ্যালি</strong><i></i><small>মেঘের দেশে একটা দিন, সারাজীবনের স্মৃতি</small><em>📍 রাঙামাটি, বাংলাদেশ</em><b>vromonargolpo.com</b></span>
+</span>
+<span class="pc-hero-badge pc-hero-badge-a">🎨 থিম · ফন্ট · রঙ</span>
+<span class="pc-hero-badge pc-hero-badge-b">📤 ফেসবুকে শেয়ার</span>
+</div>
 </div></section>
-<section class="section"><div class="container">
+<section class="section" id="poster-maker"><div class="container">
 <div class="pc-wrap">
 <div class="pc-form">
-<label>আপনার ছবি বেছে নিন
-<input type="file" id="pcFile" accept="image/*"></label>
-<label>হেডলাইন (সর্বোচ্চ ২ লাইন)
-<textarea id="pcHead" rows="2">উত্তরা গণভবন — নাটোরের
-রাজকীয় প্রাসাদ</textarea></label>
-<label>নিচের লেখা
-<input type="text" id="pcSub" value="নাটোর ভ্রমণ গাইড · ভ্রমণ আর গল্প"></label>
-<label>তারিখ
-<input type="text" id="pcDate" value="২১ ডিসেম্বর ২০২৬"></label>
-<label>নাম
-<input type="text" id="pcAuthor" value="মোঃ আহসান হাবিব ইমন"></label>
-<button type="button" class="pc-btn" id="pcDownload">⬇️ ফটোকার্ড ডাউনলোড করুন</button>
-<p class="note" style="margin-top:14px">ছবি আপনার ফোন/কম্পিউটারেই থাকে — সার্ভারে আপলোড হয় না। কার্ডের মাপ ১০৮০×১৩৫০, ফেসবুক পোস্টের জন্য ঠিকঠাক।</p>
+<div class="pc-sec">
+<div class="pc-sec-head"><span class="pc-step">১</span><div><h2>আপনার ছবি বসান</h2><p>ছবি টেনে সরানো যাবে, দুই আঙুলে বা স্লাইডারে জুমও হবে।</p></div></div>
+<label class="pc-upload"><span class="pc-upload-icon">📸</span><strong>ভ্রমণের ছবি বেছে নিন</strong><small>ফোন বা কম্পিউটার থেকে ছবি দিন — ছবি আপনার ডিভাইসেই থাকবে, সার্ভারে যাবে না।</small><input type="file" id="pcFile" accept="image/*"></label>
+<label>🔍 জুম
+<input type="range" id="pcZoom" min="100" max="300" value="100"></label>
 </div>
-<div class="pc-stage"><canvas id="pcCanvas" width="1080" height="1350" aria-label="ফটোকার্ড প্রিভিউ"></canvas></div>
+<div class="pc-sec">
+<div class="pc-sec-head"><span class="pc-step">২</span><div><h2>কার্ডের লেখা</h2><p>জায়গা, লোকেশন আর উক্তি — সব নিজের মতো করে লিখুন।</p></div></div>
+<label>জায়গার নাম (বড় টাইটেল)
+<input type="text" id="pcTitle" value="সাজেক ভ্যালি" maxlength="60"></label>
+<label>📍 লোকেশন
+<input type="text" id="pcLoc" value="রাঙামাটি, বাংলাদেশ" maxlength="60"></label>
+<div class="pc-two">
+<label>তারিখ
+<input type="date" id="pcDate"></label>
+<label>আপনার নাম
+<input type="text" id="pcAuthor" value="ইমন" placeholder="যেমন: ইমন" maxlength="40"></label>
+</div>
+<label>উক্তি
+<textarea id="pcQuote" rows="2" maxlength="120"></textarea></label>
+<div class="pc-shuffle-row"><button type="button" class="pc-btn pc-btn-ghost" id="pcShuffle">🔀 আরেকটা উক্তি</button></div>
+</div>
+<div class="pc-sec">
+<div class="pc-sec-head"><span class="pc-step">৩</span><div><h2>ফন্ট ও রঙ</h2><p>ফন্ট স্টাইল, লেখার রঙ আর ছায়ার রঙ নিজে বদলান।</p></div></div>
+<div class="pc-field"><span class="pc-label">🔤 ফন্ট স্টাইল</span>
+<div class="pc-chips" id="pcFonts"></div></div>
+<div class="pc-field"><span class="pc-label">🎨 লেখার রঙ (ফন্ট কালার)</span>
+<div class="pc-color-row"><input type="color" id="pcFontColor" value="#ffffff" aria-label="লেখার রঙ বেছে নিন">
+<div class="pc-swatches" id="pcFontSwatches"></div></div></div>
+<div class="pc-field"><span class="pc-label">🌑 ছায়ার রঙ (শ্যাডো কালার)</span>
+<div class="pc-color-row"><input type="color" id="pcShadowColor" value="#000000" aria-label="ছায়ার রঙ বেছে নিন">
+<div class="pc-swatches" id="pcShadowSwatches"></div></div></div>
+<label>ছায়া কতটা গাঢ়/ছড়ানো
+<input type="range" id="pcShadowBlur" min="0" max="40" value="16"></label>
+</div>
+<div class="pc-sec">
+<div class="pc-sec-head"><span class="pc-step">৪</span><div><h2>থিম, লেআউট ও মাপ</h2><p>মেজাজ অনুযায়ী থিম বেছে ফেসবুকের মাপ ঠিক করুন।</p></div></div>
+<div class="pc-field"><span class="pc-label">🎨 ডিজাইন থিম</span>
+<div class="pc-chips" id="pcThemes"></div></div>
+<div class="pc-field"><span class="pc-label">🧩 লেআউট</span>
+<div class="pc-chips" id="pcLayouts"></div></div>
+<div class="pc-field"><span class="pc-label">📐 কার্ডের মাপ</span>
+<div class="pc-chips" id="pcSizes"></div></div>
+<p class="pc-privacy">🔒 <b>ছবি আপনার ফোন/কম্পিউটারেই থাকে</b> — সার্ভারে আপলোড হয় না। উপরে বামে তারিখ ও উপরে ডানে লোগো ট্রান্সপারেন্টভাবে বসবে। কার্ডে <b>ভ্রমণ আর গল্পের লোগো ও vromonargolpo.com</b> থাকবে — এই দুটি বদলানো বা মোছা যাবে না, বাকি সব এডিট করা যাবে। নমুনা ছবি: Zohrakeya, Wikimedia Commons (CC BY-SA 4.0)।</p>
+</div>
+</div>
+<div class="pc-stage">
+<div class="pc-stage-head"><span class="pc-live"><i></i>লাইভ প্রিভিউ</span><span class="pc-hd">HD PNG</span></div>
+<canvas id="pcCanvas" width="1080" height="1350" aria-label="পোস্টার কার্ড প্রিভিউ"></canvas>
+<p class="pc-drag-hint">👆 ছবিটা টেনে সরিয়ে ঠিক জায়গায় বসাও · জুম স্লাইডার দিয়ে বড়-ছোট করো</p>
+<div class="pc-actions">
+<button type="button" class="pc-btn" id="pcDownload">⬇️ PNG ডাউনলোড</button>
+<button type="button" class="pc-btn" id="pcShare">📤 শেয়ার / সেভ</button>
+<button type="button" class="pc-btn pc-btn-fb" id="pcFb">f ফেসবুকে শেয়ার</button>
+<button type="button" class="pc-btn pc-btn-ghost" id="pcCaption">📋 ক্যাপশন কপি</button>
+</div>
+<p class="pc-status" id="pcStatus" role="status"></p>
+<p class="pc-brand-note">কার্ডে <b>ভ্রমণ আর গল্পের লোগো</b> ও <b>vromonargolpo.com</b> থাকবে — প্রতিটা শেয়ারেই আপনার গল্প ছড়িয়ে যাবে।</p>
+</div>
+</div>
+<div class="pc-how">
+<div class="pc-how-card"><div class="pc-how-ico">📸</div><h3>১. ছবি বেছে নিন</h3><p>নিজের ভ্রমণের সেরা ছবিটা দিন, টেনে সরিয়ে আর জুম করে ঠিক জায়গায় বসান।</p></div>
+<div class="pc-how-card"><div class="pc-how-ico">🎨</div><h3>২. নিজের মতো সাজান</h3><p>জায়গার নাম, উক্তি, ফন্ট, রঙ, থিম আর মাপ — সব বদলে লাইভ প্রিভিউতে দেখুন।</p></div>
+<div class="pc-how-card"><div class="pc-how-ico">📤</div><h3>৩. ডাউনলোড ও শেয়ার</h3><p>HD PNG ডাউনলোড করুন, iPhone-এ Save to Photos করুন, তারপর ফেসবুকে শেয়ার দিন।</p></div>
 </div>
 </div></section>
+<div class="pc-modal" id="pcModal" hidden>
+<div class="pc-modal-box">
+<p><b>ছবির উপর চেপে ধরে “Save to Photos” করুন</b></p>
+<img id="pcModalImg" alt="আপনার পোস্টার কার্ড">
+<button type="button" class="pc-btn" id="pcModalClose">বন্ধ করুন</button>
+</div></div>
 <script>
 (function(){
+var BRAND='vromonargolpo.com';
+var QUOTES=[
+'মেঘের দেশে একটা দিন, সারাজীবনের স্মৃতি',
+'ভ্রমণ মানেই নিজেকে নতুন করে খুঁজে পাওয়া।',
+'প্রকৃতির কাছে গেলেই মন শান্ত হয়।',
+'স্মৃতি জমাই, জিনিস নয়।',
+'যেখানে পথ শেষ, সেখানেই গল্প শুরু।',
+'বাংলার প্রতিটা কোণেই লুকিয়ে আছে সৌন্দর্য।',
+'একটা ছবি, হাজারটা গল্প।',
+'ঘুরে বেড়ানোই আমার প্রিয় অভ্যাস।',
+'আকাশ ছোঁয়ার স্বপ্ন নিয়ে পথে নেমেছি।',
+'নদী, পাহাড় আর আমি — এই তো জীবন।',
+'প্রতিটা ভ্রমণই একটা নতুন অধ্যায়।',
+'মন ভালো রাখতে মাঝে মাঝে হারিয়ে যেতে হয়।'];
+var THEMES=[
+{id:'sunset',name:'🌇 সূর্যাস্ত',deep:'rgba(46,8,32,',accent:'#ffb74d',soft:'#ffe0b2'},
+{id:'mountain',name:'🏔️ পাহাড়',deep:'rgba(4,32,74,',accent:'#4db2ff',soft:'#bbdefb'},
+{id:'sea',name:'🌊 সমুদ্র',deep:'rgba(1,47,84,',accent:'#4fc3f7',soft:'#b3e5fc'},
+{id:'city',name:'🏙️ শহর',deep:'rgba(10,10,14,',accent:'#ffd54f',soft:'#ffecb3'},
+{id:'village',name:'🌾 গ্রাম',deep:'rgba(52,32,10,',accent:'#ffcc80',soft:'#ffe0b2'},
+{id:'night',name:'🌙 রাত',deep:'rgba(6,6,32,',accent:'#b39dfd',soft:'#d1c4e9'}];
+var FONTS=[
+{id:'serif',name:'সেরিফ · সাজেক',family:'Noto Serif Bengali',weight:800},
+{id:'hind',name:'হিন্দ · সাজেক',family:'Hind Siliguri',weight:700},
+{id:'notosans',name:'নোটো স্যান্স · সাজেক',family:'Noto Sans Bengali',weight:800},
+{id:'baloo',name:'বালু · সাজেক',family:'Baloo Da 2',weight:800},
+{id:'anek',name:'অনেক বাংলা · সাজেক',family:'Anek Bangla',weight:800},
+{id:'tiro',name:'তিরো · সাজেক',family:'Tiro Bangla',weight:400},
+{id:'galada',name:'গালাদা · সাজেক',family:'Galada',weight:400},
+{id:'atma',name:'আত্মা · সাজেক',family:'Atma',weight:700},
+{id:'mina',name:'মীনা · সাজেক',family:'Mina',weight:700}];
+var FONT_COLORS=['#ffffff','#fff8e1','#ffe082','#ffb74d','#ff8a65','#f48fb1','#ce93d8','#90caf9','#a5d6a7','#000000'];
+var SHADOW_COLORS=['#000000','#1a0533','#3e2723','#0d47a1','#4a148c','#b71c1c','#e65100','#ffffff'];
+var LAYOUTS=[{id:'classic',name:'নিচে টেক্সট'},{id:'frame',name:'ফ্রেমসহ'},{id:'center',name:'মাঝখানে টেক্সট'}];
+var SIZES=[{id:'post',name:'ফেসবুক পোস্ট ৪:৫',w:1080,h:1350},
+{id:'square',name:'স্কয়ার ১:১',w:1080,h:1080},
+{id:'story',name:'স্টোরি/রিলস ৯:১৬',w:1080,h:1920}];
 var cv=document.getElementById('pcCanvas'),ctx=cv.getContext('2d');
-var img=new Image(),logo=new Image(),ready=0;
-img.src='images/home-cover.jpg';logo.src='images/logo-transparent.png';
-img.onload=logo.onload=function(){if(++ready>=1)draw();};
+var img=new Image(),logo=new Image();
+var theme=THEMES[0],layout='classic',size=SIZES[0],emoji='🏔️';
+var font=FONTS[0],fontColor='#ffffff',shadowColor='#000000',shadowBlurVal=16;
+var zoom=1,offX=0,offY=0,quoteIdx=0;
+img.src='images/poster-sample-sajek.jpg';logo.src='images/logo-transparent.png';
+img.onload=logo.onload=draw;
+function $(id){return document.getElementById(id);}
+function bn(n){var B='০১২৩৪৫৬৭৮৯';return String(n).replace(/[0-9]/g,function(x){return B[x];});}
+function dateText(){
+  var v=$('pcDate').value;if(!v)return '';
+  var p=v.split('-'),M=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  return bn(+p[2])+' '+M[+p[1]-1]+' '+bn(p[0]);
+}
+function fitFont(text,weight,px,family,maxW){
+  ctx.font=weight+' '+px+'px '+family;
+  while(px>30&&ctx.measureText(text).width>maxW){px-=4;ctx.font=weight+' '+px+'px '+family;}
+  return px;
+}
+function wrap(text,maxW,maxLines){
+  var words=text.split(/\\s+/),lines=[],cur='';
+  words.forEach(function(w){
+    var t=cur?cur+' '+w:w;
+    if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;
+  });
+  if(cur)lines.push(cur);
+  return lines.slice(0,maxLines);
+}
+function rr(x,y,w,h,r){
+  ctx.beginPath();
+  if(ctx.roundRect){ctx.roundRect(x,y,w,h,r);}
+  else{ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+}
+function drawTop(W,dtext,FONT){
+  // উপরে বামে তারিখ, উপরে ডানে লোগো — দুটোই ট্রান্সপারেন্ট, কোনো পিল/প্লেট নেই
+  ctx.textBaseline='middle';
+  ctx.shadowColor=shadowColor;ctx.shadowBlur=shadowBlurVal;
+  ctx.shadowOffsetX=0;ctx.shadowOffsetY=2;
+  if(dtext){
+    ctx.font=font.weight+' 36px '+FONT;
+    ctx.fillStyle=fontColor;ctx.textAlign='left';
+    ctx.fillText(dtext,40,58);
+  }
+  if(logo.complete&&logo.naturalWidth){
+    var lh=70,lw=lh*logo.naturalWidth/logo.naturalHeight;
+    ctx.drawImage(logo,W-40-lw,24,lw,lh);
+  }
+  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.textBaseline='alphabetic';
+}
 function draw(){
-  var W=1080,H=1350;
+  var W=size.w,H=size.h;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  // ফুল-ব্লিড ছবি — কার্ডের চারদিকে কোনো বর্ডার/বার নেই
   ctx.fillStyle='#0d47a1';ctx.fillRect(0,0,W,H);
   if(img.complete&&img.naturalWidth){
-    var s=Math.max(W/img.naturalWidth,H/img.naturalHeight);
+    var s=Math.max(W/img.naturalWidth,H/img.naturalHeight)*zoom;
     var w=img.naturalWidth*s,h=img.naturalHeight*s;
-    ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    offX=Math.max(-(w-W)/2,Math.min((w-W)/2,offX));
+    offY=Math.max(-(h-H)/2,Math.min((h-H)/2,offY));
+    ctx.drawImage(img,(W-w)/2+offX,(H-h)/2+offY,w,h);
   }
-  var g=ctx.createLinearGradient(0,H*0.52,0,H);
-  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.55,'rgba(0,0,0,0.72)');g.addColorStop(1,'rgba(0,0,0,0.96)');
-  ctx.fillStyle=g;ctx.fillRect(0,H*0.52,W,H*0.48);
-  // তারিখ — উপরে বামে
-  ctx.font='600 34px "Noto Sans Bengali","Hind Siliguri",sans-serif';
-  var d=document.getElementById('pcDate').value||'';
-  var dw=ctx.measureText(d).width+44;
-  ctx.fillStyle='rgba(0,0,0,0.55)';
-  ctx.beginPath();ctx.roundRect(36,36,dw,58,29);ctx.fill();
-  ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.fillText(d,58,66);
-  // লোগো — উপরে ডানে
-  if(logo.complete&&logo.naturalWidth){
-    var lw=330,lh=lw*logo.naturalHeight/logo.naturalWidth;
-    ctx.save();ctx.shadowColor='rgba(255,255,255,0.9)';ctx.shadowBlur=18;
-    ctx.drawImage(logo,W-lw-30,26,lw,lh);ctx.restore();
+  var title=$('pcTitle').value.trim()||'ভ্রমণ';
+  var loc=$('pcLoc').value.trim(),author=$('pcAuthor').value.trim();
+  var quote=$('pcQuote').value.trim(),dtext=dateText();
+  var FONT='"'+font.family+'","Hind Siliguri","Noto Sans Bengali",sans-serif';
+  // নিচে গাঢ় গ্রেডিয়েন্ট — রেফারেন্স ফরম্যাটের মতো
+  var g=ctx.createLinearGradient(0,H*0.40,0,H);
+  g.addColorStop(0,theme.deep+'0)');g.addColorStop(0.58,theme.deep+'0.66)');
+  g.addColorStop(1,theme.deep+'0.94)');
+  ctx.fillStyle=g;ctx.fillRect(0,H*0.40,W,H*0.60);
+  if(layout==='center'){
+    ctx.fillStyle=theme.deep+'0.30)';ctx.fillRect(0,0,W,H);
   }
-  // হেডলাইন — নিচে, সেরিফ, উজ্জ্বল নীল
-  var lines=(document.getElementById('pcHead').value||'').split(String.fromCharCode(10)).slice(0,2);
-  ctx.fillStyle='#4db2ff';ctx.textBaseline='alphabetic';
-  ctx.font='800 76px "Noto Serif Bengali",serif';
-  var y=H-300;
-  lines.forEach(function(L){ctx.fillText(L.trim(),54,y);y+=96;});
-  // কালো ব্যান্ড — সাবটেক্সট + নাম
-  ctx.fillStyle='#000';ctx.fillRect(0,H-150,W,150);
-  ctx.fillStyle='#4db2ff';ctx.font='600 38px "Noto Sans Bengali","Hind Siliguri",sans-serif';
-  ctx.fillText(document.getElementById('pcSub').value||'',54,H-88);
-  ctx.font='700 36px "Noto Sans Bengali","Hind Siliguri",sans-serif';
-  ctx.fillText('✍️ '+(document.getElementById('pcAuthor').value||''),54,H-38);
+  // সব টেক্সট নিচে মাঝখানে: টাইটেল → লাইন → উক্তি → লোকেশন (বড়) → নাম → ব্র্যান্ড
+  var maxW=W-150;
+  var tpx=fitFont(title,String(font.weight),118,FONT,maxW);
+  ctx.font='italic '+Math.min(font.weight,600)+' 42px '+FONT;
+  var qlines=quote?wrap('“'+quote+'”',maxW-30,2):[];
+  // নিচে তারিখ/সময় নয় — শুধু লোকেশন, মাঝখানে বড় করে
+  var locLine=loc?('📍 '+loc):'';
+  var lpx=locLine?fitFont(locLine,String(font.weight),68,FONT,maxW):0;
+  var blockH=tpx+50+qlines.length*56+(locLine?lpx+26:0)+(author?50:0);
+  var y=layout==='center'?(H-blockH)/2+tpx:H-112-blockH+tpx;
+  ctx.textAlign='center';
+  ctx.shadowColor=shadowColor;ctx.shadowBlur=shadowBlurVal;ctx.shadowOffsetY=3;
+  ctx.fillStyle=fontColor;ctx.font=font.weight+' '+tpx+'px '+FONT;
+  ctx.fillText(title,W/2,y);
+  // টাইটেলের নিচে ছোট অ্যাকসেন্ট লাইন
+  ctx.shadowBlur=0;ctx.fillStyle=theme.accent;
+  rr(W/2-56,y+34,112,6,3);ctx.fill();
+  y+=50;ctx.shadowBlur=Math.round(shadowBlurVal*0.7);
+  ctx.fillStyle=fontColor;ctx.font='italic '+Math.min(font.weight,600)+' 42px '+FONT;
+  qlines.forEach(function(L){y+=56;ctx.fillText(L,W/2,y);});
+  if(locLine){
+    y+=lpx+26;
+    ctx.fillStyle=fontColor;ctx.font=font.weight+' '+lpx+'px '+FONT;
+    ctx.fillText(locLine,W/2,y);
+  }
+  if(author){
+    y+=54;ctx.globalAlpha=0.92;ctx.fillStyle=fontColor;
+    ctx.font=Math.min(font.weight,600)+' 34px '+FONT;
+    ctx.fillText('ছবি: '+author,W/2,y);
+  }
+  ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  if(layout==='frame'){
+    ctx.strokeStyle=theme.accent;ctx.lineWidth=6;ctx.strokeRect(28,28,W-56,H-56);
+    ctx.strokeStyle='rgba(255,255,255,0.75)';ctx.lineWidth=2;ctx.strokeRect(44,44,W-88,H-88);
+  }
+  // ব্র্যান্ড লাইন — নিচে মাঝখানে ছোট করে, বদলানো/মোছা যায় না
+  ctx.textAlign='center';ctx.fillStyle=fontColor;
+  ctx.shadowColor=shadowColor;ctx.shadowBlur=Math.round(shadowBlurVal*0.6);ctx.shadowOffsetY=2;
+  ctx.font=Math.min(font.weight,600)+' 34px '+FONT;
+  ctx.fillText(BRAND,W/2,H-46);
+  ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.textAlign='left';
+  drawTop(W,dtext,FONT);
 }
-['pcHead','pcSub','pcDate','pcAuthor'].forEach(function(id){
-  document.getElementById(id).addEventListener('input',draw);});
-document.getElementById('pcFile').addEventListener('change',function(e){
+// চিপ গ্রুপ
+function chips(id,items,get,set,decorate){
+  var box=$(id);
+  items.forEach(function(it){
+    var b=document.createElement('button');
+    b.type='button';b.className='pc-chip';b.textContent=it.name;
+    if(decorate)decorate(b,it);
+    b.setAttribute('aria-pressed',get()===it?'true':'false');
+    if(get()===it)b.classList.add('on');
+    b.addEventListener('click',function(){
+      set(it);
+      Array.prototype.forEach.call(box.children,function(c){
+        c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',c===b?'true':'false');});
+      draw();
+    });
+    box.appendChild(b);
+  });
+}
+chips('pcFonts',FONTS,function(){return font;},function(v){
+  font=v;
+  if(document.fonts&&document.fonts.load)
+    document.fonts.load(font.weight+' 80px "'+font.family+'"').then(draw);
+},function(b,it){b.classList.add('pc-font-chip');
+  b.style.fontFamily='"'+it.family+'","Hind Siliguri",sans-serif';});
+function swatches(id,colors,inputId,set){
+  var box=$(id);
+  colors.forEach(function(c){
+    var b=document.createElement('button');
+    b.type='button';b.className='pc-swatch';b.style.background=c;
+    b.title=c;b.setAttribute('aria-label','রঙ '+c);
+    b.addEventListener('click',function(){
+      set(c);$(inputId).value=c;
+      Array.prototype.forEach.call(box.children,function(x){
+        x.classList.toggle('on',x===b);});
+      draw();
+    });
+    box.appendChild(b);
+  });
+}
+swatches('pcFontSwatches',FONT_COLORS,'pcFontColor',function(c){fontColor=c;});
+swatches('pcShadowSwatches',SHADOW_COLORS,'pcShadowColor',function(c){shadowColor=c;});
+$('pcFontColor').addEventListener('input',function(){fontColor=this.value;draw();});
+$('pcShadowColor').addEventListener('input',function(){shadowColor=this.value;draw();});
+$('pcShadowBlur').addEventListener('input',function(){shadowBlurVal=+this.value;draw();});
+chips('pcThemes',THEMES,function(){return theme;},function(v){theme=v;});
+chips('pcLayouts',LAYOUTS,function(){return LAYOUTS.filter(function(l){return l.id===layout;})[0];},
+  function(v){layout=v.id;});
+chips('pcSizes',SIZES,function(){return size;},function(v){size=v;offX=0;offY=0;});
+$('pcQuote').value=QUOTES[0];
+$('pcShuffle').addEventListener('click',function(){
+  var n;do{n=Math.floor(Math.random()*QUOTES.length);}while(n===quoteIdx);
+  quoteIdx=n;$('pcQuote').value=QUOTES[n];draw();
+});
+['pcTitle','pcLoc','pcAuthor','pcQuote','pcDate'].forEach(function(id){
+  $(id).addEventListener('input',draw);});
+(function(){var d=new Date();
+  $('pcDate').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);})();
+$('pcZoom').addEventListener('input',function(){zoom=this.value/100;draw();});
+$('pcFile').addEventListener('change',function(e){
   var f=e.target.files[0];if(!f)return;
-  var r=new FileReader();
-  r.onload=function(){img=new Image();img.onload=draw;img.src=r.result;};
-  r.readAsDataURL(f);
+  var url=URL.createObjectURL(f),im=new Image();
+  im.onload=function(){
+    var MAX=2400;
+    if(Math.max(im.naturalWidth,im.naturalHeight)>MAX){
+      var s=MAX/Math.max(im.naturalWidth,im.naturalHeight);
+      var oc=document.createElement('canvas');
+      oc.width=Math.round(im.naturalWidth*s);oc.height=Math.round(im.naturalHeight*s);
+      oc.getContext('2d').drawImage(im,0,0,oc.width,oc.height);
+      var im2=new Image();
+      im2.onload=function(){img=im2;resetView();};
+      im2.src=oc.toDataURL('image/jpeg',0.92);
+    }else{img=im;resetView();}
+    URL.revokeObjectURL(url);
+  };
+  im.src=url;
 });
-document.getElementById('pcDownload').addEventListener('click',function(){
+function resetView(){zoom=1;offX=0;offY=0;$('pcZoom').value=100;draw();}
+// টেনে সরানো + পিঞ্চ জুম
+var pointers={},lastDist=0;
+cv.style.touchAction='none';cv.style.cursor='grab';
+function canvasScale(){return cv.width/cv.getBoundingClientRect().width;}
+cv.addEventListener('pointerdown',function(e){
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';
+});
+cv.addEventListener('pointermove',function(e){
+  if(!pointers[e.pointerId])return;
+  var prev=pointers[e.pointerId];
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(pointers);
+  if(ids.length===2){
+    var a=pointers[ids[0]],b=pointers[ids[1]];
+    var dist=Math.hypot(a.x-b.x,a.y-b.y);
+    if(lastDist>0){
+      zoom=Math.max(1,Math.min(3,zoom*dist/lastDist));
+      $('pcZoom').value=Math.round(zoom*100);
+    }
+    lastDist=dist;
+  }else{
+    var k=canvasScale();
+    offX+=(e.clientX-prev.x)*k;offY+=(e.clientY-prev.y)*k;
+  }
+  draw();
+});
+function endPointer(e){delete pointers[e.pointerId];lastDist=0;cv.style.cursor='grab';}
+cv.addEventListener('pointerup',endPointer);
+cv.addEventListener('pointercancel',endPointer);
+cv.addEventListener('wheel',function(e){
+  e.preventDefault();
+  zoom=Math.max(1,Math.min(3,zoom*(e.deltaY<0?1.08:0.92)));
+  $('pcZoom').value=Math.round(zoom*100);draw();
+},{passive:false});
+// ডাউনলোড ও শেয়ার
+function status(t){$('pcStatus').textContent=t;}
+function fileName(){return 'vromon-poster-'+size.w+'x'+size.h+'.png';}
+function toBlob(){return new Promise(function(res){cv.toBlob(res,'image/png');});}
+function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||
+  (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function caption(){
+  var t=$('pcTitle').value.trim()||'ভ্রমণ';
+  return t+' '+emoji+' #ভ্রমণ #বাংলাদেশ #TravelBangladesh\\nhttps://'+BRAND+'/photocard';
+}
+function directDownload(blob){
   var a=document.createElement('a');
-  a.download='vromon-ar-golpo-photocard.png';
-  a.href=cv.toDataURL('image/png');a.click();
+  a.href=URL.createObjectURL(blob);a.download=fileName();a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  status('✅ কার্ড ডাউনলোড হয়েছে।');
+}
+function showModal(blob){
+  $('pcModalImg').src=URL.createObjectURL(blob);
+  $('pcModal').hidden=false;
+}
+async function shareCard(){
+  var blob=await toBlob();if(!blob)return false;
+  var file=new File([blob],fileName(),{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:$('pcTitle').value.trim(),
+      text:caption()});status('✅ শেয়ার হয়েছে।');return true;}
+    catch(err){if(err&&err.name==='AbortError')return true;}
+  }
+  return false;
+}
+$('pcDownload').addEventListener('click',async function(){
+  var blob=await toBlob();if(!blob)return;
+  if(isIOS()){
+    if(await shareCard())return;
+    showModal(blob);return;
+  }
+  directDownload(blob);
 });
-(function(){var M=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-var BN='০১২৩৪৫৬৭৮৯',d=new Date();
-function bn(n){return String(n).replace(/[0-9]/g,function(x){return BN[x];});}
-document.getElementById('pcDate').value=bn(d.getDate())+' '+M[d.getMonth()]+' '+bn(d.getFullYear());})();
+$('pcShare').addEventListener('click',async function(){
+  if(await shareCard())return;
+  var blob=await toBlob();if(!blob)return;
+  if(isIOS())showModal(blob);else directDownload(blob);
+});
+$('pcFb').addEventListener('click',async function(){
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&await shareCard())return;
+  window.open('https://www.facebook.com/sharer/sharer.php?u='+
+    encodeURIComponent('https://'+BRAND+'/photocard')+'&quote='+
+    encodeURIComponent(caption()),'_blank','noopener,width=640,height=560');
+  status('কার্ডটা ডাউনলোড করে ফেসবুক পোস্টে ছবি হিসেবে যোগ করুন।');
+});
+$('pcCaption').addEventListener('click',async function(){
+  try{await navigator.clipboard.writeText(caption());
+    status('✅ ক্যাপশন কপি হয়েছে — পোস্টে পেস্ট করুন।');}
+  catch(err){
+    var ta=document.createElement('textarea');
+    ta.value=caption();document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');ta.remove();
+    status('✅ ক্যাপশন কপি হয়েছে — পোস্টে পেস্ট করুন।');
+  }
+});
+$('pcModalClose').addEventListener('click',function(){$('pcModal').hidden=true;});
 draw();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+if(document.fonts&&document.fonts.load){
+  Promise.all(FONTS.map(function(f){
+    return document.fonts.load(f.weight+' 80px "'+f.family+'"');
+  })).then(draw);
+}
 })();
 </script>
-<p class="note" style="text-align:center;margin-top:4px"><a href="quiz">🧠 ভ্রমণ কুইজ খেলুন — স্কোর সেভ থাকবে →</a></p>
 """
-    pc_page = shell("ফটোকার্ড বানান — নিজের ছবিতে ভ্রমণের কার্ড",
-                    "নিজের ছবি আর হেডলাইন বসিয়ে ভ্রমণ আর গল্পের স্টাইলে ফটোকার্ড বানান ও ডাউনলোড করুন।",
+    pc_page = shell("ভ্রমণ পোস্টার কার্ড বানান — নিজের ছবিতে ফটোকার্ড ফ্রেম",
+                    "নিজের ভ্রমণের ছবি দিয়ে পোস্টার কার্ড বানান: ৬ থিম, ৩ লেআউট, ফেসবুক পোস্ট/স্কয়ার/স্টোরি মাপ — PNG ডাউনলোড ও শেয়ার ফ্রি।",
                     pc_main, prefix="", current="photocard",
+                    extra_tail=('<script src="js/bd-district-paths.js?v=20261221viral" defer></script>'
+                                '<script src="js/viral-cards.js?v=20261221viral" defer></script>'),
                     canonical=f"{SITE}/photocard", og_type="website",
                     jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
                              "name": "ফটোকার্ড বানান", "url": f"{SITE}/photocard",
@@ -3118,6 +3856,1731 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
     print("photocard + quiz pages (quiz: unlimited new questions + global score + leaderboard)")
 
 
+
+# ---------- আমার ভ্রমণ গ্রেড (/travel-grade) ----------
+# বাংলাদেশের সব পর্যটন স্থান (দর্শনীয় স্থান ক্যাটাগরির সব পোস্ট, একটাও বাদ
+# নয় — সাজেক/বান্দরবানসহ, কারণ টিক মানে আগের ঘোরা; বন্ধের সতর্কতা পেজে
+# আছে) — প্রতিটার আলাদা পয়েন্ট, সব মিলিয়ে মোট ঠিক ১০০। বিখ্যাত জায়গায়
+# পয়েন্ট বেশি (ওজন), তারপর ১০০-তে ভাগ করে ২ দশমিকে রাউন্ড; রাউন্ডের
+# ফারাক সবচেয়ে বড় পয়েন্টে মিলিয়ে মোট হুবহু ১০০.০০ থাকে।
+# নতুন দর্শনীয় পোস্ট এলেই rebuild-এ তালিকায় নিজে যোগ হবে।
+_TG_WEIGHTS = {
+    "coxs-bazar-sea-beach": 4.10,
+    "saint-martin-island": 3.80, "sundarbans-karamjal": 3.80,
+    "kuakata-sea-beach": 2.75, "tanguar-haor-sunamganj": 2.75,
+    "jaflong-sylhet": 2.40, "sajek-valley-rangamati": 2.40,
+    "sreemangal-tea-garden": 2.40, "lalbagh-fort": 2.40,
+    "ahsan-manzil": 2.40, "ratargul-sylhet": 2.40,
+    "bholaganj-sada-pathor": 2.40, "kaptai-lake-rangamati": 2.40,
+    "nilgiri-bandarban": 2.40, "sonargaon-panam-nagar": 2.40,
+    "bisnakandi-sylhet": 2.05, "nijhum-dwip": 2.05,
+    "uttara-ganabhaban-natore": 2.05, "hardinge-bridge-pakshi-pabna": 2.05,
+    "patenga-sea-beach": 2.05, "inani-beach": 2.05,
+    "lawachara-sreemangal": 2.05, "madhabkunda-moulvibazar": 2.05,
+    "shat-gombuj-mosque": 1.72, "paharpur-somapura-naogaon": 1.72,
+    "mahasthangarh-bogura": 1.38, "kantajew-temple-dinajpur": 1.38,
+}
+
+def build_travel_grade(posts):
+    """আমার ভ্রমণ গ্রেড পেজ + ডেটা (js/travel-grade-data.js)।
+    টিক/পয়েন্ট/গ্রেড/কার্ডের কাজ js/travel-grade.js-এ; লগইন থাকলে
+    অ্যাকাউন্টে সেভ হয় (js/auth.js loadTravelGrade/saveTravelGrade)।"""
+    bn_digits = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+    places = []
+    for post in posts or []:
+        district = re.sub(r"\s*\(.*?\)\s*$", "", post.get("district", "")).strip()
+        if post.get("category") != "দর্শনীয় স্থান" or district not in DISTRICT_DIVISION:
+            continue
+        weight = _TG_WEIGHTS.get(post["slug"],
+                                 1.55 if post.get("popular", "").lower() == "true" else 1.0)
+        en_names = post_english_names(post)
+        _cover = card_img_url(post["cover"]) if post.get("cover") and not post["cover"].lower().split("?")[0].endswith(".svg") else ""
+        places.append({
+            "slug": post["slug"],
+            "name": re.sub(r"\s+বন্ধ$", "", _quiz_place_name(post["title"])) or post["title"],
+            "district": district,
+            "division": DISTRICT_DIVISION[district],
+            "en": " ".join(en_names),
+            "img": _cover or "",
+            "credit": strip_md_links(post.get("cover_credit", "")) if _cover else "",
+            "_weight": weight,
+        })
+    # সিরিয়াল: বিখ্যাত (বেশি পয়েন্ট) আগে, তারপর জেলা ও নাম অনুযায়ী
+    places.sort(key=lambda p: (-p["_weight"], p["district"], p["name"]))
+    total_weight = sum(p["_weight"] for p in places) or 1
+    _raw = [100 * p.pop("_weight") / total_weight for p in places]
+    _cents = [int(r * 100) for r in _raw]
+    _left = 10000 - sum(_cents)
+    for _i in sorted(range(len(places)),
+                     key=lambda i: -(_raw[i] * 100 - _cents[i]))[:_left]:
+        _cents[_i] += 1
+    for p, _c in zip(places, _cents):
+        p["points"] = _c / 100
+    by_slug = {p["slug"]: p for p in (posts or [])}
+    def _area(aid, label, img, credit_slug=None, credit=""):
+        if credit_slug and credit_slug in by_slug:
+            credit = strip_md_links(by_slug[credit_slug].get("cover_credit", ""))
+            cover, _ = post_card_image(by_slug[credit_slug])
+            img = img or re.sub(r"width=\d+", "width=1200", cover or "")
+        return {"id": aid, "label": label, "img": img or "", "credit": credit}
+    areas = [
+        _area("coxs-bazar", "কক্সবাজার", "images/home-cover.jpg",
+              credit="কক্সবাজার সমুদ্র সৈকত (ভ্রমণ আর গল্প)"),
+        _area("sylhet", "সিলেট", "", credit_slug="jaflong-sylhet"),
+        _area("sundarbans", "সুন্দরবন", "", credit_slug="sundarbans-karamjal"),
+        _area("hills", "পাহাড়", "images/poster-sample-sajek.jpg",
+              credit="পাহাড়ের মেঘ (ভ্রমণ আর গল্পের নমুনা ছবি)"),
+    ]
+    data = {"total": len(places), "places": places, "areas": areas}
+    (ROOT / "js" / "travel-grade-data.js").write_text(
+        "// আমার ভ্রমণ গ্রেডের ডেটা — tools/build_posts.py দিয়ে সাইটের পোস্ট থেকে তৈরি, হাতে বদলাবেন না\n"
+        "window.TRAVEL_GRADE = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+
+    total_bn = str(len(places)).translate(bn_digits)
+    divisions = []
+    for d in DISTRICT_DIVISION.values():
+        if d not in divisions:
+            divisions.append(d)
+    div_options = "".join(
+        f'<option value="{html.escape(d)}">{html.escape(d)} বিভাগ</option>' for d in divisions)
+    grade_cards = "".join(
+        f'<div class="tg-grade-card" data-tg-grade="{g}"><b>{g}</b>'
+        f'<span>{label}</span></div>'
+        for g, label in (("A+", "৮০+ পয়েন্ট"), ("A", "৭০+ পয়েন্ট"),
+                         ("A-", "৬০+ পয়েন্ট"), ("B", "৫০+ পয়েন্ট"),
+                         ("C", "৪০+ পয়েন্ট"), ("D", "৪০-এর কম")))
+    area_chips = "".join(
+        f'<button type="button" class="tg-area-chip" data-tg-area="{a["id"]}" '
+        f'data-tg-area-label="{html.escape(a["label"])}" aria-pressed="false">'
+        f'{html.escape(a["label"])}</button>' for a in areas)
+    title = "আমার ভ্রমণ গ্রেড — বাংলাদেশের সব পর্যটন স্থানের পয়েন্ট ও গ্রেডিং"
+    desc = (f"বাংলাদেশের ৬৪ জেলার সব {total_bn}টি পর্যটন স্থান ঘুরে মোট ১০০ পয়েন্টে "
+            "নিজের ভ্রমণ গ্রেড (A+ থেকে D) জানুন — ঘোরা জায়গায় টিক দিন, কার্ড "
+            "ডাউনলোড করে ফেসবুকে শেয়ার করুন। একটাও জায়গা বাদ নেই।")
+    main_html = f"""
+<section class="tg-hero">
+<div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › আমার ভ্রমণ গ্রেড</p>
+<span class="tg-new-pill">নতুন ফিচার</span>
+<h1>আমার ভ্রমণ গ্রেড</h1>
+<p class="tg-hero-sub">বাংলাদেশের সব পর্যটন স্থান ঘুরলেই পয়েন্ট — মোট ১০০ পয়েন্টে গ্রেড। কয়টা জায়গা ঘুরেছেন টিক দিন, নিজের গ্রেড জানুন, কার্ড ডাউনলোড করে বন্ধুদের দেখান।</p>
+<div class="tg-score-card">
+<div class="tg-score-main">
+<p class="tg-score-label">আপনার মোট পয়েন্ট</p>
+<div class="tg-points-box" id="tgPoints">০.০ <span class="tg-slash">/</span> ১০০ পয়েন্ট</div>
+<div class="tg-progress" aria-hidden="true"><span id="tgProgressFill"></span></div>
+<p class="tg-next" id="tgNext">পরের গ্রেড পেতে ঘোরা জায়গায় টিক দিন</p>
+</div>
+<div class="tg-grade-ring" id="tgGradeBadge" aria-label="গ্রেড">D</div>
+</div>
+</div></section>
+<section class="section"><div class="container">
+<div class="tg-all-note">
+<span class="tg-tick" aria-hidden="true">✓</span>
+<p><strong>৬৪ জেলার সব {total_bn}টি পর্যটন স্থানই তালিকায় আছে</strong><br>
+একটাও বাদ নেই — নতুন জায়গা যোগ হলে তালিকায় অটো আসবে। বিখ্যাত জায়গায় পয়েন্ট বেশি, সব মিলিয়ে মোট ১০০ পয়েন্ট।</p>
+<div class="tg-all-nums">
+<div><b id="tgVisitedCount">০</b><span>ঘোরা</span></div>
+<div><b id="tgRemainingCount">{total_bn}</b><span>বাকি</span></div>
+</div>
+</div>
+<div class="tg-head">
+<div>
+<h2>পর্যটন স্থান ও পয়েন্ট</h2>
+<p>সিরিয়াল অনুযায়ী বাকি জায়গা — টিক দিলেই পয়েন্ট যোগ হয়ে তালিকা থেকে সরে যাবে</p>
+</div>
+<div class="tg-search">
+<label class="sr-only" for="tgSearch">জায়গা খুঁজুন</label>
+<input type="search" id="tgSearch" placeholder="🔍 জায়গা খুঁজুন — বাংলা, English বা Banglish" autocomplete="off">
+</div>
+</div>
+<div class="tg-tabs" role="tablist" aria-label="তালিকা বেছে নিন">
+<button type="button" class="tg-tab on" data-tg-tab="remaining" role="tab" aria-selected="true">বাকি {total_bn}</button>
+<button type="button" class="tg-tab" data-tg-tab="visited" role="tab" aria-selected="false">ঘোরা ০</button>
+<button type="button" class="tg-tab" data-tg-tab="all" role="tab" aria-selected="false">সব {total_bn}</button>
+<button type="button" class="tg-tab" data-tg-tab="division" role="tab" aria-selected="false">বিভাগ অনুযায়ী</button>
+</div>
+<div class="tg-division-wrap" id="tgDivisionWrap" hidden>
+<label>বিভাগ বেছে নিন
+<select id="tgDivision" aria-label="বিভাগ বেছে নিন"><option value="">সব বিভাগ</option>{div_options}</select></label>
+</div>
+<p class="tg-steps"><span>১ টিক দিন</span><span class="tg-arrow">→</span><span>২ পয়েন্ট যোগ হবে</span><span class="tg-arrow">→</span><span>৩ তালিকা থেকে সরে যাবে</span></p>
+<ul class="tg-list" id="tgList"></ul>
+<button type="button" class="tg-more" id="tgMore" hidden>আরও দেখুন</button>
+<p class="tg-list-note" id="tgListNote"></p>
+<p class="tg-list-note">⚠️ সাজেক পর্যটকদের জন্য বন্ধ এবং বান্দরবানের রুমা/থানচি/রোয়াংছড়িতে নিষেধাজ্ঞা আছে — আগে ঘোরা থাকলেই শুধু টিক দিন, এখন যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।</p>
+
+<h2 style="font-family:'Noto Serif Bengali',serif;color:#0b2547;margin:44px 0 4px">গ্রেডিং সিস্টেম</h2>
+<p style="color:#5b718c;margin:0">মোট ১০০ পয়েন্টের মধ্যে — আপনার বর্তমান গ্রেড কমলা রঙে দেখাচ্ছে</p>
+<div class="tg-grades">{grade_cards}</div>
+
+<h2 style="font-family:'Noto Serif Bengali',serif;color:#0b2547;margin:44px 0 4px">ফেসবুকে শেয়ার করার কার্ড</h2>
+<p style="color:#5b718c;margin:0">এক ক্লিকে কার্ড ডাউনলোড — নিজের গ্রেড বন্ধুদের দেখান</p>
+<div class="tg-share-wrap">
+<div class="tg-stage">
+<canvas id="tgCanvas" width="1080" height="1350" aria-label="আপনার ভ্রমণ গ্রেড কার্ডের প্রিভিউ"></canvas>
+</div>
+<div>
+<div class="tg-login-note" id="tgLoginNote">
+<p>🔐 <strong>লগইন করলে গ্রেড অ্যাকাউন্টে সেভ থাকবে</strong> — অন্য ফোন বা কম্পিউটারে লগইন করলেও একই টিক, পয়েন্ট আর গ্রেড পাবেন। লগইন ছাড়া এই ব্রাউজারেই সেভ থাকবে।</p>
+<button type="button" class="tg-btn tg-btn-fb" id="tgGoogle" style="min-height:50px">G&nbsp; Google দিয়ে লগইন করুন</button>
+<p style="margin:12px 0 0"><a href="profile">✉️ ইমেইল দিয়ে লগইন / নতুন অ্যাকাউন্ট খুলুন →</a></p>
+</div>
+<div class="tg-panel">
+<div class="tg-panel-head"><h3>👤 কার্ডে নাম</h3><small>লগইন থাকলে অটো বসবে</small></div>
+<div class="tg-name-opts">
+<button type="button" class="tg-name-opt on" data-tg-name-mode="account" aria-pressed="true">
+<strong>✓ অ্যাকাউন্টের নাম</strong><small id="tgAccountName">লগইন করলে অ্যাকাউন্টের নাম বসবে</small></button>
+<button type="button" class="tg-name-opt" data-tg-name-mode="custom" aria-pressed="false">
+<strong>কাস্টম নাম</strong><small>নিজের পছন্দমতো নাম</small></button>
+</div>
+<label class="sr-only" for="tgCustomName">কাস্টম নাম লিখুন</label>
+<input type="text" class="tg-custom-name" id="tgCustomName" maxlength="100"
+ placeholder="✏️ কাস্টম নাম লিখুন… (যেমন: ইমন) — ঐচ্ছিক" autocomplete="name">
+</div>
+<div class="tg-panel">
+<div class="tg-panel-head"><h3>🖼️ এলাকা অনুযায়ী ছবি</h3><small>কার্ডের ব্যাকগ্রাউন্ড</small></div>
+<div class="tg-area-row"><strong>ছবি বেছে নিন:</strong>{area_chips}</div>
+<p class="tg-area-credit" id="tgAreaCredit"></p>
+</div>
+<div class="tg-actions">
+<button type="button" class="tg-btn tg-btn-download" id="tgDownload">⬇️ কার্ড ডাউনলোড</button>
+<button type="button" class="tg-btn tg-btn-fb" id="tgShareFb">📤 ফেসবুকে শেয়ার</button>
+<button type="button" class="tg-btn tg-btn-copy" id="tgCaption">📋 ক্যাপশন কপি</button>
+</div>
+<p class="tg-status" id="tgStatus" aria-live="polite"></p>
+<p class="tg-save-note" id="tgSaveNote" aria-live="polite"></p>
+</div>
+</div>
+
+
+<section class="account-map" aria-label="গ্রেডের সঙ্গে যুক্ত টুল">
+<h2>🔗 এই গ্রেডের সঙ্গে যা যা যুক্ত</h2>
+<p class="account-map-sub">এখানে টিক দিলেই নিচের সব জায়গায় নিজে নিজে হিসাব বদলে যাবে — আলাদা করে কিছু লিখতে হবে না। লগইন থাকলে টিক, পয়েন্ট, ব্যাজ, গ্রুপ ট্রিপ, ডায়েরি ও রিমাইন্ডার অ্যাকাউন্টে সেভ থাকে।</p>
+<div class="st-group-nav">
+<a href="smart-tools#bangladesh-rank">🇧🇩 বাংলাদেশ র‍্যাংক</a>
+<a href="smart-tools#district-certificate">🏅 ৬৪ জেলা সার্টিফিকেট</a>
+<a href="smart-tools#my-map-poster">🗺️ আমার ম্যাপ পোস্টার</a>
+<a href="smart-tools#district-passport">🛂 জেলা পাসপোর্ট</a>
+<a href="smart-tools#district-badge-collection">🏅 জেলা ব্যাজ সংগ্রহ</a>
+<a href="smart-tools#travel-year-calendar">📅 ভ্রমণ বছর ক্যালেন্ডার</a>
+<a href="smart-tools#travel-year-recap">📅 বছর রিক্যাপ</a>
+<a href="smart-tools#friend-challenge-card">⚔️ চ্যালেঞ্জ কার্ড</a>
+<a href="smart-tools#travel-quiz-league">🏆 কুইজ লিগ</a>
+<a href="smart-tools#quiz-challenge">⚔️ কুইজ চ্যালেঞ্জ</a>
+<a href="smart-tools#district-quiz">🧠 জেলা কুইজ</a>
+<a href="smart-tools#travel-wishlist">🧳 ভ্রমণ উইশলিস্ট</a>
+<a href="smart-tools#travel-reward">⭐ রিওয়ার্ড পয়েন্ট</a>
+<a href="smart-tools#account-map">🔐 অ্যাকাউন্টে কী থাকে?</a>
+</div>
+</section>
+<h2 style="font-family:'Noto Serif Bengali',serif;color:#0b2547;margin:44px 0 4px">আরও মজা — তুলনা, র‍্যাংক, চ্যালেঞ্জ ও ব্যাজ</h2>
+<p style="color:#5b718c;margin:0">বন্ধুর সঙ্গে গ্রেড তুলনা করুন, নিজের জেলায় র‍্যাংক দেখুন, প্রতি মাসে চ্যালেঞ্জ শেষ করুন</p>
+<div class="tg-extra-grid">
+<div class="tg-panel tg-extra-card">
+<div class="tg-panel-head"><h3>👥 বন্ধুর সঙ্গে তুলনা</h3><small>ছবিসহ</small></div>
+<div id="tgCompare"></div>
+<div class="tg-extra-actions">
+<button type="button" class="tg-btn tg-btn-download" id="tgCompareLink">🔗 তুলনার লিংক পাঠান</button>
+<button type="button" class="tg-btn tg-btn-fb" id="tgCompareCardBtn">🖼️ শেয়ার কার্ড দেখুন</button>
+</div>
+<div class="tg-mini-stage" id="tgCompareStage" hidden>
+<canvas id="tgCompareCanvas" width="1080" height="1350" aria-label="বন্ধুর সঙ্গে গ্রেড তুলনার শেয়ার কার্ড"></canvas>
+<button type="button" class="tg-btn tg-btn-download" id="tgCompareDownload">⬇️ তুলনা কার্ড ডাউনলোড / শেয়ার</button>
+</div>
+</div>
+<div class="tg-panel tg-extra-card">
+<div class="tg-panel-head"><h3>🏆 জেলা অনুযায়ী র‍্যাংক</h3><small>লিডারবোর্ড</small></div>
+<label class="sr-only" for="tgDistrict">নিজের জেলা</label>
+<select id="tgDistrict" class="tg-district-select" aria-label="নিজের জেলা বেছে নিন"></select>
+<div id="tgRank"></div>
+<button type="button" class="tg-btn tg-btn-download" id="tgRankJoin">🏆 র‍্যাংকে যোগ দিন / আপডেট করুন</button>
+<p class="tg-extra-note">যোগ দিলে শুধু নাম, প্রোফাইল ছবি, জেলা আর পয়েন্ট বোর্ডে দেখাবে — ইমেইল নয়।</p>
+</div>
+<div class="tg-panel tg-extra-card">
+<div class="tg-panel-head"><h3>🎯 মাসিক চ্যালেঞ্জ</h3><small>প্রতি মাসে</small></div>
+<div id="tgChallenge"></div>
+</div>
+<div class="tg-panel tg-extra-card">
+<div class="tg-panel-head"><h3>🏅 নতুন জায়গার ব্যাজ</h3><small>শেয়ার করা যাবে</small></div>
+<div id="tgBadges"></div>
+<div class="tg-mini-stage" id="tgBadgeStage" hidden>
+<canvas id="tgBadgeCanvas" width="1080" height="1350" aria-label="নতুন জায়গার ব্যাজ শেয়ার কার্ড"></canvas>
+<button type="button" class="tg-btn tg-btn-download" id="tgBadgeDownload">⬇️ ব্যাজ কার্ড ডাউনলোড / শেয়ার</button>
+</div>
+</div>
+<div class="tg-panel tg-extra-card tg-extra-wide">
+<div class="tg-panel-head"><h3>🧭 ট্রিপ প্ল্যান থেকে অটো টিক</h3><small>এক ক্লিকে</small></div>
+<div id="tgAutoTick"></div>
+</div>
+</div>
+
+<h2 style="font-family:'Noto Serif Bengali',serif;color:#0b2547;margin:44px 0 4px">আরও নতুন — লিডারবোর্ড, গ্রুপ ট্রিপ, ছবি কুইজ, ডায়েরি ও রিমাইন্ডার</h2>
+<p style="color:#5b718c;margin:0">সবই অ্যাকাউন্টে সেভ থাকে (লগইন থাকলে) — না থাকলে এই ব্রাউজারে</p>
+<div class="tg-extra-grid">
+<div class="tg-panel tg-extra-card tg-extra-wide">
+<div class="tg-panel-head"><h3>👑 সাপ্তাহিক লিডারবোর্ড</h3><small>সেরা তিন ভ্রমণপ্রেমী</small></div>
+<div id="tgWeekly"></div>
+<p class="tg-extra-note">এই সপ্তাহে (সোমবার থেকে রবিবার) নতুন জায়গায় টিক দিলে সেই পয়েন্টেই সাপ্তাহিক অবস্থান হবে। রবিবার রাত ১২টায় নতুন সপ্তাহ শুরু হবে। র‍্যাংকে যোগ দেওয়া থাকলেই বোর্ডে নাম উঠবে।</p>
+</div>
+<div class="tg-panel tg-extra-card">
+<div class="tg-panel-head"><h3>👨‍👩‍👧‍👦 বন্ধুদের গ্রুপ ট্রিপ</h3><small>আমন্ত্রণ লিংকসহ</small></div>
+<div id="tgGroupTrip"></div>
+</div>
+<div class="tg-panel tg-extra-card">
+<div class="tg-panel-head"><h3>📸 ছবি দেখে জায়গা চিনুন</h3><small>ছবি কুইজ</small></div>
+<div id="tgPhotoQuiz"></div>
+</div>
+<div class="tg-panel tg-extra-card">
+<div class="tg-panel-head"><h3>📔 আমার ভ্রমণ ডায়েরি</h3><small>স্মৃতি সেভ করুন</small></div>
+<div id="tgDiary"></div>
+</div>
+<div class="tg-panel tg-extra-card">
+<div class="tg-panel-head"><h3>⏰ ভ্রমণ রিমাইন্ডার</h3><small>ছুটি ও ট্রিপ</small></div>
+<div id="tgReminder"></div>
+</div>
+</div>
+
+<div class="tg-seo" style="margin-top:44px">
+<h2>ভ্রমণ গ্রেড কীভাবে হিসাব হয়?</h2>
+<p>বাংলাদেশের ৬৪ জেলার সব {total_bn}টি পর্যটন স্থান এই তালিকায় আছে — কক্সবাজার, সেন্ট মার্টিন, সুন্দরবন, কুয়াকাটা, টাঙ্গুয়ার হাওর, জাফলং, শ্রীমঙ্গল থেকে শুরু করে প্রতিটা জেলার দর্শনীয় জায়গা, একটাও বাদ নেই। প্রতিটা জায়গার আলাদা পয়েন্ট: বিখ্যাত জায়গায় বেশি, ছোট জায়গায় কম — সব মিলিয়ে মোট ঠিক ১০০ পয়েন্ট। ঘোরা জায়গায় টিক দিলেই পয়েন্ট যোগ হয় আর জায়গাটা বাকি তালিকা থেকে সরে যায়; ৮০+ পয়েন্টে A+, ৭০+ A, ৬০+ A-, ৫০+ B, ৪০+ C, তার কমে D গ্রেড।</p>
+<p>কার্ডে আপনার নাম (লগইন থাকলে অ্যাকাউন্টের নাম, চাইলে কাস্টম নাম), গ্রেড, পয়েন্ট আর কয়টা জায়গা ঘুরেছেন — সব থাকে; এলাকা অনুযায়ী ব্যাকগ্রাউন্ড ছবিও বেছে নেওয়া যায়। লগইন থাকলে টিক আর গ্রেড আপনার অ্যাকাউন্টে সেভ থাকে। জায়গাগুলোর গাইড পড়তে <a href="famous">বিখ্যাত স্থান</a> ও <a href="explore">সব জায়গা একসাথে</a> দেখুন, নিজের ছবিতে কার্ড বানাতে <a href="photocard">ফটোকার্ড বানান</a>, বন্ধুর সঙ্গে গ্রেড তুলনা, জেলা র‍্যাংক, সাপ্তাহিক লিডারবোর্ড, মাসিক চ্যালেঞ্জ, নতুন জায়গার ব্যাজ, বন্ধুদের গ্রুপ ট্রিপ, ছবি দেখে জায়গা চেনা কুইজ, ভ্রমণ ডায়েরি আর ছুটির রিমাইন্ডারও আছে; আর জ্ঞান যাচাই করতে <a href="quiz">ভ্রমণ কুইজ</a> খেলুন।</p>
+<div class="tg-keywords">
+<span>ভ্রমণ গ্রেড</span><span>বাংলাদেশ পর্যটন স্থান তালিকা</span>
+<span>কয়টা জায়গা ঘুরেছেন</span><span>travel grade bangladesh</span>
+<span>Bangladesh tourist places checklist</span><span>সাপ্তাহিক লিডারবোর্ড</span><span>ছবি দেখে জায়গা চিনুন</span><span>ভ্রমণ ডায়েরি</span>
+</div>
+</div>
+</div></section>
+<div class="tg-modal" id="tgModal" hidden role="dialog" aria-modal="true" aria-label="গ্রেড কার্ড সেভ করুন">
+<div class="tg-modal-box">
+<h3 style="margin:0">📱 কার্ড সেভ করুন</h3>
+<p>ছবির উপর চেপে ধরে <strong>Save to Photos</strong> করুন।</p>
+<img id="tgModalImg" alt="আপনার ভ্রমণ গ্রেড কার্ড">
+<button type="button" class="tg-btn tg-btn-copy" id="tgModalClose">বন্ধ করুন</button>
+</div></div>
+"""
+    page = shell(title, desc, main_html, prefix="", current="travel-grade",
+                 canonical=f"{SITE}/travel-grade", og_type="website",
+                 image=f"{SITE}/images/home-cover.jpg",
+                 keywords=["আমার ভ্রমণ গ্রেড", "বাংলাদেশ পর্যটন স্থান তালিকা",
+                           "কয়টা জায়গা ঘুরেছেন", "travel grade bangladesh",
+                           "Bangladesh tourist places checklist",
+                           "Bangladesh travel grade", "ভ্রমণ গ্রেডিং"],
+                 jsonld=[{"@context": "https://schema.org", "@type": "WebApplication",
+                          "name": "আমার ভ্রমণ গ্রেড",
+                          "alternateName": "Travel Grade Bangladesh",
+                          "url": f"{SITE}/travel-grade", "inLanguage": "bn",
+                          "applicationCategory": "TravelApplication",
+                          "operatingSystem": "Web",
+                          "description": desc,
+                          "publisher": ORG,
+                          "offers": {"@type": "Offer", "price": "0",
+                                     "priceCurrency": "BDT"}},
+                         {"@context": "https://schema.org", "@type": "ItemList",
+                          "name": "বাংলাদেশের সব পর্যটন স্থান — ভ্রমণ গ্রেডের তালিকা",
+                          "numberOfItems": len(places),
+                          "itemListElement": [
+                              {"@type": "ListItem", "position": i + 1,
+                               "name": p["name"],
+                               "url": f"{SITE}/posts/{p['slug']}"}
+                              for i, p in enumerate(places[:30])]},
+                         breadcrumb_ld([("হোম", SITE + "/"),
+                                        ("আমার ভ্রমণ গ্রেড", f"{SITE}/travel-grade")])],
+                 extra_tail=('<script src="js/holidays.js?v=20261221future17" defer></script>'
+                             '<script src="js/travel-grade-data.js?v=20261221future17" defer></script>'
+                             '<script src="js/travel-grade.js?v=20261221future17" defer></script>\n'))
+    (ROOT / "travel-grade.html").write_text(page, encoding="utf-8")
+    print(f"travel-grade: {len(places)} places, points sum "
+          f"{sum(p['points'] for p in places):.2f}")
+    return len(places)
+
+
+
+# ===== স্মার্ট টুলসের গ্রুপ (সম্পর্কিত টুল একসাথে) =====
+# নতুন টুল যোগ হলে তার id এখানে ঠিক গ্রুপে বসাতে হবে; না বসালে
+# শেষ গ্রুপে যাবে আর build-এ সতর্কবার্তা ছাপা হবে।
+SMART_GROUPS = [
+    ("group-plan", "🧭", "প্ল্যান, রুট ও গাইড",
+     "কোথায় যাবেন, কবে যাবেন, কীভাবে যাবেন — যাত্রার আগের সব প্ল্যান একসাথে।",
+     ["travel-wishlist", "packing-list", "travel-mood-card", "ai-budget-plan", "route-map", "river-plan",
+      "festival-calendar", "local-events", "calendar-share", "trip-note",
+      "travel-companion", "crowd-meter", "local-guide", "food-map-tool",
+      "voice-guide"],
+     [("where-today", "🧭 আজ কোথায় যাব?"), ("planner", "🗺️ ট্রিপ প্ল্যানার"),
+      ("map", "🗺️ মানচিত্র")]),
+    ("group-weather", "🌦️", "আবহাওয়া, আকাশ ও নিরাপত্তা",
+     "যাওয়ার আগে আবহাওয়া দেখুন, সূর্যোদয়-তারা দেখার সময় জানুন, বিপদে SOS।",
+     ["weather-alert", "local-weather-report", "sunrise-timer", "star-map",
+      "emergency-sos", "offline-map"],
+     [("emergency", "🆘 জরুরি নম্বর"), ("public-holidays", "📅 সরকারি ছুটি")]),
+    ("group-hotel", "🏨", "হোটেল ও খরচ",
+     "থাকার জায়গা বাছুন, বন্ধুদের খরচ ভাগ করুন, বাজেট পেরোলেই খবর পান।",
+     ["hotel-compare", "expense-split", "trip-budget-alert"],
+     [("hotels", "🏨 হোটেল তালিকা"), ("calculator", "🧮 খরচ ক্যালকুলেটর")]),
+    ("group-photo", "📸", "ছবি, কার্ড ও গল্প",
+     "নিজের ছবি দিয়ে কার্ড-পোস্টার বানিয়ে ফেসবুকে শেয়ার করুন — ছবি ফোনেই থাকে।",
+     ["travel-cinema-card", "photo-caption-card", "my-trip-card", "my-best-photo", "ar-postcard", "photo-poster", "photo-filter", "photo-location-tag",
+      "photo-album", "photo-recognize", "photo-contest", "travel-story",
+      "weekly-best-story"],
+     [("photocard", "🖼️ ফটোকার্ড বানান"), ("gallery", "📸 গ্যালারি")]),
+    ("group-grade", "🏆", "গ্রেড, র‍্যাংক ও খেলা",
+     "ঘোরা জায়গায় টিক দিলেই গ্রেড — সেখান থেকেই র‍্যাংক, সার্টিফিকেট, ম্যাপ পোস্টার আর রিক্যাপ তৈরি হয়।",
+     ["bangladesh-rank", "district-certificate", "my-map-poster", "district-passport",
+      "district-badge-collection", "travel-year-calendar", "travel-year-recap", "friend-challenge", "friend-challenge-card",
+      "travel-quiz-league", "quiz-challenge", "district-quiz", "travel-reward", "friend-review"],
+     [("travel-grade", "🏆 আমার ভ্রমণ গ্রেড"), ("quiz", "🧠 ভ্রমণ কুইজ"),
+      ("profile", "👤 আমার প্রোফাইল")]),
+    ("group-friends", "👨‍👩‍👧‍👦", "বন্ধুদের সঙ্গে",
+     "ট্রিপের কথা আর লাইভ লোকেশন — শুধু আমন্ত্রিত, লগইন করা বন্ধুদের সঙ্গে।",
+     ["group-chat", "friend-location-share"],
+     [("travel-grade", "👨‍👩‍👧‍👦 গ্রুপ ট্রিপ ও ডায়েরি")]),
+]
+
+# প্রতিটা কার্ডের মাথায় ব্যাজ: অ্যাকাউন্টে সেভ / লগইন লাগবে / ফোনে থাকবে / লিংক / লাইভ
+SMART_BADGES = {
+    "travel-wishlist": ("account", "🔐 লগইন থাকলে অ্যাকাউন্টে সেভ · খরচ আনুমানিক"),
+    "packing-list": ("account", "🔐 টিক অ্যাকাউন্টে সেভ (লগইন থাকলে)"),
+    "travel-mood-card": ("account", "🔐 সেটিং অ্যাকাউন্টে সেভ (লগইন থাকলে)"),
+    "ai-budget-plan": ("free", "🧮 খরচ আনুমানিক — যাওয়ার আগে যাচাই করুন"),
+    "route-map": ("free", "🗺️ দূরত্ব-সময় আনুমানিক — যাচাই করুন"),
+    "river-plan": ("free", "⛴️ ভাড়া আনুমানিক — ঘাটে যাচাই করুন"),
+    "festival-calendar": ("free", "📅 লগইন ছাড়াই চলবে"),
+    "local-events": ("free", "🎪 লগইন ছাড়াই চলবে"),
+    "calendar-share": ("account", "🔐 অ্যাকাউন্টে সেভ · 🔗 লিংকে বন্ধুদের পাঠান"),
+    "trip-note": ("account", "🔐 লগইন থাকলে অ্যাকাউন্টে সেভ"),
+    "travel-companion": ("link", "🔗 লিংক পাঠিয়ে বন্ধুর প্ল্যানের সঙ্গে মিল"),
+    "crowd-meter": ("free", "👥 আনুমানিক ধারণা — লাইভ তথ্য নয়"),
+    "local-guide": ("free", "🧭 লগইন ছাড়াই চলবে"),
+    "food-map-tool": ("free", "🍽️ লগইন ছাড়াই চলবে"),
+    "voice-guide": ("free", "🎧 লগইন ছাড়াই চলবে"),
+    "weather-alert": ("live", "🌐 লাইভ আবহাওয়া · জেলা এই ব্রাউজারে সেভ"),
+    "local-weather-report": ("live", "🌐 লাইভ আবহাওয়া (Open-Meteo)"),
+    "sunrise-timer": ("phone", "📱 রিমাইন্ডার এই ব্রাউজারে সেভ"),
+    "star-map": ("live", "🌐 মেঘের লাইভ পূর্বাভাসসহ"),
+    "emergency-sos": ("free", "🆘 লগইন ছাড়াই · এক চাপে ৯৯৯"),
+    "offline-map": ("phone", "📱 অফলাইন প্যাক এই ব্রাউজারে সেভ"),
+    "hotel-compare": ("free", "🏨 দাম আনুমানিক — বুকের আগে ফোনে যাচাই করুন"),
+    "expense-split": ("phone", "📱 হিসাব এই ব্রাউজারে সেভ"),
+    "trip-budget-alert": ("account", "🔐 লগইন থাকলে অ্যাকাউন্টে সেভ"),
+    "travel-cinema-card": ("account", "🔐 লেখা অ্যাকাউন্টে সেভ · 📱 ছবি ফোনেই থাকবে · খরচ আনুমানিক"),
+    "photo-caption-card": ("account", "🔐 সেটিং অ্যাকাউন্টে সেভ · 📱 ছবি ফোনেই থাকবে"),
+    "my-trip-card": ("account", "🔐 লেখা অ্যাকাউন্টে সেভ · 📱 ছবি ফোনেই থাকবে · খরচ আনুমানিক"),
+    "my-best-photo": ("account", "🔐 ভোট-রেটিং অ্যাকাউন্টে সেভ · 📱 ছবি ফোনেই থাকবে · 🔗 ভোটের লিংক"),
+    "ar-postcard": ("phone", "📱 ছবি এই ফোনেই থাকবে"),
+    "photo-poster": ("phone", "📱 ছবি এই ফোনেই থাকবে"),
+    "photo-filter": ("phone", "📱 ছবি এই ফোনেই থাকবে"),
+    "photo-location-tag": ("phone", "📱 ছবি এই ফোনেই থাকবে"),
+    "photo-album": ("phone", "📱 ছবি এই ফোনেই থাকবে"),
+    "photo-recognize": ("phone", "📱 ছবি এই ফোনেই থাকবে"),
+    "photo-contest": ("phone", "📱 ছবি ও ভোট এই ব্রাউজারে থাকে"),
+    "travel-story": ("account", "🔐 লেখা অ্যাকাউন্টে সেভ · ছবি ফোনে থাকে"),
+    "weekly-best-story": ("account", "🔐 গল্প-ভোট-রেটিং অ্যাকাউন্টে সেভ · 🔗 বন্ধুর গল্প ও ভোট লিংকে আসে"),
+    "bangladesh-rank": ("account", "🔐 গ্রেড অ্যাকাউন্ট থেকে · বোর্ডে যোগ দিলে নাম-ছবি-পয়েন্ট সবাই দেখবে"),
+    "district-certificate": ("account", "🔐 গ্রেড অ্যাকাউন্ট থেকে তৈরি হয়"),
+    "my-map-poster": ("account", "🔐 ঘোরা জেলা অ্যাকাউন্ট থেকে আসে"),
+    "district-passport": ("account", "🔐 স্ট্যাম্প অ্যাকাউন্টের ঘোরা জেলা ও গ্রেডের টিক থেকে · নিজের স্ট্যাম্প অ্যাকাউন্টে সেভ"),
+    "district-badge-collection": ("account", "🔐 ব্যাজ অ্যাকাউন্টের ঘোরা জেলা ও গ্রেডের টিক থেকে তৈরি"),
+    "travel-year-calendar": ("account", "🔐 টিকের তারিখ অ্যাকাউন্ট থেকে · পরিকল্পনা অ্যাকাউন্টে সেভ"),
+    "travel-year-recap": ("account", "🔐 টিকের তারিখ অ্যাকাউন্ট থেকে আসে"),
+    "friend-challenge": ("link", "🔗 চ্যালেঞ্জ লিংক বন্ধুকে পাঠান"),
+    "friend-challenge-card": ("link", "🔗 চ্যালেঞ্জ লিংক বন্ধুকে পাঠান"),
+    "travel-quiz-league": ("login", "👤 কুইজে লগইন লাগবে · সেরাদের নাম-ছবি-পয়েন্ট সবাই দেখবে"),
+    "quiz-challenge": ("account", "🔐 ইতিহাস অ্যাকাউন্টে সেভ (লগইন থাকলে) · 🔗 চ্যালেঞ্জ লিংক বন্ধুকে পাঠান"),
+    "district-quiz": ("account", "🔐 স্কোর অ্যাকাউন্টে সেভ (লগইন থাকলে)"),
+    "travel-reward": ("account", "🔐 পয়েন্ট অ্যাকাউন্টে সেভ (লগইন থাকলে)"),
+    "friend-review": ("account", "🔐 অ্যাকাউন্টে সেভ · 🔗 লিংকে বন্ধুর রিভিউ যোগ হয়"),
+    "group-chat": ("login", "👤 লগইন লাগবে · শুধু আমন্ত্রিত বন্ধুরা"),
+    "friend-location-share": ("login", "👤 লগইন + অনুমতি লাগবে · শেয়ার বন্ধ করলেই অবস্থান মুছে যায়"),
+}
+
+ACCOUNT_MAP_HTML = """
+<section class="account-map" id="account-map" aria-label="আমার অ্যাকাউন্টে কী কী থাকে">
+<h2>🔐 আমার অ্যাকাউন্টে কী কী থাকে?</h2>
+<p class="account-map-sub">একই অ্যাকাউন্টে সব যুক্ত — লগইন করে যা সেভ করবেন, অন্য ফোনে লগইন করলেও ফিরে পাবেন। লগইন না থাকলে বেশিরভাগ জিনিস শুধু এই ব্রাউজারেই সেভ থাকে।</p>
+<div class="account-map-grid">
+<div class="account-map-box account-map-save">
+<h3>🔐 লগইন থাকলে অ্যাকাউন্টে সেভ</h3>
+<ul>
+<li><a href="travel-grade">ভ্রমণ গ্রেড</a> — ঘোরা জায়গার টিক, পয়েন্ট, গ্রেড, ব্যাজ ও মাসের চ্যালেঞ্জ</li>
+<li><a href="quiz">কুইজের স্কোর</a> ও খেলার ইতিহাস</li>
+<li><a href="photocard">কার্ডের হিস্ট্রি</a> — বানানো পোস্টার/কার্ডের তালিকা</li>
+<li>ঘোরা জেলা, দেশ ও জেলার ছবি (<a href="profile">প্রোফাইল</a>)</li>
+<li>গ্রুপ ট্রিপ, ভ্রমণ ডায়েরির লেখা, রিমাইন্ডার ও ছবি কুইজের স্কোর</li>
+<li><a href="#travel-reward">রিওয়ার্ড পয়েন্ট</a>, <a href="#calendar-share">ক্যালেন্ডার</a>, <a href="#trip-budget-alert">বাজেট</a> ও <a href="#friend-review">রিভিউ</a></li>
+<li><a href="#trip-note">ট্রিপ নোট</a> ও <a href="#travel-story">ভ্রমণ গল্পের লেখা</a></li>
+<li><a href="#travel-wishlist">ভ্রমণ উইশলিস্ট</a>, <a href="#district-quiz">জেলা কুইজের স্কোর</a> ও <a href="#photo-caption-card">ক্যাপশন কার্ডের সেটিং</a></li>
+<li><a href="#packing-list">প্যাকিং লিস্টের টিক</a>, <a href="#my-trip-card">ট্রিপ কার্ডের লেখা</a>, <a href="#my-best-photo">সেরা ছবির ভোট-রেটিং</a> ও <a href="#weekly-best-story">সপ্তাহের সেরা গল্পের ভোট-রেটিং</a></li>
+<li><a href="posts/">সব পোস্টে আমার স্টার রেটিং</a> — এক পোস্টে একটাই, পরে বদলানো/সরানো যায়</li>
+<li>র‍্যাংক, সার্টিফিকেট, রিক্যাপ, মুড, ম্যাপ পোস্টার, <a href="#district-passport">জেলা পাসপোর্টের</a> স্ট্যাম্প, <a href="#district-badge-collection">জেলা ব্যাজ</a> ও <a href="#travel-year-calendar">বছর ক্যালেন্ডার</a></li>
+<li><a href="#travel-cinema-card">ভ্রমণ সিনেমা কার্ডের</a> লেখা (ছবি ফোনেই থাকে)</li>
+<li><a href="#quiz-challenge">কুইজ চ্যালেঞ্জের</a> নাম ও ইতিহাস — বন্ধুর সঙ্গে স্কোরের হিসাব</li>
+</ul>
+</div>
+<div class="account-map-box account-map-login">
+<h3>👤 লগইন লাগবেই</h3>
+<ul>
+<li><a href="quiz">ভ্রমণ কুইজ</a> খেলা ও স্কোর সেভ</li>
+<li><a href="#group-chat">বন্ধুদের গ্রুপ চ্যাট</a></li>
+<li><a href="#friend-location-share">বন্ধুর লোকেশন শেয়ার</a> (অনুমতিসহ)</li>
+<li>র‍্যাংক বোর্ড ও <a href="#travel-quiz-league">কুইজ লিগে</a> নিজের অবস্থান</li>
+<li><a href="posts/">পোস্টে স্টার রেটিং</a> দেওয়া, বদলানো ও সরানো</li>
+</ul>
+<h3 style="margin-top:16px">🌐 সবাই যা দেখতে পায়</h3>
+<ul>
+<li>লিডারবোর্ডে শুধু নাম, ছবি, গ্রেড ও পয়েন্ট — <b>ইমেইল কখনো নয়</b></li>
+<li>জেলা র‍্যাংকে নাম ওঠে শুধু নিজে যোগ দিলে</li>
+<li>পোস্টের গড় রেটিং ও মোট রেটিংয়ের সংখ্যা — কে কত দিয়েছেন তা নয়</li>
+</ul>
+</div>
+<div class="account-map-box account-map-phone">
+<h3>📱 শুধু এই ফোনে / ব্রাউজারে</h3>
+<ul>
+<li>নিজের ছবি — পোস্টার, ফিল্টার, অ্যালবাম, ট্যাগ, সেরা ছবি, গল্প ও ডায়েরির ছবি সার্ভারে যায় না</li>
+<li><a href="#offline-map">অফলাইন প্যাক</a> ও <a href="#photo-contest">ছবি প্রতিযোগিতার</a> ছবি-ভোট</li>
+<li><a href="#expense-split">খরচ ভাগের</a> হিসাব, আবহাওয়ার জেলা ও সূর্যোদয়ের রিমাইন্ডার</li>
+<li>সম্প্রতি দেখা জায়গা ও সেভ করা জায়গা</li>
+</ul>
+</div>
+</div>
+<p class="account-map-flow"><b>একটার সঙ্গে আরেকটা যুক্ত:</b> গ্রেডে টিক দিলে → র‍্যাংক, সার্টিফিকেট, ম্যাপ পোস্টার, জেলা পাসপোর্টের স্ট্যাম্প, জেলা ব্যাজ, বছর ক্যালেন্ডার ও রিক্যাপ নিজে নিজে তৈরি হয় · কুইজ খেললে → কুইজ লিগে অবস্থান ও রিওয়ার্ড পয়েন্ট · উইশলিস্টের জায়গা ঘোরা হলে → গ্রেডে টিক ও ব্যাজ · কার্ড বানালে → হিস্ট্রি অ্যাকাউন্টে জমা হয় · ট্রিপ প্ল্যান শেষ হলে → জায়গায় অটো টিক ও ব্যাজ · প্যাকিং শেষ হলে → ট্রিপ কার্ড শেয়ার করে রওনা · সেরা ছবিতে বন্ধুর ভোট এলে → সেরা ছবির কার্ড নিজে নিজে বদলে যায় · ভ্রমণ গল্প লিখলে → সপ্তাহের সেরা গল্পে এনে ভোট নেওয়া যায় · কুইজ চ্যালেঞ্জে বন্ধু ফেরত লিংক পাঠালে → দুজনের স্কোর VS কার্ডে দেখা যায়।</p>
+</section>
+"""
+
+
+def _organize_smart_tools(main_html):
+    """স্মার্ট টুলসের কার্ডগুলো সম্পর্কিত গ্রুপে সাজায়, গ্রুপ নেভ,
+    অ্যাকাউন্ট ম্যাপ ও প্রতিটা কার্ডে অ্যাকাউন্ট ব্যাজ বসায়।"""
+    starts = [(m.start(), m.group(1)) for m in
+              re.finditer(r'<div class="st-card[^"]*" id="([a-z0-9-]+)">',
+                          main_html)]
+    if not starts:
+        return main_html
+    tail_marker = '\n</div>\n<div class="tg-seo"'
+    tail_at = main_html.rfind(tail_marker)
+    head = main_html[:starts[0][0]]
+    tail = main_html[tail_at:] if tail_at != -1 else ""
+    cards = {}
+    for i, (pos, cid) in enumerate(starts):
+        end = starts[i + 1][0] if i + 1 < len(starts) else tail_at
+        cards[cid] = main_html[pos:end].rstrip() + "\n"
+    grouped = [cid for _g in SMART_GROUPS for cid in _g[4]]
+    unknown = [cid for cid in cards if cid not in grouped]
+    if unknown:
+        print(f"smart-tools: গ্রুপে নেই এমন টুল শেষ গ্রুপে গেল: {unknown}")
+    bn = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+    nav = ['<nav class="st-group-nav" aria-label="টুলের গ্রুপ">']
+    for gid, icon, name, _desc, ids, _links in SMART_GROUPS:
+        nav.append(f'<a href="#{gid}">{icon} {name} '
+                   f'<span>{str(len(ids)).translate(bn)}টি</span></a>')
+    nav.append('<a href="#account-map">🔐 অ্যাকাউন্টে কী থাকে?</a></nav>')
+    # হিরোর লম্বা চিপ-তালিকার বদলে গ্রুপ চিপ
+    chips = ('<div class="st-chips">' + "".join(
+        f'<a href="#{gid}">{icon} {name}</a>'
+        for gid, icon, name, _d, _i, _l in SMART_GROUPS) +
+        '<a href="#account-map">🔐 অ্যাকাউন্টে কী থাকে?</a></div>')
+    head = re.sub(r'<div class="st-chips">.*?</div>', chips, head, count=1,
+                  flags=re.S)
+    head = head.replace('<div class="st-grid">',
+                        "".join(nav) + ACCOUNT_MAP_HTML +
+                        '<div class="st-grid">', 1)
+    out = [head]
+    for gi, (gid, icon, name, desc, ids, links) in enumerate(SMART_GROUPS):
+        use = list(ids) + (unknown if gi == len(SMART_GROUPS) - 1 else [])
+        link_html = " · ".join(
+            f'<a href="{href}">{label} →</a>' for href, label in links)
+        out.append(
+            f'<div class="st-group-head" id="{gid}">'
+            f'<h2>{icon} {name} <span class="st-group-count">'
+            f'{str(len(use)).translate(bn)}টি টুল</span></h2>'
+            f'<p>{desc}</p>'
+            f'<p class="st-group-links">সম্পর্কিত: {link_html}</p></div>\n')
+        for cid in use:
+            card = cards.get(cid)
+            if not card:
+                print(f"smart-tools: কার্ড পাওয়া যায়নি: {cid}")
+                continue
+            badge = SMART_BADGES.get(cid)
+            if badge and 'st-account-badge' not in card:
+                card = card.replace(
+                    "</h2>",
+                    f'</h2><p class="st-account-badge st-badge-{badge[0]}">'
+                    f'{badge[1]}</p>', 1)
+            out.append(card)
+    out.append(tail)
+    return "".join(out)
+
+
+def build_smart_tools(posts):
+    """স্মার্ট ভ্রমণ টুলস (/smart-tools): AR পোস্টকার্ড, ভয়েস গাইড,
+    অফলাইন ম্যাপ/প্যাক, খাবার ম্যাপ ও ছবি থেকে জায়গা চেনা।
+    ডেটা js/smart-tools-data.js (সাইটের দর্শনীয় পোস্ট থেকে);
+    কাজ js/smart-tools.js-এ, সব ব্রাউজারেই চলে।"""
+    # অডিট ঠিক: টুলের JS এক bundle-এ (আগে ১৫+ আলাদা script ছিল);
+    # ডেটা ফাইলগুলো আলাদা থাকে, bundle সব ডেটার পরে লোড হয়।
+    _bundle_parts = ["smart-tools.js"] + [
+        f"future{n}-tools.js" for n in (5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20)]
+    _bundle = ["// Smart Tools bundle — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না"]
+    for _name in _bundle_parts:
+        _f = ROOT / "js" / _name
+        if _f.exists():
+            _bundle.append(f"\n/* ==== js/{_name} ==== */\n" + _f.read_text(encoding="utf-8"))
+    (ROOT / "js" / "smart-tools-bundle.js").write_text("\n".join(_bundle), encoding="utf-8")
+    places = []
+    for post in posts or []:
+        district = re.sub(r"\s*\(.*?\)\s*$", "", post.get("district", "")).strip()
+        if post.get("category") != "দর্শনীয় স্থান" or district not in DISTRICT_DIVISION:
+            continue
+        cover = card_img_url(post["cover"]) if post.get("cover") and not post["cover"].lower().split("?")[0].endswith(".svg") else ""
+        desc = re.sub(r"\s+", " ", strip_md_links(post.get("description", ""))).strip()
+        body = re.sub(r"\s+", " ", strip_md(post.get("body", ""))).strip()
+        places.append({
+            "slug": post["slug"],
+            "name": re.sub(r"\s+বন্ধ$", "", _quiz_place_name(post["title"])) or post["title"],
+            "district": district,
+            "districtSlug": DISTRICT_SLUG.get(district, ""),
+            "division": DISTRICT_DIVISION[district],
+            "desc": desc[:220],
+            # voice-এ desc আবার নয় (js/smart-tools.js desc+voice মিলিয়ে পড়ে)
+            "voice": body[:650],
+            "img": cover or "",
+            "credit": strip_md_links(post.get("cover_credit", "")) if cover else "",
+        })
+    places.sort(key=lambda x: (x["district"], x["name"]))
+    # Future5: জেলার স্থানাঙ্ক (আবহাওয়া) js/weather.js থেকে, হোটেলের
+    # হালকা তালিকা (তুলনার জন্য) js/hotels-data.js থেকে — আসল ডেটাই,
+    # নতুন দাম/রেটিং বানানো হয় না।
+    _coords = {}
+    _weather = ROOT / "js" / "weather.js"
+    if _weather.exists():
+        for _m in re.finditer(r'\["([^"]+)",\s*"[a-z-]+",\s*([0-9.]+),\s*([0-9.]+)\]',
+                              _weather.read_text(encoding="utf-8")):
+            if _m.group(1) in DISTRICT_DIVISION:
+                _coords[_m.group(1)] = [float(_m.group(2)), float(_m.group(3))]
+    districts = [{"name": d, "slug": DISTRICT_SLUG.get(d, ""),
+                  "division": DISTRICT_DIVISION[d],
+                  "lat": (_coords.get(d) or [None, None])[0],
+                  "lng": (_coords.get(d) or [None, None])[1]}
+                 for d in DISTRICT_DIVISION]
+    hotels = []
+    _hotel_js = ROOT / "js" / "hotels-data.js"
+    if _hotel_js.exists():
+        try:
+            _txt = _hotel_js.read_text(encoding="utf-8")
+            _arr = json.loads(_txt[_txt.index("["):_txt.rindex("]") + 1])
+            for h in _arr:
+                hotels.append({
+                    "n": h.get("name", ""), "d": h.get("district", ""),
+                    "a": h.get("area", ""), "p": h.get("price", ""),
+                    "pm": h.get("priceMin"), "px": h.get("priceMax"),
+                    "s": h.get("star"), "t": h.get("tel", ""),
+                    "ph": h.get("phone", ""), "ty": h.get("type", "")})
+        except Exception as _e:
+            print(f"smart-tools hotels parse failed: {_e}")
+    # Future6: নদী ভ্রমণ প্ল্যানের রুট সাইটের নিজের লঞ্চ পেজ (launch.html)
+    # থেকেই পড়া হয় — ভাড়া/সময় নতুন করে বানানো হয় না।
+    river_routes = []
+    _launch = ROOT / "launch.html"
+    if _launch.exists():
+        _lt = _launch.read_text(encoding="utf-8")
+        for _m in re.finditer(
+                r'<article class="info-card" data-type="(day|night)"[^>]*>(.*?)</article>',
+                _lt, re.S):
+            _card = _m.group(2)
+            def _txt(pat, _c=_card):
+                _mm = re.search(pat, _c, re.S)
+                return re.sub(r"\s+", " ",
+                              re.sub(r"<[^>]+>", "", _mm.group(1))).strip() if _mm else ""
+            _facts = {}
+            for _dt, _dd in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>",
+                                       _card, re.S):
+                _facts[re.sub(r"<[^>]+>", "", _dt).strip()] = re.sub(
+                    r"\s+", " ", re.sub(r"<[^>]+>", "", _dd)).strip()
+            river_routes.append({
+                "type": _m.group(1),
+                "title": _txt(r"<h3>(.*?)</h3>"),
+                "ghat": _txt(r'class="info-sub">(.*?)</p>').replace(
+                    "নামার ঘাট:", "").strip(),
+                "from": _facts.get("ছাড়ার জায়গা", ""),
+                "depart": _facts.get("সাধারণত ছাড়ে", ""),
+                "duration": _facts.get("সময় লাগে", ""),
+                "deck": _facts.get("ডেক ভাড়া", ""),
+                "cabin": _facts.get("কেবিন ভাড়া", ""),
+                "note": _txt(r'class="info-note">(.*?)</p>'),
+            })
+    (ROOT / "js" / "smart-tools-data.js").write_text(
+        "// স্মার্ট ভ্রমণ টুলসের ডেটা — tools/build_posts.py দিয়ে সাইটের পোস্ট থেকে তৈরি, হাতে বদলাবেন না\n"
+        "window.SMART_TOOLS = " + json.dumps(
+            {"places": places, "districts": districts, "hotels": hotels,
+             "riverRoutes": river_routes},
+            ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+    bn_digits = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+    total_bn = str(len(places)).translate(bn_digits)
+    title = "স্মার্ট ভ্রমণ টুলস — কুইজ চ্যালেঞ্জ, সিনেমা কার্ড, জেলা ব্যাজ"
+    desc = ("বন্ধুকে কুইজ চ্যালেঞ্জ পাঠান — একই ১০ প্রশ্নে কে বেশি জানে বাংলাদেশ, নিজের ছবিতে ভ্রমণ সিনেমা কার্ড বানান, ঘোরা জেলার ব্যাজ সংগ্রহ করুন, ১২ মাসের ভ্রমণ বছর ক্যালেন্ডার শেয়ার করুন, জেলা পাসপোর্টে স্ট্যাম্প জমান, "
+            "সাপ্তাহিক কুইজ লিগের পোডিয়াম, আমার ম্যাপ "
+            "পোস্টার, বাংলাদেশ র‍্যাংক, ৬৪ জেলা সার্টিফিকেট, রুট ম্যাপ, "
+            "AR পোস্টকার্ড, ভয়েস গাইড আর জরুরি SOS — সব ফ্রি।")
+    main_html = f"""
+<section class="st-hero"><div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › স্মার্ট ভ্রমণ টুলস</p>
+<h1>স্মার্ট ভ্রমণ টুলস</h1>
+<p class="st-hero-sub">ক্যামেরা ধরলেই জায়গার গল্পসহ AR পোস্টকার্ড, হাঁটতে হাঁটতে বাংলায় ভয়েস গাইড, ইন্টারনেট ছাড়া অফলাইন প্যাক, জেলার বিখ্যাত খাবার আর ছবি থেকে জায়গা চেনা, সূর্যোদয়ের কাউন্টডাউন, তারা দেখার রাত, নদীপথের প্ল্যান, উৎসবের ছুটি, সাপ্তাহিক ছবি প্রতিযোগিতা, বাজেট বললেই দিন অনুযায়ী প্ল্যান, ভিড়ের আনুমানিক ধারণা, ছুটি-উৎসবের দিন, ছবির ফিল্টার, বন্ধুর প্ল্যানের সঙ্গে মিল, ট্রিপের তারিখ ক্যালেন্ডারে শেয়ার, যাওয়ার আগে জেলার আবহাওয়া রিপোর্ট, ছবিতে লোকেশন ট্যাগ, বাজেটের খরচে অ্যালার্ট আর বন্ধুদের রিভিউ — {total_bn}টি দর্শনীয় জায়গা নিয়ে, সবই ফ্রি।</p>
+<div class="st-chips"><span>📸 AR পোস্টকার্ড</span><span>🎧 ভয়েস গাইড</span><span>🗺️ অফলাইন ম্যাপ</span><span>🍽️ খাবার ম্যাপ</span><span>🔍 ছবি থেকে জায়গা</span><span>🌦️ আবহাওয়া অ্যালার্ট</span><span>🏨 হোটেল তুলনা</span><span>🧮 খরচ ভাগ</span><span>🆘 জরুরি SOS</span><span>🧭 স্থানীয় গাইড</span><span>🌅 সূর্যোদয় টাইমার</span><span>🔭 তারা ম্যাপ</span><span>⛴️ নদী প্ল্যান</span><span>🎉 উৎসব ক্যালেন্ডার</span><span>📸 ছবি প্রতিযোগিতা</span><span>🤖 বাজেট প্ল্যান</span><span>👥 ভিড় মিটার</span><span>🎪 স্থানীয় ইভেন্ট</span><span>🎨 ছবি ফিল্টার</span><span>🧑‍🤝‍🧑 ভ্রমণ সঙ্গী</span><span>💬 গ্রুপ চ্যাট</span><span>⭐ পয়েন্ট রিওয়ার্ড</span><span>📅 ক্যালেন্ডার শেয়ার</span><span>🌦️ আবহাওয়া রিপোর্ট</span><span>📍 লোকেশন ট্যাগ</span><span>🔔 বাজেট অ্যালার্ট</span><span>⭐ বন্ধু রিভিউ</span><span>🇧🇩 বাংলাদেশ র‍্যাংক</span><span>⚔️ চ্যালেঞ্জ কার্ড</span><span>🏅 ৬৪ জেলা সার্টিফিকেট</span><span>📅 বছর রিক্যাপ</span><span>🖼️ ছবি থেকে পোস্টার</span><span>🌊 ভ্রমণ মুড কার্ড</span><span>🏆 কুইজ লিগ</span><span>🗺️ আমার ম্যাপ পোস্টার</span></div>
+</div></section>
+<section class="section"><div class="container">
+<div class="st-grid">
+
+<div class="st-card st-card-wide" id="ar-postcard">
+<h2>📸 এআর পোস্টকার্ড</h2>
+<p>জায়গা বেছে ক্যামেরা চালু করুন — পর্দায় জায়গার নাম, লোকেশন আর ছোট গল্প ভেসে উঠবে। কার্ড ডাউনলোড/শেয়ার করলে ছবির ওপর লোগো ও vromonargolpo.com থাকবে (বদলানো যাবে না)। ক্যামেরা না থাকলে ছবি আপলোড করুন। ছবি সার্ভারে যায় না।</p>
+<label>জায়গা বেছে নিন<select id="stArPlace" aria-label="AR পোস্টকার্ডের জায়গা"></select></label>
+<div class="st-ar-stage">
+<video id="stArVideo" playsinline muted hidden aria-label="ক্যামেরার ছবি"></video>
+<img id="stArPhoto" alt="আপলোড করা ছবি" hidden>
+<div class="st-ar-overlay" id="stArOverlay"></div>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-blue" id="stArStart">📷 ক্যামেরা চালু করুন</button>
+<button type="button" class="st-btn" id="stArStop">ক্যামেরা বন্ধ</button>
+<button type="button" class="st-btn st-btn-main" id="stArDownload">⬇️ কার্ড ডাউনলোড / শেয়ার</button>
+</div>
+<label>অথবা ছবি আপলোড করুন<input type="file" id="stArUpload" accept="image/*"></label>
+<p class="st-status" id="stArStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card" id="voice-guide">
+<h2>🎧 ভয়েস গাইড</h2>
+<p>জায়গা বেছে শুনুন — গাইডের সারাংশ বাংলায় পড়ে শোনাবে। হাঁটতে হাঁটতে শোনার জন্য।</p>
+<label>জায়গা বেছে নিন<select id="stVoicePlace" aria-label="ভয়েস গাইডের জায়গা"></select></label>
+<label>গতি<select id="stVoiceRate" aria-label="ভয়েসের গতি">
+<option value="0.8">ধীরে</option><option value="0.95" selected>স্বাভাবিক</option><option value="1.15">একটু দ্রুত</option>
+</select></label>
+<div class="st-voice-text" id="stVoiceText"></div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="stVoicePlay">▶️ শুনুন</button>
+<button type="button" class="st-btn" id="stVoicePause">⏸️ থামান</button>
+<button type="button" class="st-btn" id="stVoiceStop">⏹️ বন্ধ</button>
+</div>
+<p><a class="text-link" id="stVoiceGuide" href="explore">গাইড পড়ুন →</a></p>
+<p class="st-status" id="stVoiceStatus" aria-live="polite"></p>
+<p class="st-note">ডিভাইসে বাংলা ভয়েস থাকলে সবচেয়ে ভালো শোনাবে; না থাকলে উচ্চারণ আলাদা হতে পারে।</p>
+</div>
+
+<div class="st-card" id="offline-map">
+<h2>🗺️ অফলাইন ম্যাপ</h2>
+<p>যাওয়ার আগে জেলা বেছে অফলাইন প্যাক সেভ করে রাখুন — জেলা গাইড, জায়গার গাইড, ম্যাপ, খাবার ম্যাপ ও জরুরি নম্বর ইন্টারনেট ছাড়াই এই ব্রাউজারে খুলবে।</p>
+<label>জেলা বেছে নিন<select id="stOfflineDistrict" aria-label="অফলাইন প্যাকের জেলা"></select></label>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="stOfflineSave">⬇️ অফলাইনে সেভ করুন</button>
+<button type="button" class="st-btn" id="stOfflinePack">📦 প্যাক ফাইল ডাউনলোড</button>
+<button type="button" class="st-btn" id="stOfflineClear">সেভ মুছুন</button>
+</div>
+<p class="st-status" id="stOfflineStatus" aria-live="polite"></p>
+<p><a class="text-link" href="map">🗺️ পুরো মানচিত্র খুলুন →</a></p>
+<p class="st-note">ব্রাউজারের ডেটা মুছলে অফলাইন সেভও মুছে যাবে। যাত্রার আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
+</div>
+
+<div class="st-card" id="food-map-tool">
+<h2>🍽️ স্থানীয় খাবার ম্যাপ</h2>
+<p>জেলা বাছলেই সেই জেলার বিখ্যাত খাবার, কোথায় পাবেন আর কোন মৌসুমে ভালো — সঙ্গে জিআই পণ্যের চিহ্ন।</p>
+<label>জেলা বেছে নিন<select id="stFoodDistrict" aria-label="খাবারের জেলা"></select></label>
+<div class="st-food-result" id="stFoodResult"></div>
+<p><a class="text-link" href="food-map">🍽️ মানচিত্রে সব জেলার খাবার দেখুন →</a> · <a class="text-link" href="food">খাবারের তালিকা →</a></p>
+</div>
+
+<div class="st-card" id="photo-recognize">
+<h2>🔍 ছবি থেকে জায়গা চেনা</h2>
+<p>জায়গার ছবি আপলোড করুন — সাইটের {total_bn}টি জায়গার ছবির সঙ্গে মিলিয়ে সবচেয়ে কাছাকাছি জায়গাগুলো সাজেশন দেবে, গাইডের লিংকসহ। ছবি আপনার ফোনেই থাকবে।</p>
+<label>ছবি আপলোড করুন<input type="file" id="stPhotoUpload" accept="image/*"></label>
+<img class="st-photo-preview" id="stPhotoPreview" alt="আপলোড করা ছবির প্রিভিউ" hidden>
+<p class="st-status" id="stPhotoStatus" aria-live="polite"></p>
+<div id="stPhotoResult"></div>
+</div>
+
+<div class="st-card st-card-wide" id="weather-alert">
+<h2>🌦️ লাইভ আবহাওয়া অ্যালার্ট</h2>
+<p>জেলা বাছলেই এখনকার তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাস আর আজ-কালকের সতর্কতা — যাওয়ার আগে দেখে নিন। তথ্য Open-Meteo থেকে, জেলা সদরের আনুমানিক হিসাব।</p>
+<label>জেলা বেছে নিন<select id="f5WeatherDistrict" aria-label="আবহাওয়ার জেলা"></select></label>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f5WeatherBtn">🌦️ আবহাওয়া দেখুন</button>
+<button type="button" class="st-btn st-btn-blue" id="f5WeatherNotify">🔔 অ্যালার্ট চালু করুন</button>
+</div>
+<div id="f5WeatherResult" aria-live="polite"></div>
+<p class="st-note">অ্যালার্ট চালু থাকলে এই পেজ খুললেই বেছে রাখা জেলার বৃষ্টি/ঝড়ের সতর্কতা দেখাবে (ব্রাউজারে সেভ থাকে)। সমুদ্র/নদীতে যাওয়ার আগে আবহাওয়া অধিদপ্তর ও স্থানীয় নির্দেশনা অবশ্যই যাচাই করুন।</p>
+</div>
+
+<div class="st-card st-card-wide" id="hotel-compare">
+<h2>🏨 হোটেল দাম তুলনা</h2>
+<p>জেলা ও বাজেট বেছে হোটেল দেখুন, পছন্দের সর্বোচ্চ ৩টা যোগ করে পাশাপাশি তুলনা করুন — দাম, এলাকা, ফোন আর ম্যাপ একসাথে।</p>
+<div class="f5-row">
+<label>জেলা বেছে নিন<select id="f5HotelDistrict" aria-label="হোটেলের জেলা"></select></label>
+<label>সর্বোচ্চ বাজেট (প্রতি রাত)<select id="f5HotelBudget" aria-label="হোটেলের বাজেট">
+<option value="">যেকোনো বাজেট</option><option value="2000">৳২,০০০ পর্যন্ত</option>
+<option value="4000">৳৪,০০০ পর্যন্ত</option><option value="7000">৳৭,০০০ পর্যন্ত</option>
+<option value="12000">৳১২,০০০ পর্যন্ত</option></select></label>
+<label>সাজান<select id="f5HotelSort" aria-label="হোটেল সাজানো">
+<option value="low">কম দাম আগে</option><option value="high">বেশি দাম আগে</option>
+<option value="star">স্টার বেশি আগে</option></select></label>
+</div>
+<div id="f5HotelList" aria-live="polite"></div>
+<div id="f5HotelCompare"></div>
+<p class="st-note">দাম আনুমানিক ও মৌসুম অনুযায়ী বদলায় — বুক করার আগে ফোনে যাচাই করে নিন। সাজেক বর্তমানে পর্যটকদের জন্য বন্ধ; সেখানকার হোটেলে এখন বুক/টাকা দেবেন না। সব হোটেল দেখতে <a href="hotels">হোটেল ও রিসোর্ট</a> পেজে যান।</p>
+</div>
+
+<div class="st-card" id="expense-split">
+<h2>🧮 খরচ ভাগ ক্যালকুলেটর</h2>
+<p>কে কত টাকা দিয়েছেন লিখুন — মোট খরচ, জনপ্রতি ভাগ আর কে কাকে কত দেবেন, হিসাব নিজে নিজে হবে।</p>
+<div id="f5ExpenseRows"></div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-blue" id="f5ExpenseAdd">＋ আরেকজন যোগ করুন</button>
+<button type="button" class="st-btn" id="f5ExpenseCopy">📋 হিসাব কপি করুন</button>
+</div>
+<div id="f5ExpenseResult" aria-live="polite"></div>
+<p class="st-note">হিসাব এই ব্রাউজারেই সেভ থাকে, সার্ভারে যায় না।</p>
+</div>
+
+<div class="st-card st-card-sos" id="emergency-sos">
+<h2>🆘 জরুরি SOS</h2>
+<p>বিপদে এক চাপে কল করুন, নিজের লোকেশন পাঠান, কাছের হাসপাতাল খুঁজুন।</p>
+<div class="f5-sos-grid">
+<a class="f5-sos-main" href="tel:999">📞 ৯৯৯<br><small>পুলিশ · ফায়ার · অ্যাম্বুলেন্স</small></a>
+<a class="f5-sos-btn" href="tel:102">🚒 ফায়ার ১০২</a>
+<a class="f5-sos-btn" href="tel:+8801320222222">👮 ট্যুরিস্ট পুলিশ</a>
+<button type="button" class="f5-sos-btn" id="f5SosLocation">📍 লোকেশন পাঠান</button>
+<a class="f5-sos-btn" id="f5SosHospital" href="https://www.google.com/maps/search/hospital+near+me" target="_blank" rel="noopener">🏥 কাছের হাসপাতাল</a>
+</div>
+<label>জেলার পুলিশ সুপার (এসপি) কার্যালয়<select id="f5SosDistrict" aria-label="SOS জেলা"></select></label>
+<div id="f5SosResult" aria-live="polite"></div>
+<p class="st-note">লোকেশন শুধু আপনি পাঠালেই যাবে — আমরা সেভ রাখি না। সব জরুরি নম্বর দেখতে <a href="emergency">জরুরি নম্বর</a> পেজে যান।</p>
+</div>
+
+<div class="st-card st-card-wide" id="local-guide">
+<h2>🧭 স্থানীয় গাইড খোঁজা</h2>
+<p>জেলা বাছলেই সেই জেলার গাইড, দর্শনীয় জায়গা, হোটেল আর খাবারের লিংক একসাথে — সঙ্গে গাইড নেওয়ার আগে যাচাইয়ের তালিকা।</p>
+<label>জেলা বেছে নিন<select id="f5GuideDistrict" aria-label="গাইডের জেলা"></select></label>
+<div id="f5GuideResult" aria-live="polite"></div>
+<p class="st-note">আমরা এখনো যাচাই করা ব্যক্তিগত গাইডের তালিকা প্রকাশ করিনি — তাই কারো নাম/রেটিং বানিয়ে দেখাই না। গাইড নিলে পরিচয়, মোট খরচ ও সময় আগেই লিখিতভাবে ঠিক করুন, অগ্রিম টাকা সাবধানে দিন। আপনি স্থানীয় গাইড হলে বা গাইড খুঁজলে <a href="submit">তথ্য পাঠান</a> থেকে জানান — যাচাইয়ের পর তালিকায় যোগ করা হবে।</p>
+</div>
+
+
+<div class="st-card st-card-wide" id="sunrise-timer">
+<h2>🌅 সূর্যোদয় টাইমার</h2>
+<p>জেলা ও তারিখ বাছলেই সূর্যোদয়-সূর্যাস্তের আনুমানিক সময়, গোল্ডেন আওয়ার আর লাইভ কাউন্টডাউন — ছবি তোলার সেরা মুহূর্ত মিস হবে না।</p>
+<div class="f6-row">
+<label>জেলা বেছে নিন<select id="f6SunDistrict" aria-label="সূর্যোদয়ের জেলা"></select></label>
+<label>তারিখ<input type="date" id="f6SunDate" aria-label="সূর্যোদয়ের তারিখ"></label>
+</div>
+<div class="f6-chips" aria-label="সূর্যোদয় দেখার জনপ্রিয় জায়গা">
+<button type="button" class="f6-chip" data-f6-sun-spot="পটুয়াখালী">🌅 কুয়াকাটা</button>
+<button type="button" class="f6-chip" data-f6-sun-spot="কক্সবাজার">🏖️ কক্সবাজার ও সেন্ট মার্টিন</button>
+<button type="button" class="f6-chip" data-f6-sun-spot="সুনামগঞ্জ">🛶 টাঙ্গুয়ার হাওর</button>
+<button type="button" class="f6-chip" data-f6-sun-spot="চট্টগ্রাম">⚓ পতেঙ্গা</button>
+<button type="button" class="f6-chip" data-f6-sun-spot="বাগেরহাট">🌿 সুন্দরবন</button>
+</div>
+<div id="f6SunResult" aria-live="polite"></div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f6SunRemind">🔔 সূর্যোদয়ের রিমাইন্ডার দিন</button>
+</div>
+<p class="st-status" id="f6SunStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="star-map">
+<h2>🔭 তারা দেখার ম্যাপ</h2>
+<p>কোন রাতে তারা সবচেয়ে ভালো দেখা যাবে? চাঁদের আলো, মেঘের পূর্বাভাস আর এই মাসে আকাশে কোন নক্ষত্র থাকবে — একসাথে দেখুন।</p>
+<div class="f6-row">
+<label>জেলা বেছে নিন<select id="f6StarDistrict" aria-label="তারা দেখার জেলা"></select></label>
+<label>রাতের তারিখ<input type="date" id="f6StarDate" aria-label="তারা দেখার তারিখ"></label>
+</div>
+<canvas class="f6-star-canvas" id="f6StarCanvas" width="1200" height="520" aria-label="রাতের আকাশের নমুনা ছবি"></canvas>
+<div id="f6StarResult" aria-live="polite"></div>
+<p class="st-note">তারা দেখার ভালো জায়গা: সেন্ট মার্টিন, টাঙ্গুয়ার হাওর, নিঝুম দ্বীপ, কুয়াকাটা, সুন্দরবনের আশপাশ — শহরের আলো থেকে যত দূরে, তত ভালো।</p>
+</div>
+
+<div class="st-card st-card-wide" id="river-plan">
+<h2>⛴️ নদী ভ্রমণ প্ল্যান</h2>
+<p>লঞ্চের রুট বেছে ধাপে ধাপে পুরো প্ল্যান বানান — ঘাট, ছাড়ার সময়, যাত্রার সময় আর আনুমানিক খরচসহ। তথ্য সাইটের লঞ্চ পেজ থেকেই আসে।</p>
+<div class="f6-row">
+<label>রুট বেছে নিন<select id="f6RiverRoute" aria-label="নদীপথের রুট"></select></label>
+<label>কতজন যাবেন<input type="number" id="f6RiverPersons" min="1" max="50" value="2" aria-label="যাত্রীর সংখ্যা"></label>
+</div>
+<label>কীভাবে যাবেন<select id="f6RiverClass" aria-label="ডেক না কেবিন">
+<option value="deck">ডেক</option><option value="cabin">কেবিন</option>
+</select></label>
+<div id="f6RiverResult" aria-live="polite"></div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f6RiverCopy">📋 প্ল্যান কপি করে বন্ধুদের পাঠান</button>
+</div>
+<p class="st-status" id="f6RiverStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="festival-calendar">
+<h2>🎉 উৎসব ক্যালেন্ডার</h2>
+<p>পহেলা বৈশাখ, ঈদ, শীতের ছুটি আর সরকারি ছুটি একসাথে — পরের ছুটির কাউন্টডাউন আর লম্বা ছুটির প্ল্যানসহ।</p>
+<div class="f6-chips" aria-label="ছুটির ফিল্টার">
+<button type="button" class="f6-chip f6-chip-on" data-f6-fest="all">সব ছুটি</button>
+<button type="button" class="f6-chip" data-f6-fest="long">🏖️ লম্বা ছুটি</button>
+<button type="button" class="f6-chip" data-f6-fest="fest">🎉 শুধু উৎসব</button>
+</div>
+<div id="f6FestResult" aria-live="polite"></div>
+</div>
+
+<div class="st-card st-card-wide" id="photo-contest">
+<h2>📸 ছবি প্রতিযোগিতা</h2>
+<p>প্রতি সপ্তাহে নতুন থিম — নিজের সেরা ভ্রমণের ছবি জমা দিন, ভোট দিন, আর লোগোসহ শেয়ার কার্ড বানিয়ে ফেসবুকে পোস্ট করুন।</p>
+<p class="f6-contest-theme" id="f6ContestTheme"></p>
+<label>ছবি বেছে নিন<input type="file" id="f6ContestUpload" accept="image/*"></label>
+<img class="st-photo-preview" id="f6ContestPreview" alt="প্রতিযোগিতার ছবির প্রিভিউ" hidden>
+<div class="f6-row">
+<label>আপনার নাম<input type="text" id="f6ContestName" placeholder="যেমন: ইমন" aria-label="আপনার নাম"></label>
+<label>জায়গার নাম<input type="text" id="f6ContestPlace" placeholder="যেমন: কুয়াকাটা" aria-label="জায়গার নাম"></label>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f6ContestSubmit">🏆 ছবি জমা দিন</button>
+<button type="button" class="st-btn st-btn-blue" id="f6ContestShare">📤 শেয়ার কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn" id="f6ContestCaption">📋 ক্যাপশন কপি</button>
+</div>
+<p class="st-status" id="f6ContestStatus" aria-live="polite"></p>
+<div class="f6-gallery" id="f6ContestGallery"></div>
+<p class="st-note">ছবি ও ভোট এখন এই ব্রাউজারেই সেভ থাকে, সার্ভারে যায় না। শেয়ার কার্ড ফেসবুক গ্রুপে পোস্ট করলে বন্ধুরা সেখানেই ভোট দিতে পারবে — কার্ডে লোগো ও vromonargolpo.com থাকবে, বদলানো যাবে না। নিজের তোলা ছবিই জমা দিন।</p>
+</div>
+<div class="st-card st-card-wide" id="ai-budget-plan">
+<h2>🤖 ভ্রমণ বাজেট প্ল্যান</h2>
+<p>বাজেট, দিন আর জায়গা বললেই দিন অনুযায়ী হোটেল, যাতায়াত, খাবার ও ঘোরাঘুরির পুরো প্ল্যান সাজিয়ে দেবে। কোনো বাইরের API লাগে না — সাইটের নিজের জায়গা ও হোটেলের তথ্য থেকেই হিসাব হয়, সব খরচ আনুমানিক।</p>
+<div class="f7-row">
+<label>কোথা থেকে যাবেন<select id="f7AiFrom" aria-label="যাত্রা শুরুর জেলা"></select></label>
+<label>কোথায় যাবেন<select id="f7AiDistrict" aria-label="গন্তব্য জেলা"></select></label>
+<label>মোট বাজেট (টাকা)<input type="number" id="f7AiBudget" value="15000" min="500" step="500" inputmode="numeric"></label>
+</div>
+<div class="f7-row">
+<label>কয় দিন<input type="number" id="f7AiDays" value="2" min="1" max="15" inputmode="numeric"></label>
+<label>কয় জন<input type="number" id="f7AiPersons" value="2" min="1" max="20" inputmode="numeric"></label>
+<label>ধরন<select id="f7AiStyle" aria-label="ভ্রমণের ধরন">
+<option value="budget" selected>সাশ্রয়ী</option><option value="comfort">আরামদায়ক</option>
+</select></label>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f7AiBtn">🤖 প্ল্যান বানান</button>
+<button type="button" class="st-btn st-btn-blue" id="f7AiCopy">📋 প্ল্যান কপি করুন</button>
+</div>
+<div id="f7AiResult" aria-live="polite"></div>
+</div>
+
+<div class="st-card" id="crowd-meter">
+<h2>👥 ভিড় মিটার</h2>
+<p>জায়গা, তারিখ আর সময় বাছলেই কতটা ভিড় হতে পারে তার আনুমানিক ধারণা — কখন গেলে কম ভিড় পাবেন, বুঝে নিন।</p>
+<label>জায়গা বেছে নিন<select id="f7CrowdPlace" aria-label="ভিড় দেখার জায়গা"></select></label>
+<div class="f7-row" style="grid-template-columns:1fr 1fr">
+<label>তারিখ<input type="date" id="f7CrowdDate"></label>
+<label>সময়<select id="f7CrowdTime" aria-label="যাওয়ার সময়">
+<option value="7">খুব সকাল (৭টা)</option><option value="10">সকাল (১০টা)</option>
+<option value="12" selected>দুপুর (১২টা)</option><option value="15">বিকেল (৩টা)</option>
+<option value="17">সন্ধ্যা (৫টা)</option><option value="20">রাত (৮টা)</option>
+</select></label>
+</div>
+<div id="f7CrowdResult" aria-live="polite"></div>
+</div>
+
+<div class="st-card" id="local-events">
+<h2>🎪 স্থানীয় ইভেন্ট</h2>
+<p>ভ্রমণের তারিখের আশেপাশে সরকারি ছুটি ও উৎসবের দিন কোনগুলো, আর সেই জেলায় গেলে কী দেখবেন — একসাথে দেখুন।</p>
+<div class="f7-row" style="grid-template-columns:1fr 1fr">
+<label>জেলা বেছে নিন<select id="f7EventDistrict" aria-label="ইভেন্টের জেলা"></select></label>
+<label>কোন তারিখ থেকে<input type="date" id="f7EventFrom"></label>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f7EventBtn">🎪 ইভেন্ট ও ছুটি দেখুন</button>
+</div>
+<div id="f7EventResult" aria-live="polite"></div>
+</div>
+
+<div class="st-card" id="photo-filter">
+<h2>🎨 ছবি এডিট ফিল্টার</h2>
+<p>নিজের ছবিতে সূর্যাস্ত, সমুদ্র, পাহাড় বা সিনেমা ফিল্টার বসিয়ে এক ক্লিকে সুন্দর করুন — তারপর ডাউনলোড/শেয়ার। ছবি আপনার ফোনেই থাকবে, নিচে vromonargolpo.com থাকবে।</p>
+<label>ছবি আপলোড করুন<input type="file" id="f7FilterUpload" accept="image/*"></label>
+<div class="f7-chips" role="group" aria-label="ফিল্টার বেছে নিন">
+<button type="button" class="f7-chip f7-chip-on" data-f7-filter="original">আসল ছবি</button>
+<button type="button" class="f7-chip" data-f7-filter="sunset">🌅 সূর্যাস্ত</button>
+<button type="button" class="f7-chip" data-f7-filter="sea">🌊 সমুদ্র</button>
+<button type="button" class="f7-chip" data-f7-filter="hill">⛰️ পাহাড়</button>
+<button type="button" class="f7-chip" data-f7-filter="cinema">🎬 সিনেমা</button>
+<button type="button" class="f7-chip" data-f7-filter="bw">⚫ সাদা-কালো</button>
+</div>
+<label>উজ্জ্বলতা<input type="range" id="f7Bright" min="60" max="140" value="100"></label>
+<label>কনট্রাস্ট<input type="range" id="f7Contrast" min="60" max="150" value="100"></label>
+<label>রঙের গাঢ়ত্ব<input type="range" id="f7Saturate" min="0" max="200" value="100"></label>
+<canvas class="f7-filter-canvas" id="f7FilterCanvas" hidden aria-label="ফিল্টার দেওয়া ছবি"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f7FilterDownload">⬇️ ছবি ডাউনলোড / শেয়ার</button>
+</div>
+<p class="st-status" id="f7FilterStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card" id="travel-companion">
+<h2>🧑‍🤝‍🧑 ভ্রমণ সঙ্গী খোঁজা</h2>
+<p>নিজের প্ল্যান দিয়ে আমন্ত্রণ লিংক বানিয়ে বন্ধুকে পাঠান — বন্ধু লিংক খুলে নিজের প্ল্যান দিলে দুজনের মিলের শতাংশ দেখাবে। ভুয়া প্রোফাইল নেই, কোনো তথ্য সার্ভারে সেভ হয় না।</p>
+<div id="f7CompFriend"></div>
+<label>আপনার নাম (ঐচ্ছিক)<input type="text" id="f7CompName" placeholder="যেমন: ইমন" maxlength="40"></label>
+<div class="f7-row" style="grid-template-columns:1fr 1fr">
+<label>কোথায় যাবেন<select id="f7CompDistrict" aria-label="সঙ্গীর গন্তব্য জেলা"></select></label>
+<label>কবে যাবেন<input type="date" id="f7CompDate"></label>
+</div>
+<div class="f7-row" style="grid-template-columns:1fr 1fr">
+<label>পছন্দ<select id="f7CompInterest" aria-label="ভ্রমণের পছন্দ">
+<option>সমুদ্র</option><option>পাহাড়</option><option>নদী ও হাওর</option>
+<option>ইতিহাস ও ঐতিহ্য</option><option>খাবার</option><option>ছবি তোলা</option>
+</select></label>
+<label>বাজেটের ধারণা<select id="f7CompBudget" aria-label="বাজেটের ধারণা">
+<option value="">বলতে চাই না</option><option>কম বাজেট</option>
+<option>মাঝারি বাজেট</option><option>আরামদায়ক বাজেট</option>
+</select></label>
+</div>
+<div class="st-actions" id="f7CompActions">
+<button type="button" class="st-btn st-btn-main" id="f7CompLinkBtn">🔗 আমন্ত্রণ লিংক পাঠান</button>
+</div>
+<div id="f7CompResult" aria-live="polite"></div>
+<p class="st-note">লিংকের ভেতরেই আপনার প্ল্যান থাকে — শুধু পরিচিত বন্ধুকেই পাঠান। অপরিচিত কারো সঙ্গে গেলে পরিচয় যাচাই করুন, পরিবারকে জানিয়ে যান।</p>
+</div>
+
+<div class="st-card st-card-wide" id="group-chat">
+<h2>💬 বন্ধুদের গ্রুপ চ্যাট</h2>
+<p>ট্রিপের সব কথা এক জায়গায় — রুম বানিয়ে আমন্ত্রণ লিংক পাঠান, বন্ধুরা লগইন করে একই রুমে চ্যাট করবে। প্রোফাইল ছবি ও নামসহ মেসেজ আসবে, নিজের মেসেজ মুছতেও পারবেন।</p>
+<div class="f8-chat-head" id="f8ChatHead">নতুন রুম বানান অথবা বন্ধুর দেওয়া রুম কোড বসিয়ে যোগ দিন।</div>
+<div class="f7-row" style="grid-template-columns:1fr auto auto">
+<label>রুম কোড<input type="text" id="f8RoomCode" placeholder="যেমন: VRG-ABC234" maxlength="24" aria-label="রুম কোড"></label>
+<button type="button" class="st-btn st-btn-blue" id="f8JoinRoom">🚪 রুমে ঢুকুন</button>
+<button type="button" class="st-btn st-btn-main" id="f8NewRoom">➕ নতুন রুম</button>
+</div>
+<div class="f8-chat-box" id="f8ChatBox" aria-live="polite"></div>
+<div class="f8-send-row">
+<label>মেসেজ লিখুন<input type="text" id="f8ChatInput" placeholder="যেমন: শুক্রবার সকালে রওনা দেবো" maxlength="500" aria-label="মেসেজ"></label>
+<button type="button" class="st-btn st-btn-main" id="f8Send">📤 পাঠান</button>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-blue" id="f8Invite">🔗 আমন্ত্রণ লিংক পাঠান (+১০ পয়েন্ট)</button>
+</div>
+<p class="st-status" id="f8ChatStatus" aria-live="polite"></p>
+<p class="st-note">চ্যাট করতে লগইন লাগবে। আমন্ত্রণ লিংক/রুম কোড শুধু পরিচিত বন্ধুদেরই পাঠান — কোড জানলে লগইন করা যে কেউ রুমে ঢুকতে পারবে। ব্যক্তিগত তথ্য (পাসওয়ার্ড, বিকাশ পিন) চ্যাটে দেবেন না।</p>
+</div>
+
+<div class="st-card st-card-wide" id="travel-reward">
+<h2>⭐ ভ্রমণ পয়েন্ট রিওয়ার্ড</h2>
+<p>প্রতিদিন ছোট ছোট ভ্রমণ কাজ করে পয়েন্ট জমান — লেভেল বাড়বে ব্রোঞ্জ থেকে প্লাটিনাম পর্যন্ত। লগইন থাকলে পয়েন্ট অ্যাকাউন্টেও সেভ থাকবে।</p>
+<div id="f8RewardBox" aria-live="polite"></div>
+<div class="f8-task"><div><b>🌅 আজকের চেক-ইন</b><small>প্রতিদিন একবার, +৫ পয়েন্ট</small></div>
+<button type="button" class="st-btn st-btn-main" data-f8-claim="checkin" data-f8-pts="5" data-f8-task="আজকের চেক-ইন" data-f8-label="⭐ +৫ পয়েন্ট নিন">⭐ +৫ পয়েন্ট নিন</button></div>
+<div class="f8-task"><div><b>🧠 <a href="quiz">ভ্রমণ কুইজ খেলুন</a></b><small>খেলে এসে পয়েন্ট নিন, প্রতিদিন একবার +১০</small></div>
+<button type="button" class="st-btn st-btn-main" data-f8-claim="quiz" data-f8-pts="10" data-f8-task="ভ্রমণ কুইজ" data-f8-label="⭐ +১০ পয়েন্ট নিন">⭐ +১০ পয়েন্ট নিন</button></div>
+<div class="f8-task"><div><b>🏆 <a href="travel-grade">নিজের ভ্রমণ গ্রেড দেখুন</a></b><small>ঘোরা জায়গায় টিক দিয়ে কার্ড বানান, প্রতিদিন একবার +১০</small></div>
+<button type="button" class="st-btn st-btn-main" data-f8-claim="grade" data-f8-pts="10" data-f8-task="ভ্রমণ গ্রেড" data-f8-label="⭐ +১০ পয়েন্ট নিন">⭐ +১০ পয়েন্ট নিন</button></div>
+<div class="f8-task"><div><b>🖼️ <a href="photocard">পোস্টার কার্ড বানান</a></b><small>নিজের ছবির কার্ড বানিয়ে শেয়ার করুন, প্রতিদিন একবার +১০</small></div>
+<button type="button" class="st-btn st-btn-main" data-f8-claim="poster" data-f8-pts="10" data-f8-task="পোস্টার কার্ড" data-f8-label="⭐ +১০ পয়েন্ট নিন">⭐ +১০ পয়েন্ট নিন</button></div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-blue" id="f8RewardShare">📤 আমার পয়েন্ট শেয়ার করুন (+১০)</button>
+</div>
+<p class="st-status" id="f8RewardStatus" aria-live="polite"></p>
+<p class="st-note" id="f8RewardSave">💾 পয়েন্ট এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।</p>
+<p class="st-note">পয়েন্ট শুধু মজা ও লেভেল/ব্যাজের জন্য — এর বদলে টাকা, ছাড় বা উপহারের কোনো প্রতিশ্রুতি নেই।</p>
+</div>
+
+
+<div class="st-card st-card-wide" id="calendar-share">
+<h2>📅 ভ্রমণ ক্যালেন্ডার শেয়ার</h2>
+<p>ট্রিপের তারিখ বন্ধুদের এক ক্লিকে পাঠান — লিংক খুললেই ট্রিপটা দেখা যাবে, Google Calendar বা ফোনের ক্যালেন্ডার ফাইলেও যোগ করা যাবে।</p>
+<div class="f7-row">
+<label>ট্রিপের নাম<input type="text" id="f9CalTitle" placeholder="যেমন: কক্সবাজার ট্রিপ" maxlength="120"></label>
+<label>জায়গা<input type="text" id="f9CalPlace" placeholder="যেমন: কক্সবাজার, কলাতলী" maxlength="120"></label>
+<label>রওনার সময়<input type="time" id="f9CalTime" value="08:00"></label>
+</div>
+<div class="f7-row">
+<label>শুরুর তারিখ<input type="date" id="f9CalStart"></label>
+<label>শেষের তারিখ<input type="date" id="f9CalEnd"></label>
+<label>ছোট নোট<input type="text" id="f9CalNote" placeholder="যেমন: বাসের টিকিট কাটা আছে" maxlength="500"></label>
+</div>
+<div id="f9CalResult" aria-live="polite"></div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f9CalShare">📤 বন্ধুদের পাঠান</button>
+<button type="button" class="st-btn st-btn-blue" id="f9CalGoogle">📅 Google Calendar-এ যোগ</button>
+<button type="button" class="st-btn" id="f9CalIcs">⬇️ ক্যালেন্ডার ফাইল (.ics)</button>
+</div>
+<p class="st-status" id="f9CalStatus" aria-live="polite"></p>
+<p class="st-note">লিংকের ভেতরেই ট্রিপের তথ্য থাকে — শুধু পরিচিত বন্ধুদের পাঠান। ক্যালেন্ডার ফাইলে আগের দিনের রিমাইন্ডারও থাকে।</p>
+</div>
+
+<div class="st-card st-card-wide" id="local-weather-report">
+<h2>🌦️ স্থানীয় আবহাওয়া রিপোর্ট</h2>
+<p>যাওয়ার আগে জেলার তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাস আর সূর্যোদয়-সূর্যাস্ত দেখে নিন। আগামী ১৫ দিনের যেকোনো তারিখ বাছা যাবে।</p>
+<div class="f7-row">
+<label>জেলা বেছে নিন<select id="f9WeatherDistrict" aria-label="আবহাওয়া রিপোর্টের জেলা"></select></label>
+<label>যাওয়ার তারিখ<input type="date" id="f9WeatherDate"></label>
+</div>
+<div class="st-actions"><button type="button" class="st-btn st-btn-main" id="f9WeatherBtn">🌦️ রিপোর্ট দেখুন</button></div>
+<div id="f9WeatherResult" aria-live="polite"></div>
+</div>
+
+<div class="st-card st-card-wide" id="photo-location-tag">
+<h2>📍 ছবি লোকেশন ট্যাগ</h2>
+<p>নিজের ছবিতে জায়গার নাম, জেলা, তারিখ ও হ্যাশট্যাগ বসিয়ে ডাউনলোড/শেয়ার করুন। ছবি ফোনেই থাকে, সার্ভারে যায় না।</p>
+<div class="f7-row">
+<label>জায়গা বেছে নিন<select id="f9TagPlaceSelect" aria-label="লোকেশন ট্যাগের জায়গা"></select></label>
+<label>ছবি আপলোড করুন<input type="file" id="f9TagUpload" accept="image/*"></label>
+<label>তারিখ<input type="date" id="f9TagDate"></label>
+</div>
+<div class="f7-row">
+<label>জায়গার নাম<input type="text" id="f9TagPlace" maxlength="120"></label>
+<label>জেলা<input type="text" id="f9TagDistrict" maxlength="60"></label>
+<label>হ্যাশট্যাগ<input type="text" id="f9TagTags" maxlength="160"></label>
+</div>
+<canvas class="f9-tag-canvas" id="f9TagCanvas" width="1080" height="1350" aria-label="লোকেশন ট্যাগ দেওয়া ছবি"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f9TagDownload">⬇️ ছবি ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f9TagCaption">📋 ক্যাপশন কপি</button>
+</div>
+<p class="st-status" id="f9TagStatus" aria-live="polite"></p>
+<p class="st-note">ছবির নিচে ভ্রমণ আর গল্প ও vromonargolpo.com থাকবে (বদলানো যাবে না)।</p>
+</div>
+
+<div class="st-card" id="trip-budget-alert">
+<h2>🔔 ট্রিপ বাজেট অ্যালার্ট</h2>
+<p>মোট বাজেট আর একে একে খরচ লিখুন — ৭০%, ৯০% ও ১০০% পেরোলেই প্রোগ্রেস বার ও অ্যালার্টে খবর পাবেন।</p>
+<label>মোট বাজেট (টাকা)<input type="number" id="f9BudgetTotal" min="0" step="500" inputmode="numeric"></label>
+<div class="f7-row">
+<label>খরচের নাম<input type="text" id="f9ExpenseLabel" placeholder="যেমন: হোটেল" maxlength="80"></label>
+<label>টাকা<input type="number" id="f9ExpenseAmount" min="1" step="50" inputmode="numeric"></label>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f9ExpenseAdd">＋ খরচ যোগ করুন</button>
+<button type="button" class="st-btn st-btn-blue" id="f9BudgetNotify">🔔 অ্যালার্ট চালু করুন</button>
+<button type="button" class="st-btn" id="f9BudgetClear">খরচ মুছুন</button>
+</div>
+<div id="f9BudgetResult" aria-live="polite"></div>
+<p class="st-status" id="f9BudgetStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card" id="friend-review">
+<h2>⭐ বন্ধু রিভিউ</h2>
+<p>নিজের বা বন্ধুর ভ্রমণ অভিজ্ঞতা রেটিংসহ লিখে রাখুন, লিংক পাঠালে বন্ধুর সংগ্রহেও যোগ হবে। বানানো রিভিউ দেখানো হয় না।</p>
+<label>জায়গা বেছে নিন<select id="f9ReviewPlace" aria-label="রিভিউয়ের জায়গা"></select></label>
+<div class="f7-row">
+<label>কার রিভিউ<input type="text" id="f9ReviewName" placeholder="যেমন: নাসিম" maxlength="80"></label>
+<label>রেটিং<select id="f9ReviewRating" aria-label="রেটিং">
+<option value="5">★★★★★ দারুণ</option><option value="4">★★★★☆ ভালো</option>
+<option value="3">★★★☆☆ মোটামুটি</option><option value="2">★★☆☆☆ খারাপ</option>
+<option value="1">★☆☆☆☆ খুব খারাপ</option></select></label>
+</div>
+<label>মতামত<textarea id="f9ReviewText" rows="3" maxlength="600" placeholder="যেমন: সকালে গেলে ভিড় কম, সূর্যোদয়টা অসাধারণ।"></textarea></label>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f9ReviewAdd">⭐ রিভিউ সেভ করুন</button>
+<button type="button" class="st-btn st-btn-blue" id="f9ReviewShare">📤 সর্বশেষ রিভিউ পাঠান</button>
+</div>
+<p class="st-status" id="f9ReviewStatus" aria-live="polite"></p>
+<div id="f9ReviewList" aria-live="polite"></div>
+<p class="st-note" id="f9SaveNote">💾 ক্যালেন্ডার, বাজেট ও রিভিউ এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।</p>
+</div>
+
+<div class="st-card st-card-wide" id="route-map">
+<h2>🗺️ ভ্রমণ রুট ম্যাপ</h2>
+<p>কোথা থেকে কোথায় যাবেন বেছে নিন — আনুমানিক দূরত্ব, সময়, পথে পড়তে পারে এমন জেলা আর গন্তব্যের দর্শনীয় জায়গা একসাথে দেখুন।</p>
+<div class="f7-row">
+<label>কোথা থেকে<select id="f10RouteFrom" aria-label="রুটের শুরু জেলা"></select></label>
+<label>কোথায় যাবেন<select id="f10RouteTo" aria-label="রুটের গন্তব্য জেলা"></select></label>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f10RouteBtn">🗺️ রুট দেখুন</button>
+<button type="button" class="st-btn" id="f10RouteSwap">⇄ উল্টে দিন</button>
+<button type="button" class="st-btn st-btn-blue" id="f10RouteCopy">📤 রুট পাঠান</button>
+</div>
+<p class="st-status" id="f10RouteStatus" aria-live="polite"></p>
+<div id="f10RouteResult" aria-live="polite"></div>
+</div>
+
+<div class="st-card st-card-wide" id="photo-album">
+<h2>📸 ছবি অ্যালবাম</h2>
+<p>ট্রিপের সর্বোচ্চ ৬টি ছবি এক সুন্দর অ্যালবাম কার্ডে সাজিয়ে ডাউনলোড/শেয়ার করুন। ছবি ফোনেই থাকে, সার্ভারে যায় না।</p>
+<div class="f7-row">
+<label>অ্যালবামের নাম<input type="text" id="f10AlbumTitle" placeholder="যেমন: কক্সবাজার ট্রিপ" maxlength="120"></label>
+<label>জায়গা<input type="text" id="f10AlbumPlace" placeholder="যেমন: কক্সবাজার" maxlength="120"></label>
+<label>তারিখ<input type="date" id="f10AlbumDate"></label>
+</div>
+<label>ছবি আপলোড করুন (সর্বোচ্চ ৬টি)<input type="file" id="f10AlbumUpload" accept="image/*" multiple></label>
+<div class="f10-album-grid" id="f10AlbumGrid"></div>
+<canvas class="f9-tag-canvas" id="f10AlbumCanvas" width="1080" height="1350" aria-label="ছবি অ্যালবাম কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f10AlbumDownload">⬇️ অ্যালবাম কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f10AlbumCaption">📋 ক্যাপশন কপি</button>
+</div>
+<p class="st-status" id="f10AlbumStatus" aria-live="polite"></p>
+<p class="st-note">কার্ডে ভ্রমণ আর গল্প ও vromonargolpo.com থাকবে (বদলানো যাবে না)।</p>
+</div>
+
+<div class="st-card" id="trip-note">
+<h2>🗒️ ট্রিপ নোট</h2>
+<p>হোটেল, বাস আর চেকলিস্টসহ ট্রিপের সব দরকারি কথা এক জায়গায় সেভ রাখুন, বন্ধুদের পাঠাতেও পারবেন।</p>
+<label>ট্রিপের নাম<input type="text" id="f10NoteTitle" placeholder="যেমন: সিলেট ট্রিপ" maxlength="120"></label>
+<label>তারিখ<input type="date" id="f10NoteDate"></label>
+<div class="f7-row">
+<label>হোটেল<input type="text" id="f10NoteHotel" placeholder="যেমন: হোটেল নূরজাহান, জিন্দাবাজার" maxlength="160"></label>
+<label>যাতায়াত<input type="text" id="f10NoteTransport" placeholder="যেমন: সকাল ৭টার বাস, সায়েদাবাদ" maxlength="160"></label>
+</div>
+<label>চেকলিস্ট (প্রতি লাইনে একটা)<textarea id="f10NoteChecks" rows="4" placeholder="টিকিট&#10;হোটেল বুকিং&#10;পাওয়ার ব্যাংক&#10;ছাতা"></textarea></label>
+<label>নোট<textarea id="f10NoteText" rows="3" maxlength="1500" placeholder="আর যা মনে রাখতে হবে…"></textarea></label>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f10NoteSave">💾 নোট সেভ করুন</button>
+</div>
+<p class="st-status" id="f10NoteStatus" aria-live="polite"></p>
+<div id="f10NoteList" aria-live="polite"></div>
+<p class="st-note" id="f10SaveNote">💾 ট্রিপ নোট, গল্প ও চ্যালেঞ্জ এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।</p>
+</div>
+
+<div class="st-card" id="friend-challenge">
+<h2>⚔️ বন্ধু চ্যালেঞ্জ</h2>
+<p>নিজের ভ্রমণ গ্রেড, পয়েন্ট আর ঘোরা জায়গা দিয়ে বন্ধুকে চ্যালেঞ্জ পাঠান — বন্ধু লিংক খুলে নিজের তথ্য দিলেই তুলনা দেখা যাবে।</p>
+<div class="f7-row">
+<label>আপনার নাম<input type="text" id="f10ChName" placeholder="যেমন: ইমন" maxlength="80"></label>
+<label>পয়েন্ট (১০০-এর মধ্যে)<input type="number" id="f10ChPoints" min="0" max="100" step="0.1" inputmode="decimal"></label>
+</div>
+<div class="f7-row">
+<label>ঘোরা জায়গা<input type="number" id="f10ChPlaces" min="0" max="400" inputmode="numeric"></label>
+<label>ঘোরা জেলা<input type="number" id="f10ChDistricts" min="0" max="64" inputmode="numeric"></label>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f10ChSend">⚔️ চ্যালেঞ্জ লিংক পাঠান</button>
+<a class="st-btn st-btn-blue" href="travel-grade">🏆 নিজের গ্রেড দেখুন</a>
+</div>
+<p class="st-status" id="f10ChStatus" aria-live="polite"></p>
+<div id="f10ChResult" aria-live="polite"></div>
+</div>
+
+<div class="st-card st-card-wide" id="travel-story">
+<h2>✍️ ভ্রমণ গল্প লেখা</h2>
+<p>নিজের ছবি, জায়গা আর তারিখ দিয়ে নিজের কথায় ভ্রমণ গল্প লিখুন — অ্যাকাউন্টে সেভ থাকবে, কার্ড ডাউনলোড করে ফেসবুকে শেয়ারও করা যাবে।</p>
+<div class="f7-row">
+<label>জায়গা বেছে নিন<select id="f10StoryPlaceSelect" aria-label="গল্পের জায়গা"></select></label>
+<label>ছবি আপলোড করুন<input type="file" id="f10StoryUpload" accept="image/*"></label>
+<label>তারিখ<input type="date" id="f10StoryDate"></label>
+</div>
+<label>গল্পের শিরোনাম<input type="text" id="f10StoryTitle" placeholder="যেমন: মেঘের দেশে একটা সকাল" maxlength="140"></label>
+<div class="f7-row">
+<label>জায়গার নাম<input type="text" id="f10StoryPlace" maxlength="120"></label>
+<label>জেলা<input type="text" id="f10StoryDistrict" maxlength="60"></label>
+</div>
+<label>আপনার গল্প<textarea id="f10StoryText" rows="5" maxlength="3000" placeholder="নিজের কথায় লিখুন — কী দেখলেন, কেমন লাগল, কী মনে থাকবে…"></textarea></label>
+<canvas class="f9-tag-canvas" id="f10StoryCanvas" width="1080" height="1350" aria-label="ভ্রমণ গল্পের কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f10StorySave">💾 গল্প সেভ করুন</button>
+<button type="button" class="st-btn st-btn-blue" id="f10StoryDownload">⬇️ কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn" id="f10StoryCaption">📋 ক্যাপশন কপি</button>
+</div>
+<p class="st-status" id="f10StoryStatus" aria-live="polite"></p>
+<div id="f10StoryList" aria-live="polite"></div>
+<p class="st-note">লেখা নিজের নামেই থাকবে। কার্ডে ভ্রমণ আর গল্প ও vromonargolpo.com থাকবে (বদলানো যাবে না); ছবি ফোনেই থাকে।</p>
+</div>
+
+<div class="st-card st-card-wide" id="friend-location-share">
+<h2>📍 বন্ধুর লোকেশন শেয়ার</h2>
+<p>ট্রিপে বন্ধুদের সঙ্গে এক ম্যাপে অবস্থান দেখুন। রুম বানিয়ে আমন্ত্রণ লিংক পাঠান — বন্ধু লগইন করে অনুমতি দিলেই দুজনের লাইভ অবস্থান দেখা যাবে।</p>
+<div class="f7-row">
+<label>রুম কোড<input type="text" id="f10LocRoom" placeholder="যেমন: VRG-ABC234" maxlength="24"></label>
+<label>কতক্ষণ শেয়ার করবেন<select id="f10LocDuration" aria-label="লোকেশন শেয়ারের সময়">
+<option value="30">৩০ মিনিট</option>
+<option value="60" selected>১ ঘণ্টা</option>
+<option value="720">ট্রিপ শেষ পর্যন্ত (১২ ঘণ্টা)</option>
+</select></label>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn" id="f10LocCreate">➕ নতুন রুম বানান</button>
+<button type="button" class="st-btn st-btn-blue" id="f10LocInvite">📤 আমন্ত্রণ লিংক পাঠান</button>
+<button type="button" class="st-btn st-btn-main" id="f10LocStart">📍 শেয়ার শুরু করুন</button>
+<button type="button" class="st-btn" id="f10LocStop">⏹️ শেয়ার বন্ধ করুন</button>
+</div>
+<p class="st-status" id="f10LocStatus" aria-live="polite"></p>
+<div id="f10LocList" aria-live="polite"></div>
+<p class="st-note">🔒 শুধু আমন্ত্রিত বন্ধুরাই (রুম কোড জানা, লগইন করা) আপনার অবস্থান দেখতে পারবেন। শেয়ার বন্ধ করলেই অবস্থান মুছে যাবে। লিংক অপরিচিত কাউকে পাঠাবেন না।</p>
+</div>
+
+
+<div class="st-card st-card-wide" id="bangladesh-rank">
+<h2>🇧🇩 আমার বাংলাদেশ র‍্যাংক</h2>
+<p>ভ্রমণ গ্রেডের আসল টিক থেকে আপনার গ্রেড, পয়েন্ট, ঘোরা জায়গা ও জেলা দেখুন। র‍্যাংক বোর্ডে যোগ দেওয়া থাকলে সাপ্তাহিক ও সবমিলিয়ে অবস্থানও আসবে — বানানো র‍্যাংক দেখানো হয় না।</p>
+<div class="f7-row">
+<label>কার্ডে নাম<input type="text" id="f12Name" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+<label>নিজের জেলা<select id="f12District" aria-label="নিজের জেলা"></select></label>
+</div>
+<div id="f12RankResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f12RankCanvas" width="1080" height="1350" aria-label="আমার বাংলাদেশ র‍্যাংক কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn" id="f12RankRefresh">🔄 র‍্যাংক হালনাগাদ</button>
+<button type="button" class="st-btn st-btn-main" id="f12RankDownload">⬇️ র‍্যাংক কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f12RankCaption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="travel-grade">🏆 গ্রেডে টিক দিন</a>
+</div>
+<p class="st-status" id="f12RankStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="friend-challenge-card">
+<h2>⚔️ বন্ধুকে চ্যালেঞ্জ কার্ড</h2>
+<p>নিজের গ্রেড দিয়ে সুন্দর চ্যালেঞ্জ কার্ড বানান আর লিংক পাঠান — বন্ধু লিংক খুলে নিজের গ্রেড দিলেই দুজনের তুলনা ও বিজয়ী দেখা যাবে।</p>
+<div id="f12ChallengeResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f12ChallengeCanvas" width="1080" height="1350" aria-label="বন্ধুকে চ্যালেঞ্জ কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f12ChallengeSend">⚔️ চ্যালেঞ্জ লিংক পাঠান</button>
+<button type="button" class="st-btn st-btn-blue" id="f12ChallengeDownload">⬇️ কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn" id="f12ChallengeCaption">📋 ক্যাপশন কপি</button>
+</div>
+<p class="st-status" id="f12ChallengeStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="district-certificate">
+<h2>🏅 ৬৪ জেলা সার্টিফিকেট</h2>
+<p>৬৪ জেলার সবগুলোতে ঘোরা জায়গা টিক হলে নামসহ সম্মাননা সার্টিফিকেট পাবেন। সার্টিফিকেটের <b>ভেতরে প্রদানকারী হিসেবে ভ্রমণ আর গল্পের মেইন লোগো</b> থাকবে। শেষ না হলে অগ্রগতির কার্ড দেখাবে — সম্পন্ন বলে দাবি করা হবে না।</p>
+<div class="f7-row">
+<label>সার্টিফিকেটে নাম<input type="text" id="f12CertName" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+<label>তারিখ<input type="date" id="f12CertDate"></label>
+</div>
+<div id="f12CertResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas f12-cert-canvas" id="f12CertCanvas" width="1080" height="1350" aria-label="৬৪ জেলা সার্টিফিকেট কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f12CertDownload">⬇️ সার্টিফিকেট ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f12CertCaption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="travel-grade">🗺️ জেলা শেষ করুন</a>
+</div>
+<p class="st-status" id="f12CertStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="travel-year-recap">
+<h2>📅 ভ্রমণ বছর রিক্যাপ</h2>
+<p>এক বছরে নতুন ঘোরা জায়গা, জেলা, পাওয়া পয়েন্ট আর সেরা স্মৃতি এক কার্ডে। হিসাব আসে ভ্রমণ গ্রেডে টিক দেওয়ার তারিখ থেকে।</p>
+<div class="f7-row">
+<label>বছর<input type="number" id="f12RecapYear" min="2012" max="2100" inputmode="numeric"></label>
+<label>কার্ডে নাম<input type="text" id="f12RecapName" maxlength="100"></label>
+</div>
+<div id="f12RecapResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f12RecapCanvas" width="1080" height="1350" aria-label="ভ্রমণ বছর রিক্যাপ কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f12RecapDownload">⬇️ রিক্যাপ কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f12RecapCaption">📋 ক্যাপশন কপি</button>
+</div>
+<p class="st-status" id="f12RecapStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="photo-poster">
+<h2>🖼️ ছবি থেকে পোস্টার</h2>
+<p>নিজের ছবি দিলেই জায়গার নাম, লোকেশন আর উক্তিসহ পোস্টার কার্ড। থিম ও লেখার রঙ বদলানো যাবে; লোগো ও vromonargolpo.com থাকবে (বদলানো যাবে না)। ছবি ফোনেই থাকে। আরও ফন্ট-লেআউট চাইলে <a href="photocard">পুরো পোস্টার টুল</a> ব্যবহার করুন।</p>
+<div class="f7-row">
+<label>ছবি আপলোড করুন<input type="file" id="f12PosterUpload" accept="image/*"></label>
+<label>থিম<select id="f12PosterTheme" aria-label="পোস্টারের থিম">
+<option value="sunset">🌅 সূর্যাস্ত</option><option value="sea">🌊 সমুদ্র</option>
+<option value="hill">⛰️ পাহাড়</option><option value="night">🌙 রাত</option>
+<option value="city">🏙️ শহর</option></select></label>
+<label>লেখার রঙ<input type="color" id="f12PosterColor" value="#ffffff"></label>
+</div>
+<div class="f7-row">
+<label>জায়গার নাম<input type="text" id="f12PosterPlace" placeholder="যেমন: কক্সবাজার" maxlength="100"></label>
+<label>লোকেশন<input type="text" id="f12PosterLocation" placeholder="যেমন: কক্সবাজার, বাংলাদেশ" maxlength="120"></label>
+</div>
+<label>উক্তি<input type="text" id="f12PosterQuote" placeholder="যেমন: সমুদ্রের কাছে মনটা হালকা হয়ে যায়" maxlength="160"></label>
+<canvas class="f9-tag-canvas" id="f12PosterCanvas" width="1080" height="1350" aria-label="ছবি থেকে পোস্টার কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f12PosterDownload">⬇️ পোস্টার ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f12PosterCaption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="photocard">🎨 পুরো পোস্টার টুল</a>
+</div>
+<p class="st-status" id="f12PosterStatus" aria-live="polite"></p>
+<p class="st-note" id="f12SaveNote">💾 নাম ও পোস্টারের সেটিং এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।</p>
+</div>
+
+
+<div class="st-card st-card-wide" id="travel-mood-card">
+<h2>🌊 ভ্রমণ মুড কার্ড</h2>
+<p>আজ আপনার মন কেমন? শান্ত, রোমাঞ্চ, পরিবার না বাজেট — মুড বাছলেই সেই অনুযায়ী জায়গা, সময় আর আনুমানিক খরচসহ শেয়ার কার্ড তৈরি হবে।</p>
+<div class="f13-mood-btns" role="group" aria-label="ভ্রমণের মুড বাছুন">
+<button type="button" class="f13-mood-btn" data-mood="calm">শান্ত</button>
+<button type="button" class="f13-mood-btn" data-mood="adventure">রোমাঞ্চ</button>
+<button type="button" class="f13-mood-btn" data-mood="family">পরিবার</button>
+<button type="button" class="f13-mood-btn" data-mood="budget">বাজেট</button>
+</div>
+<label>কার্ডে নাম<input type="text" id="f13Name" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+<div id="f13MoodResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f13MoodCanvas" width="1080" height="1350" aria-label="ভ্রমণ মুড কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn" id="f13MoodNext">🔀 অন্য জায়গা দেখান</button>
+<button type="button" class="st-btn st-btn-main" id="f13MoodDownload">⬇️ মুড কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f13MoodCaption">📋 ক্যাপশন কপি</button>
+</div>
+<p class="st-status" id="f13MoodStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="travel-quiz-league">
+<h2>🏆 ভ্রমণ কুইজ লিগ</h2>
+<p>প্রতি সপ্তাহে বন্ধুদের সঙ্গে জ্ঞানের লড়াই — এই সপ্তাহে (সোমবার–রবিবার) কুইজে মোট সঠিক উত্তরেই পোডিয়াম ঠিক হয়। সেরা তিনজন মুকুট-পোডিয়ামে, নিজের অবস্থান এক নজরেই দেখা যাবে।</p>
+<div id="f13LeagueResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f13LeagueCanvas" width="1080" height="1350" aria-label="ভ্রমণ কুইজ লিগ কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn" id="f13LeagueRefresh">🔄 লিগ হালনাগাদ</button>
+<button type="button" class="st-btn st-btn-main" id="f13LeagueDownload">⬇️ লিগ কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f13LeagueCaption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="quiz">🧠 কুইজ খেলুন</a>
+</div>
+<p class="st-status" id="f13LeagueStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="my-map-poster">
+<h2>🗺️ আমার ম্যাপ পোস্টার</h2>
+<p>আসল ৬৪ জেলার ম্যাপে ঘোরা জেলাগুলো রঙে ভরে নিজের ম্যাপ পোস্টার বানান — নাম, ঘোরা জেলা আর বাংলাদেশ সম্পন্ন শতাংশসহ ডাউনলোড করে শেয়ার করুন।</p>
+<div class="f7-row">
+<label>পোস্টারে নাম<input type="text" id="f13MapName" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+<label>ঘোরা জেলার রঙ<input type="color" id="f13MapColor" value="#f57c00"></label>
+</div>
+<div id="f13MapResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f13MapCanvas" width="1080" height="1350" aria-label="আমার ম্যাপ পোস্টার"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f13MapDownload">⬇️ ম্যাপ পোস্টার ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f13MapCaption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="travel-grade">🏆 জেলায় টিক দিন</a>
+</div>
+<p class="st-status" id="f13MapStatus" aria-live="polite"></p>
+<p class="st-note" id="f13SaveNote">💾 মুড ও ম্যাপের সেটিং এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।</p>
+</div>
+
+<div class="st-card st-card-wide" id="travel-wishlist">
+<h2>🧳 ভ্রমণ উইশলিস্ট</h2>
+<p>যেখানে যেতে চান, সেই জায়গাগুলো মাস ও আনুমানিক খরচসহ তালিকায় সাজিয়ে রাখুন। ঘোরা হয়ে গেলে টিক দিন, কার্ড ডাউনলোড করে বন্ধুদের দেখান। লগইন থাকলে তালিকা অ্যাকাউন্টে সেভ থাকবে।</p>
+<div class="f7-row">
+<label>জায়গা বাছুন<select id="f14WishSlug" aria-label="উইশলিস্টের জায়গা"></select></label>
+<label>কোন মাসে যাবেন?<input type="month" id="f14WishMonth"></label>
+<label>নিজের বাজেট (ঐচ্ছিক, ৳)<input type="number" id="f14WishBudget" min="0" inputmode="numeric" placeholder="খালি রাখলে গাইডের আনুমানিক খরচ"></label>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f14WishAdd">➕ উইশলিস্টে যোগ করুন</button>
+</div>
+<div id="f14WishResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f14WishCanvas" width="1080" height="1350" aria-label="আমার ভ্রমণ উইশলিস্ট কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f14WishDownload">⬇️ উইশলিস্ট কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f14WishCaption">📋 তালিকা কপি</button>
+<a class="st-btn" href="travel-grade">🏆 ঘোরা জায়গায় টিক দিন</a>
+</div>
+<p class="st-status" id="f14WishStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="photo-caption-card">
+<h2>💬 ছবি ক্যাপশন কার্ড</h2>
+<p>নিজের ছবি দিলেই সুন্দর ক্যাপশন, লোকেশন, তারিখ আর হ্যাশট্যাগসহ কার্ড তৈরি। পছন্দের ক্যাপশন বাছুন বা নতুন ক্যাপশন আনুন — ছবি ফোনেই থাকবে, লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)।</p>
+<div class="f7-row">
+<label>নিজের ছবি আপলোড করুন<input type="file" id="f14CaptionUpload" accept="image/*"></label>
+<label>জায়গা বাছুন<select id="f14CaptionSlug" aria-label="ক্যাপশন কার্ডের জায়গা"></select></label>
+<label>মাস<input type="month" id="f14CaptionMonth"></label>
+</div>
+<div class="f7-row">
+<label>জায়গার নাম (নিজে লিখতে চাইলে)<input type="text" id="f14CaptionPlace" placeholder="খালি রাখলে বেছে নেওয়া জায়গা" maxlength="100"></label>
+<label>জেলা (নিজে লিখতে চাইলে)<input type="text" id="f14CaptionDistrict" placeholder="খালি রাখলে বেছে নেওয়া জেলা" maxlength="60"></label>
+<label>ছবি: নাম<input type="text" id="f14CaptionName" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+</div>
+<div id="f14CaptionResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f14CaptionCanvas" width="1080" height="1350" aria-label="ছবি ক্যাপশন কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f14CaptionDownload">⬇️ ক্যাপশন কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f14CaptionCopy">📋 ক্যাপশন + হ্যাশট্যাগ কপি</button>
+<a class="st-btn" href="photocard">🖼️ পোস্টার কার্ড বানান</a>
+</div>
+<p class="st-status" id="f14CaptionStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="district-quiz">
+<h2>🧠 জেলা কুইজ</h2>
+<p>সাইটের আসল জায়গার ছবি দেখে বলুন — এটি কোন জেলায়? ১০ প্রশ্নের রাউন্ড, ধারা 🔥 আর সেরা স্কোর সেভ থাকবে। উত্তরের পর জায়গার গাইডের লিংকও পাবেন। সাজেক ও বান্দরবান কুইজে রাখা হয়নি।</p>
+<div id="f14QuizResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f14QuizCanvas" width="1080" height="1350" aria-label="জেলা কুইজ স্কোর কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f14QuizDownload">⬇️ স্কোর কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f14QuizCaption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="quiz">🧠 ভ্রমণ কুইজ খেলুন</a>
+</div>
+<p class="st-status" id="f14QuizStatus" aria-live="polite"></p>
+<p class="st-note" id="f14SaveNote">💾 উইশলিস্ট, ক্যাপশনের সেটিং ও জেলা কুইজের স্কোর এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।</p>
+</div>
+
+<div class="st-card st-card-wide" id="packing-list">
+<h2>🎒 ভ্রমণ প্যাকিং লিস্ট</h2>
+<p>সমুদ্র, পাহাড়, শহর বা পরিবার — ভ্রমণের ধরন বাছলেই সেই অনুযায়ী গোছানোর তালিকা আসবে। টিক দিলে প্রোগ্রেস বার বাড়বে, নিজের জিনিসও যোগ করা যাবে। লগইন থাকলে টিক অ্যাকাউন্টে সেভ থাকবে।</p>
+<div id="f15PackResult" aria-live="polite"></div>
+<div class="f7-row">
+<label>নিজের জিনিস যোগ করুন<input type="text" id="f15PackCustom" placeholder="যেমন: বই, ওষুধের প্রেসক্রিপশন" maxlength="80"></label>
+</div>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f15PackAdd">➕ তালিকায় যোগ করুন</button>
+<button type="button" class="st-btn" id="f15PackReset">🔄 টিক মুছুন</button>
+<button type="button" class="st-btn st-btn-blue" id="f15PackCopy">📋 লিস্ট কপি</button>
+</div>
+<canvas class="f9-tag-canvas" id="f15PackCanvas" width="1080" height="1350" aria-label="ভ্রমণ প্যাকিং লিস্ট কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f15PackDownload">⬇️ প্যাকিং কার্ড ডাউনলোড / শেয়ার</button>
+<a class="st-btn" href="#trip-note">🗒️ ট্রিপ নোট</a>
+</div>
+<p class="st-status" id="f15PackStatus" aria-live="polite"></p>
+</div>
+
+<div class="st-card st-card-wide" id="my-trip-card">
+<h2>✈️ আমার ট্রিপ কার্ড</h2>
+<p>ছবির উপর রুট, তারিখ, আনুমানিক খরচ আর সঙ্গে কারা আছেন — সবসহ সুন্দর শেয়ার কার্ড বানান। নিজের ছবি দিতে পারেন, ছবি ফোনেই থাকবে; লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)। খরচ নিজে না দিলে গাইডের আনুমানিক খরচ আসবে।</p>
+<div class="f7-row">
+<label>নিজের ছবি আপলোড করুন<input type="file" id="f15TripUpload" accept="image/*"></label>
+<label>জায়গা বাছুন<select id="f15TripSlug" aria-label="ট্রিপ কার্ডের জায়গা"></select></label>
+<label>তারিখ<input type="date" id="f15TripDate"></label>
+</div>
+<div class="f7-row">
+<label>কোথা থেকে<input type="text" id="f15TripFrom" placeholder="যেমন: ঢাকা" maxlength="80"></label>
+<label>কোথায় (নিজে লিখতে চাইলে)<input type="text" id="f15TripTo" placeholder="খালি রাখলে বেছে নেওয়া জায়গা" maxlength="100"></label>
+<label>সঙ্গে কারা আছেন<input type="text" id="f15TripPeople" placeholder="যেমন: পরিবারসহ ৪ জন" maxlength="140"></label>
+</div>
+<div class="f7-row">
+<label>নিজের বাজেট (ঐচ্ছিক, ৳)<input type="number" id="f15TripBudget" min="0" inputmode="numeric" placeholder="খালি রাখলে গাইডের আনুমানিক খরচ"></label>
+<label>কার্ডে নাম<input type="text" id="f15TripName" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+<label>ছোট নোট (ঐচ্ছিক)<input type="text" id="f15TripNote" placeholder="যেমন: সমুদ্রের কাছে দুইটা দিন" maxlength="160"></label>
+</div>
+<div id="f15TripResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f15TripCanvas" width="1080" height="1350" aria-label="আমার ট্রিপ কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f15TripDownload">⬇️ ট্রিপ কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f15TripCaption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="#packing-list">🎒 প্যাকিং লিস্ট</a>
+</div>
+<p class="st-status" id="f15TripStatus" aria-live="polite"></p>
+<p class="st-note" id="f15SaveNote">💾 প্যাকিংয়ের টিক ও ট্রিপ কার্ডের লেখা এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।</p>
+</div>
+
+<div class="st-card st-card-wide" id="my-best-photo">
+<h2>🏆 আমার সেরা ছবি</h2>
+<p>৪টি ছবি থেকে সেরাটা বাছুন — নিজের ছবি আপলোড করতে পারেন (সর্বোচ্চ ৪টি, ছবি ফোনেই থাকবে), রেটিং দিন, আর ভোটের লিংক বন্ধুদের পাঠান। বন্ধু বেছে ফেরত লিংক পাঠালেই ভোট যোগ হবে। সেরা ছবির কার্ড ডাউনলোড করে ফেসবুকে শেয়ার করুন — লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)। লগইন থাকলে জায়গা, ক্যাপশন, রেটিং ও ভোট অ্যাকাউন্টে সেভ থাকবে।</p>
+<div class="f16-friend" id="f16FriendVote" hidden></div>
+<div class="f7-row">
+<label>নিজের ছবি আপলোড করুন (সর্বোচ্চ ৪টি)<input type="file" id="f16Upload" accept="image/*" multiple></label>
+<label>বেছে নেওয়া ছবির জায়গা<select id="f16Slug" aria-label="সেরা ছবির জায়গা"></select></label>
+<label>মাস<input type="month" id="f16Month"></label>
+</div>
+<div class="f7-row">
+<label>জায়গার নাম (নিজে লিখতে চাইলে)<input type="text" id="f16Label" placeholder="খালি রাখলে বেছে নেওয়া জায়গা" maxlength="100"></label>
+<label>জেলা (নিজে লিখতে চাইলে)<input type="text" id="f16District" placeholder="খালি রাখলে বেছে নেওয়া জেলা" maxlength="60"></label>
+<label>ছবি: নাম<input type="text" id="f16Name" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+</div>
+<div class="f7-row">
+<label>ক্যাপশন<input type="text" id="f16Caption" placeholder="যেমন: সমুদ্রের ধারে সেরা বিকেল" maxlength="160"></label>
+</div>
+<div id="f16Result" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f16Canvas" width="1080" height="1350" aria-label="আমার সেরা ছবির কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f16MakeBest">🏆 এটাই সেরা ছবি</button>
+<button type="button" class="st-btn st-btn-blue" id="f16VoteLink">🔗 বন্ধুদের ভোটের লিংক পাঠান</button>
+<button type="button" class="st-btn st-btn-main" id="f16Download">⬇️ সেরা ছবির কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f16CaptionCopy">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="#photo-caption-card">💬 ছবি ক্যাপশন কার্ড</a>
+</div>
+<p class="st-status" id="f16Status" aria-live="polite"></p>
+<p class="st-note" id="f16SaveNote">💾 জায়গা, ক্যাপশন, রেটিং ও ভোট এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে। নিজের ছবি ফোনেই থাকে।</p>
+</div>
+
+<div class="st-card st-card-wide" id="weekly-best-story">
+<h2>🏆 সপ্তাহের সেরা গল্প</h2>
+<p>এই সপ্তাহের (সোমবার–রবিবার) নিজের ও বন্ধুদের আসল ভ্রমণ গল্প থেকে ভোট, রেটিং ও পড়ার হিসাব মিলিয়ে সেরা গল্প বাছাই হয় — বানানো গল্প বা ভোট দেখানো হয় না। <a href="#travel-story">ভ্রমণ গল্প</a> টুলে লেখা গল্প আনুন, নিচে সরাসরি যোগ করুন, অথবা বন্ধুর গল্পের লিংক খুলুন। ভোটের লিংক বন্ধুদের পাঠান — বন্ধু বেছে ফেরত লিংক পাঠালেই ভোট যোগ হবে। সেরা গল্পের কার্ড ডাউনলোড করে ফেসবুকে শেয়ার করুন — লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)। লগইন থাকলে গল্প, ভোট ও রেটিং অ্যাকাউন্টে সেভ থাকবে; নিজের ছবি ফোনেই থাকবে।</p>
+<div class="f16-friend" id="f17FriendVote" hidden></div>
+<div id="f17Result" aria-live="polite"></div>
+<div class="f7-row">
+<label>গল্পের শিরোনাম<input type="text" id="f17Title" placeholder="যেমন: সমুদ্রের ধারে একটা সুন্দর বিকেল" maxlength="140"></label>
+<label>জায়গা বাছুন (ছবির জন্য)<select id="f17Slug" aria-label="গল্পের জায়গা"></select></label>
+<label>তারিখ<input type="date" id="f17Date"></label>
+</div>
+<div class="f7-row">
+<label>জায়গার নাম<input type="text" id="f17Place" placeholder="যেমন: কক্সবাজার" maxlength="120"></label>
+<label>জেলা<input type="text" id="f17District" placeholder="যেমন: কক্সবাজার" maxlength="60"></label>
+<label>লেখকের নাম<input type="text" id="f17Name" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+</div>
+<div class="f7-row">
+<label>গল্প<textarea id="f17Text" rows="4" maxlength="900" placeholder="নিজের কথায় ছোট করে গল্পটা লিখুন…"></textarea></label>
+<label>নিজের ছবি (কার্ডের জন্য, ফোনেই থাকবে)<input type="file" id="f17Upload" accept="image/*"></label>
+</div>
+<canvas class="f9-tag-canvas" id="f17Canvas" width="1080" height="1350" aria-label="সপ্তাহের সেরা গল্পের কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f17Add">✍️ গল্প যোগ করুন</button>
+<button type="button" class="st-btn st-btn-blue" id="f17Import">📥 আমার লেখা গল্প আনুন</button>
+<button type="button" class="st-btn st-btn-blue" id="f17VoteLink">🔗 বন্ধুদের ভোটের লিংক পাঠান</button>
+<button type="button" class="st-btn st-btn-main" id="f17Download">⬇️ সেরা গল্পের কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f17Caption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="#travel-story">✍️ ভ্রমণ গল্প লিখুন</a>
+</div>
+<p class="st-status" id="f17Status" aria-live="polite"></p>
+<p class="st-note" id="f17SaveNote">💾 গল্প, ভোট ও রেটিং এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে। নিজের ছবি ফোনেই থাকে।</p>
+</div>
+
+<div class="st-card st-card-wide" id="district-passport">
+<h2>🛂 জেলা পাসপোর্ট</h2>
+<p>খোলা পাসপোর্টের মতো দুই পাতা — বামে আপনার নাম, ঘোরা জেলা, প্রোগ্রেস, গ্রেড ও পয়েন্ট; ডানে ঘোরা জেলার গোল স্ট্যাম্প মাস-বছরসহ। স্ট্যাম্প আসে আসল তথ্য থেকে: <a href="profile">প্রোফাইলের</a> ঘোরা জেলা, <a href="travel-grade">ভ্রমণ গ্রেডের</a> টিক (তারিখসহ), আর নিচে নিজে যোগ করা স্ট্যাম্প — বানানো জেলা দেখানো হয় না। পাসপোর্ট কার্ড ডাউনলোড করে ফেসবুকে শেয়ার করুন — লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)। লগইন থাকলে নিজের স্ট্যাম্প ও নাম অ্যাকাউন্টে সেভ থাকবে।</p>
+<div id="f18Result" aria-live="polite"></div>
+<div class="f7-row">
+<label>জেলা বাছুন<select id="f18District" aria-label="স্ট্যাম্পের জেলা"></select></label>
+<label>কোন মাসে গিয়েছিলেন<input type="month" id="f18Month"></label>
+<label>কার্ডে নাম<input type="text" id="f18Name" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+</div>
+<canvas class="f9-tag-canvas" id="f18Canvas" width="1080" height="1350" aria-label="জেলা পাসপোর্ট শেয়ার কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-blue" id="f18Add">🛂 স্ট্যাম্প যোগ করুন</button>
+<button type="button" class="st-btn st-btn-main" id="f18Download">⬇️ পাসপোর্ট কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f18Caption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="travel-grade">🏆 ভ্রমণ গ্রেডে টিক দিন</a>
+<a class="st-btn" href="#my-map-poster">🗺️ আমার ম্যাপ পোস্টার</a>
+</div>
+<p class="st-status" id="f18Status" aria-live="polite"></p>
+<p class="st-note" id="f18SaveNote">💾 নিজের স্ট্যাম্প ও নাম এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।</p>
+</div>
+<div class="st-card st-card-wide" id="travel-cinema-card">
+<h2>🎬 আমার ভ্রমণ সিনেমা কার্ড</h2>
+<p>নিজের ছবি দিলেই ফিল্মের ফ্রেমে সিনেমার পোস্টারের মতো কার্ড — জায়গা ও তারিখের পিল, গ্লো-রিংসহ প্লে বাটন, বড় শিরোনাম, সোনালি বাঁকা দাগ, “অভিনয়ে” নাম, ট্যাগ আর নিচে আনুমানিক খরচ-দিন-শুরুর জায়গার গ্লাস স্ট্যাট বার। নিজের ছবি না দিলে বেছে নেওয়া জায়গার আসল ছবি (ক্রেডিটসহ) বসবে; ছবি ফোনেই থাকবে। কার্ড ডাউনলোড করে ফেসবুকে শেয়ার করুন — লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)। লগইন থাকলে লেখা অ্যাকাউন্টে সেভ থাকবে। খরচ নিজে লিখুন — আনুমানিক, যাওয়ার আগে যাচাই করুন।</p>
+<div class="f7-row">
+<label>নিজের ছবি (ফোনেই থাকবে)<input type="file" id="f19CinemaUpload" accept="image/*"></label>
+<label>জায়গা বাছুন (ছবি ও নামের জন্য)<select id="f19CinemaSlug" aria-label="সিনেমা কার্ডের জায়গা"></select></label>
+<label>মাস<input type="month" id="f19CinemaMonth"></label>
+</div>
+<div class="f7-row">
+<label>সিনেমার শিরোনাম<input type="text" id="f19CinemaTitle" placeholder="যেমন: সমুদ্রের ধারে একদিন" maxlength="120"></label>
+<label>অভিনয়ে (নাম)<input type="text" id="f19CinemaName" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+<label>ট্যাগ (কমা দিয়ে, সর্বোচ্চ ৩টি)<input type="text" id="f19CinemaTags" placeholder="যেমন: রোমাঞ্চ, পরিবার, সূর্যাস্ত" maxlength="120"></label>
+</div>
+<div class="f7-row">
+<label>আনুমানিক খরচ (৳, ঐচ্ছিক)<input type="number" id="f19CinemaBudget" min="0" inputmode="numeric" placeholder="যেমন: 12000"></label>
+<label>কয় দিন<input type="number" id="f19CinemaDays" min="1" max="60" inputmode="numeric" placeholder="যেমন: 2"></label>
+<label>কোথা থেকে শুরু<input type="text" id="f19CinemaFrom" placeholder="যেমন: ঢাকা" maxlength="80"></label>
+</div>
+<div id="f19CinemaResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f19CinemaCanvas" width="1080" height="1350" aria-label="আমার ভ্রমণ সিনেমা কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f19CinemaDownload">⬇️ সিনেমা কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f19CinemaCaption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="#photo-poster">🖼️ ছবি থেকে পোস্টার</a>
+<a class="st-btn" href="#my-trip-card">✈️ আমার ট্রিপ কার্ড</a>
+</div>
+<p class="st-status" id="f19CinemaStatus" aria-live="polite"></p>
+<p class="st-note" id="f19CinemaSaveNote">💾 কার্ডের লেখা এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে। নিজের ছবি ফোনেই থাকে।</p>
+</div>
+
+<div class="st-card st-card-wide" id="district-badge-collection">
+<h2>🏅 জেলা ব্যাজ সংগ্রহ</h2>
+<p>ঘোরা জেলার রঙিন মেডেল ব্যাজ ফিতা ও মাস-বছরসহ জমবে, বাকি জেলার ধূসর “?” ব্যাজও দেখা যাবে — মোট ৬৪ জেলা। ব্যাজ আসে আসল তথ্য থেকে: <a href="profile">প্রোফাইলের</a> ঘোরা জেলা, <a href="travel-grade">ভ্রমণ গ্রেডের</a> টিক (তারিখসহ) আর <a href="#district-passport">জেলা পাসপোর্টের</a> স্ট্যাম্প — বানানো ব্যাজ দেখানো হয় না। সংগ্রহের কার্ড ডাউনলোড করে ফেসবুকে শেয়ার করুন — লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)।</p>
+<div class="f7-row">
+<label>কার্ডে নাম<input type="text" id="f19BadgeName" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+<label>কোন ব্যাজ দেখবেন<select id="f19BadgeFilter" aria-label="ব্যাজ ফিল্টার"><option value="all">সব ৬৪ জেলা</option><option value="visited">শুধু সংগ্রহ হয়েছে</option><option value="remaining">শুধু বাকি জেলা</option></select></label>
+</div>
+<div id="f19BadgeResult" aria-live="polite"></div>
+<canvas class="f9-tag-canvas" id="f19BadgeCanvas" width="1080" height="1350" aria-label="জেলা ব্যাজ সংগ্রহের শেয়ার কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f19BadgeDownload">⬇️ ব্যাজ সংগ্রহের কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f19BadgeCaption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="#district-passport">🛂 জেলা পাসপোর্ট</a>
+<a class="st-btn" href="travel-grade">🏆 ভ্রমণ গ্রেডে টিক দিন</a>
+</div>
+<p class="st-status" id="f19BadgeStatus" aria-live="polite"></p>
+<p class="st-note" id="f19BadgeSaveNote">💾 কার্ডের নাম এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে। ব্যাজ নিজে নিজে আসে ঘোরা জেলা থেকে।</p>
+</div>
+
+
+<div class="st-card st-card-wide" id="quiz-challenge">
+<h2>⚔️ ভ্রমণ কুইজ চ্যালেঞ্জ</h2>
+<p>বন্ধু বনাম বন্ধু — সাইটের নিজের ৪৮০টি প্রশ্ন থেকে <strong>১০টি প্রশ্ন, ২ মিনিট</strong>। নিজে খেলে চ্যালেঞ্জ লিংক বন্ধুকে পাঠান; বন্ধু হুবহু একই ১০টি প্রশ্ন একই অপশন-ক্রমে খেলে ফেরত লিংক পাঠালেই দুজনের স্কোর VS প্যানেলে ও শেয়ার কার্ডে দেখা যাবে — কে বেশি জানে বাংলাদেশ? লগইন থাকলে নাম, ছবি ও চ্যালেঞ্জের ইতিহাস অ্যাকাউন্টে সেভ থাকবে; লগইন ছাড়াও নাম লিখে খেলা যাবে। স্কোর লিংকেই থাকে, সার্ভারে কিছু সেভ হয় না। কার্ডে লোগো ও vromonargolpo.com থাকবে (বদলানো যাবে না)।</p>
+<div class="f20-incoming" id="f20Incoming" hidden></div>
+<div class="f7-row">
+<label>আপনার নাম<input type="text" id="f20Name" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+</div>
+<div id="f20Result" aria-live="polite"></div>
+<div class="f20-play" id="f20Play" hidden>
+<div class="f20-play-head"><span id="f20Progress">প্রশ্ন ১ / ১০</span><span class="f20-timer" id="f20Timer">⏱️ ২:০০</span></div>
+<div class="f20-progress-track"><i id="f20ProgressBar"></i></div>
+<span class="f20-tag" id="f20Tag">বাংলাদেশ ভ্রমণ</span>
+<p class="f20-question" id="f20Question"></p>
+<div class="f20-options" id="f20Options"></div>
+<p class="f20-why" id="f20Why" aria-live="polite"></p>
+</div>
+<canvas class="f9-tag-canvas" id="f20Canvas" width="1080" height="1350" aria-label="ভ্রমণ কুইজ চ্যালেঞ্জ শেয়ার কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-main" id="f20Start">⚔️ নতুন চ্যালেঞ্জ শুরু করুন</button>
+<button type="button" class="st-btn st-btn-blue" id="f20ShareLink" hidden>📤 বন্ধুকে চ্যালেঞ্জ পাঠান</button>
+<button type="button" class="st-btn st-btn-main" id="f20Download">⬇️ চ্যালেঞ্জ কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f20Caption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="quiz">🧠 ভ্রমণ কুইজ খেলুন</a>
+<a class="st-btn" href="#travel-quiz-league">🏆 কুইজ লিগ</a>
+</div>
+<div id="f20History"></div>
+<p class="st-status" id="f20Status" aria-live="polite"></p>
+<p class="st-note" id="f20SaveNote">💾 নাম ও চ্যালেঞ্জের ইতিহাস এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।</p>
+</div>
+
+<div class="st-card st-card-wide" id="travel-year-calendar">
+<h2>📅 ভ্রমণ বছর ক্যালেন্ডার</h2>
+<p>এক বছরের সব ভ্রমণ এক কার্ডে — ১২ মাসের রঙিন কার্ডে কোন মাসে কোথায় গেছেন তা আসে <a href="travel-grade">ভ্রমণ গ্রেডের</a> টিকের তারিখ থেকে (বানানো ভ্রমণ দেখানো হয় না)। ফাঁকা মাসে “+ পরিকল্পনা করুন” — নিচে মাস বেছে পরিকল্পনার জায়গা যোগ করা যায়। নিচে নতুন জায়গা, জেলা, এই বছরের পয়েন্ট আর মোট গ্রেডের হিসাব। ক্যালেন্ডার কার্ড ডাউনলোড করে ফেসবুকে শেয়ার করুন — লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)। লগইন থাকলে পরিকল্পনা অ্যাকাউন্টে সেভ থাকবে।</p>
+<div class="f7-row">
+<label>বছর<select id="f19CalYear" aria-label="ক্যালেন্ডারের বছর"></select></label>
+<label>কার্ডে নাম<input type="text" id="f19CalName" placeholder="লগইন থাকলে অ্যাকাউন্টের নাম আসবে" maxlength="100"></label>
+</div>
+<div id="f19CalResult" aria-live="polite"></div>
+<div class="f7-row">
+<label>পরিকল্পনার মাস<select id="f19CalPlanMonth" aria-label="পরিকল্পনার মাস"></select></label>
+<label>কোথায় যেতে চান<input type="text" id="f19CalPlanPlace" placeholder="যেমন: সেন্ট মার্টিন" maxlength="100"></label>
+</div>
+<canvas class="f9-tag-canvas" id="f19CalCanvas" width="1080" height="1350" aria-label="ভ্রমণ বছর ক্যালেন্ডারের শেয়ার কার্ড"></canvas>
+<div class="st-actions">
+<button type="button" class="st-btn st-btn-blue" id="f19CalPlanAdd">➕ পরিকল্পনা যোগ করুন</button>
+<button type="button" class="st-btn st-btn-main" id="f19CalDownload">⬇️ ক্যালেন্ডার কার্ড ডাউনলোড / শেয়ার</button>
+<button type="button" class="st-btn st-btn-blue" id="f19CalCaption">📋 ক্যাপশন কপি</button>
+<a class="st-btn" href="#travel-year-recap">📅 বছর রিক্যাপ</a>
+<a class="st-btn" href="#travel-wishlist">🧳 ভ্রমণ উইশলিস্ট</a>
+</div>
+<p class="st-status" id="f19CalStatus" aria-live="polite"></p>
+<p class="st-note" id="f19CalSaveNote">💾 পরিকল্পনা এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।</p>
+</div>
+
+</div>
+<div class="tg-seo" style="margin-top:44px">
+<h2>স্মার্ট টুলস কীভাবে কাজ করে?</h2>
+<p>সব টুল আপনার ব্রাউজারেই চলে — ক্যামেরা বা আপলোড করা ছবি সার্ভারে পাঠানো হয় না। AR পোস্টকার্ডে জায়গার গল্প কার্ডে বসে, ভয়েস গাইড গাইডের সারাংশ পড়ে শোনায়, অফলাইন প্যাকে বেছে নেওয়া জেলার পেজ আগে থেকে সেভ থাকে, খাবার ম্যাপে ৬৪ জেলার বিখ্যাত খাবার পাওয়া যায়, ছবি থেকে জায়গা চেনা ছবির রঙ ও আকারের মিল থেকে আনুমানিক সাজেশন দেয়, আবহাওয়া অ্যালার্ট Open-Meteo-র লাইভ তথ্য দেখায়, হোটেল তুলনায় সাইটের নিজের হোটেল তালিকার আনুমানিক দাম থাকে, খরচ ভাগের হিসাব ব্রাউজারেই হয়, SOS-এ এক চাপে ৯৯৯ কল ও লোকেশন পাঠানো যায়, আর স্থানীয় গাইড অংশে জেলার গাইড-জায়গা-হোটেল একসাথে পাওয়া যায়। সূর্যোদয় টাইমার জেলা সদরের স্থানাঙ্কে সূর্যোদয়-সূর্যাস্তের আনুমানিক সময় ও কাউন্টডাউন দেখায়, তারা ম্যাপে চাঁদের আলো-মেঘ-নক্ষত্র মিলিয়ে রাত বাছা যায়, নদী প্ল্যানে লঞ্চ রুটের ঘাট-সময়-আনুমানিক খরচ থাকে, উৎসব ক্যালেন্ডারে সরকারি ছুটি ও লম্বা ছুটির হিসাব পাওয়া যায়, আর ছবি প্রতিযোগিতায় সাপ্তাহিক থিমে নিজের ছবি জমা দিয়ে শেয়ার কার্ড বানানো যায়। বাজেট প্ল্যান কোনো বাইরের API ছাড়া সাইটের নিজের জায়গা-হোটেলের তথ্য থেকে দিন অনুযায়ী আনুমানিক খরচের প্ল্যান সাজায়, ভিড় মিটার ছুটি-মৌসুম-সময় থেকে ভিড়ের আনুমানিক ধারণা দেয় (লাইভ তথ্য নয়), স্থানীয় ইভেন্টে সরকারি ছুটি ও উৎসবের দিনের তালিকা থাকে, ছবি ফিল্টারে নিজের ছবিতে সূর্যাস্ত-সমুদ্র-পাহাড়-সিনেমা ফিল্টার বসিয়ে ডাউনলোড করা যায়, ভ্রমণ সঙ্গীতে আমন্ত্রণ লিংক পাঠিয়ে বন্ধুর প্ল্যানের সঙ্গে মিলের শতাংশ দেখা যায়, গ্রুপ চ্যাটে রুম বানিয়ে আমন্ত্রণ লিংক পাঠালে লগইন করা বন্ধুরা একই রুমে ট্রিপের কথা বলতে পারে, আর ভ্রমণ পয়েন্ট রিওয়ার্ডে প্রতিদিনের ছোট কাজে পয়েন্ট জমিয়ে ব্রোঞ্জ থেকে প্লাটিনাম লেভেলে ওঠা যায় (পয়েন্ট শুধু মজা/ব্যাজের জন্য)। ভ্রমণ ক্যালেন্ডার শেয়ারে ট্রিপের তারিখ লিংক, Google Calendar বা .ics ফাইলে বন্ধুদের পাঠানো যায়, স্থানীয় আবহাওয়া রিপোর্টে Open-Meteo থেকে জেলার তাপমাত্রা-বৃষ্টি-বাতাস ও সূর্যোদয়-সূর্যাস্ত আসে, ছবি লোকেশন ট্যাগে নিজের ছবিতে জায়গা-জেলা-তারিখ-হ্যাশট্যাগ বসে, ট্রিপ বাজেট অ্যালার্টে খরচ বাজেটের ৭০/৯০/১০০ শতাংশ পেরোলেই খবর মেলে, আর বন্ধু রিভিউতে নিজের ও বন্ধুদের আসল রেটিং-মতামত সেভ ও শেয়ার করা যায়। ভ্রমণ রুট ম্যাপে দুই জেলার আনুমানিক দূরত্ব-সময় ও পথের জেলা দেখা যায়, ছবি অ্যালবামে ট্রিপের ৬টি ছবি এক কার্ডে সাজে, ট্রিপ নোটে হোটেল-বাস-চেকলিস্ট সেভ থাকে, বন্ধু চ্যালেঞ্জে গ্রেড-পয়েন্টের তুলনা হয়, ভ্রমণ গল্প লেখায় নিজের কথায় গল্প সেভ ও কার্ড শেয়ার করা যায়, আর বন্ধুর লোকেশন শেয়ারে লগইন ও অনুমতি দিয়ে আমন্ত্রিত বন্ধুদের সঙ্গে লাইভ অবস্থান দেখা যায়। আমার বাংলাদেশ র‍্যাংকে ভ্রমণ গ্রেডের আসল পয়েন্ট ও র‍্যাংক বোর্ডের অবস্থান কার্ডে শেয়ার করা যায়, বন্ধুকে চ্যালেঞ্জ কার্ডে লিংক পাঠিয়ে দুজনের গ্রেডের তুলনা হয়, ৬৪ জেলা সার্টিফিকেটে সব জেলা শেষ হলে ভেতরে ভ্রমণ আর গল্পের লোগোসহ সম্মাননা কার্ড মেলে, ভ্রমণ বছর রিক্যাপে এক বছরের নতুন জায়গা-জেলা-পয়েন্ট এক কার্ডে আসে, আর ছবি থেকে পোস্টারে নিজের ছবিতে থিম ও লেখার রঙ বদলে পোস্টার কার্ড ডাউনলোড করা যায়। ভ্রমণ মুড কার্ডে শান্ত-রোমাঞ্চ-পরিবার-বাজেট মুড অনুযায়ী জায়গা, সময় ও আনুমানিক খরচসহ কার্ড শেয়ার করা যায়, ভ্রমণ কুইজ লিগে এই সপ্তাহের আসল কুইজ স্কোরে সেরা তিনজনের পোডিয়াম ও নিজের অবস্থান দেখা যায়, আর আমার ম্যাপ পোস্টারে আসল ৬৪ জেলার সীমানার ম্যাপে ঘোরা জেলা রঙে ভরে নাম ও শতাংশসহ পোস্টার ডাউনলোড করা যায়। ভ্রমণ উইশলিস্টে যেখানে যেতে চান সেই জায়গা মাস ও আনুমানিক খরচসহ সাজিয়ে রাখা যায়, ছবি ক্যাপশন কার্ডে নিজের ছবির উপর পছন্দের ক্যাপশন, লোকেশন, তারিখ ও হ্যাশট্যাগ বসিয়ে শেয়ার করা যায়, জেলা কুইজে সাইটের আসল জায়গার ছবি দেখে কোন জেলা তা অনুমান করে ১০ প্রশ্নের রাউন্ডে স্কোর করা যায়, ভ্রমণ প্যাকিং লিস্টে সমুদ্র-পাহাড়-শহর-পরিবার অনুযায়ী গোছানোর তালিকায় টিক দিয়ে প্রোগ্রেস দেখা যায়, আমার ট্রিপ কার্ডে ছবির উপর রুট-তারিখ-আনুমানিক খরচ-সঙ্গীসহ শেয়ার কার্ড বানানো যায়, আমার সেরা ছবিতে ৪টি ছবি থেকে সেরাটা বেছে রেটিং ও বন্ধুদের ভোট নিয়ে সোনালি ব্যাজসহ কার্ড শেয়ার করা যায়, আর সপ্তাহের সেরা গল্পে এই সপ্তাহের নিজের ও বন্ধুদের আসল গল্পে ভোট-রেটিং-পড়ার হিসাব মিলিয়ে সেরা গল্পের কার্ড শেয়ার করা যায়। জেলা পাসপোর্টে প্রোফাইলের ঘোরা জেলা ও ভ্রমণ গ্রেডের টিক থেকে মাস-বছরসহ গোল স্ট্যাম্প জমে, নিজেও জেলা বেছে স্ট্যাম্প যোগ করা যায়, আর নাম-গ্রেড-পয়েন্টসহ পাসপোর্ট কার্ড ডাউনলোড করে শেয়ার করা যায়। আমার ভ্রমণ সিনেমা কার্ডে নিজের ছবি ফিল্মের ফ্রেমে সিনেমার পোস্টারের মতো সাজে — জায়গা, তারিখ, অভিনয়ে নাম, ট্যাগ আর আনুমানিক খরচ-দিন-শুরুর জায়গাসহ। জেলা ব্যাজ সংগ্রহে ঘোরা ৬৪ জেলার রঙিন মেডেল ব্যাজ মাস-বছরসহ জমে, বাকি জেলার ধূসর ব্যাজও দেখা যায়। ভ্রমণ বছর ক্যালেন্ডারে ১২ মাসের কার্ডে কোন মাসে কোথায় গেছেন তা টিকের তারিখ থেকে আসে, ফাঁকা মাসে পরিকল্পনা যোগ করা যায়, আর নতুন জায়গা-জেলা-পয়েন্ট-গ্রেডের হিসাবসহ কার্ড শেয়ার করা যায়। ভ্রমণ কুইজ চ্যালেঞ্জে সাইটের ৪৮০ প্রশ্ন থেকে ১০ প্রশ্নে ২ মিনিটে নিজে খেলে চ্যালেঞ্জ লিংক বন্ধুকে পাঠানো যায়, বন্ধু একই প্রশ্ন খেলে ফেরত লিংক পাঠালে দুজনের স্কোর VS কার্ডে শেয়ার করা যায়।</p>
+<p>আরও টুল: <a href="photocard">ফটোকার্ড বানান</a> · <a href="travel-grade">আমার ভ্রমণ গ্রেড</a> · <a href="where-today">আজ কোথায় যাব?</a> · <a href="quiz">ভ্রমণ কুইজ</a> · <a href="map">মানচিত্র</a> · <a href="food-map">খাবারের ম্যাপ</a></p>
+<div class="tg-keywords"><span>AR পোস্টকার্ড</span><span>ভয়েস গাইড বাংলা</span><span>অফলাইন ম্যাপ বাংলাদেশ</span><span>খাবার ম্যাপ</span><span>ছবি থেকে জায়গা চেনা</span><span>আবহাওয়া অ্যালার্ট</span><span>হোটেল দাম তুলনা</span><span>খরচ ভাগ ক্যালকুলেটর</span><span>জরুরি SOS</span><span>স্থানীয় গাইড</span><span>সূর্যোদয়ের সময় বাংলাদেশ</span><span>তারা দেখার ম্যাপ</span><span>নদী ভ্রমণ প্ল্যান</span><span>উৎসব ক্যালেন্ডার</span><span>ছবি প্রতিযোগিতা</span><span>ভ্রমণ বাজেট প্ল্যান</span><span>ভিড় মিটার</span><span>স্থানীয় ইভেন্ট</span><span>ছবি এডিট ফিল্টার</span><span>ভ্রমণ সঙ্গী</span><span>গ্রুপ চ্যাট</span><span>ভ্রমণ পয়েন্ট রিওয়ার্ড</span><span>ভ্রমণ ক্যালেন্ডার শেয়ার</span><span>স্থানীয় আবহাওয়া রিপোর্ট</span><span>ছবি লোকেশন ট্যাগ</span><span>ট্রিপ বাজেট অ্যালার্ট</span><span>বন্ধু রিভিউ</span><span>ভ্রমণ রুট ম্যাপ</span><span>ছবি অ্যালবাম</span><span>ট্রিপ নোট</span><span>বন্ধু চ্যালেঞ্জ</span><span>ভ্রমণ গল্প লেখা</span><span>বন্ধুর লোকেশন শেয়ার</span><span>আমার বাংলাদেশ র‍্যাংক</span><span>বন্ধুকে চ্যালেঞ্জ কার্ড</span><span>৬৪ জেলা সার্টিফিকেট</span><span>ভ্রমণ বছর রিক্যাপ</span><span>ছবি থেকে পোস্টার</span><span>ভ্রমণ মুড কার্ড</span><span>ভ্রমণ কুইজ লিগ</span><span>আমার ম্যাপ পোস্টার</span><span>ভ্রমণ উইশলিস্ট</span><span>ছবি ক্যাপশন কার্ড</span><span>জেলা কুইজ</span><span>ভ্রমণ প্যাকিং লিস্ট</span><span>আমার ট্রিপ কার্ড</span><span>আমার সেরা ছবি</span><span>সপ্তাহের সেরা গল্প</span><span>জেলা পাসপোর্ট</span><span>district passport bangladesh</span><span>আমার ভ্রমণ সিনেমা কার্ড</span><span>জেলা ব্যাজ সংগ্রহ</span><span>ভ্রমণ বছর ক্যালেন্ডার</span><span>travel cinema card bangladesh</span><span>district badge collection bangladesh</span><span>travel year calendar bangladesh</span><span>ভ্রমণ কুইজ চ্যালেঞ্জ</span><span>quiz challenge bangladesh</span><span>smart travel tools bangladesh</span></div>
+</div>
+</div></section>
+"""
+    main_html = _organize_smart_tools(main_html)
+    page = shell(title, desc, main_html, prefix="", current="smart-tools",
+                 canonical=f"{SITE}/smart-tools", og_type="website",
+                 image=f"{SITE}/images/home-cover.jpg",
+                 keywords=["স্মার্ট ভ্রমণ টুলস", "AR পোস্টকার্ড", "ভয়েস গাইড বাংলা",
+                           "অফলাইন ম্যাপ বাংলাদেশ", "খাবার ম্যাপ",
+                           "ছবি থেকে জায়গা চেনা", "আবহাওয়া অ্যালার্ট বাংলাদেশ", "হোটেল দাম তুলনা",
+                           "খরচ ভাগ ক্যালকুলেটর", "জরুরি SOS", "স্থানীয় গাইড",
+                           "সূর্যোদয়ের সময় বাংলাদেশ", "তারা দেখার ম্যাপ",
+                           "নদী ভ্রমণ প্ল্যান", "উৎসব ক্যালেন্ডার",
+                           "ছবি প্রতিযোগিতা", "গ্রুপ চ্যাট", "ভ্রমণ পয়েন্ট রিওয়ার্ড", "ভ্রমণ ক্যালেন্ডার শেয়ার", "স্থানীয় আবহাওয়া রিপোর্ট", "ছবি লোকেশন ট্যাগ", "ট্রিপ বাজেট অ্যালার্ট", "বন্ধু রিভিউ", "ভ্রমণ রুট ম্যাপ", "ছবি অ্যালবাম", "ট্রিপ নোট", "বন্ধু চ্যালেঞ্জ", "ভ্রমণ গল্প লেখা", "বন্ধুর লোকেশন শেয়ার", "আমার বাংলাদেশ র‍্যাংক", "বন্ধুকে চ্যালেঞ্জ কার্ড", "৬৪ জেলা সার্টিফিকেট", "ভ্রমণ বছর রিক্যাপ", "ছবি থেকে পোস্টার", "ভ্রমণ মুড কার্ড", "ভ্রমণ কুইজ লিগ", "আমার ম্যাপ পোস্টার", "ভ্রমণ উইশলিস্ট", "ছবি ক্যাপশন কার্ড", "জেলা কুইজ", "ভ্রমণ প্যাকিং লিস্ট", "আমার ট্রিপ কার্ড", "আমার সেরা ছবি", "সপ্তাহের সেরা গল্প", "জেলা পাসপোর্ট", "district passport bangladesh", "আমার ভ্রমণ সিনেমা কার্ড", "জেলা ব্যাজ সংগ্রহ", "ভ্রমণ বছর ক্যালেন্ডার", "travel cinema card bangladesh", "district badge collection bangladesh", "travel year calendar bangladesh", "ভ্রমণ কুইজ চ্যালেঞ্জ", "quiz challenge bangladesh", "weekly best story bangladesh", "my best photo bangladesh", "smart travel tools bangladesh"],
+                 jsonld=[{"@context": "https://schema.org", "@type": "WebApplication",
+                          "name": "স্মার্ট ভ্রমণ টুলস",
+                          "alternateName": "Smart Travel Tools Bangladesh",
+                          "url": f"{SITE}/smart-tools", "inLanguage": "bn",
+                          "applicationCategory": "TravelApplication",
+                          "operatingSystem": "Web", "description": desc,
+                          "publisher": ORG,
+                          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BDT"}},
+                         breadcrumb_ld([("হোম", SITE + "/"),
+                                        ("স্মার্ট ভ্রমণ টুলস", f"{SITE}/smart-tools")])],
+                 extra_tail=('<script src="js/food-data.js?v=20261222security" defer></script>'
+                             '<script src="js/smart-tools-data.js?v=20261222security" defer></script>'
+                             '<script src="js/emergency-data.js?v=20261222security" defer></script>'
+                             '<script src="js/holidays.js?v=20261222security" defer></script>'
+                             '<script src="js/travel-grade-data.js?v=20261222security" defer></script>'
+                             '<script src="js/where-today-data.js?v=20261222security" defer></script>'
+                             '<script src="js/bd-district-paths.js?v=20261222security" defer></script>'
+                             '<script src="js/quiz-data.js?v=20261222security" defer></script>'
+                             '<script src="js/smart-tools-bundle.js?v=20261222security" defer></script>\n'))
+    (ROOT / "smart-tools.html").write_text(page, encoding="utf-8")
+    print(f"smart-tools: {len(places)} places")
+    return len(places)
+
+
 def build_feed(posts, limit=50):
     """feed.xml — সর্বশেষ `limit`টি লাইভ পোস্ট (posts আগেই নতুন->পুরোনো সাজানো)।"""
     from xml.sax.saxutils import escape as _x
@@ -3198,6 +5661,42 @@ def _trim_desc(d, limit=160):
     cut = d[:limit].rsplit(" ", 1)[0].rstrip(" ,;—–-")
     return cut + "…"
 
+
+# সিকিউরিটি মেটা (২০২৬-১২-২২): GitHub Pages-এ HTTP হেডার বসানো যায় না,
+# তাই ব্রাউজারে কাজ করে এমন মেটা ট্যাগ সব পেজে (অ্যাডমিনসহ) বসে।
+# CSP ইচ্ছে করে নিরাপদ-ঢিলা: inline স্ক্রিপ্ট/স্টাইল, Firebase, Google
+# Translate/CSE/GA, Wikimedia ছবি, আবহাওয়া API — কিছুই আটকাবে না;
+# আটকাবে http-তে নামা (upgrade-insecure-requests), object/embed,
+# base হাইজ্যাক আর বাইরের অজানা সাইটে ফর্ম পাঠানো।
+# আসল HTTP হেডার (HSTS/X-Frame-Options ইত্যাদি) _headers ও .htaccess-এ
+# আছে — Cloudflare সামনে বসালে/নিজের সার্ভারে গেলে সেগুলো কাজ করবে।
+SECURITY_META = (
+    '<meta name="referrer" content="strict-origin-when-cross-origin">\n'
+    '<meta http-equiv="Content-Security-Policy" content="'
+    "default-src 'self' https: data: blob:; "
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; "
+    "style-src 'self' 'unsafe-inline' https:; "
+    "img-src 'self' https: data: blob:; "
+    "font-src 'self' https: data:; "
+    "connect-src 'self' https: wss:; "
+    "frame-src 'self' https:; "
+    "media-src 'self' https: data: blob:; "
+    "worker-src 'self' blob:; "
+    "manifest-src 'self'; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self' https://www.google.com https://cse.google.com "
+    "https://translate.google.com; "
+    'upgrade-insecure-requests">\n'
+)
+
+def _add_security_meta(txt):
+    txt = re.sub(r'<meta name="referrer" content="[^"]*">\n?', "", txt)
+    txt = re.sub(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">\n?', "", txt)
+    if "</head>" in txt:
+        txt = txt.replace("</head>", SECURITY_META + "</head>", 1)
+    return txt
+
 def seo_finalize(posts):
     """canonical/hreflang/noindex/title/desc/JSON-LD SearchAction ঠিক করা।"""
     latest = max(((p.get("updated") or p.get("published") or p.get("date") or "")[:10]
@@ -3205,7 +5704,16 @@ def seo_finalize(posts):
     changed = 0
     for f in sorted(ROOT.rglob("*.html")):
         rel = f.relative_to(ROOT).as_posix()
-        if rel.startswith(("admin/", "content/", "tools/")) or "preview" in rel:
+        if rel.startswith("admin/"):
+            # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
+            # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
+            _atxt = f.read_text(encoding="utf-8", errors="ignore")
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222security", _atxt)
+            _anew = _add_security_meta(_anew)
+            if _anew != _atxt:
+                f.write_text(_anew, encoding="utf-8")
+            continue
+        if rel.startswith(("content/", "tools/")) or "preview" in rel:
             continue
         if rel == "index.html":
             path = "/"
@@ -3217,6 +5725,7 @@ def seo_finalize(posts):
         txt = f.read_text(encoding="utf-8", errors="ignore")
         orig = txt
         txt = txt.replace("{SITE}", SITE)
+        txt = _add_security_meta(txt)
         # canonical: পেজের নিজের clean URL-ই হবে
         txt = re.sub(r'<link rel="canonical" href="[^"]*">',
                      f'<link rel="canonical" href="{url}">', txt, count=1)
@@ -3234,7 +5743,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261221quizplay", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222security", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -3278,11 +5787,30 @@ def seo_finalize(posts):
             txt = re.sub(r'<meta name="robots" content="index,follow">',
                          '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
                          txt, count=1)
-        # title: খুব লম্বা হলে ব্র্যান্ড suffix বাদ (Google-এ কেটে যাওয়া কমবে)
+        # PWA manifest + apple touch icon (অডিট ২০২৬-১২-২১)
+        if 'rel="manifest"' not in txt and "</head>" in txt:
+            txt = txt.replace("</head>",
+                '<link rel="manifest" href="/manifest.webmanifest">\n'
+                '<link rel="apple-touch-icon" href="/images/avatar.png">\n</head>', 1)
+        # title: লম্বা হলে ব্র্যান্ড suffix বাদ; তারপরও >৭৫ হলে বিভাজকে ছাঁটা
+        # (H1/আসল শিরোনাম অপরিবর্তিত, শুধু <title> Google-এর জন্য ছোট)
         m = re.search(r"<title>(.*?)</title>", txt, re.S)
-        if m and len(m.group(1)) > 68 and m.group(1).endswith(" | ভ্রমণ আর গল্প"):
-            txt = txt.replace(m.group(0),
-                              "<title>" + m.group(1)[:-len(" | ভ্রমণ আর গল্প")] + "</title>", 1)
+        if m and len(m.group(1)) > 68:
+            _title = m.group(1)
+            for _suffix in (" | ভ্রমণ আর গল্প", " | Vromon Ar Golpo"):
+                if _title.endswith(_suffix):
+                    _title = _title[:-len(_suffix)]
+                    break
+            if len(_title) > 75:
+                for _sep in (" — ", ": ", ", "):
+                    _head = _title.split(_sep)[0].strip()
+                    if 35 <= len(_head) <= 72:
+                        _title = _head
+                        break
+                else:
+                    _title = _title[:72].rsplit(" ", 1)[0].strip()
+            if _title != m.group(1):
+                txt = txt.replace(m.group(0), "<title>" + _title + "</title>", 1)
         # credits: ভাঙা meta description মেরামত (পরের meta ট্যাগ গিলে ফেলেছিল)
         if path == "/credits":
             _cd = "ভ্রমণ আর গল্প ওয়েবসাইটে ব্যবহৃত ওপেন সোর্স ও মুক্ত লাইসেন্সের উপকরণ — geoBoundaries, Wikimedia Commons ছবি, মুক্ত ফন্ট ও অন্যান্য সূত্রের কৃতজ্ঞতা।"
@@ -3408,6 +5936,8 @@ def seo_finalize(posts):
                 _si("where-today", "🧭", "আজ কোথায় যাব?", "বাজেট ও সময় অনুযায়ী জায়গা খুঁজুন")
                 + _si("quiz", "🧠", "ভ্রমণ কুইজ", "লগইন করে খেলুন, স্কোর সেভ থাকবে")
                 + _si("photocard", "🖼️", "ফটোকার্ড বানান", "নিজের ছবিতে ভ্রমণের কার্ড")
+                + _si("travel-grade", "🏆", "আমার ভ্রমণ গ্রেড", "কয়টা জায়গা ঘুরেছেন, গ্রেড কত?")
+                + _si("smart-tools", "✨", "স্মার্ট ভ্রমণ টুলস", "AR পোস্টকার্ড, ভয়েস গাইড, অফলাইন ম্যাপ")
                 + _sm.group(0), 1)
         _mm = re.search(r'<a role="menuitem" href="([^"]*)submit">📩 আমাদেরকে পাঠান</a>', txt)
         if _mm and not path.startswith('/en') and '>🧠 ভ্রমণ কুইজ</a>' not in txt:
@@ -3416,6 +5946,8 @@ def seo_finalize(posts):
                 f'<a role="menuitem" href="{_p}where-today">🧭 আজ কোথায় যাব?</a>'
                 f'<a role="menuitem" href="{_p}quiz">🧠 ভ্রমণ কুইজ</a>'
                 f'<a role="menuitem" href="{_p}photocard">🖼️ ফটোকার্ড বানান</a>'
+                f'<a role="menuitem" href="{_p}travel-grade">🏆 আমার ভ্রমণ গ্রেড</a>'
+                f'<a role="menuitem" href="{_p}smart-tools">✨ স্মার্ট ভ্রমণ টুলস</a>'
                 + _mm.group(0), 1)
         _fm = re.search(r'<a href="([^"]*)calculator">বাজেট ক্যালকুলেটর</a>', txt)
         if _fm and not path.startswith('/en') and f'href="{_fm.group(1)}quiz">ভ্রমণ কুইজ</a>' not in txt:
@@ -3423,7 +5955,65 @@ def seo_finalize(posts):
             txt = txt.replace(_fm.group(0), _fm.group(0)
                 + f'<a href="{_p}where-today">আজ কোথায় যাব?</a>'
                 + f'<a href="{_p}quiz">ভ্রমণ কুইজ</a>'
-                + f'<a href="{_p}photocard">ফটোকার্ড বানান</a>', 1)
+                + f'<a href="{_p}photocard">ফটোকার্ড বানান</a>'
+                + f'<a href="{_p}travel-grade">আমার ভ্রমণ গ্রেড</a>'
+                + f'<a href="{_p}smart-tools">স্মার্ট ভ্রমণ টুলস</a>', 1)
+        if not path.startswith('/en'):
+            if '<strong>আমার ভ্রমণ গ্রেড</strong>' not in txt:
+                txt = re.sub(
+                r'(<a role="menuitem" href="([^"]*)photocard"><span class="story-ico"[^>]*>🖼️</span>'
+                r'<span class="story-txt"><strong>ফটোকার্ড বানান</strong><small>[^<]*</small></span>'
+                r'<span class="story-arrow" aria-hidden="true">→</span></a>)',
+                lambda m: m.group(1)
+                + f'<a role="menuitem" href="{m.group(2)}travel-grade"><span class="story-ico" aria-hidden="true">🏆</span>'
+                + '<span class="story-txt"><strong>আমার ভ্রমণ গ্রেড</strong>'
+                + '<small>কয়টা জায়গা ঘুরেছেন, গ্রেড কত?</small></span>'
+                + '<span class="story-arrow" aria-hidden="true">→</span></a>',
+                txt, count=1)
+            if '>🏆 আমার ভ্রমণ গ্রেড</a>' not in txt:
+                txt = re.sub(
+                r'(<a role="menuitem" href="([^"]*)photocard">🖼️ ফটোকার্ড বানান</a>)',
+                lambda m: m.group(1)
+                + f'<a role="menuitem" href="{m.group(2)}travel-grade">🏆 আমার ভ্রমণ গ্রেড</a>',
+                txt, count=1)
+            if '>আমার ভ্রমণ গ্রেড</a>' not in txt:
+                txt = re.sub(
+                r'(<a href="([^"]*)photocard">ফটোকার্ড বানান</a>)',
+                lambda m: m.group(1)
+                + f'<a href="{m.group(2)}travel-grade">আমার ভ্রমণ গ্রেড</a>',
+                txt, count=1)
+
+            if '<strong>স্মার্ট ভ্রমণ টুলস</strong>' not in txt:
+                txt = re.sub(
+                r'(<a role="menuitem" href="([^"]*)travel-grade"><span class="story-ico"[^>]*>🏆</span>'
+                r'<span class="story-txt"><strong>আমার ভ্রমণ গ্রেড</strong><small>[^<]*</small></span>'
+                r'<span class="story-arrow" aria-hidden="true">→</span></a>)',
+                lambda m: m.group(1)
+                + f'<a role="menuitem" href="{m.group(2)}smart-tools"><span class="story-ico" aria-hidden="true">✨</span>'
+                + '<span class="story-txt"><strong>স্মার্ট ভ্রমণ টুলস</strong>'
+                + '<small>AR পোস্টকার্ড, ভয়েস গাইড, অফলাইন ম্যাপ</small></span>'
+                + '<span class="story-arrow" aria-hidden="true">→</span></a>',
+                txt, count=1)
+            if '>✨ স্মার্ট ভ্রমণ টুলস</a>' not in txt:
+                txt = re.sub(
+                r'(<a role="menuitem" href="([^"]*)travel-grade">🏆 আমার ভ্রমণ গ্রেড</a>)',
+                lambda m: m.group(1)
+                + f'<a role="menuitem" href="{m.group(2)}smart-tools">✨ স্মার্ট ভ্রমণ টুলস</a>',
+                txt, count=1)
+            if '>স্মার্ট ভ্রমণ টুলস</a>' not in txt:
+                txt = re.sub(
+                r'(<a href="([^"]*)travel-grade">আমার ভ্রমণ গ্রেড</a>)',
+                lambda m: m.group(1)
+                + f'<a href="{m.group(2)}smart-tools">স্মার্ট ভ্রমণ টুলস</a>',
+                txt, count=1)
+        # ভারী পেজ হালকা: ট্যাগের মাঝের newline/indent বাদ (script/style/
+        # pre/textarea-র ভেতরে হাত নয়; লেখার মাঝের space অপরিবর্তিত)
+        if "<pre" not in txt and "<textarea" not in txt:
+            _chunks = re.split(r"(<script.*?</script>|<style.*?</style>)", txt, flags=re.S)
+            for _i, _c in enumerate(_chunks):
+                if not _c.startswith(("<script", "<style")):
+                    _chunks[_i] = re.sub(r">\s*\n\s*<", "><", _c)
+            txt = "".join(_chunks)
         if txt != orig:
             f.write_text(txt, encoding="utf-8")
             changed += 1
@@ -3473,6 +6063,8 @@ def main():
     posts.sort(key=lambda p: (p.get("published") or (p.get("date","") + "T00:00")), reverse=True)
     build_where_today(posts)
     build_photocard_quiz(posts)
+    build_travel_grade(posts)
+    build_smart_tools(posts)
     en_posts = load_english_posts(posts)
 
     for p in posts:
@@ -3503,6 +6095,7 @@ def main():
 {article}
 {hotel_info_box(p)}
 {disclaimer_box(p)}
+{post_rating_widget(p)}
 {related_posts(p, posts)}
 <div class="guide-cta"><h2>আমাদের সাথে যুক্ত থাকুন</h2>
 <p>নতুন গাইড আর ভ্রমণের গল্প সবার আগে পেতে যুক্ত হোন।</p>
@@ -3542,7 +6135,8 @@ def main():
                          f'<link rel="alternate" hreflang="x-default" href="{SITE}/posts/{p["slug"]}">\n')
         (OUT / f"{p['slug']}.html").write_text(
             shell(post_seo_title(p), post_meta_desc(p), main_html, p["slug"], jsonld=post_ld, image=_img,
-                  keywords=post_keywords(p), extra_head=_hreflang),
+                  keywords=post_keywords(p), extra_head=_hreflang,
+                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script>\n'),
             encoding="utf-8")
 
     en_count = build_english_posts(posts, en_posts)

@@ -1,0 +1,5 @@
+# ভ্রমণ আর গল্প (vromonargolpo.com) — নিরাপত্তা সংক্রান্ত যোগাযোগ
+Contact: https://vromonargolpo.com/contact
+Expires: 2027-12-22T00:00:00.000Z
+Preferred-Languages: bn, en
+Canonical: https://vromonargolpo.com/.well-known/security.txt

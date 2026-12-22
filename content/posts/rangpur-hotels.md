@@ -99,7 +99,7 @@ draft: false
 
 - **ঠিকানা:** ক্যান্টনমেন্ট রোড, সার্কিট হাউসের সামনে, রংপুর
 - **মোবাইল:** <a href="tel:+8801842227742">০১৮৪২-২২৭৭৪২</a> (+8801842227742)
-- **লিংক:** [ওয়েবসাইট](http://caspiathehome.com/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
+- **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A7%8B%E0%A6%9F%E0%A7%87%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B6%E0%A6%B9%E0%A6%B0%20%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0%20Bangladesh)
 
 ## ৬. হোটেল গোল্ডেন টাওয়ার {#hotel-6}
 

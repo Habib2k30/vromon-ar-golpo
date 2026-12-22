@@ -49,6 +49,14 @@ PHRASES = {
     "খুঁজুন": "Search", "সাইটে খুঁজুন": "Search the site", "🔍 সার্চ": "🔍 Search",
     "পড়ুন →": "Read →", "পড়ুন": "Read", "বিস্তারিত পড়ুন →": "Read details →",
     "সব পোস্ট →": "All posts →", "সব পোস্ট পড়ুন →": "Read all posts →",
+    "⭐ পাঠকের রেটিং": "⭐ Reader rating",
+    "এই পোস্টটি কেমন লাগল?": "How did you like this post?",
+    "গড় রেটিং লোড হচ্ছে…": "Loading average rating…",
+    "লগইন যাচাই হচ্ছে…": "Checking sign-in…",
+    "এই পোস্টে রেটিং দিন": "Rate this post",
+    "G  Google দিয়ে লগইন করুন": "G  Sign in with Google",
+    "ইমেইল দিয়ে লগইন": "Sign in with email",
+    "আমার রেটিং সরান": "Remove my rating",
     "সব জেলা দেখুন →": "See all districts →", "সব জনপ্রিয় গাইড →": "All popular guides →",
     "সব ছুটি দেখুন →": "See all holidays →", "সব একসাথে দেখুন →": "See everything together →",
     "আমাদের সম্পর্কে": "About Us", "গোপনীয়তা নীতি": "Privacy Policy",
@@ -99,6 +107,171 @@ PHRASES = {
     "ফটোকার্ড বানান": "Make a Photocard", "🖼️ ফটোকার্ড বানান": "🖼️ Make a Photocard",
     "🖼️ ফটোকার্ড বানান →": "🖼️ Make a Photocard →",
     "নিজের ছবিতে ভ্রমণের কার্ড": "A travel card with your own photo",
+    "🖼️ ভ্রমণ পোস্টার কার্ড": "🖼️ Travel Poster Card",
+    "নিজের ছবি, সিনেমার পোস্টারের মতো কার্ড": "Your own photo, a card like a movie poster",
+    "ভ্রমণের ছবি বসিয়ে জায়গার নাম, লোকেশন, তারিখ আর উক্তি সাজান — থিম, ফন্ট আর রঙ নিজের মতো বদলে HD PNG ডাউনলোড করে ফেসবুকে শেয়ার করুন। ছবি আপনার ফোনেই থাকবে।": "Add your travel photo, place name, location, date and a quote — change the theme, font and colours, download an HD PNG and share it on Facebook. Your photo stays on your phone.",
+    "🖼️ পোস্টার কার্ড বানান →": "🖼️ Make a poster card →",
+    # হোমপেজ ভ্রমণ গ্রেড সেকশন + মেনু
+    "স্মার্ট ভ্রমণ টুলস": "Smart Travel Tools",
+    "✨ স্মার্ট ভ্রমণ টুলস": "✨ Smart Travel Tools",
+    "✨ স্মার্ট টুলস →": "✨ Smart Tools →",
+    "AR পোস্টকার্ড, ভয়েস গাইড, অফলাইন ম্যাপ": "AR postcard, voice guide, offline map",
+    "ক্যামেরা, ভয়েস আর অফলাইন — ভ্রমণে নতুন মজা": "Camera, voice & offline — new fun for travelling",
+    "✨ স্মার্ট টুলস খুলুন →": "✨ Open Smart Tools →",
+    "🤖 বাজেট প্ল্যান": "🤖 Budget Plan",
+    "বাজেট বললেই দিনের প্ল্যান": "Tell your budget, get a day plan",
+    "👥 ভিড় মিটার": "👥 Crowd Meter",
+    "কখন গেলে কম ভিড়": "When to go for less crowd",
+    "🎪 স্থানীয় ইভেন্ট": "🎪 Local Events",
+    "ছুটি ও উৎসবের দিন": "Holidays & festival days",
+    "🎨 ছবি ফিল্টার": "🎨 Photo Filter",
+    "এক ক্লিকে ছবি সুন্দর": "Beautiful photos in one tap",
+    "🧑‍🤝‍🧑 ভ্রমণ সঙ্গী": "🧑‍🤝‍🧑 Travel Companion",
+    "বন্ধুর প্ল্যানের সঙ্গে মিল": "Match with a friend's plan",
+    "✨ ৫৩টি স্মার্ট টুল": "✨ 53 smart tools",
+    "⚔️ কুইজ চ্যালেঞ্জ": "⚔️ Quiz Challenge",
+    "বন্ধু বনাম বন্ধু — ১০ প্রশ্ন, ২ মিনিট": "Friend vs friend — 10 questions, 2 minutes",
+    "⚔️ ভ্রমণ কুইজ চ্যালেঞ্জ": "⚔️ Travel Quiz Challenge",
+    "ভ্রমণ কুইজ চ্যালেঞ্জ": "Travel Quiz Challenge",
+    "🧳 ভ্রমণ উইশলিস্ট": "🧳 Travel Wishlist",
+    "যেখানে যেতে চান, মাস ও খরচসহ": "Where you want to go, with month & cost",
+    "💬 ছবি ক্যাপশন কার্ড": "💬 Photo Caption Card",
+    "ছবিতে সুন্দর ক্যাপশন ও হ্যাশট্যাগ": "Beautiful caption & hashtags on your photo",
+    "🧠 জেলা কুইজ": "🧠 District Quiz",
+    "ছবি দেখে জেলা চিনুন": "Guess the district from the photo",
+    "ভ্রমণ উইশলিস্ট": "Travel Wishlist",
+    "ছবি ক্যাপশন কার্ড": "Photo Caption Card",
+    "জেলা কুইজ": "District Quiz",
+    "🎒 প্যাকিং লিস্ট": "🎒 Packing List",
+    "ধরন অনুযায়ী গোছানোর তালিকা": "A packing checklist by trip type",
+    "✈️ আমার ট্রিপ কার্ড": "✈️ My Trip Card",
+    "রুট, তারিখ ও খরচসহ শেয়ার কার্ড": "Share card with route, date & cost",
+    "🎒 ভ্রমণ প্যাকিং লিস্ট": "🎒 Travel Packing List",
+    "ভ্রমণ প্যাকিং লিস্ট": "Travel Packing List",
+    "আমার ট্রিপ কার্ড": "My Trip Card",
+    "🏆 আমার সেরা ছবি": "🏆 My Best Photo",
+    "৪টি ছবি থেকে সেরা বাছুন, ভোট নিন": "Pick the best of 4 photos, get votes",
+    "আমার সেরা ছবি": "My Best Photo",
+    "🏆 সপ্তাহের সেরা গল্প": "🏆 Weekly Best Story",
+    "🛂 জেলা পাসপোর্ট": "🛂 District Passport",
+    "ঘোরা জেলার স্ট্যাম্প সংগ্রহ": "Collect stamps of visited districts",
+    "জেলা পাসপোর্ট": "District Passport",
+    "গল্পে ভোট নিন, সেরা কার্ড শেয়ার করুন": "Get votes on stories, share the best card",
+    "সপ্তাহের সেরা গল্প": "Weekly Best Story",
+    "🎬 আমার ভ্রমণ সিনেমা কার্ড": "🎬 My Travel Cinema Card",
+    "ছবি দিলেই সিনেমার পোস্টারের মতো কার্ড": "Your photo as a movie-poster card",
+    "আমার ভ্রমণ সিনেমা কার্ড": "My Travel Cinema Card",
+    "🏅 জেলা ব্যাজ সংগ্রহ": "🏅 District Badge Collection",
+    "ঘোরা জেলার ব্যাজ জমা হবে অ্যাকাউন্টে": "Badges of visited districts in your account",
+    "জেলা ব্যাজ সংগ্রহ": "District Badge Collection",
+    "📅 ভ্রমণ বছর ক্যালেন্ডার": "📅 Travel Year Calendar",
+    "১২ মাসের ভ্রমণ এক কার্ডে": "12 months of travel on one card",
+    "ভ্রমণ বছর ক্যালেন্ডার": "Travel Year Calendar",
+    "💬 গ্রুপ চ্যাট": "💬 Group Chat",
+    "বন্ধুদের সঙ্গে ট্রিপের কথা": "Trip talk with friends",
+    "⭐ পয়েন্ট রিওয়ার্ড": "⭐ Points Reward",
+    "📅 ক্যালেন্ডার শেয়ার": "📅 Calendar Share",
+    "ট্রিপের তারিখ বন্ধুদের পাঠান": "Send trip dates to friends",
+    "🌦️ আবহাওয়া রিপোর্ট": "🌦️ Weather Report",
+    "যাওয়ার আগে জেলার খবর": "District weather before you go",
+    "📍 ছবি লোকেশন ট্যাগ": "📍 Photo Location Tag",
+    "ছবিতে জায়গা ও তারিখ": "Place & date on your photo",
+    "🔔 বাজেট অ্যালার্ট": "🔔 Budget Alert",
+    "খরচ বাড়লেই খবর": "Know when spending grows",
+    "⭐ বন্ধু রিভিউ": "⭐ Friend Reviews",
+    "রেটিং ও মতামত এক জায়গায়": "Ratings & opinions together",
+    "প্রতিদিন পয়েন্ট জমান": "Earn points every day",
+    "🗺️ রুট ম্যাপ": "🗺️ Route Map",
+    "পথে কী কী জায়গা পড়বে": "Places along the way",
+    "📸 ছবি অ্যালবাম": "📸 Photo Album",
+    "ট্রিপের ছবি এক কার্ডে": "Trip photos on one card",
+    "🗒️ ট্রিপ নোট": "🗒️ Trip Note",
+    "হোটেল-বাস-চেকলিস্ট সেভ": "Save hotel, bus & checklist",
+    "⚔️ বন্ধু চ্যালেঞ্জ": "⚔️ Friend Challenge",
+    "কার গ্রেড বেশি?": "Whose grade is higher?",
+    "✍️ ভ্রমণ গল্প": "✍️ Travel Story",
+    "নিজের কথায় গল্প লিখুন": "Write your own story",
+    "📍 লোকেশন শেয়ার": "📍 Location Share",
+    "বন্ধুর অবস্থান ম্যাপে": "See friends on the map",
+    "🇧🇩 বাংলাদেশ র‍্যাংক": "🇧🇩 Bangladesh Rank",
+    "গ্রেড, পয়েন্ট ও অবস্থান": "Grade, points & position",
+    "⚔️ চ্যালেঞ্জ কার্ড": "⚔️ Challenge Card",
+    "বন্ধুকে কার্ড পাঠান": "Send a card to a friend",
+    "🏅 ৬৪ জেলা সার্টিফিকেট": "🏅 64-District Certificate",
+    "লোগোসহ সম্মাননা কার্ড": "Honour card with the logo",
+    "📅 বছর রিক্যাপ": "📅 Year Recap",
+    "এক বছরের ভ্রমণ এক কার্ডে": "A year of travel on one card",
+    "🖼️ ছবি থেকে পোস্টার": "🖼️ Photo to Poster",
+    "নিজের ছবি, পোস্টার কার্ড": "Your photo as a poster card",
+    "🌊 ভ্রমণ মুড কার্ড": "🌊 Travel Mood Card",
+    "মুড অনুযায়ী জায়গা": "Places by your mood",
+    "🏆 কুইজ লিগ": "🏆 Quiz League",
+    "সাপ্তাহিক পোডিয়াম": "Weekly podium",
+    "🗺️ আমার ম্যাপ পোস্টার": "🗺️ My Map Poster",
+    "ঘোরা জেলা রঙে ভরুন": "Colour your visited districts",
+    "ভ্রমণ মুড কার্ড": "Travel Mood Card",
+    "ভ্রমণ কুইজ লিগ": "Travel Quiz League",
+    "আমার ম্যাপ পোস্টার": "My Map Poster",
+    # টুলের গ্রুপ + অ্যাকাউন্ট ম্যাপ
+    "🧭 প্ল্যান, রুট ও গাইড": "🧭 Plan, Routes & Guides",
+    "🌦️ আবহাওয়া, আকাশ ও নিরাপত্তা": "🌦️ Weather, Sky & Safety",
+    "🏨 হোটেল ও খরচ": "🏨 Hotels & Costs",
+    "📸 ছবি, কার্ড ও গল্প": "📸 Photos, Cards & Stories",
+    "🏆 গ্রেড, র‍্যাংক ও খেলা": "🏆 Grade, Rank & Games",
+    "👨‍👩‍👧‍👦 বন্ধুদের সঙ্গে": "👨‍👩‍👧‍👦 With Friends",
+    "🔐 অ্যাকাউন্টে কী থাকে?": "🔐 What stays in my account?",
+    "🔐 আমার অ্যাকাউন্টে কী কী থাকে?": "🔐 What stays in my account?",
+    "🔐 আমার অ্যাকাউন্টে যা যা যুক্ত আছে": "🔐 Everything linked to my account",
+    "🔐 লগইন থাকলে অ্যাকাউন্টে সেভ": "🔐 Saved to your account when logged in",
+    "🔐 অ্যাকাউন্টে সেভ": "🔐 Saved to your account",
+    "👤 লগইন লাগবেই": "👤 Login required",
+    "🌐 সবাই যা দেখতে পায়": "🌐 What everyone can see",
+    "📱 শুধু এই ফোনে / ব্রাউজারে": "📱 Only on this phone / browser",
+    "📱 শুধু এই ফোনে": "📱 Only on this phone",
+    "🏆 গ্রেড থেকে নিজে নিজে তৈরি": "🏆 Made automatically from your grade",
+    "🔗 এই গ্রেডের সঙ্গে যা যা যুক্ত": "🔗 Everything linked to this grade",
+    "সম্পর্কিত:": "Related:",
+    "সব টুল গ্রুপ অনুযায়ী সাজানো — প্ল্যান থেকে র‍্যাংক": "All tools grouped — from planning to rank",
+    "📸 এআর পোস্টকার্ড": "📸 AR Postcard",
+    "🎧 ভয়েস গাইড": "🎧 Voice Guide",
+    "🗺️ অফলাইন ম্যাপ": "🗺️ Offline Map",
+    "🍽️ খাবার ম্যাপ": "🍽️ Food Map",
+    "🔍 ছবি থেকে জায়গা": "🔍 Place from Photo",
+    "আমার ভ্রমণ গ্রেড": "My Travel Grade",
+    "🏆 আমার ভ্রমণ গ্রেড": "🏆 My Travel Grade",
+    "🏆 আমার ভ্রমণ গ্রেড →": "🏆 My Travel Grade →",
+    "কয়টা জায়গা ঘুরেছেন, গ্রেড কত?": "How many places have you visited?",
+    "বাংলাদেশের কয়টা জায়গা ঘুরেছেন?": "How many places in Bangladesh have you visited?",
+    "⭐ মোট ১০০ পয়েন্ট": "⭐ 100 points in total",
+    "🏆 A+ থেকে D গ্রেড": "🏆 Grades from A+ to D",
+    "⬇️ কার্ড ডাউনলোড": "⬇️ Download the card",
+    "ঘোরা জায়গায় টিক দিন": "Tick the places you have visited",
+    "পয়েন্ট ও গ্রেড দেখুন": "See your points & grade",
+    "কার্ড শেয়ার করুন": "Share your card",
+    "🏆 নিজের গ্রেড জানুন →": "🏆 Find your grade →",
+    "👑 সাপ্তাহিক লিডারবোর্ড": "👑 Weekly Leaderboard",
+    "📸 ছবি কুইজ": "📸 Photo Quiz",
+    "📔 ভ্রমণ ডায়েরি": "📔 Travel Diary",
+    "নমুনা কার্ড": "Sample card",
+    "নিজের গ্রেড জানতে আসুন": "Come and find your grade",
+    "⭐ ১০০ পয়েন্ট": "⭐ 100 points",
+    "ছবি বেছে নিন": "Choose a photo", "লেখা ও স্টাইল সাজান": "Add text & style",
+    "ডাউনলোড ও শেয়ার": "Download & share",
+    "🎨 ৬ থিম · ৯ ফন্ট": "🎨 6 themes · 9 fonts",
+    "📤 ফেসবুকে শেয়ার": "📤 Share on Facebook",
+    "সাজেক ভ্যালি": "Sajek Valley", "রাঙামাটি, বাংলাদেশ": "Rangamati, Bangladesh",
+    "মেঘের দেশে একটা দিন, সারাজীবনের স্মৃতি": "A day in the land of clouds, a memory for life",
+    "🖼️ ফ্রি টুল · ছবি ফোনেই থাকবে": "🖼️ Free tool · your photo stays on your phone",
+    "সিনেমার পোস্টারের": "a movie poster",
+    "মতো কার্ড": "style card",
+    "🖼️ এখনই কার্ড বানান ↓": "🖼️ Make your card now ↓",
+    "🔒 ছবি সার্ভারে যায় না": "🔒 Your photo is never uploaded",
+    "🎨 থিম · ফন্ট · রঙ": "🎨 Themes · fonts · colours",
+    "📸 নিজের ছবি": "📸 Your own photo", "🎨 ৬ থিম": "🎨 6 themes",
+    "🧩 ৩ লেআউট": "🧩 3 layouts", "🔤 ৯ ফন্ট স্টাইল": "🔤 9 font styles",
+    "📐 ৩ মাপ": "📐 3 sizes", "⬇️ HD PNG ডাউনলোড": "⬇️ HD PNG download",
+    "ভ্রমণের ছবি বসিয়ে জায়গার নাম, মাঝখানে বড় করে লোকেশন, তারিখ আর উক্তি সাজান। থিম, লেআউট, ফন্ট, লেখা ও ছায়ার রঙ — সব নিজের মতো বদলে HD PNG ডাউনলোড করে ফেসবুকে শেয়ার করুন।": "Add your travel photo, place name, a big location in the middle, date and a quote. Change the theme, layout, font, text and shadow colours — then download an HD PNG and share it on Facebook.",
+    "নিজের ছবি,": "Your own photo,",
     "আমাদেরকে পাঠান": "Send to Us", "📩 আমাদেরকে পাঠান": "📩 Send to Us",
     "আপনার এলাকার তথ্য ও ছবি পাঠান": "Send info & photos of your area",
     "আপনার এলাকার তথ্য ও ছবি": "Info & photos of your area",
@@ -222,6 +395,196 @@ def translate_text(s):
     return s.translate(BN_DIGITS)
 
 
+# অডিট ২০২৬-১২-২১: English পেজের title/description পরিষ্কার English হবে
+# (আগে বাংলা-English মিশে ভাঙা বাক্য হতো)। পোস্টের ক্ষেত্রে slug থেকে
+# অর্থবহ English শিরোনাম; মূল বাংলা H1/লেখা আগের মতোই Google Translate-এ।
+_STATIC_EN_TITLES = {
+    "index.html": "Vromon Ar Golpo — Travel Guides to All 64 Districts of Bangladesh",
+    "404.html": "Page Not Found (404) | Vromon Ar Golpo",
+    "about.html": "About Us | Vromon Ar Golpo",
+    "calculator.html": "Travel Budget Calculator | Vromon Ar Golpo",
+    "contact.html": "Contact | Vromon Ar Golpo",
+    "credits.html": "Open Source & Credits | Vromon Ar Golpo",
+    "emergency.html": "Emergency Numbers in Bangladesh — 999, Fire 102 | Vromon Ar Golpo",
+    "explore.html": "Explore — All Travel Guides Together | Vromon Ar Golpo",
+    "famous.html": "Famous Places to Visit in Bangladesh | Vromon Ar Golpo",
+    "food-map.html": "Food Map — Famous Food of 64 Districts | Vromon Ar Golpo",
+    "food.html": "Famous Food of Bangladesh by District | Vromon Ar Golpo",
+    "gallery.html": "Photo Gallery | Vromon Ar Golpo",
+    "hotels.html": "Hotels & Resorts in 64 Districts — Phone & Rates | Vromon Ar Golpo",
+    "launch.html": "Launch Routes from Dhaka — Fares & Times | Vromon Ar Golpo",
+    "map.html": "Map of Bangladesh — Districts & Places | Vromon Ar Golpo",
+    "photocard.html": "Travel Poster Card Maker — Your Photo, HD PNG | Vromon Ar Golpo",
+    "planner.html": "Trip Planner | Vromon Ar Golpo",
+    "popular.html": "Popular Travel Guides | Vromon Ar Golpo",
+    "privacy-policy.html": "Privacy Policy | Vromon Ar Golpo",
+    "profile.html": "My Profile — Sign In | Vromon Ar Golpo",
+    "public-holidays.html": "Public Holidays in Bangladesh 2026–2027 | Vromon Ar Golpo",
+    "quiz.html": "Travel Quiz — How Well Do You Know Bangladesh? | Vromon Ar Golpo",
+    "route.html": "Route Planner — Bus Routes & Map | Vromon Ar Golpo",
+    "search.html": "Search — Places, Hotels, Trains & Buses | Vromon Ar Golpo",
+    "smart-tools.html": "Smart Travel Tools — 53 Free Tools | Vromon Ar Golpo",
+    "submit.html": "Send Info About Your Area | Vromon Ar Golpo",
+    "terms.html": "Terms of Use | Vromon Ar Golpo",
+    "train.html": "Train Information — Timetables, Fares & Tickets | Vromon Ar Golpo",
+    "bus.html": "Find a Bus — Routes, Fares & Counters | Vromon Ar Golpo",
+    "travel-grade.html": "My Travel Grade — Points for Every Place in Bangladesh | Vromon Ar Golpo",
+    "where-today.html": "Where Shall I Go Today? Places by Budget & Time | Vromon Ar Golpo",
+    "world.html": "World Travel from Bangladesh — Visa & Budget Guides | Vromon Ar Golpo",
+    "districts/index.html": "Travel Guides to All 64 Districts of Bangladesh | Vromon Ar Golpo",
+    "divisions/index.html": "Travel Guides by Division in Bangladesh | Vromon Ar Golpo",
+    "posts/index.html": "All Travel Posts & Guides | Vromon Ar Golpo",
+}
+_SLUG_WORDS = {"coxs": "Cox's", "st": "St.", "bd": "Bangladesh", "gi": "GI",
+               "saint": "Saint", "martin": "Martin"}
+
+_SLUG_SMALL = {"and", "of", "the", "in", "on", "at", "to"}
+
+def _slug_title(slug):
+    words = [w for w in slug.split("-") if w]
+    return " ".join(
+        _SLUG_WORDS.get(w, w if (i and w in _SLUG_SMALL) else w.capitalize())
+        for i, w in enumerate(words))
+
+def english_title(bn_rel):
+    if bn_rel in _STATIC_EN_TITLES:
+        return _STATIC_EN_TITLES[bn_rel]
+    if bn_rel.startswith("districts/") and bn_rel.endswith(".html"):
+        name = _slug_title(bn_rel[len("districts/"):-5])
+        return f"{name} District Travel Guide — Places, Hotels & Transport"
+    if bn_rel.startswith("divisions/") and bn_rel.endswith(".html"):
+        name = _slug_title(bn_rel[len("divisions/"):-5])
+        return f"{name} Division Travel Guide — Districts & Places"
+    if bn_rel.startswith("posts/") and bn_rel.endswith(".html"):
+        slug = bn_rel[len("posts/"):-5]
+        if slug.endswith("-travel-guide"):
+            return f"{_slug_title(slug[:-13])} Travel Guide — Places, Hotels & Costs"
+        if slug.endswith("-hotels"):
+            return f"{_slug_title(slug[:-7])} Hotels & Resorts — Phone Numbers & Rates"
+        if slug.endswith("-parks"):
+            return f"{_slug_title(slug[:-6])} Parks & Recreation — Where to Go & Costs"
+        title = f"{_slug_title(slug)} — How to Get There, Costs & What to See"
+        return title if len(title) <= 72 else f"{_slug_title(slug)} — Travel Guide & Costs"
+    return None
+
+# অডিট ২০২৬-১২-২২: প্রতিটি English পোস্টের meta/OG/Twitter description
+# আলাদা ও অর্থবহ হবে — জায়গা/জেলা/ক্যাটাগরির নামসহ (slug + বাংলা পোস্টের
+# frontmatter থেকে; বানানো দাম/ফোন/তথ্য নয়)। বাংলা পেজ অপরিবর্তিত।
+_DESC_NAME_OVERRIDE = {
+    "dhaka-theke-ekdiner-vromon": "One-Day Trips Near Dhaka",
+}
+_CATEGORY_DESC = {
+    "category-district-guide": "District travel guides for all 64 districts of Bangladesh — places to see, hotels, transport and approximate costs, from Vromon Ar Golpo.",
+    "category-hotel-resort": "Hotels & resorts in all 64 districts of Bangladesh — phone numbers, addresses and approximate room rates. Call to verify before booking.",
+    "category-sightseeing-place": "Places to visit in Bangladesh — sights in every district with how to get there, best time and approximate costs, from Vromon Ar Golpo.",
+    "category-travel-tips": "Bangladesh travel tips from Vromon Ar Golpo — planning notes, budgets, seasons and practical advice. Verify the latest information before travelling.",
+    "category-world": "World travel guides from Bangladesh — places to see, how to get there and approximate budgets, from Vromon Ar Golpo. Verify rules and fares first.",
+    "index": "All travel posts from Vromon Ar Golpo — district guides, places to visit, hotels and travel tips across Bangladesh, with approximate costs.",
+}
+
+def _post_frontmatter(slug):
+    f = ROOT / "content" / "posts" / f"{slug}.md"
+    meta = {}
+    if f.exists():
+        head = f.read_text(encoding="utf-8", errors="ignore").split("\n---", 1)[0]
+        for ln in head.splitlines():
+            m = re.match(r'^(\w+):\s*(.*)$', ln.strip())
+            if m:
+                meta[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+    return meta
+
+def _fit_desc(desc, short):
+    """seo_finalize ১৬০ অক্ষরে ছাঁটে — তার আগেই ছোট রূপ বেছে নেওয়া।"""
+    if len(desc) <= 158:
+        return desc
+    if len(short) <= 158:
+        return short
+    # খুব লম্বা নাম: মাঝের অংশ বাদ দিয়ে শেষ বাক্য রাখা (… দিয়ে কাটা নয়)
+    head, _, tail = short.rpartition(". ")
+    return head.rsplit(", with ", 1)[0].rstrip(",") + ". " + tail
+
+def english_desc(bn_rel, title):
+    if bn_rel.startswith("posts/") and bn_rel.endswith(".html"):
+        slug = bn_rel[len("posts/"):-5]
+        if slug in _CATEGORY_DESC:
+            return _CATEGORY_DESC[slug]
+        meta = _post_frontmatter(slug)
+        category = meta.get("category", "")
+        district_en = DISTRICTS.get(re.sub(r"\s*\(.*?\)\s*$", "", meta.get("district", "")).strip(), "")
+        name = _DESC_NAME_OVERRIDE.get(slug) or _slug_title(slug)
+        if category == "হোটেল ও রিসোর্ট" or slug.endswith("-hotels"):
+            place = district_en or _slug_title(slug[:-7])
+            count_m = re.search(r"\((\d+)টি\)", (meta.get("title", "")).translate(BN_DIGITS))
+            count = f"{count_m.group(1)} places with " if count_m else ""
+            return _fit_desc(
+                f"{place} hotels & resorts — {count}phone numbers, addresses and "
+                f"approximate room rates in {place} district, Bangladesh. "
+                "Call to verify before booking.",
+                f"{place} hotels & resorts — {count}phone numbers, addresses and "
+                "approximate room rates. Call to verify before booking.")
+        if slug.endswith("-parks"):
+            place = district_en or _slug_title(slug[:-6])
+            return _fit_desc(
+                f"{place} parks & recreation, Bangladesh — where to go in {place} "
+                "district, what to do, how to get there and approximate costs. "
+                "Verify before visiting.",
+                f"{place} parks & recreation, Bangladesh — where to go, what to do, "
+                "how to get there and approximate costs. Verify before visiting.")
+        if category == "জেলা গাইড":
+            place = district_en or _slug_title(slug[:-13] if slug.endswith("-travel-guide") else slug)
+            return _fit_desc(
+                f"{place} travel guide, Bangladesh — places to see, how to get "
+                f"there, hotels, food and approximate costs in {place} district. "
+                "Verify before travelling.",
+                f"{place} travel guide, Bangladesh — places to see, how to get "
+                "there, hotels and approximate costs. Verify before travelling.")
+        if category == "বিশ্বভ্রমণ":
+            place = _slug_title(slug[:-13] if slug.endswith("-travel-guide") else slug)
+            return _fit_desc(
+                f"{place} travel guide from Bangladesh — places to see, how to "
+                "get there and approximate budget. Verify current rules and "
+                "fares before travelling.",
+                f"{place} travel guide from Bangladesh — places to see, how to "
+                "get there and approximate budget. Verify before travelling.")
+        if category == "ভ্রমণ টিপস":
+            return _fit_desc(
+                f"{name} — practical Bangladesh travel tips from Vromon Ar Golpo, "
+                "with places, planning notes and approximate costs. "
+                "Verify before travelling.",
+                f"{name} — Bangladesh travel tips from Vromon Ar Golpo, with "
+                "planning notes and approximate costs. Verify before travelling.")
+        # দর্শনীয় স্থান ও বাকি পোস্ট: জায়গার নাম + জেলা
+        if district_en and district_en.lower() not in name.lower():
+            return _fit_desc(
+                f"{name} in {district_en} district, Bangladesh — what to see, "
+                "how to get there, best time and approximate costs. "
+                "Verify before travelling.",
+                f"{name}, {district_en}, Bangladesh — what to see, how to get "
+                "there and approximate costs. Verify before travelling.")
+        return _fit_desc(
+            f"{name}, Bangladesh — what to see, how to get there, best time "
+            "and approximate costs. A Vromon Ar Golpo travel guide; "
+            "verify before travelling.",
+            f"{name}, Bangladesh — what to see, how to get there and "
+            "approximate costs. Verify before travelling.")
+    if bn_rel.startswith("districts/") and bn_rel.endswith(".html") and bn_rel != "districts/index.html":
+        place = _slug_title(bn_rel[len("districts/"):-5])
+        return (f"{place} district travel guide, Bangladesh — places to see, "
+                "hotels, transport and approximate costs. From Vromon Ar Golpo; "
+                "verify before travelling.")
+    if bn_rel.startswith("divisions/") and bn_rel.endswith(".html") and bn_rel != "divisions/index.html":
+        place = _slug_title(bn_rel[len("divisions/"):-5])
+        return (f"{place} Division travel guide, Bangladesh — district guides, "
+                "places to see, hotels and transport. From Vromon Ar Golpo; "
+                "verify before travelling.")
+    if bn_rel == "index.html":
+        return ("Travel guides to all 64 districts of Bangladesh — places to "
+                "see, hotels, train & bus information and approximate costs, "
+                "all in one place at Vromon Ar Golpo.")
+    return (f"{title.split(' | ')[0]} — travel guides to all 64 districts of "
+            "Bangladesh: places, hotels, transport and costs in one place.")
+
+
 def _is_page(path):
     if path in ("", "."):
         return True
@@ -307,6 +670,26 @@ def mirror_page(bn_rel):
         return 'srcset="' + ", ".join(parts) + '"'
     txt = re.sub(r'srcset="([^"]*)"', _srcset, txt)
     prefix = "../" * en_rel.count("/")
+    # inline script/style-এর ভেতরের relative asset path (images/, js/, css/)
+    # English পেজের গভীরতা অনুযায়ী ঠিক করা — নাহলে ছবি ভাঙে (অডিট ঠিক)
+    def _inline_asset(m):
+        return m.group(1) + prefix + m.group(2)
+    txt = re.sub(r"(['\"\(])((?:images|js|css)/[A-Za-z0-9_./-]+)",
+                 _inline_asset, txt)
+    # পরিষ্কার English title/og/twitter/description
+    _en_title = english_title(bn_rel)
+    if _en_title:
+        import html as _html
+        _t = _html.escape(_en_title, quote=True)
+        txt = re.sub(r"<title>.*?</title>", f"<title>{_t}</title>", txt, count=1, flags=re.S)
+        for _pat in (r'(<meta property="og:title" content=")[^"]*(")',
+                     r'(<meta name="twitter:title" content=")[^"]*(")'):
+            txt = re.sub(_pat, r"\g<1>" + _t + r"\g<2>", txt, count=1)
+        _d = _html.escape(english_desc(bn_rel, _en_title), quote=True)
+        for _pat in (r'(<meta name="description" content=")[^"]*(")',
+                     r'(<meta property="og:description" content=")[^"]*(")',
+                     r'(<meta name="twitter:description" content=")[^"]*(")'):
+            txt = re.sub(_pat, r"\g<1>" + _d + r"\g<2>", txt, count=1)
     txt = txt.replace("</head>",
                       f'<script src="{prefix}js/en-auto.js?v=20261221en"></script>\n</head>', 1)
     # মেনুর English লিংক এখন বাংলা সংস্করণে যাবে

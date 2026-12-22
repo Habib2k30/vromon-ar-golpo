@@ -1,0 +1,28 @@
+# ভ্রমণ আর গল্প — সিকিউরিটি হেডার (২০২৬-১২-২২)
+# GitHub Pages এই ফাইল পড়ে না — নিজের Apache সার্ভারে গেলে কাজ করবে।
+# এখন ব্রাউজারে কাজ করা অংশটা প্রতিটা পেজের মেটা ট্যাগে আছে।
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(self), geolocation=(self), microphone=(self), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always set Cross-Origin-Resource-Policy "same-site"
+  Header always set Content-Security-Policy "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https:; media-src 'self' https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.google.com https://cse.google.com https://translate.google.com; frame-ancestors 'self'; upgrade-insecure-requests"
+</IfModule>
+
+# http এলে https-এ পাঠানো
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# অ্যাডমিন পেজ সার্চ ইঞ্জিনে নয়
+<FilesMatch "^admin">
+  Header set X-Robots-Tag "noindex, nofollow"
+</FilesMatch>
+
+Options -Indexes
+ServerSignature Off

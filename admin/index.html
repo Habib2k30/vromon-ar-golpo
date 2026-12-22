@@ -154,6 +154,8 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 @media(max-width:720px){.ap-role-form{grid-template-columns:1fr}}
 @media(max-width:720px){.ap-grid2,.ap-filters,.ap-dash-grid{grid-template-columns:1fr}.ap-head h1{font-size:1.15rem}.ap-stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.ap-view-tools{grid-template-columns:1fr 1fr}.ap-view-tools input{grid-column:1/-1}.ap-view-row{grid-template-columns:36px 1fr auto;gap:9px}.ap-view-rank{width:32px;height:32px}}
 </style>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https:; media-src 'self' https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.google.com https://cse.google.com https://translate.google.com; upgrade-insecure-requests">
 </head>
 <body>
 <div class="ap-wrap">
@@ -164,7 +166,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 
   <div id="apLogin" class="ap-card ap-login">
     <h2>🔐 লগইন করুন</h2>
-    <p class="ap-note">🔒 শুধু মূল অ্যাডমিনের (habibexpress4@gmail.com) জন্য — অন্য কোনো ইমেইল দিয়ে ঢোকা যাবে না, রোল দেওয়া থাকলেও নয়। ইমেইল যাচাই করা থাকতে হবে।</p>
+    <p class="ap-note">🔒 শুধু মূল অ্যাডমিনের জন্য — অন্য কোনো ইমেইল দিয়ে ঢোকা যাবে না, রোল দেওয়া থাকলেও নয়। ইমেইল যাচাই করা থাকতে হবে।</p>
     <form id="apLoginForm">
       <label for="apEmail">ইমেইল</label>
       <input id="apEmail" type="email" autocomplete="username" required>
@@ -188,7 +190,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
   <div id="apDenied" class="ap-card ap-login" hidden>
     <h2>⛔ প্রবেশ নেই</h2>
     <p><b id="apDeniedWho"></b></p>
-    <p id="apDeniedMsg">এই অ্যাডমিন প্যানেলে শুধু মূল অ্যাডমিন (habibexpress4@gmail.com) ঢুকতে পারবেন। অন্য কোনো ইমেইল দিয়ে লগইন করলে প্যানেল খুলবে না — রোল দেওয়া থাকলেও নয়।</p>
+    <p id="apDeniedMsg">এই অ্যাডমিন প্যানেলে শুধু মূল অ্যাডমিন ঢুকতে পারবেন। অন্য কোনো ইমেইল দিয়ে লগইন করলে প্যানেল খুলবে না — রোল দেওয়া থাকলেও নয়।</p>
     <button class="ap-btn" type="button" id="apDeniedSignOut">সাইন আউট</button>
   </div>
 
@@ -222,6 +224,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
       <button type="button" class="ap-tab" data-ap-tab="counter">🚌 কাউন্টার/রুট</button>
       <button type="button" class="ap-tab" data-ap-tab="station">🚆 ট্রেন স্টেশন</button>
       <button type="button" class="ap-tab" data-ap-tab="views">👁️ ভিউ</button>
+      <button type="button" class="ap-tab" data-ap-tab="downloads">⬇️ ডাউনলোড</button>
       <button type="button" class="ap-tab" data-ap-tab="trash">🗑️ ট্র্যাশ</button>
       <button type="button" class="ap-tab" data-ap-tab="roles">👥 রোল/টিম</button>
     </nav>
@@ -238,6 +241,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
           <div class="ap-stat"><b id="apStatStations">—</b>ট্রেন স্টেশন</div>
           <div class="ap-stat"><b id="apStatUsers">—</b>রেজিস্টার্ড ইউজার</div>
           <div class="ap-stat ap-stat-link" data-ap-goto="views" title="ভিউয়ের তালিকা দেখুন"><b id="apStatViews">—</b>আনুমানিক ভিউ<small>সঠিক হিসাব GA4-তে</small></div>
+          <div class="ap-stat ap-stat-link" data-ap-goto="downloads" title="কার্ড ডাউনলোডের হিসাব দেখুন"><b id="apStatDownloads">—</b>কার্ড ডাউনলোড<small>প্রতিটা কার্ডের আলাদা হিসাব</small></div>
           <div class="ap-stat"><b id="apStatPush">—</b>নোটিফিকেশন সাবস্ক্রাইবার</div>
           <div class="ap-stat ap-stat-link" id="apStatTrashCard" data-ap-goto="trash" title="ট্র্যাশ দেখুন"><b id="apStatTrash">—</b>ট্র্যাশে পোস্ট<small id="apStatTrashNote"></small></div>
         </div>
@@ -313,7 +317,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
         </details>
         <details id="apRolesSetup">
           <summary>🔒 অ্যাডমিন প্রবেশ ও Firestore Rules — একবারের সেটআপ</summary>
-          <p><b>নিয়ম:</b> এই প্যানেলে শুধু মূল অ্যাডমিন (<b>habibexpress4@gmail.com</b>, ইমেইল যাচাই করা) ঢুকতে পারবেন। অন্য কোনো ইমেইল দিয়ে লগইন করলে প্যানেল খুলবে না — <b>রোল (Admin / Moderator / Audit) দেওয়া থাকলেও নয়</b>। রোলের তালিকা শুধু রেকর্ড হিসেবে থাকে।</p>
+          <p><b>নিয়ম:</b> এই প্যানেলে শুধু মূল অ্যাডমিন (ইমেইল যাচাই করা) ঢুকতে পারবেন। অন্য কোনো ইমেইল দিয়ে লগইন করলে প্যানেল খুলবে না — <b>রোল (Admin / Moderator / Audit) দেওয়া থাকলেও নয়</b>। রোলের তালিকা শুধু রেকর্ড হিসেবে থাকে।</p>
           <p><b>⚠️ নতুন Firestore Rules Publish করতে হবে (PC থেকে, একবার):</b> নতুন নিয়মে ভিউ/রোল/ইউজার-সাবস্ক্রাইবার হিসাব পড়া শুধু মূল অ্যাডমিনের জন্য। Publish না করলে পুরোনো নিয়মই চলবে।</p>
           <ol>
             <li>PC থেকে <a href="https://console.firebase.google.com/project/vromon-ar-golpo/firestore/rules" target="_blank" rel="noopener">Firebase Console → Firestore Database → Rules</a> খুলুন।</li>
@@ -594,10 +598,55 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
       </div>
     </section>
 
+    <section data-ap-page="downloads" hidden>
+      <div class="ap-card">
+        <h2>👀⬇️ কার্ড দেখা ও ডাউনলোডের হিসাব</h2>
+        <p class="ap-note">সাইটের প্রতিটা কার্ড <b>কতজন দেখেছেন</b> আর <b>কতবার ডাউনলোড</b> হয়েছে, তার হিসাব এখানে থাকে। ক্যালেন্ডারের সেকশন/রঙের প্রিভিউ পর্দায় এলেই দেখা গোনা হয় — একই ব্রাউজারে দিনে একবার, তাই সংখ্যাটা মোটামুটি কতজন দেখেছেন। <b>২০২৭ সালের ছুটির ক্যালেন্ডার</b> রঙ ও ফরম্যাট (PNG/PDF) অনুযায়ী আলাদা আলাদা গোনা হয়; পোস্টার/গ্রেড/স্মার্ট টুলের কার্ড ফাইলের নাম অনুযায়ী গোনা হয়। ডাউনলোড বাটনে চাপ পড়লেই গোনা হয় — ফাইল সেভ বাতিল করলে বা শেয়ার (Save Image) করলে গোনা নাও হতে পারে, তাই হিসাবটা <b>আনুমানিক</b>।</p>
+        <div class="ap-stats">
+          <div class="ap-stat"><b id="apDlViews">—</b>কার্ড দেখেছেন<small>ক্যালেন্ডার সেকশন, আনুমানিক</small></div>
+          <div class="ap-stat"><b id="apDlTotal">—</b>মোট ডাউনলোড</div>
+          <div class="ap-stat"><b id="apDlCards">—</b>ডাউনলোড হওয়া কার্ড</div>
+          <div class="ap-stat"><b id="apDlTop">—</b>সবচেয়ে বেশি ডাউনলোড<small id="apDlTopNote"></small></div>
+          <div class="ap-stat"><b id="apDlCalTotal">—</b>ছুটির ক্যালেন্ডার ২০২৭<small>সব রঙ মিলিয়ে</small></div>
+        </div>
+        <div class="ap-period" role="group" aria-label="রিপোর্টের সময়">
+          <b>রিপোর্টের সময়:</b>
+          <button type="button" class="ap-tab ap-tab-on" data-ap-dl-period="all">সব সময়</button>
+          <button type="button" class="ap-tab" data-ap-dl-period="today">আজ</button>
+          <button type="button" class="ap-tab" data-ap-dl-period="week">এই সপ্তাহ</button>
+          <button type="button" class="ap-tab" data-ap-dl-period="month">এই মাস</button>
+          <button type="button" class="ap-tab" data-ap-dl-period="custom">তারিখ বেছে নিন</button>
+          <span id="apDlCustomRange" hidden>
+            <input type="date" id="apDlFromDate" aria-label="শুরুর তারিখ"> থেকে
+            <input type="date" id="apDlToDate" aria-label="শেষের তারিখ"> পর্যন্ত
+            <button type="button" class="ap-btn ap-btn-ghost" id="apDlCustomGo">রিপোর্ট দেখুন</button>
+          </span>
+        </div>
+        <p class="ap-note" id="apDlPeriodNote">“সব সময়” মানে মোট ডাউনলোড। আজ/সপ্তাহ/মাস/custom রিপোর্ট আসে <b>দৈনিক ডাউনলোড রেকর্ড</b> থেকে — এই হিসাব চালু হওয়ার আগের ডাউনলোড তারিখে ভাগ করা নেই।</p>
+        <div class="ap-view-tools">
+          <input id="apDlSearch" type="search" placeholder="কার্ড খুঁজুন (নাম/রঙ/PNG/PDF)…" aria-label="ডাউনলোড তালিকায় কার্ড খুঁজুন">
+          <button type="button" class="ap-btn ap-btn-ghost" id="apDlRefresh">🔄 রিফ্রেশ</button>
+        </div>
+        <p class="ap-note" id="apDlUpdated"></p>
+        <p class="ap-note">⚠️ এই হিসাব চালু হতে Firebase Console-এ নতুন <b>firestore.rules</b> Publish করা থাকতে হবে (ড্যাশবোর্ডের “অ্যাডমিন প্রবেশ ও Firestore Rules” নোট দেখুন)। Publish না করলে দেখা/ডাউনলোড কোনোটাই গুনবে না, বাকি সব চলবে।</p>
+      </div>
+      <div class="ap-dash-grid">
+        <div class="ap-card">
+          <h2>🗓️ ২০২৭ সালের ছুটির ক্যালেন্ডার — রঙ অনুযায়ী দেখা ও ডাউনলোড</h2>
+          <div id="apDlCalendar"><p class="ap-empty">লোড হচ্ছে…</p></div>
+          <p class="ap-note">কোন রঙটা মানুষ বেশি দেখছে ও ডাউনলোড করছে, এখান থেকে বোঝা যাবে। “দেখার পর ডাউনলোড” = ওই রঙ দেখা মানুষের কত শতাংশ ডাউনলোড করেছেন (আনুমানিক)।</p>
+        </div>
+        <div class="ap-card">
+          <h2>🏆 সব কার্ড — বেশি থেকে কম</h2>
+          <div id="apDlList"><p class="ap-empty">লোড হচ্ছে…</p></div>
+        </div>
+      </div>
+    </section>
+
     <section data-ap-page="roles" hidden>
       <div class="ap-card">
         <h2>👥 রোল / টিম</h2>
-        <p class="ap-note">🔒 <b>নিয়ম (২০ ডিসেম্বর ২০২৬ থেকে):</b> এই প্যানেলে শুধু মূল অ্যাডমিন (<b>habibexpress4@gmail.com</b>) ঢুকতে পারবেন। <b>রোল দেওয়া থাকলেও অন্য কেউ প্যানেলে ঢুকতে পারবেন না</b> — নিচের রোলের তালিকা শুধু রেকর্ড হিসেবে থাকে, এতে কারো প্রবেশের অনুমতি হয় না। ভবিষ্যতে আপনি চাইলে তবেই রোল দিয়ে ঢোকার ব্যবস্থা আবার চালু করা যাবে।</p>
+        <p class="ap-note">🔒 <b>নিয়ম (২০ ডিসেম্বর ২০২৬ থেকে):</b> এই প্যানেলে শুধু মূল অ্যাডমিন ঢুকতে পারবেন। <b>রোল দেওয়া থাকলেও অন্য কেউ প্যানেলে ঢুকতে পারবেন না</b> — নিচের রোলের তালিকা শুধু রেকর্ড হিসেবে থাকে, এতে কারো প্রবেশের অনুমতি হয় না। ভবিষ্যতে আপনি চাইলে তবেই রোল দিয়ে ঢোকার ব্যবস্থা আবার চালু করা যাবে।</p>
         <ul>
           <li><b>👑 মূল অ্যাডমিন</b> — একমাত্র তিনিই প্যানেলে ঢুকতে ও সব কাজ করতে পারবেন।</li>
           <li><b>🛡️ Admin / 🧑‍💼 Moderator / 🔍 Audit</b> — শুধু রেকর্ড; এখন এতে প্যানেলে ঢোকা বা হিসাব দেখা যায় না।</li>
@@ -630,10 +679,10 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
   </div>
 </div>
 <div id="apPrintReport" aria-hidden="true"></div>
-<script src="../js/admin-posts.js?v=20261221audit"></script>
-<script src="../js/post-editor.js?v=20261221audit"></script>
-<script src="../js/auth.js?v=20261221audit"></script>
-<script src="../js/admin-stats.js?v=20261221audit"></script>
-<script src="../js/admin-panel.js?v=20261221audit"></script>
+<script src="../js/admin-posts.js?v=20261222security"></script>
+<script src="../js/post-editor.js?v=20261222security"></script>
+<script src="../js/auth.js?v=20261222security"></script>
+<script src="../js/admin-stats.js?v=20261222security"></script>
+<script src="../js/admin-panel.js?v=20261222security"></script>
 </body>
 </html>
