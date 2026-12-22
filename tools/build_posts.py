@@ -509,7 +509,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
         if f"js/{_tail_js}.js" not in main_html:
             tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
-                             f'?v=20261222contactmail" defer></script>')
+                             f'?v=20261222smarttext" defer></script>')
     tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -2440,10 +2440,10 @@ def homepage_layout_home():
       <div class="smart-split-card smart-intro-card">
         <div class="smart-split-pitch">
           <p class="kicker">✨ স্মার্ট ভ্রমণ টুলস</p>
-          <h2>সব টুল গ্রুপ অনুযায়ী সাজানো — প্ল্যান থেকে র‍্যাংক</h2>
-          <p class="section-sub">সম্পর্কিত টুল একসাথে: প্ল্যান ও রুট, আবহাওয়া ও নিরাপত্তা, হোটেল ও খরচ, ছবি ও কার্ড, গ্রেড ও র‍্যাংক, বন্ধুদের সঙ্গে। লগইন থাকলে গ্রেড, স্কোর, কার্ড হিস্ট্রি, ডায়েরি ও পয়েন্ট অ্যাকাউন্টে সেভ থাকে — ছবি ফোনেই থাকবে।</p>
+          <h2>ভ্রমণের সব কাজের জন্য ৫৩টি ফ্রি টুল</h2>
+          <p class="section-sub">কোথায় যাবেন, কত খরচ হবে, আবহাওয়া কেমন থাকবে — কিংবা ছবি দিয়ে কার্ড বানানো আর নিজের ভ্রমণ গ্রেড জানা। দরকার অনুযায়ী টুল বেছে নিন, সবই ফ্রি। লগইন করলে আপনার গ্রেড, স্কোর আর কার্ডের হিস্ট্রি অ্যাকাউন্টে সেভ থাকবে।</p>
           <div class="smart-split-chips">
-            <span>✨ ৫৩টি টুল</span><span>🧩 ৬টি গ্রুপ</span><span>🔐 অ্যাকাউন্টে সেভ</span><span>📱 ছবি ফোনেই থাকে</span>
+            <span>✨ ৫৩টি টুল</span><span>🧩 ৬ ভাগে সাজানো</span><span>🔐 অ্যাকাউন্টে সেভ</span><span>📱 ছবি আপলোড হয় না</span>
           </div>
           <a class="smart-split-cta" href="smart-tools">✨ স্মার্ট টুলস খুলুন →</a>
         </div>
@@ -2461,7 +2461,7 @@ def homepage_layout_home():
           <p class="kicker">🧭 গ্রুপ ০১</p>
           <span class="smart-split-icon" aria-hidden="true">🧭</span>
           <h2>প্ল্যান, রুট ও গাইড</h2>
-          <p class="section-sub">যাওয়ার আগের সব প্রস্তুতি এক জায়গায় — এই গ্রুপের সব টুল এখানেই, একটা একটা করে বেছে নিন।</p>
+          <p class="section-sub">কোথায় যাবেন, কীভাবে যাবেন, কী কী নেবেন — যাওয়ার আগের সব প্রস্তুতি এখানেই।</p>
           <div class="smart-split-chips"><span>🧩 ১৫টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
           <a class="smart-split-cta" href="smart-tools#group-plan">🧭 এই গ্রুপের টুল দেখুন →</a>
         </div>
@@ -2496,7 +2496,7 @@ def homepage_layout_home():
           <p class="kicker">🌦️ গ্রুপ ০২</p>
           <span class="smart-split-icon" aria-hidden="true">🌦️</span>
           <h2>আবহাওয়া, আকাশ ও নিরাপত্তা</h2>
-          <p class="section-sub">আকাশের খবর আর নিরাপদ ভ্রমণ — এই গ্রুপের সব টুল এখানেই, একটা একটা করে বেছে নিন।</p>
+          <p class="section-sub">বের হওয়ার আগে আবহাওয়া, সূর্যোদয় আর জরুরি নম্বর — নিরাপদ ভ্রমণের জন্য যা যা লাগে।</p>
           <div class="smart-split-chips"><span>🧩 ৬টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
           <a class="smart-split-cta" href="smart-tools#group-weather">🌦️ এই গ্রুপের টুল দেখুন →</a>
         </div>
@@ -2522,7 +2522,7 @@ def homepage_layout_home():
           <p class="kicker">🏨 গ্রুপ ০৩</p>
           <span class="smart-split-icon" aria-hidden="true">🏨</span>
           <h2>হোটেল ও খরচ</h2>
-          <p class="section-sub">থাকা আর খরচের হিসাব সহজে — এই গ্রুপের সব টুল এখানেই, একটা একটা করে বেছে নিন।</p>
+          <p class="section-sub">হোটেলের দাম তুলনা, বন্ধুদের মধ্যে খরচ ভাগ আর বাজেটের হিসাব — সব সহজে।</p>
           <div class="smart-split-chips"><span>🧩 ৩টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
           <a class="smart-split-cta" href="smart-tools#group-hotel">🏨 এই গ্রুপের টুল দেখুন →</a>
         </div>
@@ -2545,7 +2545,7 @@ def homepage_layout_home():
           <p class="kicker">📸 গ্রুপ ০৪</p>
           <span class="smart-split-icon" aria-hidden="true">📸</span>
           <h2>ছবি, কার্ড ও গল্প</h2>
-          <p class="section-sub">ছবি থেকে কার্ড, গল্প আর শেয়ার — এই গ্রুপের সব টুল এখানেই, একটা একটা করে বেছে নিন।</p>
+          <p class="section-sub">নিজের ছবি দিয়ে সুন্দর কার্ড বানান, গল্প লিখুন, আর ফেসবুকে শেয়ার করুন।</p>
           <div class="smart-split-chips"><span>🧩 ১৩টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
           <a class="smart-split-cta" href="smart-tools#group-photo">📸 এই গ্রুপের টুল দেখুন →</a>
         </div>
@@ -2578,7 +2578,7 @@ def homepage_layout_home():
           <p class="kicker">🏆 গ্রুপ ০৫</p>
           <span class="smart-split-icon" aria-hidden="true">🏆</span>
           <h2>গ্রেড, র‍্যাংক ও খেলা</h2>
-          <p class="section-sub">পয়েন্ট, ব্যাজ, র‍্যাংক আর খেলা — এই গ্রুপের সব টুল এখানেই, একটা একটা করে বেছে নিন।</p>
+          <p class="section-sub">কতটা বাংলাদেশ ঘুরেছেন, পয়েন্ট কত, র‍্যাংক কত — খেলতে খেলতেই জেনে নিন।</p>
           <div class="smart-split-chips"><span>🧩 ১৪টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
           <a class="smart-split-cta" href="smart-tools#group-grade">🏆 এই গ্রুপের টুল দেখুন →</a>
         </div>
@@ -2612,7 +2612,7 @@ def homepage_layout_home():
           <p class="kicker">👨‍👩‍👧‍👦 গ্রুপ ০৬</p>
           <span class="smart-split-icon" aria-hidden="true">👨‍👩‍👧‍👦</span>
           <h2>বন্ধুদের সঙ্গে</h2>
-          <p class="section-sub">বন্ধুদের সঙ্গে প্ল্যান আর যোগাযোগ — এই গ্রুপের সব টুল এখানেই, একটা একটা করে বেছে নিন।</p>
+          <p class="section-sub">বন্ধুদের সঙ্গে একসাথে প্ল্যান করুন, আর ভ্রমণে গিয়ে সবাই সবার অবস্থান দেখুন।</p>
           <div class="smart-split-chips"><span>🧩 ২টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
           <a class="smart-split-cta" href="smart-tools#group-friends">👨‍👩‍👧‍👦 এই গ্রুপের টুল দেখুন →</a>
         </div>
@@ -5855,15 +5855,15 @@ def build_smart_tools(posts):
 </div></section>
 """
     main_html = _organize_smart_tools(main_html)
-    _st_scripts = ('<script src="js/food-data.js?v=20261222contactmail" defer></script>'
-                   '<script src="js/smart-tools-data.js?v=20261222contactmail" defer></script>'
-                   '<script src="js/emergency-data.js?v=20261222contactmail" defer></script>'
-                   '<script src="js/holidays.js?v=20261222contactmail" defer></script>'
-                   '<script src="js/travel-grade-data.js?v=20261222contactmail" defer></script>'
-                   '<script src="js/where-today-data.js?v=20261222contactmail" defer></script>'
-                   '<script src="js/bd-district-paths.js?v=20261222contactmail" defer></script>'
-                   '<script src="js/quiz-data.js?v=20261222contactmail" defer></script>'
-                   '<script src="js/smart-tools-bundle.js?v=20261222contactmail" defer></script>\n')
+    _st_scripts = ('<script src="js/food-data.js?v=20261222smarttext" defer></script>'
+                   '<script src="js/smart-tools-data.js?v=20261222smarttext" defer></script>'
+                   '<script src="js/emergency-data.js?v=20261222smarttext" defer></script>'
+                   '<script src="js/holidays.js?v=20261222smarttext" defer></script>'
+                   '<script src="js/travel-grade-data.js?v=20261222smarttext" defer></script>'
+                   '<script src="js/where-today-data.js?v=20261222smarttext" defer></script>'
+                   '<script src="js/bd-district-paths.js?v=20261222smarttext" defer></script>'
+                   '<script src="js/quiz-data.js?v=20261222smarttext" defer></script>'
+                   '<script src="js/smart-tools-bundle.js?v=20261222smarttext" defer></script>\n')
     page = shell(title, desc, main_html, prefix="", current="smart-tools",
                  canonical=f"{SITE}/smart-tools", og_type="website",
                  image=f"{SITE}/images/home-cover.jpg",
@@ -6018,7 +6018,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222contactmail", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222smarttext", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6053,7 +6053,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222contactmail", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222smarttext", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
