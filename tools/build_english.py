@@ -456,6 +456,9 @@ def english_title(bn_rel):
     if bn_rel.startswith("divisions/") and bn_rel.endswith(".html"):
         name = _slug_title(bn_rel[len("divisions/"):-5])
         return f"{name} Division Travel Guide — Districts & Places"
+    if bn_rel.startswith("smart-tools/") and bn_rel.endswith(".html"):
+        name = _slug_title(bn_rel[len("smart-tools/"):-5])
+        return f"{name} — Smart Travel Tools | Vromon Ar Golpo"
     if bn_rel.startswith("posts/") and bn_rel.endswith(".html"):
         slug = bn_rel[len("posts/"):-5]
         if slug.endswith("-travel-guide"):
@@ -505,6 +508,14 @@ def _fit_desc(desc, short):
     return head.rsplit(", with ", 1)[0].rstrip(",") + ". " + tail
 
 def english_desc(bn_rel, title):
+    if bn_rel.startswith("smart-tools/") and bn_rel.endswith(".html"):
+        name = _slug_title(bn_rel[len("smart-tools/"):-5])
+        return _fit_desc(
+            f"{name} — a free smart travel tool from Vromon Ar Golpo for "
+            "travelling in Bangladesh. Works in your browser; verify "
+            "prices, times and notices before you travel.",
+            f"{name} — free smart travel tool for Bangladesh trips, "
+            "from Vromon Ar Golpo.")
     if bn_rel.startswith("posts/") and bn_rel.endswith(".html"):
         slug = bn_rel[len("posts/"):-5]
         if slug in _CATEGORY_DESC:
@@ -721,7 +732,7 @@ def mirror_page(bn_rel):
 def build_english():
     """সব বাংলা পেজের English mirror; পুরোনো আলাদা en পেজ সরিয়ে দেয়।"""
     pages = []
-    for pattern in ("*.html", "districts/*.html", "divisions/*.html", "posts/*.html"):
+    for pattern in ("*.html", "districts/*.html", "divisions/*.html", "posts/*.html", "smart-tools/*.html"):
         pages += [p.relative_to(ROOT).as_posix() for p in sorted(ROOT.glob(pattern))
                   if not p.name.startswith("preview")]
     # admin-এ আসল English লেখা থাকলে (content/posts-en/) সেটাই থাকবে, mirror নয়

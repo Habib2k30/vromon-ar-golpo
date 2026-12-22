@@ -14,8 +14,13 @@
     });
   }
   function siteRoot() {
-    // /en/smart-tools থেকেও মূল সাইটের ফাইল পেতে
-    return location.pathname.indexOf("/en/") >= 0 ? "../" : "./";
+    // হাব (/smart-tools), টুলের আলাদা পেজ (/smart-tools/<slug>) ও
+    // English (/en/...) — সব জায়গা থেকে মূল সাইটের ফাইল পেতে
+    var p = location.pathname.split("/").filter(Boolean);
+    var i = p.indexOf("smart-tools");
+    if (i < 0) return "./";
+    var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0);
+    return up > 0 ? "../".repeat(up) : "./";
   }
   function fillPlaces(sel, onlyImg) {
     if (!sel) return;

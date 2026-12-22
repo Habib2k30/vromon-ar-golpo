@@ -267,7 +267,7 @@
       var lv = levelOf(reward.points);
       shareOrCopy("আমার ভ্রমণ পয়েন্ট ⭐ " + bn(reward.points) + " — " + lv.cur.name +
         "! তুমিও পয়েন্ট জমাও ভ্রমণ আর গল্পে।",
-        "https://vromonargolpo.com/smart-tools#travel-reward",
+        "https://vromonargolpo.com/smart-tools/travel-reward",
         $("f8RewardStatus"), "📤 শেয়ার হচ্ছে…");
       claimReward("share", 10, "পয়েন্ট শেয়ার");
     });

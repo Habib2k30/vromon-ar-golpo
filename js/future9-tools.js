@@ -16,7 +16,7 @@
     });
   }
   function money(n) { return "৳" + bn(Math.round(Number(n) || 0).toLocaleString("en-IN")); }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }

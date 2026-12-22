@@ -24,7 +24,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -687,7 +687,7 @@
       shareOrCopy("🏆 সপ্তাহের সেরা গল্প: " + e.title + " — " + e.place +
         "\n✍️ " + authorOf(e) + " · ❤️ " + bn(e.votes) + " ভোট" +
         "\n#ভ্রমণআরগল্প #সপ্তাহেরসেরাগল্প #ভ্রমণগল্প",
-        "https://vromonargolpo.com/smart-tools#weekly-best-story", $("f17Status"));
+        "https://vromonargolpo.com/smart-tools/weekly-best-story", $("f17Status"));
     });
   }
   if (document.readyState === "loading")

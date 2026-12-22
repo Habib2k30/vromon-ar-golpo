@@ -17,7 +17,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -285,7 +285,7 @@
     });
     $("f10RouteCopy").addEventListener("click", function () {
       if (!lastRouteText) renderRoute();
-      shareOrCopy(lastRouteText, "https://vromonargolpo.com/smart-tools#route-map",
+      shareOrCopy(lastRouteText, "https://vromonargolpo.com/smart-tools/route-map",
         $("f10RouteStatus"));
     });
     renderRoute();
@@ -386,7 +386,7 @@
       var place = ($("f10AlbumPlace").value || "").trim();
       shareOrCopy("📸 " + title + (place ? " — " + place : "") +
         "\n#ভ্রমণআরগল্প #বাংলাদেশভ্রমণ",
-        "https://vromonargolpo.com/smart-tools#photo-album", $("f10AlbumStatus"));
+        "https://vromonargolpo.com/smart-tools/photo-album", $("f10AlbumStatus"));
     });
   }
 
@@ -460,7 +460,7 @@
           lines.push((c.done ? "✅ " : "⬜ ") + c.label);
         });
         shareOrCopy(lines.join("\n"),
-          "https://vromonargolpo.com/smart-tools#trip-note", $("f10NoteStatus"));
+          "https://vromonargolpo.com/smart-tools/trip-note", $("f10NoteStatus"));
       });
     });
   }
@@ -624,7 +624,7 @@
         if (!s) return;
         shareOrCopy("✍️ " + s.title + "\n📍 " + s.place +
           (s.district ? ", " + s.district : "") + "\n" + s.text,
-          "https://vromonargolpo.com/smart-tools#travel-story", $("f10StoryStatus"));
+          "https://vromonargolpo.com/smart-tools/travel-story", $("f10StoryStatus"));
       });
     });
   }
@@ -709,7 +709,7 @@
       var place = ($("f10StoryPlace").value || "").trim();
       shareOrCopy("✍️ " + title + (place ? " — " + place : "") +
         "\n#ভ্রমণআরগল্প #ভ্রমণগল্প",
-        "https://vromonargolpo.com/smart-tools#travel-story", $("f10StoryStatus"));
+        "https://vromonargolpo.com/smart-tools/travel-story", $("f10StoryStatus"));
     });
   }
 

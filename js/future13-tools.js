@@ -30,7 +30,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function dhakaNow() { return new Date(Date.now() + 6 * 3600 * 1000); }
   function dhakaToday() { return dhakaNow().toISOString().slice(0, 10); }
   function prettyDate(iso) {
@@ -627,7 +627,7 @@
     var cur = moodPlace(); if (!cur) return;
     copyText(cur.mood.icon + " আজকের মুড: " + cur.mood.label + " — " + cur.place.name +
       ", " + cur.place.district + "। " + cur.mood.line + "।\n" +
-      "নিজের মুড কার্ড বানান: https://vromonargolpo.com/smart-tools#travel-mood-card\n" +
+      "নিজের মুড কার্ড বানান: https://vromonargolpo.com/smart-tools/travel-mood-card\n" +
       "#ভ্রমণআরগল্প #ভ্রমণমুড", $("f13MoodStatus"));
   });
   $("f13LeagueRefresh").addEventListener("click", function () {
@@ -639,7 +639,7 @@
   });
   $("f13LeagueCaption").addEventListener("click", function () {
     copyText("🧠 ভ্রমণ কুইজ লিগ — এই সপ্তাহে পোডিয়ামে কে? কুইজ খেলে লিগে ওঠো!\n" +
-      "https://vromonargolpo.com/smart-tools#travel-quiz-league\n" +
+      "https://vromonargolpo.com/smart-tools/travel-quiz-league\n" +
       "#ভ্রমণআরগল্প #ভ্রমণকুইজ", $("f13LeagueStatus"));
   });
   $("f13MapDownload").addEventListener("click", function () {
@@ -650,7 +650,7 @@
     var visited = visitedDistrictSlugs();
     copyText("🗺️ আমার বাংলাদেশ ম্যাপ: " + bn(visited.length) + "/৬৪ জেলা ঘোরা (" +
       bn(Math.round(visited.length / 64 * 100)) + "%)!\n" +
-      "নিজের ম্যাপ পোস্টার বানান: https://vromonargolpo.com/smart-tools#my-map-poster\n" +
+      "নিজের ম্যাপ পোস্টার বানান: https://vromonargolpo.com/smart-tools/my-map-poster\n" +
       "#ভ্রমণআরগল্প #৬৪জেলা", $("f13MapStatus"));
   });
 

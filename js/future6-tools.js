@@ -22,9 +22,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() {
-    return location.pathname.indexOf("/en/") >= 0 ? "../" : "./";
-  }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   // ঢাকার আজকের তারিখ (YYYY-MM-DD)
   function dhakaToday() {
     try {
@@ -716,7 +714,7 @@
     var text = "📸 ছবি প্রতিযোগিতা — থিম: " + wk.theme + "\n" +
       ($("f6ContestPlace").value.trim() || "আমার ভ্রমণ") +
       " 🏔️ #ভ্রমণ #বাংলাদেশ #TravelBangladesh\n" +
-      "নিজের ছবি জমা দিন: https://vromonargolpo.com/smart-tools#photo-contest";
+      "নিজের ছবি জমা দিন: https://vromonargolpo.com/smart-tools/photo-contest";
     var done = function () {
       $("f6ContestStatus").textContent = "📋 ক্যাপশন কপি হয়েছে।";
     };

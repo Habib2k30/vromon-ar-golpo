@@ -21,9 +21,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() {
-    return location.pathname.indexOf("/en/") >= 0 ? "../" : "./";
-  }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function fillDistricts(sel, def) {
     if (!sel) return;
     sel.innerHTML = districts.map(function (d) {
@@ -177,7 +175,7 @@
       " (" + bn(days) + " দিন, " + bn(persons) + " জন)\nমোট আনুমানিক " +
       money(total) + " (জনপ্রতি " + money(perPerson) + ")\n" +
       dayText.join("\n") + "\nখরচ আনুমানিক — যাচাই করে নিন।\n" +
-      "https://vromonargolpo.com/smart-tools#ai-budget-plan";
+      "https://vromonargolpo.com/smart-tools/ai-budget-plan";
   }
   $("f7AiBtn").addEventListener("click", makePlan);
   $("f7AiCopy").addEventListener("click", function () {

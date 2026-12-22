@@ -23,7 +23,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function dhakaMonth() {
     return new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 7);
   }
@@ -579,7 +579,7 @@
       (districtOf(c) ? " (" + districtOf(c) + ")" : "") + "\n" +
       (c.caption || "") + "\n❤️ ভোট " + bn(c.votes) +
       (c.rating ? " · ⭐ " + bn(c.rating) + "/৫" : "") +
-      "\nনিজের সেরা ছবি বাছুন: https://vromonargolpo.com/smart-tools#my-best-photo" +
+      "\nনিজের সেরা ছবি বাছুন: https://vromonargolpo.com/smart-tools/my-best-photo" +
       "\n#ভ্রমণআরগল্প #আমারসেরাছবি", $("f16Status"));
   });
 

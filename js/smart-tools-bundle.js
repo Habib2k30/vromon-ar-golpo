@@ -17,8 +17,13 @@
     });
   }
   function siteRoot() {
-    // /en/smart-tools থেকেও মূল সাইটের ফাইল পেতে
-    return location.pathname.indexOf("/en/") >= 0 ? "../" : "./";
+    // হাব (/smart-tools), টুলের আলাদা পেজ (/smart-tools/<slug>) ও
+    // English (/en/...) — সব জায়গা থেকে মূল সাইটের ফাইল পেতে
+    var p = location.pathname.split("/").filter(Boolean);
+    var i = p.indexOf("smart-tools");
+    if (i < 0) return "./";
+    var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0);
+    return up > 0 ? "../".repeat(up) : "./";
   }
   function fillPlaces(sel, onlyImg) {
     if (!sel) return;
@@ -397,9 +402,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() {
-    return location.pathname.indexOf("/en/") >= 0 ? "../" : "./";
-  }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function fillDistricts(sel, def) {
     if (!sel) return;
     sel.innerHTML = districts.map(function (d) {
@@ -695,7 +698,7 @@
     var text = "🧮 ভ্রমণের খরচ ভাগ — ভ্রমণ আর গল্প\nমোট: " + money(r.total) +
       " · জনপ্রতি: " + money(r.share) + "\n" +
       (r.settle.length ? r.settle.join("\n") : "সবার হিসাব সমান।") +
-      "\nvromonargolpo.com/smart-tools#expense-split";
+      "\nvromonargolpo.com/smart-tools/expense-split";
     function done() { alert("হিসাব কপি হয়েছে — বন্ধুদের পাঠিয়ে দিন।"); }
     if (navigator.share) navigator.share({ text: text }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(text).then(done);
@@ -804,9 +807,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() {
-    return location.pathname.indexOf("/en/") >= 0 ? "../" : "./";
-  }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   // ঢাকার আজকের তারিখ (YYYY-MM-DD)
   function dhakaToday() {
     try {
@@ -1498,7 +1499,7 @@
     var text = "📸 ছবি প্রতিযোগিতা — থিম: " + wk.theme + "\n" +
       ($("f6ContestPlace").value.trim() || "আমার ভ্রমণ") +
       " 🏔️ #ভ্রমণ #বাংলাদেশ #TravelBangladesh\n" +
-      "নিজের ছবি জমা দিন: https://vromonargolpo.com/smart-tools#photo-contest";
+      "নিজের ছবি জমা দিন: https://vromonargolpo.com/smart-tools/photo-contest";
     var done = function () {
       $("f6ContestStatus").textContent = "📋 ক্যাপশন কপি হয়েছে।";
     };
@@ -1536,9 +1537,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() {
-    return location.pathname.indexOf("/en/") >= 0 ? "../" : "./";
-  }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function fillDistricts(sel, def) {
     if (!sel) return;
     sel.innerHTML = districts.map(function (d) {
@@ -1692,7 +1691,7 @@
       " (" + bn(days) + " দিন, " + bn(persons) + " জন)\nমোট আনুমানিক " +
       money(total) + " (জনপ্রতি " + money(perPerson) + ")\n" +
       dayText.join("\n") + "\nখরচ আনুমানিক — যাচাই করে নিন।\n" +
-      "https://vromonargolpo.com/smart-tools#ai-budget-plan";
+      "https://vromonargolpo.com/smart-tools/ai-budget-plan";
   }
   $("f7AiBtn").addEventListener("click", makePlan);
   $("f7AiCopy").addEventListener("click", function () {
@@ -2282,7 +2281,7 @@
       var lv = levelOf(reward.points);
       shareOrCopy("আমার ভ্রমণ পয়েন্ট ⭐ " + bn(reward.points) + " — " + lv.cur.name +
         "! তুমিও পয়েন্ট জমাও ভ্রমণ আর গল্পে।",
-        "https://vromonargolpo.com/smart-tools#travel-reward",
+        "https://vromonargolpo.com/smart-tools/travel-reward",
         $("f8RewardStatus"), "📤 শেয়ার হচ্ছে…");
       claimReward("share", 10, "পয়েন্ট শেয়ার");
     });
@@ -2313,7 +2312,7 @@
     });
   }
   function money(n) { return "৳" + bn(Math.round(Number(n) || 0).toLocaleString("en-IN")); }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -2881,7 +2880,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -3149,7 +3148,7 @@
     });
     $("f10RouteCopy").addEventListener("click", function () {
       if (!lastRouteText) renderRoute();
-      shareOrCopy(lastRouteText, "https://vromonargolpo.com/smart-tools#route-map",
+      shareOrCopy(lastRouteText, "https://vromonargolpo.com/smart-tools/route-map",
         $("f10RouteStatus"));
     });
     renderRoute();
@@ -3250,7 +3249,7 @@
       var place = ($("f10AlbumPlace").value || "").trim();
       shareOrCopy("📸 " + title + (place ? " — " + place : "") +
         "\n#ভ্রমণআরগল্প #বাংলাদেশভ্রমণ",
-        "https://vromonargolpo.com/smart-tools#photo-album", $("f10AlbumStatus"));
+        "https://vromonargolpo.com/smart-tools/photo-album", $("f10AlbumStatus"));
     });
   }
 
@@ -3324,7 +3323,7 @@
           lines.push((c.done ? "✅ " : "⬜ ") + c.label);
         });
         shareOrCopy(lines.join("\n"),
-          "https://vromonargolpo.com/smart-tools#trip-note", $("f10NoteStatus"));
+          "https://vromonargolpo.com/smart-tools/trip-note", $("f10NoteStatus"));
       });
     });
   }
@@ -3488,7 +3487,7 @@
         if (!s) return;
         shareOrCopy("✍️ " + s.title + "\n📍 " + s.place +
           (s.district ? ", " + s.district : "") + "\n" + s.text,
-          "https://vromonargolpo.com/smart-tools#travel-story", $("f10StoryStatus"));
+          "https://vromonargolpo.com/smart-tools/travel-story", $("f10StoryStatus"));
       });
     });
   }
@@ -3573,7 +3572,7 @@
       var place = ($("f10StoryPlace").value || "").trim();
       shareOrCopy("✍️ " + title + (place ? " — " + place : "") +
         "\n#ভ্রমণআরগল্প #ভ্রমণগল্প",
-        "https://vromonargolpo.com/smart-tools#travel-story", $("f10StoryStatus"));
+        "https://vromonargolpo.com/smart-tools/travel-story", $("f10StoryStatus"));
     });
   }
 
@@ -3731,7 +3730,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function gradeOf(p) {
     return p >= 80 ? "A+" : p >= 70 ? "A" : p >= 60 ? "A-" :
       p >= 50 ? "B" : p >= 40 ? "C" : "D";
@@ -4398,7 +4397,7 @@
     copyText("🇧🇩 আমার বাংলাদেশ র‍্যাংক: গ্রেড " + st.grade + ", " + bn1(st.points) +
       " পয়েন্ট, " + bn(st.places) + " জায়গা, " + bn(st.districts) + "/৬৪ জেলা" +
       (rk.total ? ", র‍্যাংক #" + bn(rk.total) : "") +
-      "!\nনিজেরটা জানুন: https://vromonargolpo.com/smart-tools#bangladesh-rank\n" +
+      "!\nনিজেরটা জানুন: https://vromonargolpo.com/smart-tools/bangladesh-rank\n" +
       "#ভ্রমণআরগল্প #বাংলাদেশর‍্যাংক #ভ্রমণগ্রেড", $("f12RankStatus"));
   });
   $("f12ChallengeSend").addEventListener("click", function () {
@@ -4416,7 +4415,7 @@
     var me = mePerson();
     copyText("⚔️ ভ্রমণ চ্যালেঞ্জ! আমার গ্রেড " + me.grade + ", " + bn1(me.points) +
       " পয়েন্ট, " + bn(me.places) + " জায়গা। তুমি পারবে হারাতে?\n" +
-      "https://vromonargolpo.com/smart-tools#friend-challenge-card\n" +
+      "https://vromonargolpo.com/smart-tools/friend-challenge-card\n" +
       "#ভ্রমণআরগল্প #ভ্রমণচ্যালেঞ্জ", $("f12ChallengeStatus"));
   });
   $("f12CertDownload").addEventListener("click", function () {
@@ -4427,9 +4426,9 @@
     var st = stats();
     copyText(st.districts >= 64
       ? "🏅 বাংলাদেশের ৬৪ জেলাই ঘোরা শেষ! গ্রেড " + st.grade + ", " + bn1(st.points) +
-        " পয়েন্ট।\nhttps://vromonargolpo.com/smart-tools#district-certificate\n#ভ্রমণআরগল্প #৬৪জেলা"
+        " পয়েন্ট।\nhttps://vromonargolpo.com/smart-tools/district-certificate\n#ভ্রমণআরগল্প #৬৪জেলা"
       : "🏅 ৬৪ জেলার পথে: " + bn(st.districts) + "/৬৪ জেলা, গ্রেড " + st.grade + "!\n" +
-        "https://vromonargolpo.com/smart-tools#district-certificate\n#ভ্রমণআরগল্প #৬৪জেলা",
+        "https://vromonargolpo.com/smart-tools/district-certificate\n#ভ্রমণআরগল্প #৬৪জেলা",
       $("f12CertStatus"));
   });
   $("f12RecapDownload").addEventListener("click", function () {
@@ -4441,7 +4440,7 @@
     var r = recapStats(year);
     copyText("📅 আমার ভ্রমণ " + bn(year) + ": " + bn(r.places.length) + " নতুন জায়গা, " +
       bn(r.districts) + " জেলা, +" + bn1(r.points) + " পয়েন্ট!\n" +
-      "https://vromonargolpo.com/smart-tools#travel-year-recap\n#ভ্রমণআরগল্প #ভ্রমণরিক্যাপ",
+      "https://vromonargolpo.com/smart-tools/travel-year-recap\n#ভ্রমণআরগল্প #ভ্রমণরিক্যাপ",
       $("f12RecapStatus"));
   });
   $("f12PosterDownload").addEventListener("click", function () {
@@ -4451,7 +4450,7 @@
   $("f12PosterCaption").addEventListener("click", function () {
     copyText("🖼️ " + (settings.posterPlace.trim() || "আমার ভ্রমণ") + " — " +
       (settings.posterQuote.trim() || "ভ্রমণ করি, গল্প লিখি, স্মৃতি গড়ি") + "\n" +
-      "নিজের পোস্টার বানান: https://vromonargolpo.com/smart-tools#photo-poster\n" +
+      "নিজের পোস্টার বানান: https://vromonargolpo.com/smart-tools/photo-poster\n" +
       "#ভ্রমণআরগল্প #ভ্রমণপোস্টার", $("f12PosterStatus"));
   });
 
@@ -4522,7 +4521,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function dhakaNow() { return new Date(Date.now() + 6 * 3600 * 1000); }
   function dhakaToday() { return dhakaNow().toISOString().slice(0, 10); }
   function prettyDate(iso) {
@@ -5119,7 +5118,7 @@
     var cur = moodPlace(); if (!cur) return;
     copyText(cur.mood.icon + " আজকের মুড: " + cur.mood.label + " — " + cur.place.name +
       ", " + cur.place.district + "। " + cur.mood.line + "।\n" +
-      "নিজের মুড কার্ড বানান: https://vromonargolpo.com/smart-tools#travel-mood-card\n" +
+      "নিজের মুড কার্ড বানান: https://vromonargolpo.com/smart-tools/travel-mood-card\n" +
       "#ভ্রমণআরগল্প #ভ্রমণমুড", $("f13MoodStatus"));
   });
   $("f13LeagueRefresh").addEventListener("click", function () {
@@ -5131,7 +5130,7 @@
   });
   $("f13LeagueCaption").addEventListener("click", function () {
     copyText("🧠 ভ্রমণ কুইজ লিগ — এই সপ্তাহে পোডিয়ামে কে? কুইজ খেলে লিগে ওঠো!\n" +
-      "https://vromonargolpo.com/smart-tools#travel-quiz-league\n" +
+      "https://vromonargolpo.com/smart-tools/travel-quiz-league\n" +
       "#ভ্রমণআরগল্প #ভ্রমণকুইজ", $("f13LeagueStatus"));
   });
   $("f13MapDownload").addEventListener("click", function () {
@@ -5142,7 +5141,7 @@
     var visited = visitedDistrictSlugs();
     copyText("🗺️ আমার বাংলাদেশ ম্যাপ: " + bn(visited.length) + "/৬৪ জেলা ঘোরা (" +
       bn(Math.round(visited.length / 64 * 100)) + "%)!\n" +
-      "নিজের ম্যাপ পোস্টার বানান: https://vromonargolpo.com/smart-tools#my-map-poster\n" +
+      "নিজের ম্যাপ পোস্টার বানান: https://vromonargolpo.com/smart-tools/my-map-poster\n" +
       "#ভ্রমণআরগল্প #৬৪জেলা", $("f13MapStatus"));
   });
 
@@ -5210,7 +5209,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function dhakaNow() { return new Date(Date.now() + 6 * 3600 * 1000); }
   function thisMonth() { return dhakaNow().toISOString().slice(0, 7); }
   function monthLabel(ym) {
@@ -5822,7 +5821,7 @@
         (w.done ? " ✅" : "");
     });
     copyText("🧳 আমার ভ্রমণ উইশলিস্ট\n" + (lines.join("\n") || "এখনো খালি") +
-      "\nনিজেরটা বানান: https://vromonargolpo.com/smart-tools#travel-wishlist\n" +
+      "\nনিজেরটা বানান: https://vromonargolpo.com/smart-tools/travel-wishlist\n" +
       "#ভ্রমণআরগল্প #উইশলিস্ট", $("f14WishStatus"));
   });
 
@@ -5861,7 +5860,7 @@
   });
   $("f14CaptionCopy").addEventListener("click", function () {
     copyText(chosenCaption() + "\n" + captionHashtags().join(" ") +
-      "\nhttps://vromonargolpo.com/smart-tools#photo-caption-card",
+      "\nhttps://vromonargolpo.com/smart-tools/photo-caption-card",
       $("f14CaptionStatus"));
   });
 
@@ -5871,7 +5870,7 @@
   });
   $("f14QuizCaption").addEventListener("click", function () {
     copyText("🧠 জেলা কুইজে আমার স্কোর " + bn(quiz.score) + "/১০! ছবি দেখে জেলা চিনতে পারো?\n" +
-      "https://vromonargolpo.com/smart-tools#district-quiz\n#ভ্রমণআরগল্প #জেলাকুইজ",
+      "https://vromonargolpo.com/smart-tools/district-quiz\n#ভ্রমণআরগল্প #জেলাকুইজ",
       $("f14QuizStatus"));
   });
 
@@ -5929,7 +5928,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function dhakaToday() {
     return new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10);
   }
@@ -6394,7 +6393,7 @@
     });
     copyText("🎒 ভ্রমণ প্যাকিং লিস্ট (" + PACKS[state.packing.type].label + ") — " +
       bn(p.done) + "/" + bn(p.total) + " গোছানো\n" + lines.join("\n") +
-      "\nনিজের লিস্ট: https://vromonargolpo.com/smart-tools#packing-list\n#ভ্রমণআরগল্প",
+      "\nনিজের লিস্ট: https://vromonargolpo.com/smart-tools/packing-list\n#ভ্রমণআরগল্প",
       $("f15PackStatus"));
   });
   $("f15PackDownload").addEventListener("click", function () {
@@ -6435,7 +6434,7 @@
       (state.trip.to.trim() || p.name || "বাংলাদেশ") + "\n📅 " +
       dateLabel(state.trip.date) + " · 💰 " + tripCost().text +
       (state.trip.people.trim() ? "\n👨‍👩‍👧‍👦 সঙ্গে: " + state.trip.people.trim() : "") +
-      "\nনিজের ট্রিপ কার্ড বানান: https://vromonargolpo.com/smart-tools#my-trip-card" +
+      "\nনিজের ট্রিপ কার্ড বানান: https://vromonargolpo.com/smart-tools/my-trip-card" +
       "\n#ভ্রমণআরগল্প #আমারট্রিপ", $("f15TripStatus"));
   });
 
@@ -6489,7 +6488,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function dhakaMonth() {
     return new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 7);
   }
@@ -7045,7 +7044,7 @@
       (districtOf(c) ? " (" + districtOf(c) + ")" : "") + "\n" +
       (c.caption || "") + "\n❤️ ভোট " + bn(c.votes) +
       (c.rating ? " · ⭐ " + bn(c.rating) + "/৫" : "") +
-      "\nনিজের সেরা ছবি বাছুন: https://vromonargolpo.com/smart-tools#my-best-photo" +
+      "\nনিজের সেরা ছবি বাছুন: https://vromonargolpo.com/smart-tools/my-best-photo" +
       "\n#ভ্রমণআরগল্প #আমারসেরাছবি", $("f16Status"));
   });
 
@@ -7100,7 +7099,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -7763,7 +7762,7 @@
       shareOrCopy("🏆 সপ্তাহের সেরা গল্প: " + e.title + " — " + e.place +
         "\n✍️ " + authorOf(e) + " · ❤️ " + bn(e.votes) + " ভোট" +
         "\n#ভ্রমণআরগল্প #সপ্তাহেরসেরাগল্প #ভ্রমণগল্প",
-        "https://vromonargolpo.com/smart-tools#weekly-best-story", $("f17Status"));
+        "https://vromonargolpo.com/smart-tools/weekly-best-story", $("f17Status"));
     });
   }
   if (document.readyState === "loading")
@@ -7803,7 +7802,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -8203,7 +8202,7 @@
     var s = stats();
     copyText("🛂 আমার জেলা পাসপোর্ট: " + bn(s.visited) + "/৬৪ জেলা ঘোরা (" +
       bn(s.pct) + "%), গ্রেড " + s.grade + " · " + bn1(s.points) + " পয়েন্ট!\n" +
-      "নিজের জেলা পাসপোর্ট বানান: https://vromonargolpo.com/smart-tools#district-passport\n" +
+      "নিজের জেলা পাসপোর্ট বানান: https://vromonargolpo.com/smart-tools/district-passport\n" +
       "#ভ্রমণআরগল্প #জেলাপাসপোর্ট #৬৪জেলা", $("f18Status"));
   });
 
@@ -8283,7 +8282,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -9038,7 +9037,7 @@
     copyText("🎬 " + (c.title.trim() || p.name) + " — অভিনয়ে: " + cardName(c.name) +
       " · 📍 " + (p.name || "") + " · " + monthLabel(c.month) +
       (c.budget ? "\nআনুমানিক খরচ " + money(c.budget) + " (যাচাই করে নিন)" : "") +
-      "\nনিজের সিনেমা কার্ড বানান: https://vromonargolpo.com/smart-tools#travel-cinema-card\n" +
+      "\nনিজের সিনেমা কার্ড বানান: https://vromonargolpo.com/smart-tools/travel-cinema-card\n" +
       "#ভ্রমণআরগল্প #সিনেমাকার্ড " + tags, $("f19CinemaStatus"));
   });
   if ($("f19BadgeName")) $("f19BadgeName").addEventListener("input", function () {
@@ -9054,7 +9053,7 @@
     var s = badgeStats();
     copyText("🏅 আমার জেলা ব্যাজ সংগ্রহ: " + bn(s.count) + "/৬৪ জেলা (" + bn(s.pct) +
       "% সম্পন্ন), বাকি " + bn(s.remaining) + " জেলা!\n" +
-      "নিজের ব্যাজ সংগ্রহ দেখুন: https://vromonargolpo.com/smart-tools#district-badge-collection\n" +
+      "নিজের ব্যাজ সংগ্রহ দেখুন: https://vromonargolpo.com/smart-tools/district-badge-collection\n" +
       "#ভ্রমণআরগল্প #জেলাব্যাজ #৬৪জেলা", $("f19BadgeStatus"));
   });
   if ($("f19CalYear")) $("f19CalYear").addEventListener("change", function () {
@@ -9085,7 +9084,7 @@
     copyText("📅 আমার " + bn(settings.calYear) + " সালের ভ্রমণ ক্যালেন্ডার: " +
       bn(d.yearPlaces) + "টি নতুন জায়গা, " + bn(d.yearDistricts) + " জেলা, " +
       bn1(d.yearPoints) + " পয়েন্ট, মোট গ্রেড " + gradeOf(d.totalPoints) + "!\n" +
-      "নিজের ক্যালেন্ডার বানান: https://vromonargolpo.com/smart-tools#travel-year-calendar\n" +
+      "নিজের ক্যালেন্ডার বানান: https://vromonargolpo.com/smart-tools/travel-year-calendar\n" +
       "#ভ্রমণআরগল্প #ভ্রমণক্যালেন্ডার", $("f19CalStatus"));
   });
 
@@ -9161,7 +9160,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -9722,7 +9721,7 @@
   });
   if ($("f20Caption")) $("f20Caption").addEventListener("click", function () {
     var link = inviteLink || returnLink ||
-      "https://vromonargolpo.com/smart-tools#quiz-challenge";
+      "https://vromonargolpo.com/smart-tools/quiz-challenge";
     var head = vs && vs.b.score != null
       ? "⚔️ ভ্রমণ কুইজ চ্যালেঞ্জ: " + vs.a.name + " " + bn(vs.a.score) +
         "/" + bn(TOTAL_Q) + " বনাম " + vs.b.name + " " + bn(vs.b.score) +

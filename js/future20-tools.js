@@ -25,7 +25,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -586,7 +586,7 @@
   });
   if ($("f20Caption")) $("f20Caption").addEventListener("click", function () {
     var link = inviteLink || returnLink ||
-      "https://vromonargolpo.com/smart-tools#quiz-challenge";
+      "https://vromonargolpo.com/smart-tools/quiz-challenge";
     var head = vs && vs.b.score != null
       ? "⚔️ ভ্রমণ কুইজ চ্যালেঞ্জ: " + vs.a.name + " " + bn(vs.a.score) +
         "/" + bn(TOTAL_Q) + " বনাম " + vs.b.name + " " + bn(vs.b.score) +

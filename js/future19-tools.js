@@ -40,7 +40,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -795,7 +795,7 @@
     copyText("🎬 " + (c.title.trim() || p.name) + " — অভিনয়ে: " + cardName(c.name) +
       " · 📍 " + (p.name || "") + " · " + monthLabel(c.month) +
       (c.budget ? "\nআনুমানিক খরচ " + money(c.budget) + " (যাচাই করে নিন)" : "") +
-      "\nনিজের সিনেমা কার্ড বানান: https://vromonargolpo.com/smart-tools#travel-cinema-card\n" +
+      "\nনিজের সিনেমা কার্ড বানান: https://vromonargolpo.com/smart-tools/travel-cinema-card\n" +
       "#ভ্রমণআরগল্প #সিনেমাকার্ড " + tags, $("f19CinemaStatus"));
   });
   if ($("f19BadgeName")) $("f19BadgeName").addEventListener("input", function () {
@@ -811,7 +811,7 @@
     var s = badgeStats();
     copyText("🏅 আমার জেলা ব্যাজ সংগ্রহ: " + bn(s.count) + "/৬৪ জেলা (" + bn(s.pct) +
       "% সম্পন্ন), বাকি " + bn(s.remaining) + " জেলা!\n" +
-      "নিজের ব্যাজ সংগ্রহ দেখুন: https://vromonargolpo.com/smart-tools#district-badge-collection\n" +
+      "নিজের ব্যাজ সংগ্রহ দেখুন: https://vromonargolpo.com/smart-tools/district-badge-collection\n" +
       "#ভ্রমণআরগল্প #জেলাব্যাজ #৬৪জেলা", $("f19BadgeStatus"));
   });
   if ($("f19CalYear")) $("f19CalYear").addEventListener("change", function () {
@@ -842,7 +842,7 @@
     copyText("📅 আমার " + bn(settings.calYear) + " সালের ভ্রমণ ক্যালেন্ডার: " +
       bn(d.yearPlaces) + "টি নতুন জায়গা, " + bn(d.yearDistricts) + " জেলা, " +
       bn1(d.yearPoints) + " পয়েন্ট, মোট গ্রেড " + gradeOf(d.totalPoints) + "!\n" +
-      "নিজের ক্যালেন্ডার বানান: https://vromonargolpo.com/smart-tools#travel-year-calendar\n" +
+      "নিজের ক্যালেন্ডার বানান: https://vromonargolpo.com/smart-tools/travel-year-calendar\n" +
       "#ভ্রমণআরগল্প #ভ্রমণক্যালেন্ডার", $("f19CalStatus"));
   });
 

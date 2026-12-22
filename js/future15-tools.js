@@ -26,7 +26,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function dhakaToday() {
     return new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10);
   }
@@ -491,7 +491,7 @@
     });
     copyText("🎒 ভ্রমণ প্যাকিং লিস্ট (" + PACKS[state.packing.type].label + ") — " +
       bn(p.done) + "/" + bn(p.total) + " গোছানো\n" + lines.join("\n") +
-      "\nনিজের লিস্ট: https://vromonargolpo.com/smart-tools#packing-list\n#ভ্রমণআরগল্প",
+      "\nনিজের লিস্ট: https://vromonargolpo.com/smart-tools/packing-list\n#ভ্রমণআরগল্প",
       $("f15PackStatus"));
   });
   $("f15PackDownload").addEventListener("click", function () {
@@ -532,7 +532,7 @@
       (state.trip.to.trim() || p.name || "বাংলাদেশ") + "\n📅 " +
       dateLabel(state.trip.date) + " · 💰 " + tripCost().text +
       (state.trip.people.trim() ? "\n👨‍👩‍👧‍👦 সঙ্গে: " + state.trip.people.trim() : "") +
-      "\nনিজের ট্রিপ কার্ড বানান: https://vromonargolpo.com/smart-tools#my-trip-card" +
+      "\nনিজের ট্রিপ কার্ড বানান: https://vromonargolpo.com/smart-tools/my-trip-card" +
       "\n#ভ্রমণআরগল্প #আমারট্রিপ", $("f15TripStatus"));
   });
 

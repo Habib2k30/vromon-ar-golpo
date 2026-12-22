@@ -27,7 +27,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function dhakaNow() { return new Date(Date.now() + 6 * 3600 * 1000); }
   function thisMonth() { return dhakaNow().toISOString().slice(0, 7); }
   function monthLabel(ym) {
@@ -639,7 +639,7 @@
         (w.done ? " ✅" : "");
     });
     copyText("🧳 আমার ভ্রমণ উইশলিস্ট\n" + (lines.join("\n") || "এখনো খালি") +
-      "\nনিজেরটা বানান: https://vromonargolpo.com/smart-tools#travel-wishlist\n" +
+      "\nনিজেরটা বানান: https://vromonargolpo.com/smart-tools/travel-wishlist\n" +
       "#ভ্রমণআরগল্প #উইশলিস্ট", $("f14WishStatus"));
   });
 
@@ -678,7 +678,7 @@
   });
   $("f14CaptionCopy").addEventListener("click", function () {
     copyText(chosenCaption() + "\n" + captionHashtags().join(" ") +
-      "\nhttps://vromonargolpo.com/smart-tools#photo-caption-card",
+      "\nhttps://vromonargolpo.com/smart-tools/photo-caption-card",
       $("f14CaptionStatus"));
   });
 
@@ -688,7 +688,7 @@
   });
   $("f14QuizCaption").addEventListener("click", function () {
     copyText("🧠 জেলা কুইজে আমার স্কোর " + bn(quiz.score) + "/১০! ছবি দেখে জেলা চিনতে পারো?\n" +
-      "https://vromonargolpo.com/smart-tools#district-quiz\n#ভ্রমণআরগল্প #জেলাকুইজ",
+      "https://vromonargolpo.com/smart-tools/district-quiz\n#ভ্রমণআরগল্প #জেলাকুইজ",
       $("f14QuizStatus"));
   });
 

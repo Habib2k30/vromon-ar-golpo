@@ -28,7 +28,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -428,7 +428,7 @@
     var s = stats();
     copyText("🛂 আমার জেলা পাসপোর্ট: " + bn(s.visited) + "/৬৪ জেলা ঘোরা (" +
       bn(s.pct) + "%), গ্রেড " + s.grade + " · " + bn1(s.points) + " পয়েন্ট!\n" +
-      "নিজের জেলা পাসপোর্ট বানান: https://vromonargolpo.com/smart-tools#district-passport\n" +
+      "নিজের জেলা পাসপোর্ট বানান: https://vromonargolpo.com/smart-tools/district-passport\n" +
       "#ভ্রমণআরগল্প #জেলাপাসপোর্ট #৬৪জেলা", $("f18Status"));
   });
 

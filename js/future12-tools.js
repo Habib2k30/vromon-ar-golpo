@@ -19,7 +19,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() { return location.pathname.indexOf("/en/") >= 0 ? "../" : "./"; }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function gradeOf(p) {
     return p >= 80 ? "A+" : p >= 70 ? "A" : p >= 60 ? "A-" :
       p >= 50 ? "B" : p >= 40 ? "C" : "D";
@@ -686,7 +686,7 @@
     copyText("🇧🇩 আমার বাংলাদেশ র‍্যাংক: গ্রেড " + st.grade + ", " + bn1(st.points) +
       " পয়েন্ট, " + bn(st.places) + " জায়গা, " + bn(st.districts) + "/৬৪ জেলা" +
       (rk.total ? ", র‍্যাংক #" + bn(rk.total) : "") +
-      "!\nনিজেরটা জানুন: https://vromonargolpo.com/smart-tools#bangladesh-rank\n" +
+      "!\nনিজেরটা জানুন: https://vromonargolpo.com/smart-tools/bangladesh-rank\n" +
       "#ভ্রমণআরগল্প #বাংলাদেশর‍্যাংক #ভ্রমণগ্রেড", $("f12RankStatus"));
   });
   $("f12ChallengeSend").addEventListener("click", function () {
@@ -704,7 +704,7 @@
     var me = mePerson();
     copyText("⚔️ ভ্রমণ চ্যালেঞ্জ! আমার গ্রেড " + me.grade + ", " + bn1(me.points) +
       " পয়েন্ট, " + bn(me.places) + " জায়গা। তুমি পারবে হারাতে?\n" +
-      "https://vromonargolpo.com/smart-tools#friend-challenge-card\n" +
+      "https://vromonargolpo.com/smart-tools/friend-challenge-card\n" +
       "#ভ্রমণআরগল্প #ভ্রমণচ্যালেঞ্জ", $("f12ChallengeStatus"));
   });
   $("f12CertDownload").addEventListener("click", function () {
@@ -715,9 +715,9 @@
     var st = stats();
     copyText(st.districts >= 64
       ? "🏅 বাংলাদেশের ৬৪ জেলাই ঘোরা শেষ! গ্রেড " + st.grade + ", " + bn1(st.points) +
-        " পয়েন্ট।\nhttps://vromonargolpo.com/smart-tools#district-certificate\n#ভ্রমণআরগল্প #৬৪জেলা"
+        " পয়েন্ট।\nhttps://vromonargolpo.com/smart-tools/district-certificate\n#ভ্রমণআরগল্প #৬৪জেলা"
       : "🏅 ৬৪ জেলার পথে: " + bn(st.districts) + "/৬৪ জেলা, গ্রেড " + st.grade + "!\n" +
-        "https://vromonargolpo.com/smart-tools#district-certificate\n#ভ্রমণআরগল্প #৬৪জেলা",
+        "https://vromonargolpo.com/smart-tools/district-certificate\n#ভ্রমণআরগল্প #৬৪জেলা",
       $("f12CertStatus"));
   });
   $("f12RecapDownload").addEventListener("click", function () {
@@ -729,7 +729,7 @@
     var r = recapStats(year);
     copyText("📅 আমার ভ্রমণ " + bn(year) + ": " + bn(r.places.length) + " নতুন জায়গা, " +
       bn(r.districts) + " জেলা, +" + bn1(r.points) + " পয়েন্ট!\n" +
-      "https://vromonargolpo.com/smart-tools#travel-year-recap\n#ভ্রমণআরগল্প #ভ্রমণরিক্যাপ",
+      "https://vromonargolpo.com/smart-tools/travel-year-recap\n#ভ্রমণআরগল্প #ভ্রমণরিক্যাপ",
       $("f12RecapStatus"));
   });
   $("f12PosterDownload").addEventListener("click", function () {
@@ -739,7 +739,7 @@
   $("f12PosterCaption").addEventListener("click", function () {
     copyText("🖼️ " + (settings.posterPlace.trim() || "আমার ভ্রমণ") + " — " +
       (settings.posterQuote.trim() || "ভ্রমণ করি, গল্প লিখি, স্মৃতি গড়ি") + "\n" +
-      "নিজের পোস্টার বানান: https://vromonargolpo.com/smart-tools#photo-poster\n" +
+      "নিজের পোস্টার বানান: https://vromonargolpo.com/smart-tools/photo-poster\n" +
       "#ভ্রমণআরগল্প #ভ্রমণপোস্টার", $("f12PosterStatus"));
   });
 

@@ -20,9 +20,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function root() {
-    return location.pathname.indexOf("/en/") >= 0 ? "../" : "./";
-  }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function fillDistricts(sel, def) {
     if (!sel) return;
     sel.innerHTML = districts.map(function (d) {
@@ -318,7 +316,7 @@
     var text = "🧮 ভ্রমণের খরচ ভাগ — ভ্রমণ আর গল্প\nমোট: " + money(r.total) +
       " · জনপ্রতি: " + money(r.share) + "\n" +
       (r.settle.length ? r.settle.join("\n") : "সবার হিসাব সমান।") +
-      "\nvromonargolpo.com/smart-tools#expense-split";
+      "\nvromonargolpo.com/smart-tools/expense-split";
     function done() { alert("হিসাব কপি হয়েছে — বন্ধুদের পাঠিয়ে দিন।"); }
     if (navigator.share) navigator.share({ text: text }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(text).then(done);
