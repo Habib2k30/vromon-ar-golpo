@@ -5627,3 +5627,124 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* স্কোর ফিক্স 2026-12-22: স্ক্রিনের বাইরের ভারী কার্ড পরে রেন্ডার */
 .explore-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
 .train-route,.bus-block{content-visibility:auto;contain-intrinsic-size:auto 600px}
+
+/* ===== সৌন্দর্য 2026-12-22: মোবাইলে স্মার্ট টুলস + ডেস্কটপে হোম (হেডার/ফুটার/হিরো) =====
+   পরিষ্কার সাদা/নীল/কালো, কমলা শুধু অ্যাকসেন্ট; লোগো/কনটেন্ট/লিংক অপরিবর্তিত।
+   :has() দিয়ে শুধু নির্দিষ্ট পেজে — পুরোনো ব্রাউজারে আগের ডিজাইনই থাকবে। */
+
+/* ---------- মোবাইল: স্মার্ট টুলস পেজ ---------- */
+@media(max-width:900px){
+  body:has(.st-hero){background:linear-gradient(180deg,#eaf3fe 0,#f7fbff 340px,#fff 720px)}
+  body:has(.st-hero) .container{width:min(680px,94%)}
+  body:has(.st-hero) .st-hero{position:relative;overflow:hidden;padding:30px 0 34px;border-radius:0 0 34px 34px;background:radial-gradient(520px 300px at 105% -8%,rgba(255,143,0,.42),transparent 62%),radial-gradient(460px 300px at -12% 112%,rgba(66,165,245,.55),transparent 62%),linear-gradient(155deg,#071426,#0d47a1 72%,#1565c0);box-shadow:0 24px 48px rgba(7,20,38,.28)}
+  body:has(.st-hero) .st-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.15) 1.4px,transparent 1.5px);background-size:25px 25px;opacity:.32;pointer-events:none}
+  body:has(.st-hero) .st-hero .container{position:relative;z-index:1}
+  body:has(.st-hero) .st-hero .breadcrumb{display:inline-flex;flex-wrap:wrap;gap:2px 6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:5px 14px;font-size:.9rem}
+  body:has(.st-hero) .st-hero h1{font-size:clamp(1.95rem,8.4vw,2.55rem);line-height:1.28;margin:.42em 0 .32em;text-wrap:balance}
+  body:has(.st-hero) .st-hero-sub{font-size:1.02rem;line-height:1.78;color:#e7f1fd}
+  body:has(.st-hero) .st-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:18px -3% 2px;padding:2px 3% 8px;scroll-snap-type:x proximity}
+  body:has(.st-hero) .st-chips::-webkit-scrollbar{display:none}
+  body:has(.st-hero) .st-chips a,body:has(.st-hero) .st-chips span{flex:0 0 auto;scroll-snap-align:start;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);padding:9px 16px}
+  body:has(.st-hero) .st-search{margin-top:16px;padding:16px;border-radius:24px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.42);box-shadow:0 18px 38px rgba(3,15,34,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+  body:has(.st-hero) .st-search-label{font-size:1.02rem;margin-bottom:10px}
+  body:has(.st-hero) .st-search input{min-height:56px;padding:15px 20px;font-size:16px;border-radius:999px}
+  body:has(.st-hero) .st-search-count{margin:9px 6px 0}
+  /* গ্রুপ নেভ: হেডারের নিচে sticky, আঙুলে টেনে সরানো যায় */
+  body:has(.st-hero) .section:has(.st-group-nav){padding:16px 0 4px}
+  body:has(.st-hero) .st-group-nav{top:72px;border-radius:999px;padding:8px;background:rgba(255,255,255,.94);border-color:#c9def7;box-shadow:0 16px 36px rgba(13,71,161,.18);scroll-snap-type:x proximity}
+  body:has(.st-hero) .st-group-nav a{scroll-snap-align:start;min-height:46px;display:inline-flex;align-items:center;border-radius:999px}
+  body:has(.st-hero) .smart-group-section{padding:14px 0;scroll-margin-top:138px}
+  body:has(.st-hero) .smart-split-card{border-radius:30px;border-color:#c9def7;box-shadow:0 22px 48px rgba(13,71,161,.16)}
+  body:has(.st-hero) .smart-split-pitch{padding:26px 22px 24px}
+  body:has(.st-hero) .smart-split-pitch .kicker{padding:5px 14px;font-size:.9rem}
+  body:has(.st-hero) .smart-split-icon{width:56px;height:56px;font-size:1.75rem;border-radius:18px;margin:16px 0 2px}
+  body:has(.st-hero) .smart-split-pitch h2{font-size:1.62rem;margin:.32em 0 .28em}
+  body:has(.st-hero) .smart-split-pitch .section-sub{font-size:.99rem;line-height:1.75}
+  body:has(.st-hero) .smart-split-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:16px -22px 20px;padding:2px 22px 6px}
+  body:has(.st-hero) .smart-split-chips::-webkit-scrollbar{display:none}
+  body:has(.st-hero) .smart-split-chips span{flex:0 0 auto;padding:7px 14px;font-size:.94rem}
+  body:has(.st-hero) .smart-split-cta{display:block;text-align:center;min-height:54px;padding:15px 20px;font-size:1.05rem}
+  body:has(.st-hero) .smart-split-tools{padding:22px 16px 18px;scroll-margin-top:138px}
+  body:has(.st-hero) .smart-split-tools h3{font-size:1.22rem;margin-bottom:14px}
+  body:has(.st-hero) .smart-split-tools .smart-group-grid{gap:11px}
+  body:has(.st-hero) .smart-split-tools .smart-group-grid a{position:relative;min-height:98px;padding:15px 14px 14px 17px;border-radius:19px;border-color:#dcebfb;box-shadow:0 8px 20px rgba(13,71,161,.07);font-size:.99rem;line-height:1.45}
+  body:has(.st-hero) .smart-split-tools .smart-group-grid a::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--group)}
+  body:has(.st-hero) .smart-split-tools .smart-group-grid a::after{content:"›";position:absolute;right:12px;bottom:8px;color:var(--group);font-size:1.25rem;font-weight:900;line-height:1}
+  body:has(.st-hero) .smart-split-tools .smart-group-grid small{font-size:.86rem;line-height:1.5;padding-right:14px}
+  body:has(.st-hero) .smart-account-section{padding:16px 0}
+  body:has(.st-hero) .account-map{border-radius:28px;padding:24px 20px;box-shadow:0 20px 44px rgba(13,71,161,.13)}
+  body:has(.st-hero) .account-map-box{border-radius:20px;padding:18px}
+  body:has(.st-hero) .account-map-flow{border-radius:20px;padding:18px}
+}
+@media(max-width:560px){
+  body:has(.st-hero) .smart-split-tools .smart-group-grid{grid-template-columns:1fr 1fr}
+  body:has(.st-hero) .st-hero{padding:26px 0 30px;border-radius:0 0 30px 30px}
+}
+@media(max-width:380px){
+  body:has(.st-hero) .smart-split-tools .smart-group-grid{grid-template-columns:1fr}
+  body:has(.st-hero) .smart-split-tools .smart-group-grid a{min-height:0}
+}
+
+/* ---------- ডেস্কটপ: হোমপেজ হেডার/হিরো/সেকশন/ফুটার ---------- */
+@media(min-width:1025px){
+  body:has(.home-hero) main .container{width:min(1240px,94%)}
+  /* হেডার */
+  body:has(.home-hero) .topbar-inner{padding:9px 0}
+  body:has(.home-hero) .site-header{box-shadow:0 16px 40px rgba(18,67,124,.14)}
+  body:has(.home-hero) .header-inner{padding:12px 0;gap:18px}
+  body:has(.home-hero) .brand{padding:5px 16px 5px 8px;border-radius:18px}
+  body:has(.home-hero) .brand-logo{height:52px}
+  body:has(.home-hero) .main-nav{font-size:.99rem;gap:4px}
+  body:has(.home-hero) .main-nav>a,body:has(.home-hero) .main-nav .nav-drop-toggle{padding:10px 13px}
+  /* হিরো */
+  body:has(.home-hero) .home-hero{border-radius:0 0 44px 44px;box-shadow:0 30px 64px rgba(18,67,124,.16)}
+  body:has(.home-hero) .home-hero .hero-content{padding:92px 0 72px}
+  body:has(.home-hero) .hero-badge{padding:8px 20px;font-size:.98rem}
+  body:has(.home-hero) .hero h1{font-size:clamp(3rem,4.6vw,4.15rem);line-height:1.24;max-width:15em;margin-inline:auto;text-wrap:balance}
+  body:has(.home-hero) .hero-sub{max-width:700px;font-size:1.16rem;line-height:1.85;margin:20px auto 32px}
+  body:has(.home-hero) .hero-search.ticket-search{max-width:800px;border-radius:26px;box-shadow:0 30px 64px rgba(5,31,60,.3)}
+  body:has(.home-hero) .hero-tags{margin-top:22px;gap:10px}
+  body:has(.home-hero) .hero-tags button{padding:8px 19px;min-height:42px}
+  body:has(.home-hero) .hero-stats{max-width:880px;gap:16px;margin-top:48px}
+  body:has(.home-hero) .hero-stats li{padding:20px 14px 16px;border-radius:24px}
+  body:has(.home-hero) .hero-stats strong{font-size:2.05rem}
+  body:has(.home-hero) .hero-stats span{font-size:.96rem}
+  /* সেকশন */
+  body:has(.home-hero) main .section{padding:86px 0}
+  body:has(.home-hero) main .smart-home-section,body:has(.home-hero) main .quiz-home-section,body:has(.home-hero) main .grade-home-section,body:has(.home-hero) main .poster-home-section{padding:44px 0}
+  body:has(.home-hero) .section-head{margin-bottom:38px}
+  body:has(.home-hero) .section-head h2{font-size:clamp(1.9rem,2.8vw,2.55rem)}
+  body:has(.home-hero) .section-sub{font-size:1.04rem;line-height:1.8;max-width:640px}
+  body:has(.home-hero) .toolbox-grid{gap:22px}
+  body:has(.home-hero) .toolbox-card{padding:30px 26px 26px;border-radius:24px}
+  body:has(.home-hero) .toolbox-card:hover,body:has(.home-hero) .toolbox-card:focus-visible{transform:translateY(-7px);box-shadow:0 22px 44px rgba(13,71,161,.18)}
+  body:has(.home-hero) .poster-home-card,body:has(.home-hero) .grade-home-card,body:has(.home-hero) .quiz-home-card,body:has(.home-hero) .smart-split-card{border-radius:36px;box-shadow:0 32px 72px rgba(13,71,161,.2)}
+  body:has(.home-hero) .latest-strip-card,body:has(.home-hero) .map-preview-card{border-radius:24px;transition:transform .25s ease,box-shadow .25s ease}
+  body:has(.home-hero) .latest-strip-card:hover,body:has(.home-hero) .map-preview-card:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(13,71,161,.17)}
+  /* ফুটার */
+  body:has(.home-hero) .footer-grid{width:min(1240px,94%);gap:clamp(36px,4.5vw,64px);padding-top:44px;padding-bottom:38px}
+  body:has(.home-hero) .footer-logo img{height:58px}
+  body:has(.home-hero) .site-footer h3{font-size:1.12rem;margin-bottom:20px}
+  body:has(.home-hero) .site-footer nav.footer-links{gap:8px}
+  body:has(.home-hero) .site-footer nav.footer-links a{padding:8px 12px 8px 22px;border-radius:12px}
+  body:has(.home-hero) .site-footer nav.footer-links a::before{left:9px}
+  body:has(.home-hero) .site-footer nav.footer-links a:hover{background:#e5f0fd;transform:translateX(4px);text-decoration:none}
+  body:has(.home-hero) .footer-social-icons a{width:44px;height:44px;border-radius:50%;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+  body:has(.home-hero) .footer-social-icons a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(13,71,161,.24)}
+  body:has(.home-hero) .footer-bottom{width:min(1240px,94%);margin-inline:auto;padding:24px 0 30px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.home-hero) .toolbox-card,body:has(.home-hero) .latest-strip-card,body:has(.home-hero) .map-preview-card,body:has(.home-hero) .footer-social-icons a{transition:none}
+  body:has(.home-hero) .toolbox-card:hover,body:has(.home-hero) .latest-strip-card:hover,body:has(.home-hero) .map-preview-card:hover,body:has(.home-hero) .footer-social-icons a:hover{transform:none}
+}
+
+/* টপবার টুল টিকার (2026-12-22): টুলের সুবিধা র‍্যান্ডম আসে,
+   লেখায় চাপ দিলে টুলের পেজ খোলে — “খুলুন ›” ব্যাজে বোঝা যায় */
+.topbar-text .tip-tool-link{color:inherit;text-decoration:none}
+.topbar-text.is-tool{border-color:rgba(255,183,77,.85);background:rgba(255,143,0,.20)}
+.topbar-text.is-tool .tip-tool-link{cursor:pointer}
+.topbar-text.is-tool .tip-tool-link:hover .tip-typed{text-decoration:underline dotted;text-underline-offset:3px}
+.topbar-text .tip-tool-link:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+.tip-open-pill{display:none;margin-left:8px;padding:1px 9px;border-radius:999px;background:linear-gradient(180deg,#ffa726,#fb8c00);color:#fff;font-size:.78em;font-weight:700;line-height:1.5;vertical-align:middle;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.topbar-text.is-tool .tip-open-pill{display:inline-block}
+@media(max-width:640px){.tip-open-pill{margin-left:6px;padding:0 7px}}

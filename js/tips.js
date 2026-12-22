@@ -1,5 +1,6 @@
 // টপ বার — বাঁয়ে আলাদা তারিখ-সময় নেই। মাঝখানে “ভ্রমণ আর গল্প -”
-// এর পর পালাক্রমে ভ্রমণ টিপস, বাংলা সাল, ইংরেজি সাল, আরবি
+// এর পর পালাক্রমে ক্লিকযোগ্য টুলের সুবিধা (র‍্যান্ডম, চাপ দিলে টুলের
+// পেজ খোলে), ভ্রমণ টিপস, বাংলা সাল, ইংরেজি সাল, আরবি
 // (হিজরি) সাল ও পরের সরকারি ছুটির তথ্য আসে; বাংলা তথ্যের সঙ্গে চলতি ঋতুও থাকে।
 // সব হিসাব Asia/Dhaka অনুযায়ী। ভাষা টগল সবার ডানপাশে।
 (function () {
@@ -46,6 +47,77 @@
     "আবহাওয়া খারাপ হলে পরিকল্পনা বদলাতে দ্বিধা করবেন না।",
     "একা ভ্রমণে পরিবারকে আপনার অবস্থান জানিয়ে রাখুন।",
     "যেখানে যাবেন, সেখানকার মানুষ ও সংস্কৃতিকে সম্মান করুন।"
+  ];
+
+
+  // টুলের সুবিধা — [পেজের পথ, টিকারে দেখানোর লেখা]।
+  // র‍্যান্ডম ক্রমে (shuffle bag) আসে, সব শেষ না হলে একই টুল আবার আসে না।
+  var TOOLS = [
+    ["smart-tools", "🧰 ৫৩টি স্মার্ট টুল — প্ল্যান, খরচ, ছবি আর খেলার সব টুল ফ্রি"],
+    ["photocard", "🖼️ ফটোকার্ড — নিজের ছবি দিয়ে সুন্দর ভ্রমণ পোস্টার বানান"],
+    ["travel-grade", "🏅 ভ্রমণ গ্রেড — কয়টা জায়গা ঘুরেছেন, পয়েন্ট আর গ্রেড দেখুন"],
+    ["quiz", "🧠 ভ্রমণ কুইজ — উত্তর দিয়ে স্কোর করুন, লিডারবোর্ডে উঠুন"],
+    ["where-today", "📍 আজ কোথায় যাবেন — বাজেট আর সময় অনুযায়ী জায়গা বাছুন"],
+    ["calculator", "🧮 বাজেট ক্যালকুলেটর — যাতায়াত, হোটেল আর খাবারের হিসাব একসাথে"],
+    ["hotels", "🏨 হোটেল — জেলা অনুযায়ী হোটেলের নাম, ফোন আর আনুমানিক ভাড়া"],
+    ["train", "🚆 ট্রেন — রুট, সময় আর স্টপেজ একসাথে দেখুন"],
+    ["bus", "🚌 বাস — কোন রুটে কোন বাস, কাউন্টারসহ দেখুন"],
+    ["launch", "⛴️ লঞ্চ — রুট আর সময়সূচি দেখুন"],
+    ["public-holidays", "📅 সরকারি ছুটি — ২০২৭ সালের ছুটির ক্যালেন্ডার ডাউনলোড করুন"],
+    ["emergency", "🆘 জরুরি নম্বর — ৯৯৯সহ দরকারি নম্বর এক জায়গায়"],
+    ["smart-tools/travel-wishlist", "🧳 ভ্রমণ উইশলিস্ট — যেখানে যেতে চান, মাস ও খরচসহ সাজান"],
+    ["smart-tools/packing-list", "🎒 প্যাকিং লিস্ট — ধরন অনুযায়ী গোছানোর তালিকা টিক দিন"],
+    ["smart-tools/travel-mood-card", "🌊 ভ্রমণ মুড কার্ড — মুড অনুযায়ী জায়গা বাছুন"],
+    ["smart-tools/ai-budget-plan", "🤖 বাজেট প্ল্যান — বাজেট বললেই দিনের প্ল্যান সাজিয়ে দেবে"],
+    ["smart-tools/route-map", "🗺️ রুট ম্যাপ — পথে কী কী জায়গা পড়বে দেখুন"],
+    ["smart-tools/river-plan", "⛴️ নদী ভ্রমণ প্ল্যান — লঞ্চ রুট, ঘাট ও আনুমানিক খরচ"],
+    ["smart-tools/festival-calendar", "🎉 উৎসব ক্যালেন্ডার — ছুটি, লম্বা ছুটি ও কাউন্টডাউন"],
+    ["smart-tools/local-events", "🎪 স্থানীয় ইভেন্ট — ছুটি ও উৎসবের দিন জেনে নিন"],
+    ["smart-tools/calendar-share", "📅 ক্যালেন্ডার শেয়ার — ট্রিপের তারিখ বন্ধুদের পাঠান"],
+    ["smart-tools/trip-note", "🗒️ ট্রিপ নোট — হোটেল-বাস-চেকলিস্ট সেভ করে রাখুন"],
+    ["smart-tools/travel-companion", "🧑‍🤝‍🧑 ভ্রমণ সঙ্গী — বন্ধুর প্ল্যানের সঙ্গে নিজেরটা মেলান"],
+    ["smart-tools/crowd-meter", "👥 ভিড় মিটার — কখন গেলে কম ভিড় পাবেন"],
+    ["smart-tools/local-guide", "🧭 স্থানীয় গাইড — জেলার সব লিংক একসাথে"],
+    ["smart-tools/food-map-tool", "🍽️ খাবার ম্যাপ — জেলার বিখ্যাত খাবার খুঁজুন"],
+    ["smart-tools/voice-guide", "🎧 ভয়েস গাইড — বাংলায় ভ্রমণের গল্প শুনুন"],
+    ["smart-tools/weather-alert", "🌦️ আবহাওয়া অ্যালার্ট — বৃষ্টি-ঝড়ের সতর্কতা আগে জানুন"],
+    ["smart-tools/local-weather-report", "🌦️ আবহাওয়া রিপোর্ট — যাওয়ার আগে জেলার খবর দেখুন"],
+    ["smart-tools/sunrise-timer", "🌅 সূর্যোদয় টাইমার — সূর্যোদয়-সূর্যাস্তের সময় ও কাউন্টডাউন"],
+    ["smart-tools/star-map", "🔭 তারা দেখার ম্যাপ — চাঁদ, মেঘ আর নক্ষত্রের খবর"],
+    ["smart-tools/emergency-sos", "🆘 জরুরি SOS — এক চাপে ৯৯৯ ও নিজের লোকেশন"],
+    ["smart-tools/offline-map", "🗺️ অফলাইন ম্যাপ — ইন্টারনেট ছাড়াই গাইড দেখুন"],
+    ["smart-tools/hotel-compare", "🏨 হোটেল তুলনা — দাম পাশাপাশি রেখে বাছুন"],
+    ["smart-tools/expense-split", "🧮 খরচ ভাগ — কে কাকে কত দেবেন, হিসাব সহজে"],
+    ["smart-tools/trip-budget-alert", "🔔 বাজেট অ্যালার্ট — খরচ বাড়লেই খবর পাবেন"],
+    ["smart-tools/travel-cinema-card", "🎬 ভ্রমণ সিনেমা কার্ড — ছবি দিলেই সিনেমার পোস্টারের মতো কার্ড"],
+    ["smart-tools/photo-caption-card", "💬 ছবি ক্যাপশন কার্ড — ছবিতে সুন্দর ক্যাপশন ও হ্যাশট্যাগ"],
+    ["smart-tools/my-trip-card", "✈️ আমার ট্রিপ কার্ড — রুট, তারিখ ও খরচসহ শেয়ার কার্ড"],
+    ["smart-tools/my-best-photo", "🏆 আমার সেরা ছবি — ৪টি ছবি থেকে সেরা বাছুন, ভোট নিন"],
+    ["smart-tools/ar-postcard", "📸 এআর পোস্টকার্ড — ক্যামেরায় জায়গার গল্প দেখুন"],
+    ["smart-tools/photo-poster", "🖼️ ছবি থেকে পোস্টার — নিজের ছবি দিয়ে পোস্টার কার্ড"],
+    ["smart-tools/photo-filter", "🎨 ছবি ফিল্টার — এক ক্লিকে ছবি সুন্দর করুন"],
+    ["smart-tools/photo-location-tag", "📍 ছবি লোকেশন ট্যাগ — ছবিতে জায়গা ও তারিখ বসান"],
+    ["smart-tools/photo-album", "📸 ছবি অ্যালবাম — ট্রিপের ছবি এক কার্ডে সাজান"],
+    ["smart-tools/photo-recognize", "🔍 ছবি থেকে জায়গা — ছবি দিলেই জায়গার সাজেশন"],
+    ["smart-tools/photo-contest", "📸 ছবি প্রতিযোগিতা — সাপ্তাহিক থিমে ছবি দিন, ভোট নিন"],
+    ["smart-tools/travel-story", "✍️ ভ্রমণ গল্প — নিজের কথায় গল্প লিখুন"],
+    ["smart-tools/weekly-best-story", "🏆 সপ্তাহের সেরা গল্প — গল্পে ভোট নিন, সেরা কার্ড শেয়ার করুন"],
+    ["smart-tools/bangladesh-rank", "🇧🇩 বাংলাদেশ র‍্যাংক — নিজের গ্রেড, পয়েন্ট ও অবস্থান দেখুন"],
+    ["smart-tools/district-certificate", "🏅 ৬৪ জেলা সার্টিফিকেট — লোগোসহ সম্মাননা কার্ড বানান"],
+    ["smart-tools/my-map-poster", "🗺️ আমার ম্যাপ পোস্টার — ঘোরা জেলা রঙে ভরে দেখান"],
+    ["smart-tools/district-passport", "🛂 জেলা পাসপোর্ট — ঘোরা জেলার স্ট্যাম্প জমান"],
+    ["smart-tools/district-badge-collection", "🏅 জেলা ব্যাজ সংগ্রহ — ঘোরা জেলার ব্যাজ অ্যাকাউন্টে জমবে"],
+    ["smart-tools/travel-year-calendar", "📅 ভ্রমণ বছর ক্যালেন্ডার — ১২ মাসের ভ্রমণ এক কার্ডে"],
+    ["smart-tools/travel-year-recap", "📅 বছর রিক্যাপ — এক বছরের ভ্রমণ এক কার্ডে"],
+    ["smart-tools/friend-challenge", "⚔️ বন্ধু চ্যালেঞ্জ — কার ভ্রমণ গ্রেড বেশি, দেখুন"],
+    ["smart-tools/friend-challenge-card", "⚔️ চ্যালেঞ্জ কার্ড — বন্ধুকে চ্যালেঞ্জ কার্ড পাঠান"],
+    ["smart-tools/travel-quiz-league", "🏆 কুইজ লিগ — সাপ্তাহিক পোডিয়ামে জায়গা নিন"],
+    ["smart-tools/quiz-challenge", "⚔️ কুইজ চ্যালেঞ্জ — বন্ধু বনাম বন্ধু, ১০ প্রশ্নে ২ মিনিট"],
+    ["smart-tools/district-quiz", "🧠 জেলা কুইজ — ছবি দেখে জেলা চিনুন"],
+    ["smart-tools/travel-reward", "⭐ পয়েন্ট রিওয়ার্ড — প্রতিদিন পয়েন্ট জমান"],
+    ["smart-tools/friend-review", "⭐ বন্ধু রিভিউ — রেটিং ও মতামত এক জায়গায়"],
+    ["smart-tools/group-chat", "💬 গ্রুপ চ্যাট — বন্ধুদের সঙ্গে ট্রিপের কথা বলুন"],
+    ["smart-tools/friend-location-share", "📍 লোকেশন শেয়ার — বন্ধুর অবস্থান ম্যাপে দেখুন"]
   ];
 
   // HOLIDAYS-DATA-START (tools/build_holidays.py দিয়ে তৈরি)
@@ -184,8 +256,48 @@
   var cursorEl = document.createElement("span");
   cursorEl.className = "tip-cursor";
   cursorEl.setAttribute("aria-hidden", "true");
-  el.appendChild(cursorEl);
+  // টুলের লেখা ক্লিকযোগ্য লিংক; টিপস/তারিখের সময় href থাকে না,
+  // তাই ভুল করে চাপ পড়লেও কোথাও যাবে না।
+  var linkEl = document.createElement("a");
+  linkEl.className = "tip-tool-link";
+  el.insertBefore(linkEl, typedEl);
+  linkEl.appendChild(typedEl);
+  linkEl.appendChild(cursorEl);
+  var openPill = document.createElement("span");
+  openPill.className = "tip-open-pill";
+  openPill.setAttribute("aria-hidden", "true");
+  openPill.textContent = (document.documentElement.lang === "en" ? "Open" : "খুলুন") + " ›";
+  linkEl.appendChild(openPill);
   el.classList.remove("tip-fade-out");
+
+  var currentTool = null;
+  var tickerPaused = false;
+  el.addEventListener("mouseenter", function () { tickerPaused = true; });
+  el.addEventListener("mouseleave", function () { tickerPaused = false; });
+  el.addEventListener("focusin", function () { tickerPaused = true; });
+  el.addEventListener("focusout", function () { tickerPaused = false; });
+
+  // পেজের গভীরতা অনুযায়ী আপেক্ষিক পথ (../ ইত্যাদি) স্ক্রিপ্টের
+  // src থেকেই নেওয়া হয়; English পেজে en/ যোগ হয়।
+  var scriptSrc = (document.currentScript &&
+    document.currentScript.getAttribute("src")) || "";
+  var basePrefix = scriptSrc.replace(/js\/tips\.js.*$/, "");
+  var isEnPage = document.documentElement.lang === "en";
+  function toolHref(tool) {
+    return basePrefix + (isEnPage ? "en/" : "") + tool[0];
+  }
+  function setToolLink(tool) {
+    currentTool = tool || null;
+    el.classList.toggle("is-tool", !!tool);
+    if (tool) {
+      linkEl.setAttribute("href", toolHref(tool));
+      linkEl.setAttribute("aria-label",
+        (isEnPage ? "Open this tool: " : "টুলটি খুলুন: ") + tool[1]);
+    } else {
+      linkEl.removeAttribute("href");
+      linkEl.removeAttribute("aria-label");
+    }
+  }
 
   function graphemes(text) {
     if (window.Intl && Intl.Segmenter) {
@@ -208,8 +320,13 @@
 
   function holdThen(gen, delay, next, refreshInfo) {
     var started = Date.now();
+    var lastTick = started;
     (function wait() {
       if (gen !== generation) return;
+      var nowTick = Date.now();
+      // টুলের লেখায় মাউস/ফোকাস থাকলে বদলাবে না — ক্লিকের সময় পাওয়া যাবে
+      if (tickerPaused && currentTool) started += nowTick - lastTick;
+      lastTick = nowTick;
       if (refreshInfo) {
         var current = infoTexts()[refreshInfo - 1];
         if (current) {
@@ -239,13 +356,15 @@
     })();
   }
 
-  function showCenterText(text, isInfo, eraseFirst, onDone) {
+  function showCenterText(text, isInfo, eraseFirst, onDone, tool) {
     var gen = ++generation;
     if (timer) clearTimeout(timer);
     el.classList.toggle("is-datetime", !!isInfo);
     el.setAttribute("aria-label", "ভ্রমণ আর গল্প - " + text);
     cursorEl.style.display = "";
+    setToolLink(null);
     if (!eraseFirst || !typedEl.textContent) {
+      setToolLink(tool);
       typeText(text, gen, onDone);
       return;
     }
@@ -255,7 +374,9 @@
       if (!parts.length) {
         typedEl.textContent = "";
         timer = setTimeout(function () {
-          if (gen === generation) typeText(text, gen, onDone);
+          if (gen !== generation) return;
+          setToolLink(tool);
+          typeText(text, gen, onDone);
         }, 240);
         return;
       }
@@ -265,12 +386,39 @@
     })();
   }
 
-  // টিপস → বাংলা সাল+ঋতু → ইংরেজি সাল → আরবি সাল → পরের ছুটি → পরের টিপস
+  // টুল (র‍্যান্ডম, ক্লিকযোগ্য) → টিপস → বাংলা সাল+ঋতু → ইংরেজি সাল
+  // → আরবি সাল → পরের ছুটি → পরের টিপস → পরের টুল …
+  var toolBag = [];
+  var lastTool = null;
+  function nextTool() {
+    if (!toolBag.length) {
+      toolBag = TOOLS.slice();
+      for (var i = toolBag.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = toolBag[i]; toolBag[i] = toolBag[j]; toolBag[j] = tmp;
+      }
+      if (toolBag.length > 1 && toolBag[toolBag.length - 1] === lastTool) {
+        var t2 = toolBag[0];
+        toolBag[0] = toolBag[toolBag.length - 1];
+        toolBag[toolBag.length - 1] = t2;
+      }
+    }
+    lastTool = toolBag.pop();
+    return lastTool;
+  }
+
+  function showTool(eraseFirst, after) {
+    var tool = nextTool();
+    showCenterText(tool[1], 0, eraseFirst, function (gen) {
+      holdThen(gen, 5400, after, 0);
+    }, tool);
+  }
+
   function showInfo(index) {
     var texts = infoTexts();
     if (index >= texts.length) {
       tipIndex = (tipIndex + 1) % TIPS.length;
-      showTip(true);
+      showTip(true, true);
       return;
     }
     showCenterText(texts[index], index + 1, true, function (gen) {
@@ -280,11 +428,18 @@
     });
   }
 
-  function showTip(eraseFirst) {
+  function showTip(eraseFirst, thenTool) {
     showCenterText(TIPS[tipIndex], 0, eraseFirst, function (gen) {
-      holdThen(gen, 4600, function () { showInfo(0); }, 0);
+      holdThen(gen, 4600, function () {
+        if (thenTool) {
+          showTool(true, function () { showInfo(0); });
+        } else {
+          showInfo(0);
+        }
+      }, 0);
     });
   }
 
-  showTip(false);
+  // প্রথমেই র‍্যান্ডম একটা টুল — ক্লিক করা যায় বোঝা যাবে
+  showTool(false, function () { showTip(true, false); });
 })();

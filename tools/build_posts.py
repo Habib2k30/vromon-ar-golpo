@@ -520,7 +520,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
         if f"js/{_tail_js}.js" not in main_html:
             tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
-                             f'?v=20261222speed" defer></script>')
+                             f'?v=20261222ticker" defer></script>')
     tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -5862,15 +5862,15 @@ def build_smart_tools(posts):
 """
     _raw_main_html = main_html
     main_html = _organize_smart_tools(main_html)
-    _st_scripts = ('<script src="js/food-data.js?v=20261222speed" defer></script>'
-                   '<script src="js/smart-tools-data.js?v=20261222speed" defer></script>'
-                   '<script src="js/emergency-data.js?v=20261222speed" defer></script>'
-                   '<script src="js/holidays.js?v=20261222speed" defer></script>'
-                   '<script src="js/travel-grade-data.js?v=20261222speed" defer></script>'
-                   '<script src="js/where-today-data.js?v=20261222speed" defer></script>'
-                   '<script src="js/bd-district-paths.js?v=20261222speed" defer></script>'
-                   '<script src="js/quiz-data.js?v=20261222speed" defer></script>'
-                   '<script src="js/smart-tools-bundle.js?v=20261222speed" defer></script>\n')
+    _st_scripts = ('<script src="js/food-data.js?v=20261222ticker" defer></script>'
+                   '<script src="js/smart-tools-data.js?v=20261222ticker" defer></script>'
+                   '<script src="js/emergency-data.js?v=20261222ticker" defer></script>'
+                   '<script src="js/holidays.js?v=20261222ticker" defer></script>'
+                   '<script src="js/travel-grade-data.js?v=20261222ticker" defer></script>'
+                   '<script src="js/where-today-data.js?v=20261222ticker" defer></script>'
+                   '<script src="js/bd-district-paths.js?v=20261222ticker" defer></script>'
+                   '<script src="js/quiz-data.js?v=20261222ticker" defer></script>'
+                   '<script src="js/smart-tools-bundle.js?v=20261222ticker" defer></script>\n')
     _tool_ids_js = ",".join(
         '"' + cid + '"' for _g in SMART_GROUPS for cid in _g[4])
     _hub_scripts = (
@@ -6051,7 +6051,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222speed", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222ticker", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6086,7 +6086,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222speed", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222ticker", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
