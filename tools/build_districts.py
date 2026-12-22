@@ -478,6 +478,7 @@ def md_to_html(lines):
         out.append(f"<p>{inline(' '.join(para))}</p>")
     return "\n".join(out), toc, cover
 
+FBPAGE="https://www.facebook.com/Vromonargolpo"  # অফিসিয়াল পেজ (২০২৬-১২-২২ যোগ)
 FB="https://www.facebook.com/groups/985112460059912"
 YT="https://www.youtube.com/@HabibTheBangladeshiTraveler"
 TT="https://www.tiktok.com/@bangladeshitravelerhabib"
@@ -487,7 +488,8 @@ SITE = "https://vromonargolpo.com"  # মূল ডোমেইন (custom domai
 ORG = {"@type": "Organization", "name": "ভ্রমণ আর গল্প", "url": SITE + "/",
        "logo": SITE + "/images/logo.png?v=20261220phonelogo",
        "founder": {"@type": "Person", "name": "মোঃ আহসান হাবিব ইমন"},
-       "sameAs": ["https://www.facebook.com/groups/985112460059912",
+       "sameAs": ["https://www.facebook.com/Vromonargolpo",
+                  "https://www.facebook.com/groups/985112460059912",
                   "https://www.youtube.com/@HabibTheBangladeshiTraveler",
                   "https://www.tiktok.com/@bangladeshitravelerhabib"]}
 
@@ -642,7 +644,8 @@ def header(p="", current=""):
     return f'''<a class="skip-link" href="#main">মূল লেখায় যান</a><div class="topbar"><div class="container topbar-inner">
 <span class="topbar-text" id="topbarTip" aria-label="ভ্রমণ আর গল্প - ভ্রমণ করি, গল্প লিখি, স্মৃতি গড়ি"><strong class="topbar-brand" aria-hidden="true">ভ্রমণ আর গল্প</strong><span class="topbar-tip-sep" aria-hidden="true"> - </span><span class="tip-typed" id="topbarTipText" aria-hidden="true">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</span></span>
 <span class="topbar-social">
-<a href="{FB}" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+<a href="{FBPAGE}" target="_blank" rel="noopener" aria-label="ফেসবুক অফিসিয়াল পেজ — ভ্রমণ আর গল্প" title="ফেসবুক অফিসিয়াল পেজ — ভ্রমণ আর গল্প"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+<a href="{FB}" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ" title="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
 <a href="{YT}" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>
 <a href="{TT}" target="_blank" rel="noopener" aria-label="টিকটক"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/></svg></a>
 </span>
@@ -661,7 +664,7 @@ def footer(p=""):
 <p class="footer-tagline">ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি</p>
 <p>বাংলাদেশের ৬৪ জেলার সহজ বাংলায় ভ্রমণ গাইড — দর্শনীয় স্থান, হোটেল, যাতায়াত আর খরচের হিসাব এক জায়গায়। আমি ঘুরতে ভালোবাসি তাই ঘুরি আর লিখি। ২০১২ সাল থেকে ঘোরাঘুরি করি, বাংলাদেশসহ পৃথিবীর মাত্র কয়েকটি দেশ ঘুরেছি — <strong>মোঃ আহসান হাবিব ইমন</strong>।</p>
 <a class="footer-cta" href="{p}submit">আপনার এলাকার তথ্য পাঠান →</a>
-<div class="footer-social-icons"><a class="brand-fb" href="{FB}" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ" title="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a class="brand-yt" href="{YT}" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল" title="ইউটিউব"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9.2v5.6L15 12z"/></svg></a><a class="brand-tt" href="{TT}" target="_blank" rel="noopener" aria-label="টিকটক" title="টিকটক"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#000"/><g transform="translate(2.2 2.2) scale(.82)"><path fill="#25F4EE" transform="translate(-.8 -.6)" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/><path fill="#FE2C55" transform="translate(.8 .6)" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/><path fill="#fff" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/></g></svg></a><a class="brand-play" href="{PLAY}" target="_blank" rel="noopener" aria-label="গুগল প্লে স্টোর — Imaginex Creations" title="গুগল প্লে স্টোর"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="#00A0FF" d="M4 2.8v18.4L13.2 12z"/><path fill="#00D563" d="M4 2.8 17.4 10.4 13.2 12z"/><path fill="#FFCE00" d="m17.4 10.4 3 1.6-3 1.6-4.2-1.6z"/><path fill="#FF3A44" d="M4 21.2l13.4-7.6L13.2 12z"/></svg></a></div></div>
+<div class="footer-social-icons"><a class="brand-fb" href="{FBPAGE}" target="_blank" rel="noopener" aria-label="ফেসবুক অফিসিয়াল পেজ — ভ্রমণ আর গল্প" title="ফেসবুক অফিসিয়াল পেজ — ভ্রমণ আর গল্প"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a class="brand-fb" href="{FB}" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ" title="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a class="brand-yt" href="{YT}" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল" title="ইউটিউব"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9.2v5.6L15 12z"/></svg></a><a class="brand-tt" href="{TT}" target="_blank" rel="noopener" aria-label="টিকটক" title="টিকটক"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#000"/><g transform="translate(2.2 2.2) scale(.82)"><path fill="#25F4EE" transform="translate(-.8 -.6)" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/><path fill="#FE2C55" transform="translate(.8 .6)" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/><path fill="#fff" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/></g></svg></a><a class="brand-play" href="{PLAY}" target="_blank" rel="noopener" aria-label="গুগল প্লে স্টোর — Imaginex Creations" title="গুগল প্লে স্টোর"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="#00A0FF" d="M4 2.8v18.4L13.2 12z"/><path fill="#00D563" d="M4 2.8 17.4 10.4 13.2 12z"/><path fill="#FFCE00" d="m17.4 10.4 3 1.6-3 1.6-4.2-1.6z"/><path fill="#FF3A44" d="M4 21.2l13.4-7.6L13.2 12z"/></svg></a></div></div>
 <nav class="footer-links" aria-label="ঘুরে দেখুন"><h3>ঘুরে দেখুন</h3><a href="{p}districts/">জেলা গাইড</a><a href="{p}world">বিশ্বভ্রমণ</a><a href="{p}posts/">ভ্রমণ পোস্ট</a><a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}map">মানচিত্র</a><a href="{p}food-map">খাবারের ম্যাপ</a><a href="{p}public-holidays">সরকারি ছুটি</a></nav>
 <nav class="footer-links" aria-label="ভ্রমণ টুলস"><h3>ভ্রমণ টুলস</h3><a href="{p}train">ট্রেনের তথ্য</a><a href="{p}bus">বাস খুঁজুন</a><a href="{p}calculator">বাজেট ক্যালকুলেটর</a><a href="{p}where-today">আজ কোথায় যাব?</a><a href="{p}quiz">ভ্রমণ কুইজ</a><a href="{p}photocard">ফটোকার্ড বানান</a><a class="nav-profile" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="{p}popular">জনপ্রিয় গাইড</a></nav>
 <nav class="footer-links" aria-label="ভ্রমণ আর গল্প"><h3>ভ্রমণ আর গল্প</h3><a href="{p}about">আমাদের সম্পর্কে</a><a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><a href="{p}contact">যোগাযোগ</a></nav>
@@ -693,6 +696,19 @@ def toc_sidebar(toc, url, title):
             f'<a href="https://wa.me/?text={share_text}%20{share_url}" target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপে শেয়ার করুন" title="হোয়াটসঅ্যাপে শেয়ার করুন">✆</a>'
             '<button type="button" data-copy-link aria-label="লিংক কপি করুন" title="লিংক কপি করুন">🔗</button>'
             "</div></div></aside>")
+
+def social_with_page(article):
+    """জেলা গাইডের লেখার শেষে গ্রুপ+YouTube তালিকা থাকলে তার আগে
+    অফিসিয়াল পেজের লাইন বসায় (ড্রাফট ফাইল না বদলে, ২০২৬-১২-২২)।"""
+    if "Vromonargolpo" in article or "facebook.com/groups/985112460059912" not in article:
+        return article
+    link = ('আমাদের ফেসবুক অফিসিয়াল পেজ — <a href="https://www.facebook.com/Vromonargolpo" '
+            'target="_blank" rel="noopener">ভ্রমণ আর গল্প</a>')
+    if "<p>আমাদের ফেসবুক গ্রুপ —" in article:
+        return article.replace("<p>আমাদের ফেসবুক গ্রুপ —", f"<p>{link}</p>\n<p>আমাদের ফেসবুক গ্রুপ —", 1)
+    if "<li>আমাদের ফেসবুক গ্রুপ —" in article:
+        return article.replace("<li>আমাদের ফেসবুক গ্রুপ —", f"<li>{link}</li><li>আমাদের ফেসবুক গ্রুপ —", 1)
+    return article
 
 def page(slug, name, division, title, desc, article, toc, cover, related):
     # জেলা হাব পেজের title/desc গাইড পোস্ট থেকে আলাদা (duplicate এড়াতে)
@@ -764,12 +780,13 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
 {toc_html}
 <article class="guide-article">
 {cover_html}
-{article}
+{social_with_page(article)}
 <div class="guide-cta">
 <h2>আমাদের সাথে যুক্ত থাকুন</h2>
 <p>নতুন গাইড আর ভ্রমণের গল্প সবার আগে পেতে যুক্ত হোন।</p>
 <div class="community-btns">
 {hotel_btn}
+<a class="btn btn-fb" href="https://www.facebook.com/Vromonargolpo" target="_blank" rel="noopener">ফেসবুক অফিসিয়াল পেজ — <u><b>ভ্রমণ আর গল্প</b></u></a>
 <a class="btn btn-fb" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপ — <u><b>ভ্রমণ আর গল্প</b></u></a>
 <a class="btn btn-yt" href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">ইউটিউব — <u><b>Habib - The Bangladeshi Traveler</b></u></a>
 </div></div>

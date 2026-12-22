@@ -5428,3 +5428,35 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(max-width:760px){.smart-home-visual{height:190px}.smart-home-pitch{padding:32px 20px 36px}.smart-home-list{grid-template-columns:1fr 1fr;gap:10px}.smart-home-list a{padding:13px 14px;font-size:.97rem}}
 @media(max-width:460px){.smart-home-list{grid-template-columns:1fr}.quiz-home-sample-opts{grid-template-columns:1fr 1fr}.smart-home-visual{height:165px}}
 @media(prefers-reduced-motion:reduce){.smart-home-list a,.smart-home-cta{transition:none}.smart-home-list a:hover,.smart-home-cta:hover{transform:none}}
+
+/* ===== স্মার্ট টুলস: প্রতিটা গ্রুপ আলাদা সেকশন (2026-12-22) ===== */
+.smart-home-groups{display:block;text-align:left;margin:24px 0 30px}
+.smart-group-card{--group:#42a5f5;--group-soft:rgba(66,165,245,.16);position:relative;overflow:hidden;margin:0 0 20px;padding:22px;border:1px solid color-mix(in srgb,var(--group) 58%,transparent);border-radius:24px;background:linear-gradient(145deg,var(--group-soft),rgba(255,255,255,.07) 58%,rgba(7,20,38,.18));box-shadow:0 16px 38px rgba(3,15,34,.24)}
+.smart-group-card::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,var(--group),transparent)}
+.smart-group-card::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-110px;top:-140px;background:var(--group);opacity:.13;pointer-events:none}
+.smart-group-plan{--group:#26c6da;--group-soft:rgba(38,198,218,.17)}
+.smart-group-weather{--group:#64b5f6;--group-soft:rgba(100,181,246,.18)}
+.smart-group-hotel{--group:#ffb74d;--group-soft:rgba(255,183,77,.18)}
+.smart-group-photo{--group:#f48fb1;--group-soft:rgba(244,143,177,.18)}
+.smart-group-grade{--group:#ffd54f;--group-soft:rgba(255,213,79,.18)}
+.smart-group-friends{--group:#81c784;--group-soft:rgba(129,199,132,.18)}
+.smart-group-head{position:relative;z-index:1;display:flex;align-items:center;gap:16px;margin:0 0 18px;padding:0 2px 16px;border-bottom:1px solid rgba(255,255,255,.2)}
+.smart-group-icon{flex:0 0 58px;width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--group) 72%,#fff),var(--group));box-shadow:0 12px 26px rgba(3,15,34,.3);font-size:1.75rem}
+.smart-group-title{display:flex;flex:1;min-width:0;flex-direction:column;line-height:1.35}
+.smart-group-title small{color:var(--group);font-weight:900;letter-spacing:.04em}
+.smart-group-title strong{font-family:"Noto Serif Bengali",serif;font-size:clamp(1.28rem,2.4vw,1.65rem);color:#fff}
+.smart-group-title em{color:#dcecfb;font-style:normal;font-weight:600}
+.smart-group-count{flex:none;background:var(--group);color:#071426;border-radius:999px;padding:8px 16px;font-weight:900;box-shadow:0 10px 22px rgba(3,15,34,.25)}
+.smart-group-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.smart-group-grid a{background:rgba(7,20,38,.34);border:1px solid rgba(255,255,255,.24);border-radius:17px;padding:15px 17px;color:#fff;text-decoration:none;font-weight:800;line-height:1.5;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.smart-group-grid a:hover{transform:translateY(-3px);background:rgba(255,255,255,.17);border-color:var(--group);color:#fff;text-decoration:none}
+.smart-group-grid small{display:block;margin-top:3px;color:#dcecfb;font-size:.9rem;font-weight:500;line-height:1.55}
+.smart-account-strip{margin-top:2px;padding:17px 20px;border:1px dashed rgba(255,209,128,.72);border-radius:19px;background:rgba(255,183,77,.12);text-align:center}
+.smart-account-strip .smart-home-group{display:block;margin:0;font-size:1.08rem}
+.smart-account-strip .smart-home-group::after{display:none}
+.smart-account-strip a{color:#ffe0b2;font-weight:900;text-decoration:none}
+.smart-account-strip a:hover{color:#fff}
+@media(max-width:1024px){.smart-group-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.smart-group-card{padding:18px 16px;border-radius:21px}.smart-group-head{gap:12px}.smart-group-icon{flex-basis:50px;width:50px;height:50px;border-radius:15px;font-size:1.45rem}.smart-group-title em{font-size:.93rem}.smart-group-count{padding:7px 12px}}
+@media(max-width:560px){.smart-group-grid{grid-template-columns:1fr}.smart-group-head{align-items:flex-start}.smart-group-count{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.smart-group-grid a{transition:none}.smart-group-grid a:hover{transform:none}}

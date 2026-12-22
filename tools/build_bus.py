@@ -1096,6 +1096,7 @@ def main():
 <h2>আমাদের সাথে যুক্ত থাকুন</h2>
 <p>নতুন গাইড আর ভ্রমণের গল্প সবার আগে পেতে যুক্ত হোন। গন্তব্যের জেলা গাইড ও হোটেলের নম্বরও এই ওয়েবসাইটেই পাবেন — <a href="districts/">জেলা গাইড</a> ও <a href="hotels">হোটেল পোস্ট</a> দেখুন। ট্রেনে যেতে চাইলে <a href="train">ট্রেনের তথ্য</a> পেজ আছে।</p>
 <div class="community-btns">
+<a class="btn btn-fb" href="https://www.facebook.com/Vromonargolpo" target="_blank" rel="noopener">ফেসবুক অফিসিয়াল পেজ — <u><b>ভ্রমণ আর গল্প</b></u></a>
 <a class="btn btn-fb" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপ — <u><b>ভ্রমণ আর গল্প</b></u></a>
 <a class="btn btn-yt" href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">ইউটিউব — <u><b>Habib - The Bangladeshi Traveler</b></u></a>
 </div></div>

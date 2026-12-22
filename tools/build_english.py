@@ -353,6 +353,7 @@ PHRASES = {
     "আমাদের সাথে যুক্ত থাকুন": "Join Us",
     "নতুন গাইড আর ভ্রমণের গল্প সবার আগে পেতে যুক্ত হোন।":
         "Join us to get new guides and travel stories first.",
+    "ফেসবুক অফিসিয়াল পেজ —": "Facebook Official Page —", "আমাদের ফেসবুক অফিসিয়াল পেজ —": "Our Facebook Official Page —",
     "ফেসবুক গ্রুপ —": "Facebook Group —", "আমাদের ফেসবুক গ্রুপ —": "Our Facebook Group —",
     "ইউটিউব —": "YouTube —", "আমাদের ইউটিউব চ্যানেল —": "Our YouTube Channel —",
     "এই লেখায়": "In this article", "শেয়ার করুন": "Share",

@@ -494,7 +494,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
         if f"js/{_tail_js}.js" not in main_html:
             tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
-                             f'?v=20261222beauty" defer></script>')
+                             f'?v=20261222fbpage" defer></script>')
     tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -1782,7 +1782,7 @@ def profile_page():
 <label><input type="checkbox" class="pe-check" id="peCheckWarnings"> <span><b>সতর্কতা হালনাগাদ</b> — বন্ধ/বিধিনিষেধ/মৌসুম/সরকারি নির্দেশনা (যেমন সাজেক বন্ধ, সেন্ট মার্টিনের নিয়ম) যাচাই করে সতর্কতা লিখেছি; বন্ধ জায়গায় যাওয়ার/অগ্রিম টাকার পরামর্শ নেই।</span></label>
 <label><input type="checkbox" class="pe-check" id="peCheckImage"> <span><b>ছবির ক্রেডিট ঠিক আছে</b> — কভার ও লেখার ভেতরের সব ছবি নিজের বা কপিরাইটমুক্ত (CC/পাবলিক ডোমেইন), প্রতিটির নিচে লেখক/লাইসেন্স/উৎস লিংক আছে; থাম্বনেইলে ক্রেডিট নেই।</span></label>
 <label><input type="checkbox" class="pe-check" id="peCheckDisclaimer"> <span><b>ডিসক্লেইমার আছে</b> — শেষে “বিঃদ্রঃ খরচ, রুট ও ভাড়া বদলাতে পারে…” লেখা আছে (না থাকলে টেমপ্লেট থেকে নিজে বসবে, তবু নিজে দেখে নিয়েছি)।</span></label>
-<label><input type="checkbox" class="pe-check" id="peCheckSocial"> <span><b>FB + YouTube লিংক আছে</b> — শেষে “আমাদের সাথে যুক্ত থাকুন”-এ ফেসবুক গ্রুপ ও ইউটিউব চ্যানেলের লিংক আছে (টেমপ্লেট থেকেও আসে), ডুপ্লিকেট হয়নি।</span></label>
+<label><input type="checkbox" class="pe-check" id="peCheckSocial"> <span><b>FB পেজ + গ্রুপ + YouTube লিংক আছে</b> — শেষে “আমাদের সাথে যুক্ত থাকুন”-এ ফেসবুক অফিসিয়াল পেজ, ফেসবুক গ্রুপ ও ইউটিউব চ্যানেলের লিংক আছে (টেমপ্লেট থেকেও আসে), ডুপ্লিকেট হয়নি।</span></label>
 <label><input type="checkbox" class="pe-check" id="peCheckStyle"> <span><b>সব পোস্টের মতো একই স্টাইল</b> — সহজ বাংলা, ## হেডিং দিয়ে ভাগ করা (এই লেখায়/TOC আসবে), মাঝখানে একবার “ভ্রমণ আর গল্প” উল্লেখ, বানান ঠিক।</span></label>
 <p class="admin-note pe-check-hint" id="peCheckHint" role="status" aria-live="polite"></p>
 </fieldset>
@@ -2430,9 +2430,15 @@ def homepage_layout_home():
           <div class="smart-home-stats">
             <span>✨ ৫৩টি টুল</span><span>🧩 ৬টি গ্রুপ</span><span>🔐 অ্যাকাউন্টে সেভ</span><span>📱 ছবি ফোনেই থাকে</span>
           </div>
-          <div class="smart-home-list">
-            <p class="smart-home-group">🧭 প্ল্যান, রুট ও গাইড <span>১৫টি</span></p>
-            <a href="smart-tools#travel-wishlist">🧳 ভ্রমণ উইশলিস্ট<small>যেখানে যেতে চান, মাস ও খরচসহ</small></a>
+          <div class="smart-home-list smart-home-groups">
+            <section class="smart-group-card smart-group-plan" aria-label="প্ল্যান, রুট ও গাইড">
+              <header class="smart-group-head">
+                <span class="smart-group-icon" aria-hidden="true">🧭</span>
+                <span class="smart-group-title"><small>গ্রুপ ০১</small><strong>প্ল্যান, রুট ও গাইড</strong><em>যাওয়ার আগের সব প্রস্তুতি এক জায়গায়</em></span>
+                <span class="smart-group-count">১৫টি</span>
+              </header>
+              <div class="smart-group-grid">
+                <a href="smart-tools#travel-wishlist">🧳 ভ্রমণ উইশলিস্ট<small>যেখানে যেতে চান, মাস ও খরচসহ</small></a>
             <a href="smart-tools#packing-list">🎒 প্যাকিং লিস্ট<small>ধরন অনুযায়ী গোছানোর তালিকা</small></a>
             <a href="smart-tools#travel-mood-card">🌊 ভ্রমণ মুড কার্ড<small>মুড অনুযায়ী জায়গা</small></a>
             <a href="smart-tools#ai-budget-plan">🤖 বাজেট প্ল্যান<small>বাজেট বললেই দিনের প্ল্যান</small></a>
@@ -2447,19 +2453,43 @@ def homepage_layout_home():
             <a href="smart-tools#local-guide">🧭 স্থানীয় গাইড<small>জেলার সব লিংক একসাথে</small></a>
             <a href="smart-tools#food-map-tool">🍽️ খাবার ম্যাপ<small>জেলার বিখ্যাত খাবার</small></a>
             <a href="smart-tools#voice-guide">🎧 ভয়েস গাইড<small>বাংলায় গল্প শুনুন</small></a>
-            <p class="smart-home-group">🌦️ আবহাওয়া, আকাশ ও নিরাপত্তা <span>৬টি</span></p>
-            <a href="smart-tools#weather-alert">🌦️ আবহাওয়া অ্যালার্ট<small>বৃষ্টি-ঝড়ের সতর্কতা</small></a>
+              </div>
+            </section>
+            <section class="smart-group-card smart-group-weather" aria-label="আবহাওয়া, আকাশ ও নিরাপত্তা">
+              <header class="smart-group-head">
+                <span class="smart-group-icon" aria-hidden="true">🌦️</span>
+                <span class="smart-group-title"><small>গ্রুপ ০২</small><strong>আবহাওয়া, আকাশ ও নিরাপত্তা</strong><em>আকাশের খবর আর নিরাপদ ভ্রমণ</em></span>
+                <span class="smart-group-count">৬টি</span>
+              </header>
+              <div class="smart-group-grid">
+                <a href="smart-tools#weather-alert">🌦️ আবহাওয়া অ্যালার্ট<small>বৃষ্টি-ঝড়ের সতর্কতা</small></a>
             <a href="smart-tools#local-weather-report">🌦️ আবহাওয়া রিপোর্ট<small>যাওয়ার আগে জেলার খবর</small></a>
             <a href="smart-tools#sunrise-timer">🌅 সূর্যোদয় টাইমার<small>সূর্যোদয়-সূর্যাস্তের সময় ও কাউন্টডাউন</small></a>
             <a href="smart-tools#star-map">🔭 তারা দেখার ম্যাপ<small>চাঁদ, মেঘ আর নক্ষত্রের খবর</small></a>
             <a href="smart-tools#emergency-sos">🆘 জরুরি SOS<small>এক চাপে ৯৯৯ ও লোকেশন</small></a>
             <a href="smart-tools#offline-map">🗺️ অফলাইন ম্যাপ<small>ইন্টারনেট ছাড়াই গাইড</small></a>
-            <p class="smart-home-group">🏨 হোটেল ও খরচ <span>৩টি</span></p>
-            <a href="smart-tools#hotel-compare">🏨 হোটেল তুলনা<small>দাম পাশাপাশি দেখুন</small></a>
+              </div>
+            </section>
+            <section class="smart-group-card smart-group-hotel" aria-label="হোটেল ও খরচ">
+              <header class="smart-group-head">
+                <span class="smart-group-icon" aria-hidden="true">🏨</span>
+                <span class="smart-group-title"><small>গ্রুপ ০৩</small><strong>হোটেল ও খরচ</strong><em>থাকা আর খরচের হিসাব সহজে</em></span>
+                <span class="smart-group-count">৩টি</span>
+              </header>
+              <div class="smart-group-grid">
+                <a href="smart-tools#hotel-compare">🏨 হোটেল তুলনা<small>দাম পাশাপাশি দেখুন</small></a>
             <a href="smart-tools#expense-split">🧮 খরচ ভাগ<small>কে কাকে কত দেবেন</small></a>
             <a href="smart-tools#trip-budget-alert">🔔 বাজেট অ্যালার্ট<small>খরচ বাড়লেই খবর</small></a>
-            <p class="smart-home-group">📸 ছবি, কার্ড ও গল্প <span>১৩টি</span></p>
-            <a href="smart-tools#travel-cinema-card">🎬 আমার ভ্রমণ সিনেমা কার্ড<small>ছবি দিলেই সিনেমার পোস্টারের মতো কার্ড</small></a>
+              </div>
+            </section>
+            <section class="smart-group-card smart-group-photo" aria-label="ছবি, কার্ড ও গল্প">
+              <header class="smart-group-head">
+                <span class="smart-group-icon" aria-hidden="true">📸</span>
+                <span class="smart-group-title"><small>গ্রুপ ০৪</small><strong>ছবি, কার্ড ও গল্প</strong><em>ছবি থেকে কার্ড, গল্প আর শেয়ার</em></span>
+                <span class="smart-group-count">১৩টি</span>
+              </header>
+              <div class="smart-group-grid">
+                <a href="smart-tools#travel-cinema-card">🎬 আমার ভ্রমণ সিনেমা কার্ড<small>ছবি দিলেই সিনেমার পোস্টারের মতো কার্ড</small></a>
             <a href="smart-tools#photo-caption-card">💬 ছবি ক্যাপশন কার্ড<small>ছবিতে সুন্দর ক্যাপশন ও হ্যাশট্যাগ</small></a>
             <a href="smart-tools#my-trip-card">✈️ আমার ট্রিপ কার্ড<small>রুট, তারিখ ও খরচসহ শেয়ার কার্ড</small></a>
             <a href="smart-tools#my-best-photo">🏆 আমার সেরা ছবি<small>৪টি ছবি থেকে সেরা বাছুন, ভোট নিন</small></a>
@@ -2472,8 +2502,16 @@ def homepage_layout_home():
             <a href="smart-tools#photo-contest">📸 ছবি প্রতিযোগিতা<small>সাপ্তাহিক থিমে ছবি ও ভোট</small></a>
             <a href="smart-tools#travel-story">✍️ ভ্রমণ গল্প<small>নিজের কথায় গল্প লিখুন</small></a>
             <a href="smart-tools#weekly-best-story">🏆 সপ্তাহের সেরা গল্প<small>গল্পে ভোট নিন, সেরা কার্ড শেয়ার করুন</small></a>
-            <p class="smart-home-group">🏆 গ্রেড, র‍্যাংক ও খেলা <span>১৪টি</span></p>
-            <a href="smart-tools#bangladesh-rank">🇧🇩 বাংলাদেশ র‍্যাংক<small>গ্রেড, পয়েন্ট ও অবস্থান</small></a>
+              </div>
+            </section>
+            <section class="smart-group-card smart-group-grade" aria-label="গ্রেড, র‍্যাংক ও খেলা">
+              <header class="smart-group-head">
+                <span class="smart-group-icon" aria-hidden="true">🏆</span>
+                <span class="smart-group-title"><small>গ্রুপ ০৫</small><strong>গ্রেড, র‍্যাংক ও খেলা</strong><em>পয়েন্ট, ব্যাজ, র‍্যাংক আর খেলা</em></span>
+                <span class="smart-group-count">১৪টি</span>
+              </header>
+              <div class="smart-group-grid">
+                <a href="smart-tools#bangladesh-rank">🇧🇩 বাংলাদেশ র‍্যাংক<small>গ্রেড, পয়েন্ট ও অবস্থান</small></a>
             <a href="smart-tools#district-certificate">🏅 ৬৪ জেলা সার্টিফিকেট<small>লোগোসহ সম্মাননা কার্ড</small></a>
             <a href="smart-tools#my-map-poster">🗺️ আমার ম্যাপ পোস্টার<small>ঘোরা জেলা রঙে ভরুন</small></a>
             <a href="smart-tools#district-passport">🛂 জেলা পাসপোর্ট<small>ঘোরা জেলার স্ট্যাম্প সংগ্রহ</small></a>
@@ -2487,10 +2525,20 @@ def homepage_layout_home():
             <a href="smart-tools#district-quiz">🧠 জেলা কুইজ<small>ছবি দেখে জেলা চিনুন</small></a>
             <a href="smart-tools#travel-reward">⭐ পয়েন্ট রিওয়ার্ড<small>প্রতিদিন পয়েন্ট জমান</small></a>
             <a href="smart-tools#friend-review">⭐ বন্ধু রিভিউ<small>রেটিং ও মতামত এক জায়গায়</small></a>
-            <p class="smart-home-group">👨‍👩‍👧‍👦 বন্ধুদের সঙ্গে <span>২টি</span></p>
-            <a href="smart-tools#group-chat">💬 গ্রুপ চ্যাট<small>বন্ধুদের সঙ্গে ট্রিপের কথা</small></a>
+              </div>
+            </section>
+            <section class="smart-group-card smart-group-friends" aria-label="বন্ধুদের সঙ্গে">
+              <header class="smart-group-head">
+                <span class="smart-group-icon" aria-hidden="true">👨‍👩‍👧‍👦</span>
+                <span class="smart-group-title"><small>গ্রুপ ০৬</small><strong>বন্ধুদের সঙ্গে</strong><em>বন্ধুদের সঙ্গে প্ল্যান আর যোগাযোগ</em></span>
+                <span class="smart-group-count">২টি</span>
+              </header>
+              <div class="smart-group-grid">
+                <a href="smart-tools#group-chat">💬 গ্রুপ চ্যাট<small>বন্ধুদের সঙ্গে ট্রিপের কথা</small></a>
             <a href="smart-tools#friend-location-share">📍 লোকেশন শেয়ার<small>বন্ধুর অবস্থান ম্যাপে</small></a>
-            <p class="smart-home-group"><a href="smart-tools#account-map" style="background:none;border:0;padding:0">🔐 অ্যাকাউন্টে কী কী সেভ থাকে? →</a></p>
+              </div>
+            </section>
+            <div class="smart-account-strip"><p class="smart-home-group"><a href="smart-tools#account-map" style="background:none;border:0;padding:0">🔐 অ্যাকাউন্টে কী কী সেভ থাকে? →</a></p></div>
           </div>
           <a class="smart-home-cta" href="smart-tools">✨ স্মার্ট টুলস খুলুন →</a>
         </div>
@@ -2717,7 +2765,7 @@ def english_post_page(p, meta):
 {article}
 <div class="note"><b>Please note:</b> costs, routes, fares, seasons and official rules can change over time. Figures here are a rough guide only — always check the latest information before you travel.</div>
 {post_rating_widget(p, lang="en", prefix="../../")}
-<p><b>Join us:</b> <a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">Facebook group — ভ্রমণ আর গল্প</a> · <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">YouTube — Habib - The Bangladeshi Traveler</a></p>
+<p><b>Join us:</b> <a href="https://www.facebook.com/Vromonargolpo" target="_blank" rel="noopener">Facebook official page — ভ্রমণ আর গল্প</a> · <a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">Facebook group — ভ্রমণ আর গল্প</a> · <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">YouTube — Habib - The Bangladeshi Traveler</a></p>
 </article>
 </div></main>
 <footer class="site"><div class="wrap">
@@ -2729,7 +2777,8 @@ def english_post_page(p, meta):
 <li><a href="./">English posts</a></li><li><a href="../about">About</a></li>
 <li><a href="../../" hreflang="bn" lang="bn">বাংলা হোম পেজ</a></li></ul></div>
 <div><h3>Join us</h3>
-<ul><li><a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">Facebook group — ভ্রমণ আর গল্প</a></li>
+<ul><li><a href="https://www.facebook.com/Vromonargolpo" target="_blank" rel="noopener">Facebook official page — ভ্রমণ আর গল্প</a></li>
+<li><a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">Facebook group — ভ্রমণ আর গল্প</a></li>
 <li><a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">YouTube — Habib - The Bangladeshi Traveler</a></li>
 <li><a href="https://www.tiktok.com/@bangladeshitravelerhabib" target="_blank" rel="noopener">TikTok — @bangladeshitravelerhabib</a></li></ul></div>
 </div>
@@ -5580,15 +5629,15 @@ def build_smart_tools(posts):
                           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BDT"}},
                          breadcrumb_ld([("হোম", SITE + "/"),
                                         ("স্মার্ট ভ্রমণ টুলস", f"{SITE}/smart-tools")])],
-                 extra_tail=('<script src="js/food-data.js?v=20261222beauty" defer></script>'
-                             '<script src="js/smart-tools-data.js?v=20261222beauty" defer></script>'
-                             '<script src="js/emergency-data.js?v=20261222beauty" defer></script>'
-                             '<script src="js/holidays.js?v=20261222beauty" defer></script>'
-                             '<script src="js/travel-grade-data.js?v=20261222beauty" defer></script>'
-                             '<script src="js/where-today-data.js?v=20261222beauty" defer></script>'
-                             '<script src="js/bd-district-paths.js?v=20261222beauty" defer></script>'
-                             '<script src="js/quiz-data.js?v=20261222beauty" defer></script>'
-                             '<script src="js/smart-tools-bundle.js?v=20261222beauty" defer></script>\n'))
+                 extra_tail=('<script src="js/food-data.js?v=20261222fbpage" defer></script>'
+                             '<script src="js/smart-tools-data.js?v=20261222fbpage" defer></script>'
+                             '<script src="js/emergency-data.js?v=20261222fbpage" defer></script>'
+                             '<script src="js/holidays.js?v=20261222fbpage" defer></script>'
+                             '<script src="js/travel-grade-data.js?v=20261222fbpage" defer></script>'
+                             '<script src="js/where-today-data.js?v=20261222fbpage" defer></script>'
+                             '<script src="js/bd-district-paths.js?v=20261222fbpage" defer></script>'
+                             '<script src="js/quiz-data.js?v=20261222fbpage" defer></script>'
+                             '<script src="js/smart-tools-bundle.js?v=20261222fbpage" defer></script>\n'))
     (ROOT / "smart-tools.html").write_text(page, encoding="utf-8")
     print(f"smart-tools: {len(places)} places")
     return len(places)
@@ -5721,7 +5770,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222beauty", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222fbpage", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -5756,7 +5805,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222beauty", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222fbpage", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6113,6 +6162,7 @@ def main():
 <div class="guide-cta"><h2>আমাদের সাথে যুক্ত থাকুন</h2>
 <p>নতুন গাইড আর ভ্রমণের গল্প সবার আগে পেতে যুক্ত হোন।</p>
 <div class="community-btns">
+<a class="btn btn-fb" href="https://www.facebook.com/Vromonargolpo" target="_blank" rel="noopener">ফেসবুক অফিসিয়াল পেজ — <u><b>ভ্রমণ আর গল্প</b></u></a>
 <a class="btn btn-fb" href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">ফেসবুক গ্রুপ — <u><b>ভ্রমণ আর গল্প</b></u></a>
 <a class="btn btn-yt" href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">ইউটিউব — <u><b>Habib - The Bangladeshi Traveler</b></u></a>
 </div></div>
