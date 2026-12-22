@@ -2068,5 +2068,11 @@
 
   // কনফিগ থাকলে আগের লগইন অবস্থা ফিরিয়ে আনা (শুধু Auth — Firestore
   // লোড হবে লগইন থাকলে সিঙ্কে, নয়তো বেল/প্রোফাইল খুললে)
-  if (configured) loadAuthSdk().catch(function () {});
+  if (configured) {
+    var _redirectPending = false;
+    try { _redirectPending = sessionStorage.getItem(REDIRECT_FLAG) === "1"; } catch (e) {}
+    if (_redirectPending) loadAuthSdk().catch(function () {});
+    else if (window.requestIdleCallback) requestIdleCallback(function () { loadAuthSdk().catch(function () {}); }, { timeout: 3000 });
+    else setTimeout(function () { loadAuthSdk().catch(function () {}); }, 2000);
+  }
 })();

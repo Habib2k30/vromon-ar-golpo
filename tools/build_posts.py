@@ -520,7 +520,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
         if f"js/{_tail_js}.js" not in main_html:
             tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
-                             f'?v=20261222score" defer></script>')
+                             f'?v=20261222speed" defer></script>')
     tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -2380,7 +2380,7 @@ def homepage_layout_home():
         </div>
         <a class="poster-home-visual" href="photocard" aria-label="ভ্রমণ পোস্টার কার্ড বানান">
           <span class="poster-mock">
-            <img class="poster-mock-photo" src="images/poster-sample-sajek.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড" width="1080" height="1350" loading="lazy">
+            <img class="poster-mock-photo" src="images/poster-sample-sajek-640.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড" width="1080" height="1350" loading="lazy">
             <span class="poster-mock-date">২১ ডিসেম্বর ২০২৬</span>
             <img class="poster-mock-logo" src="images/logo-transparent.png" alt="ভ্রমণ আর গল্প লোগো" width="220" height="220" loading="lazy">
             <span class="poster-mock-bottom">
@@ -2423,7 +2423,7 @@ def homepage_layout_home():
         </div>
         <a class="grade-home-visual" href="travel-grade" aria-label="আমার ভ্রমণ গ্রেড জানুন">
           <span class="grade-mock">
-            <img class="grade-mock-photo" src="images/home-cover.jpg" alt="নমুনা ভ্রমণ গ্রেড কার্ড" width="1200" height="630" loading="lazy">
+            <img class="grade-mock-photo" src="images/home-cover-640.jpg" alt="নমুনা ভ্রমণ গ্রেড কার্ড" width="1200" height="630" loading="lazy">
             <span class="grade-mock-date">নমুনা কার্ড</span>
             <img class="grade-mock-logo" src="images/logo-transparent.png" alt="ভ্রমণ আর গল্প লোগো" width="220" height="220" loading="lazy">
             <span class="grade-mock-center">
@@ -3312,7 +3312,7 @@ def build_photocard_quiz(posts=None):
 </div>
 <div class="pc-hero-visual" aria-hidden="true">
 <span class="pc-hero-mock">
-<img class="pc-hero-mock-photo" src="images/poster-sample-sajek.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড" width="1080" height="1350">
+<img class="pc-hero-mock-photo" src="images/poster-sample-sajek-640.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড" width="1080" height="1350">
 <span class="pc-hero-mock-date">২১ ডিসেম্বর ২০২৬</span>
 <img class="pc-hero-mock-logo" src="images/logo-transparent.png" alt="ভ্রমণ আর গল্প লোগো" width="220" height="220">
 <span class="pc-hero-mock-bottom"><strong>সাজেক ভ্যালি</strong><i></i><small>মেঘের দেশে একটা দিন, সারাজীবনের স্মৃতি</small><em>📍 রাঙামাটি, বাংলাদেশ</em><b>vromonargolpo.com</b></span>
@@ -5862,15 +5862,15 @@ def build_smart_tools(posts):
 """
     _raw_main_html = main_html
     main_html = _organize_smart_tools(main_html)
-    _st_scripts = ('<script src="js/food-data.js?v=20261222score" defer></script>'
-                   '<script src="js/smart-tools-data.js?v=20261222score" defer></script>'
-                   '<script src="js/emergency-data.js?v=20261222score" defer></script>'
-                   '<script src="js/holidays.js?v=20261222score" defer></script>'
-                   '<script src="js/travel-grade-data.js?v=20261222score" defer></script>'
-                   '<script src="js/where-today-data.js?v=20261222score" defer></script>'
-                   '<script src="js/bd-district-paths.js?v=20261222score" defer></script>'
-                   '<script src="js/quiz-data.js?v=20261222score" defer></script>'
-                   '<script src="js/smart-tools-bundle.js?v=20261222score" defer></script>\n')
+    _st_scripts = ('<script src="js/food-data.js?v=20261222speed" defer></script>'
+                   '<script src="js/smart-tools-data.js?v=20261222speed" defer></script>'
+                   '<script src="js/emergency-data.js?v=20261222speed" defer></script>'
+                   '<script src="js/holidays.js?v=20261222speed" defer></script>'
+                   '<script src="js/travel-grade-data.js?v=20261222speed" defer></script>'
+                   '<script src="js/where-today-data.js?v=20261222speed" defer></script>'
+                   '<script src="js/bd-district-paths.js?v=20261222speed" defer></script>'
+                   '<script src="js/quiz-data.js?v=20261222speed" defer></script>'
+                   '<script src="js/smart-tools-bundle.js?v=20261222speed" defer></script>\n')
     _tool_ids_js = ",".join(
         '"' + cid + '"' for _g in SMART_GROUPS for cid in _g[4])
     _hub_scripts = (
@@ -6051,7 +6051,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222score", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222speed", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6086,7 +6086,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222score", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222speed", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6363,6 +6363,33 @@ def seo_finalize(posts):
                 add += ' decoding="async"'
             return tag[:-1].rstrip() + add + '>'
         txt = re.sub(r'<img\b[^>]*>', _lazy_img, txt)
+        # PageSpeed ফিক্স 2026-12-22: Google Fonts render-blocking নয় —
+        # preload+onload-এ async, JS বন্ধ থাকলে noscript-এ আগের মতোই।
+        # ওজনও কমানো (Hind 500 / Noto Sans 600 / Serif 600 বাদ)।
+        def _async_fonts(m):
+            href = (m.group(1)
+                    .replace("Hind+Siliguri:wght@400;500;600;700", "Hind+Siliguri:wght@400;600;700")
+                    .replace("Noto+Sans+Bengali:wght@400;600;700;800", "Noto+Sans+Bengali:wght@400;700;800")
+                    .replace("Noto+Serif+Bengali:wght@600;700;800", "Noto+Serif+Bengali:wght@700;800"))
+            return (f'<link rel="preload" as="style" href="{href}" '
+                    f'onload="this.onload=null;this.rel=\'stylesheet\'">'
+                    f'<noscript><link rel="stylesheet" href="{href}"></noscript>')
+        txt = re.sub(r'(?<!<noscript>)<link href="(https://fonts\.googleapis\.com/css2\?family=Hind\+Siliguri[^"]*)" rel="stylesheet">',
+                     _async_fonts, txt)
+        # হিরো ছবি responsive: মোবাইলে 640px (27KB), বড় স্ক্রিনে 1200px —
+        # preload-ও একই srcset, নইলে LCP-তে বড় ছবি আগে নামে
+        txt = re.sub(r'(<img id="heroPhotoA" src="((?:\.\./)?images/)home-cover\.jpg")(?![^>]*srcset=)',
+                     r'\1 srcset="\2home-cover-640.jpg 640w, \2home-cover-960.jpg 960w, \2home-cover.jpg 1200w" sizes="100vw"', txt)
+        txt = re.sub(r'<link rel="preload" as="image" href="((?:\.\./)?images/)home-cover\.jpg" fetchpriority="high">',
+                     r'<link rel="preload" as="image" href="\1home-cover-640.jpg" imagesrcset="\1home-cover-640.jpg 640w, \1home-cover-960.jpg 960w, \1home-cover.jpg 1200w" imagesizes="100vw" fetchpriority="high">', txt)
+        # হেডার/ফুটার/মক লোগো: 1200px মূলের বদলে 610px কপি (একই লোগো,
+        # কার্ড/ক্যানভাসে JS মূল ফাইলই ব্যবহার করে — সেখানে হাত নয়)
+        txt = re.sub(r'(<img[^>]*src="(?:\.\./)?images/)logo-transparent\.png',
+                     r'\1logo-transparent-610.png', txt)
+        txt = txt.replace('src="images/poster-sample-sajek.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড"',
+                          'src="images/poster-sample-sajek-640.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড"')
+        txt = txt.replace('<img class="grade-mock-photo" src="images/home-cover.jpg"',
+                          '<img class="grade-mock-photo" src="images/home-cover-640.jpg"')
         # স্কোর ফিক্স 2026-12-22: ভারী তালিকা-পেজে JS চালু হওয়ার আগেই
         # বাড়তি কার্ড লুকানো — নইলে explore-এ ৪৩৮, train/bus-এ সব কার্ড
         # একবার রেন্ডার হয়ে তারপর JS লুকায় (মোবাইলে ধীর + লেআউট লাফ)।

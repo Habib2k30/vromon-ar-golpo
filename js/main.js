@@ -159,21 +159,20 @@ if (divisionGridEl) {
 (function(){
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const photos = [
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=1080","কক্সবাজার সমুদ্র সৈকত — ছবি: Md Faysal Ahmed, CC0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=1080","শ্রীমঙ্গলের চা বাগান — ছবি: Kritzolina, CC BY-SA 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=1080","সুন্দরবন — ছবি: Kingshuk Mondal, CC BY 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Hill%20Resort%2C%20Nilgiri%2C%20Bandarban%20%289812%29.jpg?width=1080","নীলগিরি, বান্দরবান — ছবি: মোহীন রিয়াদ, CC BY-SA 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong%20Sylhet.jpg?width=1080","জাফলং, সিলেট — ছবি: Abdul Momin, CC BY-SA 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=1080","কুয়াকাটায় সূর্যাস্ত"]
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=WIDTH","কক্সবাজার সমুদ্র সৈকত — ছবি: Md Faysal Ahmed, CC0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=WIDTH","শ্রীমঙ্গলের চা বাগান — ছবি: Kritzolina, CC BY-SA 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=WIDTH","সুন্দরবন — ছবি: Kingshuk Mondal, CC BY 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Hill%20Resort%2C%20Nilgiri%2C%20Bandarban%20%289812%29.jpg?width=WIDTH","নীলগিরি, বান্দরবান — ছবি: মোহীন রিয়াদ, CC BY-SA 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong%20Sylhet.jpg?width=WIDTH","জাফলং, সিলেট — ছবি: Abdul Momin, CC BY-SA 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=WIDTH","কুয়াকাটায় সূর্যাস্ত"]
   ];
   const layers=[document.getElementById("heroPhotoA"),document.getElementById("heroPhotoB")];
   if(layers[0]){layers[0].fetchPriority="high";layers[0].decoding="async";} if(layers[1])layers[1].decoding="async";
   const credit=document.getElementById("heroCredit");
   if(layers[0]){
-    let cur=Math.floor(Math.random()*photos.length), front=0;
-    const show=(i,layer)=>{layer.src=photos[i][0];layer.alt=photos[i][1].split(" — ")[0];};
-    show(cur,layers[0]); layers[0].classList.add("on");
-    if(credit) credit.textContent=photos[cur][1].split(" — ")[0];
+    let cur=-1, front=0; // শুরুতে লোকাল home-cover-ই LCP ছবি; বদল ৬ সেকেন্ড পর থেকে
+    const show=(i,layer)=>{layer.src=photos[i][0].replace("WIDTH",String(Math.min(1080,Math.max(640,Math.round(innerWidth*(devicePixelRatio||1))))));layer.alt=photos[i][1].split(" — ")[0];};
+    layers[0].classList.add("on");
     let heroVisible = true;
     if("IntersectionObserver" in window && layers[0].parentElement){
       new IntersectionObserver(es=>{ heroVisible = es[0].isIntersecting; }).observe(layers[0].parentElement);
