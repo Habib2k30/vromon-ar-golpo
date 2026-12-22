@@ -494,7 +494,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
         if f"js/{_tail_js}.js" not in main_html:
             tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
-                             f'?v=20261222security" defer></script>')
+                             f'?v=20261222beauty" defer></script>')
     tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -2309,6 +2309,16 @@ def homepage_layout_home():
           <div class="quiz-home-chips">
             <span>🎲 {_qz_total_bn}টি প্রশ্নের ব্যাংক</span><span>❓ প্রতি খেলায় ১০টি</span><span>♾️ যতবার খুশি</span>
           </div>
+          <div class="quiz-home-sample" aria-label="নমুনা প্রশ্ন">
+            <span class="quiz-home-sample-tag">নমুনা প্রশ্ন</span>
+            <strong>কক্সবাজার কোন বিভাগে?</strong>
+            <div class="quiz-home-sample-opts">
+              <span><i>ক</i> ঢাকা</span>
+              <span class="is-right"><i>খ</i> চট্টগ্রাম ✓</span>
+              <span><i>গ</i> খুলনা</span>
+              <span><i>ঘ</i> সিলেট</span>
+            </div>
+          </div>
           <a class="quiz-home-cta" href="quiz">▶️ কুইজ খেলুন</a>
         </div>
         <div class="quiz-home-score">
@@ -2417,6 +2427,9 @@ def homepage_layout_home():
           <p class="kicker">✨ স্মার্ট ভ্রমণ টুলস</p>
           <h2>সব টুল গ্রুপ অনুযায়ী সাজানো — প্ল্যান থেকে র‍্যাংক</h2>
           <p class="section-sub">সম্পর্কিত টুল একসাথে: প্ল্যান ও রুট, আবহাওয়া ও নিরাপত্তা, হোটেল ও খরচ, ছবি ও কার্ড, গ্রেড ও র‍্যাংক, বন্ধুদের সঙ্গে। লগইন থাকলে গ্রেড, স্কোর, কার্ড হিস্ট্রি, ডায়েরি ও পয়েন্ট অ্যাকাউন্টে সেভ থাকে — ছবি ফোনেই থাকবে।</p>
+          <div class="smart-home-stats">
+            <span>✨ ৫৩টি টুল</span><span>🧩 ৬টি গ্রুপ</span><span>🔐 অ্যাকাউন্টে সেভ</span><span>📱 ছবি ফোনেই থাকে</span>
+          </div>
           <div class="smart-home-list">
             <p class="smart-home-group">🧭 প্ল্যান, রুট ও গাইড <span>১৫টি</span></p>
             <a href="smart-tools#travel-wishlist">🧳 ভ্রমণ উইশলিস্ট<small>যেখানে যেতে চান, মাস ও খরচসহ</small></a>
@@ -5567,15 +5580,15 @@ def build_smart_tools(posts):
                           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BDT"}},
                          breadcrumb_ld([("হোম", SITE + "/"),
                                         ("স্মার্ট ভ্রমণ টুলস", f"{SITE}/smart-tools")])],
-                 extra_tail=('<script src="js/food-data.js?v=20261222security" defer></script>'
-                             '<script src="js/smart-tools-data.js?v=20261222security" defer></script>'
-                             '<script src="js/emergency-data.js?v=20261222security" defer></script>'
-                             '<script src="js/holidays.js?v=20261222security" defer></script>'
-                             '<script src="js/travel-grade-data.js?v=20261222security" defer></script>'
-                             '<script src="js/where-today-data.js?v=20261222security" defer></script>'
-                             '<script src="js/bd-district-paths.js?v=20261222security" defer></script>'
-                             '<script src="js/quiz-data.js?v=20261222security" defer></script>'
-                             '<script src="js/smart-tools-bundle.js?v=20261222security" defer></script>\n'))
+                 extra_tail=('<script src="js/food-data.js?v=20261222beauty" defer></script>'
+                             '<script src="js/smart-tools-data.js?v=20261222beauty" defer></script>'
+                             '<script src="js/emergency-data.js?v=20261222beauty" defer></script>'
+                             '<script src="js/holidays.js?v=20261222beauty" defer></script>'
+                             '<script src="js/travel-grade-data.js?v=20261222beauty" defer></script>'
+                             '<script src="js/where-today-data.js?v=20261222beauty" defer></script>'
+                             '<script src="js/bd-district-paths.js?v=20261222beauty" defer></script>'
+                             '<script src="js/quiz-data.js?v=20261222beauty" defer></script>'
+                             '<script src="js/smart-tools-bundle.js?v=20261222beauty" defer></script>\n'))
     (ROOT / "smart-tools.html").write_text(page, encoding="utf-8")
     print(f"smart-tools: {len(places)} places")
     return len(places)
@@ -5708,7 +5721,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222security", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222beauty", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -5743,7 +5756,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222security", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222beauty", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)

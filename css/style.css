@@ -5365,3 +5365,66 @@ a,button{-webkit-tap-highlight-color:transparent}
 .hol-dl-note{display:block;margin-top:18px;color:#57534e;line-height:1.75}
 @media(max-width:760px){.hol-dl{grid-template-columns:1fr}.hol-dl-preview{max-width:360px;margin-inline:auto;width:100%}.hol-dl-actions .hol-btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.hol-dl-themes button{transition:none}}
+
+/* ===== হোমপেজ কুইজ + স্মার্ট টুলস সৌন্দর্য (2026-12-22) ===== */
+/* --- কুইজ --- */
+.quiz-home-card{grid-template-columns:1.05fr .95fr;border-radius:32px;border-color:#bcd7f7;box-shadow:0 28px 64px rgba(13,71,161,.2)}
+.quiz-home-pitch{padding:44px 46px;background:radial-gradient(520px 300px at 100% -10%,rgba(255,143,0,.42),transparent 62%),radial-gradient(460px 320px at -10% 110%,rgba(66,165,245,.5),transparent 62%),linear-gradient(150deg,#071426,#0d47a1 72%,#1565c0)}
+.quiz-home-pitch::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.6px);background-size:26px 26px;opacity:.35;pointer-events:none}
+.quiz-home-pitch::after{font-size:3.6rem;opacity:.12;bottom:-10px}
+.quiz-home-pitch>*{position:relative;z-index:1}
+.quiz-home-pitch .kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:6px 16px;color:#ffd180;font-weight:800}
+.quiz-home-pitch h2{font-family:"Noto Serif Bengali",serif;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.3;margin:.35em 0 .3em}
+.quiz-home-pitch .section-sub{line-height:1.85;font-size:1.04rem}
+.quiz-home-chips span{background:rgba(255,255,255,.13);backdrop-filter:blur(4px);padding:8px 16px;font-weight:700}
+.quiz-home-sample{background:rgba(255,255,255,.97);color:#10233f;border-radius:20px;padding:18px 20px;margin:0 0 26px;max-width:520px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.quiz-home-sample-tag{display:inline-block;background:#fff3e0;color:#e65100;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:900;margin-bottom:8px}
+.quiz-home-sample strong{display:block;font-family:"Noto Serif Bengali",serif;font-size:1.3rem;margin-bottom:12px}
+.quiz-home-sample-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quiz-home-sample-opts span{display:flex;align-items:center;gap:9px;background:#f2f7fd;border:1.5px solid #d7e6f7;border-radius:13px;padding:9px 13px;font-weight:700}
+.quiz-home-sample-opts i{font-style:normal;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#e3eefb;color:#0d47a1;display:grid;place-items:center;font-weight:900}
+.quiz-home-sample-opts .is-right{background:#e8f5e9;border-color:#66bb6a;color:#1b5e20}
+.quiz-home-sample-opts .is-right i{background:#2e7d32;color:#fff}
+.quiz-home-cta{background:linear-gradient(145deg,#ff9800,#f4511e);color:#fff;padding:16px 38px;font-size:1.14rem;box-shadow:0 16px 34px rgba(244,81,30,.45)}
+.quiz-home-cta:hover{color:#fff}
+.quiz-home-score{padding:36px 36px 30px;background:radial-gradient(420px 220px at 110% -10%,rgba(255,152,0,.16),transparent 60%),linear-gradient(180deg,#f4f9ff,#fff)}
+.quiz-home-score h3{font-family:"Noto Serif Bengali",serif;font-size:1.45rem}
+.quiz-home-score h4{font-family:"Noto Serif Bengali",serif;font-size:1.18rem;margin:24px 0 12px}
+.quiz-home-score .quiz-home-note{background:#fff;border:1.5px dashed #a8caf0;border-radius:16px;padding:16px 18px;color:#33506e}
+.quiz-home-global{border-radius:20px;padding:22px 18px;box-shadow:0 16px 34px rgba(13,71,161,.3)}
+.quiz-home-rows{display:grid;gap:9px;margin-bottom:16px}
+.quiz-home-rows li{background:#fff;border:1.5px solid #e0ecfa;border-radius:16px;padding:11px 14px;box-shadow:0 6px 16px rgba(13,71,161,.06)}
+.quiz-home-rows li:first-child{background:linear-gradient(145deg,#fff8e1,#fff);border-color:#ffd54f}
+.quiz-home-rows li.is-me{background:#e8f2fe;border-color:#90caf9}
+.quiz-home-rank{font-size:1.15rem}
+.quiz-home-pts{background:#eef4fc;color:#0d47a1;border-radius:999px;padding:3px 12px;font-size:.92rem}
+.quiz-home-score .text-link{font-weight:800}
+
+/* --- স্মার্ট টুলস: উপরে ছবির ব্যানার, নিচে পুরো চওড়া গ্রিড --- */
+.smart-home-card{display:flex;flex-direction:column-reverse;border-radius:32px}
+.smart-home-visual{flex:0 0 auto;height:250px;min-height:0;display:block}
+.smart-home-visual img{object-position:50% 68%}
+.smart-home-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,38,.05),rgba(7,20,38,.55))}
+.smart-home-visual span{z-index:1;left:22px;bottom:20px;background:linear-gradient(145deg,#ff9800,#f4511e);font-size:1.05rem;padding:11px 22px;box-shadow:0 14px 30px rgba(244,81,30,.45)}
+.smart-home-pitch{padding:40px 46px 44px;text-align:center}
+.smart-home-pitch .kicker{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.36);border-radius:999px;padding:6px 16px;font-weight:800}
+.smart-home-pitch h2{font-family:"Noto Serif Bengali",serif;font-size:clamp(1.7rem,3.2vw,2.4rem);max-width:24em;margin:.4em auto .35em}
+.smart-home-pitch .section-sub{max-width:54em;margin:0 auto}
+.smart-home-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:20px 0 4px}
+.smart-home-stats span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.36);border-radius:999px;padding:7px 16px;font-weight:700}
+.smart-home-list{grid-template-columns:repeat(3,1fr);gap:12px;text-align:left;margin:10px 0 30px}
+.smart-home-list a{border-radius:18px;padding:15px 17px;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.smart-home-list a:hover{transform:translateY(-3px);background:rgba(255,255,255,.2);border-color:#ffb74d;text-decoration:none;color:#fff}
+.smart-home-list small{margin-top:3px;font-size:.9rem;line-height:1.55}
+.smart-home-group{display:flex;align-items:center;gap:12px;margin:22px 0 2px;font-family:"Noto Serif Bengali",serif;font-size:1.18rem}
+.smart-home-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,209,128,.65),transparent)}
+.smart-home-group a{background:none;border:0;padding:0}
+.smart-home-group a:hover{background:none;transform:none;color:#ffd180}
+.smart-home-cta{display:table;margin:0 auto;padding:16px 36px;font-size:1.1rem;transition:transform .18s ease}
+.smart-home-cta:hover{transform:translateY(-3px);text-decoration:none;color:#fff}
+
+@media(max-width:1024px){.smart-home-list{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.quiz-home-card{grid-template-columns:1fr}.quiz-home-pitch{padding:34px 26px}.quiz-home-score{padding:28px 24px}.quiz-home-sample{max-width:none}}
+@media(max-width:760px){.smart-home-visual{height:190px}.smart-home-pitch{padding:32px 20px 36px}.smart-home-list{grid-template-columns:1fr 1fr;gap:10px}.smart-home-list a{padding:13px 14px;font-size:.97rem}}
+@media(max-width:460px){.smart-home-list{grid-template-columns:1fr}.quiz-home-sample-opts{grid-template-columns:1fr 1fr}.smart-home-visual{height:165px}}
+@media(prefers-reduced-motion:reduce){.smart-home-list a,.smart-home-cta{transition:none}.smart-home-list a:hover,.smart-home-cta:hover{transform:none}}
