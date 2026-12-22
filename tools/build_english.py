@@ -44,7 +44,12 @@ PHRASES = {
     "বাংলাদেশ": "Bangladesh",
     "হোম": "Home", "সমগ্র বাংলাদেশ": "All Bangladesh", "বিশ্বভ্রমণ": "World Travel",
     "ভ্রমণ পোস্ট": "Travel Posts", "হোটেল": "Hotels", "আমার প্রোফাইল": "My Profile",
-    "যোগাযোগ": "Contact", "জেলা গাইড": "District Guides", "জেলা": "Districts",
+    "যোগাযোগ": "Contact",
+    # যোগাযোগ পেজের ইমেইল সেকশন (info@vromonargolpo.com, 2026-12-22)
+    "ভ্রমণ আর গল্পের সাথে যোগাযোগের সবচেয়ে সহজ উপায় ইমেইল ও আমাদের সামাজিক মাধ্যমগুলো।": "The easiest way to contact Vromon Ar Golpo is by email and our social media.",
+    "আমাদের ইমেইল —": "Our email —",
+    "। প্রশ্ন, পরামর্শ, তথ্য সংশোধনের অনুরোধ কিংবা ব্যবসায়িক যোগাযোগের জন্য সরাসরি ইমেইল পাঠাতে পারেন। উত্তর পেতে কিছুটা সময় লাগতে পারে।": ". For questions, suggestions, correction requests or business enquiries, email us directly. A reply may take some time.",
+    "ইমেইল": "Email", "জেলা গাইড": "District Guides", "জেলা": "Districts",
     "বিভাগ": "Division", "প্রোফাইল": "Profile", "মানচিত্র": "Map",
     "খুঁজুন": "Search", "সাইটে খুঁজুন": "Search the site", "🔍 সার্চ": "🔍 Search",
     "পড়ুন →": "Read →", "পড়ুন": "Read", "বিস্তারিত পড়ুন →": "Read details →",
@@ -276,6 +281,24 @@ PHRASES = {
     "আপনার এলাকার তথ্য ও ছবি পাঠান": "Send info & photos of your area",
     "আপনার এলাকার তথ্য ও ছবি": "Info & photos of your area",
     "আপনার এলাকার তথ্য পাঠান →": "Send info about your area →",
+    # যোগাযোগ ফর্ম (info@)
+    "আমাদের ইমেইল": "Our email",
+    "প্রশ্ন, পরামর্শ, তথ্য সংশোধন বা ব্যবসায়িক যোগাযোগ — সরাসরি ইমেইল করুন, অথবা নিচের ফর্মটি পূরণ করুন। ফর্মের বার্তাও এই ইমেইলেই আসবে। উত্তর পেতে কিছুটা সময় লাগতে পারে।": "Questions, suggestions, corrections or business enquiries — email us directly, or fill in the form below. Form messages arrive at this same email. A reply may take a little time.",
+    "✉️ বার্তা পাঠান": "✉️ Send a message",
+    "আপনার নাম": "Your name", "আপনার ইমেইল": "Your email",
+    "উত্তর এই ইমেইলেই পাঠানো হবে।": "The reply will be sent to this email.",
+    "বিষয়ের ধরন": "Type of enquiry", "সাধারণ প্রশ্ন": "General question",
+    "ভ্রমণ পরামর্শ": "Travel advice", "হোটেলের তথ্য যোগ/সংশোধন": "Add/correct hotel info",
+    "ভুল তথ্য জানানো": "Report wrong information", "ব্যবসায়িক যোগাযোগ": "Business enquiry",
+    "অন্যান্য": "Other", "বিষয়": "Subject", "বার্তা": "Message",
+    "যেমন: মো. রাহিম উদ্দিন": "e.g. Md. Rahim Uddin",
+    "এক লাইনে বিষয় লিখুন": "Subject in one line",
+    "আপনার প্রশ্ন বা বার্তা বিস্তারিত লিখুন…": "Write your question or message in detail…",
+    "বার্তাটি ইমেইল হয়ে": "Your message will be emailed to",
+    "-এ যাবে। আপনার নাম ও ইমেইল শুধু উত্তরের জন্য ব্যবহার হবে, ওয়েবসাইটে প্রকাশ করা হবে না।": ". Your name and email are used only for the reply and are never published on the website.",
+    "ভ্রমণ আর গল্পের সাথে যোগাযোগের সবচেয়ে সহজ উপায় ইমেইল ও আমাদের সামাজিক মাধ্যমগুলো। প্রশ্ন, পরামর্শ, নিজের ভ্রমণের অভিজ্ঞতা কিংবা হোটেলের তথ্য যোগ করার অনুরোধ — যেকোনো বিষয়ে জানাতে পারেন।": "The easiest way to reach Vromon Ar Golpo is email or our social media. Questions, suggestions, your own travel experiences, or requests to add hotel information — write to us about anything.",
+    "ফেসবুক অফিসিয়াল পেজ": "Official Facebook Page",
+    "যোগাযোগ ফর্ম ও ইমেইল": "Contact form & email",
     "ট্রেনের তথ্য": "Train Information", "🚆 ট্রেনের তথ্য": "🚆 Train Information",
     "স্টেশন, সময়সূচী ও ভাড়া": "Stations, timetables & fares",
     "বাস খুঁজুন": "Find a Bus", "🚌 বাস খুঁজুন": "🚌 Find a Bus",
@@ -589,6 +612,9 @@ def english_desc(bn_rel, title):
         return (f"{place} Division travel guide, Bangladesh — district guides, "
                 "places to see, hotels and transport. From Vromon Ar Golpo; "
                 "verify before travelling.")
+    if bn_rel == "contact.html":
+        return ("Contact Vromon Ar Golpo — email info@vromonargolpo.com, "
+                "Facebook group, YouTube channel and TikTok.")
     if bn_rel == "index.html":
         return ("Travel guides to all 64 districts of Bangladesh — places to "
                 "see, hotels, train & bus information and approximate costs, "

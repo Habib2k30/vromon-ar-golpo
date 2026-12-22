@@ -7,7 +7,7 @@
   var preview = document.getElementById("photoPreview");
   var photoInput = document.getElementById("fPhoto");
   var FB_GROUP = "https://www.facebook.com/groups/985112460059912";
-  var EMAIL = "habibexpress4@gmail.com";
+  var EMAIL = "info@vromonargolpo.com";
 
   // ঘর অনুযায়ী সর্বোচ্চ অক্ষর (maxlength অ্যাট্রিবিউট JS থেকেই বসানো হয়,
   // যাচাইয়ের সময়ও সীমা ছাড়ালে বাংলায় বার্তা দেখায়)

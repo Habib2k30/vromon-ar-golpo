@@ -5572,3 +5572,18 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(max-width:900px){.smart-split-card{grid-template-columns:1fr}.smart-split-alt .smart-split-pitch{order:1}.smart-split-alt .smart-split-tools{order:2}.smart-split-pitch{padding:34px 26px}.smart-split-tools{padding:28px 24px}.smart-intro-visual{min-height:230px}}
 @media(max-width:560px){.smart-split-tools .smart-group-grid{grid-template-columns:1fr}.smart-split-pitch{padding:30px 20px}.smart-split-tools{padding:24px 18px}}
 @media(prefers-reduced-motion:reduce){.smart-split-card.reveal,.smart-split-card.reveal .smart-split-pitch,.smart-split-card.reveal .smart-split-tools,.smart-split-card.reveal .smart-intro-visual,.smart-split-card.reveal .smart-group-grid a{opacity:1;transform:none;transition:none}.smart-split-icon,.smart-split-pitch::after{animation:none}.smart-split-cta{transition:none}.smart-split-cta:hover{transform:none}}
+
+/* যোগাযোগ পেজ — info@ ইমেইল কার্ড ও ফর্ম (২০২৬-১২-২২) */
+.contact-mail-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:linear-gradient(145deg,#0d47a1,#12437c);color:#fff;border-radius:18px;padding:22px 24px;margin:0 0 22px;box-shadow:0 14px 34px rgba(13,71,161,.28)}
+.contact-mail-card .cm-ico{font-size:2rem;line-height:1}
+.contact-mail-card .cm-txt{flex:1 1 240px}
+.contact-mail-card .cm-txt b{display:block;font-size:1.05rem;margin-bottom:2px}
+.contact-mail-card .cm-txt span{color:#c2dcfa;font-size:.94rem;line-height:1.6}
+.contact-mail-card a.cm-mail{background:#fff;color:#0d47a1;font-weight:800;border-radius:999px;padding:12px 22px;text-decoration:none;word-break:break-all;transition:transform .2s ease,box-shadow .2s ease}
+.contact-mail-card a.cm-mail:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25);text-decoration:none}
+.contact-form-card{margin:0 0 26px}
+.contact-form-card h2{margin-top:0}
+.contact-honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.footer-mail{display:inline-flex;margin:10px 0 0 10px;padding:10px 18px;border-radius:999px;border:1.5px solid #42a5f5;color:#fff;font-weight:700;text-decoration:none;word-break:break-all;transition:transform .25s ease,background .25s ease}
+.footer-mail:hover{transform:translateY(-3px);background:rgba(66,165,245,.18);text-decoration:none}
+@media(max-width:560px){.footer-mail{margin-left:0}.contact-mail-card{padding:18px}}
