@@ -1867,16 +1867,33 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .home-hero .hero-content{padding-top:64px;padding-bottom:52px}
 .home-hero .hero-badge{box-shadow:0 8px 22px rgba(18,67,124,.14)}
 .section-sub{color:var(--muted);margin-top:6px;max-width:560px}
-/* টুলবক্স — সাধারণ সাদা কার্ড (আগের রূপে ফেরত, 2026-12-20) */
-.toolbox-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
-.toolbox-card{display:block;background:#fff;border:1px solid #dbeafe;border-radius:18px;padding:26px 22px;text-decoration:none;color:#141414;box-shadow:0 6px 20px rgba(13,71,161,.07);transition:transform .25s ease,box-shadow .25s ease}
-.toolbox-card:hover,.toolbox-card:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,71,161,.14)}
-.toolbox-ico{display:block;font-size:1.9rem;line-height:1;margin-bottom:14px}
-.toolbox-card h3{font-size:1.18rem;font-weight:800;line-height:1.3;margin:0}
-.toolbox-card p{color:var(--muted);font-size:.95rem;margin:6px 0 0}
+/* টুলবক্স — ৮টি সাদা কার্ড, প্রতিটায় নরম রঙের আইকন-বাক্স ও ওপরের রঙিন দাগ
+   (collage নয়; ব্যবহারকারীর পছন্দ 2026-12-20, সুন্দর করা 2026-12-22) */
+.toolbox-section{background:linear-gradient(180deg,#f7fbff 0,#ffffff 70%)}
+.toolbox-head-links{display:flex;gap:9px;flex-wrap:wrap;max-width:560px}
+.toolbox-head-links a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid #c9def7;color:#0a3a85;font-weight:700;font-size:.93rem;line-height:1.35;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 3px 10px rgba(13,71,161,.06);transition:transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease}
+.toolbox-head-links a:hover,.toolbox-head-links a:focus-visible{background:#0d47a1;border-color:#0d47a1;color:#fff;transform:translateY(-2px);text-decoration:none}
+.toolbox-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:6px}
+.toolbox-card{--tb:#0d47a1;--tb-soft:#e3f0fd;position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #e2edf9;border-radius:20px;padding:26px 22px 22px;text-decoration:none;color:#141414;overflow:hidden;box-shadow:0 6px 20px rgba(13,71,161,.07);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.toolbox-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--tb)}
+.toolbox-card:hover,.toolbox-card:focus-visible{transform:translateY(-5px);border-color:var(--tb);box-shadow:0 16px 34px rgba(13,71,161,.15)}
+.toolbox-card--train{--tb:#1565c0;--tb-soft:#e3f0fd}
+.toolbox-card--bus{--tb:#00897b;--tb-soft:#e0f2f1}
+.toolbox-card--hotels{--tb:#6a1b9a;--tb-soft:#f3e5f5}
+.toolbox-card--calculator{--tb:#2e7d32;--tb-soft:#e8f5e9}
+.toolbox-card--food{--tb:#e65100;--tb-soft:#fff3e0}
+.toolbox-card--famous{--tb:#c49002;--tb-soft:#fff8e1}
+.toolbox-card--world{--tb:#0277bd;--tb-soft:#e1f5fe}
+.toolbox-card--submit{--tb:#c2185b;--tb-soft:#fce4ec}
+.toolbox-ico{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:17px;background:var(--tb-soft);font-size:1.85rem;line-height:1;margin-bottom:16px}
+.toolbox-card h3{font-size:1.18rem;font-weight:800;line-height:1.35;margin:0;overflow-wrap:break-word}
+.toolbox-card p{color:var(--muted);font-size:.95rem;line-height:1.55;margin:7px 0 0;overflow-wrap:break-word}
+.toolbox-arrow{margin-top:auto;padding-top:16px;color:var(--tb);font-size:1.15rem;font-weight:800;line-height:1;transition:transform .25s ease}
+.toolbox-card:hover .toolbox-arrow,.toolbox-card:focus-visible .toolbox-arrow{transform:translateX(5px)}
 @media(max-width:900px){.toolbox-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.toolbox-grid{gap:12px}.toolbox-card{padding:20px 16px}.toolbox-card h3{font-size:1.05rem}}
-@media(prefers-reduced-motion:reduce){.toolbox-card{transition:none}.toolbox-card:hover{transform:none}}
+@media(max-width:520px){.toolbox-grid{gap:12px}.toolbox-card{padding:20px 16px 17px;border-radius:17px}.toolbox-ico{width:48px;height:48px;border-radius:14px;font-size:1.55rem;margin-bottom:12px}.toolbox-card h3{font-size:1.04rem}.toolbox-card p{font-size:.9rem}.toolbox-arrow{padding-top:12px}.toolbox-head-links{gap:7px}.toolbox-head-links a{font-size:.87rem;padding:7px 11px}}
+@media(max-width:340px){.toolbox-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.toolbox-card,.toolbox-arrow,.toolbox-head-links a{transition:none}.toolbox-card:hover,.toolbox-head-links a:hover{transform:none}.toolbox-card:hover .toolbox-arrow{transform:none}}
 
 /* ===== টপ বার (টিপস বার) — #0d47a1 ব্যাকগ্রাউন্ড, কালো লেখা =====
    হেডার/ফুটারের হালকা ছবির স্টাইল আগের মতোই; শুধু টপ বার #0d47a1।
@@ -4413,7 +4430,6 @@ main{animation:vrgPageIn .55s ease both}
 /* হিরোতে আজ কোথায় যাব? লিংক — জনপ্রিয় রুটের চিপের মতোই */
 .hero-tags a.hero-where-link{background:#0d47a1;color:#fff;border:1px solid #0d47a1;padding:6px 17px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;box-shadow:0 5px 16px rgba(18,67,124,.18);transition:transform .2s,background .2s,color .2s}
 .hero-tags a.hero-where-link:hover{background:#141414;border-color:#141414;color:#42a5f5;transform:translateY(-2px)}
-.toolbox-head-links{display:flex;gap:18px;flex-wrap:wrap}
 
 /* ===== প্রোফাইল উন্নত (2026-12-21): এডিট ফর্ম ডিফল্ট বন্ধ + ড্যাশবোর্ড ===== */
 /* hidden মানে লুকানোই — display:grid/flex যেন তা override না করে
@@ -5509,3 +5525,50 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(max-width:900px){.tool-related-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.tool-hero-in{padding:34px 16px 44px}.tool-hero-top{gap:14px}.tool-hero-icon{flex-basis:68px;width:68px;height:68px;font-size:2.2rem;border-radius:21px}.tool-hero-sub{font-size:1rem}.tool-related{padding:21px 17px}.tool-related-grid{grid-template-columns:1fr}.tool-hero-place{display:none}}
 @media(prefers-reduced-motion:reduce){.tool-hero-cta,.tool-hero-ghost,.tool-related-card{transition:none}.tool-hero-cta:hover,.tool-hero-ghost:hover,.tool-related-card:hover{transform:none}}
+
+/* ===== স্মার্ট টুলস: প্রতিটা গ্রুপ আলাদা সেকশন, কুইজের মতো স্প্লিট কার্ড + অ্যানিমেশন (2026-12-22) ===== */
+.smart-home-section,.smart-group-section,.smart-account-section{padding-top:26px;padding-bottom:26px}
+.smart-split-card{--group:#42a5f5;display:grid;grid-template-columns:.92fr 1.08fr;border-radius:32px;overflow:hidden;border:1px solid #bcd7f7;box-shadow:0 28px 64px rgba(13,71,161,.18);background:#fff}
+.smart-split-alt .smart-split-pitch{order:2}
+.smart-split-alt .smart-split-tools{order:1}
+.smart-split-pitch{position:relative;overflow:hidden;padding:42px 42px 40px;color:#fff;background:radial-gradient(520px 300px at 100% -10%,color-mix(in srgb,var(--group) 55%,transparent),transparent 62%),radial-gradient(460px 320px at -10% 110%,rgba(66,165,245,.5),transparent 62%),linear-gradient(150deg,#071426,#0d47a1 72%,#1565c0)}
+.smart-split-pitch::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.6px);background-size:26px 26px;opacity:.35;pointer-events:none}
+.smart-split-pitch::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-130px;bottom:-150px;background:var(--group);opacity:.22;pointer-events:none;animation:smartGlow 7s ease-in-out infinite alternate}
+@keyframes smartGlow{from{transform:scale(1)}to{transform:scale(1.25)}}
+.smart-split-pitch>*{position:relative;z-index:1}
+.smart-split-pitch .kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:6px 16px;color:#ffd180;font-weight:800}
+.smart-split-icon{display:grid;place-items:center;width:72px;height:72px;margin:20px 0 4px;border-radius:22px;font-size:2.2rem;background:linear-gradient(145deg,color-mix(in srgb,var(--group) 72%,#fff),var(--group));box-shadow:0 16px 34px rgba(3,15,34,.35);animation:smartFloat 4.5s ease-in-out infinite}
+@keyframes smartFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.smart-split-pitch h2{font-family:"Noto Serif Bengali",serif;font-size:clamp(1.75rem,3vw,2.35rem);line-height:1.32;margin:.35em 0 .3em;color:#fff}
+.smart-split-pitch .section-sub{color:#e3eefb;line-height:1.85;font-size:1.02rem}
+.smart-split-chips{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 26px}
+.smart-split-chips span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.36);border-radius:999px;padding:8px 16px;font-weight:700;backdrop-filter:blur(4px)}
+.smart-split-cta{display:inline-block;background:linear-gradient(145deg,#ff9800,#f4511e);color:#fff!important;padding:15px 32px;border-radius:999px;font-size:1.08rem;font-weight:900;text-decoration:none;box-shadow:0 16px 34px rgba(244,81,30,.45);transition:transform .2s ease,box-shadow .2s ease}
+.smart-split-cta:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 40px rgba(244,81,30,.55);text-decoration:none}
+.smart-split-tools{padding:34px 34px 30px;background:radial-gradient(420px 220px at 110% -10%,color-mix(in srgb,var(--group) 22%,transparent),transparent 60%),linear-gradient(180deg,#f4f9ff,#fff)}
+.smart-split-tools h3{font-family:"Noto Serif Bengali",serif;font-size:1.35rem;margin:0 0 18px;color:#10233f;display:flex;align-items:center;gap:10px}
+.smart-split-tools h3 span{background:var(--group);color:#071426;border-radius:999px;padding:3px 13px;font-size:.92rem;font-family:inherit}
+.smart-split-tools .smart-group-grid{grid-template-columns:1fr 1fr}
+.smart-split-tools .smart-group-grid a{background:#fff;border:1.5px solid #e0ecfa;color:#10233f;box-shadow:0 6px 16px rgba(13,71,161,.06)}
+.smart-split-tools .smart-group-grid a:hover{background:#fff;border-color:var(--group);color:#0d47a1;box-shadow:0 14px 28px rgba(13,71,161,.14)}
+.smart-split-tools .smart-group-grid small{color:#4b6480}
+.smart-intro-visual{position:relative;display:block;min-height:100%}
+.smart-intro-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%}
+.smart-intro-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,38,.05),rgba(7,20,38,.55))}
+.smart-intro-visual span{position:absolute;z-index:1;left:22px;bottom:20px;background:linear-gradient(145deg,#ff9800,#f4511e);color:#fff;border-radius:999px;font-weight:900;font-size:1.05rem;padding:11px 22px;box-shadow:0 14px 30px rgba(244,81,30,.45)}
+.smart-account-section .smart-account-strip{border:1.5px dashed #a8caf0;background:linear-gradient(145deg,#f4f9ff,#fff);padding:22px}
+.smart-account-section .smart-account-strip a{color:#0d47a1;font-size:1.12rem}
+.smart-account-section .smart-account-strip a:hover{color:#f4511e}
+/* স্ক্রলে এলে কার্ড দুই দিক থেকে স্লাইড + টুল কার্ড একে একে ওঠে */
+.smart-split-card.reveal{opacity:0;transform:translateY(44px) scale(.985);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.smart-split-card.reveal.in{opacity:1;transform:none}
+.smart-split-card.reveal .smart-split-pitch{transform:translateX(-46px);opacity:0;transition:opacity .8s .12s ease,transform .8s .12s cubic-bezier(.2,.7,.3,1)}
+.smart-split-card.reveal .smart-split-tools,.smart-split-card.reveal .smart-intro-visual{transform:translateX(46px);opacity:0;transition:opacity .8s .22s ease,transform .8s .22s cubic-bezier(.2,.7,.3,1)}
+.smart-split-card.reveal.in .smart-split-pitch,.smart-split-card.reveal.in .smart-split-tools,.smart-split-card.reveal.in .smart-intro-visual{transform:none;opacity:1}
+.smart-split-card.reveal .smart-group-grid a{opacity:0;transform:translateY(22px)}
+.smart-split-card.reveal.in .smart-group-grid a{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1),border-color .18s ease,box-shadow .18s ease}
+.smart-split-card.reveal.in .smart-group-grid a:nth-child(2){transition-delay:.35s}.smart-split-card.reveal.in .smart-group-grid a:nth-child(3){transition-delay:.42s}.smart-split-card.reveal.in .smart-group-grid a:nth-child(4){transition-delay:.49s}.smart-split-card.reveal.in .smart-group-grid a:nth-child(5){transition-delay:.56s}.smart-split-card.reveal.in .smart-group-grid a:nth-child(6){transition-delay:.63s}.smart-split-card.reveal.in .smart-group-grid a:nth-child(n+7){transition-delay:.7s}
+.smart-split-card.reveal.in .smart-group-grid a:hover{transition-delay:0s;transform:translateY(-3px)}
+@media(max-width:900px){.smart-split-card{grid-template-columns:1fr}.smart-split-alt .smart-split-pitch{order:1}.smart-split-alt .smart-split-tools{order:2}.smart-split-pitch{padding:34px 26px}.smart-split-tools{padding:28px 24px}.smart-intro-visual{min-height:230px}}
+@media(max-width:560px){.smart-split-tools .smart-group-grid{grid-template-columns:1fr}.smart-split-pitch{padding:30px 20px}.smart-split-tools{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){.smart-split-card.reveal,.smart-split-card.reveal .smart-split-pitch,.smart-split-card.reveal .smart-split-tools,.smart-split-card.reveal .smart-intro-visual,.smart-split-card.reveal .smart-group-grid a{opacity:1;transform:none;transition:none}.smart-split-icon,.smart-split-pitch::after{animation:none}.smart-split-cta{transition:none}.smart-split-cta:hover{transform:none}}

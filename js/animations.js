@@ -8,7 +8,8 @@
   if (!("IntersectionObserver" in window)) return;
   var SEL = ".guide-card,.division-card,.district-card,.explore-tile," +
     ".famous-card,.hotel-card,.monthly-card,.section-head,.tool-card," +
-    ".hotel-mini,.read-mini,.place-chip,.map-preview-card,.holiday-card";
+    ".hotel-mini,.read-mini,.place-chip,.map-preview-card,.holiday-card," +
+    ".smart-split-card,.quiz-home-card,.grade-home-card,.poster-home-card";
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
