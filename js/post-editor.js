@@ -1,7 +1,8 @@
 // ভ্রমণ আর গল্প — নিজের পোস্ট এডিটর (Sveltia/Netlify ছাড়া)
 // অ্যাডমিন ট্যাব থেকে সরাসরি GitHub Contents API দিয়ে content/posts/<slug>.md
-// তৈরি/এডিট/মুছা হয়। Fine-grained PAT শুধু এই ট্যাবের sessionStorage-এ
-// থাকে (ট্যাব বন্ধ করলেই মুছে যায়; সাইন আউট/অ্যাকাউন্ট মুছলেও মুছে যায়),
+// তৈরি/এডিট/মুছা হয়। Fine-grained PAT ডিফল্টে এই ডিভাইসের
+// localStorage-এ মনে থাকে (ট্যাব/ব্রাউজার বন্ধ করলেও আবার বসাতে হয় না;
+// সাইন আউট/অ্যাকাউন্ট মুছলে মুছে যায়),
 // GitHub ছাড়া আর কোথাও পাঠানো হয় না।
 (function () {
   "use strict";
@@ -16,24 +17,35 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  // টোকেন শুধু sessionStorage-এ। পুরনো localStorage কপি থাকলে একবার
-  // sessionStorage-এ সরিয়ে localStorage থেকে মুছে দেওয়া হয়।
+  // আগের sessionStorage টোকেন থাকলে localStorage-এ তুলে রাখা হয়,
+  // যাতে ট্যাব বন্ধ করার পর আবার টোকেন বসাতে না হয়।
   function migrateToken() {
     try {
-      var legacy = localStorage.getItem(TOKEN_KEY);
-      if (legacy) {
-        if (!sessionStorage.getItem(TOKEN_KEY)) sessionStorage.setItem(TOKEN_KEY, legacy);
-        localStorage.removeItem(TOKEN_KEY);
+      var sessionToken = sessionStorage.getItem(TOKEN_KEY);
+      if (sessionToken && !localStorage.getItem(TOKEN_KEY)) {
+        localStorage.setItem(TOKEN_KEY, sessionToken);
       }
+      if (localStorage.getItem(TOKEN_KEY)) sessionStorage.removeItem(TOKEN_KEY);
     } catch (e) {}
   }
   function token() {
     migrateToken();
-    try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; }
+    try { return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || ""; }
+    catch (e) { return ""; }
   }
-  function saveToken(v) {
-    try { sessionStorage.setItem(TOKEN_KEY, v); } catch (e) {}
-    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  function tokenRemembered() {
+    try { return !!localStorage.getItem(TOKEN_KEY); } catch (e) { return false; }
+  }
+  function saveToken(v, remember) {
+    try {
+      if (remember === false) {
+        sessionStorage.setItem(TOKEN_KEY, v);
+        localStorage.removeItem(TOKEN_KEY);
+      } else {
+        localStorage.setItem(TOKEN_KEY, v);
+        sessionStorage.removeItem(TOKEN_KEY);
+      }
+    } catch (e) {}
   }
   function clearToken() {
     try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
@@ -500,17 +512,23 @@
     var tInp = $("peToken"), tState = $("peTokenState");
     function tokenState() {
       if (tState) tState.textContent = token()
-        ? "✅ টোকেন এই ট্যাবের সেশনে সেভ আছে (ট্যাব বন্ধ করলেই মুছে যাবে)।"
-        : "এখনো টোকেন বসানো হয়নি — নিরাপত্তার জন্য টোকেন শুধু এই ট্যাবের সেশনেই থাকে, ট্যাব বন্ধ করলে আবার বসাতে হবে।";
+        ? (tokenRemembered()
+          ? "✅ টোকেন এই ডিভাইসে সেভ আছে — ট্যাব/ব্রাউজার বন্ধ করলেও আবার বসাতে হবে না।"
+          : "✅ টোকেন শুধু এই ট্যাবের সেশনে সেভ আছে (ট্যাব বন্ধ করলেই মুছে যাবে)।")
+        : "এখনো টোকেন বসানো হয়নি — একবার বসিয়ে সেভ করলে এই ডিভাইসে মনে থাকবে।";
       var box = $("peTokenBox"); if (box && !token()) box.open = true;
     }
     tokenState();
     $("peTokenSave").addEventListener("click", function () {
       var v = (tInp.value || "").trim();
       if (!v) { say("টোকেনটা বসান (github_pat_ দিয়ে শুরু হয়)।"); return; }
-      saveToken(v);
+      var rememberBox = $("peTokenRemember");
+      var remember = !rememberBox || rememberBox.checked;
+      saveToken(v, remember);
       tInp.value = ""; tokenState();
-      say("✅ টোকেন এই ট্যাবের সেশনে সেভ হয়েছে — এখন পোস্ট প্রকাশ করা যাবে। ট্যাব বন্ধ করলে টোকেন মুছে যাবে।", true);
+      say(remember
+        ? "✅ টোকেন এই ডিভাইসে সেভ হয়েছে — ট্যাব/ব্রাউজার বন্ধ করলেও আবার বসাতে হবে না।"
+        : "✅ টোকেন শুধু এই ট্যাবের সেশনে সেভ হয়েছে।", true);
     });
     $("peTokenRemove").addEventListener("click", function () {
       clearToken();

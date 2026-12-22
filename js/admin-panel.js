@@ -2,8 +2,8 @@
 // লগইন: Firebase; শুধু মূল অ্যাডমিন (যাচাই করা ইমেইল)
 // ঢুকতে পারবেন — অন্য ইমেইল, রোল থাকলেও, ঢুকতে পারবে না (2026-12-20)।
 // প্রকাশ: GitHub Contents API
-// দিয়ে স্ট্যাটিক ফাইল → অটো বিল্ড (SEO/AdSense নিরাপদ)। GitHub টোকেন শুধু
-// এই ট্যাবের sessionStorage-এ থাকে।
+// দিয়ে স্ট্যাটিক ফাইল → অটো বিল্ড (SEO/AdSense নিরাপদ)। GitHub টোকেন
+// ডিফল্টে এই ডিভাইসের localStorage-এ মনে থাকে।
 (function () {
   "use strict";
   var OWNER = "Habib2k30", REPO = "vromon-ar-golpo", BRANCH = "main";
@@ -40,7 +40,19 @@
     var el = $(id); if (!el) return;
     el.textContent = msg; el.className = "ap-status" + (ok ? " ap-ok" : "");
   }
-  function token() { try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+  function token() {
+    try {
+      var sessionToken = sessionStorage.getItem(TOKEN_KEY);
+      if (sessionToken && !localStorage.getItem(TOKEN_KEY)) {
+        localStorage.setItem(TOKEN_KEY, sessionToken);
+      }
+      if (localStorage.getItem(TOKEN_KEY)) sessionStorage.removeItem(TOKEN_KEY);
+      return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || "";
+    } catch (e) { return ""; }
+  }
+  function tokenRemembered() {
+    try { return !!localStorage.getItem(TOKEN_KEY); } catch (e) { return false; }
+  }
   function needToken(statusId) {
     if (token()) return true;
     say(statusId || "apStatus", "আগে ড্যাশবোর্ডে GitHub টোকেন বসান — টোকেন ছাড়া প্রকাশ করা যাবে না।");
@@ -206,8 +218,10 @@
       }).join("");
     }
     $("apTokenState").textContent = token()
-      ? "✅ টোকেন এই ট্যাবের সেশনে সেভ আছে (ট্যাব বন্ধ করলেই মুছে যাবে)।"
-      : "এখনো টোকেন বসানো হয়নি — ট্যাব বন্ধ করলে আবার বসাতে হবে।";
+      ? (tokenRemembered()
+        ? "✅ টোকেন এই ডিভাইসে সেভ আছে — ট্যাব/ব্রাউজার বন্ধ করলেও আবার বসাতে হবে না।"
+        : "✅ টোকেন শুধু এই ট্যাবের সেশনে সেভ আছে (ট্যাব বন্ধ করলেই মুছে যাবে)।")
+      : "এখনো টোকেন বসানো হয়নি — একবার বসিয়ে সেভ করলে এই ডিভাইসে মনে থাকবে।";
     if (window.VRGAuth && VRGAuth.loadAllUsers) {
       VRGAuth.loadAllUsers().then(function (users) {
         setStat("apStatUsers", bnNum(users.length));
@@ -1239,9 +1253,21 @@
     $("apTokenSave").addEventListener("click", function () {
       var v = $("apToken").value.trim();
       if (!v) { say("apStatus", "টোকেনটা বসান।"); return; }
-      try { sessionStorage.setItem(TOKEN_KEY, v); localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      var rememberBox = $("apTokenRemember");
+      var remember = !rememberBox || rememberBox.checked;
+      try {
+        if (remember) {
+          localStorage.setItem(TOKEN_KEY, v);
+          sessionStorage.removeItem(TOKEN_KEY);
+        } else {
+          sessionStorage.setItem(TOKEN_KEY, v);
+          localStorage.removeItem(TOKEN_KEY);
+        }
+      } catch (e) {}
       $("apToken").value = ""; renderDash();
-      say("apStatus", "✅ টোকেন সেভ হয়েছে এই ট্যাবের সেশনে।", true);
+      say("apStatus", remember
+        ? "✅ টোকেন এই ডিভাইসে সেভ হয়েছে — ট্যাব/ব্রাউজার বন্ধ করলেও আবার বসাতে হবে না।"
+        : "✅ টোকেন শুধু এই ট্যাবের সেশনে সেভ হয়েছে।", true);
     });
     $("apTokenRemove").addEventListener("click", function () {
       try { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); } catch (e) {}

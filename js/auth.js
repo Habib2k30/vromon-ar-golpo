@@ -73,15 +73,18 @@
     try { window.dispatchEvent(new CustomEvent("vrg-plan-synced", { detail: [] })); } catch (e) {}
     try { window.dispatchEvent(new CustomEvent("vrg-profile-updated")); } catch (e) {}
   }
-  // পুরনো localStorage টোকেন থাকলে sessionStorage-এ সরিয়ে মুছে দেওয়া
+  // মালিকের নির্দেশে টোকেন এই ডিভাইসে মনে থাকে (localStorage), যাতে
+  // ট্যাব/ব্রাউজার বন্ধ করলে বারবার বসাতে না হয়। আগের sessionStorage
+  // টোকেন থাকলে সেটাই localStorage-এ তুলে রাখা হয়। সাইন আউট/অ্যাকাউন্ট
+  // মুছলে clearLocalUserData() দুই জায়গা থেকেই টোকেন মুছে দেয়।
   (function migrateLegacyToken() {
     try {
-      var legacy = localStorage.getItem("vrg-github-token");
-      if (legacy) {
-        if (!sessionStorage.getItem("vrg-github-token")) {
-          sessionStorage.setItem("vrg-github-token", legacy);
-        }
-        localStorage.removeItem("vrg-github-token");
+      var sessionToken = sessionStorage.getItem("vrg-github-token");
+      if (sessionToken && !localStorage.getItem("vrg-github-token")) {
+        localStorage.setItem("vrg-github-token", sessionToken);
+      }
+      if (localStorage.getItem("vrg-github-token")) {
+        sessionStorage.removeItem("vrg-github-token");
       }
     } catch (e) {}
   })();

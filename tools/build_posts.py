@@ -520,7 +520,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
         if f"js/{_tail_js}.js" not in main_html:
             tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
-                             f'?v=20261222panels" defer></script>')
+                             f'?v=20261222tokenkeep" defer></script>')
     tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -1763,7 +1763,7 @@ def profile_page():
 <div id="postEditor" class="post-editor" hidden>
 <h4 class="admin-sub" id="peHeading">✍️ নতুন পোস্ট লিখুন</h4>
 <details id="peTokenBox" class="pe-token-box">
-<summary>🔑 প্রথমবার: GitHub টোকেন বসান (প্রতি ব্রাউজার সেশনে একবার লাগবে (ট্যাব বন্ধ করলে টোকেন মুছে যাবে))</summary>
+<summary>🔑 প্রথমবার: GitHub টোকেন বসান (এই ডিভাইসে একবার বসালেই মনে থাকবে)</summary>
 <ol class="pe-steps">
 <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">এই লিংকে ক্লিক করে GitHub-এ টোকেন বানানোর পেজ খুলুন</a> (আপনার GitHub অ্যাকাউন্টে লগইন থাকতে হবে)।</li>
 <li>Token name-এ লিখুন: <b>vromon-ar-golpo post</b> · Expiration: যতদিন চান (যেমন 1 year)।</li>
@@ -1771,8 +1771,9 @@ def profile_page():
 <li>Permissions → Repository permissions → <b>Contents</b>-এ <b>Read and write</b> দিন। আর কিছু লাগবে না।</li>
 <li>Generate token চেপে টোকেনটা কপি করে নিচে বসিয়ে সেভ করুন।</li>
 </ol>
-<p class="admin-note">🔒 টোকেন শুধু এই ব্রাউজারেই সেভ থাকে, GitHub ছাড়া আর কোথাও পাঠানো হয় না। কারো সঙ্গে শেয়ার করবেন না। টোকেন দিয়ে শুধু এই ওয়েবসাইটের repo-তেই পোস্ট বসানো/মুছা যাবে।</p>
+<p class="admin-note">🔒 টোকেন শুধু এই ব্রাউজারেই সেভ থাকে, GitHub ছাড়া আর কোথাও পাঠানো হয় না। কারো সঙ্গে শেয়ার করবেন না। টোকেন দিয়ে শুধু এই ওয়েবসাইটের repo-তেই পোস্ট বসানো/মুছা যাবে। অন্যের/শেয়ার করা কম্পিউটারে “মনে রাখুন” বন্ধ রাখুন।</p>
 <label class="pe-field">GitHub টোকেন<input id="peToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+<p class="admin-note"><label><input type="checkbox" id="peTokenRemember" checked> এই ডিভাইসে টোকেন মনে রাখুন (বারবার বসাতে হবে না)</label></p>
 <div class="profile-actions">
 <button type="button" class="btn btn-primary" id="peTokenSave">টোকেন সেভ করুন</button>
 <button type="button" class="btn btn-outline" id="peTokenRemove">টোকেন মুছুন</button>
@@ -5863,15 +5864,15 @@ def build_smart_tools(posts):
 """
     _raw_main_html = main_html
     main_html = _organize_smart_tools(main_html)
-    _st_scripts = ('<script src="js/food-data.js?v=20261222panels" defer></script>'
-                   '<script src="js/smart-tools-data.js?v=20261222panels" defer></script>'
-                   '<script src="js/emergency-data.js?v=20261222panels" defer></script>'
-                   '<script src="js/holidays.js?v=20261222panels" defer></script>'
-                   '<script src="js/travel-grade-data.js?v=20261222panels" defer></script>'
-                   '<script src="js/where-today-data.js?v=20261222panels" defer></script>'
-                   '<script src="js/bd-district-paths.js?v=20261222panels" defer></script>'
-                   '<script src="js/quiz-data.js?v=20261222panels" defer></script>'
-                   '<script src="js/smart-tools-bundle.js?v=20261222panels" defer></script>\n')
+    _st_scripts = ('<script src="js/food-data.js?v=20261222tokenkeep" defer></script>'
+                   '<script src="js/smart-tools-data.js?v=20261222tokenkeep" defer></script>'
+                   '<script src="js/emergency-data.js?v=20261222tokenkeep" defer></script>'
+                   '<script src="js/holidays.js?v=20261222tokenkeep" defer></script>'
+                   '<script src="js/travel-grade-data.js?v=20261222tokenkeep" defer></script>'
+                   '<script src="js/where-today-data.js?v=20261222tokenkeep" defer></script>'
+                   '<script src="js/bd-district-paths.js?v=20261222tokenkeep" defer></script>'
+                   '<script src="js/quiz-data.js?v=20261222tokenkeep" defer></script>'
+                   '<script src="js/smart-tools-bundle.js?v=20261222tokenkeep" defer></script>\n')
     _tool_ids_js = ",".join(
         '"' + cid + '"' for _g in SMART_GROUPS for cid in _g[4])
     _hub_scripts = (
@@ -6052,7 +6053,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222panels", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222tokenkeep", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6087,7 +6088,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222panels", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222tokenkeep", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
