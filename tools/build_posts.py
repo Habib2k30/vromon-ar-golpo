@@ -509,7 +509,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
         if f"js/{_tail_js}.js" not in main_html:
             tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
-                             f'?v=20261222smartdedup" defer></script>')
+                             f'?v=20261222seo2" defer></script>')
     tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -5851,15 +5851,15 @@ def build_smart_tools(posts):
 """
     _raw_main_html = main_html
     main_html = _organize_smart_tools(main_html)
-    _st_scripts = ('<script src="js/food-data.js?v=20261222smartdedup" defer></script>'
-                   '<script src="js/smart-tools-data.js?v=20261222smartdedup" defer></script>'
-                   '<script src="js/emergency-data.js?v=20261222smartdedup" defer></script>'
-                   '<script src="js/holidays.js?v=20261222smartdedup" defer></script>'
-                   '<script src="js/travel-grade-data.js?v=20261222smartdedup" defer></script>'
-                   '<script src="js/where-today-data.js?v=20261222smartdedup" defer></script>'
-                   '<script src="js/bd-district-paths.js?v=20261222smartdedup" defer></script>'
-                   '<script src="js/quiz-data.js?v=20261222smartdedup" defer></script>'
-                   '<script src="js/smart-tools-bundle.js?v=20261222smartdedup" defer></script>\n')
+    _st_scripts = ('<script src="js/food-data.js?v=20261222seo2" defer></script>'
+                   '<script src="js/smart-tools-data.js?v=20261222seo2" defer></script>'
+                   '<script src="js/emergency-data.js?v=20261222seo2" defer></script>'
+                   '<script src="js/holidays.js?v=20261222seo2" defer></script>'
+                   '<script src="js/travel-grade-data.js?v=20261222seo2" defer></script>'
+                   '<script src="js/where-today-data.js?v=20261222seo2" defer></script>'
+                   '<script src="js/bd-district-paths.js?v=20261222seo2" defer></script>'
+                   '<script src="js/quiz-data.js?v=20261222seo2" defer></script>'
+                   '<script src="js/smart-tools-bundle.js?v=20261222seo2" defer></script>\n')
     _tool_ids_js = ",".join(
         '"' + cid + '"' for _g in SMART_GROUPS for cid in _g[4])
     _hub_scripts = (
@@ -6040,7 +6040,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222smartdedup", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222seo2", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6075,7 +6075,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222smartdedup", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222seo2", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6133,14 +6133,14 @@ def seo_finalize(posts):
                 if _title.endswith(_suffix):
                     _title = _title[:-len(_suffix)]
                     break
-            if len(_title) > 75:
+            if len(_title) > 68:
                 for _sep in (" — ", ": ", ", "):
                     _head = _title.split(_sep)[0].strip()
-                    if 35 <= len(_head) <= 72:
+                    if 30 <= len(_head) <= 68:
                         _title = _head
                         break
                 else:
-                    _title = _title[:72].rsplit(" ", 1)[0].strip()
+                    _title = _title[:68].rsplit(" ", 1)[0].strip(" —:,")
             if _title != m.group(1):
                 txt = txt.replace(m.group(0), "<title>" + _title + "</title>", 1)
         # credits: ভাঙা meta description মেরামত (পরের meta ট্যাগ গিলে ফেলেছিল)
@@ -6338,6 +6338,20 @@ def seo_finalize(posts):
                 lambda m: m.group(1)
                 + f'<a href="{m.group(2)}smart-tools">স্মার্ট ভ্রমণ টুলস</a>',
                 txt, count=1)
+        # ছবি lazy-load (SEO/গতি 2026-12-22): hero/logo/avatar/fetchpriority
+        # ছাড়া সব img-তে loading=lazy + decoding=async (আগে না থাকলে)
+        def _lazy_img(m):
+            tag = m.group(0)
+            low = tag.lower()
+            if 'loading=' in low or 'fetchpriority="high"' in low:
+                return tag
+            if any(k in low for k in ('logo', 'avatar', 'hero')):
+                return tag
+            add = ' loading="lazy"'
+            if 'decoding=' not in low:
+                add += ' decoding="async"'
+            return tag[:-1].rstrip() + add + '>'
+        txt = re.sub(r'<img\b[^>]*>', _lazy_img, txt)
         # ভারী পেজ হালকা: ট্যাগের মাঝের newline/indent বাদ (script/style/
         # pre/textarea-র ভেতরে হাত নয়; লেখার মাঝের space অপরিবর্তিত)
         if "<pre" not in txt and "<textarea" not in txt:
@@ -6354,6 +6368,15 @@ def seo_finalize(posts):
         "# ভ্রমণ আর গল্প — vromonargolpo.com\n"
         "User-agent: *\nAllow: /\nDisallow: /admin/\n\n"
         f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    # sitemap: lastmod ছাড়া URL-এ সর্বশেষ আপডেটের তারিখ (2026-12-22 SEO
+    # ফিক্সে সব পেজ ছোঁয়া হয়েছে; নতুন পোস্ট এলে তার তারিখই বড় হবে)
+    _smf = ROOT / "sitemap.xml"
+    if _smf.exists():
+        _sm = _smf.read_text(encoding="utf-8")
+        _fill = max(latest or "", "2026-12-22")
+        _sm = re.sub(r"(<url><loc>[^<]+</loc>)(</url>)",
+                     r"\g<1><lastmod>" + _fill + r"</lastmod>\g<2>", _sm)
+        _smf.write_text(_sm, encoding="utf-8")
     # IndexNow key ফাইল (Bing/Yandex দ্রুত জানতে পারে; Google IndexNow নেয় না)
     (ROOT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
     print(f"seo finalize: {changed} pages patched, latest post {latest}")
@@ -6662,7 +6685,8 @@ def main():
         urls += [f"{base}/divisions/{f.stem}" for f in sorted((ROOT / "divisions").glob("*.html")) if f.name != "index.html"]
     if (ROOT / "en").exists():
         urls.append(f"{base}/en/")
-        urls += [f"{base}/en/{f.stem}" for f in sorted((ROOT / "en").glob("*.html")) if f.name != "index.html"]
+        urls += [f"{base}/en/{f.stem}" for f in sorted((ROOT / "en").glob("*.html"))
+                 if f.name not in ("index.html", "404.html", "profile.html", "search.html")]
     if (ROOT / "smart-tools").exists():
         urls += [f"{base}/smart-tools/{f.stem}" for f in sorted((ROOT / "smart-tools").glob("*.html"))]
     urls.append(f"{base}/posts/")

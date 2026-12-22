@@ -394,3 +394,4 @@
 .train-prompt p{margin:0;line-height:1.8;color:#3a495b;font-size:1.05rem}
 .train-prompt strong{color:#141414}
 @media(max-width:640px){.train-prompt{padding:20px 16px}.train-prompt span{font-size:1.8rem}}
+.train-card{content-visibility:auto;contain-intrinsic-size:auto 420px} /* SEO/গতি: স্ক্রিনের বাইরের কার্ড পরে রেন্ডার */

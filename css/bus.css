@@ -187,3 +187,4 @@
 .route-map-frame{width:100%;height:min(70vh,560px);border:0;border-radius:18px;box-shadow:0 14px 34px rgba(18,67,124,.16)}
 .route-map-note,.route-disclaimer{color:#57534e;font-size:.92rem}
 @media(max-width:640px){.route-form{flex-direction:column;align-items:stretch}.route-op strong{min-width:0}}
+.bus-card{content-visibility:auto;contain-intrinsic-size:auto 420px} /* SEO/গতি: স্ক্রিনের বাইরের কার্ড পরে রেন্ডার */
