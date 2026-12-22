@@ -171,20 +171,20 @@ if (divisionGridEl) {
   const credit=document.getElementById("heroCredit");
   if(layers[0]){
     let cur=-1, front=0; // শুরুতে লোকাল home-cover-ই LCP ছবি; বদল ৬ সেকেন্ড পর থেকে
-    const show=(i,layer)=>{layer.src=photos[i][0].replace("WIDTH",String(Math.min(1080,Math.max(640,Math.round(innerWidth*(devicePixelRatio||1))))));layer.alt=photos[i][1].split(" — ")[0];};
+    const _conn=navigator.connection||{};const _saveData=!!_conn.saveData||/2g/.test(_conn.effectiveType||"");const show=(i,layer)=>{layer.src=photos[i][0].replace("WIDTH",String(innerWidth<=768?640:Math.min(1080,Math.max(640,Math.round(innerWidth*(devicePixelRatio||1))))));layer.alt=photos[i][1].split(" — ")[0];};
     layers[0].classList.add("on");
     let heroVisible = true;
     if("IntersectionObserver" in window && layers[0].parentElement){
       new IntersectionObserver(es=>{ heroVisible = es[0].isIntersecting; }).observe(layers[0].parentElement);
     }
-    if(!reduced && layers[1]) setInterval(()=>{
+    if(!reduced && !_saveData && layers[1]) setInterval(()=>{
       if(!heroVisible || document.hidden) return; // অফস্ক্রিনে ছবি লোড নয়
       let next; do{next=Math.floor(Math.random()*photos.length);}while(next===cur);
       cur=next; const back=layers[1-front];
       back.onload=()=>{back.classList.add("on");layers[front].classList.remove("on");front=1-front;
         if(credit) credit.textContent=photos[cur][1].split(" — ")[0];};
       show(cur,back);
-    },6000);
+    },innerWidth<=768?9000:6000);
   }
   // টাইপিং — বাংলা গ্রাফিম ধরে, ঘুরে ঘুরে বদলায় (ইউজার স্পষ্টভাবে চেয়েছেন,
   // তাই prefers-reduced-motion থাকলেও চলবে — ফুটারের বাসের মতোই)

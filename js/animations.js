@@ -45,29 +45,83 @@
   }, 4000);
 })();
 
-/* ফুটারের বাস অ্যানিমেশন lazy-load (স্কোর ফিক্স 2026-12-22):
-   footer-bus.js (৮০KB) শুধু ফুটার কাছে এলেই লোড হয় — পেজ খোলার
-   সময় ওজন নেই, স্ক্রল না করলে লোডই হয় না। */
+/* অপ্রয়োজনীয় JS lazy-load (ফোন অপ্টিমাইজ 2026-12-22):
+   footer-bus/auth/search/notifications/cookie/notice আর হোমপেজের
+   monthly/holidays/quiz — পেজ খোলার সময় নয়, দরকার/অবসরে লোড হয়।
+   data-lazy-mode: idle | view (কাছে এলে) | focus (সার্চে চাপ দিলে)।
+   data-needs-auth থাকলে auth.js আগে লোড হয় (VRGAuth নির্ভরতা)। */
 (function () {
   "use strict";
-  var tag = document.querySelector('script[data-lazy-src*="footer-bus"]');
-  if (!tag) return;
-  var done = false;
-  function load() {
-    if (done) return;
-    done = true;
-    var s = document.createElement("script");
-    s.src = tag.getAttribute("data-lazy-src");
-    s.defer = true;
-    document.body.appendChild(s);
+  var tags = [].slice.call(document.querySelectorAll("script[data-lazy-src]"));
+  if (!tags.length) return;
+  var byName = {};
+  tags.forEach(function (t) {
+    var m = /\/([a-z0-9-]+\.js)/.exec(t.getAttribute("data-lazy-src") || "");
+    if (m) byName[m[1]] = t;
+  });
+  function load(tag) {
+    if (!tag) return Promise.resolve();
+    if (tag._vrgPromise) return tag._vrgPromise;
+    tag._vrgPromise = new Promise(function (resolve) {
+      function go() {
+        var s = document.createElement("script");
+        s.src = tag.getAttribute("data-lazy-src");
+        s.onload = s.onerror = function () { resolve(); };
+        document.body.appendChild(s);
+      }
+      if (tag.hasAttribute("data-needs-auth") && byName["auth.js"] && byName["auth.js"] !== tag) {
+        load(byName["auth.js"]).then(go);
+      } else go();
+    });
+    return tag._vrgPromise;
   }
-  var foot = document.querySelector("footer");
-  if (!foot || !("IntersectionObserver" in window)) { load(); return; }
-  var io = new IntersectionObserver(function (es) {
-    if (es.some(function (e) { return e.isIntersecting; })) {
-      io.disconnect();
-      load();
+  function idle(fn, delay) {
+    if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: delay || 2000 });
+    else setTimeout(fn, Math.min(delay || 1200, 2000));
+  }
+  function loggedIn() {
+    try {
+      if (localStorage.getItem("vrg-profile")) return true;
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || "";
+        if (k.indexOf("firebase:authUser") === 0) return true;
+      }
+    } catch (e) {}
+    return /[?&](apiKey|oobCode|mode=signIn)/.test(location.search);
+  }
+  tags.forEach(function (tag) {
+    var src = tag.getAttribute("data-lazy-src") || "";
+    var mode = tag.getAttribute("data-lazy-mode") || "view";
+    var delay = parseInt(tag.getAttribute("data-lazy-delay") || "0", 10) || 0;
+    if (/\/auth\.js/.test(src) && loggedIn()) { load(tag); return; }
+    if (mode === "idle") { idle(function () { load(tag); }, delay || 2000); return; }
+    if (mode === "focus") {
+      var sel = tag.getAttribute("data-lazy-target") || "input[type=search]";
+      document.addEventListener("focusin", function h(e) {
+        if (e.target && e.target.matches && e.target.matches(sel)) {
+          document.removeEventListener("focusin", h); load(tag);
+        }
+      });
+      idle(function () { load(tag); }, delay || 6000);
+      return;
     }
-  }, { rootMargin: "600px 0px" });
-  io.observe(foot);
+    // view: টার্গেট (বা ফুটার) কাছে এলেই; না পেলে idle fallback
+    var target = null;
+    var tsel = tag.getAttribute("data-lazy-target");
+    if (tsel) target = document.querySelector(tsel);
+    if (!target && /footer-bus/.test(src)) target = document.querySelector("footer");
+    if (!target || !("IntersectionObserver" in window)) {
+      idle(function () { load(tag); }, delay || 3000); return;
+    }
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(tag); }
+    }, { rootMargin: "900px 0px" });
+    io.observe(target);
+    if (delay) idle(function () { load(tag); }, delay);
+  });
+  // লগইন/প্রোফাইলে চাপ দিলে auth সঙ্গে সঙ্গে (idle-এর অপেক্ষা নয়)
+  document.addEventListener("pointerdown", function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href$="profile"],a[href*="profile?"],[data-auth-open]');
+    if (a && byName["auth.js"]) load(byName["auth.js"]);
+  }, true);
 })();

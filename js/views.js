@@ -3,7 +3,18 @@
 (function () {
   "use strict";
   var m = location.pathname.match(/\/posts\/([a-z0-9][a-z0-9-]*)\/?$/);
-  if (!m || !window.VRGAuth || !VRGAuth.countView) return;
+  if (!m) return;
+  // auth.js এখন idle-এ lazy লোড হয় (ফোন অপ্টিমাইজ) — এলে তবেই গণনা
+  if (!window.VRGAuth || !VRGAuth.countView) {
+    var tries = 0;
+    var wait = setInterval(function () {
+      if (window.VRGAuth && VRGAuth.countView) { clearInterval(wait); count(); }
+      else if (++tries > 60) clearInterval(wait);
+    }, 250);
+    return;
+  }
+  count();
+  function count() {
   var slug = m[1];
   try {
     var today;
@@ -26,4 +37,5 @@
   var run = function () { VRGAuth.countView(slug); };
   if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 4000 });
   else setTimeout(run, 1500);
+  }
 })();

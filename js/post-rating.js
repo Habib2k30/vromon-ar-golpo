@@ -300,11 +300,17 @@
       });
     }
 
-    // defer স্ক্রিপ্টের ক্রম যাই হোক, DOMContentLoaded-এর মধ্যে auth.js তৈরি থাকে।
+    // auth.js এখন idle-এ lazy লোড হয় (ফোন অপ্টিমাইজ) — এলে তবেই start,
+    // নইলে "unavailable" দেখাত। সর্বোচ্চ ~15 সেকেন্ড অপেক্ষা।
+    function waitAuth(tries) {
+      if (window.VRGAuth && window.VRGAuth.onUser) { start(); return; }
+      if (tries > 60) { start(); return; }
+      setTimeout(function () { waitAuth(tries + 1); }, 250);
+    }
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", start, { once: true });
+      document.addEventListener("DOMContentLoaded", function () { waitAuth(0); }, { once: true });
     } else {
-      start();
+      waitAuth(0);
     }
   }
 

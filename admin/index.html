@@ -153,6 +153,33 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 
 @media(max-width:720px){.ap-role-form{grid-template-columns:1fr}}
 @media(max-width:720px){.ap-grid2,.ap-filters,.ap-dash-grid{grid-template-columns:1fr}.ap-head h1{font-size:1.15rem}.ap-stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.ap-view-tools{grid-template-columns:1fr 1fr}.ap-view-tools input{grid-column:1/-1}.ap-view-row{grid-template-columns:36px 1fr auto;gap:9px}.ap-view-rank{width:32px;height:32px}}
+
+/* প্যানেল সাজ 2026-12-22: অ্যাডমিন — গভীর নীল হেডার কার্ড, গোল কার্ড/ট্যাব,
+   রঙিন স্ট্যাট, মোবাইলে ট্যাব স্ক্রল; কাজ/লিংক অপরিবর্তিত */
+body{background:radial-gradient(700px 320px at 90% -80px,rgba(251,140,0,.18),transparent 60%),linear-gradient(180deg,#e3eefb,#f4f8fd 340px)}
+.ap-head{background:linear-gradient(150deg,#0a2a5e,#0d47a1 75%,#1565c0);border-radius:20px;padding:18px 20px;box-shadow:0 16px 36px rgba(10,42,94,.25)}
+.ap-head h1{color:#fff;font-family:"BnDigits","Noto Serif Bengali",serif}
+.ap-head .ap-note,.ap-head p{color:#d6e7fb}
+.ap-head img{background:#fff;border-radius:14px;padding:4px}
+.ap-card,.ap-step{border-radius:18px;box-shadow:0 12px 30px rgba(13,71,161,.10)}
+.ap-tabs{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-shadow:0 8px 20px rgba(13,71,161,.08)}
+.ap-tabs::-webkit-scrollbar{display:none}
+.ap-tab{border:none;background:transparent;white-space:nowrap;padding:10px 18px}
+.ap-tab:hover{background:#eef5fe}
+.ap-tab-on{background:linear-gradient(150deg,#0d47a1,#1565c0);color:#fff;box-shadow:0 6px 16px rgba(13,71,161,.3)}
+.ap-stat{background:linear-gradient(165deg,#fff,#eef5fe);border-top:4px solid var(--blue);border-radius:16px;box-shadow:0 8px 20px rgba(13,71,161,.08)}
+.ap-stats .ap-stat:nth-child(2){border-top-color:#fb8c00}.ap-stats .ap-stat:nth-child(3){border-top-color:#2e7d32}.ap-stats .ap-stat:nth-child(4){border-top-color:#6a1b9a}
+.ap-btn{border-radius:999px;padding:10px 20px;box-shadow:0 6px 16px rgba(13,71,161,.22);transition:transform .15s}
+.ap-btn:hover{transform:translateY(-1px)}
+.ap-btn-ghost{box-shadow:none}
+input,select,textarea{border-radius:12px}
+input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset:1px;border-color:var(--blue)}
+.ap-row{border-radius:12px;padding:12px 10px}
+.ap-row:hover{background:#f4f9ff}
+.ap-step-num{background:linear-gradient(180deg,#ffa726,#fb8c00);box-shadow:0 6px 14px rgba(251,140,0,.35)}
+.ap-login{border-radius:22px;box-shadow:0 22px 48px rgba(10,42,94,.18)}
+@media(max-width:720px){.ap-head{border-radius:16px;padding:14px}.ap-card,.ap-step{border-radius:16px;padding:15px}.ap-btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.ap-btn{transition:none}}
 </style>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https:; media-src 'self' https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.google.com https://cse.google.com https://translate.google.com; upgrade-insecure-requests">
@@ -679,10 +706,10 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
   </div>
 </div>
 <div id="apPrintReport" aria-hidden="true"></div>
-<script src="../js/admin-posts.js?v=20261222ticker"></script>
-<script src="../js/post-editor.js?v=20261222ticker"></script>
-<script src="../js/auth.js?v=20261222ticker"></script>
-<script src="../js/admin-stats.js?v=20261222ticker"></script>
-<script src="../js/admin-panel.js?v=20261222ticker"></script>
+<script src="../js/admin-posts.js?v=20261222panels"></script>
+<script src="../js/post-editor.js?v=20261222panels"></script>
+<script src="../js/auth.js?v=20261222panels"></script>
+<script src="../js/admin-stats.js?v=20261222panels"></script>
+<script src="../js/admin-panel.js?v=20261222panels"></script>
 </body>
 </html>

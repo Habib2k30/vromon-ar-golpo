@@ -520,7 +520,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
         if f"js/{_tail_js}.js" not in main_html:
             tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
-                             f'?v=20261222ticker" defer></script>')
+                             f'?v=20261222panels" defer></script>')
     tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -2033,7 +2033,7 @@ def monthly_home(posts):
     if anchor in text:
         text = text.replace(anchor, section + "\n" + anchor, 1)
     script = '<script src="js/monthly.js?v=20261221hardinge" defer></script>'
-    text = re.sub(r'<script src="js/monthly\.js[^"]*" defer></script>', "", text)
+    text = re.sub(r'<script (?:src|type="text/plain" data-lazy-src)="js/monthly\.js[^"]*"[^>]*></script>', "", text)
     text = text.replace('<script src="js/main.js', script + '\n<script src="js/main.js', 1)
     idx.write_text(text, encoding="utf-8")
     print(f"monthly: {sum(len(v) for v in data.values())} picks, 12 months, section+js updated")
@@ -2559,6 +2559,7 @@ def homepage_layout_home():
         text = text.replace("</main>", ordered + "</main>", 1)
         # ফাঁকা লাইনের ভিড় কমানো
         text = re.sub(r"\n{4,}", "\n\n", text)
+        text = re.sub(r'<script (?:src|type="text/plain" data-lazy-src)="(?:\.\./)?js/quiz-home\.js[^"]*"[^>]*></script>\n?', "", text)
         text = text.replace("</body>", '<script src="js/quiz-home.js?v=20261221quizplay" defer></script>\n</body>', 1)
         if "js/holidays.js" in text:
             text = re.sub(r'js/holidays\.js\?v=[^"\']+', 'js/holidays.js?v=20261221hardinge', text, count=1)
@@ -5862,15 +5863,15 @@ def build_smart_tools(posts):
 """
     _raw_main_html = main_html
     main_html = _organize_smart_tools(main_html)
-    _st_scripts = ('<script src="js/food-data.js?v=20261222ticker" defer></script>'
-                   '<script src="js/smart-tools-data.js?v=20261222ticker" defer></script>'
-                   '<script src="js/emergency-data.js?v=20261222ticker" defer></script>'
-                   '<script src="js/holidays.js?v=20261222ticker" defer></script>'
-                   '<script src="js/travel-grade-data.js?v=20261222ticker" defer></script>'
-                   '<script src="js/where-today-data.js?v=20261222ticker" defer></script>'
-                   '<script src="js/bd-district-paths.js?v=20261222ticker" defer></script>'
-                   '<script src="js/quiz-data.js?v=20261222ticker" defer></script>'
-                   '<script src="js/smart-tools-bundle.js?v=20261222ticker" defer></script>\n')
+    _st_scripts = ('<script src="js/food-data.js?v=20261222panels" defer></script>'
+                   '<script src="js/smart-tools-data.js?v=20261222panels" defer></script>'
+                   '<script src="js/emergency-data.js?v=20261222panels" defer></script>'
+                   '<script src="js/holidays.js?v=20261222panels" defer></script>'
+                   '<script src="js/travel-grade-data.js?v=20261222panels" defer></script>'
+                   '<script src="js/where-today-data.js?v=20261222panels" defer></script>'
+                   '<script src="js/bd-district-paths.js?v=20261222panels" defer></script>'
+                   '<script src="js/quiz-data.js?v=20261222panels" defer></script>'
+                   '<script src="js/smart-tools-bundle.js?v=20261222panels" defer></script>\n')
     _tool_ids_js = ",".join(
         '"' + cid + '"' for _g in SMART_GROUPS for cid in _g[4])
     _hub_scripts = (
@@ -6051,7 +6052,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222ticker", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222panels", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6086,7 +6087,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222ticker", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222panels", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6421,6 +6422,41 @@ def seo_finalize(posts):
         # js/animations.js-এর lazy loader চালায়; স্ক্রল না করলে ওজন নেই
         txt = re.sub(r'<script src="([^"]*js/footer-bus\.js\?v=[^"]*)" defer></script>',
                      r'<script type="text/plain" data-lazy-src="\1"></script>', txt)
+        # ফোন অপ্টিমাইজ 2026-12-22: অপ্রয়োজনীয় JS পেজ খোলার সময় নয় —
+        # js/animations.js-এর generic lazy loader (idle/view/focus) চালায়।
+        # auth (124KB) idle-এ; তবে লগইন-নির্ভর পেজে আগের মতোই সঙ্গে সঙ্গে।
+        _base = path[3:] if path.startswith("/en/") else ("/" if path == "/en" else path)
+        def _lazy(name, mode, delay=0, target="", needs_auth=False):
+            nonlocal txt
+            attrs = f'data-lazy-mode="{mode}"'
+            if delay: attrs += f' data-lazy-delay="{delay}"'
+            if target: attrs += f' data-lazy-target="{target}"'
+            if needs_auth: attrs += ' data-needs-auth="1"'
+            txt = re.sub(r'<script src="([^"]*js/' + name + r'\.js\?v=[^"]*)" defer></script>',
+                         r'<script type="text/plain" data-lazy-src="\1" ' + attrs + '></script>', txt)
+        if _base not in ("/profile", "/quiz", "/photocard", "/travel-grade") \
+                and not _base.startswith("/smart-tools"):
+            _lazy("auth", "idle", 3500)
+        if _base != "/search":
+            _lazy("search", "focus", 8000, "input[type=search],#searchInput,.hero-search input")
+        _lazy("notifications", "idle", 4500, needs_auth=True)
+        _lazy("cookie-consent", "idle", 2500)
+        _lazy("bandarban-notice", "idle", 1800)
+        if _base == "/":
+            _lazy("monthly", "view", 0, "#monthlyGrid")
+            _lazy("holidays", "view", 0, "#holidays-home")
+            _lazy("quiz-home", "view", 0, "#quiz-home", needs_auth=True)
+        # একই lazy স্ক্রিপ্ট দুইবার থাকলে একটা রাখা (rebuild-এ ডুপ্লিকেট রোধ)
+        _seen_lazy = set()
+        def _dedupe_lazy(m):
+            if m.group(1) in _seen_lazy:
+                return ""
+            _seen_lazy.add(m.group(1))
+            return m.group(0)
+        txt = re.sub(r'<script type="text/plain" data-lazy-src="([^"]+)"[^>]*></script>', _dedupe_lazy, txt)
+        # হোমপেজ স্মার্ট-টুলস ব্যানার: 1200px-এর বদলে 640px কপি (মোবাইলে হালকা)
+        txt = txt.replace('<img src="images/home-cover.jpg" alt="কক্সবাজার সমুদ্র সৈকত — স্মার্ট ভ্রমণ টুলস"',
+                          '<img src="images/home-cover-640.jpg" alt="কক্সবাজার সমুদ্র সৈকত — স্মার্ট ভ্রমণ টুলস"')
         # ভারী পেজ হালকা: ট্যাগের মাঝের newline/indent বাদ (script/style/
         # pre/textarea-র ভেতরে হাত নয়; লেখার মাঝের space অপরিবর্তিত)
         if "<pre" not in txt and "<textarea" not in txt:
