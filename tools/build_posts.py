@@ -509,7 +509,7 @@ def shell(title, desc, main_html, path="", prefix="../", current="posts", canoni
         # (hotels পেজে extras.js দুবার লোড হচ্ছিল — বাগ ফিক্স ২০২৬-১২-২২)
         if f"js/{_tail_js}.js" not in main_html:
             tail_scripts += (f'<script src="{prefix}js/{_tail_js}.js'
-                             f'?v=20261222smartmove" defer></script>')
+                             f'?v=20261222smartdedup" defer></script>')
     tail_scripts += "\n"
     return f"""<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
@@ -4178,10 +4178,10 @@ SMART_GROUPS_SHOWCASE_HTML = """
           <h2>প্ল্যান, রুট ও গাইড</h2>
           <p class="section-sub">কোথায় যাবেন, কীভাবে যাবেন, কী কী নেবেন — যাওয়ার আগের সব প্রস্তুতি এখানেই।</p>
           <div class="smart-split-chips"><span>🧩 ১৫টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
-          <a class="smart-split-cta" href="#group-plan">🧭 এই গ্রুপের টুল দেখুন →</a>
+          <a class="smart-split-cta" href="#smart-group-plan-tools">🧭 এই গ্রুপের টুল দেখুন →</a>
         </div>
-        <div class="smart-split-tools">
-          <h3>🧭 প্ল্যান, রুট ও গাইড <span>১৫টি</span></h3>
+        <div class="smart-split-tools" id="smart-group-plan-tools">
+          <h3>টুল বেছে নিন <span>১৫টি</span></h3>
           <div class="smart-group-grid">
                 <a href="smart-tools/travel-wishlist">🧳 ভ্রমণ উইশলিস্ট<small>যেখানে যেতে চান, মাস ও খরচসহ</small></a>
             <a href="smart-tools/packing-list">🎒 প্যাকিং লিস্ট<small>ধরন অনুযায়ী গোছানোর তালিকা</small></a>
@@ -4213,10 +4213,10 @@ SMART_GROUPS_SHOWCASE_HTML = """
           <h2>আবহাওয়া, আকাশ ও নিরাপত্তা</h2>
           <p class="section-sub">বের হওয়ার আগে আবহাওয়া, সূর্যোদয় আর জরুরি নম্বর — নিরাপদ ভ্রমণের জন্য যা যা লাগে।</p>
           <div class="smart-split-chips"><span>🧩 ৬টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
-          <a class="smart-split-cta" href="#group-weather">🌦️ এই গ্রুপের টুল দেখুন →</a>
+          <a class="smart-split-cta" href="#smart-group-weather-tools">🌦️ এই গ্রুপের টুল দেখুন →</a>
         </div>
-        <div class="smart-split-tools">
-          <h3>🌦️ আবহাওয়া, আকাশ ও নিরাপত্তা <span>৬টি</span></h3>
+        <div class="smart-split-tools" id="smart-group-weather-tools">
+          <h3>টুল বেছে নিন <span>৬টি</span></h3>
           <div class="smart-group-grid">
                 <a href="smart-tools/weather-alert">🌦️ আবহাওয়া অ্যালার্ট<small>বৃষ্টি-ঝড়ের সতর্কতা</small></a>
             <a href="smart-tools/local-weather-report">🌦️ আবহাওয়া রিপোর্ট<small>যাওয়ার আগে জেলার খবর</small></a>
@@ -4239,10 +4239,10 @@ SMART_GROUPS_SHOWCASE_HTML = """
           <h2>হোটেল ও খরচ</h2>
           <p class="section-sub">হোটেলের দাম তুলনা, বন্ধুদের মধ্যে খরচ ভাগ আর বাজেটের হিসাব — সব সহজে।</p>
           <div class="smart-split-chips"><span>🧩 ৩টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
-          <a class="smart-split-cta" href="#group-hotel">🏨 এই গ্রুপের টুল দেখুন →</a>
+          <a class="smart-split-cta" href="#smart-group-hotel-tools">🏨 এই গ্রুপের টুল দেখুন →</a>
         </div>
-        <div class="smart-split-tools">
-          <h3>🏨 হোটেল ও খরচ <span>৩টি</span></h3>
+        <div class="smart-split-tools" id="smart-group-hotel-tools">
+          <h3>টুল বেছে নিন <span>৩টি</span></h3>
           <div class="smart-group-grid">
                 <a href="smart-tools/hotel-compare">🏨 হোটেল তুলনা<small>দাম পাশাপাশি দেখুন</small></a>
             <a href="smart-tools/expense-split">🧮 খরচ ভাগ<small>কে কাকে কত দেবেন</small></a>
@@ -4262,10 +4262,10 @@ SMART_GROUPS_SHOWCASE_HTML = """
           <h2>ছবি, কার্ড ও গল্প</h2>
           <p class="section-sub">নিজের ছবি দিয়ে সুন্দর কার্ড বানান, গল্প লিখুন, আর ফেসবুকে শেয়ার করুন।</p>
           <div class="smart-split-chips"><span>🧩 ১৩টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
-          <a class="smart-split-cta" href="#group-photo">📸 এই গ্রুপের টুল দেখুন →</a>
+          <a class="smart-split-cta" href="#smart-group-photo-tools">📸 এই গ্রুপের টুল দেখুন →</a>
         </div>
-        <div class="smart-split-tools">
-          <h3>📸 ছবি, কার্ড ও গল্প <span>১৩টি</span></h3>
+        <div class="smart-split-tools" id="smart-group-photo-tools">
+          <h3>টুল বেছে নিন <span>১৩টি</span></h3>
           <div class="smart-group-grid">
                 <a href="smart-tools/travel-cinema-card">🎬 আমার ভ্রমণ সিনেমা কার্ড<small>ছবি দিলেই সিনেমার পোস্টারের মতো কার্ড</small></a>
             <a href="smart-tools/photo-caption-card">💬 ছবি ক্যাপশন কার্ড<small>ছবিতে সুন্দর ক্যাপশন ও হ্যাশট্যাগ</small></a>
@@ -4295,10 +4295,10 @@ SMART_GROUPS_SHOWCASE_HTML = """
           <h2>গ্রেড, র‍্যাংক ও খেলা</h2>
           <p class="section-sub">কতটা বাংলাদেশ ঘুরেছেন, পয়েন্ট কত, র‍্যাংক কত — খেলতে খেলতেই জেনে নিন।</p>
           <div class="smart-split-chips"><span>🧩 ১৪টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
-          <a class="smart-split-cta" href="#group-grade">🏆 এই গ্রুপের টুল দেখুন →</a>
+          <a class="smart-split-cta" href="#smart-group-grade-tools">🏆 এই গ্রুপের টুল দেখুন →</a>
         </div>
-        <div class="smart-split-tools">
-          <h3>🏆 গ্রেড, র‍্যাংক ও খেলা <span>১৪টি</span></h3>
+        <div class="smart-split-tools" id="smart-group-grade-tools">
+          <h3>টুল বেছে নিন <span>১৪টি</span></h3>
           <div class="smart-group-grid">
                 <a href="smart-tools/bangladesh-rank">🇧🇩 বাংলাদেশ র‍্যাংক<small>গ্রেড, পয়েন্ট ও অবস্থান</small></a>
             <a href="smart-tools/district-certificate">🏅 ৬৪ জেলা সার্টিফিকেট<small>লোগোসহ সম্মাননা কার্ড</small></a>
@@ -4329,10 +4329,10 @@ SMART_GROUPS_SHOWCASE_HTML = """
           <h2>বন্ধুদের সঙ্গে</h2>
           <p class="section-sub">বন্ধুদের সঙ্গে একসাথে প্ল্যান করুন, আর ভ্রমণে গিয়ে সবাই সবার অবস্থান দেখুন।</p>
           <div class="smart-split-chips"><span>🧩 ২টি টুল</span><span>✨ সম্পূর্ণ ফ্রি</span></div>
-          <a class="smart-split-cta" href="#group-friends">👨‍👩‍👧‍👦 এই গ্রুপের টুল দেখুন →</a>
+          <a class="smart-split-cta" href="#smart-group-friends-tools">👨‍👩‍👧‍👦 এই গ্রুপের টুল দেখুন →</a>
         </div>
-        <div class="smart-split-tools">
-          <h3>👨‍👩‍👧‍👦 বন্ধুদের সঙ্গে <span>২টি</span></h3>
+        <div class="smart-split-tools" id="smart-group-friends-tools">
+          <h3>টুল বেছে নিন <span>২টি</span></h3>
           <div class="smart-group-grid">
                 <a href="smart-tools/group-chat">💬 গ্রুপ চ্যাট<small>বন্ধুদের সঙ্গে ট্রিপের কথা</small></a>
             <a href="smart-tools/friend-location-share">📍 লোকেশন শেয়ার<small>বন্ধুর অবস্থান ম্যাপে</small></a>
@@ -4524,54 +4524,38 @@ def _organize_smart_tools(main_html):
     bn = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
     nav = ['<nav class="st-group-nav" aria-label="টুলের গ্রুপ">']
     for gid, icon, name, _desc, ids, _links in SMART_GROUPS:
-        nav.append(f'<a href="#{gid}">{icon} {name} '
+        nav.append(f'<a href="#smart-{gid}">{icon} {name} '
                    f'<span>{str(len(ids)).translate(bn)}টি</span></a>')
     nav.append('<a href="#account-map">🔐 অ্যাকাউন্টে কী থাকে?</a></nav>')
     # হিরোর লম্বা চিপ-তালিকার বদলে গ্রুপ চিপ
     chips = ('<div class="st-chips">' + "".join(
-        f'<a href="#{gid}">{icon} {name}</a>'
+        f'<a href="#smart-{gid}">{icon} {name}</a>'
         for gid, icon, name, _d, _i, _l in SMART_GROUPS) +
-        '<a href="#account-map">🔐 অ্যাকাউন্টে কী থাকে?</a></div>')
+        '<a href="#account-map">🔐 অ্যাকাউন্টে কী থাকে?</a></div>'
+        '<div class="st-search" role="search">'
+        '<label class="st-search-label" for="stToolSearch">🔍 টুল খুঁজুন</label>'
+        '<input id="stToolSearch" type="search" autocomplete="off" '
+        'placeholder="যেমন: প্যাকিং, আবহাওয়া, quiz, কার্ড…" '
+        'aria-label="স্মার্ট টুল খুঁজুন">'
+        '<p class="st-search-count" id="stSearchCount" aria-live="polite"></p>'
+        '</div>')
     head = re.sub(r'<div class="st-chips">.*?</div>', chips, head, count=1,
                   flags=re.S)
     # গ্রুপ নেভের পর ৬টি গ্রুপ শোকেস সেকশন (হোমপেজ থেকে সরানো),
     # তারপর অ্যাকাউন্ট ম্যাপ ও আসল টুলের গ্রিড
+    # হাব পেজে শুধু গ্রুপ শোকেস কার্ড — টুল চালু হয় প্রতিটার আলাদা
+    # পেজে (/smart-tools/<slug>)। আগে শোকেসের নিচে আবার সব টুল এমবেড
+    # ছিল বলে একই টুল দুইবার দেখাত (ডুপ্লিকেট) আর পেজ অনেক ভারী ছিল।
     head = head.replace('<div class="st-grid">',
                         "".join(nav) + '</div></section>' +
                         SMART_GROUPS_SHOWCASE_HTML +
                         '<section class="section"><div class="container">' +
-                        ACCOUNT_MAP_HTML + '<div class="st-grid">', 1)
-    out = [head]
-    for gi, (gid, icon, name, desc, ids, links) in enumerate(SMART_GROUPS):
-        use = list(ids) + (unknown if gi == len(SMART_GROUPS) - 1 else [])
-        link_html = " · ".join(
-            f'<a href="{href}">{label} →</a>' for href, label in links)
-        out.append(
-            f'<div class="st-group-head" id="{gid}">'
-            f'<h2>{icon} {name} <span class="st-group-count">'
-            f'{str(len(use)).translate(bn)}টি টুল</span></h2>'
-            f'<p>{desc}</p>'
-            f'<p class="st-group-links">সম্পর্কিত: {link_html}</p></div>\n')
-        for cid in use:
-            card = cards.get(cid)
-            if not card:
-                print(f"smart-tools: কার্ড পাওয়া যায়নি: {cid}")
-                continue
-            badge = SMART_BADGES.get(cid)
-            if badge and 'st-account-badge' not in card:
-                card = card.replace(
-                    "</h2>",
-                    f'</h2><p class="st-account-badge st-badge-{badge[0]}">'
-                    f'{badge[1]}</p>', 1)
-            if 'st-open-page' not in card:
-                card = card.replace(
-                    "</h2>",
-                    f'</h2><p class="st-open-page"><a href="smart-tools/{cid}">'
-                    f'🔗 আলাদা পেজে খুলুন →</a></p>', 1)
-            out.append(card)
-    out.append(tail)
-    return "".join(out)
-
+                        ACCOUNT_MAP_HTML, 1)
+    # SEO লেখা (tg-seo) থাকে, এমবেড টুলের গ্রিড থাকে না
+    seo = tail
+    if seo.startswith('\n</div>\n<div class="tg-seo"'):
+        seo = '\n<div class="tg-seo"' + seo[len('\n</div>\n<div class="tg-seo"'):]
+    return head + seo
 
 
 # ===== প্রতিটা স্মার্ট টুলের আলাদা পেজ (/smart-tools/<slug>) =====
@@ -4624,7 +4608,7 @@ def _tool_page_card(card, tool_ids):
             if frag in tool_ids:
                 return f'{attr}="../smart-tools/{frag}"'
             if frag == "account-map" or frag.startswith("group-"):
-                return f'{attr}="../smart-tools#{frag}"'
+                return f'{attr}="../smart-tools#smart-{frag}"' if frag.startswith("group-") else f'{attr}="../smart-tools#{frag}"'
             return m.group(0)
         return f'{attr}="../{url}"'
     card = re.sub(r'\b(href|src|action)="([^"]*)"', _fix, card)
@@ -4684,7 +4668,7 @@ def build_tool_pages(main_html, extra_tail):
 <section class="tool-hero tool-theme-{theme}">
 <img class="tool-hero-img" src="../images/home-cover.jpg" alt="কক্সবাজার সমুদ্র সৈকত" width="1200" height="630">
 <div class="container tool-hero-in">
-<p class="breadcrumb"><a href="../">হোম</a> › <a href="../smart-tools">স্মার্ট ভ্রমণ টুলস</a> › <a href="../smart-tools#{gid}">{gicon} {html.escape(gname)}</a></p>
+<p class="breadcrumb"><a href="../">হোম</a> › <a href="../smart-tools">স্মার্ট ভ্রমণ টুলস</a> › <a href="../smart-tools#smart-{gid}">{gicon} {html.escape(gname)}</a></p>
 <div class="tool-hero-top"><span class="tool-hero-icon" aria-hidden="true">{icon}</span>
 <div><p class="tool-hero-group">{gicon} {html.escape(gname)}</p>
 <h1>{html.escape(name)}</h1></div></div>
@@ -4701,7 +4685,7 @@ def build_tool_pages(main_html, extra_tail):
 <h2>{gicon} {html.escape(gname)} — আরও টুল</h2>
 <p>{html.escape(gdesc)}</p>
 <div class="tool-related-grid">{rel_cards}</div>
-<p class="tool-related-links">সম্পর্কিত: {group_links} · <a href="../smart-tools#{gid}">এই গ্রুপের সব টুল →</a> · <a href="../smart-tools#account-map">🔐 অ্যাকাউন্টে কী থাকে?</a></p>
+<p class="tool-related-links">সম্পর্কিত: {group_links} · <a href="../smart-tools#smart-{gid}">এই গ্রুপের সব টুল →</a> · <a href="../smart-tools#account-map">🔐 অ্যাকাউন্টে কী থাকে?</a></p>
 </div>
 <nav class="tool-prevnext" aria-label="আগের ও পরের টুল">{prev_next}</nav>
 </div></section>
@@ -4846,7 +4830,7 @@ def build_smart_tools(posts):
 <section class="st-hero"><div class="container">
 <p class="breadcrumb"><a href="./">হোম</a> › স্মার্ট ভ্রমণ টুলস</p>
 <h1>স্মার্ট ভ্রমণ টুলস</h1>
-<p class="st-hero-sub">ক্যামেরা ধরলেই জায়গার গল্পসহ AR পোস্টকার্ড, হাঁটতে হাঁটতে বাংলায় ভয়েস গাইড, ইন্টারনেট ছাড়া অফলাইন প্যাক, জেলার বিখ্যাত খাবার আর ছবি থেকে জায়গা চেনা, সূর্যোদয়ের কাউন্টডাউন, তারা দেখার রাত, নদীপথের প্ল্যান, উৎসবের ছুটি, সাপ্তাহিক ছবি প্রতিযোগিতা, বাজেট বললেই দিন অনুযায়ী প্ল্যান, ভিড়ের আনুমানিক ধারণা, ছুটি-উৎসবের দিন, ছবির ফিল্টার, বন্ধুর প্ল্যানের সঙ্গে মিল, ট্রিপের তারিখ ক্যালেন্ডারে শেয়ার, যাওয়ার আগে জেলার আবহাওয়া রিপোর্ট, ছবিতে লোকেশন ট্যাগ, বাজেটের খরচে অ্যালার্ট আর বন্ধুদের রিভিউ — {total_bn}টি দর্শনীয় জায়গা নিয়ে, সবই ফ্রি।</p>
+<p class="st-hero-sub">ভ্রমণের আগে-পরে দরকারি ৫৩টি ফ্রি টুল এক জায়গায় — প্ল্যান, আবহাওয়া, হোটেলের খরচ, ছবির কার্ড, গ্রেড-র‍্যাংক আর বন্ধুদের সঙ্গে খেলা। পছন্দের টুলে চাপ দিলেই তার নিজের পেজে খুলবে। লগইন করলে গ্রেড, স্কোর আর কার্ডের হিস্ট্রি অ্যাকাউন্টে সেভ থাকবে; নিজের ছবি ফোনেই থাকবে, আপলোড হয় না।</p>
 <div class="st-chips"><span>📸 AR পোস্টকার্ড</span><span>🎧 ভয়েস গাইড</span><span>🗺️ অফলাইন ম্যাপ</span><span>🍽️ খাবার ম্যাপ</span><span>🔍 ছবি থেকে জায়গা</span><span>🌦️ আবহাওয়া অ্যালার্ট</span><span>🏨 হোটেল তুলনা</span><span>🧮 খরচ ভাগ</span><span>🆘 জরুরি SOS</span><span>🧭 স্থানীয় গাইড</span><span>🌅 সূর্যোদয় টাইমার</span><span>🔭 তারা ম্যাপ</span><span>⛴️ নদী প্ল্যান</span><span>🎉 উৎসব ক্যালেন্ডার</span><span>📸 ছবি প্রতিযোগিতা</span><span>🤖 বাজেট প্ল্যান</span><span>👥 ভিড় মিটার</span><span>🎪 স্থানীয় ইভেন্ট</span><span>🎨 ছবি ফিল্টার</span><span>🧑‍🤝‍🧑 ভ্রমণ সঙ্গী</span><span>💬 গ্রুপ চ্যাট</span><span>⭐ পয়েন্ট রিওয়ার্ড</span><span>📅 ক্যালেন্ডার শেয়ার</span><span>🌦️ আবহাওয়া রিপোর্ট</span><span>📍 লোকেশন ট্যাগ</span><span>🔔 বাজেট অ্যালার্ট</span><span>⭐ বন্ধু রিভিউ</span><span>🇧🇩 বাংলাদেশ র‍্যাংক</span><span>⚔️ চ্যালেঞ্জ কার্ড</span><span>🏅 ৬৪ জেলা সার্টিফিকেট</span><span>📅 বছর রিক্যাপ</span><span>🖼️ ছবি থেকে পোস্টার</span><span>🌊 ভ্রমণ মুড কার্ড</span><span>🏆 কুইজ লিগ</span><span>🗺️ আমার ম্যাপ পোস্টার</span></div>
 </div></section>
 <section class="section"><div class="container">
@@ -5865,16 +5849,43 @@ def build_smart_tools(posts):
 </div>
 </div></section>
 """
+    _raw_main_html = main_html
     main_html = _organize_smart_tools(main_html)
-    _st_scripts = ('<script src="js/food-data.js?v=20261222smartmove" defer></script>'
-                   '<script src="js/smart-tools-data.js?v=20261222smartmove" defer></script>'
-                   '<script src="js/emergency-data.js?v=20261222smartmove" defer></script>'
-                   '<script src="js/holidays.js?v=20261222smartmove" defer></script>'
-                   '<script src="js/travel-grade-data.js?v=20261222smartmove" defer></script>'
-                   '<script src="js/where-today-data.js?v=20261222smartmove" defer></script>'
-                   '<script src="js/bd-district-paths.js?v=20261222smartmove" defer></script>'
-                   '<script src="js/quiz-data.js?v=20261222smartmove" defer></script>'
-                   '<script src="js/smart-tools-bundle.js?v=20261222smartmove" defer></script>\n')
+    _st_scripts = ('<script src="js/food-data.js?v=20261222smartdedup" defer></script>'
+                   '<script src="js/smart-tools-data.js?v=20261222smartdedup" defer></script>'
+                   '<script src="js/emergency-data.js?v=20261222smartdedup" defer></script>'
+                   '<script src="js/holidays.js?v=20261222smartdedup" defer></script>'
+                   '<script src="js/travel-grade-data.js?v=20261222smartdedup" defer></script>'
+                   '<script src="js/where-today-data.js?v=20261222smartdedup" defer></script>'
+                   '<script src="js/bd-district-paths.js?v=20261222smartdedup" defer></script>'
+                   '<script src="js/quiz-data.js?v=20261222smartdedup" defer></script>'
+                   '<script src="js/smart-tools-bundle.js?v=20261222smartdedup" defer></script>\n')
+    _tool_ids_js = ",".join(
+        '"' + cid + '"' for _g in SMART_GROUPS for cid in _g[4])
+    _hub_scripts = (
+        '<script>(function(){'
+        'var tools=[' + _tool_ids_js + '];'
+        'var h=location.hash.replace("#","");'
+        'if(tools.indexOf(h)>-1){location.replace("smart-tools/"+h+location.search+"#"+h);return;}'
+        'if(h.indexOf("group-")===0){var t=document.getElementById("smart-"+h);'
+        'if(t)t.scrollIntoView();}'
+        'var input=document.getElementById("stToolSearch");if(!input)return;'
+        'var cards=[].slice.call(document.querySelectorAll(".smart-split-tools .smart-group-grid a"));'
+        'var sections=[].slice.call(document.querySelectorAll(".smart-group-section"));'
+        'var count=document.getElementById("stSearchCount");'
+        'function norm(x){return (x||"").toLowerCase().replace(/[-_]/g," ");}'
+        'input.addEventListener("input",function(){'
+        'var q=norm(input.value.trim());var shown=0;'
+        'cards.forEach(function(a){'
+        'var hay=norm(a.textContent+" "+a.getAttribute("href"));'
+        'var ok=!q||q.split(/\\s+/).every(function(w){return hay.indexOf(w)>-1;});'
+        'a.style.display=ok?"":"none";if(ok)shown++;});'
+        'sections.forEach(function(sec){'
+        'var any=[].slice.call(sec.querySelectorAll(".smart-group-grid a"))'
+        '.some(function(a){return a.style.display!=="none";});'
+        'sec.style.display=any?"":"none";});'
+        'count.textContent=q?(shown?shown+"টি টুল পাওয়া গেছে":"কোনো টুল পাওয়া যায়নি — অন্য নামে খুঁজুন"):"";'
+        '});})();</script>\n')
     page = shell(title, desc, main_html, prefix="", current="smart-tools",
                  canonical=f"{SITE}/smart-tools", og_type="website",
                  image=f"{SITE}/images/home-cover.jpg",
@@ -5895,9 +5906,9 @@ def build_smart_tools(posts):
                           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BDT"}},
                          breadcrumb_ld([("হোম", SITE + "/"),
                                         ("স্মার্ট ভ্রমণ টুলস", f"{SITE}/smart-tools")])],
-                 extra_tail=_st_scripts)
+                 extra_tail=_hub_scripts)
     (ROOT / "smart-tools.html").write_text(page, encoding="utf-8")
-    build_tool_pages(main_html, _st_scripts)
+    build_tool_pages(_raw_main_html, _st_scripts)
     print(f"smart-tools: {len(places)} places")
     return len(places)
 
@@ -6029,7 +6040,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222smartmove", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222smartdedup", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6064,7 +6075,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222smartmove", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222smartdedup", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)

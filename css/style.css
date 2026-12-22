@@ -5587,3 +5587,39 @@ a,button{-webkit-tap-highlight-color:transparent}
 .footer-mail{display:inline-flex;margin:10px 0 0 10px;padding:10px 18px;border-radius:999px;border:1.5px solid #42a5f5;color:#fff;font-weight:700;text-decoration:none;word-break:break-all;transition:transform .25s ease,background .25s ease}
 .footer-mail:hover{transform:translateY(-3px);background:rgba(66,165,245,.18);text-decoration:none}
 @media(max-width:560px){.footer-mail{margin-left:0}.contact-mail-card{padding:18px}}
+
+/* ===== স্মার্ট টুলস হাব: ডুপ্লিকেট ছাড়া, সার্চ + মোবাইল (2026-12-22) ===== */
+.st-hero{padding:46px 0 40px}
+.st-search{margin:22px 0 4px;max-width:560px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:14px 16px;backdrop-filter:blur(6px)}
+.st-search-label{display:block;font-weight:900;margin:0 0 8px;color:#fff}
+.st-search input{width:100%;box-sizing:border-box;border:0;border-radius:999px;padding:14px 20px;font-size:1.02rem;font-family:inherit;color:#10233f;background:#fff;outline:none;box-shadow:0 10px 24px rgba(3,15,34,.28)}
+.st-search input:focus{box-shadow:0 0 0 4px rgba(255,167,38,.55),0 10px 24px rgba(3,15,34,.28)}
+.st-search-count{margin:8px 4px 0;min-height:1.2em;color:#ffe0b2;font-weight:700;font-size:.95rem}
+.st-group-nav{position:sticky;top:8px;z-index:40;background:rgba(244,249,255,.92);backdrop-filter:blur(8px);border:1px solid #d7e7fa;border-radius:22px;padding:12px;box-shadow:0 14px 34px rgba(13,71,161,.12)}
+.smart-group-section{scroll-margin-top:96px}
+.smart-split-tools{scroll-margin-top:96px}
+.smart-split-tools .smart-group-grid a{display:flex;flex-direction:column;justify-content:center;min-height:74px}
+.smart-split-tools .smart-group-grid a:active{transform:scale(.98)}
+@media(max-width:900px){
+ .st-hero{padding:34px 0 30px}
+ .st-search{max-width:none}
+ .st-group-nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px}
+ .st-group-nav::-webkit-scrollbar{display:none}
+ .st-group-nav a{flex:0 0 auto;white-space:nowrap}
+ .smart-split-pitch{padding:28px 22px 26px}
+ .smart-split-icon{width:58px;height:58px;font-size:1.8rem;margin-top:14px}
+ .smart-split-cta{display:block;text-align:center;padding:14px 20px}
+}
+@media(max-width:560px){
+ .smart-group-section{padding-top:16px;padding-bottom:16px}
+ .smart-split-card{border-radius:24px}
+ .smart-split-tools{padding:20px 16px 18px}
+ .smart-split-tools .smart-group-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .smart-split-tools .smart-group-grid a{padding:13px 13px;min-height:86px;font-size:.98rem}
+ .smart-split-tools .smart-group-grid small{font-size:.85rem}
+ .st-chips a,.st-chips span{padding:8px 13px}
+}
+@media(max-width:380px){
+ .smart-split-tools .smart-group-grid{grid-template-columns:1fr}
+ .smart-split-tools .smart-group-grid a{min-height:0}
+}
