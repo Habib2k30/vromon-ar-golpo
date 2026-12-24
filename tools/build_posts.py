@@ -6489,6 +6489,40 @@ def seo_finalize(posts):
     return latest
 
 
+# Search Console-এ ধরা পড়া ভুল/পুরোনো ঠিকানার redirect (2026-12-24)।
+# build_english() en/-এর অজানা HTML মুছে দেয় আর seo_finalize() canonical
+# নিজের URL করে দেয় — তাই এগুলো main()-এর একদম শেষে তৈরি হয়, যাতে
+# প্রতি rebuild-এ (CI-তেও) আবার তৈরি হয়ে টিকে থাকে। sitemap/search-এ যায় না।
+REDIRECT_PAGES = {
+    "en/smart-tools/index.html": "/en/smart-tools",
+    "en/districtsdistricts/munshiganj.html": "/en/districts/munshiganj",
+}
+
+
+def build_redirect_pages():
+    for rel, target in REDIRECT_PAGES.items():
+        url = SITE + target
+        page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirecting…</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace({json.dumps(target)} + location.search + location.hash);</script>
+</head>
+<body>
+<p>This page has moved. <a href="{url}">Continue to {url}</a></p>
+</body>
+</html>
+"""
+        out = ROOT / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page, encoding="utf-8")
+    print(f"redirect pages: {len(REDIRECT_PAGES)}")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     purge_trash()
@@ -6829,6 +6863,7 @@ def main():
     from build_english import build_english
     build_english()
     seo_finalize(posts)
+    build_redirect_pages()
     print(f"posts built: {len(posts)} (+{en_count} english) (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}, explore {explore_count}; + hotels.html, popular.html, famous.html, explore.html, posts-index, search-index {search_docs} docs, sitemap)")
 
 if __name__ == "__main__":
