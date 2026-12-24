@@ -1,9 +1,9 @@
 ---
-title: "ঢাকা ঘুরে দেখা: লালবাগ কেল্লা, আহসান মঞ্জিল — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "ঢাকা জেলার দর্শনীয় স্থান: লালবাগ কেল্লা, আহসান মঞ্জিল — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "ঢাকা"
 date: 2026-11-13
-description: "ঢাকা ঘুরে দেখা: লালবাগ কেল্লা, আহসান মঞ্জিল, তারা মসজিদ, হাতিরঝিল, যাতায়াত, হোটেল, খাবার ও খরচসহ সব দরকারি তথ্য।"
+description: "ঢাকা জেলার দর্শনীয় স্থান: লালবাগ কেল্লা, আহসান মঞ্জিল, তারা মসজিদ, হাতিরঝিল, যাতায়াত, হোটেল, খাবার ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dhaka_City_Kuril_Flyover_1.jpg?width=900"
 cover_credit: "ঢাকা শহর — ছবি: IbnSina20, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dhaka_City_Kuril_Flyover_1.jpg)"
 popular: true

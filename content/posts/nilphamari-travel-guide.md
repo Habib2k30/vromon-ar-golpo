@@ -1,9 +1,9 @@
 ---
-title: "নীলফামারী ঘুরে দেখা: তিস্তা ব্যারাজ, সৈয়দপুর — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "নীলফামারী জেলার দর্শনীয় স্থান: তিস্তা ব্যারাজ, সৈয়দপুর — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "নীলফামারী"
 date: 2026-11-15
-description: "নীলফামারী ঘুরে দেখা: তিস্তা ব্যারাজ, নীলসাগর, সৈয়দপুর চিনি মসজিদ, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
+description: "নীলফামারী জেলার দর্শনীয় স্থান: তিস্তা ব্যারাজ, নীলসাগর, সৈয়দপুর চিনি মসজিদ, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kangchenjunga_From_Teesta_Barrage.jpg"
 cover_credit: "তিস্তা ব্যারাজ থেকে দেখা কাঞ্চনজঙ্ঘা — ছবি: Nasif05, Wikimedia Commons, CC BY-SA 4.0 — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kangchenjunga_From_Teesta_Barrage.jpg)"
 popular: false

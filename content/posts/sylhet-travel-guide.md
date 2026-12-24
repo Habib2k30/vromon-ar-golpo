@@ -1,10 +1,10 @@
 ---
-title: "সিলেট ভ্রমণ গাইড: জাফলং, রাতারগুল, বিছনাকান্দি, লালাখাল, সাদা পাথর — যাতায়াত ও খরচ"
+title: "সিলেট জেলার দর্শনীয় স্থান: জাফলং, রাতারগুল, বিছনাকান্দি — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "সিলেট"
 date: 2026-12-16
 published: 2026-12-16T20:04
-description: "সিলেট ভ্রমণ গাইড: শাহজালাল ও শাহপরাণ মাজার, চা বাগান, জাফলং, লালাখাল, রাতারগুল, বিছনাকান্দি, ভোলাগঞ্জ সাদা পাথর, তামাবিল সীমান্ত, যাতায়াত, হোটেল ও ৩ দিন ২ রাতের আনুমানিক খরচ।"
+description: "সিলেট জেলার দর্শনীয় স্থান: শাহজালাল ও শাহপরাণ মাজার, চা বাগান, জাফলং, লালাখাল, রাতারগুল, বিছনাকান্দি, ভোলাগঞ্জ সাদা পাথর, তামাবিল সীমান্ত, যাতায়াত, হোটেল ও ৩ দিন ২ রাতের আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Green_City_Sylhet%2C_Bangladesh.jpg?width=900"
 cover_credit: "সিলেট — ছবি: Nayeemibnmatiur, Wikimedia Commons (CC BY-SA 4.0) [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Green_City_Sylhet%2C_Bangladesh.jpg)"
 popular: true

@@ -1,9 +1,9 @@
 ---
-title: "সিরাজগঞ্জ ঘুরে দেখা: যমুনা ব্রিজ, রবীন্দ্র কুঠিবাড়ি — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "সিরাজগঞ্জ জেলার দর্শনীয় স্থান: যমুনা ব্রিজ, রবীন্দ্র কুঠিবাড়ি — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "সিরাজগঞ্জ"
 date: 2026-11-22
-description: "সিরাজগঞ্জ ঘুরে দেখা: যমুনা ব্রিজ, চায়না বাঁধ, শাহজাদপুর রবীন্দ্র কাছারিবাড়ি, নবরত্ন মন্দির, যাতায়াত, হোটেল ও খরচ।"
+description: "সিরাজগঞ্জ জেলার দর্শনীয় স্থান: যমুনা ব্রিজ, চায়না বাঁধ, শাহজাদপুর রবীন্দ্র কাছারিবাড়ি, নবরত্ন মন্দির, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Boat%20in%20the%20Jamuna%20Bridge%20West%20Bank%20Eco-Park%2C%20Bangladesh.jpg"
 cover_credit: "যমুনা সেতুর পশ্চিম পাড়ের ইকো পার্কে নৌকা — ছবি: Ashraful Islam Shimul, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Boat_in_the_Jamuna_Bridge_West_Bank_Eco-Park,_Bangladesh.jpg)"
 popular: false

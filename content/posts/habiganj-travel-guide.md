@@ -1,9 +1,9 @@
 ---
-title: "হবিগঞ্জ ঘুরে দেখা: সাতছড়ি, রেমা-কালেঙ্গা — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "হবিগঞ্জ জেলার দর্শনীয় স্থান: সাতছড়ি, রেমা-কালেঙ্গা — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "হবিগঞ্জ"
 date: 2026-12-09
-description: "হবিগঞ্জ ঘুরে দেখা: সাতছড়ি বন, রেমা-কালেঙ্গা, তেলিয়াপাড়া, শংকরপাশা মসজিদ, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
+description: "হবিগঞ্জ জেলার দর্শনীয় স্থান: সাতছড়ি বন, রেমা-কালেঙ্গা, তেলিয়াপাড়া, শংকরপাশা মসজিদ, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Capped%20langur%2C%20Satchari%20National%20Park%2001.jpg"
 cover_credit: "সাতছড়ি জাতীয় উদ্যানে গাছের ডালে চশমাপরা হনুমান — ছবি: Md shahanshah bappy, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Capped_langur,_Satchari_National_Park_01.jpg)"
 popular: true

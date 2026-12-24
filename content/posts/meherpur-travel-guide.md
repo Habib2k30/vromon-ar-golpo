@@ -1,9 +1,9 @@
 ---
-title: "মেহেরপুর ঘুরে দেখা: মুজিবনগর, নীলকুঠি — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "মেহেরপুর জেলার দর্শনীয় স্থান: মুজিবনগর, নীলকুঠি — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "মেহেরপুর"
 date: 2026-12-15
-description: "মেহেরপুর ঘুরে দেখা: ঢাকা থেকে মুজিবনগর স্মৃতিসৌধ, আমঝুপি নীলকুঠি, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
+description: "মেহেরপুর জেলার দর্শনীয় স্থান: ঢাকা থেকে মুজিবনগর স্মৃতিসৌধ, আমঝুপি নীলকুঠি, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Foggy_Morning_Bhairab_River_Meherpur_Bangladesh.jpg?width=900"
 cover_credit: "মেহেরপুরে ভৈরব নদী — ছবি: Ashikul Islam Anik, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Foggy_Morning_Bhairab_River_Meherpur_Bangladesh.jpg)"
 popular: false

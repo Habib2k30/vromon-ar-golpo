@@ -1,9 +1,9 @@
 ---
-title: "নোয়াখালী ঘুরে দেখা: নিঝুম দ্বীপ — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "নোয়াখালী জেলার দর্শনীয় স্থান: নিঝুম দ্বীপ — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "নোয়াখালী"
 date: 2026-12-02
-description: "নোয়াখালী ঘুরে দেখা: নিঝুম দ্বীপের হরিণ-বন-সৈকত, বজরা মসজিদ, গান্ধী আশ্রম, মুছাপুর ক্লোজার, যাতায়াত ও খরচ।"
+description: "নোয়াখালী জেলার দর্শনীয় স্থান: নিঝুম দ্বীপের হরিণ-বন-সৈকত, বজরা মসজিদ, গান্ধী আশ্রম, মুছাপুর ক্লোজার, যাতায়াত ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nijhum_Dwip_(05).jpg?width=900"
 cover_credit: "নিঝুম দ্বীপের কেওড়া বন ও সৈকত — ছবি: সাইফুল আপু (Md Saiful Islam Khan), CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nijhum_Dwip_(05).jpg)"
 popular: false

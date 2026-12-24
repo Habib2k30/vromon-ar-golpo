@@ -1,9 +1,9 @@
 ---
-title: "চাঁদপুর ঘুরে দেখা: ইলিশ, তিন নদীর মোহনা — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "চাঁদপুর জেলার দর্শনীয় স্থান: ইলিশ, তিন নদীর মোহনা — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "চাঁদপুর"
 date: 2026-11-30
-description: "চাঁদপুর ঘুরে দেখা: ঢাকা থেকে লঞ্চ-বাস ভাড়া, তিন নদীর মোহনা, ইলিশ ঘাট, হাজীগঞ্জ মসজিদ, খরচ ও হোটেল।"
+description: "চাঁদপুর জেলার দর্শনীয় স্থান: ঢাকা থেকে লঞ্চ-বাস ভাড়া, তিন নদীর মোহনা, ইলিশ ঘাট, হাজীগঞ্জ মসজিদ, খরচ ও হোটেল।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chandpur_seen_from_the_river_05.jpg?width=900"
 cover_credit: "চাঁদপুর — ছবি: Kritzolina, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chandpur_seen_from_the_river_05.jpg)"
 popular: false

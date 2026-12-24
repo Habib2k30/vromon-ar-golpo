@@ -1,9 +1,9 @@
 ---
-title: "চট্টগ্রাম ভ্রমণ গাইড: পতেঙ্গা, ফয়'স লেক — যাতায়াত ও খরচ"
+title: "চট্টগ্রাম জেলার দর্শনীয় স্থান: পতেঙ্গা, ফয়'স লেক — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "চট্টগ্রাম"
 date: 2026-12-16
-description: "চট্টগ্রাম ভ্রমণ গাইড: পতেঙ্গা সমুদ্রসৈকত, ফয়'স লেক, বাটালি পাহাড়, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
+description: "চট্টগ্রাম জেলার দর্শনীয় স্থান: পতেঙ্গা সমুদ্রসৈকত, ফয়'স লেক, বাটালি পাহাড়, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bulk_carrier_undergoing_ship_recycling_in_Chattogram_%28Chittagong%29%2C_Bangladesh.jpg?width=900"
 cover_credit: "চট্টগ্রাম — ছবি: Nayeemgms, Wikimedia Commons (CC BY 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bulk_carrier_undergoing_ship_recycling_in_Chattogram_(Chittagong),_Bangladesh.jpg)"
 popular: true

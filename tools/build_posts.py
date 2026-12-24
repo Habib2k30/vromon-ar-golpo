@@ -807,6 +807,37 @@ def post_keywords(p):
             seen.add(k.lower()); out.append(k)
     return out[:7]
 
+
+def banglish_district_phrase(slug):
+    """বাংলিশে মানুষ যেভাবে খোঁজে: 'munshiganjer dorshoniyo sthan'।"""
+    stem = slug.replace("-", " ")
+    suffix = "r" if stem[-1:] in "aeiou" else "er"
+    return f"{stem}{suffix} dorshoniyo sthan"
+
+def english_banglish_note(p):
+    """দৃশ্যমান ছোট লাইন: English/Banglish-এ খুঁজলেও এই গাইড মিলবে।
+    জেলা গাইড + দর্শনীয় স্থান পোস্টে; লুকানো লেখা নয়, পাঠকের কাজে লাগে।"""
+    district = _clean_district(p.get("district", ""))
+    slug = DISTRICT_SLUG.get(district)
+    names = post_english_names(p)
+    if p.get("category") == "জেলা গাইড" and slug and names:
+        eng = names[0]
+        banglish = banglish_district_phrase(slug)
+        variants = [
+            f"ইংরেজিতে <strong>{html.escape(eng)} tourist places</strong> বা বাংলিশে <strong>{html.escape(banglish)}</strong> লিখে খুঁজলেও এই গাইডেই {html.escape(district)} জেলার দর্শনীয় স্থান, যাওয়ার উপায় ও খরচের তথ্য পাবেন।",
+            f"অনেকে ইংরেজিতে <strong>{html.escape(eng)} travel guide</strong>, বাংলিশে <strong>{html.escape(banglish)}</strong> লিখে খোঁজেন — {html.escape(district)} ঘোরার সব দরকারি তথ্য এই পেজেই সাজানো আছে।",
+            f"<strong>{html.escape(eng)} tourist places</strong> কিংবা বাংলিশে <strong>{html.escape(banglish)}</strong> — যেভাবেই খুঁজুন, {html.escape(district)} জেলার দর্শনীয় স্থান আর যাতায়াত-খরচের হিসাব এখানেই পাবেন।",
+        ]
+        text = variants[sum(slug.encode()) % len(variants)]
+        return f'<p class="seo-alias-note">{text}</p>'
+    if p.get("category") == "দর্শনীয় স্থান" and names:
+        eng = names[0]
+        banglish = names[1] if len(names) > 1 else eng
+        return (f'<p class="seo-alias-note">ইংরেজিতে <strong>{html.escape(eng)} travel guide</strong>'
+                + (f' বা বাংলিশে <strong>{html.escape(banglish)}</strong>' if banglish.lower() != eng.lower() else '')
+                + ' লিখে খুঁজলেও এই গাইডেই যাওয়ার উপায় ও খরচের তথ্য পাবেন।</p>')
+    return ""
+
 def card_alt(p):
     """কার্ড/থাম্বনেইলের অর্থবহ alt: জায়গার নাম + English রূপ (ক্রেডিট নয়)।"""
     base = re.split(r"\s+[—–-]\s+|:", p.get("title", ""))[0].strip()
@@ -6078,7 +6109,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261224toolsfix", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261224seo", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6095,6 +6126,14 @@ def seo_finalize(posts):
         txt = f.read_text(encoding="utf-8", errors="ignore")
         orig = txt
         txt = txt.replace("{SITE}", SITE)
+        # ARIA: role ছাড়া div/span/ul/li/p-তে aria-label নিষিদ্ধ (PageSpeed)
+        def _aria_fix(m):
+            tag, attrs = m.group(1), m.group(2)
+            if 'role=' in attrs:
+                return m.group(0)
+            role = 'img' if 'footer-journey' in attrs or 'topbar-text' in attrs else 'group'
+            return f'<{tag}{attrs} role="{role}">'
+        txt = re.sub(r'<(div|span|ul|li|p)(\b[^>]*?aria-(?:label|labelledby)="[^"]*"[^>]*?)>', _aria_fix, txt)
         txt = _add_security_meta(txt)
         # canonical: পেজের নিজের clean URL-ই হবে
         txt = re.sub(r'<link rel="canonical" href="[^"]*">',
@@ -6113,7 +6152,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261224toolsfix", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261224seo", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6172,11 +6211,16 @@ def seo_finalize(posts):
                     _title = _title[:-len(_suffix)]
                     break
             if len(_title) > 68:
-                for _sep in (" — ", ": ", ", "):
-                    _head = _title.split(_sep)[0].strip()
-                    if 30 <= len(_head) <= 68:
-                        _title = _head
-                        break
+                # " — " এর আগের অংশ রাখুন; সেটাও লম্বা হলে কমা/শব্দে ছাঁটুন
+                # যাতে "X জেলার দর্শনীয় স্থান: জায়গা" অংশটা title-এ থাকে
+                _head = _title.split(" — ")[0].strip()
+                if len(_head) > 68:
+                    _cut = _head[:68].rsplit(", ", 1)[0].strip(" —:,")
+                    if len(_cut) < 30:
+                        _cut = _head[:68].rsplit(" ", 1)[0].strip(" —:,")
+                    _head = _cut
+                if 30 <= len(_head) <= 68:
+                    _title = _head
                 else:
                     _title = _title[:68].rsplit(" ", 1)[0].strip(" —:,")
             if _title != m.group(1):
@@ -6477,13 +6521,13 @@ def seo_finalize(posts):
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261224toolsfix" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261224seo" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261224toolsfix" defer></script></body>', 1)
+                    f'?v=20261224seo" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
         if _base == "/":
@@ -6623,13 +6667,14 @@ def main():
 <p class="breadcrumb"><a href="../">হোম</a> › <a href="./">ভ্রমণ পোস্ট</a> › <a href="category-{cat_slug}">{html.escape(p['category'])}</a></p>
 <h1>{html.escape(p['title'])}</h1>
 <p class="district-hero-sub">{html.escape(p.get('description',''))}</p>
-<p class="breadcrumb" style="margin-top:12px">✍️ মোঃ আহসান হাবিব ইমন{(' · ' + html.escape(p['date'])) if p.get('date') else ''}{(' · 📍 ' + html.escape(p['district'])) if p.get('district') else ''}</p>
+<p class="breadcrumb" style="margin-top:12px">✍️ মোঃ আহসান হাবিব ইমন{(' · ' + html.escape(p['date'])) if p.get('date') else ''}{(' · 📍 <a href="../districts/' + DISTRICT_SLUG[_clean_district(p['district'])] + '" style="color:#fff;text-decoration:underline">' + html.escape(p['district']) + ' জেলা গাইড</a>') if p.get('district') and DISTRICT_SLUG.get(_clean_district(p['district'])) else ((' · 📍 ' + html.escape(p['district'])) if p.get('district') else '')}</p>
 {('<p class="breadcrumb" style="margin-top:8px"><a href="../en/posts/' + p['slug'] + '" hreflang="en" lang="en" style="color:#fff;font-weight:700;text-decoration:underline">🌐 Read this post in English</a></p>') if p['slug'] in en_posts else ''}
 </div></section>
 <div class="container guide-layout"{layout_style}>
 {toc_html}
 <article class="guide-article"{article_style}>
 {cover_html}
+{english_banglish_note(p)}
 {article}
 {hotel_info_box(p)}
 {disclaimer_box(p)}
@@ -6651,7 +6696,7 @@ def main():
         _eng_names = post_english_names(p)
         post_ld = [{"@context": "https://schema.org", "@type": "BlogPosting",
                     "headline": p["title"],
-                    **({"alternateName": _eng_names} if _eng_names else {}),
+                    **({"alternateName": _eng_names + ([banglish_district_phrase(DISTRICT_SLUG[_clean_district(p.get("district",""))])] if p.get("category") == "জেলা গাইড" and DISTRICT_SLUG.get(_clean_district(p.get("district",""))) else [])} if _eng_names else {}),
                     **({"keywords": ", ".join(post_keywords(p) or [])} if post_keywords(p) else {}),
                     "description": post_meta_desc(p),
                     "url": f"{SITE}/posts/{p['slug']}", "inLanguage": "bn",

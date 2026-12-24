@@ -1,9 +1,9 @@
 ---
-title: "পাবনা ঘুরে দেখা: হার্ডিঞ্জ ব্রিজ, পাকশী — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "পাবনা জেলার দর্শনীয় স্থান: হার্ডিঞ্জ ব্রিজ, পাকশী — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "পাবনা"
 date: 2026-11-23
-description: "পাবনা ঘুরে দেখা: হার্ডিঞ্জ ব্রিজ, পাকশী, তারাশ ভবন, জোড় বাংলা মন্দির, চাটমোহর শাহী মসজিদ, যাতায়াত ও খরচ।"
+description: "পাবনা জেলার দর্শনীয় স্থান: হার্ডিঞ্জ ব্রিজ, পাকশী, তারাশ ভবন, জোড় বাংলা মন্দির, চাটমোহর শাহী মসজিদ, যাতায়াত ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tarash%20Bhaban%20Pabna.jpg"
 cover_credit: "পাবনা শহরের তারাশ ভবন — ছবি: Nafiur Rahman, CC BY-SA 3.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tarash_Bhaban_Pabna.jpg)"
 popular: false

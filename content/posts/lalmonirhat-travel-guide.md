@@ -1,9 +1,9 @@
 ---
-title: "লালমনিরহাট ঘুরে দেখা: তিন বিঘা করিডোর, তিস্তা নদী — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "লালমনিরহাট জেলার দর্শনীয় স্থান: তিন বিঘা করিডোর, তিস্তা নদী — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "লালমনিরহাট"
 date: 2026-11-16
-description: "লালমনিরহাট ঘুরে দেখা: তিন বিঘা করিডোর, তিস্তা ব্যারেজ, বুড়িমারী, কাকিনা রাজবাড়ি, যাতায়াত, হোটেল ও খরচ।"
+description: "লালমনিরহাট জেলার দর্শনীয় স্থান: তিন বিঘা করিডোর, তিস্তা ব্যারেজ, বুড়িমারী, কাকিনা রাজবাড়ি, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Lalmonirhat_District_locator_map.svg"
 cover_credit: "বাংলাদেশের মানচিত্রে লালমনিরহাট জেলার অবস্থান — ছবি: BD Moulvibazar District locator map.svg: Nafsadh this file: Furfur, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Lalmonirhat_District_locator_map.svg)"
 popular: false

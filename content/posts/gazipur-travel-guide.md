@@ -1,9 +1,9 @@
 ---
-title: "গাজীপুর ঘুরে দেখা: ভাওয়াল জাতীয় উদ্যান, সাফারি পার্ক — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "গাজীপুর জেলার দর্শনীয় স্থান: ভাওয়াল জাতীয় উদ্যান, সাফারি পার্ক — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "গাজীপুর"
 date: 2026-11-12
-description: "গাজীপুর ঘুরে দেখা: ভাওয়াল জাতীয় উদ্যান, সাফারি পার্ক, নুহাশ পল্লী, ভাওয়াল রাজবাড়ি, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
+description: "গাজীপুর জেলার দর্শনীয় স্থান: ভাওয়াল জাতীয় উদ্যান, সাফারি পার্ক, নুহাশ পল্লী, ভাওয়াল রাজবাড়ি, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Asian_Openbill_Stork_%28_Anastomus_oscitans%29_in_Gazipur%2C_Bangladesh.jpg?width=900"
 cover_credit: "ভাওয়াল বন, গাজীপুর — ছবি: MamunSheikh121, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Asian_Openbill_Stork_(_Anastomus_oscitans)_in_Gazipur,_Bangladesh.jpg)"
 popular: false

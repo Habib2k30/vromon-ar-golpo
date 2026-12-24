@@ -1,9 +1,9 @@
 ---
-title: "লক্ষ্মীপুর ঘুরে দেখা: দালাল বাজার, মেঘনা — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "লক্ষ্মীপুর জেলার দর্শনীয় স্থান: দালাল বাজার, মেঘনা — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "লক্ষ্মীপুর"
 date: 2026-11-27
-description: "লক্ষ্মীপুর ঘুরে দেখা: দালাল বাজার জমিদার বাড়ি, জ্বীনের মসজিদ, আলেকজান্ডার মেঘনা বীচ, যাতায়াত, খরচ ও হোটেল।"
+description: "লক্ষ্মীপুর জেলার দর্শনীয় স্থান: দালাল বাজার জমিদার বাড়ি, জ্বীনের মসজিদ, আলেকজান্ডার মেঘনা বীচ, যাতায়াত, খরচ ও হোটেল।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mosque%20of%20the%20Jinn%2001.jpg"
 cover_credit: "জ্বীনের মসজিদ — ছবি: Sadrettin, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mosque_of_the_Jinn_01.jpg)"
 popular: false

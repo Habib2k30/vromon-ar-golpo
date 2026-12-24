@@ -1,9 +1,9 @@
 ---
-title: "ভোলা ঘুরে দেখা: চর কুকরি-মুকরি, মনপুরা — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "ভোলা জেলার দর্শনীয় স্থান: চর কুকরি-মুকরি, মনপুরা — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "ভোলা"
 date: 2026-12-06
-description: "ভোলা ঘুরে দেখা: চর কুকরি-মুকরি, মনপুরা, তারুয়া সৈকত, জ্যাকব টাওয়ার, লঞ্চ ভাড়া, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
+description: "ভোলা জেলার দর্শনীয় স্থান: চর কুকরি-মুকরি, মনপুরা, তারুয়া সৈকত, জ্যাকব টাওয়ার, লঞ্চ ভাড়া, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sadarghat_Launch_Terminal,_Dhaka,_Bangladesh.jpg"
 cover_credit: "সদরঘাট লঞ্চ টার্মিনাল, ঢাকা — ছবি: Tanvir Rahat (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sadarghat_Launch_Terminal,_Dhaka,_Bangladesh.jpg)"
 popular: false

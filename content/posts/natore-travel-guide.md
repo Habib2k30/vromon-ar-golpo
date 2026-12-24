@@ -1,9 +1,9 @@
 ---
-title: "নাটোর ঘুরে দেখা: উত্তরা গণভবন, রাজবাড়ি, চলন বিল — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "নাটোর জেলার দর্শনীয় স্থান: উত্তরা গণভবন, রাজবাড়ি, চলন বিল — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "নাটোর"
 date: 2026-11-24
-description: "নাটোর ঘুরে দেখা: উত্তরা গণভবন, রানী ভবানীর রাজবাড়ি, চলন বিল, হালতি বিল, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
+description: "নাটোর জেলার দর্শনীয় স্থান: উত্তরা গণভবন, রানী ভবানীর রাজবাড়ি, চলন বিল, হালতি বিল, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Natore%20Rajbari-(Rani%20Mahal)%20Photo%20by%20porag.jpg"
 cover_credit: "নাটোর রাজবাড়ির রানী মহল — ছবি: Porag61 (Wikimedia Commons (CC BY-SA 4.0))%20Photo%20by%20porag — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Natore_Rajbari-(Rani_Mahal)_Photo_by_porag.jpg)"
 popular: false

@@ -1,9 +1,9 @@
 ---
-title: "মানিকগঞ্জ ঘুরে দেখা: বালিয়াটি জমিদার বাড়ি, তেওতা — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "মানিকগঞ্জ জেলার দর্শনীয় স্থান: বালিয়াটি জমিদার বাড়ি, তেওতা — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "মানিকগঞ্জ"
 date: 2026-11-09
-description: "মানিকগঞ্জ ঘুরে দেখা: বালিয়াটি জমিদার বাড়ি, তেওতা, আরিচা-পাটুরিয়া ঘাট, হাজারী গুড়, যাতায়াত, হোটেল ও খরচ।"
+description: "মানিকগঞ্জ জেলার দর্শনীয় স্থান: বালিয়াটি জমিদার বাড়ি, তেওতা, আরিচা-পাটুরিয়া ঘাট, হাজারী গুড়, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Manikganj_district_locator_map.svg"
 cover_credit: "বাংলাদেশের মানচিত্রে মানিকগঞ্জ জেলার অবস্থান — মানচিত্র: C1MM (NordNordWest-এর কাজের ভিত্তিতে), Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bangladesh_Manikganj_district_locator_map.svg)"
 popular: false

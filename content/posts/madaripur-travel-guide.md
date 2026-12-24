@@ -1,9 +1,9 @@
 ---
-title: "মাদারীপুর ঘুরে দেখা: আড়িয়াল খাঁ নদী, শকুনি লেক — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "মাদারীপুর জেলার দর্শনীয় স্থান: আড়িয়াল খাঁ নদী, শকুনি লেক — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "মাদারীপুর"
 date: 2026-11-05
-description: "মাদারীপুর ঘুরে দেখা: শকুনি লেক, আড়িয়াল খাঁ নদী, শাহ মাদার দরগাহ, রাজারাম মন্দির, যাতায়াত, হোটেল ও খরচ।"
+description: "মাদারীপুর জেলার দর্শনীয় স্থান: শকুনি লেক, আড়িয়াল খাঁ নদী, শাহ মাদার দরগাহ, রাজারাম মন্দির, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_in_Madaripur.jpg"
 cover_credit: "মাদারীপুরে মেঘলা আকাশে সূর্যাস্ত — ছবি: S.M.M.Musabbir Uddin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunset_in_Madaripur.jpg)"
 popular: false

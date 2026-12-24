@@ -1,9 +1,9 @@
 ---
-title: "ঠাকুরগাঁও ঘুরে দেখা: বালিয়া মসজিদ, টাঙ্গন নদী — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "ঠাকুরগাঁও জেলার দর্শনীয় স্থান: বালিয়া মসজিদ, টাঙ্গন নদী — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "ঠাকুরগাঁও"
 date: 2026-11-14
-description: "ঠাকুরগাঁও ঘুরে দেখা: বালিয়া মসজিদ, টাঙ্গন নদী, সূর্যপুরী আমগাছ, রাজবাড়ি, যাতায়াত, হোটেল ও খরচ।"
+description: "ঠাকুরগাঁও জেলার দর্শনীয় স্থান: বালিয়া মসজিদ, টাঙ্গন নদী, সূর্যপুরী আমগাছ, রাজবাড়ি, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Front_Elevation_Of_Jamalpur_Zamindar_Bari_Jame_Mosque.jpg"
 cover_credit: "জামালপুর জমিদার বাড়ি জামে মসজিদের সামনের অংশ — ছবি: Rezaul Alam Rafid, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Front_Elevation_Of_Jamalpur_Zamindar_Bari_Jame_Mosque.jpg)"
 popular: false

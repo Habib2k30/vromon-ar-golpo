@@ -1,9 +1,9 @@
 ---
-title: "রাজবাড়ী ঘুরে দেখা: গোয়ালন্দ ঘাট, পদ্মা নদী — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "রাজবাড়ী জেলার দর্শনীয় স্থান: গোয়ালন্দ ঘাট, পদ্মা নদী — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "রাজবাড়ী"
 date: 2026-11-04
-description: "রাজবাড়ী ঘুরে দেখা: গোয়ালন্দ ঘাট, দৌলতদিয়া ফেরিঘাট, পদ্মা নদী, যাতায়াত, হোটেল ও ২ দিনের খরচ।"
+description: "রাজবাড়ী জেলার দর্শনীয় স্থান: গোয়ালন্দ ঘাট, দৌলতদিয়া ফেরিঘাট, পদ্মা নদী, যাতায়াত, হোটেল ও ২ দিনের খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rajbari_Railway_Station.jpg"
 cover_credit: "রাজবাড়ী রেলওয়ে স্টেশন — ছবি: মোঃ সাকিবুল হাসান, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rajbari_Railway_Station.jpg)"
 popular: false

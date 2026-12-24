@@ -5806,3 +5806,5 @@ a,button{-webkit-tap-highlight-color:transparent}
 .auth-form input:focus,.forgot-box input:focus,.profile-edit-form input:focus,.profile-edit-form select:focus{outline:2px solid #42a5f5;outline-offset:1px;border-color:#0d47a1}
 @media(max-width:640px){.profile-dash-grid{grid-template-columns:1fr 1fr}.profile-card{border-radius:20px;padding:22px 16px}.profile-quick a{flex:1 1 42%;text-align:center}.profile-user{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.profile-quick a,.saved-list li,.visited-chip,.profile-progress span{transition:none}}
+
+.seo-alias-note{background:#eef4fb;border-left:4px solid #0d47a1;border-radius:8px;padding:10px 14px;font-size:.95rem;line-height:1.7;margin:14px 0}

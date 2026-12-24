@@ -1,9 +1,9 @@
 ---
-title: "চুয়াডাঙ্গা ঘুরে দেখা: কেরু অ্যান্ড কোং, দর্শনা — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "চুয়াডাঙ্গা জেলার দর্শনীয় স্থান: কেরু অ্যান্ড কোং, দর্শনা — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "চুয়াডাঙ্গা"
 date: 2026-12-11
-description: "চুয়াডাঙ্গা ঘুরে দেখা: কেরু অ্যান্ড কোং, দর্শনা, আট কবর, ঘোলদাড়ি মসজিদ, যাতায়াত, হোটেল ও খরচসহ বিস্তারিত তথ্য।"
+description: "চুয়াডাঙ্গা জেলার দর্শনীয় স্থান: কেরু অ্যান্ড কোং, দর্শনা, আট কবর, ঘোলদাড়ি মসজিদ, যাতায়াত, হোটেল ও খরচসহ বিস্তারিত তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Chuadanga_Railway_Station_01.jpg?width=900"
 cover_credit: "চুয়াডাঙ্গা রেলওয়ে স্টেশন — ছবি: Fardin Ahmed Shovon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Chuadanga_Railway_Station_01.jpg)"
 popular: false

@@ -1,9 +1,9 @@
 ---
-title: "খুলনা ভ্রমণ গাইড: রূপসা সেতু, জাদুঘর — যাতায়াত ও খরচ"
+title: "খুলনা জেলার দর্শনীয় স্থান: রূপসা সেতু, জাদুঘর — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "খুলনা"
 date: 2026-12-16
-description: "খুলনা ভ্রমণ গাইড: রূপসা সেতু, বিভাগীয় জাদুঘর, হাদিস পার্ক, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
+description: "খুলনা জেলার দর্শনীয় স্থান: রূপসা সেতু, বিভাগীয় জাদুঘর, হাদিস পার্ক, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/City_of_Khulna%2CBangladesh_in_2022.02.jpg?width=900"
 cover_credit: "খুলনা শহর — ছবি: CAPTAIN RAJU, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:City_of_Khulna,Bangladesh_in_2022.02.jpg)"
 draft: false

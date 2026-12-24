@@ -1,9 +1,9 @@
 ---
-title: "বগুড়া ভ্রমণ গাইড"
+title: "বগুড়া জেলার দর্শনীয় স্থান: মহাস্থানগড়, গোকুল মেধ — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "বগুড়া"
 date: 2026-12-12
-description: "বগুড়া একদিনের ভ্রমণ গাইড: ঢাকা থেকে মহাস্থানগড় যাতায়াত, বাস-ট্রেন ভাড়া, খরচ, হোটেল ও সেরা সময়সহ পূর্ণাঙ্গ তথ্য।"
+description: "বগুড়া জেলার দর্শনীয় স্থান — একদিনের ভ্রমণ গাইড: ঢাকা থেকে মহাস্থানগড় যাতায়াত, বাস-ট্রেন ভাড়া, খরচ, হোটেল ও সেরা সময়সহ পূর্ণাঙ্গ তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mahasthangarh_Museum_field.jpg?width=900"
 cover_credit: "মহাস্থানগড় জাদুঘর প্রাঙ্গণ, বগুড়া — ছবি: Aashaa, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mahasthangarh_Museum_field.jpg)"
 draft: false

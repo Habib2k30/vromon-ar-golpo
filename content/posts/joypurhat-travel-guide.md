@@ -1,9 +1,9 @@
 ---
-title: "জয়পুরহাট ঘুরে দেখা: বারো শিবালয়, নান্দাইল দীঘি — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "জয়পুরহাট জেলার দর্শনীয় স্থান: বারো শিবালয়, নান্দাইল দীঘি — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "জয়পুরহাট"
 date: 2026-11-21
-description: "জয়পুরহাট ঘুরে দেখা: বারো শিবালয়, নান্দাইল দীঘি, হিন্দা-কসবা মসজিদ, লকমা রাজবাড়ি, যাতায়াত, হোটেল ও খরচ।"
+description: "জয়পুরহাট জেলার দর্শনীয় স্থান: বারো শিবালয়, নান্দাইল দীঘি, হিন্দা-কসবা মসজিদ, লকমা রাজবাড়ি, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Lokma_Zamidar_Bari_1.jpg?width=900"
 cover_credit: "পাঁচবিবির লকমা রাজবাড়ি (জমিদার বাড়ি) — ছবি: Rangan Datta Wiki, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Lokma_Zamidar_Bari_1.jpg)"
 popular: false

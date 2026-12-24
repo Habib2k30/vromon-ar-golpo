@@ -1,9 +1,9 @@
 ---
-title: "কুড়িগ্রাম ঘুরে দেখা: ধরলা নদী, চিলমারী বন্দর — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "কুড়িগ্রাম জেলার দর্শনীয় স্থান: ধরলা নদী, চিলমারী বন্দর — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "কুড়িগ্রাম"
 date: 2026-11-18
-description: "কুড়িগ্রাম ঘুরে দেখা: ধরলা নদী, চিলমারী বন্দর, মুন্সিবাড়ি, চান্দামারী মসজিদ, যাতায়াত, হোটেল ও খরচ।"
+description: "কুড়িগ্রাম জেলার দর্শনীয় স্থান: ধরলা নদী, চিলমারী বন্দর, মুন্সিবাড়ি, চান্দামারী মসজিদ, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Munshibari.jpg"
 cover_credit: "উলিপুর মুন্সিবাড়ির জরাজীর্ণ দোতলা ভবন — ছবি: Nasif05, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Munshibari.jpg)"
 popular: false

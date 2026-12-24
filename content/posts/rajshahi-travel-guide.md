@@ -1,9 +1,9 @@
 ---
-title: "রাজশাহী ঘুরে দেখা: পুঠিয়া, বাঘা মসজিদ — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "রাজশাহী জেলার দর্শনীয় স্থান: পুঠিয়া, বাঘা মসজিদ — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "রাজশাহী"
 date: 2026-11-26
-description: "রাজশাহী ঘুরে দেখা: পুঠিয়া মন্দির, বাঘা মসজিদ, বরেন্দ্র জাদুঘর, পদ্মার পাড়, যাতায়াত, খরচ ও হোটেল।"
+description: "রাজশাহী জেলার দর্শনীয় স্থান: পুঠিয়া মন্দির, বাঘা মসজিদ, বরেন্দ্র জাদুঘর, পদ্মার পাড়, যাতায়াত, খরচ ও হোটেল।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Terracotta%20Puthia%20Temple.jpg"
 cover_credit: "পুঠিয়ার মন্দিরে পোড়ামাটির কাজ — ছবি: Tahmid Reza (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Terracotta_Puthia_Temple.jpg)"
 popular: true

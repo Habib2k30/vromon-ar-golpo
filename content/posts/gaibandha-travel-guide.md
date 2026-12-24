@@ -1,9 +1,9 @@
 ---
-title: "গাইবান্ধা ঘুরে দেখা: বালাসী ঘাট, যমুনা নদী — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "গাইবান্ধা জেলার দর্শনীয় স্থান: বালাসী ঘাট, যমুনা নদী — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "গাইবান্ধা"
 date: 2026-11-17
-description: "গাইবান্ধা ঘুরে দেখা: বালাসী ঘাট, যমুনার চর, ফ্রেন্ডশিপ সেন্টার, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
+description: "গাইবান্ধা জেলার দর্শনীয় স্থান: বালাসী ঘাট, যমুনার চর, ফ্রেন্ডশিপ সেন্টার, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gaibandha_District_locator_map.svg"
 cover_credit: "বাংলাদেশের মানচিত্রে গাইবান্ধা জেলার অবস্থান — মানচিত্র: BD Moulvibazar District locator map.svg: Nafsadh this file: Furfur, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gaibandha_District_locator_map.svg)"
 popular: false

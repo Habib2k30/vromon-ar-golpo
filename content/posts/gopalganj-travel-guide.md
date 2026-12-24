@@ -1,9 +1,9 @@
 ---
-title: "গোপালগঞ্জ ঘুরে দেখা: টুঙ্গিপাড়া, মধুমতী নদী — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "গোপালগঞ্জ জেলার দর্শনীয় স্থান: টুঙ্গিপাড়া, মধুমতী নদী — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "গোপালগঞ্জ"
 date: 2026-11-06
-description: "গোপালগঞ্জ ঘুরে দেখা: টুঙ্গিপাড়া, ওড়াকান্দি, মধুমতী নদী, যাতায়াত, হোটেল ও ২ দিনের খরচসহ সব দরকারি তথ্য।"
+description: "গোপালগঞ্জ জেলার দর্শনীয় স্থান: টুঙ্গিপাড়া, ওড়াকান্দি, মধুমতী নদী, যাতায়াত, হোটেল ও ২ দিনের খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg"
 cover_credit: "টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ — ছবি: Shek Hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tomb_of_Sheikh_Mujibur_Rahman,_Tungipara.jpg)"
 popular: false

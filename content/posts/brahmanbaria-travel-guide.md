@@ -1,9 +1,9 @@
 ---
-title: "ব্রাহ্মণবাড়িয়া ঘুরে দেখা: কালভৈরব মন্দির, তিতাস — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "ব্রাহ্মণবাড়িয়া জেলার দর্শনীয় স্থান: কালভৈরব মন্দির, তিতাস — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "ব্রাহ্মণবাড়িয়া"
 date: 2026-11-29
-description: "ব্রাহ্মণবাড়িয়া ঘুরে দেখা: কালভৈরব মন্দির, তিতাস নদী, হরিপুর জমিদার বাড়ি, আখাউড়া, যাতায়াত ও খরচ।"
+description: "ব্রাহ্মণবাড়িয়া জেলার দর্শনীয় স্থান: কালভৈরব মন্দির, তিতাস নদী, হরিপুর জমিদার বাড়ি, আখাউড়া, যাতায়াত ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/হরিপুর বড়বাড়ি 02.jpg"
 cover_credit: "হরিপুর বড়বাড়ির সামনের দৃশ্য — ছবি: Mohammad Hedayet Sarker (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%AC%E0%A6%A1%E0%A6%BC%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_02.jpg)"
 popular: false

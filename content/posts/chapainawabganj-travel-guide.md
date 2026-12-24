@@ -1,9 +1,9 @@
 ---
-title: "চাঁপাইনবাবগঞ্জ ঘুরে দেখা: ছোট সোনা মসজিদ, দারসবাড়ি — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "চাঁপাইনবাবগঞ্জ জেলার দর্শনীয় স্থান: ছোট সোনা মসজিদ, দারসবাড়ি — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "চাঁপাইনবাবগঞ্জ"
 date: 2026-11-24
-description: "চাঁপাইনবাবগঞ্জ ঘুরে দেখা: ছোট সোনা মসজিদ, দারসবাড়ি, তাহখানা, কানসাট আম বাজার, যাতায়াত, খরচ ও হোটেল।"
+description: "চাঁপাইনবাবগঞ্জ জেলার দর্শনীয় স্থান: ছোট সোনা মসজিদ, দারসবাড়ি, তাহখানা, কানসাট আম বাজার, যাতায়াত, খরচ ও হোটেল।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Darasbari%20Mosque.jpg"
 cover_credit: "দারসবাড়ি মসজিদের ধ্বংসাবশেষ — ছবি: Sumon Reja (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Darasbari_Mosque.jpg)"
 popular: false

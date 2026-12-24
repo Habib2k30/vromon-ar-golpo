@@ -1,9 +1,9 @@
 ---
-title: "শেরপুর ঘুরে দেখা: গজনী, মধুটিলা, গড় জরিপা — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "শেরপুর জেলার দর্শনীয় স্থান: গজনী, মধুটিলা, গড় জরিপা — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "শেরপুর"
 date: 2026-12-08
-description: "শেরপুর ঘুরে দেখা: গজনী অবকাশ কেন্দ্র, মধুটিলা ইকো পার্ক, গড় জরিপা, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
+description: "শেরপুর জেলার দর্শনীয় স্থান: গজনী অবকাশ কেন্দ্র, মধুটিলা ইকো পার্ক, গড় জরিপা, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Modhutila_Eco_Park_-_05.jpg?width=900"
 cover_credit: "মধুটিলা ইকো পার্ক, শেরপুর — ছবি: Redmin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Modhutila_Eco_Park_-_05.jpg)"
 popular: false

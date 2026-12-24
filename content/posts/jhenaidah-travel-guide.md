@@ -1,9 +1,9 @@
 ---
-title: "ঝিনাইদহ ভ্রমণ গাইড: বারোবাজার, নলডাঙ্গা — যাতায়াত ও খরচ"
+title: "ঝিনাইদহ জেলার দর্শনীয় স্থান: বারোবাজার, নলডাঙ্গা — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "ঝিনাইদহ"
 date: 2026-12-13
-description: "ঝিনাইদহ ভ্রমণ গাইড: ঢাকা থেকে বারোবাজার মসজিদ, নলডাঙ্গা মন্দির, বটগাছ, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
+description: "ঝিনাইদহ জেলার দর্শনীয় স্থান: ঢাকা থেকে বারোবাজার মসজিদ, নলডাঙ্গা মন্দির, বটগাছ, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/During_the_fishing%2C_jhenaidah_%28bangladesh%29.jpg?width=900"
 cover_credit: "ঝিনাইদহ — ছবি: Mir ripon, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:During_the_fishing,_jhenaidah_(bangladesh).jpg)"
 draft: false

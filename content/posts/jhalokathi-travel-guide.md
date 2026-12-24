@@ -1,9 +1,9 @@
 ---
-title: "ঝালকাঠি ঘুরে দেখা: ভাসমান পেয়ারা বাজার, গাবখান — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "ঝালকাঠি জেলার দর্শনীয় স্থান: ভাসমান পেয়ারা বাজার, গাবখান — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "ঝালকাঠি"
 date: 2026-12-04
-description: "ঝালকাঠি ঘুরে দেখা: ভিমরুলি ভাসমান পেয়ারা বাজার, গাবখান সেতু, কীর্তিপাশা জমিদার বাড়ি, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
+description: "ঝালকাঠি জেলার দর্শনীয় স্থান: ভিমরুলি ভাসমান পেয়ারা বাজার, গাবখান সেতু, কীর্তিপাশা জমিদার বাড়ি, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bhimruli_Floating_Guava_Market%2C_Jhalokathi%2C_Barisal.jpg?width=900"
 cover_credit: "ভীমরুলি ভাসমান পেয়ারা বাজার, ঝালকাঠি — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bhimruli_Floating_Guava_Market,_Jhalokathi,_Barisal.jpg)"
 popular: false

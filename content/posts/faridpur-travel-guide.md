@@ -1,9 +1,9 @@
 ---
-title: "ফরিদপুর ঘুরে দেখা: পদ্মার পাড়, মথুরাপুর দেউল — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "ফরিদপুর জেলার দর্শনীয় স্থান: পদ্মার পাড়, মথুরাপুর দেউল — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "ফরিদপুর"
 date: 2026-11-07
-description: "ফরিদপুর ঘুরে দেখা: পদ্মার পাড়, জসীমউদ্দীনের বাড়ি, মথুরাপুর দেউল, পাতরাইল মসজিদ, যাতায়াত ও খরচের সব দরকারি তথ্য।"
+description: "ফরিদপুর জেলার দর্শনীয় স্থান: পদ্মার পাড়, জসীমউদ্দীনের বাড়ি, মথুরাপুর দেউল, পাতরাইল মসজিদ, যাতায়াত ও খরচের সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mothurar_Deol_Faridpur.jpg?width=900"
 cover_credit: "মধুখালীর মথুরাপুর দেউল — ছবি: Imranforestry, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mothurar_Deol_Faridpur.jpg)"
 popular: false

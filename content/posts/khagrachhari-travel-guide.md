@@ -1,9 +1,9 @@
 ---
-title: "খাগড়াছড়ি ভ্রমণ গাইড: আলুটিলা, রিসাং — যাতায়াত ও খরচ"
+title: "খাগড়াছড়ি জেলার দর্শনীয় স্থান: আলুটিলা, রিসাং — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "খাগড়াছড়ি"
 date: 2026-12-16
-description: "খাগড়াছড়ি ভ্রমণ গাইড: আলুটিলা গুহা, রিসাং ঝর্ণা, ঝুলন্ত ব্রিজ, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
+description: "খাগড়াছড়ি জেলার দর্শনীয় স্থান: আলুটিলা গুহা, রিসাং ঝর্ণা, ঝুলন্ত ব্রিজ, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cave painting.jpg"
 cover_credit: "ছবি: Swarup Biswas, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cave_painting.jpg)"
 popular: true

@@ -1,9 +1,9 @@
 ---
-title: "শরীয়তপুর ঘুরে দেখা: পদ্মা-মেঘনা, চরাঞ্চল — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "শরীয়তপুর জেলার দর্শনীয় স্থান: পদ্মা-মেঘনা, চরাঞ্চল — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "শরীয়তপুর"
 date: 2026-11-03
-description: "শরীয়তপুর ঘুরে দেখা: পদ্মা সেতুর জাজিরা প্রান্ত, চর, সুরেশ্বর দরবার, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
+description: "শরীয়তপুর জেলার দর্শনীয় স্থান: পদ্মা সেতুর জাজিরা প্রান্ত, চর, সুরেশ্বর দরবার, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sureswar_Darbar_Sharif_(02).jpg?width=900"
 cover_credit: "সুরেশ্বর দরবার শরীফ, নড়িয়া, শরীয়তপুর — ছবি: Md Saiful Islam Khan (Aopu), Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sureswar_Darbar_Sharif_(02).jpg)"
 popular: false

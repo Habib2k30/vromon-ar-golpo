@@ -1,9 +1,9 @@
 ---
-title: "নওগাঁ ঘুরে দেখা: পাহাড়পুর, কুসুম্বা মসজিদ — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "নওগাঁ জেলার দর্শনীয় স্থান: পাহাড়পুর, কুসুম্বা মসজিদ — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "নওগাঁ"
 date: 2026-11-25
-description: "নওগাঁ ঘুরে দেখা: পাহাড়পুর সোমপুর মহাবিহার, কুসুম্বা মসজিদ, আলতাদীঘি, পতিসর, যাতায়াত, হোটেল ও খরচ।"
+description: "নওগাঁ জেলার দর্শনীয় স্থান: পাহাড়পুর সোমপুর মহাবিহার, কুসুম্বা মসজিদ, আলতাদীঘি, পতিসর, যাতায়াত, হোটেল ও খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kusumba_Mosque,_Naogaon.jpg?width=900"
 cover_credit: "কুসুম্বা দিঘির পাড়ে কুসুম্বা মসজিদ — ছবি: Asm sultan, CC BY-SA 4.0(Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kusumba_Mosque,_Naogaon.jpg)"
 popular: true

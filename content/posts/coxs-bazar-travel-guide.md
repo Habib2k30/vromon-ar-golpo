@@ -1,10 +1,10 @@
 ---
-title: "কক্সবাজার ভ্রমণ গাইড: সমুদ্র সৈকত, হিমছড়ি, ইনানী, মেরিন ড্রাইভ — যাতায়াত ও খরচ"
+title: "কক্সবাজার জেলার দর্শনীয় স্থান: সমুদ্র সৈকত, হিমছড়ি, ইনানী, মেরিন ড্রাইভ — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "কক্সবাজার"
 date: 2026-12-16
 published: 2026-12-16T16:00
-description: "কক্সবাজার ভ্রমণ গাইড: লাবণী-সুগন্ধা-কলাতলী সৈকত, হিমছড়ি, ইনানী, মেরিন ড্রাইভ, মহেশখালী, রামু, সেন্ট মার্টিন সতর্কতা, যাতায়াত, হোটেল ও ৩ দিন ২ রাতের আনুমানিক খরচ।"
+description: "কক্সবাজার জেলার দর্শনীয় স্থান: লাবণী-সুগন্ধা-কলাতলী সৈকত, হিমছড়ি, ইনানী, মেরিন ড্রাইভ, মহেশখালী, রামু, সেন্ট মার্টিন সতর্কতা, যাতায়াত, হোটেল ও ৩ দিন ২ রাতের আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s_Bazar_sea_Beach_%28evening_sunset%29.jpg?width=900"
 cover_credit: "কক্সবাজার সমুদ্র সৈকত — ছবি: Thomas Faraday, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Cox%27s_Bazar_sea_Beach_(evening_sunset).jpg)"
 popular: true

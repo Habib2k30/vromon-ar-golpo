@@ -1,9 +1,9 @@
 ---
-title: "কুমিল্লা ঘুরে দেখা: ময়নামতি, শালবন বিহার — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "কুমিল্লা জেলার দর্শনীয় স্থান: ময়নামতি, শালবন বিহার — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "কুমিল্লা"
 date: 2026-12-01
-description: "কুমিল্লা ঘুরে দেখা: শালবন বিহার, ময়নামতি জাদুঘর, ওয়ার সিমেট্রি, ধর্মসাগর, যাতায়াত, খরচ ও হোটেল।"
+description: "কুমিল্লা জেলার দর্শনীয় স্থান: শালবন বিহার, ময়নামতি জাদুঘর, ওয়ার সিমেট্রি, ধর্মসাগর, যাতায়াত, খরচ ও হোটেল।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Maynamaiti_museum.jpg"
 cover_credit: "ময়নামতি জাদুঘর, কোটবাড়ি — ছবি: Bhfaisal427, CC BY-SA 4.0 — Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Maynamaiti_museum.jpg)"
 popular: false

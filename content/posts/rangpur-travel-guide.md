@@ -1,9 +1,9 @@
 ---
-title: "রংপুর ঘুরে দেখা: তাজহাট রাজবাড়ি, পায়রাবন্দ — যাওয়ার উপায়, থাকা আর খরচের সব তথ্য"
+title: "রংপুর জেলার দর্শনীয় স্থান: তাজহাট রাজবাড়ি, পায়রাবন্দ — যাওয়ার উপায় ও খরচ"
 category: "জেলা গাইড"
 district: "রংপুর"
 date: 2026-11-20
-description: "রংপুর ঘুরে দেখা: তাজহাট রাজবাড়ি, পায়রাবন্দ, কারমাইকেল কলেজ, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
+description: "রংপুর জেলার দর্শনীয় স্থান: তাজহাট রাজবাড়ি, পায়রাবন্দ, কারমাইকেল কলেজ, যাতায়াত, হোটেল ও খরচসহ সব দরকারি তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Begum_Rokeya_statue.jpg"
 cover_credit: "পায়রাবন্দে বেগম রোকেয়া স্মৃতিকেন্দ্রে বেগম রোকেয়ার ভাস্কর্য — ছবি: Auyon, Wikimedia Commons, CC BY 2.5 (ভাস্কর্য: আইভি জামান) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Begum_Rokeya_statue.jpg)"
 popular: false

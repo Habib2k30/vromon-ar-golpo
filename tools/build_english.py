@@ -579,7 +579,9 @@ def english_desc(bn_rel, title):
                 f"{place} parks & recreation, Bangladesh — where to go, what to do, "
                 "how to get there and approximate costs. Verify before visiting.")
         if category == "জেলা গাইড":
-            place = district_en or _slug_title(slug[:-13] if slug.endswith("-travel-guide") else slug)
+            # বিরিশিরি/কুয়াকাটা/সোনারগাঁও-এর মতো জায়গার গাইডে জেলার নাম নয়,
+            # জায়গার নাম — না হলে জেলা গাইডের সঙ্গে description হুবহু মিলে যায়
+            place = _slug_title(slug[:-13] if slug.endswith("-travel-guide") else slug)
             return _fit_desc(
                 f"{place} travel guide, Bangladesh — places to see, how to get "
                 f"there, hotels, food and approximate costs in {place} district. "
