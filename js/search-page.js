@@ -109,7 +109,7 @@
     heading.textContent = "“" + query + "”";
     highlightMap(null);
     document.title = "আপনি খুঁজেছেন — " + query + " | ভ্রমণ আর গল্প";
-    count.textContent = "খুঁজছি… এক মুহূর্ত";
+    count.textContent = "সার্চ তৈরি হচ্ছে… এক মুহূর্ত";
 
     var found = [], activeType = "", shown = PAGE, loaded = false;
 

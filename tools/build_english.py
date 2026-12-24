@@ -32,6 +32,7 @@ DISTRICTS = {
     "কুড়িগ্রাম": "Kurigram", "গাইবান্ধা": "Gaibandha", "লালমনিরহাট": "Lalmonirhat",
     "নীলফামারী": "Nilphamari", "পঞ্চগড়": "Panchagarh", "ঠাকুরগাঁও": "Thakurgaon",
     "ময়মনসিংহ": "Mymensingh", "জামালপুর": "Jamalpur", "নেত্রকোণা": "Netrokona",
+    "নেত্রকোনা": "Netrokona",
     "শেরপুর": "Sherpur",
 }
 PHRASES = {
@@ -49,7 +50,7 @@ PHRASES = {
     "ভ্রমণ আর গল্পের সাথে যোগাযোগের সবচেয়ে সহজ উপায় ইমেইল ও আমাদের সামাজিক মাধ্যমগুলো।": "The easiest way to contact Vromon Ar Golpo is by email and our social media.",
     "আমাদের ইমেইল —": "Our email —",
     "। প্রশ্ন, পরামর্শ, তথ্য সংশোধনের অনুরোধ কিংবা ব্যবসায়িক যোগাযোগের জন্য সরাসরি ইমেইল পাঠাতে পারেন। উত্তর পেতে কিছুটা সময় লাগতে পারে।": ". For questions, suggestions, correction requests or business enquiries, email us directly. A reply may take some time.",
-    "ইমেইল": "Email", "জেলা গাইড": "District Guides", "জেলা": "Districts",
+    "ইমেইল": "Email", "জেলা গাইড": "District Guide", "জেলা": "District",
     "বিভাগ": "Division", "প্রোফাইল": "Profile", "মানচিত্র": "Map",
     "খুঁজুন": "Search", "সাইটে খুঁজুন": "Search the site", "🔍 সার্চ": "🔍 Search",
     "পড়ুন →": "Read →", "পড়ুন": "Read", "বিস্তারিত পড়ুন →": "Read details →",
@@ -409,7 +410,7 @@ PHRASES = {
     "Google Maps-এ দেখুন": "View on Google Maps",
     "ভাড়া জানতে কল করুন": "Call for the rate",
     "ওয়েবসাইট": "Website", "মোট": "Total",
-    "কোথা থেকে": "From", "কোথায়": "To",
+    "কোথা থেকে": "From", "কোথায়": "Where",
     # পরিচিত জায়গা
     "কুয়াকাটা": "Kuakata", "সাজেক": "Sajek", "শ্রীমঙ্গল": "Sreemangal",
     "সুন্দরবন": "Sundarbans", "সেন্ট মার্টিন": "Saint Martin",
@@ -420,16 +421,201 @@ PHRASES.update(DISTRICTS)
 # বিভাগের নাম: "ঢাকা বিভাগ" -> "Dhaka Division"
 for _bn, _en in DISTRICTS.items():
     PHRASES[f"{_bn} বিভাগ"] = f"{_en} Division"
-_SORTED = sorted(PHRASES.items(), key=lambda kv: -len(kv[0]))
+    # সম্বন্ধ/অধিকরণ রূপ: ঢাকার/ঢাকায়, মুন্সীগঞ্জের/মুন্সীগঞ্জে — নাহলে
+    # শব্দের মাঝখানে English বসে "Districtsর"-জাতীয় ভাঙা শব্দ হতো
+    for _suf in ("ের", "র", "য়", "তে", "ে"):
+        PHRASES.setdefault(f"{_bn}{_suf}", _en)
 
+# অডিট ২০২৬-১২-২৪: মেনু/বাটন/টুলের label ও সাধারণ UI শব্দের অভিধান।
+# শুধু পুরো শব্দ মিললেই অনুবাদ হয় (নিচে boundary দেখুন), তাই শব্দের
+# মাঝখানে English বসে Mayনু / Trip planার / Hotelsগুলো আর হবে না;
+# অভিধানে নেই এমন বাংলা লেখা বাংলা-ই থাকে (Google Translate দেখাবে)।
+EXTRA_PHRASES = {
+    # মেনু / aria-label / header-footer
+    "মেনু": "Menu", "মেনু খুলুন": "Open menu", "প্রধান মেনু": "Main menu",
+    "আরও মেনু": "More menu", "মোবাইল মেনু": "Mobile menu",
+    "অন্যান্য লিংক": "Other links", "লিংক": "Link",
+    "ফেসবুক গ্রুপ": "Facebook Group", "ফেসবুক": "Facebook",
+    "টিকটক": "TikTok", "ইউটিউব": "YouTube", "ইউটিউব চ্যানেল": "YouTube channel",
+    "নোটিফিকেশন": "Notifications", "ভাষা": "Language", "বাংলা": "Bangla",
+    "গুগল প্লে স্টোর": "Google Play Store", "RSS ফিড": "RSS feed",
+    "🔍 জায়গা, হোটেল, ট্রেন, বাস — বাংলা/English/Banglish":
+        "🔍 Place, hotel, train, bus — English/Bangla/Banglish",
+    "জায়গা": "Place", "ট্রেন": "Train", "বাস": "Bus", "লঞ্চ": "Launch",
+    "বাসের রুট": "Bus route", "রুট": "Route", "থেকে": "from",
+    "ও": "and", "এবং": "and", "আরও": "More", "সব": "All",
+    "সব জেলা": "All districts", "সব বিভাগ": "All divisions",
+    "৬৪ জেলা": "64 districts", "৬৪টি জেলা": "64 districts",
+    "কোথায় যাবেন": "Where will you go", "কোথা থেকে যাবেন": "Where will you start from",
+    "বাংলাদেশ কতটা চেনেন?": "How well do you know Bangladesh?",
+    # ক্যাটাগরি
+    "বাসের তথ্য": "Bus Information", "লঞ্চের তথ্য": "Launch Information",
+    "ঘোষণা": "Announcement", "বিখ্যাত": "Famous", "সেরা": "Best",
+    "প্রধান": "Main", "বিশেষ": "Special", "সাধারণ": "General",
+    "নতুন": "New", "পরের": "Next", "আগের": "Previous",
+    # বিভক্তি-সহ সাধারণ শব্দ
+    "জেলার": "district", "জেলায়": "district", "জেলাতে": "district",
+    "জেলাগুলো": "districts", "জেলাগুলোর": "districts",
+    "হোটেলের": "hotel", "হোটেলে": "hotel",
+    "হোটেলগুলো": "hotels", "হোটেলগুলোর": "hotels",
+    "পোস্টের": "post", "পোস্টগুলো": "posts", "গাইডের": "guide",
+    "গাইডগুলো": "guides", "টুলের": "tool", "টুলগুলো": "tools", "টুলস": "tools",
+    "মেনুর": "menu", "প্ল্যানার": "Planner", "প্ল্যান": "plan",
+    "কার্ডের": "card", "কার্ডে": "card", "ছবির": "photo", "ছবিতে": "photo",
+    "ছবিগুলো": "photos", "নামের": "name", "জায়গার": "place",
+    "জায়গাগুলো": "places", "জায়গায়": "place", "এলাকার": "area",
+    "এলাকায়": "area", "খাবারের": "food", "খাবারগুলো": "foods",
+    "বিভাগের": "division", "বিভাগগুলো": "divisions", "মাসের": "month",
+    "বছরের": "year", "দিনের": "day", "সময়ের": "time", "খরচের": "cost",
+    "ভাড়ার": "fare", "রুটের": "route", "স্টেশনের": "station",
+    "নম্বরের": "number", "তথ্যের": "information", "গল্পের": "story",
+    "ভ্রমণের": "travel", "ভ্রমণে": "travel", "বাংলাদেশের": "Bangladesh",
+    "বাংলাদেশে": "Bangladesh", "কক্সবাজারের": "Cox's Bazar",
+    "সাজেকের": "Sajek", "শ্রীমঙ্গলের": "Sreemangal",
+    "সুন্দরবনের": "Sundarbans", "কুয়াকাটার": "Kuakata", "লালবাগের": "Lalbagh",
+    # টুল পেজের chrome / বাটন / label
+    "▶ এখনই ব্যবহার করুন": "▶ Use it now", "▶ টুলটি ব্যবহার করুন": "▶ Use this tool",
+    "✨ সব স্মার্ট টুলস": "✨ All Smart Tools",
+    "✨ ৫৩টি স্মার্ট টুলের একটি": "✨ One of 53 smart tools",
+    "🆓 সম্পূর্ণ ফ্রি": "🆓 Completely free",
+    "এই গ্রুপের সব টুল →": "All tools in this group →", "আরও টুল": "more tools",
+    "আগের ও পরের টুল": "Previous and next tool",
+    "লগইন থাকলে অ্যাকাউন্টের নাম আসবে": "Your account name appears when logged in",
+    "📋 ক্যাপশন কপি": "📋 Copy caption", "ক্যাপশন": "Caption", "কপি": "Copy",
+    "ডাউনলোড": "Download", "শেয়ার": "Share", "আপলোড": "Upload",
+    "ছবি আপলোড করুন": "Upload a photo",
+    "নিজের ছবি আপলোড করুন": "Upload your own photo",
+    "বন্ধ করুন": "Close", "বেছে নিন": "Choose", "পছন্দ করুন": "Choose",
+    "জেলা বেছে নিন": "Choose a district", "জায়গা বেছে নিন": "Choose a place",
+    "জায়গা বাছুন": "Choose a place", "জেলা পছন্দ করুন…": "Choose a district…",
+    "বিভাগ পছন্দ করুন": "Choose a division",
+    "তারিখ": "Date", "মাস": "Month", "বছর": "Year", "দিন": "Day",
+    "নাম": "Name", "কার্ডে নাম": "Name on the card",
+    "জায়গার নাম": "Place name", "শিরোনাম": "Title", "যেমন": "e.g.",
+    "খালি রাখলে বেছে নেওয়া জায়গা": "Leave blank to use the chosen place",
+    "খালি রাখলে বেছে নেওয়া জেলা": "Leave blank to use the chosen district",
+    "খালি রাখলে গাইডের আনুমানিক খরচ": "Leave blank for the guide's approximate cost",
+    "কতদিনের ভ্রমণ?": "How many days is the trip?", "কয় দিন": "How many days",
+    "মোট বাজেট (টাকা)": "Total budget (taka)", "বাজেট": "Budget",
+    "টাকা": "taka", "নিজের বাজেট (ঐচ্ছিক, ৳)": "Your own budget (optional, ৳)",
+    "ঐচ্ছিক": "optional", "ট্রিপের নাম": "Trip name", "ট্রিপ": "Trip",
+    "যেকোনো": "Any", "যেকোনো জায়গা": "Any place",
+    "যেকোনো স্টেশন": "Any station", "স্টেশন": "Station",
+    "🎲 এলোমেলো": "🎲 Random", "এলোমেলো": "Random",
+    "নামের ক্রমে": "By name", "নতুন আগে": "Newest first",
+    "তথ্যের সূত্র ও যাচাই": "Sources & verification", "রিসেট করুন": "Reset",
+    "পেজটি পাওয়া যায়নি (404)": "Page not found (404)",
+    "এই ওয়েবসাইটে যা পাবেন": "What you will find on this website",
+    "উক্তি": "Quote", "কয়েক ঘণ্টা": "A few hours", "অর্ধেক দিন": "Half a day",
+    "একদিন": "One day", "পাহাড়": "Hill", "সমুদ্র": "Sea",
+    "🌊 সমুদ্র": "🌊 Sea", "⛰️ পাহাড়": "⛰️ Hill",
+    "সূর্যাস্ত": "Sunset", "🌅 সূর্যাস্ত": "🌅 Sunset", "সূর্যোদয়": "Sunrise",
+    "নিজের জেলা": "Your district", "🔔 অ্যালার্ট চালু করুন": "🔔 Turn on alerts",
+    "অ্যালার্ট": "Alert", "চালু করুন": "Turn on",
+    "🔗 বন্ধুদের ভোটের লিংক পাঠান": "🔗 Send friends the voting link",
+    "বন্ধুদের": "Friends", "পাঠান": "Send",
+    "⚔️ চ্যালেঞ্জ লিংক পাঠান": "⚔️ Send the challenge link",
+    "চ্যালেঞ্জ": "Challenge", "রুম কোড": "Room code", "কোড": "Code",
+    "গল্পের শিরোনাম": "Story title",
+    "⬇️ ছবি ডাউনলোড / শেয়ার": "⬇️ Download / share the photo",
+    "⬇️ কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the card",
+    "⭐ +১০ পয়েন্ট নিন": "⭐ Get +10 points",
+    "দেখুন": "See", "বিস্তারিত": "Details", "বিস্তারিত দেখুন": "See details",
+    "📖 বিস্তারিত পোস্ট পড়ুন →": "📖 Read the full post →",
+    "পোস্ট পড়ুন": "Read the post",
+    # ট্রেন/বাস পেজের label
+    "বিরতি": "Stop", "মিনিট": "minutes", "ঘণ্টা": "hours", "সময়": "Time",
+    "যাচাই করুন": "Verify", "সময় যাচাই করুন": "Verify the time",
+    "বিরতি কত মিনিট — যাচাই করুন": "How long is the stop — please verify",
+    "কাউন্টার": "Counter", "বোর্ডিং": "Boarding",
+    "কাউন্টার/বোর্ডিং এলাকা:": "Counter/boarding area:",
+    "নন-এসি ভাড়া (আনুমানিক)": "Non-AC fare (approx.)",
+    "এসি ভাড়া (আনুমানিক)": "AC fare (approx.)", "এসি": "AC", "নন-এসি": "Non-AC",
+    "ভাড়া": "Fare", "কোন বাস নেবেন:": "Which bus to take:",
+    "ভাড়া কাউন্টারে যাচাই করে নিন": "Verify the fare at the counter",
+    "📞 কাউন্টার ও হেল্পলাইন নম্বর দেখুন": "📞 See counter & helpline numbers",
+    "হেল্পলাইন": "Helpline", "নম্বর": "Number",
+    "নম্বর বদলাতে পারে — কল করে সময় ও আসন যাচাই করে নিন।":
+        "Numbers can change — call to verify the time and seat.",
+    "পথে পড়ে:": "Stops on the way:", "ছাড়ার সময়": "Departure time",
+    "অপারেটর": "Operator",
+    "তারিখভেদে বদলায় — কাউন্টার বা অনলাইনে যাচাই করুন।":
+        "Varies by operator and date — verify at the counter or online.",
+    "যাওয়া": "Outbound", "ফেরা": "Return",
+    "🚉 কোন কোন স্টেশনে দাঁড়ায়": "🚉 Stations it stops at",
+    "(প্রধান স্টপেজ)": "(main stops)", "স্টপেজ": "stops",
+    "🚉 রুট লাইন দেখুন": "🚉 See the route line",
+    "যাওয়া পথে — সব স্টপেজ ও সময় (আনুমানিক)": "Outbound — all stops & times (approx.)",
+    "শুরুর স্টেশন": "Starting station", "শেষ স্টেশন": "Last station",
+    "🎫 শ্রেণি ও ভাড়া": "🎫 Class & fares", "শ্রেণি": "Class",
+    "কোন স্টেশন থেকে ছাড়ে:": "Departs from:",
+    "আনুমানিক ছাড়ার সময়:": "Approx. departure time:",
+    "শোভন চেয়ার": "Shovon Chair", "স্নিগ্ধা": "Snigdha", "এসি সিট": "AC Seat",
+    "একমুখী": "one-way", "আনুমানিক ভাড়া (একমুখী)": "Approximate fare (one-way)",
+    "প্রতিদিন চলে": "Runs daily", "✅ প্রতিদিন চলে": "✅ Runs daily",
+    "🗓️ সারা বছর": "🗓️ All year", "দাম": "Price",
+    "💰 দাম জায়গাভেদে বদলায় — কেনার আগে যাচাই করে নিন":
+        "💰 Prices vary by place — verify before buying",
+    "দাম যাচাই করুন": "Verify the price", "এলাকা:": "Area:",
+    "কেন্দ্রীয় হেল্পলাইন": "Central helpline", "হটলাইন": "Hotline",
+    "হেড অফিস": "Head office", "রোড": "Road",
+    "⏱️ সময় কাউন্টারে যাচাই করে নিন": "⏱️ Verify the time at the counter",
+    # পোস্টের সাধারণ শিরোনাম
+    "কী কী দেখবেন": "What to see", "বুকিং টিপস ও সতর্কতা": "Booking tips & warnings",
+    "যাওয়ার উপায়": "How to get there", "খরচ": "Cost", "থাকা": "Stay",
+    "খাওয়া": "Food", "দেখার জায়গা": "Places to see",
+    "ঘুরে দেখার জায়গা": "Places to visit", "সতর্কতা": "Warning",
+    "টিপস": "Tips", "বুকিং": "Booking",
+    # পরিচিত জায়গা (header/route label-এ আসে)
+    "মাওয়া": "Mawa", "কমলাপুর": "Kamalapur", "ঢাকা কমলাপুর": "Dhaka Kamalapur",
+    "গুলিস্তান": "Gulistan", "সায়েদাবাদ": "Sayedabad", "গাবতলী": "Gabtoli",
+    "মহাখালী": "Mohakhali", "আরামবাগ": "Arambagh", "কল্যাণপুর": "Kalyanpur",
+    "উত্তরা": "Uttara", "মিরপুর": "Mirpur", "ধানমন্ডি": "Dhanmondi",
+    "মতিঝিল": "Motijheel", "যাত্রাবাড়ী": "Jatrabari", "টঙ্গী": "Tongi",
+    "জয়দেবপুর": "Joydebpur", "সেন্টমার্টিন": "Saint Martin",
+    "রাঙামাটি": "Rangamati",
+    # aria-label / placeholder-এর সাধারণ বাক্য
+    "ভ্রমণ করি, গল্প লিখি, স্মৃতি গড়ি": "Travel, write the story, keep the memory",
+    "বা": "or", "গন্তব্য": "Destination", "শব্দ": "word",
+    "সর্বশেষ": "Latest", "টি": "", "মাঝে": "via",
+    "ভ্রমণ পোস্টার কার্ড বানান": "Make a travel poster card",
+    "🤖 প্ল্যান বানান": "🤖 Make a plan", "প্ল্যান কপি করুন": "Copy the plan",
+    "📋 প্ল্যান কপি করুন": "📋 Copy the plan", "কপি করুন": "Copy",
+    "জানুন": "Find out", "খুলুন": "Open", "নমুনা প্রশ্ন": "Sample question",
+    "নমুনা": "Sample", "প্রশ্ন": "Question",
+    "ফেসবুকে শেয়ার করুন": "Share on Facebook", "ফেসবুকে শেয়ার": "Share on Facebook",
+    "হোয়াটসঅ্যাপে শেয়ার করুন": "Share on WhatsApp",
+    "হোয়াটসঅ্যাপে শেয়ার": "Share on WhatsApp", "লিংক কপি করুন": "Copy link",
+    "স্টেশন উল্টে দিন": "Swap stations", "উল্টে দিন": "Swap",
+    "স্টার": "star", "রেটিং": "rating", "রেটিং দিন": "rating",
+    "এই এলাকায় আরও দেখুন": "See more in this area",
+    "যাত্রা শুরুর জেলা": "Starting district", "গন্তব্য জেলা": "Destination district",
+    "ভ্রমণের ধরন": "Trip type", "ধরন": "type",
+    "কোথায় যেতে চান?": "Where do you want to go?",
+    "ঢাকা থেকে বান্দরবান — সতর্কতা: কিছু এলাকায় ভ্রমণে নিষেধাজ্ঞা আছে, যাওয়ার আগে জেলা প্রশাসনের নোটিশ দেখুন":
+        "Dhaka to Bandarban — Warning: travel is restricted in some areas, check the district administration notice before travelling",
+}
+PHRASES.update(EXTRA_PHRASES)
 
+# পুরো-শব্দ মিল: অভিধানের লেখার আগে/পরে বাংলা অক্ষর থাকলে অনুবাদ নয়
+# (মেনু-তে "মে" -> May হবে না, হোটেলগুলো-তে "হোটেল" -> Hotels হবে না)।
+# লম্বা phrase আগে, যাতে "জেলা গাইড" জেতে "জেলা"-র আগে।
+_BN_CHAR = r"[\u0980-\u09FF\u200c\u200d]"
+_PHRASE_RE = re.compile(
+    r"(?<!" + _BN_CHAR + r")(" +
+    "|".join(re.escape(k) for k in sorted(PHRASES, key=len, reverse=True)) +
+    r")(?!" + _BN_CHAR + r")")
+
+import functools
+
+@functools.lru_cache(maxsize=16384)
 def translate_text(s):
     if not re.search(r"[\u0980-\u09FF]", s):
         return s
-    for bn, en in _SORTED:
-        if bn in s:
-            s = s.replace(bn, en)
-    return s.translate(BN_DIGITS)
+    s = _PHRASE_RE.sub(lambda m: PHRASES[m.group(1)], s)
+    s = s.translate(BN_DIGITS)
+    # "৫টি" -> "5" (অঙ্কের গায়ে লেগে থাকা টি/টা)
+    return re.sub(r"(?<=\d)(?:টি|টা)(?![\u0980-\u09FF])", "", s)
 
 
 # অডিট ২০২৬-১২-২১: English পেজের title/description পরিষ্কার English হবে
@@ -473,7 +659,8 @@ _STATIC_EN_TITLES = {
     "posts/index.html": "All Travel Posts & Guides | Vromon Ar Golpo",
 }
 _SLUG_WORDS = {"coxs": "Cox's", "st": "St.", "bd": "Bangladesh", "gi": "GI",
-               "saint": "Saint", "martin": "Martin"}
+               "saint": "Saint", "martin": "Martin", "ai": "AI", "ar": "AR",
+               "qr": "QR", "pdf": "PDF", "hd": "HD"}
 
 _SLUG_SMALL = {"and", "of", "the", "in", "on", "at", "to"}
 
@@ -505,6 +692,11 @@ def english_title(bn_rel):
             return f"{_slug_title(slug[:-6])} Parks & Recreation — Where to Go & Costs"
         title = f"{_slug_title(slug)} — How to Get There, Costs & What to See"
         return title if len(title) <= 72 else f"{_slug_title(slug)} — Travel Guide & Costs"
+    # তালিকার বাইরের যেকোনো পেজেও title/meta পরিষ্কার English হবে,
+    # বাংলা-English মেশানো ভাঙা বাক্য নয়
+    if bn_rel.endswith(".html"):
+        name = _slug_title(bn_rel.rsplit("/", 1)[-1][:-5])
+        return f"{name} | Vromon Ar Golpo" if name else "Vromon Ar Golpo"
     return None
 
 # অডিট ২০২৬-১২-২২: প্রতিটি English পোস্টের meta/OG/Twitter description
@@ -692,6 +884,97 @@ def rewrite_url(url, bn_rel, en_rel):
     return rel + query + frag
 
 
+_CATEGORY_EN = {
+    "জেলা গাইড": "District guide", "হোটেল ও রিসোর্ট": "Hotels & resorts",
+    "দর্শনীয় স্থান": "Place to visit", "ভ্রমণ টিপস": "Travel tips",
+    "বিশ্বভ্রমণ": "World travel",
+}
+_MONTHS_EN = ["January", "February", "March", "April", "May", "June",
+              "July", "August", "September", "October", "November", "December"]
+
+
+def english_summary_block(bn_rel, prefix):
+    """English পোস্ট পেজের শুরুতে পরিষ্কার English সারসংক্ষেপ।
+
+    মূল গাইড বাংলা-ই থাকে (নিচে, Google Translate-এ English দেখায়) —
+    সেটা লুকানো হয় না, স্পষ্ট করে বলা হয় এবং বাংলা মূল লেখার বাটন থাকে।
+    তথ্য শুধু frontmatter/slug থেকে, বানানো দাম/ফোন/তথ্য নয়।"""
+    if not (bn_rel.startswith("posts/") and bn_rel.endswith(".html")):
+        return ""
+    slug = bn_rel[len("posts/"):-5]
+    if slug == "index" or slug.startswith("category-"):
+        return ""
+    meta = _post_frontmatter(slug)
+    category = meta.get("category", "")
+    district_bn = re.sub(r"\s*\(.*?\)\s*$", "", meta.get("district", "")).strip()
+    district_en = DISTRICTS.get(district_bn, "")
+    place = _DESC_NAME_OVERRIDE.get(slug) or _slug_title(
+        slug[:-13] if slug.endswith("-travel-guide") else
+        slug[:-7] if slug.endswith("-hotels") else
+        slug[:-6] if slug.endswith("-parks") else slug)
+    if category == "হোটেল ও রিসোর্ট" or slug.endswith("-hotels"):
+        count_m = re.search(r"\((\d+)টি\)", (meta.get("title", "")).translate(BN_DIGITS))
+        count = f"{count_m.group(1)} places with " if count_m else ""
+        summary = (f"Hotels and resorts in {district_en or place} district, "
+                   f"Bangladesh — {count}phone numbers, addresses and "
+                   "approximate room rates. Call the hotel to verify the "
+                   "rate and availability before you book.")
+    elif slug.endswith("-parks"):
+        summary = (f"Parks and recreation spots in {district_en or place} "
+                   "district, Bangladesh — where to go, what to do there, "
+                   "how to get there and approximate costs.")
+    elif category == "জেলা গাইড":
+        where = f"{district_en or place} district"
+        summary = (f"This is the {place} travel guide for {where} in "
+                   "Bangladesh — the main places to visit, how to get "
+                   "there, where to stay, what to eat and an approximate "
+                   "budget, all in one place.")
+    elif category == "বিশ্বভ্রমণ":
+        summary = (f"A {place} travel guide from Bangladesh — places to "
+                   "see, how to get there and an approximate budget. "
+                   "Check the current visa rules and fares before you travel.")
+    elif category == "ভ্রমণ টিপস":
+        summary = (f"{place} — practical Bangladesh travel tips from "
+                   "Vromon Ar Golpo, with planning notes and approximate costs.")
+    elif district_en:
+        summary = (f"{place} is a place to visit in {district_en} district, "
+                   "Bangladesh. This guide covers what to see there, how "
+                   "to get there, the best time to visit and approximate costs.")
+    else:
+        summary = (f"{place}, Bangladesh — what to see, how to get there, "
+                   "the best time to visit and approximate costs.")
+    facts = []
+    if district_en:
+        facts.append(("District", f"{district_en}, Bangladesh"))
+    if category in _CATEGORY_EN:
+        facts.append(("Category", _CATEGORY_EN[category]))
+    date_m = re.match(r"(\d{4})-(\d{2})-(\d{2})", meta.get("date", ""))
+    if date_m:
+        facts.append(("Published", f"{int(date_m.group(3))} "
+                      f"{_MONTHS_EN[int(date_m.group(2)) - 1]} {date_m.group(1)}"))
+    facts.append(("Author", "Md Ahosan Habib Emon"))
+    facts_html = "".join(
+        f'<li><strong>{k}:</strong> {v}</li>' for k, v in facts)
+    bangla_url = f"{prefix}posts/{slug}"
+    return (
+        '<section class="en-summary" lang="en" '
+        'style="border:1px solid #c9d8ee;background:#f2f7ff;border-radius:14px;'
+        'padding:18px 20px;margin:22px auto;max-width:860px">'
+        '<h2 style="margin:0 0 8px">English summary</h2>'
+        f'<p style="margin:0 0 10px">{summary} Prices, routes and opening '
+        'times can change, so please verify the latest information before '
+        'you travel.</p>'
+        f'<ul style="margin:0 0 12px;padding-left:20px">{facts_html}</ul>'
+        '<p style="margin:0 0 12px">The full guide below is written in '
+        'Bangla. Your browser can translate it automatically, or you can '
+        'read the original:</p>'
+        f'<p style="margin:0"><a href="{bangla_url}" '
+        'style="display:inline-block;background:#0d47a1;color:#fff;'
+        'padding:10px 18px;border-radius:999px;text-decoration:none;'
+        'font-weight:700">Read full guide in Bangla →</a></p>'
+        '</section>\n')
+
+
 def mirror_page(bn_rel):
     src = ROOT / bn_rel
     en_rel = "en/" + bn_rel
@@ -762,8 +1045,49 @@ def mirror_page(bn_rel):
         chunk = re.sub(r">([^<]+)<", lambda m: ">" + translate_text(m.group(1)) + "<", chunk)
         chunks[i] = chunk
     txt = "".join(chunks)
-    # title suffix English
-    txt = txt.replace(" | Vromon Ar Golpo</title>", " | Vromon Ar Golpo</title>")
+    # অডিট ২০২৬-১২-২৪: H1 / hero বিবরণ / JSON-LD / og:image:alt
+    # পরিষ্কার English হবে — বাংলা রয়ে গেলে template শিরোনাম বসবে
+    # (আগে H1 হতো "Munshiganj Districtsর Places to Visit: ইদ্রাকপুর…")
+    if _en_title:
+        import html as _html
+        _h1_en = _html.escape(_en_title.split(" | ")[0], quote=False)
+        _desc_en = _html.escape(english_desc(bn_rel, _en_title), quote=True)
+
+        def _clean_h1(m):
+            inner = re.sub(r"<[^>]+>", "", m.group(2))
+            if re.search(r"[\u0980-\u09FF]", inner):
+                return m.group(1) + _h1_en + m.group(3)
+            return m.group(0)
+        txt = re.sub(r"(<h1[^>]*>)(.*?)(</h1>)", _clean_h1, txt, count=1, flags=re.S)
+
+        def _clean_sub(m):
+            if re.search(r"[\u0980-\u09FF]", re.sub(r"<[^>]+>", "", m.group(2))):
+                return m.group(1) + _desc_en + m.group(3)
+            return m.group(0)
+        txt = re.sub(r'(<p class="district-hero-sub">)(.*?)(</p>)',
+                     _clean_sub, txt, count=1, flags=re.S)
+        # JSON-LD headline/description (script-এর ভেতরে বলে ওপরে অনুবাদ হয়নি)
+        import json as _json
+        txt = re.sub(r'"headline":\s*"(?:[^"\\]|\\.)*"',
+                     '"headline": ' + _json.dumps(_en_title.split(" | ")[0],
+                                                  ensure_ascii=False),
+                     txt, count=1)
+        txt = re.sub(r'("description":\s*)"(?:[^"\\]|\\.)*"',
+                     lambda m: m.group(1) + _json.dumps(
+                         english_desc(bn_rel, _en_title), ensure_ascii=False),
+                     txt, count=1)
+        for _pat in (r'(<meta property="og:image:alt" content=")[^"]*(")',
+                     r'(<meta name="twitter:image:alt" content=")[^"]*(")'):
+            txt = re.sub(_pat, r"\g<1>" + _html.escape(
+                _en_title.split(" | ")[0], quote=True) + r"\g<2>", txt, count=1)
+    # English পোস্টে English summary + "Read full guide in Bangla" বাটন
+    _summary = english_summary_block(bn_rel, prefix)
+    if _summary:
+        if '<article class="guide-article">' in txt:
+            txt = txt.replace('<article class="guide-article">',
+                              _summary + '<article class="guide-article">', 1)
+        elif "</main>" in txt:
+            txt = txt.replace("</main>", _summary + "</main>", 1)
     out = ROOT / en_rel
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(txt, encoding="utf-8")

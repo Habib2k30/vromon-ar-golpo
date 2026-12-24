@@ -5,7 +5,7 @@ district: "বান্দরবান"
 date: 2026-12-16
 description: "বান্দরবান জেলার দর্শনীয় স্থান: নীলগিরি, বগালেক, কেওক্রাডং, যাতায়াত, খরচ ও হোটেলসহ পূর্ণাঙ্গ তথ্য।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/View%20beside%20Keokradong%2008.jpg?width=900"
-cover_credit: "কেওক্রাডংয়ের পাশের দৃশ্য — কেওক্রাডংয়ের পাশের দৃশ্য — ছবি: রকি মাসুম, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:View_beside_Keokradong_08.jpg)"
+cover_credit: "কেওক্রাডংয়ের পাশের দৃশ্য — ছবি: রকি মাসুম, CC BY-SA 4.0 (Wikimedia Commons) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:View_beside_Keokradong_08.jpg)"
 popular: true
 draft: false
 ---

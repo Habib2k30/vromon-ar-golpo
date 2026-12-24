@@ -23,6 +23,47 @@
   }
   var extras = Array.prototype.slice.call(document.querySelectorAll(".bus-extra"));
   var promptEl = document.getElementById("busPrompt");
+  // কাউন্টার নম্বর ও অপারেটর ডিরেক্টরি HTML-এ নেই —
+  // js/bus-details.js প্রথম খোঁজা বা details খোলার সময় lazy আসে।
+  var detailsPromise = null, detailsDone = false;
+  function fillDetails() {
+    var data = window.BUS_DETAILS || {};
+    document.querySelectorAll("[data-detail]").forEach(function (el) {
+      var body = data[el.getAttribute("data-detail")];
+      if (!body || el.getAttribute("data-filled")) return;
+      el.setAttribute("data-filled", "1");
+      if (el.tagName === "DETAILS") el.insertAdjacentHTML("beforeend", body);
+      else el.innerHTML = body;
+    });
+    detailsDone = true;
+  }
+  function loadDetails() {
+    if (detailsDone) return Promise.resolve();
+    if (detailsPromise) return detailsPromise;
+    detailsPromise = new Promise(function (resolve) {
+      var self = document.querySelector('script[src*="js/bus.js"]');
+      var src = self ? self.getAttribute("src").replace("bus.js", "bus-details.js")
+                     : "js/bus-details.js";
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = function () { fillDetails(); resolve(); };
+      s.onerror = function () {
+        detailsPromise = null; // পরের চেষ্টায় আবার লোড হবে
+        document.querySelectorAll("details[data-detail]:not([data-filled])").forEach(function (el) {
+          if (!el.querySelector(".bus-load-fail"))
+            el.insertAdjacentHTML("beforeend",
+              '<p class="bus-load-fail">নম্বর লোড হয়নি — ইন্টারনেট যাচাই করে আবার খুলুন।</p>');
+        });
+        resolve();
+      };
+      document.head.appendChild(s);
+    });
+    return detailsPromise;
+  }
+  document.addEventListener("toggle", function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-detail") && e.target.open)
+      loadDetails();
+  }, true);
   // progressive reveal: একবারে প্রথম ২৪টি কার্ড, বাকি "আরও দেখুন"-এ
   var PAGE = 24, shownLimit = PAGE, moreBtn = null;
   var grid = document.getElementById("busGrid") || (cards[0] && cards[0].parentNode);
@@ -190,6 +231,7 @@
     var q = search ? search.value.trim() : "";
     if (q) ensurePrep();
     var hasQuery = !!(fromRaw || toRaw || q);
+    if (hasQuery) loadDetails();
     // সার্চ-ফার্স্ট (ট্রেন পেজের মতো): শুরুতে শুধু হিরো + খোঁজার অংশ +
     // জনপ্রিয় রুট + প্রম্পট; রুট/নাম পছন্দ করলেই কেবল ওই রুটের বাস ও বাকি সেকশন
     extras.forEach(function (el) {

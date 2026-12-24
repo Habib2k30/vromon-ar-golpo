@@ -17,8 +17,8 @@ CATEGORY_SLUG = {
 }
 
 # জেলার নাম -> slug / বিভাগ (অ্যাডমিনে জেলা পছন্দ করলে ম্যাপ ও হোটেল পেজে বসানোর জন্য)
-DISTRICT_SLUG = {'ঢাকা': 'dhaka', 'গাজীপুর': 'gazipur', 'নারায়ণগঞ্জ': 'narayanganj', 'টাঙ্গাইল': 'tangail', 'কিশোরগঞ্জ': 'kishoreganj', 'মানিকগঞ্জ': 'manikganj', 'মুন্সীগঞ্জ': 'munshiganj', 'নরসিংদী': 'narsingdi', 'ফরিদপুর': 'faridpur', 'গোপালগঞ্জ': 'gopalganj', 'মাদারীপুর': 'madaripur', 'রাজবাড়ী': 'rajbari', 'শরীয়তপুর': 'shariatpur', 'চট্টগ্রাম': 'chattogram', 'কক্সবাজার': 'coxs-bazar', 'বান্দরবান': 'bandarban', 'রাঙ্গামাটি': 'rangamati', 'খাগড়াছড়ি': 'khagrachhari', 'কুমিল্লা': 'cumilla', 'চাঁদপুর': 'chandpur', 'ব্রাহ্মণবাড়িয়া': 'brahmanbaria', 'ফেনী': 'feni', 'নোয়াখালী': 'noakhali', 'লক্ষ্মীপুর': 'lakshmipur', 'খুলনা': 'khulna', 'যশোর': 'jashore', 'কুষ্টিয়া': 'kushtia', 'সাতক্ষীরা': 'satkhira', 'বাগেরহাট': 'bagerhat', 'ঝিনাইদহ': 'jhenaidah', 'মাগুরা': 'magura', 'নড়াইল': 'narail', 'চুয়াডাঙ্গা': 'chuadanga', 'মেহেরপুর': 'meherpur', 'রাজশাহী': 'rajshahi', 'বগুড়া': 'bogura', 'পাবনা': 'pabna', 'সিরাজগঞ্জ': 'sirajganj', 'নওগাঁ': 'naogaon', 'নাটোর': 'natore', 'চাঁপাইনবাবগঞ্জ': 'chapainawabganj', 'জয়পুরহাট': 'joypurhat', 'বরিশাল': 'barishal', 'পটুয়াখালী': 'patuakhali', 'ভোলা': 'bhola', 'বরগুনা': 'barguna', 'পিরোজপুর': 'pirojpur', 'ঝালকাঠি': 'jhalokathi', 'সিলেট': 'sylhet', 'মৌলভীবাজার': 'moulvibazar', 'হবিগঞ্জ': 'habiganj', 'সুনামগঞ্জ': 'sunamganj', 'রংপুর': 'rangpur', 'দিনাজপুর': 'dinajpur', 'কুড়িগ্রাম': 'kurigram', 'গাইবান্ধা': 'gaibandha', 'লালমনিরহাট': 'lalmonirhat', 'নীলফামারী': 'nilphamari', 'পঞ্চগড়': 'panchagarh', 'ঠাকুরগাঁও': 'thakurgaon', 'ময়মনসিংহ': 'mymensingh', 'জামালপুর': 'jamalpur', 'নেত্রকোণা': 'netrokona', 'শেরপুর': 'sherpur'}
-DISTRICT_DIVISION = {'ঢাকা': 'ঢাকা', 'গাজীপুর': 'ঢাকা', 'নারায়ণগঞ্জ': 'ঢাকা', 'টাঙ্গাইল': 'ঢাকা', 'কিশোরগঞ্জ': 'ঢাকা', 'মানিকগঞ্জ': 'ঢাকা', 'মুন্সীগঞ্জ': 'ঢাকা', 'নরসিংদী': 'ঢাকা', 'ফরিদপুর': 'ঢাকা', 'গোপালগঞ্জ': 'ঢাকা', 'মাদারীপুর': 'ঢাকা', 'রাজবাড়ী': 'ঢাকা', 'শরীয়তপুর': 'ঢাকা', 'চট্টগ্রাম': 'চট্টগ্রাম', 'কক্সবাজার': 'চট্টগ্রাম', 'বান্দরবান': 'চট্টগ্রাম', 'রাঙ্গামাটি': 'চট্টগ্রাম', 'খাগড়াছড়ি': 'চট্টগ্রাম', 'কুমিল্লা': 'চট্টগ্রাম', 'চাঁদপুর': 'চট্টগ্রাম', 'ব্রাহ্মণবাড়িয়া': 'চট্টগ্রাম', 'ফেনী': 'চট্টগ্রাম', 'নোয়াখালী': 'চট্টগ্রাম', 'লক্ষ্মীপুর': 'চট্টগ্রাম', 'খুলনা': 'খুলনা', 'যশোর': 'খুলনা', 'কুষ্টিয়া': 'খুলনা', 'সাতক্ষীরা': 'খুলনা', 'বাগেরহাট': 'খুলনা', 'ঝিনাইদহ': 'খুলনা', 'মাগুরা': 'খুলনা', 'নড়াইল': 'খুলনা', 'চুয়াডাঙ্গা': 'খুলনা', 'মেহেরপুর': 'খুলনা', 'রাজশাহী': 'রাজশাহী', 'বগুড়া': 'রাজশাহী', 'পাবনা': 'রাজশাহী', 'সিরাজগঞ্জ': 'রাজশাহী', 'নওগাঁ': 'রাজশাহী', 'নাটোর': 'রাজশাহী', 'চাঁপাইনবাবগঞ্জ': 'রাজশাহী', 'জয়পুরহাট': 'রাজশাহী', 'বরিশাল': 'বরিশাল', 'পটুয়াখালী': 'বরিশাল', 'ভোলা': 'বরিশাল', 'বরগুনা': 'বরিশাল', 'পিরোজপুর': 'বরিশাল', 'ঝালকাঠি': 'বরিশাল', 'সিলেট': 'সিলেট', 'মৌলভীবাজার': 'সিলেট', 'হবিগঞ্জ': 'সিলেট', 'সুনামগঞ্জ': 'সিলেট', 'রংপুর': 'রংপুর', 'দিনাজপুর': 'রংপুর', 'কুড়িগ্রাম': 'রংপুর', 'গাইবান্ধা': 'রংপুর', 'লালমনিরহাট': 'রংপুর', 'নীলফামারী': 'রংপুর', 'পঞ্চগড়': 'রংপুর', 'ঠাকুরগাঁও': 'রংপুর', 'ময়মনসিংহ': 'ময়মনসিংহ', 'জামালপুর': 'ময়মনসিংহ', 'নেত্রকোণা': 'ময়মনসিংহ', 'শেরপুর': 'ময়মনসিংহ'}
+DISTRICT_SLUG = {'ঢাকা': 'dhaka', 'গাজীপুর': 'gazipur', 'নারায়ণগঞ্জ': 'narayanganj', 'টাঙ্গাইল': 'tangail', 'কিশোরগঞ্জ': 'kishoreganj', 'মানিকগঞ্জ': 'manikganj', 'মুন্সীগঞ্জ': 'munshiganj', 'নরসিংদী': 'narsingdi', 'ফরিদপুর': 'faridpur', 'গোপালগঞ্জ': 'gopalganj', 'মাদারীপুর': 'madaripur', 'রাজবাড়ী': 'rajbari', 'শরীয়তপুর': 'shariatpur', 'চট্টগ্রাম': 'chattogram', 'কক্সবাজার': 'coxs-bazar', 'বান্দরবান': 'bandarban', 'রাঙ্গামাটি': 'rangamati', 'খাগড়াছড়ি': 'khagrachhari', 'কুমিল্লা': 'cumilla', 'চাঁদপুর': 'chandpur', 'ব্রাহ্মণবাড়িয়া': 'brahmanbaria', 'ফেনী': 'feni', 'নোয়াখালী': 'noakhali', 'লক্ষ্মীপুর': 'lakshmipur', 'খুলনা': 'khulna', 'যশোর': 'jashore', 'কুষ্টিয়া': 'kushtia', 'সাতক্ষীরা': 'satkhira', 'বাগেরহাট': 'bagerhat', 'ঝিনাইদহ': 'jhenaidah', 'মাগুরা': 'magura', 'নড়াইল': 'narail', 'চুয়াডাঙ্গা': 'chuadanga', 'মেহেরপুর': 'meherpur', 'রাজশাহী': 'rajshahi', 'বগুড়া': 'bogura', 'পাবনা': 'pabna', 'সিরাজগঞ্জ': 'sirajganj', 'নওগাঁ': 'naogaon', 'নাটোর': 'natore', 'চাঁপাইনবাবগঞ্জ': 'chapainawabganj', 'জয়পুরহাট': 'joypurhat', 'বরিশাল': 'barishal', 'পটুয়াখালী': 'patuakhali', 'ভোলা': 'bhola', 'বরগুনা': 'barguna', 'পিরোজপুর': 'pirojpur', 'ঝালকাঠি': 'jhalokathi', 'সিলেট': 'sylhet', 'মৌলভীবাজার': 'moulvibazar', 'হবিগঞ্জ': 'habiganj', 'সুনামগঞ্জ': 'sunamganj', 'রংপুর': 'rangpur', 'দিনাজপুর': 'dinajpur', 'কুড়িগ্রাম': 'kurigram', 'গাইবান্ধা': 'gaibandha', 'লালমনিরহাট': 'lalmonirhat', 'নীলফামারী': 'nilphamari', 'পঞ্চগড়': 'panchagarh', 'ঠাকুরগাঁও': 'thakurgaon', 'ময়মনসিংহ': 'mymensingh', 'জামালপুর': 'jamalpur', 'নেত্রকোনা': 'netrokona', 'নেত্রকোণা': 'netrokona', 'শেরপুর': 'sherpur'}
+DISTRICT_DIVISION = {'ঢাকা': 'ঢাকা', 'গাজীপুর': 'ঢাকা', 'নারায়ণগঞ্জ': 'ঢাকা', 'টাঙ্গাইল': 'ঢাকা', 'কিশোরগঞ্জ': 'ঢাকা', 'মানিকগঞ্জ': 'ঢাকা', 'মুন্সীগঞ্জ': 'ঢাকা', 'নরসিংদী': 'ঢাকা', 'ফরিদপুর': 'ঢাকা', 'গোপালগঞ্জ': 'ঢাকা', 'মাদারীপুর': 'ঢাকা', 'রাজবাড়ী': 'ঢাকা', 'শরীয়তপুর': 'ঢাকা', 'চট্টগ্রাম': 'চট্টগ্রাম', 'কক্সবাজার': 'চট্টগ্রাম', 'বান্দরবান': 'চট্টগ্রাম', 'রাঙ্গামাটি': 'চট্টগ্রাম', 'খাগড়াছড়ি': 'চট্টগ্রাম', 'কুমিল্লা': 'চট্টগ্রাম', 'চাঁদপুর': 'চট্টগ্রাম', 'ব্রাহ্মণবাড়িয়া': 'চট্টগ্রাম', 'ফেনী': 'চট্টগ্রাম', 'নোয়াখালী': 'চট্টগ্রাম', 'লক্ষ্মীপুর': 'চট্টগ্রাম', 'খুলনা': 'খুলনা', 'যশোর': 'খুলনা', 'কুষ্টিয়া': 'খুলনা', 'সাতক্ষীরা': 'খুলনা', 'বাগেরহাট': 'খুলনা', 'ঝিনাইদহ': 'খুলনা', 'মাগুরা': 'খুলনা', 'নড়াইল': 'খুলনা', 'চুয়াডাঙ্গা': 'খুলনা', 'মেহেরপুর': 'খুলনা', 'রাজশাহী': 'রাজশাহী', 'বগুড়া': 'রাজশাহী', 'পাবনা': 'রাজশাহী', 'সিরাজগঞ্জ': 'রাজশাহী', 'নওগাঁ': 'রাজশাহী', 'নাটোর': 'রাজশাহী', 'চাঁপাইনবাবগঞ্জ': 'রাজশাহী', 'জয়পুরহাট': 'রাজশাহী', 'বরিশাল': 'বরিশাল', 'পটুয়াখালী': 'বরিশাল', 'ভোলা': 'বরিশাল', 'বরগুনা': 'বরিশাল', 'পিরোজপুর': 'বরিশাল', 'ঝালকাঠি': 'বরিশাল', 'সিলেট': 'সিলেট', 'মৌলভীবাজার': 'সিলেট', 'হবিগঞ্জ': 'সিলেট', 'সুনামগঞ্জ': 'সিলেট', 'রংপুর': 'রংপুর', 'দিনাজপুর': 'রংপুর', 'কুড়িগ্রাম': 'রংপুর', 'গাইবান্ধা': 'রংপুর', 'লালমনিরহাট': 'রংপুর', 'নীলফামারী': 'রংপুর', 'পঞ্চগড়': 'রংপুর', 'ঠাকুরগাঁও': 'রংপুর', 'ময়মনসিংহ': 'ময়মনসিংহ', 'জামালপুর': 'ময়মনসিংহ', 'নেত্রকোনা': 'ময়মনসিংহ', 'নেত্রকোণা': 'ময়মনসিংহ', 'শেরপুর': 'ময়মনসিংহ'}
 HOTEL_CATEGORY = "হোটেল ও রিসোর্ট"
 
 # বাংলা নাম -> ইংরেজি নাম (সার্চে "Cox's Bazar" লিখলেও কক্সবাজারের পোস্ট আসবে)
@@ -260,7 +260,9 @@ def build_search_index(posts):
         page = train_page.read_text(encoding="utf-8", errors="ignore")
         main_m = re.search(r"<main>(.*?)</main>", page, re.S)
         text = html.unescape(re.sub(r"<[^>]+>", " ", main_m.group(1))) if main_m else ""
-        stations = sorted({s for s in re.findall(r'<option value="([^"]+)"', page)})
+        stations = sorted({s for s in re.findall(r'<option(?: value="[^"]*")?>([^<]+)</option>', page) if s.strip()})
+        _td = ROOT / "js" / "train-details.js"
+        if _td.exists(): text += " " + html.unescape(re.sub(r"<[^>]+>", " ", _td.read_text(encoding='utf-8', errors='ignore')))
         trains = " ".join(html.unescape(x) for x in re.findall(r'data-train="([^"]*)"', page))
         docs.append(["ট্রেনের তথ্য — স্টেশন, সময়সূচী, ভাড়া ও টিকিট কাটার নিয়ম", "train", "",
                      "ট্রেনের তথ্য",
@@ -276,7 +278,9 @@ def build_search_index(posts):
         page = bus_page.read_text(encoding="utf-8", errors="ignore")
         main_m = re.search(r"<main>(.*?)</main>", page, re.S)
         text = html.unescape(re.sub(r"<[^>]+>", " ", main_m.group(1))) if main_m else ""
-        places = sorted({x for x in re.findall(r'<option value="([^"]+)"', page)})
+        places = sorted({x for x in re.findall(r'<option(?: value="[^"]*")?>([^<]+)</option>', page) if x.strip()})
+        _bd = ROOT / "js" / "bus-details.js"
+        if _bd.exists(): text += " " + html.unescape(re.sub(r"<[^>]+>", " ", _bd.read_text(encoding='utf-8', errors='ignore')))
         docs.append(["বাস খুঁজুন — বাসের রুট, ভাড়া, কাউন্টার ও হেল্পলাইন নম্বর", "bus", "",
                      "বাসের তথ্য",
                      "ঢাকা থেকে কক্সবাজার, চট্টগ্রাম, সিলেট, খুলনা, কুয়াকাটা, বান্দরবানসহ সারা দেশের বাসের রুট, অপারেটর, আনুমানিক ভাড়া, ছাড়ার সময় ও কাউন্টার নম্বর।",
@@ -401,7 +405,7 @@ def build_search_index(posts):
         n -= 1276
         return _A62[56 + n // 3844] + _A62[(n // 62) % 62] + _A62[n % 62]
     assert len(words) <= 24340, len(words)
-    # স্কোর ফিক্স 2026-12-22: একই শব্দ এক পোস্টে সর্বোচ্চ ৩ বার রাখা —
+    # স্কোর ফিক্স 2026-12-22: একই শব্দ এক পোস্টে একবারই রাখা (viewer audit 2026-12-24) —
     # সব আলাদা শব্দই থাকে (খুঁজে পাওয়া বদলায় না), শুধু বাড়তি পুনরাবৃত্তি
     # বাদে ইনডেক্স ~১.২MB ছোট হয়, ধীর নেটে সার্চ দ্রুত খোলে
     def _enc_body(text):
@@ -409,7 +413,7 @@ def build_search_index(posts):
         out = []
         for w in text.split():
             seen[w] = seen.get(w, 0) + 1
-            if seen[w] <= 3:
+            if seen[w] <= 1:
                 out.append(enc_id(ids[w]))
         return "".join(out)
     index = {"f": 2, "v": " ".join(words),
@@ -832,7 +836,7 @@ def english_banglish_note(p):
         return f'<p class="seo-alias-note">{text}</p>'
     if p.get("category") == "দর্শনীয় স্থান" and names:
         eng = names[0]
-        banglish = names[1] if len(names) > 1 else eng
+        banglish = eng.lower()
         return (f'<p class="seo-alias-note">ইংরেজিতে <strong>{html.escape(eng)} travel guide</strong>'
                 + (f' বা বাংলিশে <strong>{html.escape(banglish)}</strong>' if banglish.lower() != eng.lower() else '')
                 + ' লিখে খুঁজলেও এই গাইডেই যাওয়ার উপায় ও খরচের তথ্য পাবেন।</p>')
@@ -906,7 +910,7 @@ def post_cards(items, prefix="", strip_pool=None):
         out.append(f"""
 <article class="guide-card post-card" data-division="{html.escape(div)}" data-district="{html.escape(p.get('district',''))}">{thumb}<div class="guide-body">
 <div class="guide-meta">{chips}</div>
-<h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
+<h3>{html.escape(p['title'])}</h3><p>{html.escape((p.get('description','')[:140].rsplit(' ',1)[0]+'…') if len(p.get('description',''))>140 else p.get('description',''))}</p>
 <a class="guide-link" href="{prefix}{p['slug']}">পড়ুন →</a>
 </div></article>""")
     if not strip_pool:
@@ -1247,7 +1251,7 @@ def famous_page(posts):
         cards.append(f"""
 <article class="guide-card post-card famous-card" data-division="{html.escape(division)}" data-district="{html.escape(district)}" data-date="{html.escape(p.get('date',''))}" data-search="{search}">{thumb}<div class="guide-body">
 <div class="guide-meta"><span class="chip">দর্শনীয় স্থান</span><span class="chip">📍 {html.escape(district)}</span><span class="chip">{html.escape(division)} বিভাগ</span></div>
-<h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
+<h3>{html.escape(p['title'])}</h3><p>{html.escape((p.get('description','')[:140].rsplit(' ',1)[0]+'…') if len(p.get('description',''))>140 else p.get('description',''))}</p>
 <a class="guide-link" href="posts/{p['slug']}">বিস্তারিত পড়ুন →</a>
 </div></article>""")
     chips = '<button type="button" class="famous-chip active" data-division="">সব বিভাগ</button>' + "".join(
@@ -1339,7 +1343,7 @@ def explore_page(posts):
         cards.append(f"""
 <article class="guide-card post-card explore-card" data-division="{html.escape(division)}" data-category="{html.escape(p['category'])}" data-date="{html.escape(p.get('date',''))}" data-search="{search}">{thumb}<div class="guide-body">
 <div class="guide-meta">{meta}</div>
-<h3>{html.escape(p['title'])}</h3><p>{html.escape(p.get('description',''))}</p>
+<h3>{html.escape(p['title'])}</h3><p>{html.escape((p.get('description','')[:140].rsplit(' ',1)[0]+'…') if len(p.get('description',''))>140 else p.get('description',''))}</p>
 <a class="guide-link" href="posts/{p['slug']}">বিস্তারিত পড়ুন →</a>
 </div></article>""")
     chips = '<button type="button" class="famous-chip explore-chip active" data-division="">সব বিভাগ</button>' + "".join(
@@ -4689,6 +4693,10 @@ def build_tool_pages(main_html, extra_tail):
         if old.stem not in cards:
             old.unlink()
     scripts = extra_tail.replace('src="js/', 'src="../js/')
+    try:
+        _smap = json.loads((ROOT / "tools" / "smart-tools-script-map.json").read_text(encoding="utf-8"))
+    except Exception:
+        _smap = {}
     for idx, (gid, gicon, gname, gdesc, cid, ids, links) in enumerate(ordered):
         icon, name, desc = info[cid]
         badge = SMART_BADGES.get(cid, ("free", ""))[1]
@@ -4759,7 +4767,7 @@ def build_tool_pages(main_html, extra_tail):
                              breadcrumb_ld([("হোম", SITE + "/"),
                                             ("স্মার্ট ভ্রমণ টুলস", f"{SITE}/smart-tools"),
                                             (name, f"{SITE}/smart-tools/{cid}")])],
-                     extra_tail=scripts)
+                     extra_tail=("".join(f'<script src="../js/{x}?v=20261222tokenkeep" defer></script>' for x in _smap.get(cid, [])) or scripts))
         (out_dir / f"{cid}.html").write_text(page, encoding="utf-8")
     # অ্যাডমিনের "টুলস অন/অফ" ট্যাবের তালিকা — SMART_GROUPS + কার্ডের
     # নাম থেকেই তৈরি, হাতে আলাদা তালিকা রাখতে হয় না
@@ -4881,6 +4889,10 @@ def build_smart_tools(posts):
              "riverRoutes": river_routes},
             ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8")
+    try:
+        import split_smart_tools_data; split_smart_tools_data.main()
+    except Exception as e:
+        print('smart-tools split skipped:', e)
     bn_digits = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
     total_bn = str(len(places)).translate(bn_digits)
     title = "স্মার্ট ভ্রমণ টুলস — কুইজ চ্যালেঞ্জ, সিনেমা কার্ড, জেলা ব্যাজ"
@@ -6109,7 +6121,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261224seo", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261224viewerfix", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6152,7 +6164,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261224seo", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261224viewerfix", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6420,6 +6432,26 @@ def seo_finalize(posts):
                 lambda m: m.group(1)
                 + f'<a href="{m.group(2)}smart-tools">স্মার্ট ভ্রমণ টুলস</a>',
                 txt, count=1)
+        if path in ("/hotels", "/en/hotels") and "hotel-noscript" not in txt:
+            txt = txt.replace("</main>", '<noscript><div class="container hotel-noscript"><p>হোটেলের ফোন নম্বর দেখতে JavaScript চালু করুন, অথবা <a href="posts/category-hotel-resort">জেলাভিত্তিক হোটেল পোস্ট</a> থেকে নম্বর দেখুন।</p></div></noscript></main>', 1)
+        # Menu dedupe (viewer audit): একই menuitem link একবারই
+        _seen_menu = set()
+        def _dedupe_menu(m):
+            href = m.group(1)
+            if href in _seen_menu:
+                return ""
+            _seen_menu.add(href)
+            return m.group(0)
+        txt = re.sub(r'<a role="menuitem" href="([^"]*)"[^>]*>.*?</a>', _dedupe_menu, txt, flags=re.S)
+        # Search input aria-label (placeholder-only নয়)
+        def _search_label(m):
+            tag = m.group(0)
+            if 'aria-label' in tag:
+                return tag
+            label = 'Search places, districts or guides' if path.startswith('/en') else 'জায়গা, জেলা বা গাইড খুঁজুন'
+            return tag[:-1].rstrip() + f' aria-label="{label}">'
+        txt = re.sub(r'<input\b[^>]*type="search"[^>]*>', _search_label, txt)
+        txt = re.sub(r'<input\b[^>]*id="(?:headerSearchInput|searchInput)"[^>]*>', _search_label, txt)
         # ছবি lazy-load (SEO/গতি 2026-12-22): hero/logo/avatar/fetchpriority
         # ছাড়া সব img-তে loading=lazy + decoding=async (আগে না থাকলে)
         def _lazy_img(m):
@@ -6427,7 +6459,7 @@ def seo_finalize(posts):
             low = tag.lower()
             if 'loading=' in low or 'fetchpriority="high"' in low:
                 return tag
-            if any(k in low for k in ('logo', 'avatar', 'hero')):
+            if any(k in low for k in ('logo', 'avatar')) or 'id="herophoto' in low:
                 return tag
             add = ' loading="lazy"'
             if 'decoding=' not in low:
@@ -6521,13 +6553,13 @@ def seo_finalize(posts):
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261224seo" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261224viewerfix" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261224seo" defer></script></body>', 1)
+                    f'?v=20261224viewerfix" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
         if _base == "/":
@@ -6952,6 +6984,10 @@ def main():
     build_english()
     seo_finalize(posts)
     build_redirect_pages()
+    # firestore.rules public deploy-এ নয় (source tools/firestore.rules-এ থাকে)
+    _fr = ROOT / "firestore.rules"
+    if _fr.exists() and (ROOT / "tools" / "firestore.rules").exists():
+        _fr.unlink()
     print(f"posts built: {len(posts)} (+{en_count} english) (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}, explore {explore_count}; + hotels.html, popular.html, famous.html, explore.html, posts-index, search-index {search_docs} docs, sitemap)")
 
 if __name__ == "__main__":

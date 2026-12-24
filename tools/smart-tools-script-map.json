@@ -1,0 +1,262 @@
+{
+ "ai-budget-plan": [
+  "smart-tools-core.js",
+  "smart-tools-hotels.js",
+  "holidays.js",
+  "future7-tools.js"
+ ],
+ "ar-postcard": [
+  "smart-tools-core.js",
+  "smart-tools.js"
+ ],
+ "bangladesh-rank": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "future12-tools.js"
+ ],
+ "calendar-share": [
+  "smart-tools-core.js",
+  "future9-tools.js"
+ ],
+ "crowd-meter": [
+  "smart-tools-core.js",
+  "smart-tools-hotels.js",
+  "holidays.js",
+  "future7-tools.js"
+ ],
+ "district-badge-collection": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "future19-tools.js"
+ ],
+ "district-certificate": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "future12-tools.js"
+ ],
+ "district-passport": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "future18-tools.js"
+ ],
+ "district-quiz": [
+  "smart-tools-core.js",
+  "where-today-data.js",
+  "future14-tools.js"
+ ],
+ "emergency-sos": [
+  "smart-tools-core.js",
+  "smart-tools-hotels.js",
+  "emergency-data.js",
+  "future5-tools.js"
+ ],
+ "expense-split": [
+  "smart-tools-core.js",
+  "smart-tools-hotels.js",
+  "emergency-data.js",
+  "future5-tools.js"
+ ],
+ "festival-calendar": [
+  "smart-tools-core.js",
+  "holidays.js",
+  "future6-tools.js"
+ ],
+ "food-map-tool": [
+  "smart-tools-core.js",
+  "food-data.js",
+  "smart-tools.js"
+ ],
+ "friend-challenge": [
+  "smart-tools-core.js",
+  "future10-tools.js"
+ ],
+ "friend-challenge-card": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "future12-tools.js"
+ ],
+ "friend-location-share": [
+  "smart-tools-core.js",
+  "future10-tools.js"
+ ],
+ "friend-review": [
+  "smart-tools-core.js",
+  "future9-tools.js"
+ ],
+ "group-chat": [
+  "future8-tools.js"
+ ],
+ "hotel-compare": [
+  "smart-tools-core.js",
+  "smart-tools-hotels.js",
+  "emergency-data.js",
+  "future5-tools.js"
+ ],
+ "local-events": [
+  "smart-tools-core.js",
+  "smart-tools-hotels.js",
+  "holidays.js",
+  "future7-tools.js"
+ ],
+ "local-guide": [
+  "smart-tools-core.js",
+  "smart-tools-hotels.js",
+  "emergency-data.js",
+  "future5-tools.js"
+ ],
+ "local-weather-report": [
+  "smart-tools-core.js",
+  "future9-tools.js"
+ ],
+ "my-best-photo": [
+  "smart-tools-core.js",
+  "future16-tools.js"
+ ],
+ "my-map-poster": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "where-today-data.js",
+  "bd-district-paths.js",
+  "future13-tools.js"
+ ],
+ "my-trip-card": [
+  "smart-tools-core.js",
+  "where-today-data.js",
+  "future15-tools.js"
+ ],
+ "offline-map": [
+  "smart-tools-core.js",
+  "smart-tools.js"
+ ],
+ "packing-list": [
+  "smart-tools-core.js",
+  "where-today-data.js",
+  "future15-tools.js"
+ ],
+ "photo-album": [
+  "smart-tools-core.js",
+  "future10-tools.js"
+ ],
+ "photo-caption-card": [
+  "smart-tools-core.js",
+  "where-today-data.js",
+  "future14-tools.js"
+ ],
+ "photo-contest": [
+  "smart-tools-core.js",
+  "holidays.js",
+  "future6-tools.js"
+ ],
+ "photo-filter": [
+  "smart-tools-core.js",
+  "smart-tools-hotels.js",
+  "holidays.js",
+  "future7-tools.js"
+ ],
+ "photo-location-tag": [
+  "smart-tools-core.js",
+  "future9-tools.js"
+ ],
+ "photo-poster": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "future12-tools.js"
+ ],
+ "photo-recognize": [
+  "smart-tools-core.js",
+  "smart-tools.js"
+ ],
+ "quiz-challenge": [
+  "quiz-data.js",
+  "future20-tools.js"
+ ],
+ "river-plan": [
+  "smart-tools-core.js",
+  "holidays.js",
+  "future6-tools.js"
+ ],
+ "route-map": [
+  "smart-tools-core.js",
+  "future10-tools.js"
+ ],
+ "star-map": [
+  "smart-tools-core.js",
+  "holidays.js",
+  "future6-tools.js"
+ ],
+ "sunrise-timer": [
+  "smart-tools-core.js",
+  "holidays.js",
+  "future6-tools.js"
+ ],
+ "travel-cinema-card": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "future19-tools.js"
+ ],
+ "travel-companion": [
+  "smart-tools-core.js",
+  "smart-tools-hotels.js",
+  "holidays.js",
+  "future7-tools.js"
+ ],
+ "travel-mood-card": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "where-today-data.js",
+  "bd-district-paths.js",
+  "future13-tools.js"
+ ],
+ "travel-quiz-league": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "where-today-data.js",
+  "bd-district-paths.js",
+  "future13-tools.js"
+ ],
+ "travel-reward": [
+  "future8-tools.js"
+ ],
+ "travel-story": [
+  "smart-tools-core.js",
+  "future10-tools.js"
+ ],
+ "travel-wishlist": [
+  "smart-tools-core.js",
+  "where-today-data.js",
+  "future14-tools.js"
+ ],
+ "travel-year-calendar": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "future19-tools.js"
+ ],
+ "travel-year-recap": [
+  "smart-tools-core.js",
+  "travel-grade-data.js",
+  "future12-tools.js"
+ ],
+ "trip-budget-alert": [
+  "smart-tools-core.js",
+  "future9-tools.js"
+ ],
+ "trip-note": [
+  "smart-tools-core.js",
+  "future10-tools.js"
+ ],
+ "voice-guide": [
+  "smart-tools-core.js",
+  "smart-tools-voice.js",
+  "smart-tools.js"
+ ],
+ "weather-alert": [
+  "smart-tools-core.js",
+  "smart-tools-hotels.js",
+  "emergency-data.js",
+  "future5-tools.js"
+ ],
+ "weekly-best-story": [
+  "smart-tools-core.js",
+  "future17-tools.js"
+ ]
+}

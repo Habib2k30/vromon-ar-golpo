@@ -232,6 +232,19 @@ def mins(t):
     if not t: return None
     h, m = map(int, t.split(":")); return h * 60 + m
 
+# ভারী কার্ড-অংশ (স্টপেজ চিপ, রুট লাইন, ভাড়া) HTML-এ না বসিয়ে
+# js/train-details.js-এ যায় — js/train.js প্রথম খোঁজা/খোলার সময়
+# lazy লোড করে বসায় (viewer audit 2026-12-24: train.html ১.১২MB)।
+# চাবি: s<ক্রম>=স্টপেজ, r<ক্রম>=রুট লাইন, f<ক্রম>=ভাড়া।
+DETAILS = {}
+_detail_seq = [0]
+
+def detail_key(prefix, body_html):
+    _detail_seq[0] += 1
+    key = f"{prefix}{_detail_seq[0]}"
+    DETAILS[key] = body_html
+    return key
+
 def stop_chips_html(route, name):
     data = TRAIN_TIMES.get(name)
     if data:
@@ -244,14 +257,17 @@ def stop_chips_html(route, name):
     chips = []
     for i, s in enumerate(stops):
         cls = "stop-chip start" if i == 0 else ("stop-chip end" if i == len(stops) - 1 else "stop-chip")
-        if i: chips.append('<span class="stop-arrow" aria-hidden="true">→</span>')
-        chips.append(f'<span class="{cls}" data-stop="{esc(s)}">{esc(s)}</span>')
+        # data-stop বাদ: js/train.js চিপের লেখা থেকেই স্টেশন মেলায়;
+        # খালি aria-hidden span স্ক্রিন রিডারে এমনিতেই আসে না
+        if i: chips.append('<span class="stop-arrow">→</span>')
+        chips.append(f'<span class="{cls}">{esc(s)}</span>')
     note = NONSTOP_NOTE.get(name, "")
     note_html = f'<p class="tc-stops-note">{esc(note)}</p>' if note else ""
-    return ('<div class="tc-stops"><p class="tc-stops-label">🚉 কোন কোন স্টেশনে দাঁড়ায় '
+    # বাইরের .tc-stops placeholder কার্ডেই থাকে; এটা তার ভেতরের অংশ
+    return ('<p class="tc-stops-label">🚉 কোন কোন স্টেশনে দাঁড়ায় '
             '<small>(প্রধান স্টপেজ)</small></p>'
             f'<p class="stop-chips">{"".join(chips)}</p>{note_html}'
-            '<p class="tc-stops-note">স্টপেজ ট্রেনভেদে বদলাতে পারে — টিকিট কাটার আগে অফিসিয়াল ই-টিকিটে যাচাই করে নিন।</p></div>')
+            '<p class="tc-stops-note">স্টপেজ ট্রেনভেদে বদলাতে পারে — টিকিট কাটার আগে অফিসিয়াল ই-টিকিটে যাচাই করে নিন।</p>')
 
 def label_minutes(label):
     t = parse_times(label.replace("প্রায় ", ""))
@@ -272,8 +288,9 @@ def known_times(text):
             out[station] = (m.group(1) + " " + (m.group(2) or "") + m.group(3)).strip()
     return out
 
-def route_line_html(route, name, go):
-    """রুট লাইন: train-times.json-এর যাচাই-মেলানো সময়; বিরতি ও পথের সময় হিসাব করা।"""
+def route_line_body(route, name, go):
+    """রুট লাইনের ভেতরের অংশ (lazy js/train-details.js-এ যায়):
+    train-times.json-এর যাচাই-মেলানো সময়; বিরতি ও পথের সময় হিসাব করা।"""
     data = TRAIN_TIMES.get(name)
     if not data:
         stops = STOP_OVERRIDES.get(name) or STOP_LIST.get(route["slug"], [route["frm"], route["to"]])
@@ -299,30 +316,30 @@ def route_line_html(route, name, go):
                 halt += " (একেক জায়গায় একেক তথ্য — যাচাই করুন)"
         cls = "rl-stop start" if i == 0 else ("rl-stop end" if i == len(data) - 1 else "rl-stop")
         rows.append(
-            f'<li class="{cls}"><span class="rl-dot" aria-hidden="true"></span>'
+            f'<li class="{cls}"><span class="rl-dot"></span>'
             f'<span class="rl-name">{esc(sname)}</span>'
             f'<span class="rl-when">{esc(when)}</span>'
             f'<span class="rl-halt">{esc(halt)}</span></li>')
         if i < len(data) - 1:
             nxt, narr, _ = data[i + 1]
+            # দুই পাশের স্টেশনের নাম ওপর-নিচের সারিতেই আছে — আবার নয়
             seg = ""
             if dep and narr:
                 d = mins(narr) - mins(dep)
                 if d <= 0: d += 24 * 60
                 h, mnt = divmod(d, 60)
-                seg = f"⏱️ {esc(sname)} → {esc(nxt)}: প্রায় " + (f"{to_bn(h)} ঘণ্টা " if h else "") + (f"{to_bn(mnt)} মিনিট" if mnt else "")
+                seg = "⏱️ প্রায় " + (f"{to_bn(h)} ঘণ্টা " if h else "") + (f"{to_bn(mnt)} মিনিট" if mnt else "")
                 seg = seg.strip()
             if not seg:
-                seg = f"⏱️ {esc(sname)} → {esc(nxt)}: কতক্ষণ লাগে — সময় যাচাই করুন"
+                seg = "⏱️ কতক্ষণ লাগে — সময় যাচাই করুন"
             rows.append(f'<li class="rl-seg"><span>{seg}</span></li>')
-    return ('<details class="tc-route"><summary>🚉 রুট লাইন দেখুন</summary>'
-            '<div class="tc-route-body">'
+    return ('<div class="tc-route-body">'
             '<p class="rl-dir">যাওয়া পথে — সব স্টপেজ ও সময় (আনুমানিক)</p>'
             f'<ol class="route-line">{"".join(rows)}</ol>'
             '<p class="tc-stops-note">সময় টাইম টেবিল-৫৪ যুগের শিডিউল সূত্র মিলিয়ে দেওয়া, আনুমানিক — '
             'রেলওয়ে বদলাতে পারে। টিকিট কাটার আগে অফিসিয়াল <a href="https://eticket.railway.gov.bd/" '
             'target="_blank" rel="noopener">eticket.railway.gov.bd</a> বা Rail Sheba অ্যাপে যাচাই করে নিন।</p>'
-            '</div></details>')
+            '</div>')
 
 ROUTE_ICON = {"dhaka-chattogram":"🏙️","dhaka-coxs-bazar":"🏖️","dhaka-sylhet":"🍃",
  "chattogram-sylhet":"⛰️","dhaka-rajshahi":"🥭","dhaka-khulna-benapole":"🌉",
@@ -415,9 +432,11 @@ def train_cards(route):
     cards = []
     for name, num, go, back, off, fare in route["trains"]:
         dest, stns = stations_of(route, name, go, back)
-        hay = f"{name} {num} {route['title']} {' '.join(stns)} {go} {back}"
-        attrs = (f'data-train="{esc(hay)}" data-from="{esc(route["frm"])}" '
-                 f'data-to="{esc(dest)}" data-stations="{esc("|".join(stns))}" data-route="{route["slug"]}"')
+        # সার্চের hay-তে শুধু নাম/নম্বর/রুট — স্টেশন data-stations-এই
+        # আছে (js/train.js দুটো মিলিয়ে prep করে); data-from/to কেউ পড়ে না
+        hay = f"{name} {num} {route['title']}"
+        attrs = (f'data-train="{esc(hay)}" '
+                 f'data-stations="{esc("|".join(stns))}" data-route="{route["slug"]}"')
         dur = duration(go)
         fr = fare_rows(fare)
         fare_table = ""
@@ -444,6 +463,12 @@ def train_cards(route):
             f'<span class="tl-end"><strong>{esc(_start)}</strong><small>{esc(dep)}</small></span>'
             f'<span class="tl-line"><span class="tl-dot"></span>{f"<span class=\"tl-dur\">⏱️ {esc(dur)}</span>" if dur else ""}<span class="tl-dot"></span></span>'
             f'<span class="tl-end right"><strong>{esc(_end)}</strong><small>{esc(arr)}</small></span></div>')
+        fare_body = (
+            '<div class="tc-detail-body">'
+            f"<p><strong>কোন স্টেশন থেকে ছাড়ে:</strong> {esc('ঢাকা কমলাপুর' if route['frm']=='ঢাকা' else route['frm'])} <small>(বিমানবন্দর স্টেশন থেকেও ওঠা যায় এমন ট্রেনে টিকিটে শুরুর স্টেশন যাচাই করে নিন)</small></p>"
+            f'{fare_table}'
+            '<p class="tc-note">ভাড়া আনুমানিক; অনলাইনে আসনপ্রতি প্রায় ৳২০ সার্ভিস চার্জ যোগ হয়। চূড়ান্ত ভাড়া ও খালি আসন অফিসিয়াল ই-টিকিটে দেখুন।</p>'
+            '</div>')
         cards.append(f"""<article class="train-card" {attrs}>
 <div class="tc-head"><h3>{esc(name)}<span class="train-num">{esc(num)}</span></h3></div>
 {timeline}
@@ -452,15 +477,10 @@ def train_cards(route):
 <p><span class="tc-dir back">ফেরা</span> {esc(back)}</p>
 </div>
 <p class="tc-badges">{off_badge}{cls_chips}</p>
-{stop_chips_html(route, name)}
+<div class="tc-stops" data-detail="{detail_key('s', stop_chips_html(route, name))}"></div>
 <div class="tc-actions">
-{route_line_html(route, name, go)}
-<details class="tc-detail"><summary>🎫 শ্রেণি ও ভাড়া</summary>
-<div class="tc-detail-body">
-<p><strong>কোন স্টেশন থেকে ছাড়ে:</strong> {esc('ঢাকা কমলাপুর' if route['frm']=='ঢাকা' else route['frm'])} <small>(বিমানবন্দর স্টেশন থেকেও ওঠা যায় এমন ট্রেনে টিকিটে শুরুর স্টেশন যাচাই করে নিন)</small></p>
-{fare_table}
-<p class="tc-note">ভাড়া আনুমানিক; অনলাইনে আসনপ্রতি প্রায় ৳২০ সার্ভিস চার্জ যোগ হয়। চূড়ান্ত ভাড়া ও খালি আসন অফিসিয়াল ই-টিকিটে দেখুন।</p>
-</div></details>
+<details class="tc-route" data-detail="{detail_key('r', route_line_body(route, name, go))}"><summary>🚉 রুট লাইন দেখুন</summary></details>
+<details class="tc-detail" data-detail="{detail_key('f', fare_body)}"><summary>🎫 শ্রেণি ও ভাড়া</summary></details>
 </div>
 </article>""")
     return "\n".join(cards)
@@ -469,7 +489,8 @@ def main():
     total = sum(len(r["trains"]) for r in ROUTES)
     chips = "".join(f'<button type="button" data-route-chip="{r["slug"]}">{ROUTE_ICON.get(r["slug"],"🚆")} {esc(r["title"])}</button>'
                     for r in ROUTES)
-    opts = "".join(f'<option value="{esc(s)}">{esc(s)}</option>' for s in STATIONS)
+    # value = লেখাটাই, আলাদা করে আবার নয় (option.value লেখাই ফেরত দেয়)
+    opts = "".join(f'<option>{esc(s)}</option>' for s in STATIONS)
     by_slug = {r["slug"]: r for r in ROUTES}
     popular_cards = "".join(
         f'<a class="route-card" href="#{s}" data-route-jump="{s}">'
@@ -652,7 +673,13 @@ def main():
 <script src="js/aliases.js?v=20261220seodesc" defer></script><script src="js/trilingual-search.js?v=20261220seodesc" defer></script><script src="js/stations-data.js?v=20261220seodesc" defer></script><script src="js/place-combobox.js?v=20261220seodesc" defer></script><script src="js/extras.js?v=20261221stops" defer></script><script src="js/train.js?v=20261220seodesc" defer></script>
 </body></html>'''
     (ROOT / "train.html").write_text(page, encoding="utf-8")
-    print(f"train.html built: {len(ROUTES)} routes, {total} trains")
+    # lazy কার্ড-অংশ — js/train.js প্রথম খোঁজা/খোলায় লোড করে
+    (ROOT / "js" / "train-details.js").write_text(
+        "// ট্রেন কার্ডের ভারী অংশ (স্টপেজ/রুট লাইন/ভাড়া) — tools/build_train.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
+        "window.TRAIN_DETAILS = " +
+        json.dumps(DETAILS, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+    print(f"train.html built: {len(ROUTES)} routes, {total} trains, {len(DETAILS)} lazy details")
 
 if __name__ == "__main__":
     main()

@@ -5808,3 +5808,30 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){.profile-quick a,.saved-list li,.visited-chip,.profile-progress span{transition:none}}
 
 .seo-alias-note{background:#eef4fb;border-left:4px solid #0d47a1;border-radius:8px;padding:10px 14px;font-size:.95rem;line-height:1.7;margin:14px 0}
+
+/* Viewer-fix 2026-12-24 (Part C): ছোট লেখার contrast, tap target, train table
+   হালকা ব্যাকগ্রাউন্ডে #42a5f5 (2.65:1) / #f57c00 (2.7:1) / #ff9800 (2.16:1)
+   ছোট লেখায় AA পাস করে না — সেসব জায়গায় গাঢ় রঙ। গাঢ় ব্যাকগ্রাউন্ডে
+   (হিরো/ফুটার/কিকার) আগের রঙই থাকল, ব্র্যান্ড নীল ও লোগো অপরিবর্তিত। */
+.tool-link,.holiday-longbox h2,.home-holiday-section .holiday-long a{color:#0d47a1}
+.place-chip.active span,.stat-box strong,.calc-result strong,.holiday-long-days b{color:#1565c0}
+.tg-steps .tg-arrow,.tg-points-box .tg-slash,.f13-row-rank,
+.f19-badge>span:last-child,.f20-player:last-child .f20-avatar-initial,
+.f20-player:last-child .f20-score{color:#bf360c}
+.poster-home-cta{background:linear-gradient(145deg,#d84315,#bf360c)}
+.f15-type-on{background:#bf360c;border-color:#bf360c}
+/* ছোট বাটন/চিপ/লিংকের tap target কমপক্ষে 44px */
+.hero-tags button,.hero-tags a,.filter-row button,.famous-chip,
+.monthly-nav button,.place-chip,.place-card-nearby button,.visited-chip,
+.photo-btn,.toolbox-head-links a,.profile-quick a,.where-chip{
+  min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.nav-more-btn,.nav-bell,.menu-btn,.place-combo-toggle{
+  min-width:44px;min-height:44px;width:44px;height:44px}
+.main-nav>a,.main-nav .nav-drop-toggle{min-height:44px;display:inline-flex;align-items:center}
+.site-footer nav.footer-links a{min-height:44px;display:flex;align-items:center}
+/* Train পেজের ভাড়া/সময়সূচি টেবিল: মোবাইলে squeeze না হয়ে পাশে স্ক্রল হবে
+   (টেবিলে .table-wrap মোড়ক নেই, তাই টেবিল নিজেই স্ক্রল-বাক্স) */
+.train-route .fare-table,.train-card .fare-table,main .fare-table{
+  display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.train-route .fare-table th,.train-route .fare-table td,
+main .fare-table th,main .fare-table td{white-space:nowrap}

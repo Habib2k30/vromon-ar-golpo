@@ -13,8 +13,8 @@
       average: function (avg, count) {
         return "গড় রেটিং " + avg + "/৫ · মোট " + count + "টি রেটিং";
       },
-      checkingLogin: "লগইন যাচাই হচ্ছে…",
-      loginNeeded: "রেটিং দিতে লগইন করুন। একবার দিলে পরে বদলাতেও পারবেন।",
+      checkingLogin: "গড় রেটিং উপরে দেখুন — ইচ্ছে হলে স্টারে চাপ দিয়ে নিজের রেটিংও দিন।",
+      loginNeeded: "ধন্যবাদ! রেটিংটা সেভ করতে শুধু একবার লগইন লাগবে — লগইনের পর স্টারে আবার চাপ দিলেই হবে, পরে বদলাতেও পারবেন।",
       login: "G  Google দিয়ে লগইন করুন",
       emailLogin: "ইমেইল দিয়ে লগইন",
       loggingIn: "Google লগইনের জানালা খুলছে…",
@@ -27,7 +27,7 @@
       removing: "আপনার রেটিং সরানো হচ্ছে…",
       removed: "আপনার রেটিং সরানো হয়েছে।",
       remove: "আমার রেটিং সরান",
-      unavailable: "রেটিং এখনো চালু হয়নি বা লোড করা যায়নি — পরে আবার চেষ্টা করুন।",
+      unavailable: "গড় রেটিং এখন দেখানো যাচ্ছে না — একটু পরে আবার দেখুন।",
       saveFailed: "রেটিং সেভ হয়নি — রেটিং চালু না থাকলে বা নেটের সমস্যায় এমন হতে পারে। পরে আবার চেষ্টা করুন।",
       starLabel: function (stars) { return stars + " স্টার রেটিং দিন"; }
     },
@@ -37,8 +37,8 @@
       average: function (avg, count) {
         return "Average rating " + avg + "/5 · " + count + (count === "1" ? " rating" : " ratings");
       },
-      checkingLogin: "Checking sign-in…",
-      loginNeeded: "Sign in to rate. You can change your rating later.",
+      checkingLogin: "See the average above — tap a star if you would like to rate too.",
+      loginNeeded: "Thanks! Sign in once to save your rating, then tap a star again. You can change it later.",
       login: "G  Sign in with Google",
       emailLogin: "Sign in with email",
       loggingIn: "Opening Google sign-in…",
@@ -51,7 +51,7 @@
       removing: "Removing your rating…",
       removed: "Your rating has been removed.",
       remove: "Remove my rating",
-      unavailable: "Ratings are not available yet or could not be loaded — please try again later.",
+      unavailable: "The average rating could not be shown right now — please check again later.",
       saveFailed: "Your rating was not saved — ratings may not be enabled yet, or there may be a network problem. Please try again later.",
       starLabel: function (stars) { return "Rate " + stars + (stars === 1 ? " star" : " stars"); }
     }
@@ -111,6 +111,8 @@
     var removeBtn = box.querySelector("[data-rating-remove]");
     var currentUser = null;
     var authKnown = false;
+    var loginPrompt = false; // লগইন বাটন শুধু স্টারে চাপ দিলেই আসবে
+    var timedOut = false;
     var busy = false;
     var loadSeq = 0;
     var state = { sum: 0, count: 0, average: 0, mine: 0 };
@@ -152,17 +154,17 @@
         var value = Number(btn.getAttribute("data-rating-star")) || 0;
         btn.classList.toggle("is-on", value <= shown);
         btn.setAttribute("aria-pressed", value === state.mine ? "true" : "false");
-        btn.disabled = busy || !authKnown || !currentUser;
+        btn.disabled = busy; // অতিথিও স্টারে চাপ দিতে পারবেন — তখনই লগইনের কথা আসবে
       });
       if (removeBtn) {
         removeBtn.hidden = !(authKnown && currentUser && state.mine);
         removeBtn.disabled = busy;
       }
       if (loginBtn) {
-        loginBtn.hidden = !(authKnown && !currentUser);
+        loginBtn.hidden = !(loginPrompt && authKnown && !currentUser);
         loginBtn.disabled = busy;
       }
-      if (emailLink) emailLink.hidden = !(authKnown && !currentUser);
+      if (emailLink) emailLink.hidden = !(loginPrompt && authKnown && !currentUser);
     }
 
     function setStatus(text) {
@@ -171,7 +173,7 @@
 
     function defaultStatus() {
       if (!authKnown) return t.checkingLogin;
-      if (!currentUser) return t.loginNeeded;
+      if (!currentUser) return loginPrompt ? t.loginNeeded : t.checkingLogin;
       if (state.mine) return t.mine(formatNumber(state.mine, lang, 0));
       return t.choose;
     }
@@ -193,14 +195,23 @@
 
     function loadRating() {
       var seq = ++loadSeq;
+      var settled = false;
+      setTimeout(function () {
+        if (settled || seq !== loadSeq) return;
+        if (averageEl && averageEl.textContent === t.loadingAverage) {
+          averageEl.textContent = t.unavailable;
+        }
+      }, 10000);
       if (!window.VRGAuth || !window.VRGAuth.loadPostRating) {
         applyState(state, t.unavailable);
         return;
       }
       window.VRGAuth.loadPostRating(slug).then(function (next) {
+        settled = true;
         if (seq !== loadSeq) return;
         applyState(next);
       }).catch(function () {
+        settled = true;
         if (seq !== loadSeq) return;
         // গড় লোড না হলে ভুয়া ০/কেউ দেননি দেখানো হয় না।
         if (averageEl) averageEl.textContent = t.unavailable;
@@ -218,7 +229,15 @@
         if (!btn.disabled) renderStars(value);
       });
       btn.addEventListener("click", function () {
-        if (busy || !currentUser || !window.VRGAuth || !window.VRGAuth.ratePost) return;
+        if (busy) return;
+        if (!currentUser) {
+          loginPrompt = true;
+          renderStars(value);
+          setStatus(authKnown ? t.loginNeeded : t.unavailable);
+          if (loginBtn && !loginBtn.hidden) loginBtn.focus();
+          return;
+        }
+        if (!window.VRGAuth || !window.VRGAuth.ratePost) return;
         busy = true;
         renderStars(value);
         setStatus(t.saving);
@@ -294,6 +313,7 @@
       window.VRGAuth.onUser(function (user) {
         currentUser = user || null;
         authKnown = true;
+        timedOut = false;
         renderStars(0);
         setStatus(defaultStatus());
         loadRating();
@@ -304,6 +324,14 @@
     // নইলে "unavailable" দেখাত। সর্বোচ্চ ~15 সেকেন্ড অপেক্ষা।
     function waitAuth(tries) {
       if (window.VRGAuth && window.VRGAuth.onUser) { start(); return; }
+      if (tries === 32 && !authKnown) {
+        // ~৮ সেকেন্ডেও auth না এলে "লোড হচ্ছে…" ঝুলিয়ে না রেখে নরম বার্তা
+        timedOut = true;
+        if (averageEl && averageEl.textContent === t.loadingAverage) {
+          averageEl.textContent = t.unavailable;
+        }
+        setStatus(t.checkingLogin);
+      }
       if (tries > 60) { start(); return; }
       setTimeout(function () { waitAuth(tries + 1); }, 250);
     }

@@ -26,7 +26,17 @@
     status.hidden = false;
   }
   function fail(msg) {
-    setStatus(msg + " চাইলে সরাসরি ইমেইল করুন: " + INFO, false);
+    // ব্যর্থ হলে সরাসরি ইমেইলের লিংকটা বড় করে দেখানো হয়, যাতে বার্তা আটকে না থাকে
+    if (!status) return;
+    status.innerHTML = "";
+    status.appendChild(document.createTextNode(msg + " সরাসরি ইমেইল করুন: "));
+    var a = document.createElement("a");
+    a.href = "mailto:" + INFO + "?subject=" + encodeURIComponent("যোগাযোগ — ভ্রমণ আর গল্প");
+    a.textContent = "✉️ " + INFO;
+    a.style.cssText = "font-weight:900;font-size:1.05em;text-decoration:underline;text-underline-offset:3px";
+    status.appendChild(a);
+    status.className = "submit-status err";
+    status.hidden = false;
   }
 
   form.addEventListener("submit", function (e) {
@@ -73,7 +83,10 @@
     if (btn) { btn.disabled = true; btn.textContent = "⏳ পাঠানো হচ্ছে…"; }
     setStatus("⏳ বার্তা পাঠানো হচ্ছে…", true);
 
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     fetch(ENDPOINT, {
+      signal: ctrl ? ctrl.signal : undefined,
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
@@ -89,6 +102,7 @@
         "_url": location.href
       })
     }).then(function (r) {
+      if (timer) clearTimeout(timer);
       return r.json().catch(function () { return {}; }).then(function (data) {
         return { ok: r.ok, data: data };
       });
@@ -98,14 +112,16 @@
         try { localStorage.setItem("vrg-contact-last", String(Date.now())); } catch (err) {}
         form.reset();
         startedAt = Date.now();
-        setStatus("✅ ধন্যবাদ! আপনার বার্তা " + INFO + "-এ পাঠানো হয়েছে। উত্তর আপনার ইমেইলেই যাবে।", true);
+        setStatus("✅ ধন্যবাদ! আপনার বার্তা পাঠানো হয়েছে — উত্তর আপনার ইমেইলেই যাবে। কয়েক দিনের মধ্যে উত্তর না পেলে সরাসরি " + INFO + "-এ ইমেইল করে জানাবেন।", true);
       } else if (/activat/i.test(msg)) {
-        // FormSubmit-এর একবারের activation বাকি — মালিককে জানানো দরকার
-        fail("⚠️ বার্তা পাঠানোর ব্যবস্থা এখনো চালু হয়নি (একবারের activation বাকি)।");
+        // FormSubmit-এর একবারের activation বাকি থাকলে বার্তা পৌঁছায় না —
+        // দর্শককে ভয় না দেখিয়ে সরাসরি ইমেইলের পথ দেখানো হয়।
+        fail("⚠️ ফর্ম দিয়ে বার্তা পাঠানো যায়নি।");
       } else {
         fail("⚠️ বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন।");
       }
     }).catch(function () {
+      if (timer) clearTimeout(timer);
       fail("⚠️ ইন্টারনেট সংযোগের সমস্যায় বার্তা পাঠানো যায়নি।");
     }).then(function () {
       sending = false;

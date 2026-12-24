@@ -61,7 +61,7 @@
     guide: ["গাইড"], ticket: ["টিকিট"], vara: ["ভাড়া"], bhara: ["ভাড়া"], fare: ["ভাড়া"],
     phone: ["নম্বর", "ফোন"], number: ["নম্বর"], namber: ["নম্বর"],
     thaka: ["থাকা"], stay: ["থাকা"], thakbo: ["থাকা"], dekhar: ["দেখার"],
-    jayga: ["জায়গা"], jaiga: ["জায়গা"], place: ["জায়গা"],
+    jayga: ["জায়গা"], jaiga: ["জায়গা"], place: ["জায়গা", "স্থান"],
     station: ["স্টেশন"], haor: ["হাওর"], bon: ["বন"], forest: ["বন"],
     gram: ["গ্রাম"], village: ["গ্রাম"], shohor: ["শহর"], city: ["শহর"],
     jela: ["জেলা"], zila: ["জেলা"], district: ["জেলা"],
@@ -71,7 +71,11 @@
     sokal: ["সকাল"], morning: ["সকাল"], rat: ["রাত"], night: ["রাত"],
     dupur: ["দুপুর"], bikal: ["বিকেল"], somoy: ["সময়"], time: ["সময়"],
     jabo: ["যাব"], jawa: ["যাওয়া"], kivabe: ["কীভাবে", "কীভাবে"],
-    dorshonio: ["দর্শনীয়"], sightseeing: ["দর্শনীয়"], famous: ["বিখ্যাত"],
+    dorshonio: ["দর্শনীয়"], dorshoniyo: ["দর্শনীয়"], dorshonyo: ["দর্শনীয়"],
+    darshaniya: ["দর্শনীয়"], sightseeing: ["দর্শনীয়"], tourist: ["দর্শনীয়"],
+    sthan: ["স্থান"], stan: ["স্থান"], places: ["স্থান", "জায়গা"],
+    hotels: ["হোটেল"], guides: ["গাইড"], resorts: ["রিসোর্ট"],
+    famous: ["বিখ্যাত"],
     bikhato: ["বিখ্যাত"], popular: ["জনপ্রিয়"], jonoprio: ["জনপ্রিয়"],
     doi: ["দই"], rosmalai: ["রসমালাই"], misti: ["মিষ্টি"], ilish: ["ইলিশ"],
     gur: ["গুড়"], aam: ["আম"], lichu: ["লিচু"], kacchi: ["কাচ্চি"],
@@ -155,6 +159,7 @@
   var resultCache = new Map(), relatedCache = new Map();
   // alias map (একবার তৈরি): ইংরেজি নাম -> বাংলা নাম (normalized)
   var engPhraseToBn = null, engTokenToBn = null, engCanonToBn = null, bnTokenToEng = null;
+  var aliasBnKeys = null; // পরিচিত বাংলা জায়গার নামের সেট (normalized)
   // fuzzy map: canon alias শব্দ -> doc index তালিকা; head শব্দ -> doc index তালিকা
   var canonWordDocs = null, headWordDocs = null, headWords = null;
   var bodyWordDocs = null, bodyWords = null;
@@ -162,9 +167,11 @@
 
   function buildAliasMaps() {
     engPhraseToBn = new Map(); engTokenToBn = new Map(); engCanonToBn = new Map(); bnTokenToEng = new Map();
+    aliasBnKeys = {};
     var aliases = window.PLACE_ALIASES || {};
     Object.keys(aliases).forEach(function (bnName) {
       var bnN = norm(bnName);
+      if (bnN) aliasBnKeys[bnN] = true;
       // বাংলা শব্দ -> English/Banglish শব্দ (ঝিনাইদহ পার্ক লিখলেও park-ওয়ালা লেখা মিলবে)
       if (bnN.indexOf(" ") === -1) {
         if (!bnTokenToEng.has(bnN)) bnTokenToEng.set(bnN, []);
@@ -206,6 +213,24 @@
     d.aliasWords = d.nAliases ? d.nAliases.split(" ") : [];
     d.aliasCanon = d.aliasCanon || d.aliasWords.map(canonLatin);
     d.catRank = CAT_RANK[d.category] != null ? CAT_RANK[d.category] : 6;
+    // জেলার নাম বন্ধনীর অংশ ছাড়া ("পটুয়াখালী (কুয়াকাটা)" -> "পটুয়াখালী")
+    d.nDistrictClean = norm(String(d.district || "").replace(/\s*\(.*?\)\s*$/, ""));
+    // পেজের ধরন: জেলার মূল গাইড পোস্ট / জেলা হাব / হোটেল পোস্ট / পার্ক পোস্ট।
+    // মূল গাইড চেনা: posts/<জেলার ইংরেজি নাম>-travel-guide — তাই বিরিশিরি/
+    // কুয়াকাটা/সোনারগাঁও (জায়গার গাইড) জেলার মূল গাইড বলে গণ্য হয় না।
+    var slug = d.url.indexOf("posts/") === 0 ? d.url.slice(6) : "";
+    d.isHub = d.url.indexOf("districts/") === 0;
+    d.isHotelPost = !!slug && d.category === "হোটেল ও রিসোর্ট";
+    d.isParksPost = /-parks$/.test(slug);
+    d.isGuidePost = false;
+    if (slug && d.category === "জেলা গাইড" && /-travel-guide$/.test(slug) &&
+        bnTokenToEng && d.nDistrictClean) {
+      var base = slug.replace(/-travel-guide$/, "").replace(/[^a-z0-9]/g, "");
+      var engs = bnTokenToEng.get(d.nDistrictClean) || [];
+      d.isGuidePost = engs.some(function (e) {
+        return e.replace(/[^a-z0-9]/g, "") === base;
+      });
+    }
     // হোটেল পোস্টের শিরোনামে "(৭৫টি)" — সাধারণ হোটেল খোঁজে বেশি হোটেলের পোস্ট আগে
     var hm = /\(([০-৯0-9]+)টি\)/.exec(d.title || "");
     d.hotelCount = hm ? parseInt(norm(hm[1]), 10) || 0 : 0;
@@ -465,6 +490,65 @@
     resultCache.clear(); relatedCache.clear();
   });
 
+  // সাধারণ (generic) শব্দ: প্রায় সব গাইডের শিরোনামেই থাকে, তাই এগুলো
+  // জায়গার নামের চেয়ে বেশি score পেলে ভুল জেলার গাইড আগে চলে আসে
+  // (অডিট ২০২৬-১২-২৪: "munshiganjer dorshoniyo sthan"-এ মুন্সীগঞ্জ #৩)।
+  var GENERIC = {};
+  ["দর্শনীয়", "স্থান", "গাইড", "হোটেল", "রিসোর্ট", "ভ্রমণ", "জায়গা", "দেখার",
+   "dorshoniyo", "dorshonio", "dorshonyo", "darshaniya", "sthan", "stan",
+   "tourist", "sightseeing", "places", "place", "guide", "guides",
+   "hotel", "hotels", "resort", "resorts", "travel", "tour", "vromon", "bhromon"
+  ].forEach(function (w) { GENERIC[w] = true; });
+  var SIGHT_WORDS = {};
+  ["দর্শনীয়", "স্থান", "dorshoniyo", "dorshonio", "dorshonyo", "darshaniya",
+   "sthan", "stan", "tourist", "sightseeing", "places", "guide", "guides", "গাইড"
+  ].forEach(function (w) { SIGHT_WORDS[w] = true; });
+
+  // সম্বন্ধ পদ: munshiganjer/netrokonar/মুন্সীগঞ্জের/নেত্রকোনার লিখলেও
+  // মূল জায়গার নামটা মিলবে। stem শুধু পরিচিত জায়গা/শব্দ হলেই নেওয়া হয়,
+  // যাতে সাধারণ শব্দ কেটে ভুল মিল না হয়।
+  function stemAlts(t, addAlt) {
+    if (/^[a-z0-9]+$/.test(t)) {
+      ["er", "ar", "r"].forEach(function (suf) {
+        if (t.length <= suf.length + 2 || t.slice(-suf.length) !== suf) return;
+        var stem = t.slice(0, -suf.length);
+        var bn = (engTokenToBn && engTokenToBn.get(stem)) ||
+                 (engCanonToBn && engCanonToBn.get(canonLatin(stem)));
+        if (bn || BANGLISH_NORM[stem]) {
+          addAlt(stem);
+          (bn || []).forEach(addAlt);
+          (BANGLISH_NORM[stem] || []).forEach(addAlt);
+        }
+      });
+    } else {
+      ["য়ের", "ের", "য়", "র"].forEach(function (suf) {
+        if (t.length <= suf.length + 2 || t.slice(-suf.length) !== suf) return;
+        var stem = t.slice(0, -suf.length);
+        // বানানভেদ: নেত্রকোনা/নেত্রকোণা দুটোই পরিচিত নাম হলে তবেই
+        [stem, stem.replace(/না$/, "ণা"), stem.replace(/ণা$/, "না"),
+         stem.replace(/নী$/, "ণী"), stem.replace(/ণী$/, "নী")].forEach(function (v) {
+          if (aliasBnKeys && aliasBnKeys[v]) {
+            addAlt(v);
+            ((bnTokenToEng && bnTokenToEng.get(v)) || []).forEach(addAlt);
+          }
+        });
+      });
+    }
+  }
+
+  // একটি query শব্দের সব রূপ (বাংলা/English/Banglish + সম্বন্ধ পদের মূল নাম)
+  function tokenAlts(t) {
+    var seen = {}, alts = [];
+    var addAlt = function (x) { if (x && !seen[x]) { seen[x] = true; alts.push(x); } };
+    addAlt(t);
+    (BANGLISH_NORM[t] || []).forEach(addAlt);
+    ((engTokenToBn && engTokenToBn.get(t)) ||
+     (engCanonToBn && engCanonToBn.get(canonLatin(t))) || []).forEach(addAlt);
+    ((bnTokenToEng && bnTokenToEng.get(t)) || []).forEach(addAlt);
+    stemAlts(t, addAlt);
+    return alts;
+  }
+
   function search(query) {
     var q = norm(query);
     if (!q || !docs) return [];
@@ -472,21 +556,52 @@
     if (cached) return cached;
     var tokens = q.split(" ").filter(Boolean);
     // query-স্তরের হিসাব একবারই (doc প্রতি নয়)
-    var tokenInfos = tokens.map(function (t) {
+    // বহু-শব্দের জায়গার নাম (coxs bazar / saint martin / সেন্ট মার্টিন):
+    // ওই শব্দগুলো আলাদাভাবে সাধারণ অর্থে (bazar -> বাজার) মিলবে না,
+    // শুধু ওই জায়গাটাই মিলবে — নাহলে সারা দেশের বাজার ফলাফলে আসে
+    var phraseSpanBn = {}; // token index -> বাংলা জায়গার নাম
+    for (var nGram = 3; nGram >= 2; nGram--) {
+      for (var gi = 0; gi + nGram <= tokens.length; gi++) {
+        var gram = tokens.slice(gi, gi + nGram).join(" ");
+        var gramBn = (engPhraseToBn && engPhraseToBn.get(gram)) ||
+                     (aliasBnKeys && aliasBnKeys[gram] ? [gram] : null);
+        if (!gramBn || !gramBn.length) continue;
+        var overlap = false;
+        for (var gj = gi; gj < gi + nGram; gj++) if (phraseSpanBn[gj]) overlap = true;
+        if (overlap) continue;
+        for (var gk = gi; gk < gi + nGram; gk++) phraseSpanBn[gk] = gramBn[0];
+      }
+    }
+    var tokenInfos = tokens.map(function (t, ti) {
       // প্রতিটি শব্দ আলাদাভাবে সব ভাষায় বাড়ানো হয়; তারপর সব শব্দই মিলতে হবে (AND)।
       // যেমন: jhenaidah park -> (jhenaidah|ঝিনাইদহ) AND (park|পার্ক|উদ্যান)
-      var altSeen = {}, alts = [];
-      var addAlt = function (x) { if (x && !altSeen[x]) { altSeen[x] = true; alts.push(x); } };
-      addAlt(t);
-      (BANGLISH_NORM[t] || []).forEach(addAlt);
-      ((engTokenToBn && engTokenToBn.get(t)) ||
-       (engCanonToBn && engCanonToBn.get(canonLatin(t))) || []).forEach(addAlt);
-      ((bnTokenToEng && bnTokenToEng.get(t)) || []).forEach(addAlt);
+      var alts = phraseSpanBn[ti]
+        ? [t, phraseSpanBn[ti]].filter(function (x, xi, arr) { return arr.indexOf(x) === xi; })
+        : tokenAlts(t);
       var latin = /^[a-z0-9]+$/.test(t);
       return {
         t: t, alts: alts, latin: latin,
-        fuzzy: latin ? fuzzyLatinDocs(t) : fuzzyBnDocs(t)
+        // শব্দটা নিজে বা তার সব রূপই generic হলে generic
+        generic: !phraseSpanBn[ti] && alts.every(function (a) { return GENERIC[a]; }),
+        fuzzy: phraseSpanBn[ti] ? new Map()
+               : (latin ? fuzzyLatinDocs(t) : fuzzyBnDocs(t))
       };
+    });
+    var hasNonGeneric = tokenInfos.some(function (info) { return !info.generic; });
+    // query কোন জায়গার কথা বলছে (বাংলা নামের সেট) + উদ্দেশ্য
+    var placeBn = {};
+    tokenInfos.forEach(function (info) {
+      info.alts.forEach(function (a) {
+        if (aliasBnKeys && aliasBnKeys[a] && !GENERIC[a]) placeBn[a] = true;
+      });
+    });
+    var sightIntent = tokens.some(function (t) { return SIGHT_WORDS[t]; });
+    var hotelIntent = tokens.some(function (t) {
+      return t === "hotel" || t === "hotels" || t === "হোটেল" ||
+             t === "resort" || t === "resorts" || t === "রিসোর্ট";
+    });
+    var parkIntent = tokens.some(function (t) {
+      return t === "park" || t === "parks" || t === "পার্ক" || t === "উদ্যান";
     });
     var altSet = {};
     tokenInfos.forEach(function (info) { info.alts.forEach(function (a) { altSet[a] = true; }); });
@@ -499,6 +614,17 @@
       list.forEach(function (bnN) { if (!altSet[bnN]) tokenBn[bnN] = true; });
     });
     var hasTokenBn = Object.keys(tokenBn).length > 0;
+    phraseBn.forEach(function (bnN) { placeBn[bnN] = true; });
+    Object.keys(tokenBn).forEach(function (bnN) { placeBn[bnN] = true; });
+    // শুধু জায়গার নাম লিখলেও (coxs bazar / কক্সবাজার / sajek) সেই জায়গার
+    // মূল গাইডই প্রথমে আসবে — হাব/হোটেল পোস্টের আগে
+    Object.keys(phraseSpanBn).forEach(function (k) { placeBn[phraseSpanBn[k]] = true; });
+    var exactPlace = phraseBn.length > 0 ||
+      (tokens.length === 1 && Object.keys(placeBn).length > 0) ||
+      (Object.keys(phraseSpanBn).length > 0 && tokenInfos.every(function (info, ti) {
+        return phraseSpanBn[ti] || info.generic;
+      }));
+    if (exactPlace) sightIntent = true;
     var hasTrainWord = tokens.indexOf("train") !== -1 || tokens.indexOf("ট্রেন") !== -1;
     var out = [];
 
@@ -517,10 +643,13 @@
             if (d.nDistrict === at) as += 110;
             else if (d.nDistrict.indexOf(at) !== -1) as += 65;
           }
-          if (d.aliasWords.indexOf(at) !== -1) as += 70;
-          else if (d.nAliases.indexOf(at) !== -1) as += 50;
+          // generic শব্দের alias/desc মিল কম মূল্যের (প্রায় সব পেজের
+          // alias-এই hotel/গাইড থাকে); হাব পেজের alias-এ জেলার সব
+          // জায়গার নাম থাকে বলে সেটাও কম — নাহলে হাব সবার আগে আসে
+          if (d.aliasWords.indexOf(at) !== -1) as += GENERIC[at] ? 20 : (d.isHub ? 25 : 45);
+          else if (d.nAliases.indexOf(at) !== -1) as += GENERIC[at] ? 12 : (d.isHub ? 15 : 30);
           if (d.nCategory.indexOf(at) !== -1) as += 55; // হোটেল -> হোটেল পোস্ট আগে
-          if (d.nDesc.indexOf(at) !== -1) as += 25;
+          if (d.nDesc.indexOf(at) !== -1) as += GENERIC[at] ? 10 : 25;
           if (as === 0) {
             var pos = d.body.indexOf(at);
             if (pos !== -1) as += 8 + countOccFrom(d.body, at, pos) * 2;
@@ -532,7 +661,11 @@
           if (s >= 200) break; // এর বেশি দরকার নেই
         }
         if (!s && info.fuzzy && info.fuzzy.has(di)) s = info.fuzzy.get(di);
-        if (!s) { ok = false; break; } // সব শব্দ মিলতে হবে
+        if (info.generic && hasNonGeneric) {
+          // generic শব্দ (দর্শনীয়/স্থান/গাইড/hotel…) থাকলে ভালো, না থাকলে
+          // বাদ নয়; score-ও কম — জায়গার নামই ক্রম ঠিক করবে
+          s = Math.min(s, 20);
+        } else if (!s) { ok = false; break; } // বাকি সব শব্দ মিলতে হবে
         score += s;
       }
       if (!ok) continue;
@@ -556,6 +689,32 @@
           if (d.nTitle.indexOf(bnN) !== -1) { score += 40; break; }
         }
       }
+      // উদ্দেশ্য অনুযায়ী সঠিক পেজ সবার আগে: "X-এর দর্শনীয় স্থান" /
+      // "X tourist places" / শুধু "X" -> X জেলার মূল গাইড (হাবের আগে);
+      // "X hotel" -> X-এর হোটেল পোস্ট; "X park" -> X-এর পার্ক পোস্ট
+      var placeDistrict = d.nDistrictClean && placeBn[d.nDistrictClean];
+      var placeInTitle = Object.keys(placeBn).some(function (bnN) {
+        return d.nTitle.indexOf(bnN) !== -1;
+      });
+      var placeInAliases = Object.keys(placeBn).some(function (bnN) {
+        return d.nAliases.indexOf(bnN) !== -1;
+      });
+      if (hotelIntent && d.isHotelPost && (placeDistrict || placeInTitle)) score += 450;
+      else if (hotelIntent && d.isHotelPost && placeInAliases) score += 200;
+      else if (parkIntent && d.isParksPost && placeDistrict) score += 450;
+      else if (!hotelIntent && !parkIntent && sightIntent &&
+               d.isGuidePost && placeDistrict) score += 450;
+      else if (!hotelIntent && !parkIntent && sightIntent && placeDistrict &&
+               d.category === "জেলা গাইড" && d.url.indexOf("posts/") === 0) score += 120;
+      if (sightIntent && !hotelIntent && d.isHub && placeDistrict) score += 70;
+      // বহু-শব্দের জায়গার নাম শিরোনামেই থাকলে (saint martin -> সেন্ট মার্টিন দ্বীপ)
+      if (Object.keys(phraseSpanBn).some(function (k) {
+        return d.nTitle.indexOf(phraseSpanBn[k]) !== -1;
+      })) score += 300;
+      // এক শব্দের খোঁজে শিরোনামের প্রথম শব্দই সেই জায়গা হলে সবার আগে
+      // (sajek -> সাজেক পোস্ট, ভেতরে উল্লেখ থাকা হাব পেজের আগে)
+      if (tokens.length === 1 && !tokenInfos[0].generic && d.titleWords.length &&
+          tokenInfos[0].alts.indexOf(d.titleWords[0]) !== -1) score += 250;
       // স্টেশনের নাম লিখলে ট্রেন পেজ আগে
       if (d.url === "train" && d.stationNorms) {
         if (d.stationNorms.indexOf(q) !== -1) score += 110;
@@ -576,6 +735,14 @@
         return x.doc.nTitle.length - y.doc.nTitle.length;
       return x.doc._i - y.doc._i;
     });
+    // দুর্বল tail বাদ: শুধু ভেতরে একবার উল্লেখ থাকা পেজ ফলাফল সংখ্যা
+    // ফুলিয়ে দেয় (কক্সবাজার ১৫৫, সাজেক ৯৫) — সেরা ফলাফলের তুলনায়
+    // অনেক কম score-এর পেজ বাদ দিলে সংখ্যাটা অর্থবহ থাকে
+    // (সার্চ পেজে ২৪টি করে load-more আছেই)
+    if (out.length > 1) {
+      var threshold = out[0].score * 0.28;
+      out = out.filter(function (r) { return r.score >= threshold; });
+    }
     if (resultCache.size >= 60) resultCache.clear();
     resultCache.set(q, out);
     return out;
@@ -585,13 +752,7 @@
   function highlightTokens(query) {
     var q = norm(query), out = {}, list = [];
     q.split(" ").filter(Boolean).forEach(function (t) {
-      [t].concat(BANGLISH_NORM[t] || []).forEach(function (x) {
-        if (!out[x]) { out[x] = true; list.push(x); }
-      });
-      var bn = (engTokenToBn && engTokenToBn.get(t)) ||
-               (engCanonToBn && engCanonToBn.get(canonLatin(t))) || [];
-      bn.forEach(function (x) { if (!out[x]) { out[x] = true; list.push(x); } });
-      ((bnTokenToEng && bnTokenToEng.get(t)) || []).forEach(function (x) {
+      tokenAlts(t).forEach(function (x) {
         if (!out[x]) { out[x] = true; list.push(x); }
       });
     });
@@ -738,7 +899,7 @@
     input.setAttribute("aria-autocomplete", "list");
     input.setAttribute("aria-expanded", "false");
     input.setAttribute("aria-controls", listId);
-    if (!input.getAttribute("aria-label") && !input.id) input.setAttribute("aria-label", "সাইটে খুঁজুন");
+    if (!input.getAttribute("aria-label")) input.setAttribute("aria-label", "সাইটে খুঁজুন");
 
     function options() { return box.querySelectorAll('[role="option"]'); }
     function setActive(idx) {
@@ -774,7 +935,7 @@
       input.removeAttribute("aria-activedescendant");
       if (!query) { closeBox(); box.innerHTML = ""; return; }
       if (!docs) {
-        box.innerHTML = '<p class="none">খুঁজছি… এক মুহূর্ত</p>';
+        box.innerHTML = '<p class="none" aria-live="polite">সার্চ তৈরি হচ্ছে… এক মুহূর্ত</p>';
         openBox();
         loadIndex(base).then(function () {
           if (input.value.trim() === lastQuery) render();
@@ -850,7 +1011,7 @@
     });
     box.addEventListener("click", function (e) {
       if (e.target && e.target.classList && e.target.classList.contains("search-retry")) {
-        box.innerHTML = '<p class="none">খুঁজছি… এক মুহূর্ত</p>';
+        box.innerHTML = '<p class="none" aria-live="polite">সার্চ তৈরি হচ্ছে… এক মুহূর্ত</p>';
         openBox();
         loadIndex(base).then(render).catch(renderError);
       }

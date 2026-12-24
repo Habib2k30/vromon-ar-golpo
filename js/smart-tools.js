@@ -202,7 +202,10 @@
     // পর্দায় দেখানো লেখা — হুবহু গাইডের তথ্য
     var p = voicePlace();
     if (!p) return "";
-    return p.name + "। " + p.district + " জেলা, " + p.division + " বিভাগ। " + ((p.desc || "") + " " + (p.voice || "")).trim();
+    // voice লেখা আলাদা js/smart-tools-voice.js-এ (শুধু এই টুলে লোড হয়);
+    // পুরোনো একত্র ডেটায় p.voice থাকলে সেটাই আগে
+    var voice = p.voice || (window.SMART_TOOLS_VOICE || {})[p.slug] || "";
+    return p.name + "। " + p.district + " জেলা, " + p.division + " বিভাগ। " + ((p.desc || "") + " " + voice).trim();
   }
   function bnDigits(s) {
     return String(s).replace(/[0-9]/g, function (d) { return BN[d]; });

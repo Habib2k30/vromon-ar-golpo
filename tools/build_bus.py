@@ -525,6 +525,14 @@ OPERATORS["nabil"] = (OPERATORS["nabil"][0], OPERATORS["nabil"][1],
                       OPERATORS["nabil"][2],
                       OPERATORS["nabil"][3] + OPERATORS.pop("nabil_dist_counters")[3])
 
+# Golden Line / SP Golden Line: ব্যবহারকারীর নির্দেশে কোনো নম্বর
+# প্রকাশ হয় না — নম্বর ছাড়া কার্ড/চিপ dead end, তাই generation-এই
+# বাদ (viewer audit 2026-12-24)। build_route.py এই ROUTES/OPERATORS
+# থেকেই js/route-data.js বানায়, সেখানেও আর আসবে না।
+HIDDEN_OPS = {"golden", "sp_golden"}
+for _k in HIDDEN_OPS:
+    OPERATORS.pop(_k, None)
+
 # নামমাত্র অপারেটরকে নম্বরসহ key-তে বদলানো (একই অপারেটর)
 _RENAME_OPS = {
  "ন্যাশনাল ট্রাভেলস": "national", "গ্রামীণ ট্রাভেলস": "gramin",
@@ -810,13 +818,14 @@ def _apply_bus_expansion():
                 ops.append(extra)
         seen, dedup = set(), []
         for o in ops:
-            if o not in seen:
+            if o not in seen and o not in HIDDEN_OPS:
                 seen.add(o); dedup.append(o)
         routes.append((frm, to, dedup) + tuple(r[3:]))
     existing = {(r[0], r[1]) for r in routes}
     for r in _NEW_ROUTES:
         if (r[0], r[1]) not in existing:
-            routes.append(r)
+            routes.append((r[0], r[1],
+                           [o for o in r[2] if o not in HIDDEN_OPS]) + tuple(r[3:]))
     return routes
 
 ROUTES = _apply_bus_expansion()
@@ -967,6 +976,18 @@ FAQ = [
   "অন্তত ৩০ মিনিট আগে পৌঁছানো ভালো, ঈদ/ছুটির দিনে আরও আগে। ঢাকায় যানজটের কথা মাথায় রেখে হাতে বাড়তি সময় রাখুন এবং টিকিটের বোর্ডিং পয়েন্ট ঠিকমতো যাচাই করে নিন।"),
 ]
 
+# ভারী অংশ (কাউন্টার নম্বর, অপারেটর ডিরেক্টরি) HTML-এ না বসিয়ে
+# js/bus-details.js-এ যায় — js/bus.js প্রথম খোঁজা/খোলায় lazy
+# লোড করে (viewer audit 2026-12-24: bus.html ৯৩৩KB)।
+DETAILS = {}
+_detail_seq = [0]
+
+def detail_key(prefix, body_html):
+    _detail_seq[0] += 1
+    key = f"{prefix}{_detail_seq[0]}"
+    DETAILS[key] = body_html
+    return key
+
 def op_name(o):
     return OPERATORS[o][0] if o in OPERATORS else o
 
@@ -992,11 +1013,13 @@ def route_card(route, idx):
             continue
         bn_name, en_name, helpline, ctrs = OPERATORS[o]
         nums = []
+        # notranslate ক্লাসই Google Translate-এর জন্য যথেষ্ট,
+        # আলাদা translate="no" প্রতিটা লিংকে আবার নয়
         if helpline:
-            nums.append(f'<a class="bus-num notranslate" translate="no" href="{tel(helpline)}">☎ হেল্পলাইন {esc(bn(helpline))}</a>')
+            nums.append(f'<a class="bus-num notranslate" href="{tel(helpline)}">☎ হেল্পলাইন {esc(bn(helpline))}</a>')
         for area, num in ctrs:
             if num:
-                nums.append(f'<a class="bus-num notranslate" translate="no" href="{tel(num)}">{esc(area)} {esc(bn(num))}</a>')
+                nums.append(f'<a class="bus-num notranslate" href="{tel(num)}">{esc(area)} {esc(bn(num))}</a>')
             else:
                 nums.append(f'<span class="bus-num">{esc(area)}</span>')
         if nums:
@@ -1005,16 +1028,17 @@ def route_card(route, idx):
                 f'<span class="bus-nums">{"".join(nums)}</span></div>')
     contacts = ""
     if contact_rows:
-        contacts = (f'<details class="bus-contacts"><summary>📞 কাউন্টার ও হেল্পলাইন নম্বর দেখুন</summary>'
-                    f'{"".join(contact_rows)}'
-                    f'<p class="bus-contact-note">নম্বর বদলাতে পারে — কল করে সময় ও আসন যাচাই করে নিন।</p></details>')
+        note = '<p class="bus-contact-note">নম্বর বদলাতে পারে — কল করে সময় ও আসন যাচাই করে নিন।</p>'
+        key = detail_key("c", "".join(contact_rows) + note)
+        contacts = (f'<details class="bus-contacts" data-detail="{key}">'
+                    f'<summary>📞 কাউন্টার ও হেল্পলাইন নম্বর দেখুন</summary></details>')
     depart_html = (f'<p class="bus-depart">🕐 <strong>আনুমানিক ছাড়ার সময়:</strong> {esc(depart)}</p>'
                    if depart else
                    '<p class="bus-depart">🕐 <strong>ছাড়ার সময়</strong> অপারেটর ও তারিখভেদে বদলায় — কাউন্টার বা অনলাইনে যাচাই করুন।</p>')
     stops_html = (f'<p class="bus-stops">🛣️ <strong>পথে পড়ে:</strong> {esc(" → ".join([frm] + stops + [to]))} <small>(রুটভেদে পথ বদলাতে পারে — মাঝপথে ওঠা-নামা যাবে কিনা কাউন্টারে নিশ্চিত হয়ে নিন)</small></p>' if stops else "")
     return f'''<article class="bus-card" data-from="{esc(frm)}" data-to="{esc(to)}" data-stops="{esc("|".join(stops))}" data-search="{esc(search)}">
-<div class="bus-card-head"><span class="bus-card-ico" aria-hidden="true">🚌</span>
-<h3>{esc(frm)} <span class="bus-arrow" aria-hidden="true">→</span> {esc(to)}</h3>
+<div class="bus-card-head"><span class="bus-card-ico">🚌</span>
+<h3>{esc(frm)} <span class="bus-arrow">→</span> {esc(to)}</h3>
 <span class="bus-hours">⏱️ {esc(hours)}</span></div>
 <p class="bus-counters">🚏 <strong>কাউন্টার/বোর্ডিং এলাকা:</strong> {esc(counters)}</p>
 {stops_html}
@@ -1039,23 +1063,29 @@ def main():
     # ভারী পেজ হালকা (অডিট ২০২৬-১২-২২): ৫০৩ উপজেলার <option> দুই select-এ
     # HTML-এ নয় — js/place-combobox.js upazilas-data.js থেকে নিজেই বসায়,
     # আর URL-এর থানা js/bus.js UPAZILAS থেকে মেলায়। HTML-এ শুধু মূল জায়গা।
-    opts = "".join(f'<option value="{esc(p)}">{esc(p)}</option>' for p in PLACES)
+    # value = লেখাটাই, আলাদা করে আবার নয় (option.value লেখাই ফেরত দেয়)
+    opts = "".join(f'<option>{esc(p)}</option>' for p in PLACES)
     chips = "".join(
         f'<button type="button" class="bus-chip" data-bus-from="{esc(a)}" data-bus-to="{esc(b)}">🚌 {esc(a)} → {esc(b)}</button>'
         for a, b in POPULAR)
     cards = "".join(route_card(r, i) for i, r in enumerate(ROUTES))
-    # কাউন্টার ডিরেক্টরি — সব অপারেটরের হেল্পলাইন + কাউন্টার নম্বর
+    # কাউন্টার ডিরেক্টরি — নম্বর আছে এমন অপারেটরদের হেল্পলাইন +
+    # কাউন্টার নম্বর; নম্বরহীন কার্ড dead end বলে বাদ। পুরো গ্রিড
+    # lazy js/bus-details.js-এ (data-detail="dir")।
     dir_cards = []
     for key, (bn_name, en_name, helpline, ctrs) in OPERATORS.items():
+        if not helpline and not ctrs:
+            continue
         nums = []
         if helpline:
-            nums.append(f'<a class="bus-num bus-num-hot notranslate" translate="no" href="{tel(helpline)}">☎ হেল্পলাইন {esc(bn(helpline))}</a>')
+            nums.append(f'<a class="bus-num bus-num-hot notranslate" href="{tel(helpline)}">☎ হেল্পলাইন {esc(bn(helpline))}</a>')
         for area, num in ctrs:
-            nums.append(f'<a class="bus-num notranslate" translate="no" href="{tel(num)}">{esc(area)} {esc(bn(num))}</a>')
+            nums.append(f'<a class="bus-num notranslate" href="{tel(num)}">{esc(area)} {esc(bn(num))}</a>')
         dir_cards.append(
-            f'<article class="bus-dir-card" data-search="{esc(bn_name + " " + en_name + " কাউন্টার হেল্পলাইন")}">' 
+            f'<article class="bus-dir-card">'
             f'<h3>{esc(bn_name)} <small>{esc(en_name)}</small></h3>'
             f'<div class="bus-nums">{"".join(nums)}</div></article>')
+    DETAILS["dir"] = "".join(dir_cards)
     faq_html = "".join(
         f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
         for q, a in FAQ)
@@ -1087,7 +1117,7 @@ def main():
 <p class="bus-hero-sub">তথ্য সর্বশেষ যাচাই: ১৮ ডিসেম্বর ২০২৬ · ভাড়া ও সময় আনুমানিক, যাত্রার আগে কাউন্টারে যাচাই করুন।</p><p class="bus-hero-sub">কোথা থেকে কোথায় যাবেন পছন্দ করলেই ওই রুটের বাস অপারেটর, কাউন্টার এলাকা, আনুমানিক ভাড়া, ছাড়ার সময় আর কাউন্টার ও হেল্পলাইন নম্বর দেখতে পাবেন।</p>
 <div class="bus-hero-stats">
 <span><strong>{bn(len(ROUTES))}টি</strong>রুট</span>
-<span><strong>{bn(len(OPERATORS))}টি</strong>অপারেটরের নম্বর</span>
+<span><strong>{bn(len(dir_cards))}টি</strong>অপারেটরের নম্বর</span>
 <span><strong>{bn(len(PLACES) + len(_upz))}টি</strong>জায়গা ও উপজেলা</span>
 </div>
 <div class="bus-hero-search">
@@ -1126,7 +1156,7 @@ def main():
 <div class="bus-sec-head"><span class="bus-sec-ico" aria-hidden="true">📞</span>
 <div><h2>কাউন্টার ও হেল্পলাইন নম্বর</h2>
 <p class="bus-sec-sub">প্রধান বাস অপারেটরদের হেল্পলাইন ও ঢাকার কাউন্টার নম্বর — নম্বরে ট্যাপ করলেই কল হবে। নম্বর বদলাতে পারে, যাত্রার আগে যাচাই করুন। অনলাইন টিকিটের হেল্পলাইন: Shohoz <a class="notranslate" translate="no" href="tel:16374"><strong>১৬৩৭৪</strong></a>, bdtickets <a class="notranslate" translate="no" href="tel:16460"><strong>১৬৪৬০</strong></a>।</p></div></div>
-<div class="bus-dir-grid">{"".join(dir_cards)}</div>
+<div class="bus-dir-grid" data-detail="dir"></div>
 </section>
 
 <section class="bus-block bus-extra" id="ticket-guide">
@@ -1194,7 +1224,13 @@ def main():
 <script src="js/aliases.js?v=20261220seodesc" defer></script><script src="js/trilingual-search.js?v=20261220seodesc" defer></script><script src="js/upazilas-data.js?v=20261220seodesc" defer></script><script src="js/place-combobox.js?v=20261220seodesc" defer></script><script src="js/extras.js?v=20261221stops" defer></script><script src="js/bus.js?v=20261220seodesc" defer></script>
 </body></html>'''
     (ROOT / "bus.html").write_text(page, encoding="utf-8")
-    print(f"bus.html built: {len(ROUTES)} routes, {len(OPERATORS)} operators")
+    # lazy কাউন্টার নম্বর + ডিরেক্টরি — js/bus.js প্রথম খোঁজা/খোলায় লোড করে
+    (ROOT / "js" / "bus-details.js").write_text(
+        "// বাসের কাউন্টার নম্বর ও অপারেটর ডিরেক্টরি — tools/build_bus.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
+        "window.BUS_DETAILS = " +
+        json.dumps(DETAILS, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+    print(f"bus.html built: {len(ROUTES)} routes, {len(OPERATORS)} operators, {len(DETAILS)} lazy details")
 
 if __name__ == "__main__":
     main()

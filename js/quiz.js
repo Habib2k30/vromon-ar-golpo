@@ -301,6 +301,38 @@
     if (tries > 40) { el("qzGateNote").textContent = "লগইন ব্যবস্থা লোড হয়নি — পেজটি রিফ্রেশ করুন।"; return; }
     setTimeout(function () { boot(tries + 1); }, 150);
   }
+  // অতিথি নমুনা: লগইন ছাড়া ১টা প্রশ্ন — স্কোর সেভ হয় না, seen-ও ধরা হয় না
+  var demoBtn = el("qzDemoBtn");
+  if (demoBtn) demoBtn.onclick = function () {
+    var box = el("qzDemoBox");
+    if (!box || !BANK.length) return;
+    var q = BANK[Math.floor(Math.random() * BANK.length)];
+    var opts = shuffle(q.o.map(function (t, idx) { return { t: t, right: idx === q.a }; }));
+    var letters = ["ক", "খ", "গ", "ঘ"];
+    box.innerHTML = '<p class="qz-tag">🏷️ নমুনা প্রশ্ন · ' + esc(q.tag || "ভ্রমণ কুইজ") + "</p>"
+      + '<p class="qz-q">' + esc(q.q) + "</p>"
+      + '<div id="qzDemoOpts"></div><p class="qz-note" id="qzDemoNote" aria-live="polite"></p>';
+    var wrap = el("qzDemoOpts");
+    opts.forEach(function (o, idx) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "qz-opt";
+      b.innerHTML = '<span class="qz-letter">' + letters[idx] + "</span><span>" + esc(o.t) + "</span>";
+      b.onclick = function () {
+        Array.prototype.forEach.call(wrap.children, function (x, j) {
+          if (opts[j].right) x.classList.add("right");
+          else if (x === b) x.classList.add("wrong");
+          else x.classList.add("dim");
+          x.disabled = true;
+        });
+        el("qzDemoNote").innerHTML = (o.right ? "✅ ঠিক উত্তর! " : "❌ হলো না। ")
+          + esc(q.why || "")
+          + (q.url ? ' <a href="' + esc(q.url) + '">গাইডটি পড়ুন →</a>' : "")
+          + "<br>ভালো লাগলে লগইন করে পুরো ১০ প্রশ্নের খেলা খেলুন — স্কোর সেভ থাকবে।";
+        demoBtn.textContent = "🎲 আরেকটা নমুনা প্রশ্ন";
+      };
+      wrap.appendChild(b);
+    });
+  };
   el("qzNext").onclick = function () { i++; if (i < QS.length) show(); else finish(); };
   el("qzStartBtn").onclick = startGame;
   el("qzGoogle").onclick = function () {

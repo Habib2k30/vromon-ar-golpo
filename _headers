@@ -1,27 +1,59 @@
-# ভ্রমণ আর গল্প — সিকিউরিটি হেডার (২০২৬-১২-২২)
-# GitHub Pages এই ফাইল পড়ে না। Cloudflare Pages/Netlify-তে গেলে, বা
-# Cloudflare-কে সামনে বসিয়ে Transform Rules-এ এই হেডারগুলো বসালে
-# এগুলো কাজ করবে। এখন ব্রাউজারে কাজ করা অংশটা প্রতিটা পেজের মেটা
-# ট্যাগে আছে (tools/build_posts.py-এর SECURITY_META)।
+# ভ্রমণ আর গল্প — সিকিউরিটি ও ক্যাশ হেডার (হালনাগাদ ২০২৬-১২-২৪)
+# GitHub Pages এই ফাইল পড়ে না। Cloudflare Pages/Netlify-তে গেলে এগুলো
+# সরাসরি কাজ করবে। এখনকার GitHub Pages + Cloudflare প্রক্সিতে একই
+# হেডার Cloudflare Transform Rules (Modify Response Header) দিয়ে বসাতে
+# হবে — নিয়ম: (১) সব URL-এ নিচের /* সিকিউরিটি হেডার, (২) /js/* ও
+# /css/*-এ লম্বা immutable ক্যাশ, (৩) HTML-এ ছোট ক্যাশ, (৪) /admin/*-এ
+# no-store + X-Robots-Tag। ততদিন ব্রাউজারে কাজ করা অংশটা প্রতিটা
+# পেজের মেটা ট্যাগে আছে (tools/build_posts.py-এর SECURITY_META);
+# CSP-র ডোমেইন মেটা CSP-র হুবহু (Firebase/Translate/GA/আবহাওয়া
+# connect-src https: wss:-তে), বাড়তি শুধু frame-ancestors (মেটায়
+# কাজ করে না) আর contact ফর্মের formsubmit.co।
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
+  X-Permitted-Cross-Domain-Policies: none
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(self), geolocation=(self), microphone=(self), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Cross-Origin-Resource-Policy: same-site
-  Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https:; media-src 'self' https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.google.com https://cse.google.com https://translate.google.com; frame-ancestors 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https:; media-src 'self' https: data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.google.com https://cse.google.com https://translate.google.com https://formsubmit.co; frame-ancestors 'self'; upgrade-insecure-requests
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+# HTML ছোট ক্যাশ — নতুন পোস্ট/ফিক্স দ্রুত পৌঁছাবে, repeat visitor-ও
+# ৫ মিনিটের মধ্যে আবার ডাউনলোড করবে না (আগে GitHub-এর ৪ ঘণ্টা সবার জন্য)
+/*.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+/posts/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+/districts/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+/smart-tools/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+/en/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
 # অ্যাডমিন পেজ কোনো সার্চ ইঞ্জিনে নয়, ক্যাশেও নয়
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
 
-# স্ট্যাটিক ফাইল ক্যাশ (JS/CSS-এ ?v= সংস্করণ থাকে, তাই লম্বা ক্যাশ নিরাপদ)
+# স্ট্যাটিক ফাইল লম্বা ক্যাশ — JS/CSS-এ ?v= সংস্করণ থাকে বলে immutable
+# নিরাপদ; ছবিতে সংস্করণ নেই বলে ৩০ দিন
 /js/*
   Cache-Control: public, max-age=31536000, immutable
 /css/*
   Cache-Control: public, max-age=31536000, immutable
 /images/*
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# ফিড/সাইটম্যাপ/ম্যানিফেস্ট — মাঝারি ক্যাশ
+/feed.xml
+  Cache-Control: public, max-age=3600
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+/manifest.webmanifest
+  Cache-Control: public, max-age=86400
+/robots.txt
+  Cache-Control: public, max-age=86400

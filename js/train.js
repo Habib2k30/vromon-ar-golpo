@@ -27,7 +27,50 @@
   }
   var extras = Array.prototype.slice.call(document.querySelectorAll(".train-extra"));
   var promptEl = document.getElementById("trainPrompt");
-  var stopChips = Array.prototype.slice.call(document.querySelectorAll(".stop-chip"));
+  var stopChips = [];
+  // কার্ডের ভারী অংশ (স্টপেজ চিপ, রুট লাইন, ভাড়া) HTML-এ নেই —
+  // js/train-details.js প্রথম খোঁজা বা details খোলার সময় lazy আসে।
+  var detailsPromise = null, detailsDone = false;
+  function fillDetails() {
+    var data = window.TRAIN_DETAILS || {};
+    document.querySelectorAll("[data-detail]").forEach(function (el) {
+      var body = data[el.getAttribute("data-detail")];
+      if (!body || el.getAttribute("data-filled")) return;
+      el.setAttribute("data-filled", "1");
+      if (el.tagName === "DETAILS") el.insertAdjacentHTML("beforeend", body);
+      else el.innerHTML = body;
+    });
+    stopChips = Array.prototype.slice.call(document.querySelectorAll(".stop-chip"));
+    detailsDone = true;
+  }
+  function loadDetails() {
+    if (detailsDone) return Promise.resolve();
+    if (detailsPromise) return detailsPromise;
+    detailsPromise = new Promise(function (resolve) {
+      var self = document.querySelector('script[src*="js/train.js"]');
+      var src = self ? self.getAttribute("src").replace("train.js", "train-details.js")
+                     : "js/train-details.js";
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = function () { fillDetails(); apply(false, true); resolve(); };
+      s.onerror = function () {
+        detailsPromise = null; // পরের চেষ্টায় আবার লোড হবে
+        document.querySelectorAll("details[data-detail]:not([data-filled])").forEach(function (el) {
+          if (!el.querySelector(".tc-load-fail"))
+            el.insertAdjacentHTML("beforeend",
+              '<p class="tc-load-fail">তথ্য লোড হয়নি — ইন্টারনেট যাচাই করে আবার খুলুন।</p>');
+        });
+        resolve();
+      };
+      document.head.appendChild(s);
+    });
+    return detailsPromise;
+  }
+  // details খুললেই (সার্চ ছাড়া সরাসরি এলেও) lazy অংশ আসবে
+  document.addEventListener("toggle", function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-detail") && e.target.open)
+      loadDetails();
+  }, true);
   // progressive reveal: একবারে প্রথম ২৪টি কার্ড, বাকি "আরও দেখুন"-এ
   var PAGE = 24, shownLimit = PAGE, moreBtn = null;
   if (sections.length && sections[0].parentNode) {
@@ -69,6 +112,7 @@
     var q = norm(search.value), from = canon(fromSel.value), to = canon(toSel.value);
     if (q) ensurePrep();
     var hasQuery = !!(q || from || to || activeRoute);
+    if (hasQuery) loadDetails();
     // শুরুতে শুধু সার্চ সেকশন — রুট/সার্চ পছন্দ করলেই কেবল ওই রুটের ট্রেন
     extras.forEach(function (el) {
       var disp = hasQuery ? "" : "none";
@@ -111,7 +155,7 @@
       label = " — " + (fromSel.value || toSel.value) + " স্টেশনের ট্রেন";
     // বাছাই করা স্টেশন কার্ডের স্টপেজ চিপে হাইলাইট করুন
     stopChips.forEach(function (chip) {
-      var s = norm(chip.getAttribute("data-stop"));
+      var s = canon(chip.textContent);
       chip.classList.toggle("match", !!((from && s === from) || (to && s === to)));
     });
     countEl.textContent = matched

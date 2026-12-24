@@ -21,7 +21,7 @@ logo.onload=function(){try{var c=document.createElement('canvas');c.width=logo.n
 var userImg=null;
 var fileEl=$('pcFile');
 if(fileEl)fileEl.addEventListener('change',function(){var f=fileEl.files&&fileEl.files[0];if(!f)return;var u=URL.createObjectURL(f);var im=new Image();im.onload=function(){userImg=im;draw();};im.src=u;});
-var sample=new Image(); sample.src=BASE+'images/poster-sample-sajek.jpg'; sample.onload=function(){draw();};
+var sample=new Image(); sample.src=BASE+'images/home-cover.jpg'; sample.onload=function(){draw();};
 
 var MODES=[
  ['poster','🖼️ পোস্টার কার্ড'],['story','✍️ গল্প কার্ড'],['couple','💑 কাপল/বন্ধু'],
@@ -50,7 +50,7 @@ function renderExtra(){
  if(mode==='couple')h=field('সঙ্গীর নাম','vcPartner','যেমন: প্রিয়জন','প্রিয়জন');
  if(mode==='year')h=field('বছর','vcYear','যেমন: ২০২৬',bn(new Date().getFullYear()))+field('জায়গার তালিকা (কমা দিয়ে)','vcPlaces','কক্সবাজার, সিলেট, সুন্দরবন','')+'<p class="pc-hint">খালি রাখলে অ্যাকাউন্টের ঘোরা জেলা থেকে আসবে।</p>';
  if(mode==='festival')h='<div class="pc-field"><span class="pc-label">উৎসব</span><div class="pc-chips" id="vcFest">'+[['eid','🌙 ঈদ'],['boishakh','🌼 পহেলা বৈশাখ'],['winter','❄️ শীতের ছুটি']].map(function(f){return '<button type="button" class="pc-chip'+(festival===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div></div>';
- if(mode==='popular')h='<div class="pc-field"><span class="pc-label">এক ক্লিকে জায়গা বেছে নিন</span><div class="pc-chips" id="vcPop">'+POPULAR.map(function(p,i){return '<button type="button" class="pc-chip" data-i="'+i+'">📍 '+p[0]+'</button>';}).join('')+'</div></div>';
+ if(mode==='popular')h='<div class="pc-field"><span class="pc-label">এক ক্লিকে জায়গা বেছে নিন</span><p class="pc-hint">⚠️ সাজেক ভ্যালি বর্তমানে পর্যটকদের জন্য বন্ধ এবং বান্দরবানের কিছু এলাকায় নিষেধাজ্ঞা আছে — যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ দেখুন।</p><div class="pc-chips" id="vcPop">'+POPULAR.map(function(p,i){return '<button type="button" class="pc-chip" data-i="'+i+'">📍 '+p[0]+'</button>';}).join('')+'</div></div>';
  if(mode==='stamp')h='<div class="pc-field"><span class="pc-label">স্ট্যাম্পের জায়গা (২০টা + নিজের লেখা জায়গাও হবে)</span><div class="pc-chips" id="vcStamps">'+STAMPS.map(function(s,i){return '<button type="button" class="pc-chip'+(stampSel===i?' on':'')+'" data-i="'+i+'">'+s[2]+' '+s[0]+'</button>';}).join('')+'</div><p class="pc-hint">স্ট্যাম্পে যাওয়ার মাস ও সাল থাকবে — তারিখ বদলালে মাস-সাল বদলাবে।</p></div>';
  if(mode==='sun')h='<div class="pc-field"><span class="pc-label">কোনটা?</span><div class="pc-chips" id="vcSun"><button type="button" class="pc-chip'+(sunKind==='sunrise'?' on':'')+'" data-s="sunrise">🌄 সূর্যোদয়</button><button type="button" class="pc-chip'+(sunKind==='sunset'?' on':'')+'" data-s="sunset">🌇 সূর্যাস্ত</button></div></div>';
  if(mode==='budget')h=field('মোট খরচ (টাকা)','vcBudgetTotal','যেমন: ৫০০০','৫০০০')+field('যাতায়াত / থাকা / খাওয়া','vcBudgetParts','২০০০ / ১৫০০ / ১৫০০','২০০০ / ১৫০০ / ১৫০০');
@@ -128,7 +128,7 @@ function drawMap(x,y,w,visitedSlugs,fill,empty){
 function draw(){
  if(mode==='poster'||mode==='popular')return; /* আসল পোস্টার ড্র চলবে */
  var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
- var title=val('pcTitle','সাজেক ভ্যালি'),quote=val('pcQuote','মেঘের দেশে একটা দিন, সারাজীবনের স্মৃতি');
+ var title=val('pcTitle','কক্সবাজার'),quote=val('pcQuote','সমুদ্রের ঢেউয়ে একটা দিন, সারাজীবনের স্মৃতি');
  if(mode==='story'){
   var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#071426');g.addColorStop(1,'#0d47a1');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.fillStyle='rgba(255,255,255,.5)';for(var i=0;i<70;i++){ctx.beginPath();ctx.arc((i*173)%W,(i*311)%H,2.2,0,7);ctx.fill();}

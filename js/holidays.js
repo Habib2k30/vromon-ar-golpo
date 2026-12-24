@@ -63,7 +63,17 @@ if(home){var nx=nextHolidays(3),lb=longBreaks().filter(function(r){return r.hasH
 // ছুটির পেজ: হিরো পরিসংখ্যান + ঝুলন্ত ক্যালেন্ডার + টানা ছুটির টিকিট + বছরজুড়ে ক্যালেন্ডার
 var page=document.getElementById("holidayCalendar");
 if(page){
- var selectedYear=(META[today.getFullYear()]?today.getFullYear():2026);
+ var selectedYear=(function(){
+   var y=today.getFullYear(), years=Object.keys(META).map(Number).sort(function(a,b){return a-b;});
+   if(!years.length)return y;
+   var lastThis=null;
+   ALL.forEach(function(h){if(+h.date.slice(0,4)===y&&(!lastThis||h.date>lastThis))lastThis=h.date;});
+   var pastLast=lastThis?today>parse(lastThis):today.getMonth()===11;
+   if((pastLast||today.getMonth()===11)&&META[y+1])return y+1;
+   if(META[y])return y;
+   var future=years.filter(function(v){return v>y;});
+   return future.length?future[0]:years[years.length-1];
+ })();
  var yearBtns=document.querySelectorAll("[data-hol-year]");
  function renderYear(year){
   selectedYear=year;var H=ALL.filter(function(h){return +h.date.slice(0,4)===year;});
