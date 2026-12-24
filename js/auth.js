@@ -677,6 +677,50 @@
         return m.fsMod.deleteDoc(m.fsMod.doc(db, "roles", em));
       });
     },
+    // স্মার্ট টুলস অন/অফ: siteConfig/tools {disabled, updatedAt, updatedBy}
+    // পড়া সবার জন্য (rules-এ public get), লেখা শুধু মূল অ্যাডমিন।
+    loadToolsConfig: function () {
+      if (!configured) return Promise.reject(new Error("not-configured"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "siteConfig", "tools"));
+      }).then(function (snap) {
+        if (!snap.exists()) return { disabled: [], updatedAt: null, updatedBy: "" };
+        var d = snap.data() || {};
+        var at = null;
+        try {
+          at = d.updatedAt && d.updatedAt.toDate ? d.updatedAt.toDate() : null;
+        } catch (e) {}
+        return {
+          disabled: Array.isArray(d.disabled)
+            ? d.disabled.filter(function (s) {
+                return typeof s === "string" &&
+                  /^[a-z0-9][a-z0-9-]{0,79}$/.test(s);
+              }).slice(0, 53)
+            : [],
+          updatedAt: at,
+          updatedBy: String(d.updatedBy || "")
+        };
+      });
+    },
+    saveToolsConfig: function (disabled) {
+      if (!configured || !isOwner(user)) {
+        return Promise.reject(new Error("not-owner"));
+      }
+      var clean = [], seen = {};
+      (Array.isArray(disabled) ? disabled : []).forEach(function (s) {
+        s = String(s || "").trim().toLowerCase();
+        if (/^[a-z0-9][a-z0-9-]{0,79}$/.test(s) && !seen[s]) {
+          seen[s] = 1; clean.push(s);
+        }
+      });
+      return loadSdk().then(function (m) {
+        return m.fsMod.setDoc(m.fsMod.doc(db, "siteConfig", "tools"), {
+          disabled: clean.slice(0, 53),
+          updatedAt: m.fsMod.serverTimestamp(),
+          updatedBy: OWNER_EMAIL
+        });
+      }).then(function () { return clean.slice(0, 53); });
+    },
     clearLocalUserData: clearLocalUserData,
     prepareLocalForUser: prepareLocalForUser,
     approxCountry: approxCountry,

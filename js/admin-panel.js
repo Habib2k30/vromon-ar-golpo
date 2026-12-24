@@ -19,7 +19,7 @@
   var ROLE_LABEL = { owner: "👑 মূল অ্যাডমিন", admin: "🛡️ Admin",
     moderator: "🧑‍💼 Moderator", audit: "🔍 Audit" };
   var ROLE_TABS = {
-    owner: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "downloads", "trash", "roles"],
+    owner: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "downloads", "trash", "tools", "roles"],
     admin: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "downloads", "trash"],
     moderator: ["dash", "posts", "editor", "hotel", "counter", "station", "views", "downloads"],
     audit: ["dash", "views", "downloads"]
@@ -177,6 +177,7 @@
     if (name === "views") renderViews();
     if (name === "downloads") renderDownloads();
     if (name === "roles") renderRoles();
+    if (name === "tools" && window.VRGAdminTools) VRGAdminTools.render();
   }
 
   // ---------- ড্যাশবোর্ড ----------

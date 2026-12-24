@@ -7,7 +7,15 @@
   var places = DATA.places || [], districts = DATA.districts || [],
       hotels = DATA.hotels || [];
   var $ = function (id) { return document.getElementById(id); };
-  if (!$("f5WeatherDistrict")) return;
+  if (!$("weather-alert") && !$("hotel-compare") && !$("expense-split") && !$("emergency-sos") && !$("local-guide")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
   var BN = "০১২৩৪৫৬৭৮৯";
   function bn(n) {
     return String(n).replace(/\d/g, function (d) { return BN[d]; });
@@ -19,6 +27,11 @@
     return String(s == null ? "" : s).replace(/[&<>\"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+  function enPrefix() {
+    var p = location.pathname.split("/").filter(Boolean);
+    var i = p.indexOf("smart-tools");
+    return (i > 0 && p[i - 1] === "en") ? "en/" : "";
   }
   function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function fillDistricts(sel, def) {
@@ -78,6 +91,7 @@
     return out;
   }
   function showWeather() {
+    if (!$("f5WeatherDistrict") || !$("f5WeatherResult")) return;
     var d = districtByName($("f5WeatherDistrict").value), box = $("f5WeatherResult");
     if (!d || d.lat == null) { box.innerHTML = "<p>এই জেলার স্থানাঙ্ক পাওয়া যায়নি।</p>"; return; }
     box.innerHTML = '<p class="st-status">আবহাওয়া আনা হচ্ছে…</p>';
@@ -117,6 +131,7 @@
       box.innerHTML = '<p class="st-status">আবহাওয়া আনা যায়নি — ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।</p>';
     });
   }
+  safeInit("weather-alert", function () {
   $("f5WeatherBtn").addEventListener("click", showWeather);
   $("f5WeatherDistrict").addEventListener("change", showWeather);
   $("f5WeatherNotify").addEventListener("click", function () {
@@ -141,6 +156,7 @@
       showWeather();
     }
   } catch (e) {}
+  });
 
   /* ---------- ২) হোটেল দাম তুলনা ---------- */
   var compare = [];
@@ -156,6 +172,7 @@
       (picked ? "✓ তুলনায় আছে" : "＋ তুলনায় যোগ") + "</button></div>";
   }
   function renderHotels() {
+    if (!$("hotel-compare")) return;
     var dName = $("f5HotelDistrict").value;
     var budget = parseInt($("f5HotelBudget").value, 10) || 0;
     var sort = $("f5HotelSort").value;
@@ -222,10 +239,12 @@
       compare = []; renderHotels();
     });
   }
-  ["f5HotelDistrict", "f5HotelBudget", "f5HotelSort"].forEach(function (id) {
-    $(id).addEventListener("change", renderHotels);
+  safeInit("hotel-compare", function () {
+    ["f5HotelDistrict", "f5HotelBudget", "f5HotelSort"].forEach(function (id) {
+      $(id).addEventListener("change", renderHotels);
+    });
+    renderHotels();
   });
-  renderHotels();
 
   /* ---------- ৩) খরচ ভাগ ক্যালকুলেটর ---------- */
   var expenseKey = "vrg-expense-split";
@@ -235,6 +254,7 @@
     if (saved && saved.length >= 2) members = saved;
   } catch (e) {}
   function renderExpense() {
+    if (!$("f5ExpenseRows")) return;
     $("f5ExpenseRows").innerHTML = members.map(function (m, i) {
       return '<div class="f5-expense-row">' +
         '<input type="text" data-f5-name="' + i + '" value="' + esc(m.name) +
@@ -294,6 +314,7 @@
     return { total: total, share: share, settle: settle };
   }
   function expenseResult() {
+    if (!$("f5ExpenseResult")) return;
     var r = expenseCalc();
     $("f5ExpenseResult").innerHTML = r.total
       ? '<div class="f5-expense-summary"><div><b>' + money(r.total) +
@@ -306,6 +327,7 @@
           : '<p class="st-status">✅ সবার হিসাব সমান — কেউ কাউকে দিতে হবে না।</p>')
       : '<p class="st-status">কে কত দিয়েছেন লিখলেই হিসাব দেখাবে।</p>';
   }
+  safeInit("expense-split", function () {
   $("f5ExpenseAdd").addEventListener("click", function () {
     if (members.length >= 20) return;
     members.push({ name: "বন্ধু " + bn(members.length), paid: "" });
@@ -319,12 +341,16 @@
       "\nvromonargolpo.com/smart-tools/expense-split";
     function done() { alert("হিসাব কপি হয়েছে — বন্ধুদের পাঠিয়ে দিন।"); }
     if (navigator.share) navigator.share({ text: text }).catch(function () {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(done);
+    else if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(done).catch(function () { alert(text); });
+    else alert(text);
   });
   renderExpense();
+  });
 
   /* ---------- ৪) জরুরি SOS ---------- */
   function renderSos() {
+    if (!$("f5SosDistrict") || !$("f5SosResult")) return;
     var name = $("f5SosDistrict").value, box = $("f5SosResult");
     var data = window.EMERGENCY_DATA || {};
     var row = (data.districts || []).filter(function (d) {
@@ -338,6 +364,7 @@
         '<small>নম্বরটি যাত্রার আগে যাচাই করে নিন; জরুরি অবস্থায় আগে ৯৯৯-এ কল করুন।</small></div>'
       : "";
   }
+  safeInit("emergency-sos", function () {
   $("f5SosDistrict").addEventListener("change", renderSos);
   renderSos();
   $("f5SosLocation").addEventListener("click", function () {
@@ -364,9 +391,11 @@
       box.innerHTML = '<p class="st-status">লোকেশনের অনুমতি পাওয়া যায়নি — ব্রাউজারে লোকেশন চালু করুন, অথবা ৯৯৯-এ কল করে জায়গার নাম বলুন।</p>';
     }, { timeout: 12000, maximumAge: 60000 });
   });
+  });
 
   /* ---------- ৫) স্থানীয় গাইড খোঁজা ---------- */
   function renderGuide() {
+    if (!$("f5GuideDistrict") || !$("f5GuideResult")) return;
     var d = districtByName($("f5GuideDistrict").value);
     if (!d) return;
     var here = places.filter(function (p) { return p.district === d.name; });
@@ -377,8 +406,8 @@
       bn(hotelCount) + "টি হোটেল/রিসোর্ট</span></div>" +
       '<div class="f5-guide-links">' +
       '<a href="' + root() + "districts/" + esc(d.slug) + '">📖 জেলা গাইড পড়ুন</a>' +
-      '<a href="#hotel-compare">🏨 হোটেল তুলনা</a>' +
-      '<a href="#weather-alert">🌦️ আবহাওয়া দেখুন</a>' +
+      '<a href="' + root() + enPrefix() + 'smart-tools/hotel-compare">🏨 হোটেল তুলনা</a>' +
+      '<a href="' + root() + enPrefix() + 'smart-tools/weather-alert">🌦️ আবহাওয়া দেখুন</a>' +
       '<a href="' + root() + 'food-map">🍽️ বিখ্যাত খাবার</a>' +
       '<a href="' + root() + 'emergency">🆘 জরুরি নম্বর</a></div>' +
       (here.length
@@ -395,6 +424,8 @@
       "<li>বন্ধ/নিষিদ্ধ জায়গায় (যেমন সাজেক, বান্দরবানের নিষিদ্ধ উপজেলা) যাওয়ার প্রতিশ্রুতি দিলে সাবধান</li>" +
       "</ul></div>";
   }
-  $("f5GuideDistrict").addEventListener("change", renderGuide);
-  renderGuide();
+  safeInit("local-guide", function () {
+    $("f5GuideDistrict").addEventListener("change", renderGuide);
+    renderGuide();
+  });
 })();

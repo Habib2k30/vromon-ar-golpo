@@ -572,6 +572,24 @@ service cloud.firestore {
       allow delete: if isAdmin() || validPostRatingDelete(slug);
     }
 
+    // স্মার্ট টুলস অন/অফ (অ্যাডমিন প্যানেলের "🧰 টুলস অন/অফ" ট্যাব):
+    // siteConfig/tools ডকে {disabled:[slug...], updatedAt, updatedBy}।
+    // এই একটি ডক সবাই পড়তে পারবে (সাইটে কোন টুল দেখাবে তা জানতে);
+    // লেখা/মোছা শুধু মূল অ্যাডমিন। অন্য siteConfig ডক বন্ধই থাকবে।
+    // টুল অফ হলেও পেজ Google index-এ থাকে — শুধু সাইটে দেখায় না।
+    match /siteConfig/tools {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(
+             ['disabled', 'updatedAt', 'updatedBy'])
+        && request.resource.data.disabled is list
+        && request.resource.data.disabled.size() <= 53
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.updatedBy == 'habibexpress4@gmail.com';
+      allow delete: if isAdmin();
+    }
+
     // অন্য সব জায়গায় প্রবেশ বন্ধ
     match /{document=**} {
       allow read, write: if false;

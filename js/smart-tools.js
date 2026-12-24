@@ -6,6 +6,14 @@
   var DATA = window.SMART_TOOLS || { places: [] };
   var places = DATA.places || [];
   var $ = function (id) { return document.getElementById(id); };
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
   var BN = "০১২৩৪৫৬৭৮৯";
   function bn(n) { return String(n).replace(/\d/g, function (d) { return BN[d]; }); }
   function esc(s) {
@@ -37,6 +45,12 @@
 
   /* ---------- ১) AR পোস্টকার্ড ---------- */
   var stream = null, arImg = null;
+  function stopArStream() {
+    if (stream) stream.getTracks().forEach(function (tr) { tr.stop(); });
+    stream = null;
+    var v = $("stArVideo");
+    if (v) { v.srcObject = null; v.hidden = true; }
+  }
   function arPlace() { return placeBySlug($("stArPlace") && $("stArPlace").value); }
   function arOverlay() {
     var p = arPlace(), box = $("stArOverlay");
@@ -45,13 +59,14 @@
       ", বাংলাদেশ</span><small>" + esc(p.desc || "") + "</small><b>vromonargolpo.com</b>";
   }
   if ($("stArPlace")) $("stArPlace").addEventListener("change", arOverlay);
-  arOverlay();
+  safeInit("ar-postcard", arOverlay);
   function arStatus(t) { if ($("stArStatus")) $("stArStatus").textContent = t; }
   if ($("stArStart")) $("stArStart").addEventListener("click", function () {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       arStatus("এই ব্রাউজারে ক্যামেরা চালু করা যাচ্ছে না — নিচে ছবি আপলোড করে কার্ড বানান।");
       return;
     }
+    stopArStream();
     navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })
       .then(function (s) {
         stream = s;
@@ -66,21 +81,24 @@
       });
   });
   if ($("stArStop")) $("stArStop").addEventListener("click", function () {
-    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
-    stream = null;
-    if ($("stArVideo")) { $("stArVideo").srcObject = null; $("stArVideo").hidden = true; }
+    stopArStream();
     arStatus("ক্যামেরা বন্ধ করা হয়েছে।");
   });
+  window.addEventListener("pagehide", stopArStream);
   if ($("stArUpload")) $("stArUpload").addEventListener("change", function (e) {
     var f = e.target.files && e.target.files[0];
     if (!f) return;
     var url = URL.createObjectURL(f), img = new Image();
     img.onload = function () {
+      stopArStream();
       arImg = img;
       var ph = $("stArPhoto");
-      ph.src = url; ph.hidden = false;
-      if ($("stArVideo")) $("stArVideo").hidden = true;
+      if (ph) { ph.src = url; ph.hidden = false; }
       arStatus("ছবি বসানো হয়েছে — এখন কার্ড ডাউনলোড করুন।");
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      arStatus("⚠️ ছবিটা পড়া যায়নি — অন্য ছবি দিন।");
     };
     img.src = url;
   });
@@ -341,7 +359,7 @@
     voiceShow();
     voiceStatus("");
   });
-  voiceShow();
+  safeInit("voice-guide", voiceShow);
   function speakNext(gen) {
     if (gen !== voiceGen) return;
     if (voiceIdx >= voiceChunks.length) {
@@ -496,7 +514,7 @@
       '<p class="st-note">দাম জায়গাভেদে বদলায় — কেনার আগে যাচাই করে নিন।</p>';
   }
   if ($("stFoodDistrict")) $("stFoodDistrict").addEventListener("change", foodShow);
-  foodShow();
+  safeInit("food-map-tool", foodShow);
 
   /* ---------- ৫) ছবি থেকে জায়গা চেনা (ছবির মিল) ---------- */
   function ahash(img) {
@@ -521,6 +539,15 @@
     });
   }
   function photoStatus(t) { if ($("stPhotoStatus")) $("stPhotoStatus").textContent = t; }
+  // মিলের হিসাব ৮×৮ হ্যাশে হয় — বড় ছবি নামানোর দরকার নেই।
+  // Wikimedia ছবিতে width=64 চাওয়া হয়, আর হ্যাশ পেজ খোলা থাকলে
+  // ক্যাশে থাকে বলে দ্বিতীয়বার আর ডাউনলোড হয় না।
+  var photoHashCache = {};
+  function thumbUrl(src) {
+    return /commons\.wikimedia\.org\/wiki\/Special:FilePath\//.test(src || "")
+      ? String(src).replace(/([?&]width=)\d+/, "$164")
+      : src;
+  }
   if ($("stPhotoUpload")) $("stPhotoUpload").addEventListener("change", function (e) {
     var f = e.target.files && e.target.files[0];
     if (!f) return;
@@ -535,8 +562,15 @@
       function worker() {
         var p = queue.shift();
         if (!p) return Promise.resolve();
-        return loadImg(p.img).then(function (im) {
-          var h = ahash(im), same = 0;
+        var cached = photoHashCache[p.slug];
+        var got = cached ? Promise.resolve(cached)
+          : loadImg(thumbUrl(p.img)).then(function (im) {
+              var h = ahash(im);
+              photoHashCache[p.slug] = h;
+              return h;
+            });
+        return got.then(function (h) {
+          var same = 0;
           for (var i = 0; i < 64; i++) if (h[i] === target[i]) same++;
           results.push({ p: p, score: Math.round(same / 64 * 100) });
         }).catch(function () {}).then(function () {

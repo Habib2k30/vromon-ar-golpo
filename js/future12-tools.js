@@ -6,7 +6,21 @@
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
-  if (!$("bangladesh-rank")) return;
+  if (!$("bangladesh-rank") && !$("friend-challenge-card") && !$("district-certificate") && !$("travel-year-recap") && !$("photo-poster")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
+  // অ্যাকাউন্টে সেভের JSON: সীমা পেরোলে কেটে নষ্ট JSON পাঠানো
+  // যাবে না — null ফিরলে অ্যাকাউন্ট সেভ বাদ, ব্রাউজারের কপি থাকে।
+  function accountJson(obj, cap) {
+    var s = JSON.stringify(obj);
+    return s.length <= cap ? s : null;
+  }
   var DATA = window.TRAVEL_GRADE || { places: [] };
   var PLACES = DATA.places || [], BY_SLUG = {};
   PLACES.forEach(function (p) { BY_SLUG[p.slug] = p; });
@@ -29,6 +43,8 @@
   }
   function prettyDate(iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return bn(iso || "");
+    if (+iso.slice(5, 7) < 1 || +iso.slice(5, 7) > 12 ||
+        +iso.slice(8, 10) < 1 || +iso.slice(8, 10) > 31) return bn(iso);
     try {
       return new Date(iso + "T12:00:00+06:00").toLocaleDateString("bn-BD",
         { day: "numeric", month: "long", year: "numeric" });
@@ -162,7 +178,14 @@
     if (!currentUser() || !window.VRGAuth || !window.VRGAuth.saveFuture12) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      window.VRGAuth.saveFuture12(JSON.stringify(settings).slice(0, 10000))
+      var json = accountJson(settings, 10000);
+      if (!json) {
+        var note = $("f12SaveNote") ||
+          document.querySelector("[data-tool-page] .st-status");
+        if (note) note.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি।";
+        return;
+      }
+      window.VRGAuth.saveFuture12(json)
         .then(function (ok) {
           var el = $("f12SaveNote");
           if (el) el.textContent = ok
@@ -280,6 +303,7 @@
 
   /* ---------- ১. বাংলাদেশ র‍্যাংক ---------- */
   function renderRank() {
+    if (!$("bangladesh-rank")) return;
     var st = stats(), rk = ranks();
     var rankLine = rk.total
       ? "🏆 র‍্যাংক বোর্ডে " + bn(rk.total) + " নম্বর (" + bn(rk.boardSize) + " জনের মধ্যে)" +
@@ -295,7 +319,7 @@
       '<div class="f12-stat"><b>' + bn(st.districts) + '/৬৪</b><span>ঘোরা জেলা</span></div></div>' +
       '<div class="f12-progress"><i style="width:' + Math.min(100, st.points) + '%"></i></div>' +
       '<p class="f12-rank-line">' + esc(rankLine) + '</p>' +
-      (st.places ? '' : '<p class="st-note">এখনো কোনো জায়গায় টিক নেই — <a href="travel-grade">ভ্রমণ গ্রেডে</a> ঘোরা জায়গায় টিক দিলেই র‍্যাংক তৈরি হবে।</p>');
+      (st.places ? '' : '<p class="st-note">এখনো কোনো জায়গায় টিক নেই — <a href="' + root() + 'travel-grade">ভ্রমণ গ্রেডে</a> ঘোরা জায়গায় টিক দিলেই র‍্যাংক তৈরি হবে।</p>');
     var c = $("f12RankCanvas"), ctx = c.getContext("2d"), W = c.width, H = c.height;
     cardShell(ctx, W, H, "আমার বাংলাদেশ র‍্যাংক", "🇧🇩 কয়টা জায়গা ঘুরেছেন, গ্রেড কত?");
     ctx.textAlign = "center"; ctx.fillStyle = "#fff";
@@ -335,6 +359,7 @@
              places: st.places, districts: st.districts };
   }
   function renderChallenge() {
+    if (!$("friend-challenge-card")) return;
     var me = mePerson(), fr = incoming;
     var html = '<div class="f10-vs">' +
       '<div class="f10-vs-side"><span class="f10-avatar">' + esc(me.name.charAt(0) || "ভ") + '</span>' +
@@ -385,6 +410,7 @@
 
   /* ---------- ৩. ৬৪ জেলা সার্টিফিকেট ---------- */
   function renderCertificate() {
+    if (!$("district-certificate")) return;
     var st = stats(), done = st.districts >= 64;
     var date = settings.certDate || dhakaToday();
     $("f12CertResult").innerHTML =
@@ -498,6 +524,7 @@
              points: Math.round(pts * 100) / 100 };
   }
   function renderRecap() {
+    if (!$("travel-year-recap")) return;
     var year = settings.recapYear || dhakaToday().slice(0, 4);
     var r = recapStats(year), st = stats();
     $("f12RecapResult").innerHTML =
@@ -510,7 +537,7 @@
         ? '<div class="f12-list">' + r.places.slice(0, 12).map(function (p) {
             return '<span>📍 ' + esc(p.name) + '</span>';
           }).join("") + '</div>'
-        : '<p class="st-note">' + bn(year) + ' সালে টিক দেওয়ার তারিখসহ কোনো জায়গা নেই। <a href="travel-grade">ভ্রমণ গ্রেডে</a> নতুন জায়গায় টিক দিলে তারিখসহ রিক্যাপে আসবে।</p>');
+        : '<p class="st-note">' + bn(year) + ' সালে টিক দেওয়ার তারিখসহ কোনো জায়গা নেই। <a href="' + root() + 'travel-grade">ভ্রমণ গ্রেডে</a> নতুন জায়গায় টিক দিলে তারিখসহ রিক্যাপে আসবে।</p>');
     var c = $("f12RecapCanvas"), ctx = c.getContext("2d"), W = c.width, H = c.height;
     cardShell(ctx, W, H, "আমার ভ্রমণ " + bn(year), "📅 এক বছরের স্মৃতি এক কার্ডে");
     ctx.textAlign = "center"; ctx.fillStyle = "#fff";
@@ -542,6 +569,7 @@
     city: ["rgba(255,193,7,.20)", "rgba(20,24,40,.90)"]
   };
   function renderPoster() {
+    if (!$("photo-poster")) return;
     var c = $("f12PosterCanvas"), ctx = c.getContext("2d"), W = c.width, H = c.height;
     if (posterImg) {
       var scale = Math.max(W / posterImg.naturalWidth, H / posterImg.naturalHeight);
@@ -591,12 +619,17 @@
   }
 
   function renderAll() {
-    renderRank(); renderChallenge(); renderCertificate(); renderRecap(); renderPoster();
+    safeInit("bangladesh-rank", renderRank);
+    safeInit("friend-challenge-card", renderChallenge);
+    safeInit("district-certificate", renderCertificate);
+    safeInit("travel-year-recap", renderRecap);
+    safeInit("photo-poster", renderPoster);
   }
 
   /* ---------- ফর্ম বসানো ---------- */
   function fillDistricts() {
     var sel = $("f12District");
+    if (!sel) return;
     sel.innerHTML = '<option value="">— জেলা বেছে নিন —</option>' + DISTRICTS.map(function (d) {
       return '<option value="' + esc(d.name) + '">' + esc(d.name) +
         " (" + esc(d.division) + ")</option>";
@@ -604,51 +637,57 @@
     sel.value = settings.district || grade.district || "";
   }
   function applySettings() {
-    $("f12Name").value = settings.name;
-    $("f12CertName").value = settings.name;
-    $("f12RecapName").value = settings.name;
-    $("f12CertDate").value = settings.certDate || dhakaToday();
-    $("f12RecapYear").value = settings.recapYear || dhakaToday().slice(0, 4);
-    $("f12PosterPlace").value = settings.posterPlace;
-    $("f12PosterLocation").value = settings.posterLocation;
-    $("f12PosterQuote").value = settings.posterQuote;
-    $("f12PosterTheme").value = settings.posterTheme || "sunset";
-    $("f12PosterColor").value = settings.posterColor || "#ffffff";
+    [["f12Name", settings.name], ["f12CertName", settings.name],
+     ["f12RecapName", settings.name],
+     ["f12CertDate", settings.certDate || dhakaToday()],
+     ["f12RecapYear", settings.recapYear || dhakaToday().slice(0, 4)],
+     ["f12PosterPlace", settings.posterPlace],
+     ["f12PosterLocation", settings.posterLocation],
+     ["f12PosterQuote", settings.posterQuote],
+     ["f12PosterTheme", settings.posterTheme || "sunset"],
+     ["f12PosterColor", settings.posterColor || "#ffffff"]
+    ].forEach(function (pair) {
+      var el = $(pair[0]); if (el) el.value = pair[1];
+    });
     fillDistricts();
   }
   function bindName(id) {
-    $(id).addEventListener("input", function () {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("input", function () {
       settings.name = this.value.slice(0, 100);
       ["f12Name", "f12CertName", "f12RecapName"].forEach(function (x) {
-        if (x !== id) $(x).value = settings.name;
+        if (x !== id && $(x)) $(x).value = settings.name;
       });
       saveSettings(); renderAll();
     });
   }
+  safeInit(null, function () {
   bindName("f12Name"); bindName("f12CertName"); bindName("f12RecapName");
-  $("f12District").addEventListener("change", function () {
+  if ($("f12District")) $("f12District").addEventListener("change", function () {
     settings.district = this.value; saveSettings();
   });
-  $("f12CertDate").addEventListener("change", function () {
+  if ($("f12CertDate")) $("f12CertDate").addEventListener("change", function () {
     settings.certDate = this.value; saveSettings(); renderCertificate();
   });
-  $("f12RecapYear").addEventListener("input", function () {
+  if ($("f12RecapYear")) $("f12RecapYear").addEventListener("input", function () {
     settings.recapYear = this.value.slice(0, 4); saveSettings(); renderRecap();
   });
   [["f12PosterPlace", "posterPlace"], ["f12PosterLocation", "posterLocation"],
    ["f12PosterQuote", "posterQuote"]].forEach(function (pair) {
+    if (!$(pair[0])) return;
     $(pair[0]).addEventListener("input", function () {
       settings[pair[1]] = this.value.slice(0, 200);
       saveSettings(); renderPoster();
     });
   });
-  $("f12PosterTheme").addEventListener("change", function () {
+  if ($("f12PosterTheme")) $("f12PosterTheme").addEventListener("change", function () {
     settings.posterTheme = this.value; saveSettings(); renderPoster();
   });
-  $("f12PosterColor").addEventListener("input", function () {
+  if ($("f12PosterColor")) $("f12PosterColor").addEventListener("input", function () {
     settings.posterColor = this.value; saveSettings(); renderPoster();
   });
-  $("f12PosterUpload").addEventListener("change", function () {
+  if ($("f12PosterUpload")) $("f12PosterUpload").addEventListener("change", function () {
     var f = this.files && this.files[0];
     if (!f) return;
     var img = new Image();
@@ -662,6 +701,7 @@
     img.src = URL.createObjectURL(f);
   });
 
+  });
   /* ---------- বাটন ---------- */
   function loadBoard() {
     if (!window.VRGAuth || !window.VRGAuth.loadGradeBoard) return Promise.resolve();
@@ -669,6 +709,7 @@
       if (Array.isArray(rows)) { board = rows; renderRank(); }
     }).catch(function () {});
   }
+  safeInit("bangladesh-rank", function () {
   $("f12RankRefresh").addEventListener("click", function () {
     $("f12RankStatus").textContent = "🔄 র‍্যাংক আনা হচ্ছে…";
     loadBoard().then(function () {
@@ -689,6 +730,8 @@
       "!\nনিজেরটা জানুন: https://vromonargolpo.com/smart-tools/bangladesh-rank\n" +
       "#ভ্রমণআরগল্প #বাংলাদেশর‍্যাংক #ভ্রমণগ্রেড", $("f12RankStatus"));
   });
+  });
+  safeInit("friend-challenge-card", function () {
   $("f12ChallengeSend").addEventListener("click", function () {
     var me = mePerson();
     var url = location.origin + location.pathname.replace(/\/en\//, "/") +
@@ -707,6 +750,8 @@
       "https://vromonargolpo.com/smart-tools/friend-challenge-card\n" +
       "#ভ্রমণআরগল্প #ভ্রমণচ্যালেঞ্জ", $("f12ChallengeStatus"));
   });
+  });
+  safeInit("district-certificate", function () {
   $("f12CertDownload").addEventListener("click", function () {
     renderCertificate();
     downloadCanvas($("f12CertCanvas"), "64-district-certificate.png", $("f12CertStatus"));
@@ -720,6 +765,8 @@
         "https://vromonargolpo.com/smart-tools/district-certificate\n#ভ্রমণআরগল্প #৬৪জেলা",
       $("f12CertStatus"));
   });
+  });
+  safeInit("travel-year-recap", function () {
   $("f12RecapDownload").addEventListener("click", function () {
     renderRecap();
     downloadCanvas($("f12RecapCanvas"), "travel-year-recap.png", $("f12RecapStatus"));
@@ -732,6 +779,8 @@
       "https://vromonargolpo.com/smart-tools/travel-year-recap\n#ভ্রমণআরগল্প #ভ্রমণরিক্যাপ",
       $("f12RecapStatus"));
   });
+  });
+  safeInit("photo-poster", function () {
   $("f12PosterDownload").addEventListener("click", function () {
     renderPoster();
     downloadCanvas($("f12PosterCanvas"), "travel-poster.png", $("f12PosterStatus"));
@@ -743,6 +792,7 @@
       "#ভ্রমণআরগল্প #ভ্রমণপোস্টার", $("f12PosterStatus"));
   });
 
+  });
   /* ---------- অ্যাকাউন্ট থেকে আসল তথ্য ---------- */
   function pullAccount() {
     var tries = 0;
@@ -770,8 +820,8 @@
   }
 
   logoImg.src = root() + "images/logo-transparent.png";
-  applySettings();
+  safeInit(null, applySettings);
   renderAll();
-  loadBoard();
-  pullAccount();
+  safeInit("bangladesh-rank", function () { loadBoard(); });
+  safeInit(null, pullAccount);
 })();

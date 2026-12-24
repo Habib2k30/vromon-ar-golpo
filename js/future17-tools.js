@@ -10,6 +10,20 @@
   "use strict";
   function $(id) { return document.getElementById(id); }
   if (!$("weekly-best-story")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
+  // অ্যাকাউন্টে সেভের JSON: সীমা পেরোলে কেটে নষ্ট JSON পাঠানো
+  // যাবে না — null ফিরলে অ্যাকাউন্ট সেভ বাদ, ব্রাউজারের কপি থাকে।
+  function accountJson(obj, cap) {
+    var s = JSON.stringify(obj);
+    return s.length <= cap ? s : null;
+  }
   var PLACES = ((window.SMART_TOOLS || {}).places || []).filter(function (p) {
     return p.district !== "বান্দরবান" && String(p.name).indexOf("সাজেক") < 0;
   });
@@ -48,7 +62,7 @@
   function prettyDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
     if (!m) return "";
-    return bn(Number(m[3])) + " " + MONTHS[Number(m[2]) - 1] + " " + bn(m[1]);
+    return bn(Number(m[3])) + " " + MONTHS[Math.max(0, Math.min(11, Number(m[2]) - 1))] + " " + bn(m[1]);
   }
   var THIS_WEEK = weekKeyOf(dhakaDate(0));
   function copyText(text, el) {
@@ -156,7 +170,14 @@
     if (!currentUser() || !window.VRGAuth || !window.VRGAuth.saveFuture17) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      window.VRGAuth.saveFuture17(JSON.stringify(state))
+      var json = accountJson(state, 20000);
+      if (!json) {
+        var note = $("f17SaveNote") ||
+          document.querySelector("[data-tool-page] .st-status");
+        if (note) note.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি। পুরোনো কিছু মুছলে আবার সেভ হবে।";
+        return;
+      }
+      window.VRGAuth.saveFuture17(json)
         .then(function (ok) {
           var el = $("f17SaveNote");
           if (el) el.textContent = ok
@@ -382,7 +403,7 @@
     if (!r.length) {
       box.innerHTML = head +
         '<div class="f17-empty"><b>এই সপ্তাহে এখনো কোনো গল্প নেই।</b>' +
-        '<p>নিচে নিজের গল্প যোগ করুন, অথবা <a href="#travel-story">ভ্রমণ গল্প</a> টুলে লেখা গল্প আনুন। বন্ধুর গল্পের লিংক খুললেও এখানে যোগ হবে।</p></div>' +
+        '<p>নিচে নিজের গল্প যোগ করুন, অথবা <a href="' + root() + 'smart-tools/travel-story">ভ্রমণ গল্প</a> টুলে লেখা গল্প আনুন। বন্ধুর গল্পের লিংক খুললেও এখানে যোগ হবে।</p></div>' +
         '<ol class="f16-steps"><li><b>১</b> গল্প লিখুন</li><li><b>২</b> ভোট দিন</li>' +
         '<li><b>৩</b> সেরা গল্প শেয়ার করুন</li></ol>';
       drawCanvas();

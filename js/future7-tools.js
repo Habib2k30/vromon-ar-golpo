@@ -8,7 +8,15 @@
   var places = DATA.places || [], districts = DATA.districts || [],
       hotels = DATA.hotels || [];
   var $ = function (id) { return document.getElementById(id); };
-  if (!$("f7AiDistrict")) return;
+  if (!$("ai-budget-plan") && !$("crowd-meter") && !$("local-events") && !$("photo-filter") && !$("travel-companion")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
   var BN = "০১২৩৪৫৬৭৮৯";
   function bn(n) {
     return String(n).replace(/\d/g, function (d) { return BN[d]; });
@@ -54,7 +62,7 @@
   function bnDate(iso) {
     var p = String(iso || "").split("-");
     if (p.length !== 3) return iso || "";
-    return bn(+p[2]) + " " + MONTHS[+p[1] - 1] + " " + bn(p[0]);
+    return bn(+p[2]) + " " + MONTHS[Math.max(0, Math.min(11, +p[1] - 1))] + " " + bn(p[0]);
   }
   function todayIso() {
     var d = new Date();
@@ -88,11 +96,13 @@
   /* ---------- ১) ভ্রমণ বাজেট প্ল্যান (API ছাড়া, সাইটের ডেটা থেকে) ---------- */
   var lastPlanText = "";
   function makePlan() {
+    if (!$("ai-budget-plan")) return;
     var from = districtByName($("f7AiFrom").value);
     var dest = districtByName($("f7AiDistrict").value);
-    var budget = Math.max(500, +$("f7AiBudget").value || 10000);
-    var days = Math.min(15, Math.max(1, +$("f7AiDays").value || 2));
-    var persons = Math.min(20, Math.max(1, +$("f7AiPersons").value || 2));
+    var budget = Math.max(500, Math.round(+$("f7AiBudget").value || 10000));
+    // দিন/জন ভগ্নাংশ হলে কাছের পূর্ণ সংখ্যা — আধা রাতের হোটেল নয়
+    var days = Math.min(15, Math.max(1, Math.round(+$("f7AiDays").value || 2)));
+    var persons = Math.min(20, Math.max(1, Math.round(+$("f7AiPersons").value || 2)));
     var style = $("f7AiStyle").value;
     var nights = Math.max(0, days - 1);
     var km = haversineKm(from, dest);
@@ -177,6 +187,7 @@
       dayText.join("\n") + "\nখরচ আনুমানিক — যাচাই করে নিন।\n" +
       "https://vromonargolpo.com/smart-tools/ai-budget-plan";
   }
+  safeInit("ai-budget-plan", function () {
   $("f7AiBtn").addEventListener("click", makePlan);
   $("f7AiCopy").addEventListener("click", function () {
     if (!lastPlanText) makePlan();
@@ -185,8 +196,9 @@
       navigator.clipboard.writeText(lastPlanText).then(done, done);
     else done();
     setTimeout(function () {
-      $("f7AiCopy").textContent = "📋 প্ল্যান কপি করুন";
+      if ($("f7AiCopy")) $("f7AiCopy").textContent = "📋 প্ল্যান কপি করুন";
     }, 2000);
+  });
   });
 
   /* ---------- ২) ভিড় মিটার (আনুমানিক ধারণা, লাইভ তথ্য নয়) ---------- */
@@ -194,6 +206,7 @@
     "শ্রীমঙ্গল", "জাফলং", "বিছানাকান্দি", "টাঙ্গুয়ার হাওর", "রাঙ্গামাটি",
     "কাপ্তাই", "লালবাগ", "আহসান মঞ্জিল", "পতেঙ্গা", "সাজেক", "বান্দরবান",
     "নিঝুম", "ষাট গম্বুজ", "পাহাড়পুর"];
+  safeInit("crowd-meter", function () {
   $("f7CrowdPlace").innerHTML = places.map(function (p) {
     return '<option value="' + esc(p.slug) + '">' + esc(p.name) +
       " — " + esc(p.district) + "</option>";
@@ -204,6 +217,7 @@
   })[0];
   if (defPlace) $("f7CrowdPlace").value = defPlace.slug;
   $("f7CrowdDate").value = todayIso();
+  });
   function crowdScore(p, date, hour) {
     var score = 25, reasons = [];
     var famous = FAMOUS.some(function (f) {
@@ -235,6 +249,7 @@
     return { score: Math.max(5, Math.min(98, score)), reasons: reasons };
   }
   function renderCrowd() {
+    if (!$("f7CrowdPlace") || !$("f7CrowdResult")) return;
     var p = places.filter(function (x) {
       return x.slug === $("f7CrowdPlace").value;
     })[0] || places[0];
@@ -264,14 +279,17 @@
       '<p class="st-note">এটি লাইভ তথ্য নয় — ছুটির দিন, মৌসুম, সময় আর জায়গার জনপ্রিয়তা থেকে হিসাব করা আনুমানিক ধারণা। আসল অবস্থা দিনভেদে বদলাতে পারে। <a href="' +
       root() + "posts/" + esc(p.slug) + '">জায়গার গাইড পড়ুন →</a></p>';
   }
-  ["f7CrowdPlace", "f7CrowdDate", "f7CrowdTime"].forEach(function (id) {
-    $(id).addEventListener("change", renderCrowd);
+  safeInit("crowd-meter", function () {
+    ["f7CrowdPlace", "f7CrowdDate", "f7CrowdTime"].forEach(function (id) {
+      $(id).addEventListener("change", renderCrowd);
+    });
+    renderCrowd();
   });
-  renderCrowd();
 
   /* ---------- ৩) স্থানীয় ইভেন্ট (সরকারি ছুটি + মৌসুমি ধারণা) ---------- */
-  $("f7EventFrom").value = todayIso();
+  safeInit("local-events", function () { $("f7EventFrom").value = todayIso(); });
   function renderEvents() {
+    if (!$("f7EventDistrict") || !$("f7EventResult")) return;
     var dest = districtByName($("f7EventDistrict").value);
     var from = $("f7EventFrom").value || todayIso();
     var all = (window.HOLIDAYS_ALL || []).filter(function (h) {
@@ -291,7 +309,7 @@
           "<span><b>" + esc(h.name) + "</b><small>" + esc(h.type) +
           (h.moon ? " · চাঁদ দেখার ওপর নির্ভরশীল, তারিখ বদলাতে পারে" : "") +
           (h.note ? " · " + esc(h.note) : "") + "</small></span></div>";
-      }).join("") : '<p class="st-note">এই তারিখের পর ছুটির তালিকা পাওয়া যায়নি।</p>') +
+      }).join("") : '<p class="st-note">এই তারিখের পরের ছুটির তথ্য হালনাগাদ হচ্ছে — সরকারি ঘোষণা যাচাই করুন।</p>') +
       '<h3 class="f5-subhead">📍 ' + esc(dest.name) +
       " গেলে যা দেখবেন</h3>" +
       '<div class="f5-guide-links">' + spots.map(function (p) {
@@ -302,8 +320,10 @@
       '<p class="st-note">স্থানীয় মেলা/উৎসবের নির্দিষ্ট তারিখ এলাকাভেদে বদলায় — আমরা যাচাই ছাড়া তারিখ বানিয়ে দেখাই না। যাওয়ার আগে জেলা প্রশাসন/স্থানীয় ঘোষণা যাচাই করুন। মেলা ও উৎসবের ধারণা পেতে <a href="' +
       root() + 'public-holidays">সরকারি ছুটির তালিকা</a> দেখুন।</p>';
   }
-  $("f7EventBtn").addEventListener("click", renderEvents);
-  renderEvents();
+  safeInit("local-events", function () {
+    $("f7EventBtn").addEventListener("click", renderEvents);
+    renderEvents();
+  });
 
   /* ---------- ৪) ছবি এডিট ফিল্টার (Canvas, ছবি ফোনেই থাকে) ---------- */
   var filterImg = null, filterName = "original";
@@ -345,6 +365,7 @@
       canvas.height - barH * 0.38);
     canvas.hidden = false;
   }
+  safeInit("photo-filter", function () {
   $("f7FilterUpload").addEventListener("change", function (e) {
     var file = e.target.files && e.target.files[0];
     if (!file) return;
@@ -403,6 +424,7 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     }, "image/png");
   });
+  });
 
   /* ---------- ৫) ভ্রমণ সঙ্গী খোঁজা (আমন্ত্রণ লিংক, ভুয়া প্রোফাইল নয়) ---------- */
   function compData() {
@@ -430,6 +452,7 @@
       (c.t ? " · " + bnDate(c.t) : "") + " · " + esc(c.i) +
       (c.b ? " · বাজেট " + esc(c.b) : "");
   }
+  safeInit("travel-companion", function () {
   $("f7CompDate").value = todayIso();
   $("f7CompLinkBtn").addEventListener("click", function () {
     var c = compData();
@@ -492,4 +515,5 @@
     });
     $("f7CompActions").appendChild(matchBtn);
   }
+  });
 })();

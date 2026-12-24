@@ -454,6 +454,17 @@
     return out;
   }
 
+  // অ্যাডমিন থেকে বন্ধ করা স্মার্ট টুল সার্চ ফলাফলে আসবে না
+  // (js/tools-toggle.js; পেজ index-এ আগের মতোই থাকে)
+  function toolDocOff(d) {
+    return d && typeof d.url === "string" &&
+      d.url.indexOf("smart-tools/") === 0 && window.VAGTools &&
+      VAGTools.isOff(d.url.slice("smart-tools/".length));
+  }
+  document.addEventListener("vag-tools-config", function () {
+    resultCache.clear(); relatedCache.clear();
+  });
+
   function search(query) {
     var q = norm(query);
     if (!q || !docs) return [];
@@ -556,6 +567,7 @@
       }
       out.push({ doc: d, score: score });
     }
+    out = out.filter(function (r) { return !toolDocOff(r.doc); });
     out.sort(function (x, y) {
       if (y.score !== x.score) return y.score - x.score;
       if (x.doc.catRank !== y.doc.catRank) return x.doc.catRank - y.doc.catRank;
@@ -700,7 +712,9 @@
       found.slice(0, 5).forEach(function (r) {
         if (r.doc.category) categories[r.doc.category] = (categories[r.doc.category] || 0) + 1;
       });
-      result = docs.filter(function (d) { return !shown[d.url] && categories[d.category]; })
+      result = docs.filter(function (d) {
+          return !shown[d.url] && categories[d.category] && !toolDocOff(d);
+        })
         .map(function (d) { return { doc: d, score: categories[d.category] }; })
         .sort(function (a, b) { return b.score - a.score; })
         .slice(0, 6);

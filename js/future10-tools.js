@@ -9,7 +9,21 @@
   var DATA = window.SMART_TOOLS || {};
   var places = DATA.places || [], districts = DATA.districts || [];
   function $(id) { return document.getElementById(id); }
-  if (!$("route-map")) return;
+  if (!$("route-map") && !$("photo-album") && !$("trip-note") && !$("friend-challenge") && !$("travel-story") && !$("friend-location-share")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
+  // অ্যাকাউন্টে সেভের JSON: সীমা পেরোলে কেটে নষ্ট JSON পাঠানো
+  // যাবে না — null ফিরলে অ্যাকাউন্ট সেভ বাদ, ব্রাউজারের কপি থাকে।
+  function accountJson(obj, cap) {
+    var s = JSON.stringify(obj);
+    return s.length <= cap ? s : null;
+  }
   var BN = "০১২৩৪৫৬৭৮৯";
   function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return BN[+d]; }); }
   function esc(s) {
@@ -53,6 +67,8 @@
   }
   function prettyDate(iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return iso || "";
+    if (+iso.slice(5, 7) < 1 || +iso.slice(5, 7) > 12 ||
+        +iso.slice(8, 10) < 1 || +iso.slice(8, 10) > 31) return bn(iso);
     try {
       return new Date(iso + "T12:00:00+06:00").toLocaleDateString("bn-BD",
         { day: "numeric", month: "long", year: "numeric" });
@@ -160,7 +176,14 @@
     if (!currentUser() || !window.VRGAuth || !window.VRGAuth.saveFuture10) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      window.VRGAuth.saveFuture10(JSON.stringify(state).slice(0, 30000)).then(function (ok) {
+      var json = accountJson(state, 30000);
+      if (!json) {
+        var note = $("f10SaveNote") ||
+          document.querySelector("[data-tool-page] .st-status");
+        if (note) note.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি। পুরোনো কিছু মুছলে আবার সেভ হবে।";
+        return;
+      }
+      window.VRGAuth.saveFuture10(json).then(function (ok) {
         var el = $("f10SaveNote");
         if (el) el.textContent = ok
           ? "☁️ ট্রিপ নোট, গল্প ও চ্যালেঞ্জ আপনার অ্যাকাউন্টে সেভ আছে।"
@@ -215,6 +238,7 @@
   /* ---------- ১. ভ্রমণ রুট ম্যাপ ---------- */
   var lastRouteText = "";
   function renderRoute() {
+    if (!$("route-map")) return;
     var from = districtByName($("f10RouteFrom").value);
     var to = districtByName($("f10RouteTo").value);
     var box = $("f10RouteResult");
@@ -249,7 +273,7 @@
       "\nআনুমানিক সড়ক দূরত্ব প্রায় " + bn(road) + " কিমি, সময় প্রায় " +
       bn(hMin) + "–" + bn(hMax) + " ঘণ্টা (যানজটে বেশি লাগতে পারে)।" +
       (mid.length ? "\nপথে পড়তে পারে: " + mid.map(function (d) { return d.name; }).join(", ") : "") +
-      "\nগাইড: https://vromonargolpo.com/district/" + (to.slug || "");
+      "\nগাইড: https://vromonargolpo.com/districts/" + (to.slug || "");
     box.innerHTML =
       '<div class="f10-route-line"><span>📍 ' + esc(from.name) + "</span><i></i>" +
       mid.map(function (d) { return "<span>" + esc(d.name) + "</span><i></i>"; }).join("") +
@@ -270,11 +294,12 @@
       '<a class="st-btn st-btn-blue" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/' +
         encodeURIComponent(from.name + ", Bangladesh") + "/" +
         encodeURIComponent(to.name + ", Bangladesh") + '">🗺️ Google Maps-এ রুট</a>' +
-      '<a class="st-btn" href="' + root() + "district/" + esc(to.slug || "") + '">📖 ' +
+      '<a class="st-btn" href="' + root() + "districts/" + esc(to.slug || "") + '">📖 ' +
         esc(to.name) + " জেলা গাইড</a></div>" +
       '<p class="st-note">দূরত্ব জেলা সদরের স্থানাঙ্ক থেকে আনুমানিক হিসাব — আসল সড়ক ও সময় যানজট অনুযায়ী বদলাতে পারে, যাওয়ার আগে যাচাই করুন।</p>';
   }
   function initRoute() {
+    if (!$("route-map")) return;
     fillDistricts($("f10RouteFrom"), "ঢাকা");
     fillDistricts($("f10RouteTo"), "কক্সবাজার");
     $("f10RouteBtn").addEventListener("click", renderRoute);
@@ -294,6 +319,7 @@
   /* ---------- ২. ছবি অ্যালবাম ---------- */
   var albumImages = [];
   function applyAlbum() {
+    if (!$("photo-album")) return;
     $("f10AlbumTitle").value = state.album.title || "";
     $("f10AlbumPlace").value = state.album.place || "";
     $("f10AlbumDate").value = state.album.date || dhakaToday(0);
@@ -344,6 +370,7 @@
     return canvas;
   }
   function initAlbum() {
+    if (!$("photo-album")) return;
     applyAlbum(); drawAlbum();
     ["f10AlbumTitle", "f10AlbumPlace", "f10AlbumDate"].forEach(function (id) {
       $(id).addEventListener("input", function () {
@@ -394,6 +421,7 @@
   var editingNoteId = "";
   function renderNotes() {
     var box = $("f10NoteList");
+    if (!box) return;
     if (!state.notes.length) {
       box.innerHTML = '<p class="st-note">এখনো কোনো ট্রিপ নোট নেই — উপরে লিখে সেভ করুন।</p>';
       return;
@@ -465,6 +493,7 @@
     });
   }
   function initNote() {
+    if (!$("trip-note")) return;
     $("f10NoteDate").value = dhakaToday(0);
     renderNotes();
     $("f10NoteSave").addEventListener("click", function () {
@@ -505,6 +534,7 @@
              districts: Math.max(0, Math.min(64, Math.round(Number($("f10ChDistricts").value) || 0))) };
   }
   function applyChallenge() {
+    if (!$("friend-challenge")) return;
     $("f10ChName").value = state.challenge.name || "";
     $("f10ChPoints").value = state.challenge.points || "";
     $("f10ChPlaces").value = state.challenge.places || "";
@@ -521,6 +551,7 @@
       '<div class="f10-bar"><i style="width:' + Math.min(100, p.points) + '%"></i></div></div>';
   }
   function renderChallenge() {
+    if (!$("f10ChResult")) return;
     var me = myChallenge(), box = $("f10ChResult");
     if (!challengeFriend) {
       box.innerHTML = '<p class="st-note">নিজের তথ্য লিখে চ্যালেঞ্জ লিংক পাঠান — বন্ধু লিংক খুলে নিজের তথ্য দিলেই তুলনা দেখা যাবে।</p>';
@@ -538,6 +569,7 @@
       'travel-grade">নিজের গ্রেড দেখুন</a>।</p>';
   }
   function initChallenge() {
+    if (!$("friend-challenge")) return;
     // ভ্রমণ গ্রেডের সেভ করা তথ্য থাকলে নিজে নিজে বসবে
     try {
       var g = JSON.parse(localStorage.getItem("vrg-travel-grade") || "null");
@@ -585,6 +617,7 @@
   var storyImage = null;
   function renderStories() {
     var box = $("f10StoryList");
+    if (!box) return;
     if (!state.stories.length) {
       box.innerHTML = '<p class="st-note">এখনো কোনো গল্প সেভ নেই — উপরে নিজের কথায় লিখে সেভ করুন।</p>';
       return;
@@ -661,6 +694,7 @@
     return canvas;
   }
   function initStory() {
+    if (!$("travel-story")) return;
     fillPlaces($("f10StoryPlaceSelect"));
     $("f10StoryDate").value = dhakaToday(0);
     renderStories(); drawStory();
@@ -803,6 +837,7 @@
     pollLoc();
   }
   function initLocation() {
+    if (!$("friend-location-share")) return;
     var m = /[?&]loc=([A-Za-z0-9-]+)/.exec(location.search);
     if (m) {
       $("f10LocRoom").value = cleanRoom(m[1]);
@@ -835,11 +870,11 @@
     });
   }
 
-  initRoute();
-  initAlbum();
-  initNote();
-  initChallenge();
-  initStory();
-  initLocation();
-  pullAccount();
+  safeInit("route-map", initRoute);
+  safeInit("photo-album", initAlbum);
+  safeInit("trip-note", initNote);
+  safeInit("friend-challenge", initChallenge);
+  safeInit("travel-story", initStory);
+  safeInit("friend-location-share", initLocation);
+  safeInit(null, pullAccount);
 })();

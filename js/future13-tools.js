@@ -7,7 +7,21 @@
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
-  if (!$("travel-mood-card")) return;
+  if (!$("travel-mood-card") && !$("travel-quiz-league") && !$("my-map-poster")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
+  // অ্যাকাউন্টে সেভের JSON: সীমা পেরোলে কেটে নষ্ট JSON পাঠানো
+  // যাবে না — null ফিরলে অ্যাকাউন্ট সেভ বাদ, ব্রাউজারের কপি থাকে।
+  function accountJson(obj, cap) {
+    var s = JSON.stringify(obj);
+    return s.length <= cap ? s : null;
+  }
   var PLACES = (window.SMART_TOOLS || {}).places || [];
   var DISTRICTS = (window.SMART_TOOLS || {}).districts || [];
   var WHERE = (window.WHERE_TODAY || {}).places || [];
@@ -91,7 +105,14 @@
     if (!currentUser() || !window.VRGAuth || !window.VRGAuth.saveFuture13) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      window.VRGAuth.saveFuture13(JSON.stringify(settings).slice(0, 5000))
+      var json = accountJson(settings, 5000);
+      if (!json) {
+        var note = $("f13SaveNote") ||
+          document.querySelector("[data-tool-page] .st-status");
+        if (note) note.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি।";
+        return;
+      }
+      window.VRGAuth.saveFuture13(json)
         .then(function (ok) {
           var el = $("f13SaveNote");
           if (el) el.textContent = ok
@@ -226,6 +247,7 @@
     return "প্রায় ৳" + bnMoney(where.costMin) + "–" + bnMoney(where.costMax || where.costMin);
   }
   function renderMood() {
+    if (!$("travel-mood-card")) return;
     var cur = moodPlace();
     document.querySelectorAll(".f13-mood-btn").forEach(function (btn) {
       var on = btn.getAttribute("data-mood") === settings.mood;
@@ -260,6 +282,7 @@
     drawMoodCanvas();
   }
   function drawMoodCanvas() {
+    if (!$("f13MoodCanvas")) return;
     var cur = moodPlace(); if (!cur) return;
     var p = cur.place, w = cur.where;
     var c = $("f13MoodCanvas"), ctx = c.getContext("2d"), W = c.width, H = c.height;
@@ -321,6 +344,7 @@
   }
   function renderLeague() {
     var box = $("f13LeagueResult");
+    if (!box) return;
     var wk = weekKey();
     var rows = league.rows.filter(function (r) { return r.weekKey === wk && r.weekScore > 0; })
       .sort(function (a, b) {
@@ -482,6 +506,7 @@
     lightFoot(ctx, W, H, "লিগে উঠুন, বন্ধুদের চ্যালেঞ্জ পাঠান — vromonargolpo.com");
   }
   function loadLeague() {
+    if (!$("travel-quiz-league")) return;
     if (!window.VRGAuth || !window.VRGAuth.loadQuiz) {
       league.loaded = true; league.error = true; renderLeague(); return;
     }
@@ -537,6 +562,7 @@
     ctx.restore();
   }
   function renderMapPoster() {
+    if (!$("my-map-poster")) return;
     var visited = visitedDistrictSlugs();
     var pct = Math.round(visited.length / 64 * 100);
     var names = (window.BD_DISTRICTS || [])
@@ -586,7 +612,11 @@
     lightFoot(ctx, W, H, "ম্যাপ পোস্টার ডাউনলোড করে শেয়ার করুন — vromonargolpo.com");
   }
 
-  function renderAll() { renderMood(); renderLeague(); renderMapPoster(); }
+  function renderAll() {
+    safeInit("travel-mood-card", renderMood);
+    safeInit("travel-quiz-league", renderLeague);
+    safeInit("my-map-poster", renderMapPoster);
+  }
   function applySettings() {
     if ($("f13Name")) $("f13Name").value = settings.name;
     if ($("f13MapName")) $("f13MapName").value = settings.name;
@@ -594,6 +624,7 @@
   }
 
   /* ---------- ইভেন্ট ---------- */
+  safeInit("travel-mood-card", function () {
   document.querySelectorAll(".f13-mood-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       settings.mood = btn.getAttribute("data-mood");
@@ -610,12 +641,12 @@
     if ($("f13MapName")) $("f13MapName").value = settings.name;
     saveSettings(); drawMoodCanvas(); renderMapPoster();
   });
-  $("f13MapName").addEventListener("input", function () {
+  if ($("f13MapName")) $("f13MapName").addEventListener("input", function () {
     settings.name = this.value.slice(0, 100);
     if ($("f13Name")) $("f13Name").value = settings.name;
     saveSettings(); drawMoodCanvas(); renderMapPoster();
   });
-  $("f13MapColor").addEventListener("input", function () {
+  if ($("f13MapColor")) $("f13MapColor").addEventListener("input", function () {
     settings.mapColor = this.value;
     saveSettings(); renderMapPoster();
   });
@@ -630,6 +661,8 @@
       "নিজের মুড কার্ড বানান: https://vromonargolpo.com/smart-tools/travel-mood-card\n" +
       "#ভ্রমণআরগল্প #ভ্রমণমুড", $("f13MoodStatus"));
   });
+  });
+  safeInit("travel-quiz-league", function () {
   $("f13LeagueRefresh").addEventListener("click", function () {
     league.loaded = false; renderLeague(); loadLeague();
   });
@@ -642,6 +675,18 @@
       "https://vromonargolpo.com/smart-tools/travel-quiz-league\n" +
       "#ভ্রমণআরগল্প #ভ্রমণকুইজ", $("f13LeagueStatus"));
   });
+  });
+  safeInit("my-map-poster", function () {
+  if ($("f13MapName") && !$("travel-mood-card"))
+    $("f13MapName").addEventListener("input", function () {
+      settings.name = this.value.slice(0, 100);
+      saveSettings(); renderMapPoster();
+    });
+  if ($("f13MapColor") && !$("travel-mood-card"))
+    $("f13MapColor").addEventListener("input", function () {
+      settings.mapColor = this.value;
+      saveSettings(); renderMapPoster();
+    });
   $("f13MapDownload").addEventListener("click", function () {
     renderMapPoster();
     downloadCanvas($("f13MapCanvas"), "my-map-poster.png", $("f13MapStatus"));
@@ -654,6 +699,7 @@
       "#ভ্রমণআরগল্প #৬৪জেলা", $("f13MapStatus"));
   });
 
+  });
   /* ---------- অ্যাকাউন্ট থেকে আসল তথ্য ---------- */
   function pullAccount() {
     var tries = 0;
@@ -681,8 +727,8 @@
   }
 
   logoImg.src = root() + "images/logo-transparent.png";
-  applySettings();
+  safeInit(null, applySettings);
   renderAll();
-  loadLeague();
-  pullAccount();
+  safeInit("travel-quiz-league", loadLeague);
+  safeInit(null, pullAccount);
 })();

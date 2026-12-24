@@ -390,9 +390,14 @@
   // → আরবি সাল → পরের ছুটি → পরের টিপস → পরের টুল …
   var toolBag = [];
   var lastTool = null;
+  // অ্যাডমিন থেকে বন্ধ করা টুল টিকারে আসবে না (js/tools-toggle.js)
+  function toolOff(tool) {
+    return tool[0].indexOf("smart-tools/") === 0 && window.VAGTools &&
+      VAGTools.isOff(tool[0].slice("smart-tools/".length));
+  }
   function nextTool() {
     if (!toolBag.length) {
-      toolBag = TOOLS.slice();
+      toolBag = TOOLS.filter(function (t) { return !toolOff(t); });
       for (var i = toolBag.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var tmp = toolBag[i]; toolBag[i] = toolBag[j]; toolBag[j] = tmp;
@@ -439,6 +444,15 @@
       }, 0);
     });
   }
+
+  // টুল অন/অফ কনফিগ এলে/বদলালে: বন্ধ টুল ব্যাগ থেকে বাদ; এখন দেখানো
+  // টুলটাই বন্ধ হলে সঙ্গে সঙ্গে টিপসে চলে যাওয়া
+  document.addEventListener("vag-tools-config", function () {
+    toolBag = toolBag.filter(function (t) { return !toolOff(t); });
+    if (currentTool && toolOff(currentTool)) {
+      showTip(true, false);
+    }
+  });
 
   // প্রথমেই র‍্যান্ডম একটা টুল — ক্লিক করা যায় বোঝা যাবে
   showTool(false, function () { showTip(true, false); });

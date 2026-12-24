@@ -6,7 +6,21 @@
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
-  if (!$("travel-wishlist")) return;
+  if (!$("travel-wishlist") && !$("photo-caption-card") && !$("district-quiz")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
+  // অ্যাকাউন্টে সেভের JSON: সীমা পেরোলে কেটে নষ্ট JSON পাঠানো
+  // যাবে না — null ফিরলে অ্যাকাউন্ট সেভ বাদ, ব্রাউজারের কপি থাকে।
+  function accountJson(obj, cap) {
+    var s = JSON.stringify(obj);
+    return s.length <= cap ? s : null;
+  }
   var PLACES = ((window.SMART_TOOLS || {}).places || []).filter(function (p) {
     return p.district !== "বান্দরবান" && String(p.name).indexOf("সাজেক") < 0;
   });
@@ -115,7 +129,14 @@
     if (!currentUser() || !window.VRGAuth || !window.VRGAuth.saveFuture14) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      window.VRGAuth.saveFuture14(JSON.stringify(state).slice(0, 20000))
+      var json = accountJson(state, 20000);
+      if (!json) {
+        var note = $("f14SaveNote") ||
+          document.querySelector("[data-tool-page] .st-status");
+        if (note) note.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি। পুরোনো কিছু মুছলে আবার সেভ হবে।";
+        return;
+      }
+      window.VRGAuth.saveFuture14(json)
         .then(function (ok) {
           var el = $("f14SaveNote");
           if (el) el.textContent = ok
@@ -480,6 +501,7 @@
     return PLACES.filter(function (p) { return p.img && p.district; });
   }
   function newQuizQuestion() {
+    if (!$("district-quiz")) return;
     var pool = quizPool().filter(function (p) { return !quiz.used[p.slug]; });
     if (!pool.length) { quiz.used = {}; pool = quizPool(); }
     if (!pool.length) return;
@@ -602,14 +624,21 @@
     if ($("f14CaptionName")) $("f14CaptionName").value = state.caption.name;
     if ($("f14CaptionMonth")) $("f14CaptionMonth").value = state.caption.month;
   }
-  function renderAll() { renderWishlist(); renderCaption(); drawQuizCanvas(); }
+  function renderAll() {
+    safeInit("travel-wishlist", renderWishlist);
+    safeInit("photo-caption-card", renderCaption);
+    safeInit("district-quiz", drawQuizCanvas);
+  }
 
-  fillPlaceSelect($("f14WishSlug"), "coxs-bazar-sea-beach");
-  if ($("f14WishMonth")) $("f14WishMonth").value = thisMonth();
-  applyState();
+  safeInit("travel-wishlist", function () {
+    fillPlaceSelect($("f14WishSlug"), "coxs-bazar-sea-beach");
+    if ($("f14WishMonth")) $("f14WishMonth").value = thisMonth();
+  });
+  safeInit(null, applyState);
   renderAll();
-  newQuizQuestion();
+  safeInit("district-quiz", newQuizQuestion);
 
+  safeInit("travel-wishlist", function () {
   $("f14WishAdd").addEventListener("click", function () {
     var slug = $("f14WishSlug").value;
     var status = $("f14WishStatus");
@@ -643,6 +672,8 @@
       "#ভ্রমণআরগল্প #উইশলিস্ট", $("f14WishStatus"));
   });
 
+  });
+  safeInit("photo-caption-card", function () {
   $("f14CaptionSlug").addEventListener("change", function () {
     state.caption.slug = this.value;
     state.caption.place = ""; state.caption.district = "";
@@ -670,6 +701,9 @@
       drawCaptionCanvas();
       $("f14CaptionStatus").textContent = "📸 নিজের ছবি বসেছে — ছবি ফোনেই থাকবে।";
     };
+    img.onerror = function () {
+      $("f14CaptionStatus").textContent = "⚠️ ছবিটা পড়া যায়নি — অন্য ছবি দিন।";
+    };
     img.src = url;
   });
   $("f14CaptionDownload").addEventListener("click", function () {
@@ -682,6 +716,8 @@
       $("f14CaptionStatus"));
   });
 
+  });
+  safeInit("district-quiz", function () {
   $("f14QuizDownload").addEventListener("click", function () {
     drawQuizCanvas();
     downloadCanvas($("f14QuizCanvas"), "district-quiz-score.png", $("f14QuizStatus"));
@@ -692,6 +728,7 @@
       $("f14QuizStatus"));
   });
 
+  });
   /* ---------- অ্যাকাউন্ট থেকে আসল তথ্য ---------- */
   function pullAccount() {
     var tries = 0;
@@ -713,5 +750,5 @@
     })();
   }
   logoImg.src = root() + "images/logo-transparent.png";
-  pullAccount();
+  safeInit(null, pullAccount);
 })();

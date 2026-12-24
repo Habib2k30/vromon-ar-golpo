@@ -679,7 +679,7 @@ def footer(p=""):
 <a href="{home}"><span>🏠</span>হোম</a><a href="{p}districts/"><span>📍</span>জেলা</a>
 <a href="{p}hotels"><span>🏨</span>হোটেল</a><a href="{p}posts/"><span>✍️</span>ভ্রমণ পোস্ট</a>
 <a class="nav-profile nav-profile-bottom" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">প্রোফাইল</span></a></nav>
-<script src="{p}js/menu.js?v=20261220seodesc" defer></script><script src="{p}js/tips.js?v=20261220seodesc" defer></script><script src="{p}js/footer-bus.js?v=20261220seodesc" defer></script><script src="{p}js/lang.js?v=20261220seodesc" defer></script><script src="{p}js/auth.js?v=20261220seodesc" defer></script><script src="{p}js/notifications.js?v=20261220seodesc" defer></script><script src="{p}js/cookie-consent.js?v=20261220seodesc" defer></script><script src="{p}js/animations.js?v=20261220seodesc" defer></script><script src="{p}js/bandarban-notice.js?v=20261220seodesc" defer></script>'''
+<script src="{p}js/menu.js?v=20261220seodesc" defer></script><script src="{p}js/tools-toggle.js?v=20261224toolsfix" defer></script><script src="{p}js/tips.js?v=20261220seodesc" defer></script><script src="{p}js/footer-bus.js?v=20261220seodesc" defer></script><script src="{p}js/lang.js?v=20261220seodesc" defer></script><script src="{p}js/auth.js?v=20261220seodesc" defer></script><script src="{p}js/notifications.js?v=20261220seodesc" defer></script><script src="{p}js/cookie-consent.js?v=20261220seodesc" defer></script><script src="{p}js/animations.js?v=20261220seodesc" defer></script><script src="{p}js/bandarban-notice.js?v=20261220seodesc" defer></script>'''
 HEADER = header("../", "districts")
 FOOTER = footer("../")
 

@@ -4568,7 +4568,11 @@ def _organize_smart_tools(main_html):
     seo = tail
     if seo.startswith('\n</div>\n<div class="tg-seo"'):
         seo = '\n<div class="tg-seo"' + seo[len('\n</div>\n<div class="tg-seo"'):]
-    return head + seo
+    # টুল অন/অফ (js/tools-toggle.js): প্রতিটা টুল-লিংকে slug চিহ্ন —
+    # অফ থাকলে কার্ড/লিংক লুকায়, পেজ index-এ আগের মতোই থাকে
+    return re.sub(r'<a href="smart-tools/([a-z0-9-]+)"',
+                  r'<a href="smart-tools/\1" data-tool-slug="\1"',
+                  head + seo)
 
 
 # ===== প্রতিটা স্মার্ট টুলের আলাদা পেজ (/smart-tools/<slug>) =====
@@ -4660,7 +4664,7 @@ def build_tool_pages(main_html, extra_tail):
         theme = TOOL_THEME.get(gid, "plan")
         related = [o for o in ids if o != cid and o in cards][:6]
         rel_cards = "".join(
-            f'<a class="tool-related-card" href="{o}">'
+            f'<a class="tool-related-card" href="{o}" data-tool-slug="{o}">'
             f'<span class="tool-related-icon">{info[o][0]}</span>'
             f'<strong>{html.escape(info[o][1])}</strong>'
             f'<small>{html.escape(info[o][2][:80])}…</small></a>'
@@ -4669,10 +4673,12 @@ def build_tool_pages(main_html, extra_tail):
         next_cid = ordered[idx + 1][4] if idx + 1 < len(ordered) else None
         prev_next = ""
         if prev_cid:
-            prev_next += (f'<a class="tool-prevnext-link" href="{prev_cid}">'
+            prev_next += (f'<a class="tool-prevnext-link" href="{prev_cid}" '
+                          f'data-tool-slug="{prev_cid}">'
                           f'← আগের টুল: {html.escape(info[prev_cid][1])}</a>')
         if next_cid:
-            prev_next += (f'<a class="tool-prevnext-link tool-next" href="{next_cid}">'
+            prev_next += (f'<a class="tool-prevnext-link tool-next" '
+                          f'href="{next_cid}" data-tool-slug="{next_cid}">'
                           f'পরের টুল: {html.escape(info[next_cid][1])} →</a>')
         group_links = " · ".join(
             f'<a href="../{href}">{label} →</a>' for href, label in links)
@@ -4692,7 +4698,7 @@ def build_tool_pages(main_html, extra_tail):
 </div>
 <span class="tool-hero-place">কক্সবাজার</span>
 </section>
-<section class="section tool-page-section"><div class="container tool-page-wrap">
+<section class="section tool-page-section" data-tool-page="{cid}"><div class="container tool-page-wrap">
 {_tool_page_card(cards[cid], tool_ids)}
 <div class="tool-related">
 <h2>{gicon} {html.escape(gname)} — আরও টুল</h2>
@@ -4724,6 +4730,18 @@ def build_tool_pages(main_html, extra_tail):
                                             (name, f"{SITE}/smart-tools/{cid}")])],
                      extra_tail=scripts)
         (out_dir / f"{cid}.html").write_text(page, encoding="utf-8")
+    # অ্যাডমিনের "টুলস অন/অফ" ট্যাবের তালিকা — SMART_GROUPS + কার্ডের
+    # নাম থেকেই তৈরি, হাতে আলাদা তালিকা রাখতে হয় না
+    _list = [{"id": gid, "icon": gicon, "name": gname,
+              "tools": [{"slug": cid, "icon": info[cid][0],
+                         "name": info[cid][1]}
+                        for cid in ids if cid in cards]}
+             for gid, gicon, gname, _gdesc, ids, _links in SMART_GROUPS]
+    (ROOT / "js" / "smart-tools-list.js").write_text(
+        "// স্মার্ট টুলের তালিকা (গ্রুপ অনুযায়ী) — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
+        "window.SMART_TOOLS_LIST = " +
+        json.dumps(_list, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
     print(f"tool pages: {len(ordered)} under smart-tools/")
     return len(ordered)
 
@@ -5879,6 +5897,12 @@ def build_smart_tools(posts):
         '<script>(function(){'
         'var tools=[' + _tool_ids_js + '];'
         'var h=location.hash.replace("#","");'
+        # পুরোনো শেয়ার লিংক (/smart-tools?trip=…#calendar-share বা
+        # hash ছাড়া ?trip=/?review=) টুলের নিজের পেজে পাঠানো হয়,
+        # যাতে বন্ধুর পাঠানো ডেটা হারিয়ে না যায়।
+        'var pm={trip:"calendar-share",review:"friend-review"};'
+        'for(var k in pm){if(new RegExp("[?&]"+k+"=").test(location.search)){'
+        'location.replace("smart-tools/"+pm[k]+location.search+"#"+pm[k]);return;}}'
         'if(tools.indexOf(h)>-1){location.replace("smart-tools/"+h+location.search+"#"+h);return;}'
         'if(h.indexOf("group-")===0){var t=document.getElementById("smart-"+h);'
         'if(t)t.scrollIntoView();}'
@@ -5891,7 +5915,8 @@ def build_smart_tools(posts):
         'var q=norm(input.value.trim());var shown=0;'
         'cards.forEach(function(a){'
         'var hay=norm(a.textContent+" "+a.getAttribute("href"));'
-        'var ok=!q||q.split(/\\s+/).every(function(w){return hay.indexOf(w)>-1;});'
+        'var ok=!a.hasAttribute("data-tool-off")&&'
+        '(!q||q.split(/\\s+/).every(function(w){return hay.indexOf(w)>-1;}));'
         'a.style.display=ok?"":"none";if(ok)shown++;});'
         'sections.forEach(function(sec){'
         'var any=[].slice.call(sec.querySelectorAll(".smart-group-grid a"))'
@@ -6053,7 +6078,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261222tokenkeep", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261224toolsfix", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6088,7 +6113,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261222tokenkeep", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261224toolsfix", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6443,6 +6468,24 @@ def seo_finalize(posts):
         _lazy("notifications", "idle", 4500, needs_auth=True)
         _lazy("cookie-consent", "idle", 2500)
         _lazy("bandarban-notice", "idle", 1800)
+        # টুল অন/অফ (js/tools-toggle.js): সব পেজে tips.js-এর আগে।
+        # হাব/টুল পেজে defer (সঙ্গে সঙ্গে লুকাতে হবে), বাকি পেজে idle —
+        # হোমপেজের শুরুর JS ওজন বাড়ে না। পেজ index-এই থাকে সবসময়।
+        if "js/tools-toggle.js" not in txt:
+            _tm = re.search(r'<script src="([^"]*?)js/tips\.js\?v=[^"]*" defer></script>', txt)
+            if _tm:
+                txt = txt.replace(
+                    _tm.group(0),
+                    f'<script src="{_tm.group(1)}js/tools-toggle.js'
+                    f'?v=20261224toolsfix" defer></script>' + _tm.group(0), 1)
+            elif "</body>" in txt:
+                _tp = "../" * rel.count("/")
+                txt = txt.replace(
+                    "</body>",
+                    f'<script src="{_tp}js/tools-toggle.js'
+                    f'?v=20261224toolsfix" defer></script></body>', 1)
+        if not _base.startswith("/smart-tools"):
+            _lazy("tools-toggle", "idle", 700)
         if _base == "/":
             _lazy("monthly", "view", 0, "#monthlyGrid")
             _lazy("holidays", "view", 0, "#holidays-home")

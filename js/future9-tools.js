@@ -7,7 +7,21 @@
   var DATA = window.SMART_TOOLS || {};
   var places = DATA.places || [], districts = DATA.districts || [];
   function $(id) { return document.getElementById(id); }
-  if (!$("calendar-share")) return;
+  if (!$("calendar-share") && !$("local-weather-report") && !$("photo-location-tag") && !$("trip-budget-alert") && !$("friend-review")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
+  // অ্যাকাউন্টে সেভের JSON: সীমা পেরোলে কেটে নষ্ট JSON পাঠানো
+  // যাবে না — null ফিরলে অ্যাকাউন্ট সেভ বাদ, ব্রাউজারের কপি থাকে।
+  function accountJson(obj, cap) {
+    var s = JSON.stringify(obj);
+    return s.length <= cap ? s : null;
+  }
   var BN = "০১২৩৪৫৬৭৮৯";
   function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return BN[+d]; }); }
   function esc(s) {
@@ -17,6 +31,13 @@
   }
   function money(n) { return "৳" + bn(Math.round(Number(n) || 0).toLocaleString("en-IN")); }
   function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
+  function toolUrl(slug, query) {
+    var p = location.pathname.split("/").filter(Boolean);
+    var i = p.indexOf("smart-tools");
+    var en = (i > 0 && p[i - 1] === "en") ? "en/" : "";
+    return "https://vromonargolpo.com/" + en + "smart-tools/" + slug +
+      (query ? "?" + query : "");
+  }
   function currentUser() {
     try { return window.VRGAuth && window.VRGAuth.user ? window.VRGAuth.user() : null; }
     catch (e) { return null; }
@@ -52,6 +73,8 @@
   }
   function prettyDate(iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return iso || "";
+    if (+iso.slice(5, 7) < 1 || +iso.slice(5, 7) > 12 ||
+        +iso.slice(8, 10) < 1 || +iso.slice(8, 10) > 31) return bn(iso);
     try {
       return new Date(iso + "T12:00:00+06:00").toLocaleDateString("bn-BD",
         { weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -90,7 +113,14 @@
     if (!currentUser() || !window.VRGAuth || !window.VRGAuth.saveFuture9) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      window.VRGAuth.saveFuture9(JSON.stringify(state).slice(0, 20000)).then(function (ok) {
+      var json = accountJson(state, 20000);
+      if (!json) {
+        var note = $("f9SaveNote") ||
+          document.querySelector("[data-tool-page] .st-status");
+        if (note) note.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি। পুরোনো কিছু মুছলে আবার সেভ হবে।";
+        return;
+      }
+      window.VRGAuth.saveFuture9(json).then(function (ok) {
         var el = $("f9SaveNote");
         if (el) el.textContent = ok
           ? "☁️ ক্যালেন্ডার, বাজেট ও রিভিউ আপনার অ্যাকাউন্টে সেভ আছে।"
@@ -148,6 +178,7 @@
     };
   }
   function applyCalendar() {
+    if (!$("calendar-share")) return;
     var c = state.calendar || {};
     if (c.title) $("f9CalTitle").value = c.title;
     if (c.place) $("f9CalPlace").value = c.place;
@@ -176,6 +207,7 @@
     return date.replace(/-/g, "") + "T" + (time || "08:00").replace(":", "") + "00";
   }
   function initCalendar() {
+    if (!$("calendar-share")) return;
     ["f9CalTitle", "f9CalPlace", "f9CalStart", "f9CalEnd", "f9CalTime", "f9CalNote"]
       .forEach(function (id) {
         $(id).addEventListener("input", function () {
@@ -197,7 +229,7 @@
     applyCalendar();
     $("f9CalShare").addEventListener("click", function () {
       var c = calendarData(); state.calendar = c; saveState();
-      var url = "https://vromonargolpo.com/smart-tools?trip=" + encodeObj(c) + "#calendar-share";
+      var url = toolUrl("calendar-share", "trip=" + encodeObj(c));
       shareOrCopy("📅 " + c.title + "\n📍 " + c.place + "\n🗓️ " + prettyDate(c.start) +
         (c.end !== c.start ? " → " + prettyDate(c.end) : "") +
         "\nট্রিপের তারিখ ক্যালেন্ডারে যোগ করো:", url, $("f9CalStatus"));
@@ -251,6 +283,7 @@
     96: "⛈️ শিলাসহ বজ্রঝড়", 99: "⛈️ শিলাসহ বজ্রঝড়"
   };
   function initWeather() {
+    if (!$("local-weather-report")) return;
     fillDistricts($("f9WeatherDistrict"), "কক্সবাজার");
     var dateEl = $("f9WeatherDate");
     dateEl.min = dhakaToday(0); dateEl.max = dhakaToday(15); dateEl.value = dhakaToday(1);
@@ -344,6 +377,7 @@
     return canvas;
   }
   function initTag() {
+    if (!$("photo-location-tag")) return;
     fillPlaces($("f9TagPlaceSelect"));
     $("f9TagDate").value = dhakaToday(0);
     function syncPlace() {
@@ -403,6 +437,7 @@
              pct: total ? Math.round(spent / total * 100) : 0 };
   }
   function renderBudget() {
+    if (!$("f9BudgetTotal") || !$("f9BudgetResult")) return;
     $("f9BudgetTotal").value = state.budget.total || "";
     var t = budgetTotals(), box = $("f9BudgetResult");
     var level = t.pct >= 100 ? ["🚨 বাজেট শেষ/পেরিয়ে গেছে", "#c62828"]
@@ -430,6 +465,7 @@
     });
   }
   function notifyBudget() {
+    if (!$("f9BudgetStatus")) return;
     var t = budgetTotals();
     if (t.pct < 70) return;
     var msg = t.pct >= 100 ? "বাজেট পেরিয়ে গেছে: " + money(t.spent) + " / " + money(t.total)
@@ -440,6 +476,7 @@
     }
   }
   function initBudget() {
+    if (!$("trip-budget-alert")) return;
     renderBudget();
     $("f9BudgetTotal").addEventListener("input", function () {
       state.budget.total = Math.max(0, Number(this.value) || 0);
@@ -511,6 +548,7 @@
     });
   }
   function initReviews() {
+    if (!$("friend-review")) return;
     fillPlaces($("f9ReviewPlace"));
     renderReviews();
     var incoming = null;
@@ -548,8 +586,7 @@
         $("f9ReviewStatus").textContent = "আগে একটি রিভিউ যোগ করুন, তারপর শেয়ার করুন।";
         return;
       }
-      var url = "https://vromonargolpo.com/smart-tools?review=" + encodeObj(latest) +
-        "#friend-review";
+      var url = toolUrl("friend-review", "review=" + encodeObj(latest));
       shareOrCopy(stars(latest.rating) + " " + latest.place + "\n“" + latest.text +
         "”\n— " + latest.name + "\nরিভিউটা তোমার সংগ্রহে যোগ করো:",
         url, $("f9ReviewStatus"));
@@ -557,7 +594,12 @@
   }
 
   function init() {
-    initCalendar(); initWeather(); initTag(); initBudget(); initReviews(); pullAccount();
+    safeInit("calendar-share", initCalendar);
+    safeInit("local-weather-report", initWeather);
+    safeInit("photo-location-tag", initTag);
+    safeInit("trip-budget-alert", initBudget);
+    safeInit("friend-review", initReviews);
+    safeInit(null, pullAccount);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

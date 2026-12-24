@@ -7,7 +7,15 @@
   var DATA = window.SMART_TOOLS || {};
   var districts = DATA.districts || [], riverRoutes = DATA.riverRoutes || [];
   var $ = function (id) { return document.getElementById(id); };
-  if (!$("f6SunDistrict")) return;
+  if (!$("sunrise-timer") && !$("star-map") && !$("river-plan") && !$("festival-calendar") && !$("photo-contest")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
   var BN = "০১২৩৪৫৬৭৮৯";
   var MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
     "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
@@ -25,18 +33,28 @@
   function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   // ঢাকার আজকের তারিখ (YYYY-MM-DD)
   function dhakaToday() {
+    // en-CA ফরম্যাট ধরে নেওয়া যাবে না (পুরোনো Safari-তে বদলে যায়) —
+    // অংশগুলো আলাদা করে পড়া হয়, না পারলে UTC+6 হিসাব (ঢাকায় DST নেই)।
     try {
-      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" })
-        .format(new Date());
-    } catch (e) {
-      var d = new Date(Date.now() + 6 * 3600e3);
-      return d.toISOString().slice(0, 10);
-    }
+      var parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (x) { o[x.type] = x.value; });
+      if (/^\d{4}$/.test(o.year || "") && /^\d{2}$/.test(o.month || "") &&
+          /^\d{2}$/.test(o.day || ""))
+        return o.year + "-" + o.month + "-" + o.day;
+    } catch (e) {}
+    return new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
   }
   function parseDate(v) {
     var p = String(v || "").split("-");
     if (p.length !== 3) return null;
-    return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
+    var y = +p[0], m = +p[1], d = +p[2];
+    if (!(y >= 1900 && y <= 2200 && m >= 1 && m <= 12 && d >= 1 && d <= 31))
+      return null;
+    var dt = new Date(Date.UTC(y, m - 1, d, 12));
+    return (dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d) ? dt : null;
   }
   function fmtDateBn(v) {
     var d = parseDate(v);
@@ -111,6 +129,7 @@
   /* ---------- ১) সূর্যোদয় টাইমার ---------- */
   var sunTimer = null;
   function renderSun() {
+    if (!$("f6SunDistrict") || !$("f6SunResult")) return;
     var d = districtByName($("f6SunDistrict").value);
     var dateStr = $("f6SunDate").value || dhakaToday();
     var box = $("f6SunResult");
@@ -169,6 +188,7 @@
         { district: d.name, date: dateStr }));
     } catch (e) {}
   }
+  safeInit("sunrise-timer", function () {
   $("f6SunDate").value = dhakaToday();
   try {
     var savedSun = JSON.parse(localStorage.getItem("vrg-f6-sun") || "null");
@@ -208,22 +228,42 @@
         : " নোটিফিকেশন বন্ধ আছে — সাইট খুললেই এখানে মনে করিয়ে দেব।");
     }).catch(function () { status.textContent = msg; });
   });
-  (function checkSunReminder() {
+  // রিমাইন্ডার: পেজ খোলা থাকলেও মিনিটে মিনিটে দেখা হয়, যাতে
+  // ৩০-মিনিটের জানালায় ঢুকলেই খবর মেলে; একই রিমাইন্ডারে একবারই
+  // নোটিফিকেশন, তারিখ পেরোলে/পেজ ছাড়লে interval বন্ধ।
+  var sunRemindTimer = null, sunRemindNotified = "";
+  function checkSunReminder() {
     try {
       var r = JSON.parse(localStorage.getItem("vrg-f6-sun-remind") || "null");
-      if (!r || r.date !== dhakaToday()) return;
+      if (!r || !r.date || r.date < dhakaToday()) {
+        if (sunRemindTimer) { clearInterval(sunRemindTimer); sunRemindTimer = null; }
+        return;
+      }
+      if (r.date !== dhakaToday()) return;
       var now = new Date(Date.now() + 6 * 3600e3);
       var cur = now.getUTCHours() + now.getUTCMinutes() / 60;
       if (cur >= r.rise - 0.5 && cur < r.rise) {
-        $("f6SunStatus").textContent = "🌅 মনে করিয়ে দিচ্ছি: " + r.district +
+        var el = $("f6SunStatus");
+        if (el) el.textContent = "🌅 মনে করিয়ে দিচ্ছি: " + r.district +
           "এ আজ সূর্যোদয় প্রায় " + fmtHour(r.rise) + " — এখনই বের হোন!";
-        if ("Notification" in window && Notification.permission === "granted")
+        var key = r.date + "|" + r.district + "|" + r.rise;
+        if (sunRemindNotified !== key && "Notification" in window &&
+            Notification.permission === "granted") {
+          sunRemindNotified = key;
           new Notification("🌅 সূর্যোদয় আসছে", {
             body: r.district + "এ সূর্যোদয় প্রায় " + fmtHour(r.rise) });
+        }
       }
     } catch (e) {}
-  })();
+  }
+  checkSunReminder();
+  sunRemindTimer = setInterval(checkSunReminder, 60000);
+  window.addEventListener("pagehide", function () {
+    if (sunRemindTimer) { clearInterval(sunRemindTimer); sunRemindTimer = null; }
+    if (sunTimer) { clearInterval(sunTimer); sunTimer = null; }
+  });
   renderSun();
+  });
 
   /* ---------- ২) তারা দেখার ম্যাপ ---------- */
   var CONSTELLATIONS = [
@@ -292,6 +332,7 @@
   }
   var starSeq = 0;
   function renderStar() {
+    if (!$("f6StarDistrict") || !$("f6StarResult")) return;
     var d = districtByName($("f6StarDistrict").value);
     var dateStr = $("f6StarDate").value || dhakaToday();
     var moon = moonInfo(dateStr);
@@ -349,10 +390,12 @@
         cloudEl.textContent = "☁️ মেঘের খবর এখন আনা গেল না — ইন্টারনেট যাচাই করুন।";
     });
   }
-  $("f6StarDate").value = dhakaToday();
-  $("f6StarDistrict").addEventListener("change", renderStar);
-  $("f6StarDate").addEventListener("change", renderStar);
-  renderStar();
+  safeInit("star-map", function () {
+    $("f6StarDate").value = dhakaToday();
+    $("f6StarDistrict").addEventListener("change", renderStar);
+    $("f6StarDate").addEventListener("change", renderStar);
+    renderStar();
+  });
 
   /* ---------- ৩) নদী ভ্রমণ প্ল্যান ---------- */
   function fareNumbers(text) {
@@ -365,10 +408,11 @@
   }
   function money(n) { return "৳" + bn(Math.round(n).toLocaleString("en-IN")); }
   var routeSel = $("f6RiverRoute");
-  routeSel.innerHTML = riverRoutes.map(function (r, i) {
+  if (routeSel) routeSel.innerHTML = riverRoutes.map(function (r, i) {
     return '<option value="' + i + '">' + esc(r.title) + "</option>";
   }).join("");
   function renderRiver() {
+    if (!routeSel || !$("f6RiverResult")) return null;
     var r = riverRoutes[+routeSel.value || 0];
     var box = $("f6RiverResult");
     if (!r) {
@@ -411,6 +455,7 @@
       'launch">লঞ্চের তথ্য</a></p></div>';
     return { route: r, persons: persons, cls: cls, est: est };
   }
+  safeInit("river-plan", function () {
   ["f6RiverRoute", "f6RiverPersons", "f6RiverClass"].forEach(function (id) {
     $(id).addEventListener("change", renderRiver);
     $(id).addEventListener("input", renderRiver);
@@ -433,6 +478,7 @@
     try { localStorage.setItem("vrg-f6-river", text); } catch (e) {}
   });
   renderRiver();
+  });
 
   /* ---------- ৪) উৎসব ক্যালেন্ডার ---------- */
   var HOLIDAYS = (window.HOLIDAYS_ALL || []).slice()
@@ -475,12 +521,14 @@
   }
   var festFilter = "all";
   function renderFest() {
+    if (!$("f6FestResult")) return;
     var today = dhakaToday();
     var upcoming = HOLIDAYS.filter(function (h) { return h.date >= today; });
     var box = $("f6FestResult");
     if (!upcoming.length) {
-      box.innerHTML = '<p class="st-status">ছুটির তথ্য পাওয়া গেল না — ' +
-        '<a href="' + root() + 'public-holidays">সরকারি ছুটি</a> পেজে দেখুন।</p>';
+      box.innerHTML = '<p class="st-status">পরের ছুটির তথ্য হালনাগাদ হচ্ছে — ' +
+        'সরকারি ঘোষণা এলে এখানে দেখা যাবে। ততক্ষণ <a href="' + root() +
+        'public-holidays">সরকারি ছুটি</a> পেজে দেখুন, যাওয়ার আগে যাচাই করুন।</p>';
       return;
     }
     var next = upcoming[0];
@@ -512,12 +560,17 @@
           (h.moon ? " 🌙" : "") + "</span></div>";
       }).join("");
     }
+    var lastHoliday = HOLIDAYS.length ? HOLIDAYS[HOLIDAYS.length - 1].date : "";
+    if (lastHoliday && lastHoliday < addDays(today, 180))
+      html += '<p class="st-note">এর পরের ছুটির তথ্য হালনাগাদ হচ্ছে — ' +
+        'সরকারি ঘোষণা যাচাই করে প্ল্যান করুন।</p>';
     html += '<p class="st-note">🌙 চিহ্নিত ছুটি চাঁদ দেখার ওপর নির্ভরশীল — ' +
       "তারিখ বদলাতে পারে, সরকারি ঘোষণা যাচাই করুন। ছুটির প্ল্যান বানাতে " +
       '<a href="' + root() + 'where-today">আজ কোথায় যাব?</a> আর সব ছুটি ' +
       '<a href="' + root() + 'public-holidays">সরকারি ছুটির ক্যালেন্ডারে</a>।</p>';
     box.innerHTML = html;
   }
+  safeInit("festival-calendar", function () {
   document.querySelectorAll("[data-f6-fest]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       festFilter = btn.getAttribute("data-f6-fest");
@@ -528,6 +581,7 @@
     });
   });
   renderFest();
+  });
 
   /* ---------- ৫) ছবি প্রতিযোগিতা ---------- */
   var THEMES = ["সূর্যাস্তের রঙ", "নদী ও নৌকা", "পাহাড়-মেঘ", "সবুজ গ্রাম",
@@ -544,8 +598,10 @@
       until: sunday.toISOString().slice(0, 10) };
   }
   var wk = weekInfo();
-  $("f6ContestTheme").innerHTML = "এই সপ্তাহের থিম: <strong>" +
-    esc(wk.theme) + "</strong> · শেষ " + fmtDateBn(wk.until);
+  safeInit("photo-contest", function () {
+    $("f6ContestTheme").innerHTML = "এই সপ্তাহের থিম: <strong>" +
+      esc(wk.theme) + "</strong> · শেষ " + fmtDateBn(wk.until);
+  });
   var contestImg = null;
   function loadEntries() {
     try {
@@ -563,6 +619,7 @@
     } catch (e) { return false; }
   }
   function renderEntries() {
+    if (!$("f6ContestGallery")) return;
     var list = loadEntries().slice().sort(function (a, b) {
       return (b.votes || 0) - (a.votes || 0);
     });
@@ -595,6 +652,7 @@
       });
     });
   }
+  safeInit("photo-contest", function () {
   $("f6ContestUpload").addEventListener("change", function () {
     var file = this.files && this.files[0];
     if (!file) return;
@@ -609,6 +667,9 @@
       var prev = $("f6ContestPreview");
       prev.src = contestImg; prev.hidden = false;
       URL.revokeObjectURL(img.src);
+    };
+    img.onerror = function () {
+      $("f6ContestStatus").textContent = "⚠️ ছবিটা পড়া যায়নি — অন্য ছবি দিন।";
     };
     img.src = URL.createObjectURL(file);
   });
@@ -725,4 +786,5 @@
     else $("f6ContestStatus").textContent = text;
   });
   renderEntries();
+  });
 })();

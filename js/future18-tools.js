@@ -10,6 +10,20 @@
   "use strict";
   function $(id) { return document.getElementById(id); }
   if (!$("district-passport")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
+  // অ্যাকাউন্টে সেভের JSON: সীমা পেরোলে কেটে নষ্ট JSON পাঠানো
+  // যাবে না — null ফিরলে অ্যাকাউন্ট সেভ বাদ, ব্রাউজারের কপি থাকে।
+  function accountJson(obj, cap) {
+    var s = JSON.stringify(obj);
+    return s.length <= cap ? s : null;
+  }
   var DISTRICTS = (window.SMART_TOOLS || {}).districts || [];
   var BY_SLUG = {}, BY_NAME = {};
   DISTRICTS.forEach(function (d) { BY_SLUG[d.slug] = d; BY_NAME[d.name] = d; });
@@ -43,12 +57,12 @@
   function prettyDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
     if (!m) return "";
-    return bn(Number(m[3])) + " " + MONTHS[Number(m[2]) - 1] + " " + bn(m[1]);
+    return bn(Number(m[3])) + " " + MONTHS[Math.max(0, Math.min(11, Number(m[2]) - 1))] + " " + bn(m[1]);
   }
   function monthLabel(ym) {
     var m = /^(\d{4})-(\d{2})$/.exec(ym || "");
     if (!m) return "";
-    return MONTHS[Number(m[2]) - 1] + " " + bn(m[1]);
+    return MONTHS[Math.max(0, Math.min(11, Number(m[2]) - 1))] + " " + bn(m[1]);
   }
   function copyText(text, el) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -98,7 +112,14 @@
     if (!currentUser() || !window.VRGAuth || !window.VRGAuth.saveFuture18) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      window.VRGAuth.saveFuture18(JSON.stringify(settings).slice(0, 20000))
+      var json = accountJson(settings, 20000);
+      if (!json) {
+        var note = $("f18SaveNote") ||
+          document.querySelector("[data-tool-page] .st-status");
+        if (note) note.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি। পুরোনো কিছু মুছলে আবার সেভ হবে।";
+        return;
+      }
+      window.VRGAuth.saveFuture18(json)
         .then(function (ok) {
           var el = $("f18SaveNote");
           if (el) el.textContent = ok

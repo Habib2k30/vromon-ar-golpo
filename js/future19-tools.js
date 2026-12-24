@@ -12,6 +12,20 @@
   function $(id) { return document.getElementById(id); }
   if (!$("travel-cinema-card") && !$("district-badge-collection") &&
       !$("travel-year-calendar")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
+  // অ্যাকাউন্টে সেভের JSON: সীমা পেরোলে কেটে নষ্ট JSON পাঠানো
+  // যাবে না — null ফিরলে অ্যাকাউন্ট সেভ বাদ, ব্রাউজারের কপি থাকে।
+  function accountJson(obj, cap) {
+    var s = JSON.stringify(obj);
+    return s.length <= cap ? s : null;
+  }
   var PLACES = ((window.SMART_TOOLS || {}).places || []).filter(function (p) {
     return p.district !== "বান্দরবান" && p.name.indexOf("সাজেক") === -1;
   });
@@ -54,15 +68,15 @@
   }
   function prettyDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
-    return m ? bn(Number(m[3])) + " " + MONTHS[Number(m[2]) - 1] + " " + bn(m[1]) : "";
+    return m ? bn(Number(m[3])) + " " + MONTHS[Math.max(0, Math.min(11, Number(m[2]) - 1))] + " " + bn(m[1]) : "";
   }
   function monthLabel(ym) {
     var m = /^(\d{4})-(\d{2})$/.exec(ym || "");
-    return m ? MONTHS[Number(m[2]) - 1] + " " + bn(m[1]) : "";
+    return m ? MONTHS[Math.max(0, Math.min(11, Number(m[2]) - 1))] + " " + bn(m[1]) : "";
   }
   function monthShort(ym) {
     var m = /^(\d{4})-(\d{2})$/.exec(ym || "");
-    return m ? MONTHS_SHORT[Number(m[2]) - 1] + " " + bn(m[1]) : "";
+    return m ? MONTHS_SHORT[Math.max(0, Math.min(11, Number(m[2]) - 1))] + " " + bn(m[1]) : "";
   }
   function copyText(text, el) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -198,7 +212,21 @@
     if (!currentUser() || !window.VRGAuth || !window.VRGAuth.saveFuture19) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      window.VRGAuth.saveFuture19(JSON.stringify(settings).slice(0, 20000))
+      var json = accountJson(settings, 20000);
+      if (!json) {
+        var shown = false;
+        ["f19CinemaSaveNote", "f19BadgeSaveNote", "f19CalSaveNote"]
+          .forEach(function (id) {
+            var el = $(id);
+            if (el) { shown = true; el.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি। পুরোনো কিছু মুছলে আবার সেভ হবে।"; }
+          });
+        if (!shown) {
+          var st = document.querySelector("[data-tool-page] .st-status");
+          if (st) st.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি। পুরোনো কিছু মুছলে আবার সেভ হবে।";
+        }
+        return;
+      }
+      window.VRGAuth.saveFuture19(json)
         .then(function (ok) {
           ["f19CinemaSaveNote", "f19BadgeSaveNote", "f19CalSaveNote"].forEach(function (id) {
             var el = $(id);
@@ -442,7 +470,7 @@
       (s.count === 0
         ? '<p class="st-note">এখনো কোনো ব্যাজ সংগ্রহ হয়নি — <a href="' + root() +
           'profile">প্রোফাইলে</a> ঘোরা জেলা টিক দিন, <a href="' + root() +
-          'travel-grade">ভ্রমণ গ্রেডে</a> জায়গায় টিক দিন, অথবা <a href="#district-passport">জেলা পাসপোর্টে</a> স্ট্যাম্প যোগ করুন — ব্যাজ নিজে নিজে আসবে।</p>'
+          'travel-grade">ভ্রমণ গ্রেডে</a> জায়গায় টিক দিন, অথবা <a href="' + root() + 'smart-tools/district-passport">জেলা পাসপোর্টে</a> স্ট্যাম্প যোগ করুন — ব্যাজ নিজে নিজে আসবে।</p>'
         : "") +
       '<div class="f19-badges">' + shown.map(function (b) {
         return '<div class="f19-badge' + (b.visited ? "" : " f19-badge-off") + '">' +
@@ -709,7 +737,11 @@
     drawBottomBar(ctx, W, "নিজের ভ্রমণ বছর ক্যালেন্ডার জানতে আসুন");
   }
 
-  function renderAll() { renderCinema(); renderBadge(); renderCalendar(); }
+  function renderAll() {
+    safeInit("travel-cinema-card", renderCinema);
+    safeInit("district-badge-collection", renderBadge);
+    safeInit("travel-year-calendar", renderCalendar);
+  }
 
   /* ---------- ফর্ম ও ইভেন্ট ---------- */
   function fillInputs() {

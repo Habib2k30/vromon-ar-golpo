@@ -11,6 +11,20 @@
   "use strict";
   function $(id) { return document.getElementById(id); }
   if (!$("quiz-challenge")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
+  // অ্যাকাউন্টে সেভের JSON: সীমা পেরোলে কেটে নষ্ট JSON পাঠানো
+  // যাবে না — null ফিরলে অ্যাকাউন্ট সেভ বাদ, ব্রাউজারের কপি থাকে।
+  function accountJson(obj, cap) {
+    var s = JSON.stringify(obj);
+    return s.length <= cap ? s : null;
+  }
   var BANK = ((window.VRG_QUIZ || {}).questions || []).filter(function (q) {
     return q && q.q && Array.isArray(q.o) && q.o.length >= 2 &&
       typeof q.a === "number" && q.o[q.a] != null;
@@ -35,7 +49,7 @@
   }
   function prettyDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
-    return m ? bn(Number(m[3])) + " " + MONTHS[Number(m[2]) - 1] + " " + bn(m[1]) : "";
+    return m ? bn(Number(m[3])) + " " + MONTHS[Math.max(0, Math.min(11, Number(m[2]) - 1))] + " " + bn(m[1]) : "";
   }
   function safePhoto(u) {
     u = String(u || "");
@@ -149,7 +163,14 @@
     if (!currentUser() || !window.VRGAuth || !window.VRGAuth.saveFuture20) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      window.VRGAuth.saveFuture20(JSON.stringify(settings).slice(0, 20000))
+      var json = accountJson(settings, 20000);
+      if (!json) {
+        var note = $("f20SaveNote") ||
+          document.querySelector("[data-tool-page] .st-status");
+        if (note) note.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি। পুরোনো কিছু মুছলে আবার সেভ হবে।";
+        return;
+      }
+      window.VRGAuth.saveFuture20(json)
         .then(function (ok) {
           var el = $("f20SaveNote");
           if (el) el.textContent = ok
@@ -326,8 +347,10 @@
     $("f20Why").textContent = (ok ? "✅ ঠিক! " : "❌ ভুল। ") + (q.why || "");
     $("f20Progress").textContent = "প্রশ্ন " + bn(session.idx + 1) + " / " +
       bn(TOTAL_Q) + " · স্কোর " + bn(session.score);
+    var answeredSession = session;
     setTimeout(function () {
-      if (!session) return;
+      // মাঝখানে নতুন খেলা শুরু হলে পুরোনো timeout নতুন খেলায় গড়াবে না
+      if (!session || session !== answeredSession) return;
       session.idx++;
       if (session.idx >= TOTAL_Q) finishGame(false);
       else showQuestion();

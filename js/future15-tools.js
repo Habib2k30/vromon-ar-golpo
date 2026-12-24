@@ -5,7 +5,21 @@
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
-  if (!$("packing-list") || !$("my-trip-card")) return;
+  if (!$("packing-list") && !$("my-trip-card")) return;
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
+  // অ্যাকাউন্টে সেভের JSON: সীমা পেরোলে কেটে নষ্ট JSON পাঠানো
+  // যাবে না — null ফিরলে অ্যাকাউন্ট সেভ বাদ, ব্রাউজারের কপি থাকে।
+  function accountJson(obj, cap) {
+    var s = JSON.stringify(obj);
+    return s.length <= cap ? s : null;
+  }
   var PLACES = ((window.SMART_TOOLS || {}).places || []).filter(function (p) {
     return p.district !== "বান্দরবান" && String(p.name).indexOf("সাজেক") < 0;
   });
@@ -143,7 +157,14 @@
     if (!currentUser() || !window.VRGAuth || !window.VRGAuth.saveFuture15) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      window.VRGAuth.saveFuture15(JSON.stringify(state).slice(0, 20000))
+      var json = accountJson(state, 20000);
+      if (!json) {
+        var note = $("f15SaveNote") ||
+          document.querySelector("[data-tool-page] .st-status");
+        if (note) note.textContent = "💾 তথ্য বড় হয়ে গেছে — এই ব্রাউজারে সেভ আছে, অ্যাকাউন্টে সেভ হয়নি। পুরোনো কিছু মুছলে আবার সেভ হবে।";
+        return;
+      }
+      window.VRGAuth.saveFuture15(json)
         .then(function (ok) {
           var el = $("f15SaveNote");
           if (el) el.textContent = ok
@@ -353,6 +374,7 @@
     return { text: "খরচ পরে ঠিক হবে" };
   }
   function renderTrip() {
+    if (!$("my-trip-card")) return;
     var p = tripPlace(), box = $("f15TripResult");
     if (box) {
       box.innerHTML = '<div class="f15-trip-summary"><b>' +
@@ -443,7 +465,10 @@
       var el = $(pair[0]); if (el) el.value = pair[1];
     });
   }
-  function renderAll() { renderPacking(); renderTrip(); }
+  function renderAll() {
+    safeInit("packing-list", renderPacking);
+    safeInit("my-trip-card", renderTrip);
+  }
 
   /* ---------- শুরু ও ইভেন্ট ---------- */
   var slugSel = $("f15TripSlug");
@@ -459,8 +484,10 @@
       saveState(); renderTrip();
     });
   }
-  applyState(); renderAll();
+  safeInit(null, applyState);
+  renderAll();
 
+  safeInit("packing-list", function () {
   $("f15PackAdd").addEventListener("click", function () {
     var input = $("f15PackCustom");
     var label = String(input.value || "").trim().slice(0, 80);
@@ -499,6 +526,8 @@
     downloadCanvas($("f15PackCanvas"), "packing-list-card.png", $("f15PackStatus"));
   });
 
+  });
+  safeInit("my-trip-card", function () {
   [["f15TripFrom", "from"], ["f15TripTo", "to"], ["f15TripDate", "date"],
    ["f15TripPeople", "people"], ["f15TripName", "name"], ["f15TripNote", "note"]]
     .forEach(function (pair) {
@@ -520,6 +549,9 @@
       tripImg = img; tripImgKey = "upload"; drawTripCanvas();
       $("f15TripStatus").textContent = "📸 নিজের ছবি বসেছে — ছবি ফোনেই থাকবে।";
     };
+    img.onerror = function () {
+      $("f15TripStatus").textContent = "⚠️ ছবিটা পড়া যায়নি — অন্য ছবি দিন।";
+    };
     img.src = URL.createObjectURL(file);
   });
   $("f15TripDownload").addEventListener("click", function () {
@@ -536,6 +568,7 @@
       "\n#ভ্রমণআরগল্প #আমারট্রিপ", $("f15TripStatus"));
   });
 
+  });
   function pullAccount() {
     var tries = 0;
     (function pull() {
@@ -556,5 +589,5 @@
     })();
   }
   logoImg.src = root() + "images/logo-transparent.png";
-  pullAccount();
+  safeInit(null, pullAccount);
 })();

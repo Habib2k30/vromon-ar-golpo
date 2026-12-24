@@ -6,6 +6,14 @@
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
+  // প্রতি টুল আলাদা init: নিজের কার্ড থাকলেই চলবে, একটা টুল
+  // ভাঙলেও (throw) বাকি টুলগুলো থামবে না।
+  function safeInit(rootId, fn) {
+    if (rootId && !$(rootId)) return;
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("smart-tool init failed:", rootId, e);
+    }
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -17,6 +25,7 @@
     var d = new Date(Date.now() + 6 * 3600 * 1000);
     return d.toISOString().slice(0, 10);
   }
+  function root() { var p = location.pathname.split("/").filter(Boolean); var i = p.indexOf("smart-tools"); if (i < 0) return "./"; var up = (p.length - 1 - i) + (i > 0 && p[i - 1] === "en" ? 1 : 0); return up > 0 ? "../".repeat(up) : "./"; }
   function shareOrCopy(text, url, statusEl, okMsg) {
     if (navigator.share) {
       navigator.share({ title: "ভ্রমণ আর গল্প", text: text, url: url }).catch(function () {});
@@ -92,7 +101,7 @@
     var box = $("f8ChatBox"); if (!box) return;
     if (!room) { box.innerHTML = '<p class="f8-empty">রুমে ঢুকলেই এখানে সবার মেসেজ দেখা যাবে।</p>'; return; }
     if (!currentUser()) {
-      box.innerHTML = '<p class="f8-empty">চ্যাট করতে আগে লগইন করুন — <a href="profile">প্রোফাইল পেজে লগইন করুন →</a></p>';
+      box.innerHTML = '<p class="f8-empty">চ্যাট করতে আগে লগইন করুন — <a href="' + root() + 'profile">প্রোফাইল পেজে লগইন করুন →</a></p>';
       return;
     }
     if (!window.VRGAuth || !window.VRGAuth.loadGroupMessages) return;
@@ -153,7 +162,10 @@
 
   /* ---------------- ভ্রমণ পয়েন্ট রিওয়ার্ড ---------------- */
   var reward = { points: 0, claimed: {}, history: [] };
+  var rewardLoaded = false;
   function loadRewardLocal() {
+    if (rewardLoaded) return;
+    rewardLoaded = true;
     try {
       var raw = JSON.parse(localStorage.getItem("vrg-reward") || "null");
       if (raw && typeof raw === "object") {
@@ -170,7 +182,12 @@
     if (window.VRGAuth && window.VRGAuth.loadTravelGrade && currentUser()) {
       window.VRGAuth.loadTravelGrade().then(function (g) {
         g = g || { visited: [] };
-        g.rewardJson = JSON.stringify(reward).slice(0, 2000);
+        var slim = { points: reward.points, claimed: reward.claimed,
+                     history: reward.history.slice() };
+        while (JSON.stringify(slim).length > 2000 && slim.history.length)
+          slim.history.pop();
+        if (JSON.stringify(slim).length > 2000) return false;
+        g.rewardJson = JSON.stringify(slim);
         return window.VRGAuth.saveTravelGrade(g);
       }).then(function (ok) {
         var el = $("f8RewardSave");
@@ -194,7 +211,10 @@
   function renderReward() {
     var box = $("f8RewardBox"); if (!box) return;
     var lv = levelOf(reward.points);
-    var pct = lv.next ? Math.round(reward.points / lv.next.at * 100) : 100;
+    var pct = lv.next
+      ? Math.max(0, Math.min(100, Math.round(
+          (reward.points - lv.cur.at) / (lv.next.at - lv.cur.at) * 100)))
+      : 100;
     box.innerHTML =
       '<div class="f8-reward-head"><div><span>আমার ভ্রমণ পয়েন্ট</span>' +
       "<strong>⭐ " + bn(reward.points) + "</strong></div>" +
@@ -218,6 +238,9 @@
     });
   }
   function claimReward(key, pts, label) {
+    // গ্রুপ চ্যাট পেজে initReward চলে না — সেভ করা পয়েন্ট না পড়ে
+    // claim করলে আগের পয়েন্ট মুছে যেত, তাই আগে লোড বাধ্যতামূলক।
+    loadRewardLocal();
     if (reward.claimed[key] === todayKey()) return false;
     reward.claimed[key] = todayKey();
     reward.points += pts;
@@ -273,7 +296,10 @@
     });
   }
 
-  function init() { initChat(); initReward(); }
+  function init() {
+    safeInit("group-chat", initChat);
+    safeInit("travel-reward", initReward);
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

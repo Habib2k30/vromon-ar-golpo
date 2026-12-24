@@ -78,6 +78,18 @@ summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .ap-warn{background:#fff8e6;border:1px solid #f0d48a}
 .ap-warn h2{color:#7a5b00;margin-top:0}
 .ap-links{display:flex;flex-wrap:wrap;gap:8px}
+.ap-tool-row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.ap-tool-main{min-width:200px;flex:1}
+.ap-tool-main small{display:block;color:var(--muted)}
+.ap-tool-main a{color:var(--blue);font-weight:700;text-decoration:none}
+.ap-switch{display:inline-flex;align-items:center;gap:10px;background:none;border:0;font:inherit;font-weight:700;cursor:pointer;color:var(--ink);padding:6px 2px;min-height:44px}
+.ap-switch-track{width:52px;height:30px;border-radius:999px;background:#c9d4e4;position:relative;flex:none;transition:background .2s}
+.ap-switch-track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .2s}
+.ap-switch[aria-checked="true"] .ap-switch-track{background:var(--blue)}
+.ap-switch[aria-checked="true"] .ap-switch-track::after{left:25px}
+.ap-switch:focus-visible{outline:3px solid var(--blue2);outline-offset:2px;border-radius:10px}
+.ap-switch:disabled{opacity:.45;cursor:not-allowed}
+.ap-tool-off-name{opacity:.55}
 .ap-links a{background:#e8f1fc;color:var(--blue);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;text-decoration:none}
 .ap-links a:hover{background:var(--blue);color:#fff}
 .ap-card h2{margin-top:0;color:var(--blue);font-size:1.15rem}
@@ -253,6 +265,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
       <button type="button" class="ap-tab" data-ap-tab="views">👁️ ভিউ</button>
       <button type="button" class="ap-tab" data-ap-tab="downloads">⬇️ ডাউনলোড</button>
       <button type="button" class="ap-tab" data-ap-tab="trash">🗑️ ট্র্যাশ</button>
+      <button type="button" class="ap-tab" data-ap-tab="tools">🧰 টুলস অন/অফ</button>
       <button type="button" class="ap-tab" data-ap-tab="roles">👥 রোল/টিম</button>
     </nav>
     <p id="apStatus" class="ap-status" role="status"></p>
@@ -696,6 +709,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
       </div>
     </section>
 
+    <section data-ap-page="tools" hidden>
+      <div class="ap-card">
+        <h2>🧰 টুলস অন/অফ</h2>
+        <p class="ap-note">যে টুল অফ করবেন, সেটা সাইটে দেখাবে না — স্মার্ট টুলস পেজ, টিকার আর সার্চ থেকে লুকিয়ে যাবে, আর সরাসরি পেজে গেলে “এই টুলটি এখন বন্ধ আছে” লেখা আসবে। <b>কিন্তু পেজটা Google index-এ আগের মতোই থাকবে</b> — ঠিকানা, সাইটম্যাপ কিছুই বদলাবে না। অন করলেই আবার আগের মতো চলবে, নতুন করে কিছু আপলোড করতে হবে না।</p>
+        <p class="ap-note" id="apToolsMeta">লোড হচ্ছে…</p>
+        <label for="apToolsSearch">🔍 টুল খুঁজুন</label>
+        <input id="apToolsSearch" type="search" autocomplete="off" placeholder="যেমন: প্যাকিং, আবহাওয়া, quiz, কার্ড…">
+        <div class="ap-btn-row">
+          <button type="button" class="ap-btn ap-btn-ghost" id="apToolsAllOn">✅ সব অন করুন</button>
+          <button type="button" class="ap-btn ap-btn-danger" id="apToolsAllOff">⛔ সব অফ করুন</button>
+          <button type="button" class="ap-btn" id="apToolsSave">💾 সেভ করুন</button>
+        </div>
+        <p id="apToolsStatus" class="ap-status" role="status"></p>
+        <div id="apToolsList"></div>
+        <div class="ap-btn-row">
+          <button type="button" class="ap-btn" id="apToolsSave2">💾 সেভ করুন</button>
+        </div>
+      </div>
+    </section>
+
     <section data-ap-page="trash" hidden>
       <div class="ap-card">
         <h2>🗑️ ট্র্যাশ</h2>
@@ -707,10 +740,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
   </div>
 </div>
 <div id="apPrintReport" aria-hidden="true"></div>
-<script src="../js/admin-posts.js?v=20261222tokenkeep"></script>
-<script src="../js/post-editor.js?v=20261222tokenkeep"></script>
-<script src="../js/auth.js?v=20261222tokenkeep"></script>
-<script src="../js/admin-stats.js?v=20261222tokenkeep"></script>
-<script src="../js/admin-panel.js?v=20261222tokenkeep"></script>
+<script src="../js/admin-posts.js?v=20261224toolsfix"></script>
+<script src="../js/post-editor.js?v=20261224toolsfix"></script>
+<script src="../js/auth.js?v=20261224toolsfix"></script>
+<script src="../js/admin-stats.js?v=20261224toolsfix"></script>
+<script src="../js/smart-tools-list.js?v=20261224toolsfix"></script>
+<script src="../js/admin-tools.js?v=20261224toolsfix"></script>
+<script src="../js/admin-panel.js?v=20261224toolsfix"></script>
 </body>
 </html>
