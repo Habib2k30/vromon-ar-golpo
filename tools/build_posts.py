@@ -1061,7 +1061,7 @@ def hero_search_home():
         <button type="button" data-search="শ্রীমঙ্গল">ঢাকা → শ্রীমঙ্গল</button>
         <button type="button" data-search="সুন্দরবন">ঢাকা → সুন্দরবন</button>
         <button type="button" data-search="কুয়াকাটা">ঢাকা → কুয়াকাটা</button>
-        <button type="button" data-search="বান্দরবান">ঢাকা → বান্দরবান</button>
+        <button type="button" data-search="বান্দরবান" title="⚠️ বান্দরবানের রুমা/থানচি/রোয়াংছড়িতে পর্যটক নিষেধাজ্ঞা চলছে — যাওয়ার আগে জেলা প্রশাসনের নোটিশ যাচাই করুন">⚠️ ঢাকা → বান্দরবান</button>
         <a class="hero-where-link" href="where-today">🧭 আজ কোথায় যাব?</a>
       </div>
       <!-- HERO-SEARCH-END -->"""
@@ -1204,7 +1204,7 @@ def search_page():
 <div class="search-popular-pills">
 <a href="search?q=কক্সবাজার">ঢাকা → কক্সবাজার</a><a href="search?q=শ্রীমঙ্গল">ঢাকা → শ্রীমঙ্গল</a>
 <a href="search?q=সুন্দরবন">ঢাকা → সুন্দরবন</a><a href="search?q=কুয়াকাটা">ঢাকা → কুয়াকাটা</a>
-<a href="search?q=বান্দরবান">ঢাকা → বান্দরবান</a><a href="search?q=ঝিনাইদহ">ঝিনাইদহ</a>
+<a href="search?q=বান্দরবান" title="⚠️ বান্দরবানের রুমা/থানচি/রোয়াংছড়িতে পর্যটক নিষেধাজ্ঞা চলছে — যাওয়ার আগে জেলা প্রশাসনের নোটিশ যাচাই করুন">⚠️ ঢাকা → বান্দরবান</a><a href="search?q=ঝিনাইদহ">ঝিনাইদহ</a>
 <a href="search?q=হোটেল">হোটেল</a><a href="search?q=ট্রেন">ট্রেন</a>
 </div></div>
 </div></section>
@@ -2416,14 +2416,14 @@ def homepage_layout_home():
         </div>
         <a class="poster-home-visual" href="photocard" aria-label="ভ্রমণ পোস্টার কার্ড বানান">
           <span class="poster-mock">
-            <img class="poster-mock-photo" src="images/poster-sample-sajek-640.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড" width="1080" height="1350" loading="lazy">
+            <img class="poster-mock-photo" src="images/home-cover.jpg" alt="কক্সবাজারের নমুনা পোস্টার কার্ড" width="1080" height="1350" loading="lazy">
             <span class="poster-mock-date">২১ ডিসেম্বর ২০২৬</span>
             <img class="poster-mock-logo" src="images/logo-transparent.png" alt="ভ্রমণ আর গল্প লোগো" width="220" height="220" loading="lazy">
             <span class="poster-mock-bottom">
-              <strong>সাজেক ভ্যালি</strong>
+              <strong>কক্সবাজার</strong>
               <i></i>
-              <small>মেঘের দেশে একটা দিন, সারাজীবনের স্মৃতি</small>
-              <em>📍 রাঙামাটি, বাংলাদেশ</em>
+              <small>সমুদ্রের ধারে একটা দিন, সারাজীবনের স্মৃতি</small>
+              <em>📍 কক্সবাজার, বাংলাদেশ</em>
               <b>vromonargolpo.com</b>
             </span>
           </span>
@@ -3349,10 +3349,10 @@ def build_photocard_quiz(posts=None):
 </div>
 <div class="pc-hero-visual" aria-hidden="true">
 <span class="pc-hero-mock">
-<img class="pc-hero-mock-photo" src="images/poster-sample-sajek-640.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড" width="1080" height="1350">
+<img class="pc-hero-mock-photo" src="images/home-cover.jpg" alt="কক্সবাজারের নমুনা পোস্টার কার্ড" width="1080" height="1350">
 <span class="pc-hero-mock-date">২১ ডিসেম্বর ২০২৬</span>
 <img class="pc-hero-mock-logo" src="images/logo-transparent.png" alt="ভ্রমণ আর গল্প লোগো" width="220" height="220">
-<span class="pc-hero-mock-bottom"><strong>সাজেক ভ্যালি</strong><i></i><small>মেঘের দেশে একটা দিন, সারাজীবনের স্মৃতি</small><em>📍 রাঙামাটি, বাংলাদেশ</em><b>vromonargolpo.com</b></span>
+<span class="pc-hero-mock-bottom"><strong>কক্সবাজার</strong><i></i><small>সমুদ্রের ধারে একটা দিন, সারাজীবনের স্মৃতি</small><em>📍 কক্সবাজার, বাংলাদেশ</em><b>vromonargolpo.com</b></span>
 </span>
 <span class="pc-hero-badge pc-hero-badge-a">🎨 থিম · ফন্ট · রঙ</span>
 <span class="pc-hero-badge pc-hero-badge-b">📤 ফেসবুকে শেয়ার</span>
@@ -3370,9 +3370,9 @@ def build_photocard_quiz(posts=None):
 <div class="pc-sec">
 <div class="pc-sec-head"><span class="pc-step">২</span><div><h2>কার্ডের লেখা</h2><p>জায়গা, লোকেশন আর উক্তি — সব নিজের মতো করে লিখুন।</p></div></div>
 <label>জায়গার নাম (বড় টাইটেল)
-<input type="text" id="pcTitle" value="সাজেক ভ্যালি" maxlength="60"></label>
+<input type="text" id="pcTitle" value="কক্সবাজার" maxlength="60"></label>
 <label>📍 লোকেশন
-<input type="text" id="pcLoc" value="রাঙামাটি, বাংলাদেশ" maxlength="60"></label>
+<input type="text" id="pcLoc" value="কক্সবাজার, বাংলাদেশ" maxlength="60"></label>
 <div class="pc-two">
 <label>তারিখ
 <input type="date" id="pcDate"></label>
@@ -3437,7 +3437,7 @@ def build_photocard_quiz(posts=None):
 (function(){
 var BRAND='vromonargolpo.com';
 var QUOTES=[
-'মেঘের দেশে একটা দিন, সারাজীবনের স্মৃতি',
+'সমুদ্রের ধারে একটা দিন, সারাজীবনের স্মৃতি',
 'ভ্রমণ মানেই নিজেকে নতুন করে খুঁজে পাওয়া।',
 'প্রকৃতির কাছে গেলেই মন শান্ত হয়।',
 'স্মৃতি জমাই, জিনিস নয়।',
@@ -3477,7 +3477,7 @@ var img=new Image(),logo=new Image();
 var theme=THEMES[0],layout='classic',size=SIZES[0],emoji='🏔️';
 var font=FONTS[0],fontColor='#ffffff',shadowColor='#000000',shadowBlurVal=16;
 var zoom=1,offX=0,offY=0,quoteIdx=0;
-img.src='images/poster-sample-sajek.jpg';logo.src='images/logo-transparent.png';
+img.src='images/home-cover.jpg';logo.src='images/logo-transparent.png';
 img.onload=logo.onload=draw;
 function $(id){return document.getElementById(id);}
 function bn(n){var B='০১২৩৪৫৬৭৮৯';return String(n).replace(/[0-9]/g,function(x){return B[x];});}
@@ -6121,7 +6121,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261224viewerfix", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261224viewerfix2", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6164,7 +6164,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261224viewerfix", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261224viewerfix2", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6490,7 +6490,7 @@ def seo_finalize(posts):
         txt = re.sub(r'(<img[^>]*src="(?:\.\./)?images/)logo-transparent\.png',
                      r'\1logo-transparent-610.png', txt)
         txt = txt.replace('src="images/poster-sample-sajek.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড"',
-                          'src="images/poster-sample-sajek-640.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড"')
+                          'src="images/home-cover.jpg" alt="কক্সবাজারের নমুনা পোস্টার কার্ড"')
         txt = txt.replace('<img class="grade-mock-photo" src="images/home-cover.jpg"',
                           '<img class="grade-mock-photo" src="images/home-cover-640.jpg"')
         # স্কোর ফিক্স 2026-12-22: ভারী তালিকা-পেজে JS চালু হওয়ার আগেই
@@ -6553,13 +6553,13 @@ def seo_finalize(posts):
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261224viewerfix" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261224viewerfix2" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261224viewerfix" defer></script></body>', 1)
+                    f'?v=20261224viewerfix2" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
         if _base == "/":
