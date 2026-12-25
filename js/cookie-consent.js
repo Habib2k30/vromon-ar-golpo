@@ -58,6 +58,10 @@
   function choose(choice) {
     saveChoice(choice);
     hideBanner();
+    try {
+      window.dispatchEvent(new CustomEvent("vrg-cookie-choice",
+        { detail: { choice: choice } }));
+    } catch (e) { /* ignore */ }
     if (choice === "accepted" && typeof window.__vrgLoadGA === "function") {
       window.__vrgLoadGA();
     }
@@ -70,25 +74,45 @@
     }
   }
 
+  // English পেজে (/en/) ব্যানার English-এ — আগে বাংলা-ই দেখাত
+  // (অডিট ২০২৬-১২-২৫)। prefix-এ en/ থাকলেও English ধরা হয়।
+  function isEnglish() {
+    return document.documentElement.lang === "en" ||
+      /(^|\/)en\//.test(location.pathname) || /\/en$/.test(location.pathname);
+  }
+
   function showBanner() {
     if (banner) return;
+    var en = isEnglish();
     banner = document.createElement("div");
     banner.className = "vrg-cc";
     banner.setAttribute("role", "dialog");
     banner.setAttribute("aria-live", "polite");
-    banner.setAttribute("aria-label", "কুকি ব্যবহারের অনুমতি");
-    banner.innerHTML =
-      '<div class="vrg-cc-card">' +
-        '<p class="vrg-cc-title"><span aria-hidden="true">🍪</span> কুকি ব্যবহারের অনুমতি</p>' +
-        '<p class="vrg-cc-text">আমরা ওয়েবসাইট ভালোভাবে চালাতে ও পাঠকসংখ্যা বুঝতে ' +
-        '(Google Analytics) কুকি ব্যবহার করি। লগইন, ভাষা আর ট্রিপ প্ল্যানের মতো ' +
-        'প্রয়োজনীয় তথ্য আপনার ব্রাউজারেই থাকে। আপনি মেনে নিলেই কেবল ' +
-        'Analytics চালু হবে। বিস্তারিত <a href="' + prefix + 'privacy-policy">গোপনীয়তা নীতি</a> পেজে।</p>' +
-        '<div class="vrg-cc-btns">' +
-          '<button type="button" class="vrg-cc-accept">সব মেনে নিচ্ছি</button>' +
-          '<button type="button" class="vrg-cc-decline">শুধু প্রয়োজনীয়</button>' +
-        '</div>' +
-      '</div>';
+    banner.setAttribute("aria-label", en ? "Cookie consent" : "কুকি ব্যবহারের অনুমতি");
+    banner.innerHTML = en
+      ? '<div class="vrg-cc-card">' +
+          '<p class="vrg-cc-title"><span aria-hidden="true">🍪</span> Cookie consent</p>' +
+          '<p class="vrg-cc-text">We use cookies to run the website well and to ' +
+          'understand our readership (Google Analytics). Essential information ' +
+          'such as login, language and trip plans stays in your browser. ' +
+          'Analytics only starts if you accept. Details are on the ' +
+          '<a href="' + prefix + 'en/privacy-policy">Privacy Policy</a> page.</p>' +
+          '<div class="vrg-cc-btns">' +
+            '<button type="button" class="vrg-cc-accept">Accept all</button>' +
+            '<button type="button" class="vrg-cc-decline">Essential only</button>' +
+          '</div>' +
+        '</div>'
+      : '<div class="vrg-cc-card">' +
+          '<p class="vrg-cc-title"><span aria-hidden="true">🍪</span> কুকি ব্যবহারের অনুমতি</p>' +
+          '<p class="vrg-cc-text">আমরা ওয়েবসাইট ভালোভাবে চালাতে ও পাঠকসংখ্যা বুঝতে ' +
+          '(Google Analytics) কুকি ব্যবহার করি। লগইন, ভাষা আর ট্রিপ প্ল্যানের মতো ' +
+          'প্রয়োজনীয় তথ্য আপনার ব্রাউজারেই থাকে। আপনি মেনে নিলেই কেবল ' +
+          'Analytics চালু হবে। বিস্তারিত <a href="' + prefix + 'privacy-policy">গোপনীয়তা নীতি</a> পেজে।</p>' +
+          '<div class="vrg-cc-btns">' +
+            '<button type="button" class="vrg-cc-accept">সব মেনে নিচ্ছি</button>' +
+            '<button type="button" class="vrg-cc-decline">শুধু প্রয়োজনীয়</button>' +
+          '</div>' +
+        '</div>';
     document.body.appendChild(banner);
     banner.querySelector(".vrg-cc-accept").addEventListener("click", function () { choose("accepted"); });
     banner.querySelector(".vrg-cc-decline").addEventListener("click", function () { choose("declined"); });

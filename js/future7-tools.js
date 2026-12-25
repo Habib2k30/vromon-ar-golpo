@@ -112,7 +112,9 @@
     var perKm = style === "comfort" ? 3.2 : 2.2;
     var transport = roadKm == null ? 800 * persons
       : Math.max(300, Math.round(roadKm * 2 * perKm / 50) * 50) * persons;
-    if (from && dest && from.name === dest.name) transport = 400 * persons;
+    var sameDistrict = !!(from && dest && from.name === dest.name);
+    // নিজের জেলাতেই ঘোরা: দূরপাল্লার ভাড়া নয়, স্থানীয় যাতায়াত আনুমানিক
+    if (sameDistrict) transport = 200 * persons;
     // হোটেল: সাইটের নিজের তালিকার সবচেয়ে কম দামের দিকের হোটেলগুলো থেকে
     var dh = hotels.filter(function (h) {
       return h.d === dest.name && h.pm;
@@ -126,7 +128,7 @@
     var hotelCost = hotelPerNight * rooms * nights;
     var foodPerDay = style === "comfort" ? 900 : 550;
     var food = foodPerDay * persons * days;
-    var local = 350 * persons * days; // স্থানীয় যাতায়াত/নৌকা/রিকশা আনুমানিক
+    var local = (sameDistrict ? 250 : 350) * persons * days; // স্থানীয় যাতায়াত আনুমানিক
     var entry = 200 * persons * days; // প্রবেশ ফি/ছোট খরচ আনুমানিক
     var total = transport + hotelCost + food + local + entry;
     var perPerson = total / persons;
@@ -135,11 +137,27 @@
     var spots = placesOf(dest.name).filter(function (p) {
       return !isClosedPlace(p);
     });
-    var perDay = Math.max(1, Math.ceil(spots.length / days));
-    perDay = Math.min(perDay, 4);
+    // দূরের জায়গা (সেন্ট মার্টিন/ইনানী…) কাছের জায়গার সঙ্গে একদিনে নয়
+    var FAR = ["সেন্ট মার্টিন", "ইনানী", "টেকনাফ", "সাজেক", "বগালেক",
+               "কেওক্রাডং", "নাফাখুম", "সোনাদিয়া", "মহেশখালী", "নিঝুম"];
+    var isFar = function (p) {
+      return FAR.some(function (f) { return String(p.name).indexOf(f) >= 0; });
+    };
+    var nearSpots = spots.filter(function (p) { return !isFar(p); });
+    var farSpots = spots.filter(isFar);
+    var chunks = [], leftoverSpots = [];
+    var nearDays = Math.min(days, Math.ceil(nearSpots.length / 4) || 0);
+    for (var nd = 0; nd < nearDays; nd++)
+      chunks.push(nearSpots.slice(nd * 4, (nd + 1) * 4));
+    leftoverSpots = nearSpots.slice(nearDays * 4);
+    farSpots.forEach(function (p) {
+      if (chunks.length < days) chunks.push([p]);
+      else leftoverSpots.push(p);
+    });
+    while (chunks.length < days) chunks.push([]);
     var dayHtml = "", dayText = [];
     for (var d = 0; d < days; d++) {
-      var todays = spots.slice(d * perDay, (d + 1) * perDay);
+      var todays = chunks[d] || [];
       var label = d === 0 ? "পৌঁছে বিশ্রাম, তারপর" :
         (d === days - 1 ? "শেষ দিন" : "ঘোরাঘুরি");
       var items = todays.length ? todays.map(function (p) {
@@ -151,6 +169,11 @@
       dayText.push(bn(d + 1) + "ম দিন: " +
         (todays.map(function (p) { return p.name; }).join(", ") || "নিজের পছন্দ"));
     }
+    if (leftoverSpots.length) {
+      dayHtml += '<div class="f7-day"><b>আরও জায়গা</b><span>আলাদা দিন লাগবে: ' +
+        leftoverSpots.map(function (p) { return esc(p.name); }).join(" · ") +
+        "</span></div>";
+    }
     var warn = closedWarning(dest.name);
     var verdict = diff >= 0
       ? "✅ বাজেটের মধ্যে আছে — প্রায় " + money(diff) + " হাতে থাকবে (আনুমানিক)।"
@@ -160,7 +183,8 @@
       ["🚌 যাতায়াত (আসা-যাওয়া)", transport,
         roadKm ? "সড়কপথে প্রায় " + bn(roadKm) + " কিমি আনুমানিক" : "আনুমানিক"],
       ["🏨 হোটেল (" + bn(nights) + " রাত, " + bn(rooms) + " রুম)", hotelCost,
-        dh.length ? "সাইটের তালিকার হোটেলের আনুমানিক দাম থেকে" : "আনুমানিক ধারণা"],
+        sameDistrict ? "নিজের জেলা — বাসায় ফিরলে এই খরচ লাগবে না (ঐচ্ছিক)"
+          : (dh.length ? "সাইটের তালিকার হোটেলের আনুমানিক দাম থেকে" : "আনুমানিক ধারণা")],
       ["🍽️ খাবার (" + bn(days) + " দিন)", food, "জনপ্রতি দিনে প্রায় " + money(foodPerDay)],
       ["🛺 স্থানীয় যাতায়াত", local, "রিকশা/নৌকা/স্থানীয় বাস আনুমানিক"],
       ["🎟️ প্রবেশ ফি ও ছোট খরচ", entry, "আনুমানিক"]
@@ -171,7 +195,10 @@
       esc(dest.name) + "</strong><span>" + bn(days) + " দিন · " +
       bn(persons) + " জন · মোট আনুমানিক <b>" + money(total) +
       "</b> (জনপ্রতি " + money(perPerson) + ")</span></div>" +
-      '<p class="f7-verdict">' + verdict + "</p>" +
+      '<p class="f7-verdict">' + verdict +
+      (sameDistrict && hotelCost
+        ? " নিজের জেলায় ঘুরলে হোটেল ছাড়া আনুমানিক " + money(total - hotelCost) + "।"
+        : "") + "</p>" +
       '<div class="f5-table-wrap"><table class="f5-table"><thead><tr>' +
       "<th>খরচের খাত</th><th>আনুমানিক</th><th>কীভাবে ধরা</th></tr></thead><tbody>" +
       rows.map(function (r) {

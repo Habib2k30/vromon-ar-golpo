@@ -1082,7 +1082,7 @@
     if (myRole !== "owner") { box.innerHTML = '<p class="ap-empty">রোল শুধু মূল অ্যাডমিনই দেখতে/বদলাতে পারেন।</p>'; return; }
     box.innerHTML = '<p class="ap-empty">লোড হচ্ছে…</p>';
     var ownerRow = '<div class="ap-row"><div class="ap-row-main"><b>' +
-      esc(VRGAuth.OWNER_EMAIL) + "</b><small>মূল অ্যাডমিন — সবসময় Admin, সরানো/নামানো যাবে না</small></div>" +
+      esc((VRGAuth.user() || {}).email || "মূল অ্যাডমিন") + "</b><small>মূল অ্যাডমিন — সবসময় Admin, সরানো/নামানো যাবে না</small></div>" +
       '<span class="ap-role-badge">👑 মূল অ্যাডমিন</span></div>';
     VRGAuth.listRoles().then(function (roles) {
       if (!roles.length) {

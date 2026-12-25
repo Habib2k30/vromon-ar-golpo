@@ -448,7 +448,7 @@ def main():
       <div class="hol-hero">
         <div class="hol-hero-copy">
           <p class="kicker">বাংলাদেশ · সরকারি ছুটির দিনপঞ্জি</p>
-          <h1><span class="hol-title-mark">ছুটির তালিকা</span> <span class="hol-title-year" id="holTitleYear">২০২৬</span></h1>
+          <h1><span class="hol-title-mark">ছুটির তালিকা</span> <span class="hol-title-year" id="holTitleYear">২০২৬–২৭</span></h1>
           <div class="hol-year-toggle" role="group" aria-label="সাল পছন্দ করুন"><button type="button" data-hol-year="2026" aria-pressed="true">২০২৬</button><button type="button" data-hol-year="2027" aria-pressed="false">২০২৭</button></div>
           <p class="hol-lead" id="holLead">কাজের ফাঁকে কবে একটু দূরে যাওয়া যায়, তার হিসাব এক পেজেই। সাধারণ ছুটি ১৪ দিন ও নির্বাহী আদেশে ১৪ দিন মিলিয়ে মোট <strong>২৮ দিন</strong> — পরের ছুটি, টানা বিরতি আর পুরো বছরের ক্যালেন্ডার দেখে ভ্রমণের দিন ঠিক করুন।</p>
           <div class="hol-stats" aria-label="ছুটির পরিসংখ্যান">
@@ -465,7 +465,7 @@ def main():
         <div class="hol-hang-wrap" aria-live="polite">
           <div class="hol-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="hol-hang-card" id="holidayHangCard">
-            <div class="hol-hang-top"><span>পরের সরকারি ছুটি</span><strong>২০২৬</strong></div>
+            <div class="hol-hang-top"><span>পরের সরকারি ছুটি</span><strong>হিসাব হচ্ছে…</strong></div>
             <div class="hol-hang-body"><span class="hol-hang-day">হিসাব হচ্ছে…</span><strong class="hol-hang-date">…</strong><h2>একটু অপেক্ষা করুন</h2></div>
           </div>
         </div>
@@ -481,7 +481,7 @@ def main():
 
       <section class="hol-block" id="holidayCalendarSection" aria-labelledby="holCalendarTitle">
         <div class="hol-block-head">
-          <div><p class="kicker">এক নজরে পুরো বছর</p><h2 id="holCalendarTitle">২০২৬ সালের ছুটির ক্যালেন্ডার</h2></div>
+          <div><p class="kicker">এক নজরে পুরো বছর</p><h2 id="holCalendarTitle">ছুটির ক্যালেন্ডার</h2></div>
           <div class="hol-legend" aria-label="ক্যালেন্ডারের চিহ্ন">
             <span><i class="is-holiday"></i>সরকারি ছুটি</span><span><i class="is-weekend"></i>শুক্র-শনি</span><span><i class="is-today"></i>আজ</span>
           </div>

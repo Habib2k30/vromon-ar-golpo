@@ -345,7 +345,7 @@
         return {
           title: d[0], url: d[1], district: d[2], category: d[3], desc: d[4],
           aliases: d[5] || "", extra: d[6] || "",
-          cover: d[7] || "", date: d[8] || "", minutes: d[9] || 1, credit: d[10] || "", credit: d[10] || "",
+          cover: (d[7] || "").replace(/^~w\//, "https://commons.wikimedia.org/wiki/Special:FilePath/").replace(/^~\//, "https://vromonargolpo.com/"), date: d[8] || "", minutes: d[9] || 1, credit: d[10] || "",
           body: decodeBody(idx.b[i] || "")
         };
       });
@@ -549,6 +549,10 @@
     return alts;
   }
 
+  function isVagueHotelQ(q) {
+    var n = norm(q);
+    return n === "hotel" || n === "hotels" || n === "হোটেল";
+  }
   function search(query) {
     var q = norm(query);
     if (!q || !docs) return [];
@@ -626,6 +630,21 @@
       }));
     if (exactPlace) sightIntent = true;
     var hasTrainWord = tokens.indexOf("train") !== -1 || tokens.indexOf("ট্রেন") !== -1;
+    // utility শব্দে মূল পেজই প্রথমে (audit 2026-12-25: emergency-তে
+    // SOS টুল /emergency পেজের আগে ছিল; weather-এ মূল টুল প্রথমে)
+    var UTILITY = {
+      "emergency": ["emergency", 600], "জরুরি": ["emergency", 600],
+      "999": ["emergency", 600], "৯৯৯": ["emergency", 600],
+      "weather": ["smart-tools/weather-alert", 600],
+      "আবহাওয়া": ["smart-tools/weather-alert", 600],
+      "train": ["train", 150], "ট্রেন": ["train", 150],
+      "bus": ["bus", 150], "বাস": ["bus", 150],
+      "launch": ["launch", 150], "লঞ্চ": ["launch", 150],
+      "hotel": ["hotels", 300], "hotels": ["hotels", 300],
+      "হোটেল": ["hotels", 300]
+    };
+    var utility = UTILITY[q] || null;
+    var vagueHotel = (q === "hotel" || q === "hotels" || q === "হোটেল");
     var out = [];
 
     for (var di = 0; di < docs.length; di++) {
@@ -724,6 +743,12 @@
         if (q === "কমলাপুর" || q === "kamalapur") score += 220;
         if (hasTrainWord) score += 150;
       }
+      if (utility && d.url === utility[0]) score += utility[1];
+      // EN/BN parity (dhaka ৪ বনাম ঢাকা ১৯, bandarban ২ বনাম ১০):
+      // জায়গাটা যেই জেলার, সেই জেলার সব পোস্টকে বাড়তি score —
+      // English নামে খুঁজলেও বাংলা খোঁজের মতোই ফল আসবে।
+      if (placeDistrict && d.url.indexOf("posts/") === 0 && !d.isGuidePost)
+        score += 170;
       out.push({ doc: d, score: score });
     }
     out = out.filter(function (r) { return !toolDocOff(r.doc); });
@@ -740,7 +765,10 @@
     // অনেক কম score-এর পেজ বাদ দিলে সংখ্যাটা অর্থবহ থাকে
     // (সার্চ পেজে ২৪টি করে load-more আছেই)
     if (out.length > 1) {
-      var threshold = out[0].score * 0.28;
+      // বহু-শব্দের জায়গার নামে (saint martin) দুর্বল tail আরও কড়া —
+      // শুধু ভেতরে উল্লেখ থাকা পেজ বাদ (১৪ -> মূল ফলই থাকবে)
+      var ratio = Object.keys(phraseSpanBn).length ? 0.42 : 0.28;
+      var threshold = out[0].score * ratio;
       out = out.filter(function (r) { return r.score >= threshold; });
     }
     if (resultCache.size >= 60) resultCache.clear();
@@ -949,9 +977,24 @@
         openBox();
         return;
       }
-      var show = found.slice(0, 20);
+      var vague = isVagueHotelQ(query);
+      var show = found.slice(0, vague ? 10 : 20);
+      var vagueHtml = "";
+      if (vague) {
+        var seenD = {}, chips = [];
+        found.forEach(function (r) {
+          var dn = r.doc.district;
+          if (dn && !seenD[dn] && chips.length < 12) {
+            seenD[dn] = true;
+            chips.push('<a class="search-district-chip" href="' + esc(base + "search?q=" +
+              encodeURIComponent(dn + " হোটেল")) + '">📍 ' + esc(dn) + "</a>");
+          }
+        });
+        vagueHtml = '<p class="search-vague-note">কোন জেলার হোটেল খুঁজছেন?</p>' +
+          '<div class="search-district-chips">' + chips.join("") + "</div>";
+      }
       box.innerHTML =
-        '<p class="search-count" aria-live="polite">' + bnNum(found.length) + 'টি ফলাফল পাওয়া গেছে</p>' +
+        '<p class="search-count" aria-live="polite">' + bnNum(found.length) + 'টি ফলাফল পাওয়া গেছে</p>' + vagueHtml +
         '<div role="listbox" id="' + listId + '" aria-label="সার্চের ফলাফল">' +
         show.map(function (r, i) {
           var d = r.doc;
@@ -1051,7 +1094,7 @@
   else init();
 
   // পরীক্ষার জন্য
-  window.SiteSearch = { norm: norm, canonLatin: canonLatin, bnToLatin: bnToLatin, load: loadIndex, search: search,
+  window.SiteSearch = { isVagueHotel: isVagueHotelQ, norm: norm, canonLatin: canonLatin, bnToLatin: bnToLatin, load: loadIndex, search: search,
                         matchedPhones: matchedPhones, relatedDocs: relatedDocs,
                         highlight: highlight, highlightTokens: highlightTokens,
                         snippet: snippet, resultUrl: resultUrl, phoneLink: phoneLink,

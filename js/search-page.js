@@ -111,7 +111,7 @@
     document.title = "আপনি খুঁজেছেন — " + query + " | ভ্রমণ আর গল্প";
     count.textContent = "সার্চ তৈরি হচ্ছে… এক মুহূর্ত";
 
-    var found = [], activeType = "", shown = PAGE, loaded = false;
+    var found = [], activeType = "", shown = (S.isVagueHotel && S.isVagueHotel(query)) ? 12 : PAGE, loaded = false;
 
     // পোস্টের বাইরের কার্ডও ফলাফল: জরুরি নম্বর কার্ড (emergency-search.js)
     // আর আবহাওয়া কার্ড (weather.js)। কার্ড থাকলে "০ ফলাফল / কিছু পাওয়া
@@ -226,9 +226,44 @@
         ? "“" + query + "” দিয়ে " + S.bnNum(totalResults()) + "টি ফলাফল পাওয়া গেছে" +
           (activeType ? " — " + activeType + " " + S.bnNum(list.length) + "টি দেখানো হচ্ছে" : "")
         : "“" + query + "” দিয়ে কিছু পাওয়া যায়নি। অন্য শব্দ বা জায়গার নাম দিয়ে খুঁজে দেখুন।";
-      grid.innerHTML = list.slice(0, shown).map(function (r) {
-        return card(r, tokens);
-      }).join("");
+      var vagueHotel = S.isVagueHotel && S.isVagueHotel(query) && !activeType;
+      if (vagueHotel) {
+        // vague "hotel/হোটেল": জেলা অনুযায়ী গ্রুপ + জেলা chips (audit 2026-12-25)
+        var sorted = list.slice().sort(function (a, b) {
+          var ah = a.doc.url === "hotels" ? 0 : 1, bh = b.doc.url === "hotels" ? 0 : 1;
+          if (ah !== bh) return ah - bh;
+          return String(a.doc.district || "").localeCompare(
+            String(b.doc.district || ""), "bn");
+        });
+        var seenD = {}, chipsHtml = "";
+        sorted.forEach(function (r) {
+          var dn = r.doc.district;
+          if (dn && !seenD[dn]) {
+            seenD[dn] = true;
+            chipsHtml += '<a class="search-district-chip" href="search?q=' +
+              encodeURIComponent(dn + " হোটেল") + '">📍 ' + S.esc(dn) + "</a>";
+          }
+        });
+        var lastD = null, grouped = "";
+        sorted.slice(0, shown).forEach(function (r) {
+          var dn = r.doc.district || "সব জেলা";
+          if (dn !== lastD) {
+            lastD = dn;
+            grouped += '<h2 class="search-group-heading">📍 ' + S.esc(dn) +
+              " জেলার হোটেল</h2>";
+          }
+          grouped += card(r, tokens);
+        });
+        grid.innerHTML =
+          '<div class="search-vague-box"><p>কোন জেলার হোটেল খুঁজছেন? জেলা বেছে নিলে ' +
+          "শুধু সেই জেলার হোটেলের নাম, নম্বর ও ভাড়া আসবে।</p>" +
+          '<div class="search-district-chips">' + chipsHtml + "</div></div>" + grouped;
+        list = sorted;
+      } else {
+        grid.innerHTML = list.slice(0, shown).map(function (r) {
+          return card(r, tokens);
+        }).join("");
+      }
       moreBtn.hidden = list.length <= shown;
       if (!moreBtn.hidden) {
         moreBtn.textContent = "আরও ফলাফল দেখুন ↓ (" +

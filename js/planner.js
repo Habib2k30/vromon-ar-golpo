@@ -25,24 +25,52 @@
     return isFinite(n) ? n : null;
   }
 
-  var hotels = (typeof HOTELS !== "undefined" && Array.isArray(HOTELS)) ? HOTELS : [];
-  var pins = window.PLACE_PINS || [];
-  var postsIndex = window.POSTS_INDEX || {};
+  var hotels = [], pins = [], postsIndex = {};
+  var districtBn = {}, slugs = [];
+  // ডেটা lazy (audit 2026-12-25): hotels/place-pins/posts-index মিলিয়ে
+  // ~১.২MB — পেজ খুললেই নয়, জেলার ঘরে focus/submit-এ লোড হবে।
+  var dataPromise = null;
+  function loadData() {
+    if (dataPromise) return dataPromise;
+    var base = /\/en\//.test(location.pathname) ? "../" : "";
+    var ver = "";
+    var tag = document.querySelector('script[src*="planner.js"]');
+    if (tag) { var m = /[?&]v=([^&]+)/.exec(tag.src); if (m) ver = "?v=" + m[1]; }
+    function one(src) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = base + src + ver;
+        s.onload = resolve; s.onerror = reject;
+        document.body.appendChild(s);
+      });
+    }
+    dataPromise = Promise.all([
+      one("js/hotels-data.js"), one("js/place-pins-data.js"),
+      one("js/posts-index.js"), one("js/guides-data.js")
+    ]).then(function () {
+      hotels = (typeof HOTELS !== "undefined" && Array.isArray(HOTELS)) ? HOTELS : [];
+      pins = window.PLACE_PINS || [];
+      postsIndex = window.POSTS_INDEX || {};
+      initDistricts();
+    });
+    return dataPromise;
+  }
 
-  // ৬৪ জেলা: slug → বাংলা নাম (হোটেল ডেটা থেকে)
-  var districtBn = {};
-  hotels.forEach(function (h) { if (h.slug && h.district) districtBn[h.slug] = h.district; });
-  Object.keys(postsIndex).forEach(function (slug) {
-    if (!districtBn[slug]) districtBn[slug] = slug;
-  });
-  var slugs = Object.keys(districtBn).sort(function (a, b) {
-    return districtBn[a].localeCompare(districtBn[b], "bn");
-  });
-  var list = document.getElementById("planDistrictList");
-  if (list) {
-    list.innerHTML = slugs.map(function (slug) {
-      return '<option value="' + esc(districtBn[slug]) + '" label="' + esc(slug) + '"></option>';
-    }).join("");
+  function initDistricts() {
+    districtBn = {};
+    hotels.forEach(function (h) { if (h.slug && h.district) districtBn[h.slug] = h.district; });
+    Object.keys(postsIndex).forEach(function (slug) {
+      if (!districtBn[slug]) districtBn[slug] = slug;
+    });
+    slugs = Object.keys(districtBn).sort(function (a, b) {
+      return districtBn[a].localeCompare(districtBn[b], "bn");
+    });
+    var list = document.getElementById("planDistrictList");
+    if (list) {
+      list.innerHTML = slugs.map(function (slug) {
+        return '<option value="' + esc(districtBn[slug]) + '" label="' + esc(slug) + '"></option>';
+      }).join("");
+    }
   }
   function resolveDistrict(raw) {
     var q = String(raw || "").trim().toLowerCase();
@@ -80,10 +108,31 @@
         if (!!b.pop !== !!a.pop) return b.pop ? 1 : -1;
         return String(a.name).localeCompare(String(b.name), "bn");
       });
-    var perDay = places.length ? Math.ceil(places.length / days) : 0;
+    // দূরের জায়গা (সেন্ট মার্টিন/ইনানী/টেকনাফ…) একই দিনে মূল জায়গার
+    // সঙ্গে নয় — প্রতিটার আলাদা দিন; দিন কম হলে "আলাদা দিন লাগবে" তালিকায়
+    // (audit 2026-12-25: একদিনে Cox+Saint Martin+Inani অবাস্তব ছিল)।
+    var FAR = ["সেন্ট মার্টিন", "ইনানী", "টেকনাফ", "সাজেক", "বগালেক",
+               "কেওক্রাডং", "নাফাখুম", "দেবতাখুম", "থানচি", "রুমা",
+               "সোনাদিয়া", "মহেশখালী", "কুতুবদিয়া", "নিঝুম", "হাতিয়া"];
+    var isFar = function (p) {
+      return FAR.some(function (f) { return String(p.name).indexOf(f) >= 0; });
+    };
+    var near = places.filter(function (p) { return !isFar(p); });
+    var far = places.filter(isFar);
+    var perDay = 4; // দিনে সর্বোচ্চ ৪টি কাছের জায়গা
+    var scheduled = [], leftover = [];
+    var nearDays = Math.min(days, Math.ceil(near.length / perDay) || 0);
+    for (var nd = 0; nd < nearDays; nd++)
+      scheduled.push(near.slice(nd * perDay, (nd + 1) * perDay));
+    leftover = near.slice(nearDays * perDay);
+    far.forEach(function (p) {
+      if (scheduled.length < days) scheduled.push([p]);
+      else leftover.push(p);
+    });
+    while (scheduled.length < days) scheduled.push([]);
     var dayCards = "";
     for (var d = 0; d < days; d++) {
-      var chunk = places.slice(d * perDay, (d + 1) * perDay);
+      var chunk = scheduled[d] || [];
       var ord = ["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম","৯ম","১০ম"][d] || bnNum(d + 1) + "তম";
       dayCards += '<div class="plan-day"><h3>' + ord + " দিন</h3>" +
         (chunk.length
@@ -96,6 +145,12 @@
     }
     if (!places.length) {
       dayCards = '<p class="plan-note">এই জেলার দর্শনীয় স্থানের তালিকা এখনো সাইটে যোগ হয়নি — নিচের জেলা গাইড থেকে পরিকল্পনা করুন।</p>';
+    } else if (leftover.length) {
+      dayCards += '<div class="plan-day"><h3>আরও জায়গা — আলাদা দিন লাগবে</h3><ul>' +
+        leftover.map(function (p) {
+          return '<li><a href="posts/' + esc(p.slug) + '">' + esc(p.name) + "</a></li>";
+        }).join("") + "</ul><p>দূরত্ব ও যাতায়াতের সময়ের কারণে এগুলো উপরের দিনগুলোতে " +
+        "একসঙ্গে রাখা হয়নি — দিন বাড়ালে বা আলাদা ট্রিপে রাখুন।</p></div>";
     }
 
     // হোটেল: ভাড়া জানা আছে এমনগুলোর মধ্যে সবচেয়ে কম ভাড়ার ৫টি
@@ -175,5 +230,20 @@
       "ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>";
     out.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  form.addEventListener("submit", function (e) { e.preventDefault(); buildPlan(); });
+  var districtInput = document.getElementById("planDistrict");
+  if (districtInput) districtInput.addEventListener("focus", function () {
+    loadData().catch(function () { /* submit-এ আবার চেষ্টা হবে */ });
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('[type="submit"]');
+    if (btn) btn.disabled = true;
+    loadData().then(buildPlan).catch(function () {
+      var err = document.getElementById("planError");
+      if (err) {
+        err.textContent = "ডেটা লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
+        err.hidden = false;
+      }
+    }).then(function () { if (btn) btn.disabled = false; });
+  });
 })();

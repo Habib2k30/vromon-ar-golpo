@@ -7,6 +7,9 @@
     return m ? decodeURIComponent(m[1]) : "";
   }
   function current() {
+    // /en/ পেজ নিজেই English পছন্দ — googtrans কুকি না থাকলেও
+    // (সম্মতির আগে) পেজের ভাষা English-ই থাকবে
+    if (/^\/en(\/|$)/.test(location.pathname)) return "en";
     var c = cookieVal();
     if (c.indexOf("/en") > -1) return "en";
     try { return localStorage.getItem(KEY) === "en" && c ? "en" : "bn"; } catch (e) { return "bn"; }
@@ -65,6 +68,15 @@
     s.async = true;
     document.head.appendChild(s);
   }
+  // en-auto.js সম্মতি/স্পষ্ট Translate চাপের পর এটা ডাকে
+  window.__vrgLoadTranslate = loadTranslate;
+  function consentDeclined() {
+    try {
+      var raw = localStorage.getItem("vrg-cookie-consent");
+      if (raw && JSON.parse(raw).choice === "declined") return true;
+    } catch (e) {}
+    return /(?:^|;\s*)vrg_cookie_consent=declined/.test(document.cookie);
+  }
   document.addEventListener("DOMContentLoaded", function () {
     protect();
     mark();
@@ -74,7 +86,11 @@
         if (lang !== current()) setLang(lang);
       });
     });
-    /* শুধু English বেছে নেওয়া থাকলেই Google Translate লোড হবে — বাংলায় পেজ হালকা থাকে */
-    if (current() === "en") loadTranslate();
+    /* শুধু English বেছে নেওয়া থাকলেই Google Translate লোড হবে — বাংলায় পেজ হালকা থাকে।
+       অডিট ২০২৬-১২-২৫: googtrans কুকি সম্মতির আগে বসে না — /en/ পেজে
+       en-auto.js সম্মতি (accepted) বা স্পষ্ট "Translate this page" চাপের
+       পরই কুকি বসায়; কুকি থাকা মানেই সেই পছন্দ হয়েছে। সম্মতি declined
+       হলে অনুবাদ লোড হবে না। EN টগলে চাপ দেওয়াটা নিজেই স্পষ্ট পছন্দ। */
+    if (current() === "en" && !consentDeclined() && cookieVal().indexOf("/en") > -1) loadTranslate();
   });
 })();

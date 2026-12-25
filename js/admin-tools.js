@@ -140,7 +140,7 @@
           JSON.stringify({ d: saved, t: Date.now() }));
       } catch (e) {}
       metaText(lastUpdatedText({
-        updatedAt: new Date(), updatedBy: VRGAuth.OWNER_EMAIL
+        updatedAt: new Date(), updatedBy: (VRGAuth.user() || {}).email || ""
       }));
       say("✅ সেভ হয়েছে — অন " + bnNum(allSlugs.length - saved.length) +
         "টি, অফ " + bnNum(saved.length) +

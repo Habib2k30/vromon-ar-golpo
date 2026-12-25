@@ -35,6 +35,117 @@ DISTRICTS = {
     "নেত্রকোনা": "Netrokona",
     "শেরপুর": "Sherpur",
 }
+# অডিট ২০২৬-১২-২৫: EN trust পেজ (about/privacy/terms/credits) স্থির
+# English — আগে body বাংলা ছিল, Google Translate ব্যর্থ হলে নীতি পড়াই
+# যেত না। অনুবাদ হুবহু বাংলা মূলের; নতুন দাবি যোগ করা হয়নি।
+TRUST_EN_ARTICLES = {
+    "about.html": """
+<p>Assalamu alaikum. I am <strong>Md Ahosan Habib Emon</strong> — I travel because I love it, and I write about it. Travelling since 2012, I have visited only a few countries including Bangladesh. Vromon Ar Golpo grew from that love.</p>
+<p>Every district of Bangladesh has its own story — somewhere a riverside market, somewhere hill clouds, somewhere a centuries-old mosque or temple. On this website I arrange those stories in simple language: where to go, how to get there, where to stay, what to eat and how much it may cost — so that planning a trip is no trouble for anyone.</p>
+<h2>What you will find on this website</h2>
+<ul>
+<li><strong>Travel guides to 64 districts</strong> — with places to visit, transport, stay, food and cost estimates.</li>
+<li><strong>Travel posts</strong> — district guides, hotels &amp; resorts and travel tips, arranged by category.</li>
+<li><strong>Hotel &amp; resort lists</strong> — by district, with approximate rates and phone numbers.</li>
+<li><strong>Travel budget calculator</strong> — to get an idea of the cost before you set out.</li>
+</ul>
+<h2>Join Us</h2>
+<p>Join us to get new guides and travel stories first —</p>
+<p>Our Facebook Official Page — <a href="https://www.facebook.com/Vromonargolpo" target="_blank" rel="noopener"><u><b>Vromon Ar Golpo</b></u></a></p>
+<p>Our Facebook Group — <a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener"><u><b>Vromon Ar Golpo</b></u></a></p>
+<p>Our YouTube Channel — <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener"><u><b>Habib - The Bangladeshi Traveler</b></u></a></p>
+<p>Our TikTok — <a href="https://www.tiktok.com/@bangladeshitravelerhabib" target="_blank" rel="noopener"><u><b>@bangladeshitravelerhabib</b></u></a></p>
+<p><em>Note: costs, routes and fares on this website can change over time. The figures given are only a rough idea — please verify the latest information before travelling.</em></p>
+""",
+    "privacy-policy.html": """
+<p><em>Last updated: 16 December 2026</em></p>
+<p>Welcome to the Vromon Ar Golpo website. This page explains in simple language what kinds of information about you may be collected while you use this website, and how it is used.</p>
+<h2>Information we take directly</h2>
+<p>No account is needed to read the website. If you send information yourself through the "Send to Us" form, we receive that writing and the name you give. You may also sign in with Google if you wish (details below) — even if you do not, everything on the website can be used just as before.</p>
+<h2>Sign-in — Google and email (Firebase)</h2>
+<p>There may be a facility to sign in with a Google account from the "My Profile" page. This login happens through Google's Firebase Authentication service — we never see or store your Google password; it stays with Google. When you sign in, we receive only your name, email address and profile photo. So that your trip plan (the list of places arranged from the map) stays the same on every phone and computer, it is saved with your account in Google's Firebase Firestore database. This information is not used for advertising or any other purpose, and is not sold to anyone. Signing out removes the login from this browser; if you want your account's saved information deleted, let us know in our Facebook group and we will delete it. If you do not log in, your trip plan is saved only in your own browser (localStorage). The list of recently seen posts (post names and viewing times) is also saved in your browser for your convenience, and syncs to your account when you are logged in; you can delete this history at any time from the profile page.</p>
+<p>You may also open an account with email and password — then your name and email are saved; we do not see the password, it stays protected with Firebase. If you forget your password, a link to change it is sent to your email. There is no login facility by phone number or OTP.</p>
+<h2>Contact form and email</h2>
+<p>If you give your name, email and message in the contact page form, it arrives by email at <a href="mailto:info@vromonargolpo.com">info@vromonargolpo.com</a>. The form-to-email service FormSubmit is used to send the form; under their rules, a sent message may stay with them for up to 30 days. Your name and email are used only for the reply and are never published on the website. You can also email <a href="mailto:info@vromonargolpo.com">info@vromonargolpo.com</a> directly.</p>
+<h2>Cookies and third-party services</h2>
+<p>Third-party services may use cookies to run the website well, understand readership and show advertising. Cookies are small files stored in your browser that help remember your preferences and build statistics.</p>
+<h2>Google AdSense and advertising cookies</h2>
+<p>Advertising may be shown on this website through Google AdSense. Google and its advertising partners may use various cookies, including DART/DoubleClick cookies, to show relevant advertising based on your previous visits. If you wish, you can turn off cookies in your browser settings, or turn off personalised advertising from Google Ads Settings (<a href="https://myadcenter.google.com/" target="_blank" rel="noopener">My Ad Center</a>). If cookies are turned off, some website facilities may not work properly.</p>
+<h2>Google Analytics</h2>
+<p>Google Analytics 4 (GA4) is used on this website to understand which pages readers read most. GA4 places cookies (such as _ga) in your browser and collects overall statistics — which pages were viewed, how long was spent, what kind of device and browser was used, and from which area the visit came — from which no individual can be personally identified. When you first come to the website, permission to use cookies is asked — Google Analytics only starts if you choose "Accept all"; if you choose "Essential only", Analytics does not start. Your choice is remembered in this browser for 180 days, and you can change it at any time from the cookie settings link at the bottom of the page. If you wish, you can turn off or delete cookies in your browser settings; reading the website will not be a problem.</p>
+<h2>Font and photo sources (Google Fonts and Wikimedia Commons)</h2>
+<p>The website's Bangla font loads from Google Fonts — when the font loads, your browser sends a request to Google's server, where your IP address may reach Google; Google Fonts' own privacy policy applies. Many photos on the site are copyright-free / freely licensed photos from Wikimedia Commons — when a photo loads, the browser sends a request to Wikimedia's server. Each photo's author and licence are given inside the post and on the <a href="credits">credits page</a>.</p>
+<h2>Links to outside websites</h2>
+<p>Our pages may contain links to Facebook, YouTube, TikTok and other websites. Those websites' privacy policies are their own; if you go there, please read their policies.</p>
+<h2>Children's privacy</h2>
+<p>This website is not made for children, and we do not knowingly collect personal information from anyone under 13 years of age.</p>
+<h2>Phone numbers and contact information given on the site</h2>
+<p>Most of the phone numbers and other contact information given on this website are collected from online, and most are taken from trusted sources. Even so, in many cases information may be wrong, or a number may change. So please verify yourself before using any number or contact information.</p>
+<h2>Contact</h2>
+<p>If you have any question about this policy, you can let us know in our Facebook group — <a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener"><u><b>Vromon Ar Golpo</b></u></a>.</p>
+<h2>Changes to the policy</h2>
+<p>This privacy policy may be updated if needed. If it changes, it will be announced on this page with a new date. Continuing to use the website will be taken as consent to the updated policy.</p>
+""",
+    "terms.html": """
+<p><em>Last updated: 16 December 2026</em></p>
+<p>By using the Vromon Ar Golpo website, you will be taken to agree to follow the terms below. If you object to any term, please do not use the website.</p>
+<h2>Use of the website</h2>
+<p>The guides, posts and information on this website are only for personal travel planning. No part of the website may be misused, damaged, or used to obstruct others' work.</p>
+<h2>Rights over writing and photos</h2>
+<p>© Vromon Ar Golpo. All rights reserved. Using any writing from this website without permission is unlawful.</p>
+<p>The writing on this website is Vromon Ar Golpo's own. Some photos are taken from Wikimedia Commons, beside which the photo owner's and licence information is given — if you want to use those photos, you must follow the relevant licence terms.</p>
+<h2>Accuracy of information</h2>
+<p>We give information verified as much as possible, yet costs, routes, fares, timetables and other information can change over time. The figures given are only a rough idea — please verify the latest information at your own responsibility before travelling. The website authority is not responsible for any loss caused by old or wrong information.</p>
+<p>Phone numbers and contact information: most of the phone numbers and other contact information given on this website are collected from online, and most are taken from trusted sources. Even so, in many cases information may be wrong, or a number may change. So please verify yourself before using any number or contact information.</p>
+<h2>Hotel and resort information</h2>
+<p>Hotel and resort names, approximate rates and phone numbers are given for information only. Rates and room availability can change — before booking, always verify the rate, facilities and availability by phone. We do not take any booking and do not guarantee any booking; transactions with a hotel are entirely between you and the hotel. Be careful before sending advance money.</p>
+<h2>Outside links</h2>
+<p>The website may contain links to other websites. We are not responsible for those websites' content and services.</p>
+<h2>Limitation of liability</h2>
+<p>Responsibility for any decision taken using this website's information is entirely the user's. Vromon Ar Golpo will not be responsible for direct or indirect loss caused by wrong or incomplete information, or by the website being temporarily closed.</p>
+<h2>Changes to the terms</h2>
+<p>These terms may be updated if needed. Changes will be announced on this page.</p>
+""",
+    "credits.html": """
+<p>All the writing on this website is our own. But for maps, photos, fonts and some technology, we have used open-source material published under free licences. To thank those whose work this site stands on, this page gives each source's name, use, licence and original link.</p>
+<h2>Maps and district boundaries</h2>
+<p><a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> — the boundaries of Bangladesh's 64 districts (ADM2) in the site's maps (homepage, map page, food map) are taken from geoBoundaries' free data, in simplified form. Original source: Bangladesh Bureau of Statistics (BBS) / OCHA ROAP. Licence: <a href="https://creativecommons.org/licenses/by/3.0/igo/" target="_blank" rel="noopener">CC BY 3.0 IGO</a>.</p>
+<p><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> — Natural Earth's map data helped verify the shape of Bangladesh's country boundary. Licence: public domain (free for everyone).</p>
+<p>The map is drawn with our own SVG — no outside map library is used in it. The "View on Google Maps" links given to see hotel locations only take you to Google Maps' search page; the maps and information there are Google's own.</p>
+<h2>Photos</h2>
+<p><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> — most photos in district guides, places to visit and other posts are taken from Wikimedia Commons. Inside posts, an attempt is made to give the photographer/creator's name and a link to the original photo page below the photo; where a licence's specific version could not be confirmed, you are asked to verify from the source page link. Credit is not shown on small card photos (thumbnails) — opening the post shows the credit. The photos' rights belong to their respective creators; they are used here following the licence terms.</p>
+<p>The sources of each of the 6 rotating photos at the top (hero) of the homepage and the hero photos of the 8 division pages are given below. Only the place name is shown over a hero photo; full credit is on this page. All photos are taken from Wikimedia Commons; clicking the "Source &amp; licence" link shows licence details on the original photo page. The faint photo used behind the header and footer is also the first photo in this list (Cox's Bazar sea beach).</p>
+<table>
+<tr><th>Place</th><th>Photographer</th><th>Licence</th><th>Source</th></tr>
+<tr><td>Cox's Bazar sea beach (Chattogram Division)</td><td>Md Faysal Ahmed</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Cox%27s_Bazar_beach_(3991311).jpg" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+<tr><td>Sreemangal tea garden (Sylhet Division)</td><td>Kritzolina</td><td>CC BY-SA 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Tea_gardens_in_Sreemangal_11.jpg" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+<tr><td>Sundarbans (Khulna Division)</td><td>Kingshuk Mondal</td><td>CC BY 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Sundarban_Landscape_during_monsoon_17.jpg" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+<tr><td>Nilgiri, Bandarban</td><td>Mohin Riyad</td><td>CC BY-SA 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Nilgiri_Hill_Resort,_Nilgiri,_Bandarban_(9812).jpg" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+<tr><td>Jaflong, Sylhet</td><td>Abdul Momin</td><td>CC BY-SA 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Jaflong_Sylhet.jpg" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+<tr><td>Sunset at Kuakata</td><td>S.H. Tanim</td><td>CC BY 2.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Sunset!_Their_best_moment_together.jpg" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+<tr><td>Ahsan Manzil, Dhaka (Dhaka Division)</td><td>Mahbub Hossain Shaheed</td><td>CC BY-SA 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Ahsan_Manzil-Front_View.jpg" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+<tr><td>Puthia Shiva Temple, Rajshahi (Rajshahi Division)</td><td>Tanweer Morshed</td><td>CC BY-SA 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Shiva_temple_at_Puthia,_Rajshahi.JPG" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+<tr><td>Sunset on the Sandhya River, Barishal (Barishal Division)</td><td>Nazmulhuqrussell</td><td>CC BY-SA 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%8F%E0%A6%BE_%E0%A6%A8%E0%A6%A6%E0%A7%80%E0%A6%A4%E0%A7%87_%E0%A6%B8%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A4%A4.JPG" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+<tr><td>Tajhat Zamindar Bari, Rangpur (Rangpur Division)</td><td>Davidbstanley</td><td>CC BY-SA 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Tajhat_Jamidar_Palace.jpg" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+<tr><td>Shoshi Lodge, Mymensingh (Mymensingh Division)</td><td>Farruk Ahmed Bhuiyan</td><td>CC BY-SA 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Shoshi_Lodge_(%E0%A6%B6%E0%A6%B6%E0%A7%80_%E0%A6%B2%E0%A6%9C).jpg" target="_blank" rel="noopener">Source &amp; licence</a></td></tr>
+</table>
+<h2>Fonts</h2>
+<p><a href="https://fonts.google.com/specimen/Hind+Siliguri" target="_blank" rel="noopener">Hind Siliguri</a> — the site's main Bangla font. Licence: SIL Open Font License (OFL) 1.1.</p>
+<p><a href="https://fonts.google.com/specimen/Noto+Serif+Bengali" target="_blank" rel="noopener">Noto Serif Bengali</a> — the Bangla font for headings. Licence: SIL Open Font License (OFL) 1.1.</p>
+<p><a href="https://fonts.google.com/specimen/Noto+Sans+Bengali" target="_blank" rel="noopener">Noto Sans Bengali</a> — alternative font for Bangla writing (if Hind Siliguri is unavailable). Licence: SIL Open Font License (OFL) 1.1.</p>
+<p><a href="https://fonts.google.com/specimen/Galada" target="_blank" rel="noopener">Galada</a> — a handwriting-style Bangla font, used in the public holidays page calendar/notes. Licence: SIL Open Font License (OFL) 1.1.</p>
+<p>The fonts load from Google Fonts.</p>
+<h2>Technology</h2>
+<p>The website is made with ordinary HTML, CSS and JavaScript and is hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>.</p>
+<h2>Information sources</h2>
+<p>Bangladesh Railway — train names, routes, times and fares on the <a href="train">train information page</a> are arranged after verifying from Bangladesh Railway's published timetable and official information (factual data). Times and fares can change — verify on the official <a href="https://eticket.railway.gov.bd" target="_blank" rel="noopener">e-ticket site</a> before buying a ticket.</p>
+<p>Hotel and resort information — names, addresses, phone numbers and approximate rates are factual data collected after verifying from hotels' official websites/Facebook pages, Bangladesh Parjatan Corporation, district administrations and established lists. Verify by phone before booking or giving advance money.</p>
+<p>Public holiday list — the 2026 and 2027 holiday dates on the <a href="public-holidays">public holidays page</a> are arranged after verifying from the sources below. 🌙-marked holiday dates depend on moon sighting — dates can change by government announcement. Where an institution's holidays run under its own law, its own rules may apply. Verify the latest government announcement before travel or ticket booking. Sources: 2026 — Ministry of Public Administration gazette no. 05.00.0000.000.175.08.0008.25-17 (9 November 2025); Bangladesh Bank's holiday circular (<a href="https://www.bb.org.bd/mediaroom/circulars/dos/nov162025dosl20e.pdf" target="_blank" rel="noopener">PDF</a>) based on that gazette; 2027 — Ministry of Public Administration gazette (5 November 2026), verified against lists in national media including Prothom Alo. Optional holidays are not in this list. If two holidays fall on the same day, both are counted in the gazette's total; the date is marked once in the calendar.</p>
+<p>If you spot a mistake in any source's credit or licence information, please let us know from our <a href="contact">contact page</a> — it will be corrected.</p>
+<p><em>Note: third-party names and links mentioned on this page are only to give credit; we have no commercial relationship with them.</em></p>
+""",
+}
+
 PHRASES = {
     # ব্র্যান্ড / সাধারণ
     "ভ্রমণ আর গল্প — বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড": "Vromon Ar Golpo — Travel Guides to All 64 Districts of Bangladesh",
@@ -597,6 +708,655 @@ EXTRA_PHRASES = {
 }
 PHRASES.update(EXTRA_PHRASES)
 
+# অডিট ২০২৬-১২-২৫: ৫৩ টুলের বাটন/label/placeholder/hero/related ও
+# hub-এর লেখা স্থির English — Google Translate ছাড়াই EN টুল UI পরিষ্কার।
+# (আগে ৪২/৫৩ টুলের বাটন বাংলা/মেশানো ছিল, "ছবি জমা Day" জাতীয় ভুলও ছিল।)
+TOOL_UI_PHRASES = {
+    # টুলের নাম (hero H1 / related card / prev-next)
+    "ভ্রমণ বাজেট প্ল্যান": "Travel Budget Plan",
+    "ভ্রমণ রুট ম্যাপ": "Travel Route Map",
+    "নদী ভ্রমণ প্ল্যান": "River Travel Plan",
+    "আমার বাংলাদেশ র\u200d্যাংক": "My Bangladesh Rank",
+    "৬৪ জেলা সার্টিফিকেট": "64-District Certificate",
+    "ছবি থেকে পোস্টার": "Photo to Poster",
+    "এআর পোস্টকার্ড": "AR Postcard",
+    "উৎসব ক্যালেন্ডার": "Festival Calendar",
+    "ছবি এডিট ফিল্টার": "Photo Edit Filter",
+    "ভ্রমণ বছর রিক্যাপ": "Travel Year Recap",
+    "জরুরি SOS": "Emergency SOS",
+    "স্থানীয় আবহাওয়া রিপোর্ট": "Local Weather Report",
+    "তারা দেখার ম্যাপ": "Star Map",
+    "লাইভ আবহাওয়া অ্যালার্ট": "Live Weather Alert",
+    "সূর্যোদয় টাইমার": "Sunrise Timer",
+    "অফলাইন ম্যাপ": "Offline Map",
+    "খরচ ভাগ ক্যালকুলেটর": "Expense Split Calculator",
+    "হোটেল দাম তুলনা": "Hotel Price Comparison",
+    "বন্ধুর লোকেশন শেয়ার": "Friend Location Share",
+    "বন্ধুদের গ্রুপ চ্যাট": "Friends' Group Chat",
+    "ট্রিপ নোট": "Trip Note",
+    "ভ্রমণ ক্যালেন্ডার শেয়ার": "Travel Calendar Share",
+    "ভিড় মিটার": "Crowd Meter",
+    "বন্ধুকে চ্যালেঞ্জ কার্ড": "Friend Challenge Card",
+    "বন্ধু চ্যালেঞ্জ": "Friend Challenge",
+    "বন্ধু রিভিউ": "Friend Reviews",
+    "স্থানীয় ইভেন্ট": "Local Events",
+    "ছবি অ্যালবাম": "Photo Album",
+    "ছবি প্রতিযোগিতা": "Photo Contest",
+    "ছবি লোকেশন ট্যাগ": "Photo Location Tag",
+    "ছবি থেকে জায়গা চেনা": "Recognise a Place from a Photo",
+    "ভ্রমণ পয়েন্ট রিওয়ার্ড": "Travel Points Reward",
+    "ভ্রমণ গল্প লেখা": "Write a Travel Story",
+    "স্থানীয় খাবার ম্যাপ": "Local Food Map",
+    "স্থানীয় গাইড খোঁজা": "Find a Local Guide",
+    "ভ্রমণ সঙ্গী খোঁজা": "Find a Travel Companion",
+    "ভয়েস গাইড": "Voice Guide",
+    "স্মার্ট ভ্রমণ টুলস": "Smart Travel Tools",
+    "আগের টুল": "Previous tool", "পরের টুল": "Next tool",
+    "আরও টুল": "more tools",
+    # বাটন
+    "🏆 ছবি জমা দিন": "🏆 Submit your photo",
+    "ছবি জমা দিন": "Submit your photo",
+    "📷 ক্যামেরা চালু করুন": "📷 Turn on the camera",
+    "ক্যামেরা বন্ধ": "Turn off camera",
+    "অথবা ছবি আপলোড করুন": "Or upload a photo",
+    "🔄 র\u200d্যাংক হালনাগাদ": "🔄 Refresh rank",
+    "🏆 গ্রেডে টিক দিন": "🏆 Tick in your grade",
+    "🏆 ভ্রমণ গ্রেডে টিক দিন": "🏆 Tick in Travel Grade",
+    "🧠 ভ্রমণ কুইজ খেলুন": "🧠 Play the Travel Quiz",
+    "🔗 চ্যালেঞ্জ লিংক বন্ধুকে পাঠান": "🔗 Send the challenge link to a friend",
+    "📅 Google Calendar-এ যোগ": "📅 Add to Google Calendar",
+    "⬇️ ক্যালেন্ডার ফাইল (.ics)": "⬇️ Calendar file (.ics)",
+    "🛂 স্ট্যাম্প যোগ করুন": "🛂 Add a stamp",
+    "📍 লোকেশন পাঠান": "📍 Send my location",
+    "🏥 কাছের হাসপাতাল": "🏥 Nearby hospitals",
+    "🚒 ফায়ার ১০২": "🚒 Fire 102",
+    "👮 ট্যুরিস্ট পুলিশ": "👮 Tourist Police",
+    "পুলিশ · ফায়ার · অ্যাম্বুলেন্স": "Police · Fire · Ambulance",
+    "＋ আরেকজন যোগ করুন": "＋ Add another person",
+    "📋 হিসাব কপি করুন": "📋 Copy the calculation",
+    "সব ছুটি": "All holidays", "🏖️ লম্বা ছুটি": "🏖️ Long holidays",
+    "🎉 শুধু উৎসব": "🎉 Festivals only",
+    "➕ নতুন রুম বানান": "➕ Create a new room",
+    "➕ নতুন রুম": "➕ New room",
+    "📤 আমন্ত্রণ লিংক পাঠান": "📤 Send the invite link",
+    "🔗 আমন্ত্রণ লিংক পাঠান": "🔗 Send the invite link",
+    "🔗 আমন্ত্রণ লিংক পাঠান (+১০ পয়েন্ট)": "🔗 Send the invite link (+10 points)",
+    "📍 শেয়ার শুরু করুন": "📍 Start sharing",
+    "⏹️ শেয়ার বন্ধ করুন": "⏹️ Stop sharing",
+    "⭐ রিভিউ সেভ করুন": "⭐ Save the review",
+    "📤 সর্বশেষ রিভিউ পাঠান": "📤 Send the latest review",
+    "🚪 রুমে ঢুকুন": "🚪 Join the room",
+    "📤 পাঠান": "📤 Send",
+    "🎪 ইভেন্ট ও ছুটি দেখুন": "🎪 See events & holidays",
+    "🌦️ রিপোর্ট দেখুন": "🌦️ See the report",
+    "🏆 এটাই সেরা ছবি": "🏆 This is the best photo",
+    "⬇️ অফলাইনে সেভ করুন": "⬇️ Save offline",
+    "📦 প্যাক ফাইল ডাউনলোড": "📦 Download the pack file",
+    "সেভ মুছুন": "Delete the save",
+    "➕ তালিকায় যোগ করুন": "➕ Add to the list",
+    "🔄 টিক মুছুন": "🔄 Clear the ticks",
+    "📋 লিস্ট কপি": "📋 Copy the list",
+    "📋 তালিকা কপি": "📋 Copy the list",
+    "📋 ক্যাপশন + হ্যাশট্যাগ কপি": "📋 Copy caption + hashtags",
+    "আসল ছবি": "Original photo", "🎬 সিনেমা": "🎬 Cinema",
+    "⚫ সাদা-কালো": "⚫ Black & white",
+    "⚔️ নতুন চ্যালেঞ্জ শুরু করুন": "⚔️ Start a new challenge",
+    "📤 বন্ধুকে চ্যালেঞ্জ পাঠান": "📤 Send the challenge to a friend",
+    "📋 প্ল্যান কপি করে বন্ধুদের পাঠান": "📋 Copy the plan and send it to friends",
+    "🗺️ রুট দেখুন": "🗺️ See the route",
+    "⇄ উল্টে দিন": "⇄ Swap",
+    "📤 রুট পাঠান": "📤 Send the route",
+    "🔔 সূর্যোদয়ের রিমাইন্ডার দিন": "🔔 Set a sunrise reminder",
+    "শান্ত": "Calm", "রোমাঞ্চ": "Adventure", "পরিবার": "Family",
+    "🔀 অন্য জায়গা দেখান": "🔀 Show another place",
+    "🔄 লিগ হালনাগাদ": "🔄 Refresh the league",
+    "⭐ +৫ পয়েন্ট নিন": "⭐ Get +5 points",
+    "📤 আমার পয়েন্ট শেয়ার করুন (+১০)": "📤 Share my points (+10)",
+    "💾 গল্প সেভ করুন": "💾 Save the story",
+    "➕ উইশলিস্টে যোগ করুন": "➕ Add to the wishlist",
+    "➕ পরিকল্পনা যোগ করুন": "➕ Add a plan",
+    "＋ খরচ যোগ করুন": "＋ Add an expense",
+    "খরচ মুছুন": "Delete the expense",
+    "💾 নোট সেভ করুন": "💾 Save the note",
+    "▶️ শুনুন": "▶️ Listen", "⏸️ থামান": "⏸️ Pause", "⏹️ বন্ধ": "⏹️ Stop",
+    "🌦️ আবহাওয়া দেখুন": "🌦️ See the weather",
+    "✍️ গল্প যোগ করুন": "✍️ Add a story",
+    "📥 আমার লেখা গল্প আনুন": "📥 Bring in my written story",
+    "✍️ ভ্রমণ গল্প লিখুন": "✍️ Write a travel story",
+    "ভ্রমণ কুইজ খেলুন": "Play the Travel Quiz",
+    "নিজের ভ্রমণ গ্রেড দেখুন": "See your travel grade",
+    "পোস্টার কার্ড বানান": "Make a poster card",
+    "🏆 নিজের গ্রেড দেখুন": "🏆 See your grade",
+    "🏆 জেলায় টিক দিন": "🏆 Tick the district",
+    "🗺️ জেলা শেষ করুন": "🗺️ Finish the district",
+    "🗺️ পুরো মানচিত্র খুলুন →": "🗺️ Open the full map →",
+    "📸 গ্যালারি →": "📸 Gallery →",
+    "🏨 হোটেল তালিকা →": "🏨 Hotel list →",
+    "খাবারের তালিকা →": "Food list →",
+    "গাইড পড়ুন →": "Read the guide →",
+    "তথ্য পাঠান": "Send info",
+    "পেজে যান।": "page.",
+    # ডাউনলোড/শেয়ার কার্ড বাটন
+    "⬇️ র\u200d্যাংক কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the rank card",
+    "⬇️ ব্যাজ সংগ্রহের কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the badge collection card",
+    "⬇️ সার্টিফিকেট ডাউনলোড / শেয়ার": "⬇️ Download / share the certificate",
+    "⬇️ পাসপোর্ট কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the passport card",
+    "⬇️ স্কোর কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the score card",
+    "⬇️ সেরা ছবির কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the best-photo card",
+    "⬇️ ম্যাপ পোস্টার ডাউনলোড / শেয়ার": "⬇️ Download / share the map poster",
+    "⬇️ ট্রিপ কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the trip card",
+    "⬇️ প্যাকিং কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the packing card",
+    "⬇️ অ্যালবাম কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the album card",
+    "⬇️ ক্যাপশন কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the caption card",
+    "📤 শেয়ার কার্ড ডাউনলোড / শেয়ার": "📤 Download / share the share card",
+    "⬇️ পোস্টার ডাউনলোড / শেয়ার": "⬇️ Download / share the poster",
+    "⬇️ চ্যালেঞ্জ কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the challenge card",
+    "⬇️ সিনেমা কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the cinema card",
+    "⬇️ মুড কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the mood card",
+    "⬇️ লিগ কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the league card",
+    "⬇️ উইশলিস্ট কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the wishlist card",
+    "⬇️ ক্যালেন্ডার কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the calendar card",
+    "⬇️ রিক্যাপ কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the recap card",
+    "⬇️ সেরা গল্পের কার্ড ডাউনলোড / শেয়ার": "⬇️ Download / share the best-story card",
+    "🖼️ পোস্টার কার্ড বানান": "🖼️ Make a poster card",
+    "🎨 পুরো পোস্টার টুল": "🎨 Full poster tool",
+    # label / option
+    "জায়গার নাম (নিজে লিখতে চাইলে)": "Place name (if you want to type it yourself)",
+    "জেলা (নিজে লিখতে চাইলে)": "District (if you want to type it yourself)",
+    "কোথায় (নিজে লিখতে চাইলে)": "Where (if you want to type it yourself)",
+    "ছবি: নাম": "Photo: name",
+    "কয় জন": "How many people", "কতজন যাবেন": "How many people are going",
+    "সাশ্রয়ী": "Budget", "আরামদায়ক": "Comfortable",
+    "রওনার সময়": "Departure time", "শুরুর তারিখ": "Start date",
+    "শেষের তারিখ": "End date", "ছোট নোট": "Short note",
+    "ছোট নোট (ঐচ্ছিক)": "Short note (optional)",
+    "খুব সকাল (৭টা)": "Very early morning (7am)",
+    "সকাল (১০টা)": "Morning (10am)", "দুপুর (১২টা)": "Noon (12pm)",
+    "বিকেল (৩টা)": "Afternoon (3pm)", "সন্ধ্যা (৫টা)": "Evening (5pm)",
+    "রাত (৮টা)": "Night (8pm)",
+    "কোন ব্যাজ দেখবেন": "Which badges to show",
+    "শুধু সংগ্রহ হয়েছে": "Only collected", "শুধু বাকি জেলা": "Only remaining districts",
+    "সার্টিফিকেটে নাম": "Name on the certificate",
+    "জেলা বাছুন": "Choose a district",
+    "কোন মাসে গিয়েছিলেন": "Which month did you go",
+    "কোন মাসে যাবেন?": "Which month will you go?",
+    "পরিকল্পনার মাস": "Month of the plan",
+    "কোথায় যেতে চান": "Where do you want to go",
+    "জেলার পুলিশ সুপার (এসপি) কার্যালয়": "District Superintendent of Police (SP) office",
+    "পয়েন্ট (১০০-এর মধ্যে)": "Points (out of 100)",
+    "ঘোরা জায়গা": "Places visited", "ঘোরা জেলা": "Districts visited",
+    "কতক্ষণ শেয়ার করবেন": "How long will you share",
+    "ট্রিপ শেষ পর্যন্ত (১২ ঘণ্টা)": "Until the trip ends (12 hours)",
+    "কার রিভিউ": "Whose review", "মতামত": "Opinion",
+    "★★★★★ দারুণ": "★★★★★ Excellent", "★★★★☆ ভালো": "★★★★☆ Good",
+    "★★★☆☆ মোটামুটি": "★★★☆☆ Average", "★★☆☆☆ খারাপ": "★★☆☆☆ Poor",
+    "★☆☆☆☆ খুব খারাপ": "★☆☆☆☆ Very poor",
+    "মেসেজ লিখুন": "Write a message", "মেসেজ": "Message",
+    "সর্বোচ্চ বাজেট (প্রতি রাত)": "Maximum budget (per night)",
+    "যেকোনো বাজেট": "Any budget",
+    "৳২,০০০ পর্যন্ত": "Up to ৳2,000", "৳৪,০০০ পর্যন্ত": "Up to ৳4,000",
+    "৳৭,০০০ পর্যন্ত": "Up to ৳7,000", "৳১২,০০০ পর্যন্ত": "Up to ৳12,000",
+    "সাজান": "Sort", "কম দাম আগে": "Lowest price first",
+    "বেশি দাম আগে": "Highest price first", "স্টার বেশি আগে": "Highest stars first",
+    "কোন তারিখ থেকে": "From which date", "যাওয়ার তারিখ": "Travel date",
+    "রাতের তারিখ": "Night date",
+    "নিজের ছবি আপলোড করুন (সর্বোচ্চ ৪টি)": "Upload your own photos (up to 4)",
+    "ছবি আপলোড করুন (সর্বোচ্চ ৬টি)": "Upload photos (up to 6)",
+    "বেছে নেওয়া ছবির জায়গা": "Place of the chosen photo",
+    "পোস্টারে নাম": "Name on the poster",
+    "ঘোরা জেলার রঙ": "Colour of visited districts",
+    "সঙ্গে কারা আছেন": "Who is with you",
+    "নিজের জিনিস যোগ করুন": "Add your own item",
+    "অ্যালবামের নাম": "Album name",
+    "উজ্জ্বলতা": "Brightness", "কনট্রাস্ট": "Contrast",
+    "রঙের গাঢ়ত্ব": "Colour saturation", "হ্যাশট্যাগ": "Hashtag",
+    "থিম": "Theme", "🌙 রাত": "🌙 Night", "🏙️ শহর": "🏙️ City",
+    "লেখার রঙ": "Text colour", "লোকেশন": "Location",
+    "বাংলাদেশ ভ্রমণ": "Bangladesh travel",
+    "ডেক": "Deck", "কেবিন": "Cabin",
+    "নিজের ছবি (ফোনেই থাকবে)": "Your own photo (stays on your phone)",
+    "নিজের ছবি (কার্ডের জন্য, ফোনেই থাকবে)": "Your own photo (for the card, stays on your phone)",
+    "সিনেমার শিরোনাম": "Cinema title", "অভিনয়ে (নাম)": "Starring (name)",
+    "ট্যাগ (কমা দিয়ে, সর্বোচ্চ ৩টি)": "Tags (comma-separated, up to 3)",
+    "আনুমানিক খরচ (৳, ঐচ্ছিক)": "Approximate cost (৳, optional)",
+    "কোথা থেকে শুরু": "Where to start from",
+    "জায়গা বাছুন (ছবি ও নামের জন্য)": "Choose a place (for photo & name)",
+    "জায়গা বাছুন (ছবির জন্য)": "Choose a place (for the photo)",
+    "কবে যাবেন": "When will you go", "পছন্দ": "Preference",
+    "নদী ও হাওর": "River & haor", "ইতিহাস ও ঐতিহ্য": "History & heritage",
+    "খাবার": "Food", "ছবি তোলা": "Photography",
+    "বাজেটের ধারণা": "Budget idea", "বলতে চাই না": "Prefer not to say",
+    "কম বাজেট": "Low budget", "মাঝারি বাজেট": "Medium budget",
+    "আরামদায়ক বাজেট": "Comfortable budget",
+    "আপনার গল্প": "Your story", "লেখকের নাম": "Author's name",
+    "গল্প": "Story", "যাতায়াত": "Transport",
+    "চেকলিস্ট (প্রতি লাইনে একটা)": "Checklist (one per line)",
+    "নোট": "Note", "গতি": "Speed", "ধীরে": "Slow",
+    "স্বাভাবিক": "Normal", "একটু দ্রুত": "A bit fast",
+    "খরচের নাম": "Expense name",
+    # chip / ছোট নোট
+    "📱 ছবি এই ফোনেই থাকবে": "📱 Your photo stays on this phone",
+    "✨ সম্পূর্ণ ফ্রি": "✨ Completely free",
+    "🆘 লগইন ছাড়াই · এক চাপে ৯৯৯": "🆘 No login needed · 999 in one tap",
+    "📱 হিসাব এই ব্রাউজারে সেভ": "📱 The calculation is saved in this browser",
+    "📅 লগইন ছাড়াই চলবে": "📅 Works without login",
+    "🍽️ লগইন ছাড়াই চলবে": "🍽️ Works without login",
+    "🎪 লগইন ছাড়াই চলবে": "🎪 Works without login",
+    "🧭 লগইন ছাড়াই চলবে": "🧭 Works without login",
+    "🎧 লগইন ছাড়াই চলবে": "🎧 Works without login",
+    "🌐 লাইভ আবহাওয়া (Open-Meteo)": "🌐 Live weather (Open-Meteo)",
+    "🌐 মেঘের লাইভ পূর্বাভাসসহ": "🌐 With live cloud forecast",
+    "📱 ছবি ও ভোট এই ব্রাউজারে থাকে": "📱 Photos & votes stay in this browser",
+    "📱 রিমাইন্ডার এই ব্রাউজারে সেভ": "📱 The reminder is saved in this browser",
+    "🌅 আজকের চেক-ইন": "🌅 Today's check-in",
+    "প্রতিদিন একবার, +৫ পয়েন্ট": "Once a day, +5 points",
+    "🛶 টাঙ্গুয়ার হাওর": "🛶 Tanguar Haor", "⚓ পতেঙ্গা": "⚓ Patenga",
+    # hub গ্রুপ / কার্ড ছোট লেখা
+    "🧭 গ্রুপ ০১": "🧭 Group 01", "🌦️ গ্রুপ ০২": "🌦️ Group 02",
+    "🏨 গ্রুপ ০৩": "🏨 Group 03", "📸 গ্রুপ ০৪": "📸 Group 04",
+    "🏆 গ্রুপ ০৫": "🏆 Group 05",
+    "প্ল্যান, রুট ও গাইড": "Plan, Routes & Guides",
+    "আবহাওয়া, আকাশ ও নিরাপত্তা": "Weather, Sky & Safety",
+    "ছবি, কার্ড ও গল্প": "Photos, Cards & Stories",
+    "গ্রেড, র\u200d্যাংক ও খেলা": "Grade, Rank & Games",
+    "বন্ধুদের সঙ্গে": "With Friends",
+    "🧩 ১৫টি টুল": "🧩 15 tools", "🧩 ৬টি টুল": "🧩 6 tools",
+    "🧩 ৩টি টুল": "🧩 3 tools", "🧩 ১৩টি টুল": "🧩 13 tools",
+    "🧩 ১৪টি টুল": "🧩 14 tools", "🧩 ২টি টুল": "🧩 2 tools",
+    "🧭 এই গ্রুপের টুল দেখুন →": "🧭 See tools in this group →",
+    "🌦️ এই গ্রুপের টুল দেখুন →": "🌦️ See tools in this group →",
+    "🏨 এই গ্রুপের টুল দেখুন →": "🏨 See tools in this group →",
+    "📸 এই গ্রুপের টুল দেখুন →": "📸 See tools in this group →",
+    "🏆 এই গ্রুপের টুল দেখুন →": "🏆 See tools in this group →",
+    "⛴️ নদী ভ্রমণ প্ল্যান": "⛴️ River Travel Plan",
+    "লঞ্চ রুট, ঘাট ও আনুমানিক খরচ": "Launch routes, ghats & approximate costs",
+    "🎉 উৎসব ক্যালেন্ডার": "🎉 Festival Calendar",
+    "ছুটি, লম্বা ছুটি ও কাউন্টডাউন": "Holidays, long weekends & countdown",
+    "🧭 স্থানীয় গাইড": "🧭 Local Guide",
+    "জেলার সব লিংক একসাথে": "All the district's links together",
+    "বাংলায় গল্প শুনুন": "Listen to the story in Bangla",
+    "🌦️ আবহাওয়া অ্যালার্ট": "🌦️ Weather Alert",
+    "বৃষ্টি-ঝড়ের সতর্কতা": "Rain & storm warnings",
+    "🌅 সূর্যোদয় টাইমার": "🌅 Sunrise Timer",
+    "🔭 তারা দেখার ম্যাপ": "🔭 Star Map",
+    "চাঁদ, মেঘ আর নক্ষত্রের খবর": "Moon, clouds & stars",
+    "🆘 জরুরি SOS": "🆘 Emergency SOS",
+    "এক চাপে ৯৯৯ ও লোকেশন": "999 & your location in one tap",
+    "ইন্টারনেট ছাড়াই গাইড": "Guides without internet",
+    "🏨 হোটেল তুলনা": "🏨 Hotel Comparison",
+    "দাম পাশাপাশি দেখুন": "See prices side by side",
+    "🧮 খরচ ভাগ": "🧮 Expense Split",
+    "কে কাকে কত দেবেন": "Who pays whom, and how much",
+    "ক্যামেরায় জায়গার গল্প": "The place's story in your camera",
+    "ছবি দিলেই সাজেশন": "Suggestions from your photo",
+    "📸 ছবি প্রতিযোগিতা": "📸 Photo Contest",
+    "সাপ্তাহিক থিমে ছবি ও ভোট": "Weekly theme photos & votes",
+    "সূর্যোদয়-সূর্যাস্তের সময় ও কাউন্টডাউন": "Sunrise & sunset times and countdown",
+    # hub অ্যাকাউন্ট ম্যাপ ছোট টুকরো
+    "ভ্রমণ গ্রেড": "Travel grade", "কুইজের স্কোর": "Quiz score",
+    "ও খেলার ইতিহাস": "and game history", "কার্ডের হিস্ট্রি": "Card history",
+    "ঘোরা জেলা, দেশ ও জেলার ছবি (": "Visited districts, countries & district photos (",
+    "রিওয়ার্ড পয়েন্ট": "Reward points", "ক্যালেন্ডার": "Calendar",
+    "রিভিউ": "Reviews", "ভ্রমণ গল্পের লেখা": "Travel story writing",
+    "জেলা কুইজের স্কোর": "District quiz score",
+    "ক্যাপশন কার্ডের সেটিং": "Caption card settings",
+    "প্যাকিং লিস্টের টিক": "Packing list ticks",
+    "ট্রিপ কার্ডের লেখা": "Trip card text",
+    "সেরা ছবির ভোট-রেটিং": "Best photo votes & ratings",
+    "সপ্তাহের সেরা গল্পের ভোট-রেটিং": "Weekly best story votes & ratings",
+    "সব পোস্টে আমার স্টার রেটিং": "My star ratings on all posts",
+    "জেলা পাসপোর্টের": "District passport", "স্ট্যাম্প,": "stamps,",
+    "জেলা ব্যাজ": "District badges", "বছর ক্যালেন্ডার": "Year calendar",
+    "ভ্রমণ সিনেমা কার্ডের": "Travel cinema card",
+    "লেখা (ছবি ফোনেই থাকে)": "text (photo stays on your phone)",
+    "কুইজ চ্যালেঞ্জের": "Quiz challenge", "খেলা ও স্কোর সেভ": "game & score saved",
+    "(অনুমতিসহ)": "(with permission)",
+    "র\u200d্যাংক বোর্ড ও": "Rank board and", "কুইজ লিগে": "in the quiz league",
+    "নিজের অবস্থান": "your position",
+    "পোস্টে স্টার রেটিং": "Star rating on posts",
+    "দেওয়া, বদলানো ও সরানো": "give, change & remove",
+    "ইমেইল কখনো নয়": "never your email",
+    "অফলাইন প্যাক": "Offline pack", "ছবি প্রতিযোগিতার": "Photo contest",
+    "ছবি-ভোট": "photo & votes", "খরচ ভাগের": "Expense split",
+    "একটার সঙ্গে আরেকটা যুক্ত:": "How they connect:",
+    "স্মার্ট টুলস কীভাবে কাজ করে?": "How do the smart tools work?",
+    # placeholder / aria-label / alt
+    "জায়গা, জেলা বা গাইড খুঁজুন": "Search a place, district or guide",
+    "কক্সবাজার সমুদ্র সৈকত": "Cox's Bazar sea beach",
+    "যেমন: ইমন": "e.g. Emon", "যেমন: নাসিম": "e.g. Nasim",
+    "যেমন: কক্সবাজার, কলাতলী": "e.g. Cox's Bazar, Kolatoli",
+    "যেমন: কক্সবাজার": "e.g. Cox's Bazar",
+    "যেমন: ঢাকা": "e.g. Dhaka",
+    "যেমন: কক্সবাজার ট্রিপ": "e.g. Cox's Bazar trip",
+    "যেমন: সিলেট ট্রিপ": "e.g. Sylhet trip",
+    "যেমন: কুয়াকাটা": "e.g. Kuakata",
+    "যেমন: কক্সবাজার, বাংলাদেশ": "e.g. Cox's Bazar, Bangladesh",
+    "যেমন: সেন্ট মার্টিন": "e.g. Saint Martin",
+    "যেমন: হোটেল": "e.g. Hotel",
+    "যেমন: বাসের টিকিট কাটা আছে": "e.g. Bus ticket is booked",
+    "যেমন: সকালে গেলে ভিড় কম, সূর্যোদয়টা অসাধারণ।": "e.g. Less crowd in the morning, the sunrise is amazing.",
+    "যেমন: শুক্রবার সকালে রওনা দেবো": "e.g. We leave on Friday morning",
+    "যেমন: সমুদ্রের ধারে সেরা বিকেল": "e.g. The best afternoon by the sea",
+    "যেমন: পরিবারসহ ৪ জন": "e.g. 4 people with family",
+    "যেমন: সমুদ্রের কাছে দুইটা দিন": "e.g. Two days by the sea",
+    "যেমন: বই, ওষুধের প্রেসক্রিপশন": "e.g. Book, medicine prescription",
+    "যেমন: সমুদ্রের কাছে মনটা হালকা হয়ে যায়": "e.g. By the sea, the mind feels light",
+    "যেমন: সমুদ্রের ধারে একদিন": "e.g. A day by the sea",
+    "যেমন: রোমাঞ্চ, পরিবার, সূর্যাস্ত": "e.g. Adventure, family, sunset",
+    "যেমন: মেঘের দেশে একটা সকাল": "e.g. A morning in the land of clouds",
+    "যেমন: সমুদ্রের ধারে একটা সুন্দর বিকেল": "e.g. A beautiful afternoon by the sea",
+    "যেমন: হোটেল নূরজাহান, জিন্দাবাজার": "e.g. Hotel Noorjahan, Zindabazar",
+    "যেমন: সকাল ৭টার বাস, সায়েদাবাদ": "e.g. 7am bus, Sayedabad",
+    "নিজের কথায় লিখুন — কী দেখলেন, কেমন লাগল, কী মনে থাকবে…": "Write in your own words — what you saw, how it felt, what you will remember…",
+    "নিজের কথায় ছোট করে গল্পটা লিখুন…": "Write the story briefly in your own words…",
+    "আর যা মনে রাখতে হবে…": "Anything else to remember…",
+    "টিকিট\nহোটেল বুকিং\nপাওয়ার ব্যাংক\nছাতা": "Ticket\nHotel booking\nPower bank\nUmbrella",
+    "AR পোস্টকার্ডের জায়গা": "AR postcard place",
+    "ক্যামেরার ছবি": "Camera photo", "আপলোড করা ছবি": "Uploaded photo",
+    "আপলোড করা ছবির প্রিভিউ": "Preview of the uploaded photo",
+    "আমার বাংলাদেশ র\u200d্যাংক কার্ড": "My Bangladesh Rank card",
+    "ভিড় দেখার জায়গা": "Place to check the crowd",
+    "যাওয়ার সময়": "Time of travel", "ব্যাজ ফিল্টার": "Badge filter",
+    "জেলা ব্যাজ সংগ্রহের শেয়ার কার্ড": "District badge collection share card",
+    "৬৪ জেলা সার্টিফিকেট কার্ড": "64-District Certificate card",
+    "স্ট্যাম্পের জেলা": "District for the stamp",
+    "জেলা পাসপোর্ট শেয়ার কার্ড": "District passport share card",
+    "জেলা কুইজ স্কোর কার্ড": "District quiz score card",
+    "ছুটির ফিল্টার": "Holiday filter",
+    "লোকেশন শেয়ারের সময়": "Location sharing duration",
+    "রিভিউয়ের জায়গা": "Place for the review",
+    "হোটেল সাজানো": "Sort hotels", "ইভেন্টের জেলা": "Event district",
+    "আবহাওয়া রিপোর্টের জেলা": "Weather report district",
+    "আমার সেরা ছবির কার্ড": "My best photo card",
+    "অফলাইন প্যাকের জেলা": "Offline pack district",
+    "ভ্রমণ প্যাকিং লিস্ট কার্ড": "Travel packing list card",
+    "ছবি অ্যালবাম কার্ড": "Photo album card",
+    "প্রতিযোগিতার ছবির প্রিভিউ": "Contest photo preview",
+    "ফিল্টার বেছে নিন": "Choose a filter",
+    "ফিল্টার দেওয়া ছবি": "Filtered photo",
+    "লোকেশন ট্যাগের জায়গা": "Location tag place",
+    "লোকেশন ট্যাগ দেওয়া ছবি": "Photo with location tag",
+    "পোস্টারের থিম": "Poster theme",
+    "ছবি থেকে পোস্টার কার্ড": "Photo to poster card",
+    "ভ্রমণ কুইজ চ্যালেঞ্জ শেয়ার কার্ড": "Travel quiz challenge share card",
+    "নদীপথের রুট": "River route", "যাত্রীর সংখ্যা": "Number of passengers",
+    "ডেক না কেবিন": "Deck or cabin",
+    "রুটের শুরু জেলা": "Route starting district",
+    "তারা দেখার জেলা": "District for stargazing",
+    "তারা দেখার তারিখ": "Stargazing date",
+    "রাতের আকাশের নমুনা ছবি": "Sample photo of the night sky",
+    "সূর্যোদয়ের জেলা": "Sunrise district",
+    "সূর্যোদয়ের তারিখ": "Sunrise date",
+    "সূর্যোদয় দেখার জনপ্রিয় জায়গা": "Popular sunrise spots",
+    "সিনেমা কার্ডের জায়গা": "Cinema card place",
+    "সঙ্গীর গন্তব্য জেলা": "Companion's destination district",
+    "ভ্রমণের পছন্দ": "Travel preference",
+    "ভ্রমণের মুড বাছুন": "Choose your travel mood",
+    "ভ্রমণ কুইজ লিগ কার্ড": "Travel quiz league card",
+    "ভ্রমণ গল্পের কার্ড": "Travel story card",
+    "উইশলিস্টের জায়গা": "Wishlist place",
+    "আমার ভ্রমণ উইশলিস্ট কার্ড": "My travel wishlist card",
+    "ক্যালেন্ডারের বছর": "Calendar year",
+    "ভ্রমণ বছর ক্যালেন্ডারের শেয়ার কার্ড": "Travel year calendar share card",
+    "ভ্রমণ বছর রিক্যাপ কার্ড": "Travel year recap card",
+    "ভয়েস গাইডের জায়গা": "Voice guide place",
+    "ভয়েসের গতি": "Voice speed",
+    "আবহাওয়ার জেলা": "Weather district",
+    "সপ্তাহের সেরা গল্পের কার্ড": "Weekly best story card",
+    "টুলের গ্রুপ": "Tool group",
+    "আমার অ্যাকাউন্টে কী কী থাকে": "What stays in my account",
+    # কুইজ ডেমো (অডিট ২০২৬-১২-২৫)
+    "লগইন ছাড়াই আগে একটা নমুনা প্রশ্ন খেলে দেখুন — স্কোর সেভ হবে না।":
+        "Try one sample question first, without logging in — the score is not saved.",
+    "🎲 নমুনা প্রশ্ন খেলুন (লগইন ছাড়া)": "🎲 Play a sample question (no login)",
+    "কুইজ খেলতে লগইন করুন": "Log in to play the quiz",
+    # যোগাযোগ পেজের মেশানো বাক্য (অডিট 🟡)
+    "ফর্মে কোনো সমস্যা হলে বা কয়েক দিনে উত্তর না পেলে সরাসরি ইমেইল করুন:":
+        "If the form does not work, or you do not get a reply within a few days, email us directly:",
+    "বার্তাটি ইমেইল হয়ে": "Your message will be emailed to",
+    "-এ যাবে।": ".",
+}
+PHRASES.update(TOOL_UI_PHRASES)
+
+TOOL_TEXT_PHRASES = {
+    'কোথায় যাবেন, কবে যাবেন, কীভাবে যাবেন — যাত্রার আগের সব প্ল্যান একসাথে।': 'Where will you go, when will you go, how will you get there — all your pre-trip plans together.',
+    'যেখানে যেতে চান, সেই জায়গাগুলো মাস ও আনুমানিক খরচসহ তালিকায় সাজিয়ে রাখুন। ঘোর…': 'Keep the places you want to visit in a list with the month and approximate cost. Tick them off when done…',
+    'সমুদ্র, পাহাড়, শহর বা পরিবার — ভ্রমণের ধরন বাছলেই সেই অনুযায়ী গোছানোর তালিকা আ…': 'Sea, hill, city or family — pick your trip type and get a packing list to match…',
+    'আজ আপনার মন কেমন? শান্ত, রোমাঞ্চ, পরিবার না বাজেট — মুড বাছলেই সেই অনুযায়ী জায়…': 'How is your mood today? Calm, adventure, family or budget — pick a mood and get places to match…',
+    'কোথা থেকে কোথায় যাবেন বেছে নিন — আনুমানিক দূরত্ব, সময়, পথে পড়তে পারে এমন জেলা…': 'Choose where you are going from and to — approximate distance, time, districts on the way…',
+    'লঞ্চের রুট বেছে ধাপে ধাপে পুরো প্ল্যান বানান — ঘাট, ছাড়ার সময়, যাত্রার সময় আর…': 'Pick a launch route and build the full plan step by step — ghat, departure time, journey time and…',
+    'ঘোরা জায়গায় টিক দিলেই গ্রেড — সেখান থেকেই র\u200d্যাংক, সার্টিফিকেট, ম্যাপ পোস্টার আর রিক্যাপ তৈরি হয়।': 'Tick the places you have visited to get your grade — your rank, certificate, map poster and recap are made from it.',
+    'বাজেট, দিন আর জায়গা বললেই দিন অনুযায়ী হোটেল, যাতায়াত, খাবার ও ঘোরাঘুরির পুরো …': 'Tell us your budget, days and place, and get a day-by-day plan with hotels, transport, food and sightseeing…',
+    'নিজের ছবি দিয়ে কার্ড-পোস্টার বানিয়ে ফেসবুকে শেয়ার করুন — ছবি ফোনেই থাকে।': 'Make a card-poster with your own photo and share it on Facebook — your photo stays on your phone.',
+    '৬৪ জেলার সবগুলোতে ঘোরা জায়গা টিক হলে নামসহ সম্মাননা সার্টিফিকেট পাবেন। সার্টিফি…': 'Tick visited places in all 64 districts to get an honour certificate with your name. The certifi…',
+    'আসল ৬৪ জেলার ম্যাপে ঘোরা জেলাগুলো রঙে ভরে নিজের ম্যাপ পোস্টার বানান — নাম, ঘোরা …': 'Colour your visited districts on the real 64-district map and make your own map poster — name, visited…',
+    'খোলা পাসপোর্টের মতো দুই পাতা — বামে আপনার নাম, ঘোরা জেলা, প্রোগ্রেস, গ্রেড ও পয়…': 'Two pages like an open passport — your name, visited districts, progress, grade and points on the left…',
+    'ঘোরা জেলার রঙিন মেডেল ব্যাজ ফিতা ও মাস-বছরসহ জমবে, বাকি জেলার ধূসর “?” ব্যাজও দে…': 'Colourful medal badges for visited districts collect with ribbons and month-year; grey "?" badges for the rest too…',
+    'এক বছরের সব ভ্রমণ এক কার্ডে — ১২ মাসের রঙিন কার্ডে কোন মাসে কোথায় গেছেন তা আসে …': "All of one year's travel on one card — a colourful 12-month card showing where you went each month…",
+    'ভ্রমণ গ্রেডের আসল টিক থেকে আপনার গ্রেড, পয়েন্ট, ঘোরা জায়গা ও জেলা দেখুন। র\u200d্যা…': 'See your grade, points, visited places and districts from your real Travel Grade ticks. Ra…',
+    'নিজের ছবি দিলেই ফিল্মের ফ্রেমে সিনেমার পোস্টারের মতো কার্ড — জায়গা ও তারিখের পি…': 'Your photo becomes a movie-poster-style card in a film frame — place and date pills…',
+    'নিজের ছবি দিলেই সুন্দর ক্যাপশন, লোকেশন, তারিখ আর হ্যাশট্যাগসহ কার্ড তৈরি। পছন্দে…': 'Your photo becomes a card with a beautiful caption, location, date and hashtags. Choose your favourite…',
+    'ছবির উপর রুট, তারিখ, আনুমানিক খরচ আর সঙ্গে কারা আছেন — সবসহ সুন্দর শেয়ার কার্ড …': 'A beautiful share card with the route, date, approximate cost and who is with you, all on your photo…',
+    '৪টি ছবি থেকে সেরাটা বাছুন — নিজের ছবি আপলোড করতে পারেন (সর্বোচ্চ ৪টি, ছবি ফোনেই …': 'Pick the best of 4 photos — you can upload your own (up to 4, photos stay on your phone…',
+    'নিজের ছবি দিলেই জায়গার নাম, লোকেশন আর উক্তিসহ পোস্টার কার্ড। থিম ও লেখার রঙ বদল…': 'Your photo becomes a poster card with the place name, location and a quote. Theme and text colour can be changed…',
+    'জায়গা বেছে ক্যামেরা চালু করুন — পর্দায় জায়গার নাম, লোকেশন আর ছোট গল্প ভেসে উঠ…': 'Choose a place and turn on the camera — the place name, location and a short story appear on screen…',
+    'পহেলা বৈশাখ, ঈদ, শীতের ছুটি আর সরকারি ছুটি একসাথে — পরের ছুটির কাউন্টডাউন আর লম্…': 'Pahela Baishakh, Eid, winter holidays and public holidays together — countdown to the next holiday and long…',
+    'নিজের ছবিতে সূর্যাস্ত, সমুদ্র, পাহাড় বা সিনেমা ফিল্টার বসিয়ে এক ক্লিকে সুন্দর …': 'Put a sunset, sea, hill or cinema filter on your photo and make it beautiful in one click…',
+    'এক বছরে নতুন ঘোরা জায়গা, জেলা, পাওয়া পয়েন্ট আর সেরা স্মৃতি এক কার্ডে। হিসাব আ…': 'New places and districts visited in one year, points earned and your best memory on one card. The count comes from…',
+    'যাওয়ার আগে আবহাওয়া দেখুন, সূর্যোদয়-তারা দেখার সময় জানুন, বিপদে SOS।': 'Check the weather before you go, know sunrise and stargazing times, and SOS in an emergency.',
+    'জেলা বাছলেই এখনকার তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাস আর আজ-কালকের সতর্কতা — যাও…': 'Pick a district for the current temperature, chance of rain, wind and today-tomorrow warnings — before you go…',
+    'যাওয়ার আগে জেলার তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাস আর সূর্যোদয়-সূর্যাস্ত দেখে…': "Check the district's temperature, chance of rain, wind and sunrise-sunset before you go…",
+    'জেলা ও তারিখ বাছলেই সূর্যোদয়-সূর্যাস্তের আনুমানিক সময়, গোল্ডেন আওয়ার আর লাইভ …': 'Pick a district and date for approximate sunrise-sunset times, golden hour and a live countdown…',
+    'কোন রাতে তারা সবচেয়ে ভালো দেখা যাবে? চাঁদের আলো, মেঘের পূর্বাভাস আর এই মাসে আকা…': 'Which night will the stars look best? Moonlight, cloud forecast and which constellations are in the sky this month…',
+    'যাওয়ার আগে জেলা বেছে অফলাইন প্যাক সেভ করে রাখুন — জেলা গাইড, জায়গার গাইড, ম্যা…': 'Before you go, pick a district and save an offline pack — district guide, place guides, maps…',
+    'বিপদে এক চাপে কল করুন, নিজের লোকেশন পাঠান, কাছের হাসপাতাল খুঁজুন।…': 'In an emergency, call in one tap, send your location, find a nearby hospital.…',
+    'থাকার জায়গা বাছুন, বন্ধুদের খরচ ভাগ করুন, বাজেট পেরোলেই খবর পান।': 'Choose where to stay, split costs with friends, and get alerted when you cross your budget.',
+    'জেলা ও বাজেট বেছে হোটেল দেখুন, পছন্দের সর্বোচ্চ ৩টা যোগ করে পাশাপাশি তুলনা করুন …': 'Pick a district and budget to see hotels, add up to 3 favourites and compare them side by side…',
+    'মোট বাজেট আর একে একে খরচ লিখুন — ৭০%, ৯০% ও ১০০% পেরোলেই প্রোগ্রেস বার ও অ্যালার…': 'Write your total budget and each expense — progress bar and alerts at 70%, 90% and 100%…',
+    'ট্রিপের কথা আর লাইভ লোকেশন — শুধু আমন্ত্রিত, লগইন করা বন্ধুদের সঙ্গে।': 'Trip talk and live location — only with invited, logged-in friends.',
+    '👨\u200d👩\u200d👧\u200d👦 গ্রুপ ট্রিপ ও ডায়েরি →': '👨\u200d👩\u200d👧\u200d👦 Group trip & diary →',
+    'কে কত টাকা দিয়েছেন লিখুন — মোট খরচ, জনপ্রতি ভাগ আর কে কাকে কত দেবেন, হিসাব নিজে…': 'Write who paid how much — total cost, per-person share and who pays whom, worked out for you…',
+    '🔐 লেখা অ্যাকাউন্টে সেভ · 📱 ছবি ফোনেই থাকবে · খরচ আনুমানিক': '🔐 Writing saved to your account · 📱 Photo stays on your phone · Costs are approximate',
+    'নিজের বাজেট (ঐচ্ছিক, ৳)': 'Your own budget (optional, ৳)',
+    'বাজেট, দিন আর জায়গা বললেই দিন অনুযায়ী হোটেল, যাতায়াত, খাবার ও ঘোরাঘুরির পুরো প্ল্যান সাজিয়ে দেবে। কোনো বাইরের API লাগে না — সাইটের নিজের জায়গা ও হোটেলের তথ্য থেকেই হিসাব হয়, সব খরচ আনুমানিক।': "Tell us your budget, days and place, and get a full day-by-day plan with hotels, transport, food and sightseeing. No outside API is needed — it is worked out from this site's own place and hotel information, and all costs are approximate.",
+    '🧮 খরচ আনুমানিক — যাওয়ার আগে যাচাই করুন': '🧮 Costs are approximate — verify before you go',
+    'জায়গা বেছে ক্যামেরা চালু করুন — পর্দায় জায়গার নাম, লোকেশন আর ছোট গল্প ভেসে উঠবে। কার্ড ডাউনলোড/শেয়ার করলে ছবির ওপর লোগো ও vromonargolpo.com থাকবে (বদলানো যাবে না)। ক্যামেরা না থাকলে ছবি আপলোড করুন। ছবি সার্ভারে যায় না।': 'Choose a place and turn on the camera — the place name, location and a short story appear on screen. When you download/share the card, the logo and vromonargolpo.com stay on the photo (cannot be changed). If you have no camera, upload a photo. Your photo is never sent to a server.',
+    'ভ্রমণ গ্রেডের আসল টিক থেকে আপনার গ্রেড, পয়েন্ট, ঘোরা জায়গা ও জেলা দেখুন। র\u200d্যাংক বোর্ডে যোগ দেওয়া থাকলে সাপ্তাহিক ও সবমিলিয়ে অবস্থানও আসবে — বানানো র\u200d্যাংক দেখানো হয় না।': 'See your grade, points, visited places and districts from your real Travel Grade ticks. If you have joined the rank board, your weekly and overall position appears too — no made-up rank is shown.',
+    '🔐 গ্রেড অ্যাকাউন্ট থেকে · বোর্ডে যোগ দিলে নাম-ছবি-পয়েন্ট সবাই দেখবে': '🔐 Grade from your account · If you join the board, everyone sees your name, photo and points',
+    'ট্রিপের তারিখ বন্ধুদের এক ক্লিকে পাঠান — লিংক খুললেই ট্রিপটা দেখা যাবে, Google Calendar বা ফোনের ক্যালেন্ডার ফাইলেও যোগ করা যাবে।': 'Send your trip dates to friends in one click — opening the link shows the trip, and it can be added to Google Calendar or a phone calendar file.',
+    '🔐 অ্যাকাউন্টে সেভ · 🔗 লিংকে বন্ধুদের পাঠান': '🔐 Saved to your account · 🔗 Send to friends by link',
+    'লিংকের ভেতরেই ট্রিপের তথ্য থাকে — শুধু পরিচিত বন্ধুদের পাঠান। ক্যালেন্ডার ফাইলে আগের দিনের রিমাইন্ডারও থাকে।': 'The trip information is inside the link itself — send it only to friends you know. The calendar file also has a reminder for the day before.',
+    'জায়গা, তারিখ আর সময় বাছলেই কতটা ভিড় হতে পারে তার আনুমানিক ধারণা — কখন গেলে কম ভিড় পাবেন, বুঝে নিন।': 'Pick a place, date and time for an approximate idea of how crowded it may be — work out when to go for less crowd.',
+    '👥 আনুমানিক ধারণা — লাইভ তথ্য নয়': '👥 An approximate idea — not live information',
+    'ঘোরা জেলার রঙিন মেডেল ব্যাজ ফিতা ও মাস-বছরসহ জমবে, বাকি জেলার ধূসর “?” ব্যাজও দেখা যাবে — মোট ৬৪ জেলা। ব্যাজ আসে আসল তথ্য থেকে: প্রোফাইলের ঘোরা জেলা, ভ্রমণ গ্রেডের টিক (তারিখসহ) আর জেলা পাসপোর্টের স্ট্যাম্প — বানানো ব্যাজ দেখানো হয় না। সংগ্রহের কার্ড ডাউনলোড করে ফেসবুকে শেয়ার করুন — লোগো ও vromonargolpo.com…': 'Colourful medal badges for visited districts collect with ribbons and month-year, and grey "?" badges show for the remaining districts — 64 districts in total. Badges come from real information: your profile\'s visited districts, Travel Grade ticks (with dates) and district passport stamps — no made-up badges are shown. Download the collection card and share it on Facebook — logo and vromonargolpo.com…',
+    '🔐 ব্যাজ অ্যাকাউন্টের ঘোরা জেলা ও গ্রেডের টিক থেকে তৈরি': "🔐 Badges are made from your account's visited districts and grade ticks",
+    '💾 কার্ডের নাম এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে। ব্যাজ নিজে নিজে আসে ঘোরা জেলা থেকে।': '💾 The card name is saved in this browser — log in and it is saved to your account too. Badges come automatically from visited districts.',
+    '৬৪ জেলার সবগুলোতে ঘোরা জায়গা টিক হলে নামসহ সম্মাননা সার্টিফিকেট পাবেন। সার্টিফিকেটের ভেতরে প্রদানকারী হিসেবে ভ্রমণ আর গল্পের মেইন লোগো থাকবে। শেষ না হলে অগ্রগতির কার্ড দেখাবে — সম্পন্ন বলে দাবি করা হবে না।': 'Tick visited places in all 64 districts to get an honour certificate with your name. The certificate carries the main Vromon Ar Golpo logo as the issuer. If you have not finished, it shows a progress card — it will not claim completion.',
+    '🔐 গ্রেড অ্যাকাউন্ট থেকে তৈরি হয়': '🔐 Made from your account grade',
+    'খোলা পাসপোর্টের মতো দুই পাতা — বামে আপনার নাম, ঘোরা জেলা, প্রোগ্রেস, গ্রেড ও পয়েন্ট; ডানে ঘোরা জেলার গোল স্ট্যাম্প মাস-বছরসহ। স্ট্যাম্প আসে আসল তথ্য থেকে: প্রোফাইলের ঘোরা জেলা, ভ্রমণ গ্রেডের টিক (তারিখসহ), আর নিচে নিজে যোগ করা স্ট্যাম্প — বানানো জেলা দেখানো হয় না। পাসপোর্ট কার্ড ডাউনলোড করে ফেসবুকে শেয়ার করুন —…': "Two pages like an open passport — your name, visited districts, progress, grade and points on the left; round stamps for visited districts with month-year on the right. Stamps come from real information: your profile's visited districts, Travel Grade ticks (with dates), and stamps you add below yourself — no made-up districts are shown. Download the passport card and share it on Facebook —…",
+    '🔐 স্ট্যাম্প অ্যাকাউন্টের ঘোরা জেলা ও গ্রেডের টিক থেকে · নিজের স্ট্যাম্প অ্যাকাউন্টে সেভ': "🔐 Stamps from your account's visited districts and grade ticks · Your own stamps saved to your account",
+    '💾 নিজের স্ট্যাম্প ও নাম এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Your own stamps and name are saved in this browser — log in and they are saved to your account too.',
+    'সাইটের আসল জায়গার ছবি দেখে বলুন — এটি কোন জেলায়? ১০ প্রশ্নের রাউন্ড, ধারা 🔥 আর সেরা স্কোর সেভ থাকবে। উত্তরের পর জায়গার গাইডের লিংকও পাবেন। সাজেক ও বান্দরবান কুইজে রাখা হয়নি।': 'Look at a real place photo from this site and say — which district is it in? A 10-question round, a 🔥 streak and your best score are saved. After answering, you also get a link to the place guide. Sajek and Bandarban are not kept in the quiz.',
+    '🔐 স্কোর অ্যাকাউন্টে সেভ (লগইন থাকলে)': '🔐 Score saved to your account (when logged in)',
+    '💾 উইশলিস্ট, ক্যাপশনের সেটিং ও জেলা কুইজের স্কোর এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Your wishlist, caption settings and district quiz score are saved in this browser — log in and they are saved to your account too.',
+    'বিপদে এক চাপে কল করুন, নিজের লোকেশন পাঠান, কাছের হাসপাতাল খুঁজুন।': 'In an emergency, call in one tap, send your location, find a nearby hospital.',
+    'লোকেশন শুধু আপনি পাঠালেই যাবে — আমরা সেভ রাখি না। সব জরুরি নম্বর দেখতে': 'Your location only goes when you send it — we do not save it. To see all emergency numbers, visit the',
+    'কে কত টাকা দিয়েছেন লিখুন — মোট খরচ, জনপ্রতি ভাগ আর কে কাকে কত দেবেন, হিসাব নিজে নিজে হবে।': 'Write who paid how much — total cost, per-person share and who pays whom, worked out automatically.',
+    'হিসাব এই ব্রাউজারেই সেভ থাকে, সার্ভারে যায় না।': 'The calculation is saved in this browser only; it does not go to a server.',
+    'পহেলা বৈশাখ, ঈদ, শীতের ছুটি আর সরকারি ছুটি একসাথে — পরের ছুটির কাউন্টডাউন আর লম্বা ছুটির প্ল্যানসহ।': 'Pahela Baishakh, Eid, winter holidays and public holidays together — with a countdown to the next holiday and long-holiday plans.',
+    'জেলা বাছলেই সেই জেলার বিখ্যাত খাবার, কোথায় পাবেন আর কোন মৌসুমে ভালো — সঙ্গে জিআই পণ্যের চিহ্ন।': 'Pick a district for its famous food, where to find it and which season is best — with GI product marks.',
+    '🍽️ মানচিত্রে সব জেলার খাবার দেখুন →': "🍽️ See every district's food on the map →",
+    'নিজের গ্রেড দিয়ে সুন্দর চ্যালেঞ্জ কার্ড বানান আর লিংক পাঠান — বন্ধু লিংক খুলে নিজের গ্রেড দিলেই দুজনের তুলনা ও বিজয়ী দেখা যাবে।': 'Make a beautiful challenge card with your grade and send the link — when your friend opens it and enters their grade, you see the comparison and the winner.',
+    'নিজের ভ্রমণ গ্রেড, পয়েন্ট আর ঘোরা জায়গা দিয়ে বন্ধুকে চ্যালেঞ্জ পাঠান — বন্ধু লিংক খুলে নিজের তথ্য দিলেই তুলনা দেখা যাবে।': 'Send a challenge to a friend with your travel grade, points and visited places — when your friend opens the link and enters their information, you see the comparison.',
+    'ট্রিপে বন্ধুদের সঙ্গে এক ম্যাপে অবস্থান দেখুন। রুম বানিয়ে আমন্ত্রণ লিংক পাঠান — বন্ধু লগইন করে অনুমতি দিলেই দুজনের লাইভ অবস্থান দেখা যাবে।': "See everyone's position on one map with friends on a trip. Create a room and send the invite link — when your friend logs in and gives permission, you both see live positions.",
+    '👤 লগইন + অনুমতি লাগবে · শেয়ার বন্ধ করলেই অবস্থান মুছে যায়': '👤 Login + permission needed · Position is deleted when sharing stops',
+    '🔒 শুধু আমন্ত্রিত বন্ধুরাই (রুম কোড জানা, লগইন করা) আপনার অবস্থান দেখতে পারবেন। শেয়ার বন্ধ করলেই অবস্থান মুছে যাবে। লিংক অপরিচিত কাউকে পাঠাবেন না।': '🔒 Only invited friends (who know the room code and are logged in) can see your position. When sharing stops, the position is deleted. Do not send the link to strangers.',
+    'ট্রিপের সব কথা এক জায়গায় — রুম বানিয়ে আমন্ত্রণ লিংক পাঠান, বন্ধুরা লগইন করে এ…': 'All your trip talk in one place — create a room and send the invite link, friends log in and…',
+    'নিজের বা বন্ধুর ভ্রমণ অভিজ্ঞতা রেটিংসহ লিখে রাখুন, লিংক পাঠালে বন্ধুর সংগ্রহেও যোগ হবে। বানানো রিভিউ দেখানো হয় না।': "Write down your own or a friend's travel experience with a rating; sending the link adds it to your friend's collection too. No made-up reviews are shown.",
+    '🔐 অ্যাকাউন্টে সেভ · 🔗 লিংকে বন্ধুর রিভিউ যোগ হয়': "🔐 Saved to your account · 🔗 A friend's review is added by link",
+    '💾 ক্যালেন্ডার, বাজেট ও রিভিউ এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Calendar, budget and reviews are saved in this browser — log in and they are saved to your account too.',
+    'ট্রিপের সব কথা এক জায়গায় — রুম বানিয়ে আমন্ত্রণ লিংক পাঠান, বন্ধুরা লগইন করে একই রুমে চ্যাট করবে। প্রোফাইল ছবি ও নামসহ মেসেজ আসবে, নিজের মেসেজ মুছতেও পারবেন।': 'All your trip talk in one place — create a room and send the invite link, and friends log in and chat in the same room. Messages come with profile photo and name, and you can delete your own messages.',
+    '👤 লগইন লাগবে · শুধু আমন্ত্রিত বন্ধুরা': '👤 Login needed · Invited friends only',
+    'নতুন রুম বানান অথবা বন্ধুর দেওয়া রুম কোড বসিয়ে যোগ দিন।': 'Create a new room, or join by entering the room code your friend gave you.',
+    'চ্যাট করতে লগইন লাগবে। আমন্ত্রণ লিংক/রুম কোড শুধু পরিচিত বন্ধুদেরই পাঠান — কোড জানলে লগইন করা যে কেউ রুমে ঢুকতে পারবে। ব্যক্তিগত তথ্য (পাসওয়ার্ড, বিকাশ পিন) চ্যাটে দেবেন না।': 'You need to log in to chat. Send the invite link/room code only to friends you know — anyone logged in who knows the code can enter the room. Do not share personal information (password, bKash PIN) in chat.',
+    'ট্রিপে বন্ধুদের সঙ্গে এক ম্যাপে অবস্থান দেখুন। রুম বানিয়ে আমন্ত্রণ লিংক পাঠান —…': "See everyone's position on one map with friends on a trip. Create a room and send the invite link —…",
+    'জেলা ও বাজেট বেছে হোটেল দেখুন, পছন্দের সর্বোচ্চ ৩টা যোগ করে পাশাপাশি তুলনা করুন — দাম, এলাকা, ফোন আর ম্যাপ একসাথে।': 'Pick a district and budget to see hotels, add up to 3 favourites and compare them side by side — price, area, phone and map together.',
+    '🏨 দাম আনুমানিক — বুকের আগে ফোনে যাচাই করুন': '🏨 Prices are approximate — verify by phone before booking',
+    '৳২,০০০ পর্যন্ত': 'Up to ৳2,000',
+    '৳৪,০০০ পর্যন্ত': 'Up to ৳4,000',
+    '৳৭,০০০ পর্যন্ত': 'Up to ৳7,000',
+    '৳১২,০০০ পর্যন্ত': 'Up to ৳12,000',
+    'দাম আনুমানিক ও মৌসুম অনুযায়ী বদলায় — বুক করার আগে ফোনে যাচাই করে নিন। সাজেক বর্তমানে পর্যটকদের জন্য বন্ধ; সেখানকার হোটেলে এখন বুক/টাকা দেবেন না। সব হোটেল দেখতে': 'Prices are approximate and change with the season — verify by phone before booking. Sajek is currently closed to tourists; do not book or pay hotels there now. To see all hotels, visit the',
+    'ভ্রমণের তারিখের আশেপাশে সরকারি ছুটি ও উৎসবের দিন কোনগুলো, আর সেই জেলায় গেলে কী দেখবেন — একসাথে দেখুন।': 'See which public holidays and festival days fall around your travel dates, and what to see in that district — together.',
+    'জেলা বাছলেই সেই জেলার গাইড, দর্শনীয় জায়গা, হোটেল আর খাবারের লিংক একসাথে — সঙ্গে গাইড নেওয়ার আগে যাচাইয়ের তালিকা।': 'Pick a district for its guide, places to visit, hotel and food links together — with a checklist to verify before taking a guide.',
+    'আমরা এখনো যাচাই করা ব্যক্তিগত গাইডের তালিকা প্রকাশ করিনি — তাই কারো নাম/রেটিং বানিয়ে দেখাই না। গাইড নিলে পরিচয়, মোট খরচ ও সময় আগেই লিখিতভাবে ঠিক করুন, অগ্রিম টাকা সাবধানে দিন। আপনি স্থানীয় গাইড হলে বা গাইড খুঁজলে': "We have not yet published a list of verified personal guides — so we do not show anyone's made-up name/rating. If you take a guide, fix their identity, total cost and time in writing beforehand, and be careful with advance money. If you are a local guide or are looking for one, let us know via the",
+    'থেকে জানান — যাচাইয়ের পর তালিকায় যোগ করা হবে।': 'page — after verification it will be added to the list.',
+    'যাওয়ার আগে জেলার তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাস আর সূর্যোদয়-সূর্যাস্ত দেখে নিন। আগামী ১৫ দিনের যেকোনো তারিখ বাছা যাবে।': "Check the district's temperature, chance of rain, wind and sunrise-sunset before you go. You can pick any date in the next 15 days.",
+    '৪টি ছবি থেকে সেরাটা বাছুন — নিজের ছবি আপলোড করতে পারেন (সর্বোচ্চ ৪টি, ছবি ফোনেই থাকবে), রেটিং দিন, আর ভোটের লিংক বন্ধুদের পাঠান। বন্ধু বেছে ফেরত লিংক পাঠালেই ভোট যোগ হবে। সেরা ছবির কার্ড ডাউনলোড করে ফেসবুকে শেয়ার করুন — লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)। লগইন থাকলে জায়গা, ক্যাপশন, রেটিং ও ভোট…': 'Pick the best of 4 photos — you can upload your own (up to 4, photos stay on your phone), give ratings, and send the voting link to friends. When a friend chooses and sends back the return link, the vote is added. Download the best-photo card and share it on Facebook — the logo and vromonargolpo.com stay on the card (cannot be changed). When logged in, place, caption, ratings and votes…',
+    '🔐 ভোট-রেটিং অ্যাকাউন্টে সেভ · 📱 ছবি ফোনেই থাকবে · 🔗 ভোটের লিংক': '🔐 Votes & ratings saved to your account · 📱 Photos stay on your phone · 🔗 Voting link',
+    '💾 জায়গা, ক্যাপশন, রেটিং ও ভোট এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে। নিজের ছবি ফোনেই থাকে।': '💾 Place, caption, ratings and votes are saved in this browser — log in and they are saved to your account too. Your own photos stay on your phone.',
+    'আসল ৬৪ জেলার ম্যাপে ঘোরা জেলাগুলো রঙে ভরে নিজের ম্যাপ পোস্টার বানান — নাম, ঘোরা জেলা আর বাংলাদেশ সম্পন্ন শতাংশসহ ডাউনলোড করে শেয়ার করুন।': 'Colour your visited districts on the real 64-district map and make your own map poster — download and share it with your name, visited districts and your Bangladesh completion percentage.',
+    '🔐 ঘোরা জেলা অ্যাকাউন্ট থেকে আসে': '🔐 Visited districts come from your account',
+    '💾 মুড ও ম্যাপের সেটিং এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Mood and map settings are saved in this browser — log in and they are saved to your account too.',
+    'ছবির উপর রুট, তারিখ, আনুমানিক খরচ আর সঙ্গে কারা আছেন — সবসহ সুন্দর শেয়ার কার্ড বানান। নিজের ছবি দিতে পারেন, ছবি ফোনেই থাকবে; লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)। খরচ নিজে না দিলে গাইডের আনুমানিক খরচ আসবে।': "Make a beautiful share card with the route, date, approximate cost and who is with you, all on your photo. You can use your own photo; it stays on your phone. The logo and vromonargolpo.com stay on the card (cannot be changed). If you do not enter a cost, the guide's approximate cost appears.",
+    '💾 প্যাকিংয়ের টিক ও ট্রিপ কার্ডের লেখা এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Packing ticks and trip card text are saved in this browser — log in and they are saved to your account too.',
+    'যাওয়ার আগে জেলা বেছে অফলাইন প্যাক সেভ করে রাখুন — জেলা গাইড, জায়গার গাইড, ম্যাপ, খাবার ম্যাপ ও জরুরি নম্বর ইন্টারনেট ছাড়াই এই ব্রাউজারে খুলবে।': 'Before you go, pick a district and save an offline pack — the district guide, place guides, map, food map and emergency numbers will open in this browser without internet.',
+    '📱 অফলাইন প্যাক এই ব্রাউজারে সেভ': '📱 Offline pack saved in this browser',
+    'ব্রাউজারের ডেটা মুছলে অফলাইন সেভও মুছে যাবে। যাত্রার আগে সর্বশেষ তথ্য যাচাই করে নিন।': 'If you clear your browser data, the offline save is deleted too. Verify the latest information before your journey.',
+    'সমুদ্র, পাহাড়, শহর বা পরিবার — ভ্রমণের ধরন বাছলেই সেই অনুযায়ী গোছানোর তালিকা আসবে। টিক দিলে প্রোগ্রেস বার বাড়বে, নিজের জিনিসও যোগ করা যাবে। লগইন থাকলে টিক অ্যাকাউন্টে সেভ থাকবে।': 'Sea, hill, city or family — pick your trip type and get a packing list to match. Ticking items grows the progress bar, and you can add your own items. When logged in, ticks stay saved to your account.',
+    '🔐 টিক অ্যাকাউন্টে সেভ (লগইন থাকলে)': '🔐 Ticks saved to your account (when logged in)',
+    'ট্রিপের সর্বোচ্চ ৬টি ছবি এক সুন্দর অ্যালবাম কার্ডে সাজিয়ে ডাউনলোড/শেয়ার করুন। ছবি ফোনেই থাকে, সার্ভারে যায় না।': 'Arrange up to 6 trip photos on one beautiful album card and download/share it. Photos stay on your phone; they do not go to a server.',
+    'কার্ডে ভ্রমণ আর গল্প ও vromonargolpo.com থাকবে (বদলানো যাবে না)।': 'The card carries Vromon Ar Golpo and vromonargolpo.com (cannot be changed).',
+    'নিজের ছবি দিলেই সুন্দর ক্যাপশন, লোকেশন, তারিখ আর হ্যাশট্যাগসহ কার্ড তৈরি। পছন্দের ক্যাপশন বাছুন বা নতুন ক্যাপশন আনুন — ছবি ফোনেই থাকবে, লোগো ও vromonargolpo.com কার্ডে থাকবে (বদলানো যাবে না)।': 'Your photo becomes a card with a beautiful caption, location, date and hashtags. Choose a favourite caption or get a new one — your photo stays on your phone, and the logo and vromonargolpo.com stay on the card (cannot be changed).',
+    '🔐 সেটিং অ্যাকাউন্টে সেভ · 📱 ছবি ফোনেই থাকবে': '🔐 Settings saved to your account · 📱 Photo stays on your phone',
+    'প্রতি সপ্তাহে নতুন থিম — নিজের সেরা ভ্রমণের ছবি জমা দিন, ভোট দিন, আর লোগোসহ শেয়ার কার্ড বানিয়ে ফেসবুকে পোস্ট করুন।': 'A new theme every week — submit your best travel photo, vote, and make a share card with the logo to post on Facebook.',
+    'ছবি ও ভোট এখন এই ব্রাউজারেই সেভ থাকে, সার্ভারে যায় না। শেয়ার কার্ড ফেসবুক গ্রুপে পোস্ট করলে বন্ধুরা সেখানেই ভোট দিতে পারবে — কার্ডে লোগো ও vromonargolpo.com থাকবে, বদলানো যাবে না। নিজের তোলা ছবিই জমা দিন।': 'Photos and votes are saved in this browser for now; they do not go to a server. If you post the share card in the Facebook group, friends can vote there — the logo and vromonargolpo.com stay on the card and cannot be changed. Submit only photos you took yourself.',
+    'নিজের ছবিতে সূর্যাস্ত, সমুদ্র, পাহাড় বা সিনেমা ফিল্টার বসিয়ে এক ক্লিকে সুন্দর করুন — তারপর ডাউনলোড/শেয়ার। ছবি আপনার ফোনেই থাকবে, নিচে vromonargolpo.com থাকবে।': 'Put a sunset, sea, hill or cinema filter on your photo and make it beautiful in one click — then download/share. Your photo stays on your phone, with vromonargolpo.com below.',
+    'নিজের ছবিতে জায়গার নাম, জেলা, তারিখ ও হ্যাশট্যাগ বসিয়ে ডাউনলোড/শেয়ার করুন। ছবি ফোনেই থাকে, সার্ভারে যায় না।': 'Put the place name, district, date and hashtags on your photo and download/share it. Your photo stays on your phone; it does not go to a server.',
+    'ছবির নিচে ভ্রমণ আর গল্প ও vromonargolpo.com থাকবে (বদলানো যাবে না)।': 'Vromon Ar Golpo and vromonargolpo.com stay below the photo (cannot be changed).',
+    'নিজের ছবি দিলেই জায়গার নাম, লোকেশন আর উক্তিসহ পোস্টার কার্ড। থিম ও লেখার রঙ বদলানো যাবে; লোগো ও vromonargolpo.com থাকবে (বদলানো যাবে না)। ছবি ফোনেই থাকে। আরও ফন্ট-লেআউট চাইলে পুরো পোস্টার টুল ব্যবহার করুন।': 'Your photo becomes a poster card with the place name, location and a quote. Theme and text colour can be changed; the logo and vromonargolpo.com stay (cannot be changed). Your photo stays on your phone. For more fonts and layouts, use the full poster tool.',
+    '💾 নাম ও পোস্টারের সেটিং এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Name and poster settings are saved in this browser — log in and they are saved to your account too.',
+    'জায়গার ছবি আপলোড করুন — সাইটের ২৮২টি জায়গার ছবির সঙ্গে মিলিয়ে সবচেয়ে কাছাকাছি জায়গাগুলো সাজেশন দেবে, গাইডের লিংকসহ। ছবি আপনার ফোনেই থাকবে।': "Upload a photo of a place — it is matched against this site's 282 place photos and suggests the closest places, with guide links. Your photo stays on your phone.",
+    'বন্ধু বনাম বন্ধু — সাইটের নিজের ৪৮০টি প্রশ্ন থেকে ১০টি প্রশ্ন, ২ মিনিট। নিজে খেলে চ্যালেঞ্জ লিংক বন্ধুকে পাঠান; বন্ধু হুবহু একই ১০টি প্রশ্ন একই অপশন-ক্রমে খেলে ফেরত লিংক পাঠালেই দুজনের স্কোর VS প্যানেলে ও শেয়ার কার্ডে দেখা যাবে — কে বেশি জানে বাংলাদেশ? লগইন থাকলে নাম, ছবি ও চ্যালেঞ্জের ইতিহাস অ্যাকাউন্টে সেভ…': "Friend vs friend — 10 questions from this site's own 480 questions, in 2 minutes. Play yourself and send the challenge link to a friend; when your friend plays exactly the same 10 questions in the same option order and sends back the return link, both scores appear on the VS panel and share card — who knows Bangladesh better? When logged in, name, photo and challenge history are saved to your account…",
+    '🔐 ইতিহাস অ্যাকাউন্টে সেভ (লগইন থাকলে) · 🔗 চ্যালেঞ্জ লিংক বন্ধুকে পাঠান': '🔐 History saved to your account (when logged in) · 🔗 Send the challenge link to a friend',
+    '💾 নাম ও চ্যালেঞ্জের ইতিহাস এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Name and challenge history are saved in this browser — log in and they are saved to your account too.',
+    'লঞ্চের রুট বেছে ধাপে ধাপে পুরো প্ল্যান বানান — ঘাট, ছাড়ার সময়, যাত্রার সময় আর আনুমানিক খরচসহ। তথ্য সাইটের লঞ্চ পেজ থেকেই আসে।': "Pick a launch route and build the full plan step by step — with ghat, departure time, journey time and approximate cost. The information comes from this site's launch page.",
+    '⛴️ ভাড়া আনুমানিক — ঘাটে যাচাই করুন': '⛴️ Fares are approximate — verify at the ghat',
+    'কোথা থেকে কোথায় যাবেন বেছে নিন — আনুমানিক দূরত্ব, সময়, পথে পড়তে পারে এমন জেলা আর গন্তব্যের দর্শনীয় জায়গা একসাথে দেখুন।': 'Choose where you are going from and to — see the approximate distance, time, districts that may fall on the way, and places to visit at the destination, together.',
+    '🗺️ দূরত্ব-সময় আনুমানিক — যাচাই করুন': '🗺️ Distance & time are approximate — please verify',
+    'কোন রাতে তারা সবচেয়ে ভালো দেখা যাবে? চাঁদের আলো, মেঘের পূর্বাভাস আর এই মাসে আকাশে কোন নক্ষত্র থাকবে — একসাথে দেখুন।': 'Which night will the stars look best? See moonlight, cloud forecast and which constellations will be in the sky this month — together.',
+    'তারা দেখার ভালো জায়গা: সেন্ট মার্টিন, টাঙ্গুয়ার হাওর, নিঝুম দ্বীপ, কুয়াকাটা, সুন্দরবনের আশপাশ — শহরের আলো থেকে যত দূরে, তত ভালো।': 'Good places for stargazing: Saint Martin, Tanguar Haor, Nijhum Island, Kuakata, around the Sundarbans — the farther from city lights, the better.',
+    'জেলা ও তারিখ বাছলেই সূর্যোদয়-সূর্যাস্তের আনুমানিক সময়, গোল্ডেন আওয়ার আর লাইভ কাউন্টডাউন — ছবি তোলার সেরা মুহূর্ত মিস হবে না।': 'Pick a district and date for approximate sunrise-sunset times, golden hour and a live countdown — you will not miss the best moment for photos.',
+    'নিজের ছবি দিলেই ফিল্মের ফ্রেমে সিনেমার পোস্টারের মতো কার্ড — জায়গা ও তারিখের পিল, গ্লো-রিংসহ প্লে বাটন, বড় শিরোনাম, সোনালি বাঁকা দাগ, “অভিনয়ে” নাম, ট্যাগ আর নিচে আনুমানিক খরচ-দিন-শুরুর জায়গার গ্লাস স্ট্যাট বার। নিজের ছবি না দিলে বেছে নেওয়া জায়গার আসল ছবি (ক্রেডিটসহ) বসবে; ছবি ফোনেই থাকবে। কার্ড ডাউনলোড করে…': 'Your photo becomes a movie-poster-style card in a film frame — place and date pills, a play button with a glow ring, a big title, a golden curved line, a "starring" name, tags, and a glass stat bar below with approximate cost, days and starting place. If you do not use your own photo, the chosen place\'s real photo (with credit) is used; your photo stays on your phone. Download the card and…',
+    'আনুমানিক খরচ (৳, ঐচ্ছিক)': 'Approximate cost (৳, optional)',
+    '💾 কার্ডের লেখা এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে। নিজের ছবি ফোনেই থাকে।': '💾 Card text is saved in this browser — log in and it is saved to your account too. Your own photo stays on your phone.',
+    'নিজের প্ল্যান দিয়ে আমন্ত্রণ লিংক বানিয়ে বন্ধুকে পাঠান — বন্ধু লিংক খুলে নিজের প্ল্যান দিলে দুজনের মিলের শতাংশ দেখাবে। ভুয়া প্রোফাইল নেই, কোনো তথ্য সার্ভারে সেভ হয় না।': 'Make an invite link with your own plan and send it to a friend — when your friend opens the link and enters their plan, it shows your match percentage. There are no fake profiles, and no information is saved on a server.',
+    '🔗 লিংক পাঠিয়ে বন্ধুর প্ল্যানের সঙ্গে মিল': "🔗 Send a link to match with a friend's plan",
+    'লিংকের ভেতরেই আপনার প্ল্যান থাকে — শুধু পরিচিত বন্ধুকেই পাঠান। অপরিচিত কারো সঙ্গে গেলে পরিচয় যাচাই করুন, পরিবারকে জানিয়ে যান।': 'Your plan is inside the link itself — send it only to friends you know. If you go with someone you do not know, verify their identity and let your family know.',
+    'আজ আপনার মন কেমন? শান্ত, রোমাঞ্চ, পরিবার না বাজেট — মুড বাছলেই সেই অনুযায়ী জায়গা, সময় আর আনুমানিক খরচসহ শেয়ার কার্ড তৈরি হবে।': 'How is your mood today? Calm, adventure, family or budget — pick a mood and a share card is made with places, time and approximate cost to match.',
+    '🔐 সেটিং অ্যাকাউন্টে সেভ (লগইন থাকলে)': '🔐 Settings saved to your account (when logged in)',
+    'প্রতি সপ্তাহে বন্ধুদের সঙ্গে জ্ঞানের লড়াই — এই সপ্তাহে (সোমবার–রবিবার) কুইজে মোট সঠিক উত্তরেই পোডিয়াম ঠিক হয়। সেরা তিনজন মুকুট-পোডিয়ামে, নিজের অবস্থান এক নজরেই দেখা যাবে।': 'A weekly battle of knowledge with friends — this week (Monday–Sunday), the podium is decided by total correct quiz answers. The top three are on the crown podium, and your own position is visible at a glance.',
+    '👤 কুইজে লগইন লাগবে · সেরাদের নাম-ছবি-পয়েন্ট সবাই দেখবে': "👤 Login needed for the quiz · Everyone sees the top players' names, photos and points",
+    'প্রতিদিন ছোট ছোট ভ্রমণ কাজ করে পয়েন্ট জমান — লেভেল বাড়বে ব্রোঞ্জ থেকে প্লাটিনাম পর্যন্ত। লগইন থাকলে পয়েন্ট অ্যাকাউন্টেও সেভ থাকবে।': 'Earn points by doing small travel tasks every day — your level rises from Bronze to Platinum. When logged in, points stay saved to your account too.',
+    '🔐 পয়েন্ট অ্যাকাউন্টে সেভ (লগইন থাকলে)': '🔐 Points saved to your account (when logged in)',
+    'খেলে এসে পয়েন্ট নিন, প্রতিদিন একবার +১০': 'Play and come back for points, once a day +10',
+    'ঘোরা জায়গায় টিক দিয়ে কার্ড বানান, প্রতিদিন একবার +১০': 'Tick visited places and make a card, once a day +10',
+    'নিজের ছবির কার্ড বানিয়ে শেয়ার করুন, প্রতিদিন একবার +১০': 'Make a card with your own photo and share it, once a day +10',
+    '💾 পয়েন্ট এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Points are saved in this browser — log in and they are saved to your account too.',
+    'পয়েন্ট শুধু মজা ও লেভেল/ব্যাজের জন্য — এর বদলে টাকা, ছাড় বা উপহারের কোনো প্রতিশ্রুতি নেই।': 'Points are only for fun and levels/badges — there is no promise of money, discounts or gifts in return.',
+    'নিজের ছবি, জায়গা আর তারিখ দিয়ে নিজের কথায় ভ্রমণ গল্প লিখুন — অ্যাকাউন্টে সেভ থাকবে, কার্ড ডাউনলোড করে ফেসবুকে শেয়ারও করা যাবে।': 'Write a travel story in your own words with your photo, place and date — it stays saved to your account, and you can download the card and share it on Facebook.',
+    '🔐 লেখা অ্যাকাউন্টে সেভ · ছবি ফোনে থাকে': '🔐 Writing saved to your account · Photo stays on your phone',
+    'লেখা নিজের নামেই থাকবে। কার্ডে ভ্রমণ আর গল্প ও vromonargolpo.com থাকবে (বদলানো যাবে না); ছবি ফোনেই থাকে।': 'The writing stays in your own name. The card carries Vromon Ar Golpo and vromonargolpo.com (cannot be changed); your photo stays on your phone.',
+    'যেখানে যেতে চান, সেই জায়গাগুলো মাস ও আনুমানিক খরচসহ তালিকায় সাজিয়ে রাখুন। ঘোরা হয়ে গেলে টিক দিন, কার্ড ডাউনলোড করে বন্ধুদের দেখান। লগইন থাকলে তালিকা অ্যাকাউন্টে সেভ থাকবে।': 'Keep the places you want to visit in a list with the month and approximate cost. Tick them off when done, download the card and show your friends. When logged in, the list stays saved to your account.',
+    '🔐 লগইন থাকলে অ্যাকাউন্টে সেভ · খরচ আনুমানিক': '🔐 Saved to your account when logged in · Costs are approximate',
+    'এক বছরের সব ভ্রমণ এক কার্ডে — ১২ মাসের রঙিন কার্ডে কোন মাসে কোথায় গেছেন তা আসে ভ্রমণ গ্রেডের টিকের তারিখ থেকে (বানানো ভ্রমণ দেখানো হয় না)। ফাঁকা মাসে “+ পরিকল্পনা করুন” — নিচে মাস বেছে পরিকল্পনার জায়গা যোগ করা যায়। নিচে নতুন জায়গা, জেলা, এই বছরের পয়েন্ট আর মোট গ্রেডের হিসাব। ক্যালেন্ডার কার্ড ডাউনলোড করে…': 'All of one year\'s travel on one card — a colourful 12-month card showing where you went each month, from your Travel Grade tick dates (no made-up travel is shown). Empty months say "+ Plan" — below, pick a month and add a planned place. Below are new places, districts, this year\'s points and total grade. Download the calendar card and…',
+    '🔐 টিকের তারিখ অ্যাকাউন্ট থেকে · পরিকল্পনা অ্যাকাউন্টে সেভ': '🔐 Tick dates from your account · Plans saved to your account',
+    '💾 পরিকল্পনা এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Plans are saved in this browser — log in and they are saved to your account too.',
+    'এক বছরে নতুন ঘোরা জায়গা, জেলা, পাওয়া পয়েন্ট আর সেরা স্মৃতি এক কার্ডে। হিসাব আসে ভ্রমণ গ্রেডে টিক দেওয়ার তারিখ থেকে।': 'New places and districts visited in one year, points earned and your best memory on one card. The count comes from the dates you ticked in Travel Grade.',
+    '🔐 টিকের তারিখ অ্যাকাউন্ট থেকে আসে': '🔐 Tick dates come from your account',
+    'মোট বাজেট আর একে একে খরচ লিখুন — ৭০%, ৯০% ও ১০০% পেরোলেই প্রোগ্রেস বার ও অ্যালার্টে খবর পাবেন।': 'Write your total budget and each expense — you get progress bar and alert news at 70%, 90% and 100%.',
+    'হোটেল, বাস আর চেকলিস্টসহ ট্রিপের সব দরকারি কথা এক জায়গায় সেভ রাখুন, বন্ধুদের পাঠাতেও পারবেন।': "Save all your trip's important notes in one place, with hotel, bus and checklist, and send them to friends too.",
+    '💾 ট্রিপ নোট, গল্প ও চ্যালেঞ্জ এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Trip notes, stories and challenges are saved in this browser — log in and they are saved to your account too.',
+    'জায়গা বেছে শুনুন — গাইডের সারাংশ বাংলায় পড়ে শোনাবে। হাঁটতে হাঁটতে শোনার জন্য।': 'Choose a place and listen — the guide summary is read aloud in Bangla. For listening while you walk.',
+    'শোনা হবে ডিভাইসের বাংলা ভয়েসে। বাংলা ভয়েস না থাকলে ভুল উচ্চারণে পড়া হবে না — ফোনের সেটিংসে বাংলা ভয়েস যোগ করার উপায় জানিয়ে দেওয়া হবে, ততক্ষণ লেখাটা পড়ে নিতে পারবেন।': "It is read in your device's Bangla voice. If there is no Bangla voice, it will not be read with wrong pronunciation — you will be told how to add a Bangla voice in your phone settings, and meanwhile you can read the text.",
+    'জেলা বাছলেই এখনকার তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাস আর আজ-কালকের সতর্কতা — যাওয়ার আগে দেখে নিন। তথ্য Open-Meteo থেকে, জেলা সদরের আনুমানিক হিসাব।': 'Pick a district for the current temperature, chance of rain, wind and today-tomorrow warnings — check before you go. Information from Open-Meteo, an approximate calculation for the district town.',
+    '🌐 লাইভ আবহাওয়া · জেলা এই ব্রাউজারে সেভ': '🌐 Live weather · District saved in this browser',
+    'অ্যালার্ট চালু থাকলে এই পেজ খুললেই বেছে রাখা জেলার বৃষ্টি/ঝড়ের সতর্কতা দেখাবে (ব্রাউজারে সেভ থাকে)। সমুদ্র/নদীতে যাওয়ার আগে আবহাওয়া অধিদপ্তর ও স্থানীয় নির্দেশনা অবশ্যই যাচাই করুন।': 'If alerts are on, opening this page shows rain/storm warnings for your chosen district (saved in the browser). Before going to sea or river, always verify with the Meteorological Department and local instructions.',
+    'এই সপ্তাহের (সোমবার–রবিবার) নিজের ও বন্ধুদের আসল ভ্রমণ গল্প থেকে ভোট, রেটিং ও পড়ার হিসাব মিলিয়ে সেরা গল্প বাছাই হয় — বানানো গল্প বা ভোট দেখানো হয় না। ভ্রমণ গল্প টুলে লেখা গল্প আনুন, নিচে সরাসরি যোগ করুন, অথবা বন্ধুর গল্পের লিংক খুলুন। ভোটের লিংক বন্ধুদের পাঠান — বন্ধু বেছে ফেরত লিংক পাঠালেই ভোট যোগ হবে। সেরা…': "The best story is chosen from this week's (Monday–Sunday) real travel stories by you and your friends, combining votes, ratings and reads — no made-up stories or votes are shown. Bring in a story written in the Travel Story tool, add one directly below, or open a friend's story link. Send the voting link to friends — when a friend chooses and sends back the return link, the vote is added. The best…",
+    '🔐 গল্প-ভোট-রেটিং অ্যাকাউন্টে সেভ · 🔗 বন্ধুর গল্প ও ভোট লিংকে আসে': "🔐 Stories, votes & ratings saved to your account · 🔗 A friend's story and votes come by link",
+    '💾 গল্প, ভোট ও রেটিং এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে। নিজের ছবি ফোনেই থাকে।': '💾 Stories, votes and ratings are saved in this browser — log in and they are saved to your account too. Your own photo stays on your phone.',
+    'স্মার্ট ভ্রমণ টুলস — কুইজ চ্যালেঞ্জ, সিনেমা কার্ড, জেলা ব্যাজ': 'Smart Travel Tools — Quiz Challenge, Cinema Card, District Badges',
+    'ভ্রমণের আগে-পরে দরকারি ৫৩টি ফ্রি টুল এক জায়গায় — প্ল্যান, আবহাওয়া, হোটেলের খরচ, ছবির কার্ড, গ্রেড-র\u200d্যাংক আর বন্ধুদের সঙ্গে খেলা। পছন্দের টুলে চাপ দিলেই তার নিজের পেজে খুলবে। লগইন করলে গ্রেড, স্কোর আর কার্ডের হিস্ট্রি অ্যাকাউন্টে সেভ থাকবে; নিজের ছবি ফোনেই থাকবে, আপলোড হয় না।': '53 free tools you need before and after travelling, in one place — plans, weather, hotel costs, photo cards, grade-rank and games with friends. Tap a tool you like and it opens on its own page. Log in and your grade, scores and card history stay saved to your account; your own photo stays on your phone and is never uploaded.',
+    '👨\u200d👩\u200d👧\u200d👦 গ্রুপ ০৬': '👨\u200d👩\u200d👧\u200d👦 Group 06',
+    '👨\u200d👩\u200d👧\u200d👦 এই গ্রুপের টুল দেখুন →': '👨\u200d👩\u200d👧\u200d👦 See tools in this group →',
+    '🔐 অ্যাকাউন্টে কী কী সেভ থাকে? →': '🔐 What is saved to my account? →',
+    'একই অ্যাকাউন্টে সব যুক্ত — লগইন করে যা সেভ করবেন, অন্য ফোনে লগইন করলেও ফিরে পাবেন। লগইন না থাকলে বেশিরভাগ জিনিস শুধু এই ব্রাউজারেই সেভ থাকে।': 'Everything is linked in one account — whatever you save while logged in, you get back when you log in on another phone. Without login, most things are saved only in this browser.',
+    '— ঘোরা জায়গার টিক, পয়েন্ট, গ্রেড, ব্যাজ ও মাসের চ্যালেঞ্জ': '— Visited-place ticks, points, grade, badges and the monthly challenge',
+    '— বানানো পোস্টার/কার্ডের তালিকা': '— A list of posters/cards you made',
+    'গ্রুপ ট্রিপ, ভ্রমণ ডায়েরির লেখা, রিমাইন্ডার ও ছবি কুইজের স্কোর': 'Group trips, travel diary writing, reminders and photo quiz scores',
+    '— এক পোস্টে একটাই, পরে বদলানো/সরানো যায়': '— Only one per post, can be changed/removed later',
+    'র\u200d্যাংক, সার্টিফিকেট, রিক্যাপ, মুড, ম্যাপ পোস্টার,': 'Rank, certificate, recap, mood, map poster,',
+    'নাম ও ইতিহাস — বন্ধুর সঙ্গে স্কোরের হিসাব': 'Name and history — score accounts with friends',
+    'লিডারবোর্ডে শুধু নাম, ছবি, গ্রেড ও পয়েন্ট —': 'On the leaderboard, only name, photo, grade and points —',
+    'জেলা র\u200d্যাংকে নাম ওঠে শুধু নিজে যোগ দিলে': 'Your name rises in the district rank only if you join yourself',
+    'পোস্টের গড় রেটিং ও মোট রেটিংয়ের সংখ্যা — কে কত দিয়েছেন তা নয়': "A post's average rating and total rating count — not who gave how much",
+    'নিজের ছবি — পোস্টার, ফিল্টার, অ্যালবাম, ট্যাগ, সেরা ছবি, গল্প ও ডায়েরির ছবি সার্ভারে যায় না': 'Your own photos — poster, filter, album, tag, best photo, story and diary photos do not go to a server',
+    'হিসাব, আবহাওয়ার জেলা ও সূর্যোদয়ের রিমাইন্ডার': 'Calculations, weather district and sunrise reminder',
+    'সম্প্রতি দেখা জায়গা ও সেভ করা জায়গা': 'Recently seen places and saved places',
+    'গ্রেডে টিক দিলে → র\u200d্যাংক, সার্টিফিকেট, ম্যাপ পোস্টার, জেলা পাসপোর্টের স্ট্যাম্প, জেলা ব্যাজ, বছর ক্যালেন্ডার ও রিক্যাপ নিজে নিজে তৈরি হয় · কুইজ খেললে → কুইজ লিগে অবস্থান ও রিওয়ার্ড পয়েন্ট · উইশলিস্টের জায়গা ঘোরা হলে → গ্রেডে টিক ও ব্যাজ · কার্ড বানালে → হিস্ট্রি অ্যাকাউন্টে জমা হয় · ট্রিপ প্ল্যান শেষ হলে → জায়গায় অটো টিক ও ব্যাজ · প্যাকিং শেষ হলে → ট্রিপ কার্ড শেয়ার করে রওনা · সেরা ছবিতে বন্ধুর ভোট এলে → সেরা ছবির কার্ড নিজে নিজে বদলে যায় · ভ্রমণ গল্প লিখলে → সপ্তাহের সেরা গল্পে এনে ভোট নেওয়া যায় · কুইজ চ্যালেঞ্জে বন্ধু ফেরত লিংক পাঠালে → দুজনের স্কোর VS কার্ডে দেখা যায়।': "Tick in your grade → rank, certificate, map poster, district passport stamps, district badges, year calendar and recap are made automatically · Play the quiz → quiz league position and reward points · Visit a wishlist place → grade tick and badge · Make a card → history collects in your account · Finish a trip plan → auto tick and badge for the place · Finish packing → share the trip card and set off · A friend's vote arrives on your best photo → the best-photo card changes automatically · Write a travel story → bring it to Weekly Best Story for votes · A friend sends back the return link in Quiz Challenge → both scores show on the VS card.",
+    'সব টুল আপনার ব্রাউজারেই চলে — ক্যামেরা বা আপলোড করা ছবি সার্ভারে পাঠানো হয় না। AR পোস্টকার্ডে জায়গার গল্প কার্ডে বসে, ভয়েস গাইড গাইডের সারাংশ পড়ে শোনায়, অফলাইন প্যাকে বেছে নেওয়া জেলার পেজ আগে থেকে সেভ থাকে, খাবার ম্যাপে ৬৪ জেলার বিখ্যাত খাবার পাওয়া যায়, ছবি থেকে জায়গা চেনা ছবির রঙ ও আকারের মিল থেকে আনুমানিক সাজেশন দেয়, আবহাওয়া অ্যালার্ট Open-Meteo-র লাইভ তথ্য দেখায়, হোটেল তুলনায় সাইটের নিজের হোটেল তালিকার আনুমানিক দাম থাকে, খরচ ভাগের হিসাব ব্রাউজারেই হয়, SOS-এ এক চাপে ৯৯৯ কল ও লোকেশন পাঠানো যায়, আর স্থানীয় গাইড অংশে জেলার গাইড-জায়গা-হোটেল একসাথে পাওয়া যায়। সূর্যোদয় টাইমার জেলা সদরের স্থানাঙ্কে সূর্যোদয়-সূর্যাস্তের আনুমানিক সময় ও কাউন্টডাউন দেখায়, তারা ম্যাপে চাঁদের আলো-মেঘ-নক্ষত্র মিলিয়ে রাত বাছা যায়, নদী প্ল্যানে লঞ্চ রুটের ঘাট-সময়-আনুমানিক খরচ থাকে, উৎসব ক্যালেন্ডারে সরকারি ছুটি ও লম্বা ছুটির হিসাব পাওয়া যায়, আর ছবি প্রতিযোগিতায় সাপ্তাহিক থিমে নিজের ছবি জমা দিয়ে শেয়ার কার্ড বানানো যায়। বাজেট প্ল্যান কোনো বাইরের API ছাড়া সাইটের নিজের জায়গা-হোটেলের তথ্য থেকে দিন অনুযায়ী আনুমানিক খরচের প্ল্যান সাজায়, ভিড় মিটার ছুটি-মৌসুম-সময় থেকে ভিড়ের আনুমানিক ধারণা দেয় (লাইভ তথ্য নয়), স্থানীয় ইভেন্টে সরকারি ছুটি ও উৎসবের দিনের তালিকা থাকে, ছবি ফিল্টারে নিজের ছবিতে সূর্যাস্ত-সমুদ্র-পাহাড়-সিনেমা ফিল্টার বসিয়ে ডাউনলোড করা যায়, ভ্রমণ সঙ্গীতে আমন্ত্রণ লিংক পাঠিয়ে বন্ধুর প্ল্যানের সঙ্গে মিলের শতাংশ দেখা যায়, গ্রুপ চ্যাটে রুম বানিয়ে আমন্ত্রণ লিংক পাঠালে লগইন করা বন্ধুরা একই রুমে ট্রিপের কথা বলতে পারে, আর ভ্রমণ পয়েন্ট রিওয়ার্ডে প্রতিদিনের ছোট কাজে পয়েন্ট জমিয়ে ব্রোঞ্জ থেকে প্লাটিনাম লেভেলে ওঠা যায় (পয়েন্ট শুধু মজা/ব্যাজের জন্য)। ভ্রমণ ক্যালেন্ডার শেয়ারে ট্রিপের তারিখ লিংক, Google Calendar বা .ics ফাইলে বন্ধুদের পাঠানো যায়, স্থানীয় আবহাওয়া রিপোর্টে Open-Meteo থেকে জেলার তাপমাত্রা-বৃষ্টি-বাতাস ও সূর্যোদয়-সূর্যাস্ত আসে, ছবি লোকেশন ট্যাগে নিজের ছবিতে জায়গা-জেলা-তারিখ-হ্যাশট্যাগ বসে, ট্রিপ বাজেট অ্যালার্টে খরচ বাজেটের ৭০/৯০/১০০ শতাংশ পেরোলেই খবর মেলে, আর বন্ধু রিভিউতে নিজের ও বন্ধুদের আসল রেটিং-মতামত সেভ ও শেয়ার করা যায়। ভ্রমণ রুট ম্যাপে দুই জেলার আনুমানিক দূরত্ব-সময় ও পথের জেলা দেখা যায়, ছবি অ্যালবামে ট্রিপের ৬টি ছবি এক কার্ডে সাজে, ট্রিপ নোটে হোটেল-বাস-চেকলিস্ট সেভ থাকে, বন্ধু চ্যালেঞ্জে গ্রেড-পয়েন্টের তুলনা হয়, ভ্রমণ গল্প লেখায় নিজের কথায় গল্প সেভ ও কার্ড শেয়ার করা যায়, আর বন্ধুর লোকেশন শেয়ারে লগইন ও অনুমতি দিয়ে আমন্ত্রিত বন্ধুদের সঙ্গে লাইভ অবস্থান দেখা যায়। আমার বাংলাদেশ র\u200d্যাংকে ভ্রমণ গ্রেডের আসল পয়েন্ট ও র\u200d্যাংক বোর্ডের অবস্থান কার্ডে শেয়ার করা যায়, বন্ধুকে চ্যালেঞ্জ কার্ডে লিংক পাঠিয়ে দুজনের গ্রেডের তুলনা হয়, ৬৪ জেলা সার্টিফিকেটে সব জেলা শেষ হলে ভেতরে ভ্রমণ আর গল্পের লোগোসহ সম্মাননা কার্ড মেলে, ভ্রমণ বছর রিক্যাপে এক বছরের নতুন জায়গা-জেলা-পয়েন্ট এক কার্ডে আসে, আর ছবি থেকে পোস্টারে নিজের ছবিতে থিম ও লেখার রঙ বদলে পোস্টার কার্ড ডাউনলোড করা যায়। ভ্রমণ মুড কার্ডে শান্ত-রোমাঞ্চ-পরিবার-বাজেট মুড অনুযায়ী জায়গা, সময় ও আনুমানিক খরচসহ কার্ড শেয়ার করা যায়, ভ্রমণ কুইজ লিগে এই সপ্তাহের আসল কুইজ স্কোরে সেরা তিনজনের পোডিয়াম ও নিজের অবস্থান দেখা যায়, আর আমার ম্যাপ পোস্টারে আসল ৬৪ জেলার সীমানার ম্যাপে ঘোরা জেলা রঙে ভরে নাম ও শতাংশসহ পোস্টার ডাউনলোড করা যায়। ভ্রমণ উইশলিস্টে যেখানে যেতে চান সেই জায়গা মাস ও আনুমানিক খরচসহ সাজিয়ে রাখা যায়, ছবি ক্যাপশন কার্ডে নিজের ছবির উপর পছন্দের ক্যাপশন, লোকেশন, তারিখ ও হ্যাশট্যাগ বসিয়ে শেয়ার করা যায়, জেলা কুইজে সাইটের আসল জায়গার ছবি দেখে কোন জেলা তা অনুমান করে ১০ প্রশ্নের রাউন্ডে স্কোর করা যায়, ভ্রমণ প্যাকিং লিস্টে সমুদ্র-পাহাড়-শহর-পরিবার অনুযায়ী গোছানোর তালিকায় টিক দিয়ে প্রোগ্রেস দেখা যায়, আমার ট্রিপ কার্ডে ছবির উপর রুট-তারিখ-আনুমানিক খরচ-সঙ্গীসহ শেয়ার কার্ড বানানো যায়, আমার সেরা ছবিতে ৪টি ছবি থেকে সেরাটা বেছে রেটিং ও বন্ধুদের ভোট নিয়ে সোনালি ব্যাজসহ কার্ড শেয়ার করা যায়, আর সপ্তাহের সেরা গল্পে এই সপ্তাহের নিজের ও বন্ধুদের আসল গল্পে ভোট-রেটিং-পড়ার হিসাব মিলিয়ে সেরা গল্পের কার্ড শেয়ার করা যায়। জেলা পাসপোর্টে প্রোফাইলের ঘোরা জেলা ও ভ্রমণ গ্রেডের টিক থেকে মাস-বছরসহ গোল স্ট্যাম্প জমে, নিজেও জেলা বেছে স্ট্যাম্প যোগ করা যায়, আর নাম-গ্রেড-পয়েন্টসহ পাসপোর্ট কার্ড ডাউনলোড করে শেয়ার করা যায়। আমার ভ্রমণ সিনেমা কার্ডে নিজের ছবি ফিল্মের ফ্রেমে সিনেমার পোস্টারের মতো সাজে — জায়গা, তারিখ, অভিনয়ে নাম, ট্যাগ আর আনুমানিক খরচ-দিন-শুরুর জায়গাসহ। জেলা ব্যাজ সংগ্রহে ঘোরা ৬৪ জেলার রঙিন মেডেল ব্যাজ মাস-বছরসহ জমে, বাকি জেলার ধূসর ব্যাজও দেখা যায়। ভ্রমণ বছর ক্যালেন্ডারে ১২ মাসের কার্ডে কোন মাসে কোথায় গেছেন তা টিকের তারিখ থেকে আসে, ফাঁকা মাসে পরিকল্পনা যোগ করা যায়, আর নতুন জায়গা-জেলা-পয়েন্ট-গ্রেডের হিসাবসহ কার্ড শেয়ার করা যায়। ভ্রমণ কুইজ চ্যালেঞ্জে সাইটের ৪৮০ প্রশ্ন থেকে ১০ প্রশ্নে ২ মিনিটে নিজে খেলে চ্যালেঞ্জ লিংক বন্ধুকে পাঠানো যায়, বন্ধু একই প্রশ্ন খেলে ফেরত লিংক পাঠালে দুজনের স্কোর VS কার্ডে শেয়ার করা যায়।': "All tools run in your browser — camera or uploaded photos are never sent to a server. In AR Postcard, the place's story sits on the card; Voice Guide reads the guide summary aloud; in the offline pack, your chosen district's pages stay saved in advance; Food Map has the famous food of 64 districts; Recognise a Place from a Photo gives approximate suggestions from photo colour and shape matches; Weather Alert shows live Open-Meteo information; Hotel Comparison has approximate prices from this site's own hotel list; Expense Split calculations happen in the browser; in SOS, one tap calls 999 and sends your location; and in Local Guide, a district's guides, places and hotels are together. Sunrise Timer shows approximate sunrise-sunset times and a countdown at the district town's coordinates; in Star Map, nights can be chosen by combining moonlight, clouds and constellations; River Plan has launch-route ghats, times and approximate costs; Festival Calendar has public holidays and long-holiday calculations; and in Photo Contest, you can submit your own photo on a weekly theme and make a share card. Budget Plan arranges a day-by-day approximate-cost plan from this site's own place and hotel information without any outside API; Crowd Meter gives an approximate idea of crowds from holidays, season and time (not live information); Local Events lists public holidays and festival days; in Photo Filter, you can put a sunset-sea-hill-cinema filter on your own photo and download it; in Travel Companion, sending an invite link shows your match percentage with a friend's plan; in Group Chat, creating a room and sending the invite link lets logged-in friends talk about the trip in the same room; and in Travel Points Reward, small daily tasks earn points to rise from Bronze to Platinum level (points are only for fun/badges). In Travel Calendar Share, trip dates can be sent to friends by link, Google Calendar or .ics file; in Local Weather Report, a district's temperature, rain, wind and sunrise-sunset come from Open-Meteo; in Photo Location Tag, place, district, date and hashtags sit on your own photo; in Trip Budget Alert, you get news when spending crosses 70/90/100 percent of the budget; and in Friend Reviews, real ratings and opinions by you and your friends can be saved and shared. Travel Route Map shows the approximate distance and time between two districts and the districts on the way; Photo Album arranges 6 trip photos on one card; Trip Note saves hotel, bus and checklist; Friend Challenge compares grade and points; in Write a Travel Story, stories in your own words can be saved and cards shared; and in Friend Location Share, live positions can be seen with invited friends, with login and permission. In My Bangladesh Rank, your real Travel Grade points and rank-board position can be shared on a card; in Friend Challenge Card, sending a link compares both grades; in 64-District Certificate, finishing all districts gives an honour card with the Vromon Ar Golpo logo inside; Travel Year Recap brings one year's new places, districts and points onto one card; and in Photo to Poster, you can change theme and text colour on your own photo and download a poster card. In Travel Mood Card, a card with places, time and approximate cost by calm-adventure-family-budget mood can be shared; in Travel Quiz League, the podium of the top three and your own position are seen from this week's real quiz scores; and in My Map Poster, visited districts are coloured on a map of the real 64-district boundaries and a poster with name and percentage can be downloaded. In Travel Wishlist, places you want to visit can be kept with month and approximate cost; in Photo Caption Card, your chosen caption, location, date and hashtags can be put on your own photo and shared; in District Quiz, you guess which district a real place photo from this site is in and score in a 10-question round; in Travel Packing List, you tick a packing list by sea-hill-city-family and see progress; in My Trip Card, a share card can be made with route, date, approximate cost and companions on your photo; in My Best Photo, you pick the best of 4 photos, take ratings and friends' votes, and share a card with a golden badge; and in Weekly Best Story, a best-story card can be shared by combining votes, ratings and reads on this week's real stories by you and your friends. In District Passport, round stamps with month-year collect from your profile's visited districts and Travel Grade ticks, you can also choose a district and add a stamp yourself, and a passport card with name, grade and points can be downloaded and shared. In My Travel Cinema Card, your own photo is arranged in a film frame like a movie poster — with place, date, starring name, tags and approximate cost, days and starting place. In District Badge Collection, colourful medal badges for the 64 visited districts collect with month-year, and grey badges for the remaining districts are also seen. In Travel Year Calendar, a 12-month card shows where you went each month from tick dates, plans can be added to empty months, and a card with new places, districts, points and grade can be shared. In Travel Quiz Challenge, you play 10 questions from this site's 480 questions in 2 minutes and send the challenge link to a friend; when your friend plays the same questions and sends back the return link, both scores can be shared on the VS card.",
+    'AR পোস্টকার্ড': 'AR Postcard',
+    'খাবার ম্যাপ': 'Food Map',
+    'আবহাওয়া অ্যালার্ট': 'Weather Alert',
+    'স্থানীয় গাইড': 'Local Guide',
+    'সূর্যোদয়ের সময় বাংলাদেশ': 'Sunrise time in Bangladesh',
+    'ভ্রমণ সঙ্গী': 'Travel Companion',
+    'গ্রুপ চ্যাট': 'Group Chat',
+}
+PHRASES.update(TOOL_TEXT_PHRASES)
+
+# কুইজ পেজ + যোগাযোগ পেজের বাকি লেখা (অডিট ২০২৬-১২-২৫)
+QUIZ_CONTACT_PHRASES = {
+    "। আপনার নাম ও ইমেইল শুধু উত্তরের জন্য ব্যবহার হবে, ওয়েবসাইটে প্রকাশ করা হবে না।":
+        ". Your name and email will be used only for the reply and will not be published on the website.",
+    "। নতুন গাইড আর ভ্রমণের গল্পের আপডেট এখানেই সবার আগে পাবেন।":
+        ". Get updates on new guides and travel stories here first.",
+    "। নতুন গাইডের খবর, ভ্রমণের ছবি আর আলোচনা এখানেই হয়।":
+        ". News of new guides, travel photos and discussion happen here.",
+    "আমাদের টিকটক —": "Our TikTok —",
+    "লেখক:": "Author:",
+    "🎲 প্রশ্ন-ব্যাংক": "🎲 Question bank",
+    "৪৮১টি": "481",
+    "❓ প্রতি খেলায়": "❓ Per game",
+    "১০টি": "10",
+    "যতবার খুশি": "As many times",
+    "খেলুন": "as you like",
+    "🌍 গ্লোবাল স্কোর": "🌍 Global score",
+    "সেভ থাকবে": "will be saved",
+    "স্কোর যাতে আপনার অ্যাকাউন্টে সেভ থাকে, গ্লোবাল স্কোরে যোগ হয় আর লিডারবোর্ডে নাম ওঠে — তাই পুরো খেলাটা লগইন করেই খেলতে হয়। একবার লগইন করলেই যতবার খুশি খেলতে পারবেন।":
+        "So that your score is saved to your account, added to the global score and your name appears on the leaderboard, the full game is played logged in. Once you log in, you can play as many times as you like.",
+    "G&nbsp; Google দিয়ে লগইন করুন": "G&nbsp; Log in with Google",
+    "✉️ ইমেইল দিয়ে লগইন / নতুন অ্যাকাউন্ট খুলুন →":
+        "✉️ Log in with email / open a new account →",
+    "লগইন আছে কিনা দেখা হচ্ছে…": "Checking whether you are logged in…",
+    "নতুন ১০টি প্রশ্নের জন্য তৈরি?": "Ready for 10 new questions?",
+    "প্রশ্ন আসবে সাইটের গাইড থেকে — কোন জায়গা কোন জেলায়, কোন জেলা কোন বিভাগে। আগের খেলার প্রশ্ন আবার আসবে না।":
+        "Questions come from the site's guides — which place is in which district, which district is in which division. Questions from your previous game will not come again.",
+    "▶️ কুইজ শুরু করুন": "▶️ Start the quiz",
+    "প্রশ্ন ১ / ১০": "Question 1 / 10",
+    "⭐ স্কোর: ০": "⭐ Score: 0",
+    "পরের প্রশ্ন →": "Next question →",
+    "লোড হচ্ছে…": "Loading…",
+    "🏆 লিডারবোর্ড — সবার গ্লোবাল স্কোর": "🏆 Leaderboard — everyone's global score",
+    "প্রশ্ন-ব্যাংকে মোট": "Total in the question bank:",
+    "টি প্রশ্ন — সাইটে নতুন গাইড এলেই প্রশ্নও বাড়বে। উত্তর জানতে প্রতিটি প্রশ্নের গাইডের লিংকও দেওয়া থাকে।":
+        "questions — as new guides come to the site, questions will grow too. A link to each question's guide is given so you can check the answer.",
+    "বাংলাদেশ কতটা চেনেন? যতবার খুশি খেলুন — প্রতিবার প্রশ্ন-ব্যাংক থেকে নতুন নতুন প্রশ্ন আসবে, সবই আমাদের সাইটের গাইড থেকে। প্রতিটি খেলার পয়েন্ট আপনার গ্লোবাল স্কোরে যোগ হবে।":
+        "How well do you know Bangladesh? Play as many times as you like — each time new questions come from the question bank, all from our site's guides. Points from every game add to your global score.",
+}
+PHRASES.update(QUIZ_CONTACT_PHRASES)
+
+
 # পুরো-শব্দ মিল: অভিধানের লেখার আগে/পরে বাংলা অক্ষর থাকলে অনুবাদ নয়
 # (মেনু-তে "মে" -> May হবে না, হোটেলগুলো-তে "হোটেল" -> Hotels হবে না)।
 # লম্বা phrase আগে, যাতে "জেলা গাইড" জেতে "জেলা"-র আগে।
@@ -966,8 +1726,9 @@ def english_summary_block(bn_rel, prefix):
         'you travel.</p>'
         f'<ul style="margin:0 0 12px;padding-left:20px">{facts_html}</ul>'
         '<p style="margin:0 0 12px">The full guide below is written in '
-        'Bangla. Your browser can translate it automatically, or you can '
-        'read the original:</p>'
+        'Bangla. It can be machine-translated automatically (Google '
+        'Translate) after you accept cookies or tap "Translate this page" '
+        'below, or you can read the original:</p>'
         f'<p style="margin:0"><a href="{bangla_url}" '
         'style="display:inline-block;background:#0d47a1;color:#fff;'
         'padding:10px 18px;border-radius:999px;text-decoration:none;'
@@ -979,6 +1740,13 @@ def mirror_page(bn_rel):
     src = ROOT / bn_rel
     en_rel = "en/" + bn_rel
     txt = src.read_text(encoding="utf-8", errors="ignore")
+    # trust পেজ (about/privacy/terms/credits): স্থির English body
+    # (অডিট ২০২৬-১২-২৫ — Google Translate-নির্ভর নীতি পেজ চলবে না)
+    if bn_rel in TRUST_EN_ARTICLES:
+        txt = re.sub(
+            r'(<article[^>]*>).*?(</article>)',
+            lambda m: m.group(1) + TRUST_EN_ARTICLES[bn_rel] + m.group(2),
+            txt, count=1, flags=re.S)
     # ভাষা + en-auto (Google Translate শুধু /en/-এ)
     txt = re.sub(r'<html lang="bn">', '<html lang="en">', txt, count=1)
     # canonical / og:url -> English URL
@@ -1088,6 +1856,33 @@ def mirror_page(bn_rel):
                               _summary + '<article class="guide-article">', 1)
         elif "</main>" in txt:
             txt = txt.replace("</main>", _summary + "</main>", 1)
+    # machine-translation নোট (অডিট ২০২৬-১২-২৫): যেসব EN পেজের লম্বা
+    # body Google Translate-এ অনুবাদ হয়, সেখানে দৃশ্যমান নোট + স্পষ্ট
+    # Translate বোতাম (সম্মতির আগে googtrans কুকি বসে না — en-auto.js)।
+    # স্থির-English trust পেজে এই নোট লাগবে না।
+    if bn_rel not in TRUST_EN_ARTICLES and "</main>" in txt:
+        mt_note = (
+            '<div class="container" style="margin:18px auto 6px">'
+            '<p class="notranslate" translate="no" style="background:#eef4ff;'
+            'border:1px solid #c9dcff;border-radius:12px;padding:12px 16px;'
+            'font-size:.92rem;line-height:1.6;color:#274b7a">'
+            "🌐 <strong>Machine translation:</strong> parts of this English "
+            "page are translated automatically from Bangla (Google Translate) "
+            "after you accept cookies, or when you tap the button. "
+            "Prices, routes and times can change — please verify before "
+            "travelling. "
+            '<button type="button" data-vrg-translate '
+            'style="margin-left:6px;padding:6px 14px;border:0;border-radius:999px;'
+            'background:#0d47a1;color:#fff;font-weight:700;cursor:pointer">'
+            "Translate this page</button></p></div>"
+        )
+        txt = txt.replace("</main>", mt_note + "</main>", 1)
+    # JS-তৈরি UI লেখা English করা (js/en-ui.js, শুধু lang=en-এ চলে)
+    if "</body>" in txt and "js/en-ui.js" not in txt:
+        txt = txt.replace(
+            "</body>",
+            f'<script src="{prefix}js/en-ui.js?v=20261225enui" defer></script></body>',
+            1)
     out = ROOT / en_rel
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(txt, encoding="utf-8")

@@ -16,28 +16,101 @@
   };
   var configured = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.authDomain &&
                       FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.appId);
-  var ADMIN_EMAILS = ["habibexpress4@gmail.com"];
+  // অডিট ২০২৬-১২-২৫: মূল অ্যাডমিনের ব্যক্তিগত ইমেইল public JS-এ
+  // আর লেখা নেই (spam/phishing-এর টার্গেট হতো)। ক্লায়েন্টে শুধু
+  // salt-সহ SHA-256 hash থাকে — সাইন-ইন করা ইউজারের ইমেইলের hash
+  // মিললেই তিনি মূল অ্যাডমিন বলে UI খোলে। সৎ সীমা: hash দুর্বল
+  // সুরক্ষা (ইমেইল আন্দাজ করা গেলে hash মিলিয়ে যাচাই করা যায়);
+  // আসল নিরাপত্তা Firestore Rules-এ server-side (শুধু যাচাই-করা
+  // মূল অ্যাডমিনই অ্যাডমিন ডেটা পড়তে/লিখতে পারেন) — সেটাই আসল
+  // গেট, এই hash শুধু UI দেখানো/লুকানোর জন্য।
+  var OWNER_EMAIL_HASH =
+    "1dbe298266b189501f0cf380b0fa2c1ec0536d9fa2fda6c5f18df357e0c6d665";
+  var OWNER_HASH_SALT = "vrg-owner-v1:";
+  // ছোট synchronous SHA-256 (শুধু ASCII ইনপুটের জন্য — salt+ইমেইল)।
+  // crypto.subtle async, কিন্তু isAdmin/isOwner sync লাগে সব জায়গায়।
+  function sha256Hex(ascii) {
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    var maxWord = Math.pow(2, 32), result = "";
+    var words = [], asciiBitLength = ascii.length * 8;
+    var hash = sha256Hex.h = sha256Hex.h || [], k = sha256Hex.k = sha256Hex.k || [];
+    var primeCounter = k.length, isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += "\x80";
+    while (ascii.length % 64 - 56) ascii += "\x00";
+    for (var i = 0; i < ascii.length; i++) {
+      var j = ascii.charCodeAt(i);
+      if (j >> 8) return ""; // ASCII নয় — hash হবে না
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+    for (var j = 0; j < words.length;) {
+      var w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (var i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+          + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (var i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (var i = 0; i < 8; i++) {
+      for (var j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? "0" : "") + b.toString(16);
+      }
+    }
+    return result;
+  }
+  function isOwnerEmailValue(email) {
+    var em = String(email || "").trim().toLowerCase();
+    return !!em && sha256Hex(OWNER_HASH_SALT + em) === OWNER_EMAIL_HASH;
+  }
   function isAdminEmail(u) {
-    return !!(u && u.email && ADMIN_EMAILS.indexOf(String(u.email).trim().toLowerCase()) !== -1);
+    return !!(u && u.email && isOwnerEmailValue(u.email));
   }
   // অ্যাডমিন হতে ইমেইল মিললেই হবে না — ইমেইল যাচাই (verified) থাকতে হবে
   // (Firestore Rules-এও একই শর্ত আছে)।
   function isAdmin(u) {
-    return isAdminEmail(u) && u.emailVerified === true;
+    return !!(u && u.emailVerified === true &&
+      (isAdminEmail(u) || (verifiedOwnerUid && u.uid === verifiedOwnerUid)));
   }
   // ----- টিম রোল (Admin / Moderator / Audit) -----
   // ⚠️ মালিকের নির্দেশ (2026-12-20): অ্যাডমিন প্যানেলে ঢুকতে পারবেন শুধু
-  // মূল অ্যাডমিন (OWNER_EMAIL, ইমেইল যাচাই করা)। অন্য কোনো ইমেইল দিয়ে
+  // মূল অ্যাডমিন (ইমেইল যাচাই করা)। অন্য কোনো ইমেইল দিয়ে
   // লগইন করলে প্যানেল খুলবে না — রোল (Admin/Moderator/Audit) দেওয়া
   // থাকলেও নয়। রোলের তালিকা শুধু রেকর্ড হিসেবে থাকে; ভবিষ্যতে মালিক
   // চাইলে তবেই রোল দিয়ে ঢোকার ব্যবস্থা আবার চালু করা যাবে।
   // firestore.rules-এও অ্যাডমিন-সংক্রান্ত পড়া শুধু মূল অ্যাডমিনের।
-  var OWNER_EMAIL = "habibexpress4@gmail.com";
   var ROLES = ["admin", "moderator", "audit"];
   var myRole = null; // "owner" | "admin" | "moderator" | "audit" | null
+  // siteConfig/admins ডকে uid মিললে loadMyRole এটা বসায় — তখন
+  // hash না মিললেও (ইমেইল বদলালে) প্যানেলের সব কাজ চলবে।
+  // আসল নিরাপত্তা Firestore Rules-এ (সেখানেও uid শাখা আছে)।
+  var verifiedOwnerUid = null;
   function normEmail(e) { return String(e || "").trim().toLowerCase(); }
   function isOwner(u) {
-    return !!(u && normEmail(u.email) === OWNER_EMAIL && u.emailVerified === true);
+    return !!(u && u.emailVerified === true &&
+      (isOwnerEmailValue(u.email) ||
+       (verifiedOwnerUid && u.uid === verifiedOwnerUid)));
   }
   function validRole(r) { return ROLES.indexOf(r) !== -1; }
   // হিসাব (ভিউ/ইউজার/সাবস্ক্রাইবার) কে দেখতে পারবে — Rules-এর সঙ্গে মিলিয়ে
@@ -365,7 +438,7 @@
         var wasUser = user;
         user = u || null;
         // সাইন আউট হলেই (যেভাবেই হোক) লোকাল ইউজার ডেটা ও টোকেন মুছে যায়
-        if (wasUser && !user) { myRole = null; clearLocalUserData(); }
+        if (wasUser && !user) { myRole = null; verifiedOwnerUid = null; clearLocalUserData(); }
         emit();
         if (user) syncPlan();
       });
@@ -620,24 +693,48 @@
 
   window.VRGAuth = {
     configured: configured,
-    ADMIN_EMAILS: ADMIN_EMAILS,
-    OWNER_EMAIL: OWNER_EMAIL,
+    // মূল অ্যাডমিনের ইমেইল public কোডে নেই — সাইন-ইন থাকলে
+    // নিজের ইমেইলই (user.email) ব্যবহার হয় যেখানে দরকার।
+    isOwnerEmailValue: isOwnerEmailValue,
     ROLES: ROLES,
     isAdmin: isAdmin,
     isOwner: isOwner,
     isAdminEmail: isAdminEmail,
     myRole: function () { return myRole; },
-    // প্যানেলে ঢোকার যাচাই: শুধু মূল অ্যাডমিন (OWNER_EMAIL, যাচাই করা)।
+    // প্যানেলে ঢোকার যাচাই: শুধু মূল অ্যাডমিন (যাচাই করা ইমেইল)।
     // অন্য ইমেইল হলে রোল থাকলেও ঢোকা যাবে না (মালিকের নির্দেশ 2026-12-20)।
     // ফেরত: {role: "owner"|null, error: কোড|null}
     loadMyRole: function () {
-      if (!configured || !user) { myRole = null; return Promise.resolve({ role: null, error: null }); }
+      if (!configured || !user) { myRole = null; verifiedOwnerUid = null; return Promise.resolve({ role: null, error: null }); }
+      // Fail-safe: hash মিললেই মূল অ্যাডমিন — কোনো Firestore ডক
+      // বানানো ছাড়াই আগের মতোই লগইন চলবে (zero-action)।
       if (isOwner(user)) { myRole = "owner"; return Promise.resolve({ role: "owner", error: null }); }
       myRole = null;
-      if (normEmail(user.email) === OWNER_EMAIL) {
+      if (isOwnerEmailValue(user.email)) {
         return Promise.resolve({ role: null, error: "email-not-verified" });
       }
-      return Promise.resolve({ role: null, error: "owner-only" });
+      // ঐচ্ছিক uid-ভিত্তিক রোল ডক: siteConfig/admins {uids: ["<uid>"]}
+      // — ভবিষ্যতে ইমেইল বদলালে মালিক Firebase Console থেকে এই ডক
+      // বানিয়ে নিজের uid বসাতে পারবেন (ইমেইল লাগবে না)। Rules-এ
+      // এই ডক শুধু তালিকায় থাকা uid নিজেই পড়তে পারে; ডক না থাকলে
+      // বা Rules Publish না হলে নীরবে owner-only-তেই ফিরে যায়।
+      if (!user.emailVerified || !user.uid) {
+        return Promise.resolve({ role: null, error: "owner-only" });
+      }
+      var uid = user.uid;
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "siteConfig", "admins"));
+      }).then(function (snap) {
+        var uids = snap.exists() && snap.data() ? snap.data().uids : null;
+        if (Array.isArray(uids) && uids.indexOf(uid) !== -1) {
+          verifiedOwnerUid = uid;
+          myRole = "owner";
+          return { role: "owner", error: null };
+        }
+        return { role: null, error: "owner-only" };
+      }).catch(function () {
+        return { role: null, error: "owner-only" };
+      });
     },
     // শুধু মূল অ্যাডমিন: সব রোলের তালিকা
     listRoles: function () {
@@ -659,11 +756,11 @@
       if (!configured || !isOwner(user)) return Promise.reject(new Error("not-owner"));
       var em = normEmail(email);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return Promise.reject(new Error("bad-email"));
-      if (em === OWNER_EMAIL) return Promise.reject(new Error("owner-protected"));
+      if (isOwnerEmailValue(em)) return Promise.reject(new Error("owner-protected"));
       if (!validRole(role)) return Promise.reject(new Error("bad-role"));
       return loadSdk().then(function (m) {
         return m.fsMod.setDoc(m.fsMod.doc(db, "roles", em), {
-          email: em, role: role, addedBy: OWNER_EMAIL,
+          email: em, role: role, addedBy: normEmail(user.email),
           updatedAt: m.fsMod.serverTimestamp()
         });
       });
@@ -672,7 +769,7 @@
     removeRole: function (email) {
       if (!configured || !isOwner(user)) return Promise.reject(new Error("not-owner"));
       var em = normEmail(email);
-      if (em === OWNER_EMAIL) return Promise.reject(new Error("owner-protected"));
+      if (isOwnerEmailValue(em)) return Promise.reject(new Error("owner-protected"));
       return loadSdk().then(function (m) {
         return m.fsMod.deleteDoc(m.fsMod.doc(db, "roles", em));
       });
@@ -717,7 +814,7 @@
         return m.fsMod.setDoc(m.fsMod.doc(db, "siteConfig", "tools"), {
           disabled: clean.slice(0, 53),
           updatedAt: m.fsMod.serverTimestamp(),
-          updatedBy: OWNER_EMAIL
+          updatedBy: normEmail(user.email)
         });
       }).then(function () { return clean.slice(0, 53); });
     },

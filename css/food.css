@@ -17,7 +17,7 @@
 .food-emoji{font-size:2rem;line-height:1.1;background:#ecf4fd;border-radius:12px;padding:.35rem .5rem}
 .food-card h2{font-size:1.12rem;margin:0;color:#141414;line-height:1.45}
 .food-place{margin:.15rem 0 0;color:#0d47a1;font-weight:600;font-size:.9rem}
-.food-gi{margin-left:auto;flex:none;background:#141414;color:#42a5f5;font-size:.75rem;font-weight:700;border-radius:999px;padding:.28rem .6rem}
+.food-gi{margin-left:auto;flex:none;background:#141414;color:#1565c0;font-size:.75rem;font-weight:700;border-radius:999px;padding:.28rem .6rem}
 .food-card p{margin:0;color:#444;line-height:1.75;font-size:.97rem}
 .food-where strong{color:#141414}
 .food-meta{display:flex;flex-direction:column;gap:.2rem;font-size:.88rem;color:#666}

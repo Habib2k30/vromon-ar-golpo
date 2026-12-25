@@ -122,16 +122,26 @@
   function enhance(sel) {
     if (sel.dataset.comboDone) return;
     sel.dataset.comboDone = "1";
-    populateStations(sel);
-    populateUpazilas(sel);
-    populateThanas(sel);
-    populatePlaces(sel);
+    // option lazy (audit 2026-12-25): ৩০০–১,১০০ option পেজ খুললেই
+    // DOM-এ নয় — combobox-এ focus/টাইপ করলেই বসবে। URL-এ from/to/
+    // station থাকলে আগেই বসে, যাতে preset মান হারিয়ে না যায়।
+    var populated = false;
+    function ensurePopulated() {
+      if (populated) return;
+      populated = true;
+      populateStations(sel);
+      populateUpazilas(sel);
+      populateThanas(sel);
+      populatePlaces(sel);
+      refreshOpts();
+    }
     var opts = [];
     function refreshOpts() { opts = Array.prototype.map.call(sel.options, function (o) {
       return { value: o.value, text: o.textContent.trim(), en: o.dataset ? (o.dataset.en || "") : "" };
     }); }
     refreshOpts();
-    sel._vrgRefreshOpts = refreshOpts;
+    sel._vrgRefreshOpts = function () { ensurePopulated(); refreshOpts(); };
+    if (/[?&](from|to|station)=/.test(location.search)) ensurePopulated();
     var wrap = document.createElement("span");
     wrap.className = "place-combo";
     sel.parentNode.insertBefore(wrap, sel);
@@ -226,6 +236,7 @@
       input.setAttribute("aria-expanded", "false");
     }
     function resolveTyped() {
+      ensurePopulated();
       var q = input.value.trim();
       if (!q) { if (sel.value && opts[0] && opts[0].value === "") choose(opts[0], true); else syncFromSelect(); return; }
       var exact = opts.filter(function (o) { return norm(o.text) === norm(q); })[0];
@@ -245,8 +256,8 @@
       }
       else syncFromSelect();
     }
-    input.addEventListener("focus", function () { render(""); input.select(); });
-    input.addEventListener("input", function () { render(input.value.trim()); });
+    input.addEventListener("focus", function () { ensurePopulated(); render(""); input.select(); });
+    input.addEventListener("input", function () { ensurePopulated(); render(input.value.trim()); });
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();

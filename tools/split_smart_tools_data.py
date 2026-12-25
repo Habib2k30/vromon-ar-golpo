@@ -85,6 +85,11 @@ TOOL_EXTRA_DATA = {
     "voice-guide": ["smart-tools-voice.js"],
     "food-map-tool": ["food-data.js"],
 }
+# টুলভিত্তিক বাদ: packing-list-এ where-today ডেটা লাগে না
+# (future15-এ ওটা my-trip-card-এর; audit 2026-12-25)
+TOOL_DROP_DATA = {
+    "packing-list": ["where-today-data.js"],
+}
 
 
 def script_map():
@@ -95,6 +100,9 @@ def script_map():
             for extra in TOOL_EXTRA_DATA.get(tool, []):
                 if extra not in scripts:
                     scripts.append(extra)
+            for drop in TOOL_DROP_DATA.get(tool, []):
+                if drop in scripts:
+                    scripts.remove(drop)
             scripts.append(code)
             out[tool] = scripts
     return out

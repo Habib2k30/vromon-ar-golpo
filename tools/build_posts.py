@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # অ্যাডমিন ড্যাশবোর্ড থেকে করা পোস্ট (content/posts/*.md) থেকে HTML পেজ বানায়।
 # প্রতিটি পোস্ট তার ক্যাটাগরির পেজে নিজে নিজে বসে যায়।
-import collections, html, json, pathlib, re, sys, unicodedata
+import collections, html, json, os, pathlib, re, shutil, sys, unicodedata
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url, strip_md_links, refresh_district_post_sections, toc_sidebar, district_english, district_aliases_en
 from build_hotel_posts import load_hotels, normalize_tel, english_name, hotel_anchor
@@ -44,7 +44,7 @@ PLACE_ALIASES = {
     "সুনামগঞ্জ": ["Sunamganj"], "রংপুর": ["Rangpur"], "দিনাজপুর": ["Dinajpur"],
     "কুড়িগ্রাম": ["Kurigram"], "গাইবান্ধা": ["Gaibandha"], "লালমনিরহাট": ["Lalmonirhat"],
     "নীলফামারী": ["Nilphamari"], "পঞ্চগড়": ["Panchagarh"], "ঠাকুরগাঁও": ["Thakurgaon"],
-    "ময়মনসিংহ": ["Mymensingh"], "জামালপুর": ["Jamalpur"], "নেত্রকোণা": ["Netrokona"],
+    "ময়মনসিংহ": ["Mymensingh"], "জামালপুর": ["Jamalpur"], "নেত্রকোণা": ["Netrokona"], "নেত্রকোনা": ["Netrokona"],  # বানানভেদ — search alias দুটোই থাকবে
     "শেরপুর": ["Sherpur"],
     # বিশ্বভ্রমণ — দেশের নাম (ইংরেজিতে খুঁজলেও বিশ্বভ্রমণ পোস্ট আসবে)
     "ভারত": ["India"], "নেপাল": ["Nepal"], "ভুটান": ["Bhutan"],
@@ -305,6 +305,8 @@ def build_search_index(posts):
          "ফটোকার্ড বানান ভ্রমণ পোস্টার কার্ড ছবির ফ্রেম ডাউনলোড photocard poster card maker chobi frame"),
         ("where-today", "আজ কোথায় যাব",
          "আজ কোথায় যাব কোথায় ঘুরতে যাব বাজেট সময় সাজেশন aj kothay jabo where to go today suggestion"),
+        ("hotels", "হোটেল ও রিসোর্ট",
+         "হোটেল রিসোর্ট ফোন নম্বর ঠিকানা ভাড়া থাকা hotel hotels resort phone number"),
         ("smart-tools", "স্মার্ট ভ্রমণ টুলস",
          "স্মার্ট ভ্রমণ টুলস AR পোস্টকার্ড ক্যামেরা ভয়েস গাইড অফলাইন ম্যাপ খাবার ম্যাপ ছবি থেকে জায়গা চেনা smart travel tools ar postcard voice guide offline map food map photo recognize"),
         ("travel-grade", "আমার ভ্রমণ গ্রেড",
@@ -330,6 +332,8 @@ def build_search_index(posts):
     _tool_dir = ROOT / "smart-tools"
     if _tool_dir.exists():
         for _tf in sorted(_tool_dir.glob("*.html")):
+            if _tf.name == "index.html":
+                continue
             _thtml = _tf.read_text(encoding="utf-8", errors="ignore")
             _tt = re.search(r"<title>([^<]*)</title>", _thtml)
             _td = re.search(r'<meta name="description" content="([^"]*)"', _thtml)
@@ -386,9 +390,31 @@ def build_search_index(posts):
     for d in docs:
         extra = d[6] if len(d) > 6 else ""
         cover, date, minutes = (d[7], d[8], d[9]) if len(d) > 9 else ("", "", 1)
-        credit = d[10] if len(d) > 10 else ""
-        d[6:] = [doc_aliases(norm_text(d[0] + " " + d[2] + " " + d[4]) + " " + d[5]), extra,
-                 cover, date, minutes, credit]
+        # ইনডেক্স হালকা (audit 2026-12-25): alias শুধু title/district/desc
+        # থেকে (body-তে উল্লেখ থাকলেই alias হলে saint martin/dhaka-তে
+        # অপ্রাসঙ্গিক ফল আসত + ২৬০KB বাড়তি); credit দেখানো হয় না বলে
+        # বাদ; desc ১৪০ অক্ষর; cover-এর লম্বা prefix ছোট চিহ্নে
+        # (js/search.js খুলে নেয়)।
+        _cover = (cover or "").replace(
+            "https://commons.wikimedia.org/wiki/Special:FilePath/", "~w/")
+        if _cover.startswith(SITE + "/"):
+            _cover = "~/" + _cover[len(SITE) + 1:]
+        d[4] = d[4][:140].rsplit(" ", 1)[0] + "…" if len(d[4]) > 140 else d[4]
+        d[6:] = [doc_aliases(norm_text(d[0] + " " + d[2] + " " + d[4])), extra,
+                 _cover, date, minutes, ""]
+    # body token cap: প্রতি doc-এ প্রথম ৫৫০টি আলাদা শব্দ + সব সংখ্যা
+    # (হোটেলের ফোন নম্বর শেষে থাকে, সেটা যেন না কাটে); train/bus পুরো।
+    for d in docs:
+        if d[1] in ("train", "bus"):
+            continue
+        _seen, _kept = set(), []
+        for _w in d[5].split():
+            if _w in _seen:
+                continue
+            _seen.add(_w)
+            if len(_kept) < 550 or any(c.isdigit() for c in _w):
+                _kept.append(_w)
+        d[5] = " ".join(_kept)
     vocab = collections.Counter(w for d in docs for w in d[5].split())
     words = [w for w, _ in vocab.most_common()]
     ids = {w: i for i, w in enumerate(words)}
@@ -605,7 +631,7 @@ def post_rating_widget(p, lang="bn", prefix="../"):
         kicker = "⭐ Reader rating"
         heading = "How did you like this post?"
         average = "Loading average rating…"
-        status = "Checking sign-in…"
+        status = ""
         group_label = "Rate this post"
         login = "G  Sign in with Google"
         email = "Sign in with email"
@@ -614,7 +640,7 @@ def post_rating_widget(p, lang="bn", prefix="../"):
         kicker = "⭐ পাঠকের রেটিং"
         heading = "এই পোস্টটি কেমন লাগল?"
         average = "গড় রেটিং লোড হচ্ছে…"
-        status = "লগইন যাচাই হচ্ছে…"
+        status = ""
         group_label = "এই পোস্টে রেটিং দিন"
         login = "G  Google দিয়ে লগইন করুন"
         email = "ইমেইল দিয়ে লগইন"
@@ -818,12 +844,40 @@ def banglish_district_phrase(slug):
     suffix = "r" if stem[-1:] in "aeiou" else "er"
     return f"{stem}{suffix} dorshoniyo sthan"
 
+# বন্ধ/নিষেধাজ্ঞার জায়গা — English লাইনে যাওয়ার উপায়/খরচের প্রতিশ্রুতি নয়,
+# বন্ধের অবস্থার কথা (২৫ ডিসেম্বর ২০২৬ পর্যন্ত যাচাই করা অবস্থা)
+CLOSED_NOTE_SLUGS = {
+    "sajek-valley-rangamati": "সাজেক বন্ধের সর্বশেষ অবস্থা জানতে পারবেন — ২২ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত পর্যটকদের জন্য বন্ধ, এখন যাওয়া যাবে না, বুকিং করবেন না",
+    "bogalake-bandarban": "বগালেকে ভ্রমণ নিষেধাজ্ঞার সর্বশেষ অবস্থা জানতে পারবেন — ১৯ ডিসেম্বর ২০২৬ থেকে রুমায় পর্যটক ভ্রমণে নিষেধাজ্ঞা, এখন যাওয়া যাবে না, বুকিং করবেন না",
+    "debotakhum-bandarban": "দেবতাখুমে ভ্রমণ নিষেধাজ্ঞার সর্বশেষ অবস্থা জানতে পারবেন — ১৯ ডিসেম্বর ২০২৬ থেকে রোয়াংছড়িতে পর্যটক ভ্রমণে নিষেধাজ্ঞা, এখন যাওয়া যাবে না, বুকিং করবেন না",
+    "nilgiri-bandarban": "নীলগিরি রুটে নিরুৎসাহের সর্বশেষ অবস্থা জানতে পারবেন — ১০ ডিসেম্বর ২০২৬-এর নির্দেশনায় ওই রুটে ভ্রমণে নিরুৎসাহিত করা হয়েছে, এখন যাবেন না, বুকিং করবেন না",
+    "bandarban-travel-guide": "বান্দরবান শহরকেন্দ্রিক ঘোরার তথ্য আর রুমা-থানচি-রোয়াংছড়ির নিষেধাজ্ঞা ও নীলগিরি রুটে নিরুৎসাহের সর্বশেষ অবস্থা পাবেন — আক্রান্ত এলাকায় এখন যাবেন না, বুকিং করবেন না",
+}
+
+def _slug_english_name(p, district_slug):
+    """জায়গার নিজের English নাম slug থেকেই (সাইটের নিজের নামকরণ) —
+    alias তালিকায় না থাকলে জেলার generic নামের বদলে এটি।"""
+    tokens = [w for w in (p.get("slug") or "").split("-") if w]
+    if district_slug:
+        dt = district_slug.split("-")
+        if tokens[-len(dt):] == dt:
+            tokens = tokens[:-len(dt)]
+    if not tokens:
+        return ""
+    special = {"coxs": "Cox's", "st": "St."}
+    return " ".join(special.get(w, w.capitalize()) for w in tokens)
+
 def english_banglish_note(p):
     """দৃশ্যমান ছোট লাইন: English/Banglish-এ খুঁজলেও এই গাইড মিলবে।
     জেলা গাইড + দর্শনীয় স্থান পোস্টে; লুকানো লেখা নয়, পাঠকের কাজে লাগে।"""
     district = _clean_district(p.get("district", ""))
     slug = DISTRICT_SLUG.get(district)
     names = post_english_names(p)
+    closed = CLOSED_NOTE_SLUGS.get(p.get("slug") or "")
+    if closed and names:
+        eng = names[0]
+        return (f'<p class="seo-alias-note">ইংরেজিতে <strong>{html.escape(eng)} travel guide</strong>'
+                f' লিখে খুঁজলেও এই পেজেই {closed}।</p>')
     if p.get("category") == "জেলা গাইড" and slug and names:
         eng = names[0]
         banglish = banglish_district_phrase(slug)
@@ -836,6 +890,14 @@ def english_banglish_note(p):
         return f'<p class="seo-alias-note">{text}</p>'
     if p.get("category") == "দর্শনীয় স্থান" and names:
         eng = names[0]
+        # জেলার generic নাম এলে জায়গার নিজের English নাম (slug থেকে) —
+        # যেমন ইদ্রাকপুর কেল্লায় "Munshiganj" নয়, "Idrakpur Fort"
+        district_names = district_aliases_en(slug) if slug else []
+        place_eng = _slug_english_name(p, slug)
+        if place_eng and place_eng.lower() != eng.lower() and (
+                (district_names and eng.lower() == district_names[0].lower())
+                or (len(place_eng) > len(eng) and eng.lower() in place_eng.lower())):
+            eng = place_eng
         banglish = eng.lower()
         return (f'<p class="seo-alias-note">ইংরেজিতে <strong>{html.escape(eng)} travel guide</strong>'
                 + (f' বা বাংলিশে <strong>{html.escape(banglish)}</strong>' if banglish.lower() != eng.lower() else '')
@@ -888,7 +950,36 @@ def read_strip(pool, prefix, strip_no, per_strip=6):
 <div class="read-strip-track">{''.join(cards)}</div>
 </section>"""
 
-def post_cards(items, prefix="", strip_pool=None):
+def build_card_data(posts):
+    """js/card-data.js + js/explore-data.js — lazy কার্ডের ডেটা
+    (explore/posts index HTML-এ inline নয়, interaction-এ লোড হয়)।"""
+    cards = {}
+    explore_rows = []
+    for p in posts:
+        district = _clean_district(p.get("district", ""))
+        division = DISTRICT_DIVISION.get(district, "")
+        img, _oe = post_card_image(p)
+        desc = p.get("description", "")
+        if len(desc) > 140:
+            desc = desc[:140].rsplit(" ", 1)[0] + "…"
+        cards[p["slug"]] = [p["title"], desc, img or "", district,
+                            p["category"], p.get("date", ""), division]
+        explore_rows.append([p["slug"], p["title"], desc, img or "", district,
+                             division, p["category"], p.get("date", ""),
+                             norm_text(f"{p['title']} {district} {division} {p['category']}"),
+                             1 if p.get("popular", "").lower() == "true" else 0])
+    (ROOT / "js" / "card-data.js").write_text(
+        "// lazy কার্ড ডেটা — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
+        + "window.CARD_DATA = "
+        + json.dumps(cards, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+    (ROOT / "js" / "explore-data.js").write_text(
+        "// explore lazy কার্ড ডেটা — tools/build_posts.py দিয়ে তৈরি\n"
+        + "window.EXPLORE_DATA = "
+        + json.dumps(explore_rows, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+
+def post_cards(items, prefix="", strip_pool=None, lazy_after=None):
     """পোস্ট কার্ডের গ্রিড; prefix: posts/ থেকে হলে "", রুট থেকে হলে "posts/"
     strip_pool দিলে প্রতি ৬টি কার্ডের পর 'পড়ে দেখুন' স্ট্রিপ বসে।"""
     if not items:
@@ -913,6 +1004,28 @@ def post_cards(items, prefix="", strip_pool=None):
 <h3>{html.escape(p['title'])}</h3><p>{html.escape((p.get('description','')[:140].rsplit(' ',1)[0]+'…') if len(p.get('description',''))>140 else p.get('description',''))}</p>
 <a class="guide-link" href="{prefix}{p['slug']}">পড়ুন →</a>
 </div></article>""")
+    if lazy_after and len(out) > lazy_after:
+        # ভারী তালিকা (posts index/category, audit 2026-12-25): প্রথম
+        # lazy_after কার্ড static (SEO/no-JS), বাকি js/card-data.js থেকে
+        # js/card-lazy.js "আরও দেখুন"-এ লোড করে রেন্ডার করে;
+        # noscript-এ সব লিংক crawlable থাকে।
+        slugs = [p["slug"] for p in items[lazy_after:]]
+        noscript = "".join(
+            f'<li><a href="{prefix}{p["slug"]}">{html.escape(p["title"])}</a></li>'
+            for p in items[lazy_after:])
+        script_prefix = "../" if prefix == "" else ""
+        strip = read_strip(strip_pool, prefix, 0) if strip_pool else ""
+        return ('<div data-lazy-cards data-lazy-prefix="' + html.escape(prefix) + '">'
+                '<div class="card-grid" data-lazy-grid>' + "".join(out[:lazy_after]) + "</div>"
+                + strip
+                + '<script type="application/json" data-lazy-data>'
+                + json.dumps(slugs, ensure_ascii=False, separators=(",", ":"))
+                + "</script>"
+                + "<noscript><ul>" + noscript + "</ul></noscript>"
+                + '<div class="explore-more-wrap"><button type="button" '
+                  'class="btn btn-primary" data-lazy-more>আরও দেখুন ↓</button></div>'
+                + f'<script src="{script_prefix}js/card-lazy.js?v=20261225viewerfix" defer></script>'
+                + "</div>")
     if not strip_pool:
         return '<div class="card-grid">' + "".join(out) + "</div>"
     # প্রতি ৬টি কার্ডের পর পূর্ণ-প্রস্থের 'পড়ে দেখুন' স্ট্রিপ (শেষে নয়)
@@ -1323,6 +1436,7 @@ def explore_page(posts):
                   for d in divisions}
     popular_n = sum(1 for p in posts if p.get("popular", "").lower() == "true")
     cards = []
+    _rows = []
     for p in posts:
         district = _clean_district(p.get("district", ""))
         division = DISTRICT_DIVISION.get(district, "")
@@ -1340,6 +1454,10 @@ def explore_page(posts):
         meta = f'<span class="chip">{html.escape(p["category"])}</span>'
         if district: meta += f'<span class="chip">📍 {html.escape(district)}</span>'
         if division: meta += f'<span class="chip">{html.escape(division)} বিভাগ</span>'
+        _desc140 = (p.get('description','')[:140].rsplit(' ',1)[0]+'…') if len(p.get('description',''))>140 else p.get('description','')
+        _rows.append([p["slug"], p["title"], _desc140, img or "", district,
+                      division, p["category"], p.get("date", ""), search,
+                      1 if p.get("popular", "").lower() == "true" else 0])
         cards.append(f"""
 <article class="guide-card post-card explore-card" data-division="{html.escape(division)}" data-category="{html.escape(p['category'])}" data-date="{html.escape(p.get('date',''))}" data-search="{search}">{thumb}<div class="guide-body">
 <div class="guide-meta">{meta}</div>
@@ -1383,9 +1501,10 @@ def explore_page(posts):
 <div class="famous-chips" role="group" aria-label="বিভাগ পছন্দ করুন">{chips}</div>
 </div>
 <p class="hotel-count" id="exploreCount" aria-live="polite"></p>
-<div class="card-grid" id="exploreGrid">{''.join(cards)}</div>
+<div class="card-grid" id="exploreGrid" data-total="{len(cards)}">{''.join(cards[:24])}</div>
+<noscript><ul>{''.join(f'<li><a href="posts/{r[0]}">{html.escape(r[1])}</a></li>' for r in _rows[24:])}</ul></noscript>
 <p class="empty-note" id="exploreEmpty" hidden>এই নামে কিছু পাওয়া যায়নি। অন্য নাম, জেলা বা বিভাগ দিয়ে খুঁজুন।</p>
-<div class="explore-more-wrap"><button type="button" class="btn btn-primary" id="exploreMore" hidden>আরও দেখুন ↓</button></div>
+<div class="explore-more-wrap"><button type="button" class="btn btn-primary" id="exploreMore">আরও দেখুন ↓</button></div>
 <div class="hotel-post-banner" style="margin-top:32px"><div><h2>আরও আবিষ্কার করুন</h2>
 <p>বিখ্যাত জায়গা, জেলার বিখ্যাত খাবার, হোটেলের নম্বর আর ট্রেনের সময়সূচি।</p></div>
 <span class="famous-banner-btns"><a class="btn btn-primary" href="famous">⭐ বিখ্যাত স্থান</a>
@@ -1413,7 +1532,7 @@ def explore_page(posts):
                                           {"@type": "ListItem", "position": i + 1,
                                            "name": p["title"],
                                            "url": f"{SITE}/posts/{p['slug']}"}
-                                          for i, p in enumerate(posts)]}},
+                                          for i, p in enumerate(posts[:24])]}},
                       breadcrumb_ld([("হোম", SITE + "/"),
                                      ("এক্সপ্লোর", SITE + "/explore")])]),
         encoding="utf-8")
@@ -3404,7 +3523,7 @@ def build_photocard_quiz(posts=None):
 <div class="pc-chips" id="pcLayouts"></div></div>
 <div class="pc-field"><span class="pc-label">📐 কার্ডের মাপ</span>
 <div class="pc-chips" id="pcSizes"></div></div>
-<p class="pc-privacy">🔒 <b>ছবি আপনার ফোন/কম্পিউটারেই থাকে</b> — সার্ভারে আপলোড হয় না। উপরে বামে তারিখ ও উপরে ডানে লোগো ট্রান্সপারেন্টভাবে বসবে। কার্ডে <b>ভ্রমণ আর গল্পের লোগো ও vromonargolpo.com</b> থাকবে — এই দুটি বদলানো বা মোছা যাবে না, বাকি সব এডিট করা যাবে। নমুনা ছবি: Zohrakeya, Wikimedia Commons (CC BY-SA 4.0)।</p>
+<p class="pc-privacy">🔒 <b>ছবি আপনার ফোন/কম্পিউটারেই থাকে</b> — সার্ভারে আপলোড হয় না। উপরে বামে তারিখ ও উপরে ডানে লোগো ট্রান্সপারেন্টভাবে বসবে। কার্ডে <b>ভ্রমণ আর গল্পের লোগো ও vromonargolpo.com</b> থাকবে — এই দুটি বদলানো বা মোছা যাবে না, বাকি সব এডিট করা যাবে। নমুনা ছবি কক্সবাজারের।</p>
 </div>
 </div>
 <div class="pc-stage">
@@ -3457,15 +3576,15 @@ var THEMES=[
 {id:'village',name:'🌾 গ্রাম',deep:'rgba(52,32,10,',accent:'#ffcc80',soft:'#ffe0b2'},
 {id:'night',name:'🌙 রাত',deep:'rgba(6,6,32,',accent:'#b39dfd',soft:'#d1c4e9'}];
 var FONTS=[
-{id:'serif',name:'সেরিফ · সাজেক',family:'Noto Serif Bengali',weight:800},
-{id:'hind',name:'হিন্দ · সাজেক',family:'Hind Siliguri',weight:700},
-{id:'notosans',name:'নোটো স্যান্স · সাজেক',family:'Noto Sans Bengali',weight:800},
-{id:'baloo',name:'বালু · সাজেক',family:'Baloo Da 2',weight:800},
-{id:'anek',name:'অনেক বাংলা · সাজেক',family:'Anek Bangla',weight:800},
-{id:'tiro',name:'তিরো · সাজেক',family:'Tiro Bangla',weight:400},
-{id:'galada',name:'গালাদা · সাজেক',family:'Galada',weight:400},
-{id:'atma',name:'আত্মা · সাজেক',family:'Atma',weight:700},
-{id:'mina',name:'মীনা · সাজেক',family:'Mina',weight:700}];
+{id:'serif',name:'সেরিফ',family:'Noto Serif Bengali',weight:800},
+{id:'hind',name:'হিন্দ',family:'Hind Siliguri',weight:700},
+{id:'notosans',name:'নোটো স্যান্স',family:'Noto Sans Bengali',weight:800},
+{id:'baloo',name:'বালু',family:'Baloo Da 2',weight:800},
+{id:'anek',name:'অনেক বাংলা',family:'Anek Bangla',weight:800},
+{id:'tiro',name:'তিরো',family:'Tiro Bangla',weight:400},
+{id:'galada',name:'গালাদা',family:'Galada',weight:400},
+{id:'atma',name:'আত্মা',family:'Atma',weight:700},
+{id:'mina',name:'মীনা',family:'Mina',weight:700}];
 var FONT_COLORS=['#ffffff','#fff8e1','#ffe082','#ffb74d','#ff8a65','#f48fb1','#ce93d8','#90caf9','#a5d6a7','#000000'];
 var SHADOW_COLORS=['#000000','#1a0533','#3e2723','#0d47a1','#4a148c','#b71c1c','#e65100','#ffffff'];
 var LAYOUTS=[{id:'classic',name:'নিচে টেক্সট'},{id:'frame',name:'ফ্রেমসহ'},{id:'center',name:'মাঝখানে টেক্সট'}];
@@ -3807,7 +3926,10 @@ if(document.fonts&&document.fonts.load){
 <div style="text-align:center">
 <div style="font-size:3.2rem" aria-hidden="true">🔐</div>
 <p class="qz-q">কুইজ খেলতে লগইন করুন</p>
-<p>স্কোর যাতে আপনার অ্যাকাউন্টে সেভ থাকে, গ্লোবাল স্কোরে যোগ হয় আর লিডারবোর্ডে নাম ওঠে — তাই লগইন ছাড়া কুইজ খেলা যাবে না। একবার লগইন করলেই যতবার খুশি খেলতে পারবেন।</p>
+<p>স্কোর যাতে আপনার অ্যাকাউন্টে সেভ থাকে, গ্লোবাল স্কোরে যোগ হয় আর লিডারবোর্ডে নাম ওঠে — তাই পুরো খেলাটা লগইন করেই খেলতে হয়। একবার লগইন করলেই যতবার খুশি খেলতে পারবেন।</p>
+<p class="qz-note">লগইন ছাড়াই আগে একটা নমুনা প্রশ্ন খেলে দেখুন — স্কোর সেভ হবে না।</p>
+<button type="button" class="pc-btn" id="qzDemoBtn">🎲 নমুনা প্রশ্ন খেলুন (লগইন ছাড়া)</button>
+<div id="qzDemoBox" aria-live="polite" style="text-align:left;margin-top:16px"></div>
 <button type="button" class="pc-btn qz-btn-main" id="qzGoogle">G&nbsp; Google দিয়ে লগইন করুন</button>
 <p style="margin-top:14px"><a href="profile">✉️ ইমেইল দিয়ে লগইন / নতুন অ্যাকাউন্ট খুলুন →</a></p>
 <p class="qz-note" id="qzGateNote" aria-live="polite">লগইন আছে কিনা দেখা হচ্ছে…</p>
@@ -6121,7 +6243,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261224viewerfix2", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261225viewerfix", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6164,9 +6286,9 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261224viewerfix2", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261225viewerfix", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
-        if path not in _NOINDEX_PATHS and path not in ("/404", "/en/404", "/en/profile", "/en/search"):
+        if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
             _bn_path = path[3:] if path.startswith("/en/") else ("/" if path == "/en" else path)
             if not _bn_path.startswith("/"):
@@ -6520,6 +6642,70 @@ def seo_finalize(posts):
             txt = re.sub(r'<section[^>]*data-route-section="[^"]*"[^>]*>', _hide_card, txt)
             txt = re.sub(r'<[a-z][^>]*class="[^"]*(?:train|bus)-extra[^"]*"[^>]*>',
                          _hide_card, txt)
+        # profile/input aria-label: placeholder থাকলে সেটাই label
+        def _input_label(m):
+            tag = m.group(0)
+            if "aria-label" in tag or "type=\"hidden\"" in tag:
+                return tag
+            pm = re.search(r'placeholder="([^"]+)"', tag)
+            if not pm:
+                return tag
+            return tag[:-1].rstrip() + f' aria-label="{pm.group(1)}">'
+        txt = re.sub(r'<input\b[^>]*>', _input_label, txt)
+        # holidays static বছর-নিরপেক্ষ (JS লোডের আগে ভুল বছর নয়;
+        # js/holidays.js চললে সঠিক বছর বসে) — audit 2026-12-25
+        if path in ("/public-holidays", "/en/public-holidays"):
+            txt = txt.replace(
+                '<span class="hol-title-year" id="holTitleYear">২০২৬</span>',
+                '<span class="hol-title-year" id="holTitleYear">২০২৬–২৭</span>')
+            txt = txt.replace(
+                '<h2 id="holCalendarTitle">২০২৬ সালের ছুটির ক্যালেন্ডার</h2>',
+                '<h2 id="holCalendarTitle">ছুটির ক্যালেন্ডার</h2>')
+            txt = txt.replace(
+                '<div class="hol-hang-top"><span>পরের সরকারি ছুটি</span><strong>২০২৬</strong></div>',
+                '<div class="hol-hang-top"><span>পরের সরকারি ছুটি</span><strong>হিসাব হচ্ছে…</strong></div>')
+        # পুরনো build-এর ভাঙা font onload (\'stylesheet\') ঠিক করা
+        txt = txt.replace("this.rel=\\'stylesheet\\'", "this.rel='stylesheet'")
+        # মেনু dedupe: main-nav-এর ভেতরে একই href একবারই
+        # (world/profile/contact দুবার ছিল, audit 2026-12-25)
+        def _dedupe_nav(m):
+            seen = set()
+            def _one(a):
+                href = a.group(1)
+                if href in seen:
+                    return ""
+                seen.add(href)
+                return a.group(0)
+            inner = re.sub(r'<a\b[^>]*href="([^"]*)"[^>]*>.*?</a>', _one,
+                           m.group(2), flags=re.S)
+            return m.group(1) + inner + "</nav>"
+        txt = re.sub(r'(<nav class="main-nav"[^>]*>)(.*?)</nav>',
+                     _dedupe_nav, txt, flags=re.S)
+        # duplicate Google Fonts preload একটাই
+        _seen_font = set()
+        def _dedupe_font(m):
+            if m.group(1) in _seen_font:
+                return ""
+            _seen_font.add(m.group(1))
+            return m.group(0)
+        txt = re.sub(r'<link rel="preload" as="style" '
+                     r'href="(https://fonts\.googleapis\.com/[^"]*)"[^>]*>',
+                     _dedupe_font, txt)
+        # টুল পেজ হালকা: generic shell স্ক্রিপ্ট যেগুলো টুলে লাগে না
+        # (stations/upazilas/combobox/toc/views/extras/push/aliases/
+        # trilingual) বাদ; district CSS async (audit 2026-12-25)।
+        _tool_base = path[3:] if path.startswith("/en/") else path
+        if _tool_base.startswith("/smart-tools/"):
+            for _drop in ("stations-data", "upazilas-data", "place-combobox",
+                          "toc", "views", "extras", "push", "aliases",
+                          "trilingual-search"):
+                txt = re.sub(r'<script src="[^"]*js/' + _drop +
+                             r'\.js\?v=[^"]*" defer></script>', "", txt)
+            txt = re.sub(
+                r'<link rel="stylesheet" href="([^"]*css/district\.min\.css\?v=[^"]*)">',
+                r'<link rel="preload" as="style" href="\1" '
+                r'onload="this.onload=null;this.rel=\'stylesheet\'">'
+                r'<noscript><link rel="stylesheet" href="\1"></noscript>', txt)
         # ফুটারের বাস অ্যানিমেশন (৮০KB) শুধু ফুটার কাছে এলেই লোড হবে —
         # js/animations.js-এর lazy loader চালায়; স্ক্রল না করলে ওজন নেই
         txt = re.sub(r'<script src="([^"]*js/footer-bus\.js\?v=[^"]*)" defer></script>',
@@ -6553,13 +6739,13 @@ def seo_finalize(posts):
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261224viewerfix2" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261225viewerfix" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261224viewerfix2" defer></script></body>', 1)
+                    f'?v=20261225viewerfix" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
         if _base == "/":
@@ -6615,6 +6801,27 @@ def seo_finalize(posts):
 REDIRECT_PAGES = {
     "en/smart-tools/index.html": "/en/smart-tools",
     "en/districtsdistricts/munshiganj.html": "/en/districts/munshiganj",
+    # trailing-slash ঠিকানা (audit 2026-12-25): /smart-tools/ ইত্যাদি
+    # 404 না হয়ে canonical পেজে যাবে
+    "smart-tools/index.html": "/smart-tools",
+    "train/index.html": "/train",
+    "bus/index.html": "/bus",
+    "contact/index.html": "/contact",
+    "profile/index.html": "/profile",
+    "search/index.html": "/search",
+    "explore/index.html": "/explore",
+    "hotels/index.html": "/hotels",
+    "planner/index.html": "/planner",
+    "quiz/index.html": "/quiz",
+    "en/train/index.html": "/en/train",
+    "en/bus/index.html": "/en/bus",
+    "en/contact/index.html": "/en/contact",
+    "en/profile/index.html": "/en/profile",
+    "en/search/index.html": "/en/search",
+    "en/explore/index.html": "/en/explore",
+    "en/hotels/index.html": "/en/hotels",
+    "en/planner/index.html": "/en/planner",
+    "en/quiz/index.html": "/en/quiz",
 }
 
 
@@ -6756,6 +6963,7 @@ def main():
             encoding="utf-8")
 
     en_count = build_english_posts(posts, en_posts)
+    build_card_data(posts)
     travel = [p for p in posts if p["category"] != HOTEL_CATEGORY]
     hotel_posts = [p for p in posts if p["category"] == HOTEL_CATEGORY]
     popular = [p for p in posts if p.get("popular", "").lower() == "true"]
@@ -6763,7 +6971,7 @@ def main():
     # ভ্রমণ পোস্ট পেজ — হোটেল পোস্ট বাদে বাকি সব; হোটেলের আলাদা সেকশন লিংক
     main_html = hero('<a href="../">হোম</a> › ভ্রমণ পোস্ট', "ভ্রমণ পোস্ট",
                      "জেলা গাইড, ভ্রমণের গল্প আর টিপস — ক্যাটাগরি অনুযায়ী সাজানো।") + f"""
-<section class="section"><div class="container">{search_box()}{post_cards(travel, strip_pool=[p for p in popular if p["category"] != HOTEL_CATEGORY] or travel)}
+<section class="section"><div class="container">{search_box()}{post_cards(travel, strip_pool=[p for p in popular if p["category"] != HOTEL_CATEGORY] or travel, lazy_after=24)}
 <div class="hotel-post-banner" style="margin-top:28px"><div><h2>হোটেল ও রিসোর্টের পোস্ট</h2>
 <p>এলাকা অনুযায়ী হোটেলের তালিকা আলাদা পেজে সাজানো আছে।</p></div>
 <a class="btn btn-primary" href="../hotels">হোটেল পোস্ট দেখুন →</a></div>
@@ -6787,7 +6995,7 @@ def main():
                 _empty.unlink()
             continue
         main_html = hero(f'<a href="../">হোম</a> › <a href="./">ভ্রমণ পোস্ট</a> › {cat}', cat) + f"""
-<section class="section"><div class="container">{search_box()}{post_cards(items, strip_pool=popular or posts)}</div></section>"""
+<section class="section"><div class="container">{search_box()}{post_cards(items, strip_pool=popular or posts, lazy_after=24)}</div></section>"""
         cat_seo = {
             HOTEL_CATEGORY: ("জেলা অনুযায়ী হোটেল ও রিসোর্টের পোস্ট — হোটেলের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়াসহ। Bangladesh hotels by district — hotel phone number, address and room rent.",
                              ["Bangladesh hotels", "hotel phone number Bangladesh", "হোটেল ফোন নম্বর"]),
@@ -6814,6 +7022,24 @@ def main():
     # হোটেল ও রিসোর্ট পেজ — অ্যাডমিনে হোটেল ক্যাটাগরির পোস্ট করলেই এখানে কার্ড বসে
     divisions = sorted({DISTRICT_DIVISION.get(p.get("district", ""), "") for p in hotel_posts} - {""})
     div_options = "".join(f'<option value="{html.escape(d)}">{html.escape(d)} বিভাগ</option>' for d in divisions)
+    # noscript fallback: JS ছাড়াও জেলা প্রতি প্রথম হোটেলগুলোর tel: নম্বর
+    _hotel_ns = []
+    for _hp in hotel_posts:
+        _slug = _hp["slug"][:-len("-hotels")] if _hp["slug"].endswith("-hotels") else ""
+        _rows = []
+        for _h in HOTELS_BY_DISTRICT.get(_slug, [])[:3]:
+            _tel = normalize_tel(_h.get("tel") or _h.get("phone", ""))
+            if _tel:
+                _rows.append(f'<li>{html.escape(_h["name"])} — '
+                             f'<a href="tel:{html.escape(_tel)}">{html.escape(_h.get("phone") or _tel)}</a></li>')
+        if _rows:
+            _hotel_ns.append(f'<h3>{html.escape(_hp.get("district") or _hp["title"])}</h3><ul>'
+                             + "".join(_rows)
+                             + f'</ul><p><a href="posts/{_hp["slug"]}">এই এলাকার সব হোটেল →</a></p>')
+    hotel_noscript = ('<noscript><div class="hotel-noscript-static"><h2>জেলা অনুযায়ী হোটেলের নম্বর</h2>'
+                      '<p>JavaScript ছাড়া দেখছেন — প্রতি জেলার প্রথম কয়েকটি হোটেলের নম্বর নিচে; '
+                      'সব হোটেলের জন্য জেলার পোস্টে যান। নম্বর যাচাই করে নিন।</p>'
+                      + "".join(_hotel_ns) + "</div></noscript>")
     main_html = hero('<a href="./">হোম</a> › হোটেল ও রিসোর্ট', "🏨 হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা",
                      "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্ট — নাম, ঠিকানা, ফোন নম্বর (phone number) আর আনুমানিক ভাড়াসহ। হোটেলের নাম লিখে খুঁজুন, বা জেলার কার্ডে ক্লিক করে সেই এলাকার সব হোটেল দেখুন।") + f"""
 <section class="section"><div class="container">
@@ -6828,9 +7054,9 @@ def main():
 <select id="budgetSelect"><option value="">সব বাজেট</option><option value="0-1000">৳১,০০০-এর নিচে</option><option value="1000-2000">৳১,০০০–২,০০০</option><option value="2000-4000">৳২,০০০–৪,০০০</option><option value="4000-8000">৳৪,০০০–৮,০০০</option><option value="8000-">৳৮,০০০+</option></select></label>
 <label>ভাড়া অনুযায়ী সাজান
 <select id="sortSelect"><option value="">সাধারণ ক্রম</option><option value="low">ভাড়া কম → বেশি</option><option value="high">ভাড়া বেশি → কম</option></select></label></div>
-<p class="filter-note">ভাড়া আনুমানিক, যাচাই করে নিন। যেসব হোটেলের ভাড়া জানা নেই, বাজেট ফিল্টার পছন্দ করলে সেগুলো দেখানো হবে না — ভাড়া জানতে কল করুন। ★ চিহ্ন তালিকায় উল্লেখিত তারকা-মান বোঝায় — বুকিংয়ের আগে হোটেল থেকে যাচাই করে নিন। ⚠️ সাজেক পর্যটকদের জন্য বন্ধ (পরবর্তী নির্দেশ না দেওয়া পর্যন্ত) — সাজেকের হোটেলে বুকিং বা অগ্রিম টাকা দেবেন না।</p></div>
+<p class="filter-note">ভাড়া আনুমানিক, যাচাই করে নিন। যেসব হোটেলের ভাড়া জানা নেই, বাজেট ফিল্টার পছন্দ করলে সেগুলো দেখানো হবে না — ভাড়া জানতে কল করুন। ★ চিহ্ন তালিকায় উল্লেখিত তারকা-মান বোঝায় — বুকিংয়ের আগে হোটেল থেকে যাচাই করে নিন। ⚠️ সাজেক পর্যটকদের জন্য বন্ধ (পরবর্তী নির্দেশ না দেওয়া পর্যন্ত) — সাজেকের হোটেলে বুকিং বা অগ্রিম টাকা দেবেন না। ⚠️ বান্দরবানের রুমা/থানচি/রোয়াংছড়িতে পর্যটক ভ্রমণে নিষেধাজ্ঞা (১৯ ডিসেম্বর ২০২৬ থেকে) ও চিম্বুক–নীলগিরি রুটে নিরুৎসাহ চলছে — ওই এলাকার হোটেলে এখন বুকিং বা অগ্রিম টাকা দেবেন না।</p></div>
 <p class="hotel-count" id="hotelCount" aria-live="polite"></p>
-<div id="hotelResults"></div>
+<div id="hotelResults"></div>{hotel_noscript}
 <div id="hotelGrid">{post_cards(hotel_posts, prefix="posts/")}</div>
 <p class="empty-note" id="hotelEmpty" hidden>এই নামে কোনো হোটেল পাওয়া যায়নি। অন্য নাম বা জেলা দিয়ে খুঁজুন।</p>
 <div class="hotel-note"><h2>বুকিংয়ের আগে মনে রাখুন</h2><ul>
@@ -6948,7 +7174,7 @@ def main():
         urls += [f"{base}/en/{f.stem}" for f in sorted((ROOT / "en").glob("*.html"))
                  if f.name not in ("index.html", "404.html", "profile.html", "search.html")]
     if (ROOT / "smart-tools").exists():
-        urls += [f"{base}/smart-tools/{f.stem}" for f in sorted((ROOT / "smart-tools").glob("*.html"))]
+        urls += [f"{base}/smart-tools/{f.stem}" for f in sorted((ROOT / "smart-tools").glob("*.html")) if f.name != "index.html"]
     urls.append(f"{base}/posts/")
     urls += [f"{base}/posts/{f.stem}" for f in sorted(OUT.glob("*.html")) if f.name != "index.html"]
     if en_posts:
@@ -6961,6 +7187,12 @@ def main():
     page_dates = {f"{base}/train": "2026-12-16", f"{base}/bus": "2026-12-16",
                   base + "/": max((d for d in post_dates.values() if d), default=""),
                   f"{base}/posts/": max((d for d in post_dates.values() if d), default="")}
+    # sitemap-এ শুধু canonical URL: duplicate ও /en/districts
+    # (slash-ছাড়া, canonical /en/districts/) বাদ (audit 2026-12-25)
+    urls = [u for u in dict.fromkeys(urls)
+            if u not in (f"{base}/en/districts", f"{base}/districts")]
+    if f"{base}/en/districts/" not in urls:
+        urls.append(f"{base}/en/districts/")
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
@@ -6988,6 +7220,25 @@ def main():
     _fr = ROOT / "firestore.rules"
     if _fr.exists() and (ROOT / "tools" / "firestore.rules").exists():
         _fr.unlink()
+    # deploy output (_site) থাকলে source-only ফাইল সেখান থেকে বাদ —
+    # repo-র source ফাইল মোছা হয় না (audit 2026-12-25)
+    for _rel in ("tools/firestore.rules", "_headers", "README.md",
+                 ".htaccess", "firestore.rules"):
+        _out_f = ROOT / "_site" / _rel
+        if _out_f.exists():
+            _out_f.unlink()
+    # CI-তে (GitHub Actions) deploy artifact repo-root থেকে যায়; zip-এ
+    # .github/ যায় না বলে workflow বদলানো যায় না — তাই CI checkout-এই
+    # source-only ফাইল মুছে artifact থেকে বাদ দেওয়া হয় (repo-তে থাকে,
+    # পরের build-এ checkout-এ আবার আসে)। Local build-এ মোছা হয় না।
+    if os.environ.get("CI") == "true":
+        for _rel in ("_headers", "README.md", ".htaccess", "firestore.rules"):
+            _f = ROOT / _rel
+            if _f.exists():
+                _f.unlink()
+        _tools = ROOT / "tools"
+        if _tools.exists():
+            shutil.rmtree(_tools)
     print(f"posts built: {len(posts)} (+{en_count} english) (travel {len(travel)}, hotel {len(hotel_posts)}, popular {len(popular)}, famous {famous_count}, explore {explore_count}; + hotels.html, popular.html, famous.html, explore.html, posts-index, search-index {search_docs} docs, sitemap)")
 
 if __name__ == "__main__":

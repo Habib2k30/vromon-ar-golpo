@@ -120,6 +120,127 @@
     ["smart-tools/friend-location-share", "📍 লোকেশন শেয়ার — বন্ধুর অবস্থান ম্যাপে দেখুন"]
   ];
 
+
+  // English ticker (audit 2026-12-25): EN pages showed Bangla tool
+  // names in the topbar ticker. Same order as TOOLS/TIPS above.
+  var IS_EN = document.documentElement.lang === "en";
+  var TOOL_LABELS_EN = [
+    "🧰 53 smart tools — plans, costs, photos and games, all free",
+    "🖼️ Photocard — make a beautiful travel poster with your own photo",
+    "🏅 Travel Grade — how many places have you visited? See points and grade",
+    "🧠 Travel Quiz — answer, score, and climb the leaderboard",
+    "📍 Where shall I go today — pick places by budget and time",
+    "🧮 Budget Calculator — transport, hotel and food costs together",
+    "🏨 Hotels — names, phone numbers and approximate rates by district",
+    "🚆 Train — routes, times and stops together",
+    "🚌 Bus — which bus on which route, with counters",
+    "⛴️ Launch — routes and timetables",
+    "📅 Public Holidays — download the 2027 holiday calendar",
+    "🆘 Emergency Numbers — 999 and other important numbers in one place",
+    "🧳 Travel Wishlist — arrange where you want to go, with month and cost",
+    "🎒 Packing List — tick a packing list by trip type",
+    "🌊 Travel Mood Card — pick places by your mood",
+    "🤖 Budget Plan — tell your budget, get a day plan",
+    "🗺️ Route Map — see which places fall on the way",
+    "⛴️ River Travel Plan — launch routes, ghats and approximate costs",
+    "🎉 Festival Calendar — holidays, long weekends and countdown",
+    "🎪 Local Events — know holiday and festival days",
+    "📅 Calendar Share — send trip dates to friends",
+    "🗒️ Trip Note — save hotel, bus and checklist",
+    "🧑‍🤝‍🧑 Travel Companion — match with a friend's plan",
+    "👥 Crowd Meter — when to go for less crowd",
+    "🧭 Local Guide — all the district's links together",
+    "🍽️ Food Map — find a district's famous food",
+    "🎧 Voice Guide — listen to travel stories in Bangla",
+    "🌦️ Weather Alert — know rain and storm warnings early",
+    "🌦️ Weather Report — district weather before you go",
+    "🌅 Sunrise Timer — sunrise-sunset times and countdown",
+    "🔭 Star Map — moon, clouds and constellations",
+    "🆘 Emergency SOS — 999 and your location in one tap",
+    "🗺️ Offline Map — see guides without internet",
+    "🏨 Hotel Comparison — choose with prices side by side",
+    "🧮 Expense Split — who pays whom, easily worked out",
+    "🔔 Budget Alert — know when spending grows",
+    "🎬 Travel Cinema Card — your photo as a movie-poster card",
+    "💬 Photo Caption Card — beautiful caption and hashtags on your photo",
+    "✈️ My Trip Card — share card with route, date and cost",
+    "🏆 My Best Photo — pick the best of 4 photos, get votes",
+    "📸 AR Postcard — see the place's story in your camera",
+    "🖼️ Photo to Poster — a poster card with your own photo",
+    "🎨 Photo Filter — beautiful photos in one tap",
+    "📍 Photo Location Tag — put place and date on your photo",
+    "📸 Photo Album — arrange trip photos on one card",
+    "🔍 Place from Photo — suggestions from your photo",
+    "📸 Photo Contest — weekly theme photos and votes",
+    "✍️ Travel Story — write in your own words",
+    "🏆 Weekly Best Story — get votes on stories, share the best card",
+    "🇧🇩 Bangladesh Rank — see your grade, points and position",
+    "🏅 64-District Certificate — make an honour card with the logo",
+    "🗺️ My Map Poster — colour your visited districts",
+    "🛂 District Passport — collect visited-district stamps",
+    "🏅 District Badge Collection — visited-district badges in your account",
+    "📅 Travel Year Calendar — 12 months of travel on one card",
+    "📅 Year Recap — a year of travel on one card",
+    "⚔️ Friend Challenge — whose travel grade is higher?",
+    "⚔️ Challenge Card — send a challenge card to a friend",
+    "🏆 Quiz League — take a place on the weekly podium",
+    "⚔️ Quiz Challenge — friend vs friend, 10 questions in 2 minutes",
+    "🧠 District Quiz — guess the district from the photo",
+    "⭐ Points Reward — earn points every day",
+    "⭐ Friend Reviews — ratings and opinions together",
+    "💬 Group Chat — trip talk with friends",
+    "📍 Location Share — see friends on the map"
+  ];
+  var TIPS_EN = [
+    "Buy train tickets in advance; seats run out fast on Eid holidays.",
+    "Call the hotel before booking to confirm the room and rate.",
+    "Verify carefully before sending advance money to someone you do not know.",
+    "Check the weather and administration instructions before going to the hills.",
+    "Follow the red flag and lifeguard instructions before entering the sea.",
+    "Do not forget a life jacket on a haor boat.",
+    "Keep a power bank, torch and essential medicine in your bag.",
+    "Keep a photo of your national ID on your phone and on paper.",
+    "Keep some money aside in your travel budget for emergencies.",
+    "For local food, choose a busy shop.",
+    "Drink bottled water; avoid open water in unfamiliar places.",
+    "Do not throw plastic in nature; bring your litter back in a bag.",
+    "Ask permission before photographing local people.",
+    "Wear modest clothing and keep quiet at religious places.",
+    "Walk carefully on slippery rocks at hill waterfalls in the monsoon.",
+    "Going out in the morning means less crowd and better photos.",
+    "Know the hotel check-in and check-out times beforehand.",
+    "Reach the station at least half an hour before the train leaves.",
+    "Booking a launch cabin ticket early keeps you worry-free.",
+    "Fix the fare before getting into a CNG or rickshaw.",
+    "Hotel rates are lower in the off-season.",
+    "Travelling in a group splits the cost.",
+    "Keep your bag light; a heavy bag hurts on walking routes.",
+    "Wear comfortable shoes; do not walk far in new shoes.",
+    "Use sunscreen and a hat in the sun, and drink more water.",
+    "Take warm clothes to the winter hills; nights get very cold.",
+    "In forest areas, do not leave the trail without a guide.",
+    "Do not feed wild animals; watch from a distance.",
+    "Do not enter tea gardens without permission, and do not pluck leaves.",
+    "Follow BGB instructions in border areas.",
+    "Know the current and depth before swimming in a river.",
+    "Always keep an eye on children near water.",
+    "Download an offline map on your phone.",
+    "Write important numbers on paper and keep them in your bag.",
+    "Save the hotel address and phone number on your phone.",
+    "Booking the return ticket early reduces worry.",
+    "Check prices when shopping at local markets.",
+    "Sleep early the night before to see the dawn sunrise.",
+    "Alongside taking photos, keep time to just look.",
+    "Do not hesitate to change plans if the weather turns bad.",
+    "When travelling alone, let your family know where you are.",
+    "Wherever you go, respect its people and culture."
+  ];
+  function toolLabel(tool) {
+    if (!IS_EN) return tool[1];
+    var idx = TOOLS.indexOf(tool);
+    return (idx >= 0 && TOOL_LABELS_EN[idx]) || tool[1];
+  }
+
   // HOLIDAYS-DATA-START (tools/build_holidays.py দিয়ে তৈরি)
   var HOLIDAYS = [["2026-02-04", "শবে বরাত", 1], ["2026-02-21", "শহীদ দিবস", 0], ["2026-03-17", "শবে কদর", 1], ["2026-03-19", "ঈদুল ফিতরের ছুটি", 1], ["2026-03-20", "জুমাতুল বিদা", 1], ["2026-03-21", "ঈদুল ফিতর", 1], ["2026-03-22", "ঈদুল ফিতরের ছুটি", 1], ["2026-03-23", "ঈদুল ফিতরের ছুটি", 1], ["2026-03-26", "স্বাধীনতা দিবস", 0], ["2026-04-13", "চৈত্র সংক্রান্তি", 0], ["2026-04-14", "পহেলা বৈশাখ", 0], ["2026-05-01", "মে দিবস", 0], ["2026-05-01", "বুদ্ধপূর্ণিমা", 1], ["2026-05-26", "ঈদুল আজহার ছুটি", 1], ["2026-05-27", "ঈদুল আজহার ছুটি", 1], ["2026-05-28", "ঈদুল আজহা", 1], ["2026-05-29", "ঈদুল আজহার ছুটি", 1], ["2026-05-30", "ঈদুল আজহার ছুটি", 1], ["2026-05-31", "ঈদুল আজহার ছুটি", 1], ["2026-06-26", "আশুরা", 1], ["2026-08-05", "জুলাই গণ-অভ্যুত্থান দিবস", 0], ["2026-08-26", "ঈদে মিলাদুন্নবী (সা.)", 1], ["2026-09-04", "জন্মাষ্টমী", 0], ["2026-10-20", "দুর্গাপূজা (মহানবমী)", 0], ["2026-10-21", "দুর্গাপূজা (বিজয়া দশমী)", 0], ["2026-12-16", "বিজয় দিবস", 0], ["2026-12-25", "বড়দিন", 0], ["2027-01-24", "শবে বরাত", 1], ["2027-02-21", "শহীদ দিবস", 0], ["2027-03-05", "জুমাতুল বিদা", 1], ["2027-03-07", "শবে কদর", 1], ["2027-03-08", "ঈদুল ফিতরের ছুটি", 1], ["2027-03-09", "ঈদুল ফিতরের ছুটি", 1], ["2027-03-10", "ঈদুল ফিতর", 1], ["2027-03-11", "ঈদুল ফিতরের ছুটি", 1], ["2027-03-12", "ঈদুল ফিতরের ছুটি", 1], ["2027-03-26", "স্বাধীনতা দিবস", 0], ["2027-04-13", "চৈত্র সংক্রান্তি", 0], ["2027-04-14", "পহেলা বৈশাখ", 0], ["2027-05-01", "মে দিবস", 0], ["2027-05-15", "ঈদুল আজহার ছুটি", 1], ["2027-05-16", "ঈদুল আজহার ছুটি", 1], ["2027-05-17", "ঈদুল আজহা", 1], ["2027-05-18", "ঈদুল আজহার ছুটি", 1], ["2027-05-19", "ঈদুল আজহার ছুটি", 1], ["2027-05-20", "ঈদুল আজহার ছুটি", 1], ["2027-05-20", "বুদ্ধপূর্ণিমা", 1], ["2027-06-16", "আশুরা", 1], ["2027-08-05", "জুলাই গণ-অভ্যুত্থান দিবস", 0], ["2027-08-15", "ঈদে মিলাদুন্নবী (সা.)", 1], ["2027-08-25", "জন্মাষ্টমী", 0], ["2027-10-09", "দুর্গাপূজা (মহানবমী)", 0], ["2027-10-10", "দুর্গাপূজা (বিজয়া দশমী)", 0], ["2027-11-07", "জাতীয় বিপ্লব ও সংহতি দিবস", 0], ["2027-12-16", "বিজয় দিবস", 0], ["2027-12-25", "বড়দিন", 0]];
   // HOLIDAYS-DATA-END
@@ -216,9 +337,61 @@
     return "";
   }
 
+  var EN_MONTH_NAMES = ["January","February","March","April","May","June",
+    "July","August","September","October","November","December"];
+  var EN_WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var BN_MONTH_NAMES_EN = ["Baishakh","Jaishtha","Asharh","Srabon","Bhadra","Ashwin",
+    "Kartik","Agrahayan","Poush","Magh","Falgun","Chaitra"];
+  var SEASONS_EN = ["Summer","Summer","Monsoon","Monsoon","Autumn","Autumn",
+    "Late autumn","Late autumn","Winter","Winter","Spring","Spring"];
+  var HOLIDAY_NAMES_EN = {
+    "শবে বরাত": "Shab-e-Barat", "শহীদ দিবস": "Shaheed Day",
+    "শবে কদর": "Shab-e-Qadr", "ঈদুল ফিতরের ছুটি": "Eid-ul-Fitr holiday",
+    "জুমাতুল বিদা": "Jumatul Wida", "ঈদুল ফিতর": "Eid-ul-Fitr",
+    "স্বাধীনতা দিবস": "Independence Day", "চৈত্র সংক্রান্তি": "Chaitra Sankranti",
+    "পহেলা বৈশাখ": "Pahela Baishakh", "মে দিবস": "May Day",
+    "বুদ্ধপূর্ণিমা": "Buddha Purnima", "ঈদুল আজহার ছুটি": "Eid-ul-Adha holiday",
+    "ঈদুল আজহা": "Eid-ul-Adha", "আশুরা": "Ashura",
+    "জুলাই গণ-অভ্যুত্থান দিবস": "July Mass Uprising Day",
+    "ঈদে মিলাদুন্নবী (সা.)": "Eid-e-Miladunnabi (PBUH)",
+    "জন্মাষ্টমী": "Janmashtami", "দুর্গাপূজা (মহানবমী)": "Durga Puja (Maha Navami)",
+    "দুর্গাপূজা (বিজয়া দশমী)": "Durga Puja (Bijoya Dashami)",
+    "বিজয় দিবস": "Victory Day", "বড়দিন": "Christmas Day",
+    "জাতীয় বিপ্লব ও সংহতি দিবস": "National Revolution and Solidarity Day"
+  };
+
   function infoTexts() {
     var now = new Date();
     var parts = dhakaParts(now);
+    if (IS_EN) {
+      var bnEn = banglaDate(parts);
+      var wd = EN_WEEKDAYS[new Date(Date.UTC(parts.year, parts.month - 1, parts.day)).getUTCDay()];
+      var h12 = parts.hour % 12 || 12;
+      var ampm = parts.hour < 12 ? "am" : "pm";
+      var enTexts = [
+        "📅 Bangla year: " + bnEn.day + " " + BN_MONTH_NAMES_EN[bnEn.month] + " " +
+          bnEn.year + " Bangabda · now " + SEASONS_EN[bnEn.month],
+        "📅 English year: " + wd + ", " + parts.day + " " +
+          EN_MONTH_NAMES[parts.month - 1] + " " + parts.year + " · " +
+          h12 + ":" + pad2(parts.minute) + ":" + pad2(parts.second) + " " + ampm + " (Dhaka)"
+      ];
+      var todayUtcEn = Date.UTC(parts.year, parts.month - 1, parts.day);
+      for (var hi = 0; hi < HOLIDAYS.length; hi++) {
+        var hp = HOLIDAYS[hi][0].split("-");
+        var hd = Date.UTC(+hp[0], +hp[1] - 1, +hp[2]);
+        if (hd < todayUtcEn) continue;
+        var hdays = Math.round((hd - todayUtcEn) / 86400000);
+        var hwhen = hdays === 0 ? "holiday today!" :
+          hdays === 1 ? "tomorrow" : hdays + " days to go";
+        enTexts.push("🏖️ Next public holiday: " +
+          (HOLIDAY_NAMES_EN[HOLIDAYS[hi][1]] || HOLIDAYS[hi][1]) +
+          (HOLIDAYS[hi][2] ? " 🌙" : "") + " · " + (+hp[2]) + " " +
+          EN_MONTH_NAMES[+hp[1] - 1] +
+          (+hp[0] !== parts.year ? " " + hp[0] : "") + " · " + hwhen);
+        break;
+      }
+      return enTexts;
+    }
     var bn = banglaDate(parts);
     var weekday = WEEKDAYS[new Date(Date.UTC(parts.year, parts.month - 1, parts.day)).getUTCDay()];
     var hour12 = parts.hour % 12 || 12;
@@ -292,7 +465,7 @@
     if (tool) {
       linkEl.setAttribute("href", toolHref(tool));
       linkEl.setAttribute("aria-label",
-        (isEnPage ? "Open this tool: " : "টুলটি খুলুন: ") + tool[1]);
+        (isEnPage ? "Open this tool: " : "টুলটি খুলুন: ") + toolLabel(tool));
     } else {
       linkEl.removeAttribute("href");
       linkEl.removeAttribute("aria-label");
@@ -331,7 +504,7 @@
         var current = infoTexts()[refreshInfo - 1];
         if (current) {
           typedEl.textContent = current;
-          el.setAttribute("aria-label", "ভ্রমণ আর গল্প - " + current);
+          el.setAttribute("aria-label", (IS_EN ? "Vromon Ar Golpo - " : "ভ্রমণ আর গল্প - ") + current);
         }
       }
       var remaining = delay - (Date.now() - started);
@@ -360,7 +533,7 @@
     var gen = ++generation;
     if (timer) clearTimeout(timer);
     el.classList.toggle("is-datetime", !!isInfo);
-    el.setAttribute("aria-label", "ভ্রমণ আর গল্প - " + text);
+    el.setAttribute("aria-label", (IS_EN ? "Vromon Ar Golpo - " : "ভ্রমণ আর গল্প - ") + text);
     cursorEl.style.display = "";
     setToolLink(null);
     if (!eraseFirst || !typedEl.textContent) {
@@ -414,7 +587,7 @@
 
   function showTool(eraseFirst, after) {
     var tool = nextTool();
-    showCenterText(tool[1], 0, eraseFirst, function (gen) {
+    showCenterText(toolLabel(tool), 0, eraseFirst, function (gen) {
       holdThen(gen, 5400, after, 0);
     }, tool);
   }
@@ -434,7 +607,7 @@
   }
 
   function showTip(eraseFirst, thenTool) {
-    showCenterText(TIPS[tipIndex], 0, eraseFirst, function (gen) {
+    showCenterText(IS_EN && TIPS_EN[tipIndex] ? TIPS_EN[tipIndex] : TIPS[tipIndex], 0, eraseFirst, function (gen) {
       holdThen(gen, 4600, function () {
         if (thenTool) {
           showTool(true, function () { showInfo(0); });

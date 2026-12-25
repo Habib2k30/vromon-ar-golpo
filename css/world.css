@@ -3,7 +3,7 @@
 .world-hero .breadcrumb,.world-hero .breadcrumb a{color:#c2dcfa}
 .world-hero h1{font-family:"BnDigits","Noto Serif Bengali",serif;font-size:clamp(1.9rem,5vw,2.9rem);margin:.35rem 0 .6rem;line-height:1.25}
 .world-hero-sub{max-width:820px;color:#ecf4fd;line-height:1.85;margin:0}
-.world-hero-sub strong{color:#42a5f5}
+.world-hero-sub strong{color:#1565c0}
 .world-stats{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:22px 0 0;padding:0}
 .world-stats li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:10px 18px;display:flex;flex-direction:column;backdrop-filter:blur(4px)}
 .world-stats strong{font-size:1.45rem;line-height:1.1}
@@ -26,7 +26,7 @@
 .world-visa-badge{flex:none;font-size:.78rem;font-weight:700;border-radius:999px;padding:.32rem .7rem;background:#141414;color:#fff}
 .world-visa-badge.visa-arrival{background:#0d47a1;color:#fff}
 .world-visa-badge.visa-evisa{background:#fff;color:#0d47a1;border:1.5px solid #0d47a1}
-.world-visa-badge.visa-visa{background:#141414;color:#42a5f5}
+.world-visa-badge.visa-visa{background:#141414;color:#1565c0}
 .world-card-body{padding:1.05rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
 .world-card h2{font-size:1.25rem;margin:0;color:#141414;line-height:1.4}
 .world-region{margin:0;color:#0d47a1;font-weight:600;font-size:.9rem}
@@ -44,7 +44,7 @@
 .combo-emoji{font-size:2.2rem;line-height:1.1;background:linear-gradient(145deg,#ecf4fd,#c2dcfa);border-radius:14px;padding:.45rem .6rem}
 .combo-head h3{margin:0;font-size:1.15rem;color:#141414;line-height:1.45}
 .combo-route{margin:.2rem 0 0;color:#0d47a1;font-weight:600;font-size:.9rem;line-height:1.6}
-.combo-days-badge{margin-left:auto;flex:none;background:#141414;color:#42a5f5;font-size:.78rem;font-weight:700;border-radius:999px;padding:.32rem .7rem}
+.combo-days-badge{margin-left:auto;flex:none;background:#141414;color:#1565c0;font-size:.78rem;font-weight:700;border-radius:999px;padding:.32rem .7rem}
 .combo-steps{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.55rem;color:#333;line-height:1.75}
 .combo-steps p{margin:.1rem 0 0;color:#555;font-size:.95rem}
 .combo-days{background:#ecf4fd;border:1px solid #c2dcfa;color:#0d47a1;font-size:.8rem;font-weight:700;border-radius:999px;padding:.1rem .55rem;white-space:nowrap}
@@ -98,10 +98,10 @@
 @keyframes worldFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(22px) rotate(4deg)}}
 .world-hero .container{position:relative;z-index:1}
 .world-hero h1{font-size:clamp(2.2rem,6vw,3.4rem);text-shadow:0 4px 24px rgba(0,0,0,.35)}
-.world-hero h1::after{content:"";display:block;width:96px;height:5px;border-radius:99px;margin-top:12px;background:linear-gradient(90deg,#42a5f5,#0d47a1)}
+.world-hero h1::after{content:"";display:block;width:96px;height:5px;border-radius:99px;margin-top:12px;background:linear-gradient(90deg,#1565c0,#0d47a1)}
 .world-stats li{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.45);border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.18);backdrop-filter:blur(8px);transition:transform .2s}
 .world-stats li:hover{transform:translateY(-3px)}
-.world-stats strong{color:#42a5f5}
+.world-stats strong{color:#1565c0}
 .world-tools{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1.5px solid rgba(66,165,245,.65);border-radius:20px;box-shadow:0 22px 44px rgba(0,0,0,.28)}
 #worldSearch{border-radius:999px;padding:.95rem 1.3rem;box-shadow:inset 0 2px 8px rgba(13,71,161,.08)}
 #worldSearch:focus{box-shadow:0 0 0 4px rgba(13,71,161,.18)}
@@ -122,7 +122,7 @@
 .world-card-hero::after{content:"✈️";position:absolute;right:14px;bottom:-8px;font-size:2.4rem;opacity:.18;transform:rotate(18deg)}
 .world-card.region-asia .world-card-hero{background:linear-gradient(135deg,#d9e9fc,#93c1f6 60%,#5ca2f2)}
 .world-card.region-middleeast .world-card-hero{background:linear-gradient(135deg,#141414,#082f5c 65%,#0d519f)}
-.world-card.region-other .world-card-hero{background:linear-gradient(135deg,#0d47a1,#4c99f0 55%,#42a5f5)}
+.world-card.region-other .world-card-hero{background:linear-gradient(135deg,#0d47a1,#4c99f0 55%,#1565c0)}
 .world-flag{width:76px;height:76px;display:grid;place-items:center;background:#fff;border-radius:50%;font-size:2.7rem;box-shadow:0 12px 24px rgba(0,0,0,.18),inset 0 0 0 3px rgba(66,165,245,.55);transition:transform .25s}
 .world-card:hover .world-flag{transform:scale(1.08) rotate(-4deg)}
 .world-visa-badge{box-shadow:0 6px 14px rgba(0,0,0,.22)}
@@ -133,17 +133,17 @@
 .world-post-btn{background:linear-gradient(135deg,#0d47a1,#4c99f0);box-shadow:0 10px 20px rgba(13,71,161,.32);transition:all .2s;text-align:center}
 .world-post-btn:hover{background:#141414;transform:translateY(-2px)}
 .world-section h2{position:relative;padding-left:18px}
-.world-section h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;border-radius:99px;background:linear-gradient(180deg,#42a5f5,#0d47a1)}
+.world-section h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;border-radius:99px;background:linear-gradient(180deg,#1565c0,#0d47a1)}
 .combo-card{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 6px 20px rgba(20,20,20,.06);transition:transform .25s,box-shadow .25s}
-.combo-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#141414,#0d47a1,#42a5f5)}
+.combo-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#141414,#0d47a1,#1565c0)}
 .combo-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(13,71,161,.2)}
 .combo-emoji{border-radius:50%;width:64px;height:64px;display:grid;place-items:center;padding:0;box-shadow:0 10px 20px rgba(13,71,161,.22)}
 .combo-route{display:inline-block;background:#f2f8fe;border:1.5px dashed #84b9f5;border-radius:999px;padding:.32rem .8rem;color:#0d47a1}
 .combo-steps{list-style:none;padding-left:0;counter-reset:comboStep;position:relative}
 .combo-steps::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;border-left:2px dashed #c2dcfa}
 .combo-steps li{position:relative;padding-left:46px;counter-increment:comboStep}
-.combo-steps li::before{content:counter(comboStep);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0d47a1,#42a5f5);color:#fff;font-weight:700;box-shadow:0 6px 14px rgba(13,71,161,.35);z-index:1}
-.combo-tips{border-left:4px solid #42a5f5}
+.combo-steps li::before{content:counter(comboStep);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0d47a1,#1565c0);color:#fff;font-weight:700;box-shadow:0 6px 14px rgba(13,71,161,.35);z-index:1}
+.combo-tips{border-left:4px solid #1565c0}
 .world-post-card{border-radius:20px;transition:transform .25s,box-shadow .25s}
 .world-post-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(13,71,161,.2)}
 .world-post-thumb img{transition:transform .4s}
