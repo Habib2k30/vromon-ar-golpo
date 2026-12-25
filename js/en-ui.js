@@ -10,6 +10,12 @@
   if (document.documentElement.lang !== "en") return;
 
   var EXACT = {
+    "কার্ড তৈরি করুন": "Create card",
+    "ব্যাজ দেখুন": "See badges",
+    "▶ কার্ড তৈরি করুন": "▶ Create card",
+    "🏅 ব্যাজ দেখুন": "🏅 See badges",
+    "টুলটি ব্যবহার করুন": "Use this tool",
+    "▶ টুলটি ব্যবহার করুন": "▶ Use this tool",
     "📤 শেয়ার হয়েছে — Save Image দিলে Photos-এ থাকবে।": "📤 Shared — tap Save Image to keep it in Photos.",
     "⬇️ ডাউনলোড হয়েছে।": "⬇️ Downloaded.",
     "📋 ক্যাপশন কপি হয়েছে।": "📋 Caption copied.",

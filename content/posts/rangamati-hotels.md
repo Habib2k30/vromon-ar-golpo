@@ -50,7 +50,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** সাজেক, বাঘাইছড়ি, রাঙ্গামাটি (Sajek)
-- **মোবাইল:** <a href="tel:+8801863606906">01863-606906</a> (+8801863606906)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%86%E0%A6%B2%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ৩. ওয়াইল্ডউড আইল্যান্ড রিসোর্ট (Wildwood Island Resort) {#wildwood-island-resort}
@@ -82,7 +82,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** সাজেক ভ্যালি, বাঘাইছড়ি, রাঙ্গামাটি (Sajek)
-- **মোবাইল:** <a href="tel:+8801845764648">01845-764648</a> (+8801845764648)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A6%B8%E0%A6%AA%E0%A7%87%E0%A6%B2%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ৫. দ্য গ্র্যান্ড হিল তাজ (The Grand Hill Taj) {#the-grand-hill-taj}
@@ -154,7 +154,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** রুইলুই পাড়া, সাজেক, বাঘাইছড়ি, রাঙ্গামাটি (Sajek)
-- **মোবাইল:** <a href="tel:+8801822168877">01822-168877</a> (+8801822168877)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%20%E0%A6%AE%E0%A6%BE%E0%A6%9A%E0%A6%BE%E0%A6%82%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ৯. মেঘপল্লী রিসোর্ট (MeghPolli Resort) {#meghpolli-resort}
@@ -175,7 +175,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** রুইলুই পাড়া, সাজেক, বাঘাইছড়ি, রাঙ্গামাটি (Sajek)
-- **মোবাইল:** <a href="tel:+8801886761065">01886-761065</a> (+8801886761065)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **ইমেইল:** <a href="mailto:meghpolliresort@gmail.com">meghpolliresort@gmail.com</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%AA%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A7%80%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
@@ -192,7 +192,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** রুইলুই পাড়া, সাজেক, বাঘাইছড়ি, রাঙ্গামাটি (Sajek)
-- **মোবাইল:** <a href="tel:+8801815761065">01815-761065</a> (+8801815761065)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **ইমেইল:** <a href="mailto:meghpunjiresort@gmail.com">meghpunjiresort@gmail.com</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%AA%E0%A7%81%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
@@ -210,7 +210,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** সাজেক, বাঘাইছড়ি, রাঙ্গামাটি (Sajek)
-- **মোবাইল:** <a href="tel:+8801862011852">01862-011852</a> (+8801862011852)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A6%AE%E0%A6%AF%E0%A6%BC%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ১২. হোটেল ক্রাউন প্লাজা, রাঙ্গামাটি (Hotel Crowne Plaza) {#hotel-crowne-plaza}
@@ -274,7 +274,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** রুইলুই পাড়া, সাজেক (Sajek), বাঘাইছড়ি, রাঙ্গামাটি
-- **মোবাইল:** <a href="tel:+8801859025694">01859-025694</a> (+8801859025694)
+- **মোবাইল:** বন্ধ/নিরুৎসাহ বহাল থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ১৬. জুমঘর ইকো রিসোর্ট (Jumghor Eco Resort) {#jumghor-eco-resort}
@@ -290,7 +290,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** রুইলুই পাড়া ক্লাব হাউসের পেছনে, সাজেক (Sajek), বাঘাইছড়ি, রাঙ্গামাটি
-- **মোবাইল:** <a href="tel:+8801884208060">01884-208060</a> (+8801884208060)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A6%98%E0%A6%B0%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ১৭. টিজিবি লুসাই কটেজ (TGB Lushai Cottage) {#tgb-lushai-cottage}
@@ -306,7 +306,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** রুইলুই পাড়া, সাজেক (Sajek), বাঘাইছড়ি, রাঙ্গামাটি
-- **মোবাইল:** <a href="tel:+8801634198005">01634-198005</a> (+8801634198005)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%9F%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%BF%20%E0%A6%B2%E0%A7%81%E0%A6%B8%E0%A6%BE%E0%A6%87%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ১৮. রিসোর্ট রুংরাং (Resort RungRang) {#resort-rungrang}
@@ -323,7 +323,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** রুইলুই পাড়া, সাজেক (Sajek), বাঘাইছড়ি, রাঙ্গামাটি
-- **মোবাইল:** <a href="tel:+8801869649817">01869-649817</a> (+8801869649817)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B0%E0%A7%81%E0%A6%82%E0%A6%B0%E0%A6%BE%E0%A6%82%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ১৯. ম্যাডভেঞ্চার রিসোর্ট (Madventure Resort) {#madventure-resort}
@@ -339,7 +339,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** সাজেক (Sajek), বাঘাইছড়ি, রাঙ্গামাটি
-- **মোবাইল:** <a href="tel:+8801885424242">01885-424242</a> (+8801885424242)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [ফেসবুক পেজ](https://web.facebook.com/MadventureResort.sajek) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A1%E0%A6%AD%E0%A7%87%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ২০. নিরিবিলি ইকো রিসোর্ট (Niribili Eco Resort) {#niribili-eco-resort}
@@ -355,7 +355,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** দীঘিনালা-সাজেক রোড, সাজেক (Sajek), বাঘাইছড়ি, রাঙ্গামাটি
-- **মোবাইল:** <a href="tel:+8801897984441">01897-984441</a> (+8801897984441)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/niribilisajekbd/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A6%BF%20%E0%A6%87%E0%A6%95%E0%A7%8B%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ২১. রুইলুই রিসোর্ট (Ruilui Resort) {#ruilui-resort}
@@ -371,7 +371,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** রুইলুই পাড়া, সাজেক (Sajek), বাঘাইছড়ি, রাঙ্গামাটি
-- **মোবাইল:** <a href="tel:+8801632030000">01632-030000</a> (+8801632030000)
+- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/RuiluiResort/) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%B0%E0%A7%81%E0%A6%87%E0%A6%B2%E0%A7%81%E0%A6%87%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ২২. গ্র্যান্ড সাজেক রিসোর্ট (Grand Sajek Resort) {#grand-sajek-resort}
@@ -387,7 +387,7 @@ draft: false
 **যোগাযোগ**
 
 - **ঠিকানা:** রুইলুই পাড়া, সাজেক (Sajek), বাঘাইছড়ি, রাঙ্গামাটি
-- **মোবাইল:** <a href="tel:+8801913671643">01913-671643</a> (+8801913671643)
+- **মোবাইল:** বন্ধ/নিরুৎসাহ বহাল থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [ফেসবুক পেজ](https://www.facebook.com/grandsajek) · [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## কী কী দেখবেন

@@ -66,7 +66,7 @@ draft: false
 **যোগাযোগ**
 
 - **এলাকা:** নীলগিরির চূড়ায়, জেলার সেরা ভিউয়ের কটেজ
-- **মোবাইল:** <a href="tel:+8801769299999">01769-299999</a> (+8801769299999)
+- **মোবাইল:** বন্ধ/নিরুৎসাহ বহাল থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A7%80%E0%A6%B2%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%B0%20%E0%A6%9A%E0%A7%82%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%AF%E0%A6%BC%2C%20%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A7%87%E0%A6%B0%E0%A6%BE%20%E0%A6%AD%E0%A6%BF%E0%A6%89%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%9C%20%E0%A6%AC%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%A8%20Bangladesh)
 
 ## ৪. প্রাসাদ প্যারাডাইস বান্দরবান (Praasad Paradise Bandarban) {#praasad-paradise-bandarban}
