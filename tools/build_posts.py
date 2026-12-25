@@ -1024,7 +1024,7 @@ def post_cards(items, prefix="", strip_pool=None, lazy_after=None):
                 + "<noscript><ul>" + noscript + "</ul></noscript>"
                 + '<div class="explore-more-wrap"><button type="button" '
                   'class="btn btn-primary" data-lazy-more>আরও দেখুন ↓</button></div>'
-                + f'<script src="{script_prefix}js/card-lazy.js?v=20261225fix2" defer></script>'
+                + f'<script src="{script_prefix}js/card-lazy.js?v=20261225perf1" defer></script>'
                 + "</div>")
     if not strip_pool:
         return '<div class="card-grid">' + "".join(out) + "</div>"
@@ -6243,7 +6243,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261225fix2", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261225perf1", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6286,7 +6286,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261225fix2", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261225perf1", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6691,6 +6691,24 @@ def seo_finalize(posts):
         txt = re.sub(r'<link rel="preload" as="style" '
                      r'href="(https://fonts\.googleapis\.com/[^"]*)"[^>]*>',
                      _dedupe_font, txt)
+        # মোবাইল গতি 2026-12-25: preload font থাকলে একই href-এর plain
+        # render-blocking stylesheet বাদ (noscript-এরটা থাকে)
+        _font_hrefs = set(re.findall(r'<link rel="preload" as="style" href="(https://fonts\.googleapis\.com/[^"]*)"', txt))
+        def _drop_plain_font(m):
+            return "" if m.group(1) in _font_hrefs else m.group(0)
+        txt = re.sub(r'(?<!<noscript>)<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]*)">', _drop_plain_font, txt)
+        # হেডার লোগো মোবাইলে 320px (28KB), বড় স্ক্রিনে 610px — একই লোগো
+        txt = re.sub(r'(<img class="brand-logo" src="((?:\.\./)?images/)logo-transparent-610\.png)(\?v=[^"]*)?"',
+                     r'\1\3" srcset="\2logo-transparent-320.png 320w, \2logo-transparent-610.png 610w" sizes="170px"', txt)
+        # favicon 512px/34KB-এর বদলে 192px/17KB
+        txt = txt.replace('images/avatar.png?v=', 'images/avatar-192.png?v=')
+        # quiz পেজে search-shell স্ক্রিপ্ট লাগে না (টুল পেজের মতোই বাদ)
+        if (path[3:] if path.startswith("/en/") else path) == "/quiz":
+            for _drop in ("stations-data", "upazilas-data", "place-combobox",
+                          "toc", "views", "extras", "push", "aliases",
+                          "trilingual-search"):
+                txt = re.sub(r'<script src="[^"]*js/' + _drop +
+                             r'\.js\?v=[^"]*" defer></script>', "", txt)
         # টুল পেজ হালকা: generic shell স্ক্রিপ্ট যেগুলো টুলে লাগে না
         # (stations/upazilas/combobox/toc/views/extras/push/aliases/
         # trilingual) বাদ; district CSS async (audit 2026-12-25)।
@@ -6739,15 +6757,17 @@ def seo_finalize(posts):
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261225fix2" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261225perf1" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261225fix2" defer></script></body>', 1)
+                    f'?v=20261225perf1" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
+        if not _base.startswith("/smart-tools"):
+            _lazy("tips", "idle", 1500)
         if _base == "/":
             _lazy("monthly", "view", 0, "#monthlyGrid")
             _lazy("holidays", "view", 0, "#holidays-home")

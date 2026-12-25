@@ -203,3 +203,7 @@
   .guide-cta .community-btns{display:grid;grid-template-columns:minmax(0,1fr)}
   .guide-cta .btn{width:100%}
 }
+
+/* মোবাইল 2026-12-25: পোস্টের উপরের shortlist/সূচিপত্র মোবাইলে নয় —
+   মোবাইলে সরাসরি পোস্ট আসবে; PC-তে আগের মতোই, HTML-এ থাকে */
+@media(max-width:820px){.toc{display:none}}

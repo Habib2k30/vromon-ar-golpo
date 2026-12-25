@@ -5848,3 +5848,10 @@ color:#0d47a1;font-weight:700;text-decoration:none}
 .search-vague-note,.search-vague-box p{font-weight:700;color:#0d47a1;margin:8px 0 4px}
 .search-vague-box{grid-column:1/-1}
 .search-group-heading{grid-column:1/-1;margin:18px 0 4px;font-size:1.15rem}
+
+/* মোবাইল গতি 2026-12-25: নিচের section গুলো কাছে না এলে render নয়
+   (লেখা HTML-এই থাকে, Google index-এ কোনো ক্ষতি নেই) */
+@media(max-width:820px){
+  .section,.site-footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
+  .hero,.toolbox-section{content-visibility:visible}
+}
