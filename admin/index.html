@@ -267,6 +267,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
       <button type="button" class="ap-tab" data-ap-tab="trash">🗑️ ট্র্যাশ</button>
       <button type="button" class="ap-tab" data-ap-tab="tools">🧰 টুলস অন/অফ</button>
       <button type="button" class="ap-tab" data-ap-tab="roles">👥 রোল/টিম</button>
+      <button type="button" class="ap-tab" data-ap-tab="ratings">⭐ রেটিং/মন্তব্য</button>
+      <button type="button" class="ap-tab" data-ap-tab="popups">📣 পপআপ</button>
     </nav>
     <p id="apStatus" class="ap-status" role="status"></p>
 
@@ -684,7 +686,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
       </div>
     </section>
 
-    <section data-ap-page="roles" hidden>
+        <section data-ap-page="ratings" hidden>
+      <div class="ap-card">
+        <h2>⭐ পোস্ট রেটিং, মন্তব্য ও লাইক</h2>
+        <p class="ap-note">কে কোন পোস্টে কত স্টার ও মন্তব্য দিয়েছেন — শুধু আপনি (মূল অ্যাডমিন) দেখতে পারবেন। সাইটে নাম/ইমেইল দেখায় না, শুধু গড় রেটিং আর লাইক সংখ্যা দেখায়। লুকালে রেটিং গড় থেকে বাদ যাবে; মুছলে পুরোপুরি যাবে।</p>
+        <div class="ap-view-tools"><button type="button" class="ap-btn ap-btn-ghost" id="apRatingsRefresh">🔄 রিফ্রেশ</button></div>
+        <div id="apRatingsSummary"><p class="ap-empty">ট্যাব খুললেই লোড হবে…</p></div>
+        <h3>👍 সবচেয়ে বেশি লাইক পাওয়া পোস্ট</h3>
+        <div id="apTopLiked"></div>
+        <h3>⭐ সব রেটিং ও মন্তব্য</h3>
+        <div id="apRatingsList"></div>
+      </div>
+    </section>
+
+<section data-ap-page="roles" hidden>
       <div class="ap-card">
         <h2>👥 রোল / টিম</h2>
         <p class="ap-note">🔒 <b>নিয়ম (২০ ডিসেম্বর ২০২৬ থেকে):</b> এই প্যানেলে শুধু মূল অ্যাডমিন ঢুকতে পারবেন। <b>রোল দেওয়া থাকলেও অন্য কেউ প্যানেলে ঢুকতে পারবেন না</b> — নিচের রোলের তালিকা শুধু রেকর্ড হিসেবে থাকে, এতে কারো প্রবেশের অনুমতি হয় না। ভবিষ্যতে আপনি চাইলে তবেই রোল দিয়ে ঢোকার ব্যবস্থা আবার চালু করা যাবে।</p>
@@ -729,6 +744,76 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
       </div>
     </section>
 
+    <section data-ap-page="popups" hidden>
+      <div class="ap-card">
+        <h2>📣 পপআপ কার্ড</h2>
+        <p class="ap-note">সাইটে যে পপআপ দেখাবে, এখান থেকে বানান/বদলান। কোথায় দেখাবে, কীভাবে আসবে, কতদিন পর আবার আসবে, কত সেকেন্ড থাকবে আর কোন তারিখ থেকে কোন তারিখ পর্যন্ত চলবে — সব এখানেই ঠিক করা যায়। সেভ করলেই সাইটে চলবে, নতুন করে আপলোড লাগবে না (দেখাতে সর্বোচ্চ কয়েক মিনিট)।</p>
+        <p class="ap-note">⚠️ প্রথমবার সেভ করতে Firebase Console-এ নতুন <b>firestore.rules</b> Publish করা থাকতে হবে।</p>
+        <div id="apPopupsList"><p class="ap-empty">ট্যাব খুললেই লোড হবে…</p></div>
+        <div class="ap-btn-row">
+          <button type="button" class="ap-btn ap-btn-ghost" id="apPopupNew">➕ নতুন পপআপ</button>
+        </div>
+        <h3 id="apPopupFormTitle">✏️ পপআপ এডিট</h3>
+        <form id="apPopupForm">
+          <label for="apPopupTitle">শিরোনাম *</label>
+          <input id="apPopupTitle" type="text" maxlength="120" placeholder="যেমন: একটু সতর্কতা">
+          <label for="apPopupText">লেখা *</label>
+          <textarea id="apPopupText" maxlength="1500" placeholder="পপআপের মূল লেখা…"></textarea>
+          <div class="ap-grid2">
+            <div><label for="apPopupLink">লিংক / ইমেইল</label>
+            <input id="apPopupLink" type="text" placeholder="info@vromonargolpo.com বা https://… বা contact"></div>
+            <div><label for="apPopupLinkText">লিংকের লেখা</label>
+            <input id="apPopupLinkText" type="text" maxlength="120" placeholder="যেমন: info@vromonargolpo.com"></div>
+            <div><label for="apPopupLink2">দ্বিতীয় লিংক (ঐচ্ছিক)</label>
+            <input id="apPopupLink2" type="text" placeholder="যেমন: contact"></div>
+            <div><label for="apPopupLinkText2">দ্বিতীয় লিংকের লেখা</label>
+            <input id="apPopupLinkText2" type="text" maxlength="120" placeholder="যেমন: অথবা যোগাযোগ পেজে"></div>
+          </div>
+          <label for="apPopupNote">নিচের লাইন (ঐচ্ছিক)</label>
+          <input id="apPopupNote" type="text" maxlength="300" placeholder="যেমন: আপনার সহযোগিতা আমাদের আরও দূর এগিয়ে নিয়ে যাবে।">
+          <div class="ap-grid2">
+            <div><label for="apPopupButton">বাটনের লেখা</label>
+            <input id="apPopupButton" type="text" maxlength="60" value="বুঝেছি"></div>
+            <div><label for="apPopupWhere">কোথায় দেখাবে</label>
+            <select id="apPopupWhere">
+              <option value="homepage">🏠 হোমপেজে</option>
+              <option value="post">✍️ পোস্ট পেজে</option>
+              <option value="all">🌐 সব পেজে</option>
+            </select></div>
+            <div><label for="apPopupTrigger">কীভাবে / কখন আসবে</label>
+            <select id="apPopupTrigger">
+              <option value="delay">⏱️ পেজ খোলার কিছুক্ষণ পরে</option>
+              <option value="scroll-middle">📜 স্ক্রলে মাঝামাঝি এলে</option>
+              <option value="scroll-end">📜 স্ক্রলে শেষের দিকে এলে</option>
+            </select></div>
+            <div><label for="apPopupRepeat">আবার কখন দেখাবে</label>
+            <select id="apPopupRepeat">
+              <option value="session">একই visit/session-এ একবার (পরের visit-এ আবার)</option>
+              <option value="once">একবারই (আর কখনো নয়)</option>
+              <option value="days">কয়েকদিন পর আবার</option>
+            </select></div>
+            <div id="apPopupRepeatDaysRow" style="display:none"><label for="apPopupRepeatDays">কতদিন পর আবার দেখাবে</label>
+            <input id="apPopupRepeatDays" type="number" min="1" max="365" value="7"></div>
+            <div><label for="apPopupDisplaySeconds">কত সেকেন্ড থাকবে (০ = নিজে বন্ধ হবে না)</label>
+            <input id="apPopupDisplaySeconds" type="number" min="0" max="120" value="10"></div>
+            <div><label for="apPopupStartDate">শুরুর তারিখ (ফাঁকা = এখন থেকে)</label>
+            <input id="apPopupStartDate" type="date"></div>
+            <div><label for="apPopupEndDate">শেষের তারিখ (ফাঁকা = শেষ নেই)</label>
+            <input id="apPopupEndDate" type="date"></div>
+          </div>
+          <div class="ap-check-inline">
+            <label><input type="checkbox" id="apPopupEnabled" checked> ✅ চালু (অন) আছে</label>
+          </div>
+          <div class="ap-btn-row">
+            <button type="submit" class="ap-btn">💾 সেভ করুন</button>
+          </div>
+        </form>
+        <p id="apPopupsStatus" class="ap-status" role="status"></p>
+        <h3>👀 প্রিভিউ (সাইটে এমন দেখাবে)</h3>
+        <div id="apPopupPreview" class="ap-preview"></div>
+      </div>
+    </section>
+
     <section data-ap-page="trash" hidden>
       <div class="ap-card">
         <h2>🗑️ ট্র্যাশ</h2>
@@ -740,12 +825,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
   </div>
 </div>
 <div id="apPrintReport" aria-hidden="true"></div>
-<script src="../js/admin-posts.js?v=20261225perf1"></script>
-<script src="../js/post-editor.js?v=20261225perf1"></script>
-<script src="../js/auth.js?v=20261225perf1"></script>
-<script src="../js/admin-stats.js?v=20261225perf1"></script>
-<script src="../js/smart-tools-list.js?v=20261225perf1"></script>
-<script src="../js/admin-tools.js?v=20261225perf1"></script>
-<script src="../js/admin-panel.js?v=20261225perf1"></script>
+<script src="../js/admin-posts.js?v=20261225popup1"></script>
+<script src="../js/post-editor.js?v=20261225popup1"></script>
+<script src="../js/auth.js?v=20261225popup1"></script>
+<script src="../js/admin-stats.js?v=20261225popup1"></script>
+<script src="../js/smart-tools-list.js?v=20261225popup1"></script>
+<script src="../js/admin-ratings.js?v=20261225popup1"></script>
+<script src="../js/admin-tools.js?v=20261225popup1"></script>
+<script src="../js/admin-popups.js?v=20261225popup1"></script>
+<script src="../js/admin-panel.js?v=20261225popup1"></script>
 </body>
 </html>

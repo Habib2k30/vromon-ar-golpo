@@ -377,3 +377,33 @@ if (divisionGridEl) {
   if(canRun()) schedule(1900);
 })();
 
+
+// --- জনপ্রিয় সেকশন লাইক অনুযায়ী (lazy: সেকশন কাছে এলে + idle) ---
+(function(){
+  const grid=document.getElementById("popularGrid");
+  if(!grid||typeof popularGuides==="undefined")return;
+  let done=false;
+  const slugOf=u=>String(u||"").replace(/^(posts|districts)\//,"");
+  const apply=()=>{
+    if(done)return;done=true;
+    const go=()=>{
+      if(!window.VRGAuth||!VRGAuth.loadTopLiked)return;
+      VRGAuth.loadTopLiked(12).then(top=>{
+        if(!top.length)return; // লাইক না থাকলে আগের জনপ্রিয়ই থাকবে
+        const bySlug={};popularGuides.forEach(g=>{bySlug[slugOf(g.url)]=g;});
+        const ranked=top.map(x=>bySlug[x.slug]).filter(Boolean);
+        if(!ranked.length)return;
+        const rest=popularGuides.filter(g=>ranked.indexOf(g)===-1);
+        grid.innerHTML=ranked.concat(rest).slice(0,popularGuides.length).map(guideCardHTML).join("");
+      }).catch(()=>{});
+    };
+    let tries=0;const wait=()=>{if(window.VRGAuth&&VRGAuth.loadTopLiked)go();
+      else if(++tries<40)setTimeout(wait,300);};wait();
+  };
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();
+      if(window.requestIdleCallback)requestIdleCallback(apply,{timeout:2000});else setTimeout(apply,800);}},
+      {rootMargin:"400px 0px"});
+    io.observe(grid);
+  }
+})();

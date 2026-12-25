@@ -179,3 +179,8 @@
 @media(hover:hover){
   .world-post-card:hover{transform:translateY(-6px) scale(1.05);position:relative;z-index:5;box-shadow:0 30px 58px rgba(18,67,124,.28)}
 }
+
+/* পুরো কার্ড ক্লিকযোগ্য */
+.world-post-card{position:relative;cursor:pointer}
+.world-post-card .world-link::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit}
+.world-post-card button{position:relative;z-index:4}

@@ -601,11 +601,15 @@
       return Promise.all([statsP, mineP]);
     }).then(function (snaps) {
       var stats = snaps[0].exists() ? snaps[0].data() : null;
-      var mine = snaps[1] && snaps[1].exists() ? snaps[1].data().stars : 0;
-      return cleanPostRating(stats, mine);
+      var md = snaps[1] && snaps[1].exists() ? snaps[1].data() : null;
+      var mine = md && !md.hidden ? md.stars : 0;
+      var out = cleanPostRating(stats, mine);
+      out.myComment = md ? String(md.comment || "") : "";
+      out.myHidden = !!(md && md.hidden);
+      return out;
     });
   }
-  function ratePost(slug, stars) {
+  function ratePost(slug, stars, comment) {
     stars = Math.floor(Number(stars) || 0);
     if (!configured || !user) return Promise.reject(new Error("login-required"));
     if (!validPostSlug(slug) || stars < 1 || stars > 5) {
@@ -617,8 +621,9 @@
       var statsRef = m.fsMod.doc(db, "postRatingStats", slug);
       return m.fsMod.runTransaction(db, function (tx) {
         return Promise.all([tx.get(ratingRef), tx.get(statsRef)]).then(function (snaps) {
-          var oldMine = snaps[0].exists()
-            ? Math.max(0, Math.min(5, Math.floor(Number(snaps[0].data().stars) || 0))) : 0;
+          var oldData = snaps[0].exists() ? snaps[0].data() : null;
+          var oldMine = oldData && !oldData.hidden
+            ? Math.max(0, Math.min(5, Math.floor(Number(oldData.stars) || 0))) : 0;
           var old = cleanPostRating(snaps[1].exists() ? snaps[1].data() : null, oldMine);
           var next = {
             sum: old.sum - oldMine + stars,
@@ -626,6 +631,9 @@
           };
           tx.set(ratingRef, {
             slug: slug, uid: uid, stars: stars,
+            name: String((user && user.displayName) || "").slice(0, 120),
+            email: String((user && user.email) || "").slice(0, 254),
+            comment: String(comment || "").slice(0, 500), hidden: false,
             updatedAt: m.fsMod.serverTimestamp()
           });
           tx.set(statsRef, {
@@ -649,12 +657,14 @@
           if (!snaps[0].exists()) {
             return cleanPostRating(snaps[1].exists() ? snaps[1].data() : null, 0);
           }
-          var oldMine = Math.max(0, Math.min(5,
+          var oldMine = snaps[0].data().hidden ? 0 : Math.max(0, Math.min(5,
             Math.floor(Number(snaps[0].data().stars) || 0)));
           var old = cleanPostRating(snaps[1].exists() ? snaps[1].data() : null, oldMine);
-          var next = { sum: old.sum - oldMine, count: old.count - 1 };
+          var next = oldMine ? { sum: old.sum - oldMine, count: old.count - 1 }
+                             : { sum: old.sum, count: old.count };
           tx.delete(ratingRef);
-          if (next.count > 0) {
+          if (!oldMine) { /* hidden ছিল — গড় আগেই বাদ */ }
+          else if (next.count > 0) {
             tx.set(statsRef, {
               slug: slug, sum: next.sum, count: next.count,
               updatedAt: m.fsMod.serverTimestamp()
@@ -689,6 +699,112 @@
         }, Promise.resolve());
       });
     }).catch(function () {});
+  }
+
+
+  // ----- লাইক/ডিসলাইক (অ্যাকাউন্ট ছাড়া, ডিভাইসে একবার) -----
+  function cleanLikes(d){return{likes:Math.max(0,Math.floor(Number(d&&d.likes)||0)),
+    dislikes:Math.max(0,Math.floor(Number(d&&d.dislikes)||0))};}
+  function loadPostLikes(slug){
+    if(!configured||!validPostSlug(slug))return Promise.reject(new Error("bad"));
+    return loadSdk().then(function(m){
+      return m.fsMod.getDoc(m.fsMod.doc(db,"postLikeStats",slug));
+    }).then(function(s){return cleanLikes(s.exists()?s.data():null);});
+  }
+  function setPostLike(slug,prev,next){
+    // prev/next: "" | "like" | "dislike"
+    if(!configured||!validPostSlug(slug))return Promise.reject(new Error("bad"));
+    return loadSdk().then(function(m){
+      var ref=m.fsMod.doc(db,"postLikeStats",slug);
+      return m.fsMod.runTransaction(db,function(tx){
+        return tx.get(ref).then(function(s){
+          var cur=cleanLikes(s.exists()?s.data():null);
+          if(prev==="like")cur.likes=Math.max(0,cur.likes-1);
+          if(prev==="dislike")cur.dislikes=Math.max(0,cur.dislikes-1);
+          if(next==="like")cur.likes+=1;
+          if(next==="dislike")cur.dislikes+=1;
+          tx.set(ref,{slug:slug,likes:cur.likes,dislikes:cur.dislikes,
+            updatedAt:m.fsMod.serverTimestamp()});
+          return cur;
+        });
+      });
+    });
+  }
+  function loadTopLiked(limit){
+    // জনপ্রিয় স্কোর = ভিউ + লাইক×১০ − ডিসলাইক×৫
+    if(!configured)return Promise.reject(new Error("bad"));
+    return loadSdk().then(function(m){
+      return Promise.all([
+        m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db,"postLikeStats"),
+          m.fsMod.orderBy("likes","desc"),m.fsMod.limit(24))),
+        m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db,"views"),
+          m.fsMod.orderBy("count","desc"),m.fsMod.limit(24)))
+      ]);
+    }).then(function(snaps){
+      var map={};
+      snaps[0].forEach(function(d){var v=cleanLikes(d.data());
+        map[d.id]={slug:d.id,likes:v.likes,dislikes:v.dislikes,views:0};});
+      snaps[1].forEach(function(d){var c=Math.max(0,Number(d.data().count)||0);
+        if(!map[d.id])map[d.id]={slug:d.id,likes:0,dislikes:0,views:0};
+        map[d.id].views=c;});
+      return Object.keys(map).map(function(k){var x=map[k];
+        x.score=x.views+x.likes*10-x.dislikes*5;return x;})
+        .filter(function(x){return x.score>0;})
+        .sort(function(a,b){return b.score-a.score;})
+        .slice(0,limit||12);
+    });
+  }
+  // ----- অ্যাডমিন: সব রেটিং/মন্তব্য + লাইক হিসাব -----
+  function loadAllRatings(){
+    if(!configured||!isOwner(user))return Promise.reject(new Error("not-owner"));
+    return loadSdk().then(function(m){
+      return Promise.all([
+        m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db,"postRatings"),m.fsMod.limit(1000))),
+        m.fsMod.getDocs(m.fsMod.query(m.fsMod.collection(db,"postLikeStats"),m.fsMod.limit(1000)))
+      ]);
+    }).then(function(snaps){
+      var ratings=[],likes={};
+      snaps[0].forEach(function(d){var v=d.data()||{};ratings.push({id:d.id,
+        slug:String(v.slug||""),uid:String(v.uid||""),stars:Number(v.stars)||0,
+        name:String(v.name||""),email:String(v.email||""),
+        comment:String(v.comment||""),hidden:!!v.hidden,
+        updatedAt:v.updatedAt&&v.updatedAt.toDate?v.updatedAt.toDate().toISOString():""});});
+      snaps[1].forEach(function(d){likes[d.id]=cleanLikes(d.data());});
+      ratings.sort(function(a,b){return a.updatedAt<b.updatedAt?1:-1;});
+      return{ratings:ratings,likes:likes};
+    });
+  }
+  function adminModerateRating(id,action){
+    // action: "hide" | "unhide" | "delete" — গড়ের হিসাবও ঠিক থাকে
+    if(!configured||!isOwner(user))return Promise.reject(new Error("not-owner"));
+    return loadSdk().then(function(m){
+      var ref=m.fsMod.doc(db,"postRatings",id);
+      return m.fsMod.runTransaction(db,function(tx){
+        return tx.get(ref).then(function(s){
+          if(!s.exists())return;
+          var v=s.data(),slug=v.slug,stars=Math.max(0,Math.min(5,Number(v.stars)||0));
+          var statsRef=m.fsMod.doc(db,"postRatingStats",slug);
+          return tx.get(statsRef).then(function(ss){
+            var cur=cleanPostRating(ss.exists()?ss.data():null,0);
+            var wasCounted=!v.hidden;
+            if(action==="delete"){
+              tx.delete(ref);
+              if(wasCounted){
+                if(cur.count>1)tx.set(statsRef,{slug:slug,sum:cur.sum-stars,count:cur.count-1,updatedAt:m.fsMod.serverTimestamp()});
+                else if(ss.exists())tx.delete(statsRef);
+              }
+            }else if(action==="hide"&&wasCounted){
+              tx.update(ref,{hidden:true,updatedAt:m.fsMod.serverTimestamp()});
+              if(cur.count>1)tx.set(statsRef,{slug:slug,sum:cur.sum-stars,count:cur.count-1,updatedAt:m.fsMod.serverTimestamp()});
+              else if(ss.exists())tx.delete(statsRef);
+            }else if(action==="unhide"&&!wasCounted){
+              tx.update(ref,{hidden:false,updatedAt:m.fsMod.serverTimestamp()});
+              tx.set(statsRef,{slug:slug,sum:cur.sum+stars,count:cur.count+1,updatedAt:m.fsMod.serverTimestamp()});
+            }
+          });
+        });
+      });
+    });
   }
 
   window.VRGAuth = {
@@ -817,6 +933,86 @@
           updatedBy: normEmail(user.email)
         });
       }).then(function () { return clean.slice(0, 53); });
+    },
+    // পপআপ কার্ড: siteConfig/popups {popups:[...], updatedAt, updatedBy}
+    // পড়া সবার জন্য (rules-এ public get), লেখা শুধু মূল অ্যাডমিন।
+    // ডক না থাকলে popups: null — সাইটে DEFAULT সতর্কতা পপআপ চলে।
+    loadPopupsConfig: function () {
+      if (!configured) return Promise.reject(new Error("not-configured"));
+      return loadSdk().then(function (m) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "siteConfig", "popups"));
+      }).then(function (snap) {
+        if (!snap.exists()) {
+          return { popups: null, updatedAt: null, updatedBy: "" };
+        }
+        var d = snap.data() || {};
+        var at = null;
+        try {
+          at = d.updatedAt && d.updatedAt.toDate ? d.updatedAt.toDate() : null;
+        } catch (e) {}
+        return {
+          popups: Array.isArray(d.popups) ? d.popups.slice(0, 20) : [],
+          updatedAt: at,
+          updatedBy: String(d.updatedBy || "")
+        };
+      });
+    },
+    savePopupsConfig: function (popups) {
+      if (!configured || !isOwner(user)) {
+        return Promise.reject(new Error("not-owner"));
+      }
+      function cleanOne(p) {
+        p = p || {};
+        function dateOk(s) {
+          s = String(s || "").trim();
+          return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "";
+        }
+        var out = {
+          id: String(p.id || "").trim().toLowerCase()
+            .replace(/[^a-z0-9-]/g, "").slice(0, 60) || "popup",
+          title: String(p.title || "").trim().slice(0, 120),
+          text: String(p.text || "").trim().slice(0, 1500),
+          link: String(p.link || "").trim().slice(0, 300),
+          linkText: String(p.linkText || "").trim().slice(0, 120),
+          link2: String(p.link2 || "").trim().slice(0, 300),
+          linkText2: String(p.linkText2 || "").trim().slice(0, 120),
+          note: String(p.note || "").trim().slice(0, 300),
+          button: String(p.button || "বুঝেছি").trim().slice(0, 60) || "বুঝেছি",
+          enabled: p.enabled !== false,
+          where: ["homepage", "post", "all"].indexOf(p.where) !== -1
+            ? p.where : "post",
+          trigger: ["delay", "scroll-middle", "scroll-end"]
+            .indexOf(p.trigger) !== -1 ? p.trigger : "scroll-middle",
+          repeat: ["session", "once", "days"].indexOf(p.repeat) !== -1
+            ? p.repeat : "session",
+          repeatDays: Math.max(1, Math.min(365,
+            Math.round(Number(p.repeatDays) || 7))),
+          displaySeconds: Math.max(0, Math.min(120,
+            Math.round(Number(p.displaySeconds) || 0))),
+          startDate: dateOk(p.startDate),
+          endDate: dateOk(p.endDate)
+        };
+        return (out.title && out.text) ? out : null;
+      }
+      var clean = [], seen = {};
+      (Array.isArray(popups) ? popups : []).slice(0, 20)
+        .forEach(function (p) {
+          var c = cleanOne(p);
+          if (c && !seen[c.id]) { seen[c.id] = 1; clean.push(c); }
+        });
+      return loadSdk().then(function (m) {
+        return m.fsMod.setDoc(m.fsMod.doc(db, "siteConfig", "popups"), {
+          popups: clean,
+          updatedAt: m.fsMod.serverTimestamp(),
+          updatedBy: normEmail(user.email)
+        });
+      }).then(function () {
+        try {
+          localStorage.setItem("vrg-popups-v1",
+            JSON.stringify({ d: clean, t: Date.now() }));
+        } catch (e) {}
+        return clean;
+      });
     },
     clearLocalUserData: clearLocalUserData,
     prepareLocalForUser: prepareLocalForUser,
@@ -1071,6 +1267,11 @@
     loadPostRating: loadPostRating,
     ratePost: ratePost,
     removePostRating: removePostRating,
+    loadPostLikes: loadPostLikes,
+    setPostLike: setPostLike,
+    loadTopLiked: loadTopLiked,
+    loadAllRatings: loadAllRatings,
+    adminModerateRating: adminModerateRating,
     googleErrorMessage: googleErrorMessage,
     hasPasswordProvider: function () { return hasPasswordProvider(user); },
     onAuthError: function (fn) {

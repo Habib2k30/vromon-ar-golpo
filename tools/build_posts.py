@@ -623,6 +623,13 @@ def disclaimer_box(p):
             '<p>সময়ের সঙ্গে সঙ্গে খরচ, রুট, ভাড়া, মৌসুম ও সরকারি নির্দেশনা বদলে যেতে পারে। '
             'এখানে দেওয়া খরচগুলো শুধু একটা প্রাথমিক ধারণা — রওনা হওয়ার আগে সর্বশেষ তথ্য ও নির্দেশনা যাচাই করে নিন।</p></div>')
 
+
+def post_share_widget(p, lang="bn"):
+    """ফোনে পোস্টের নিচে শেয়ার বাটন (শুধু মোবাইল, CSS-এ লুকানো PC-তে)।"""
+    label = "📤 Share this post" if lang=="en" else "📤 শেয়ার করুন"
+    return (f'<div class="post-share-mobile"><button type="button" class="post-share-btn" '
+            f'data-post-share data-share-title="{html.escape(p["title"], quote=True)}">{label}</button></div>')
+
 def post_rating_widget(p, lang="bn", prefix="../"):
     """সব পোস্টের নিচে পাঠকের স্টার রেটিং — গড় সবাই দেখবে,
     রেটিং দিতে/বদলাতে/সরাতে লগইন লাগবে (js/post-rating.js)।"""
@@ -1024,7 +1031,7 @@ def post_cards(items, prefix="", strip_pool=None, lazy_after=None):
                 + "<noscript><ul>" + noscript + "</ul></noscript>"
                 + '<div class="explore-more-wrap"><button type="button" '
                   'class="btn btn-primary" data-lazy-more>আরও দেখুন ↓</button></div>'
-                + f'<script src="{script_prefix}js/card-lazy.js?v=20261225perf1" defer></script>'
+                + f'<script src="{script_prefix}js/card-lazy.js?v=20261225popup1" defer></script>'
                 + "</div>")
     if not strip_pool:
         return '<div class="card-grid">' + "".join(out) + "</div>"
@@ -2836,6 +2843,7 @@ def english_post_page(p, meta):
 {cover_html}
 {article}
 <div class="note"><b>Please note:</b> costs, routes, fares, seasons and official rules can change over time. Figures here are a rough guide only — always check the latest information before you travel.</div>
+{post_share_widget(p, lang="en")}
 {post_rating_widget(p, lang="en", prefix="../../")}
 <p><b>Join us:</b> <a href="https://www.facebook.com/Vromonargolpo" target="_blank" rel="noopener">Facebook official page — ভ্রমণ আর গল্প</a> · <a href="https://www.facebook.com/groups/985112460059912" target="_blank" rel="noopener">Facebook group — ভ্রমণ আর গল্প</a> · <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" target="_blank" rel="noopener">YouTube — Habib - The Bangladeshi Traveler</a></p>
 </article>
@@ -2858,6 +2866,7 @@ def english_post_page(p, meta):
 </div></footer>
 <script src="../../js/auth.js?v=20261221postrating" defer></script>
 <script src="../../js/post-rating.js?v=20261221postrating" defer></script>
+<script src="../../js/post-share.js?v=20261225popup1" defer></script>
 </body>
 </html>"""
 
@@ -6243,7 +6252,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261225perf1", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261225popup1", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6286,7 +6295,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261225perf1", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261225popup1", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6757,17 +6766,28 @@ def seo_finalize(posts):
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261225perf1" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261225popup1" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261225perf1" defer></script></body>', 1)
+                    f'?v=20261225popup1" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
         if not _base.startswith("/smart-tools"):
             _lazy("tips", "idle", 1500)
+        # পপআপ কার্ড (js/popups.js, অ্যাডমিন "📣 পপআপ" ট্যাব): সব পেজে
+        # idle lazy — কোন পেজে দেখাবে কনফিগ ঠিক করে (homepage/post/all),
+        # অ্যাডমিন প্যানেলে নয়। কনফিগ না পেলে DEFAULT সতর্কতা (fail-open)।
+        if "js/popups.js" not in txt and not _base.startswith("/admin"):
+            _pm = re.search(r'<script[^>]*?(?:src|data-lazy-src)="([^"]*?)js/tips\.js\?v=[^"]*"', txt)
+            _pp = _pm.group(1) if _pm else "../" * rel.count("/")
+            _ptag = (f'<script type="text/plain" data-lazy-src="{_pp}js/popups.js'
+                     f'?v=20261225popup1" data-lazy-mode="idle" '
+                     f'data-lazy-delay="1200"></script>')
+            if "</body>" in txt:
+                txt = txt.replace("</body>", _ptag + "</body>", 1)
         if _base == "/":
             _lazy("monthly", "view", 0, "#monthlyGrid")
             _lazy("holidays", "view", 0, "#holidays-home")
@@ -6937,6 +6957,7 @@ def main():
 {article}
 {hotel_info_box(p)}
 {disclaimer_box(p)}
+{post_share_widget(p)}
 {post_rating_widget(p)}
 {related_posts(p, posts)}
 <div class="guide-cta"><h2>আমাদের সাথে যুক্ত থাকুন</h2>
@@ -6979,7 +7000,7 @@ def main():
         (OUT / f"{p['slug']}.html").write_text(
             shell(post_seo_title(p), post_meta_desc(p), main_html, p["slug"], jsonld=post_ld, image=_img,
                   keywords=post_keywords(p), extra_head=_hreflang,
-                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script>\n'),
+                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261225popup1" defer></script>\n'),
             encoding="utf-8")
 
     en_count = build_english_posts(posts, en_posts)

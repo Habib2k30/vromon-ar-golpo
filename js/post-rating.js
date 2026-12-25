@@ -72,6 +72,12 @@
     style.textContent = [
       ".post-rating{margin:34px 0;padding:24px;border:1.5px solid #c9dcf2;border-radius:22px;",
       "background:linear-gradient(145deg,#fff8ee,#eef4fc);box-shadow:0 14px 34px rgba(13,71,161,.10)}",
+      ".post-like-row{display:flex;gap:10px;margin:14px 0}",
+      ".post-like-btn{font:inherit;font-weight:700;padding:10px 22px;border-radius:999px;border:1.5px solid #c9dcf2;background:#fff;cursor:pointer}",
+      ".post-like-btn.is-on{background:#0d47a1;color:#fff;border-color:#0d47a1}",
+      ".post-comment-label{display:block;font-weight:700;margin-top:8px}",
+      ".post-comment{display:block;width:100%;margin-top:6px;padding:10px;border:1.5px solid #c9dcf2;border-radius:12px;font:inherit}",
+      ".post-comment-save{margin-top:10px;font:inherit;font-weight:700;padding:10px 20px;border:0;border-radius:999px;background:#0d47a1;color:#fff;cursor:pointer}",
       ".post-rating-kicker{margin:0 0 5px;color:#e65100;font-weight:900;letter-spacing:.02em}",
       ".post-rating h2{margin:0;color:#0b2a52;font-family:\"Noto Serif Bengali\",serif;line-height:1.35}",
       ".post-rating-average{margin:10px 0 0;color:#335;font-size:1.08rem;font-weight:800;line-height:1.7}",
@@ -109,6 +115,20 @@
     var loginBtn = box.querySelector("[data-rating-login]");
     var emailLink = box.querySelector("[data-rating-email]");
     var removeBtn = box.querySelector("[data-rating-remove]");
+    // মন্তব্য (ঐচ্ছিক, লগইন লাগবে) + লাইক/ডিসলাইক (অ্যাকাউন্ট ছাড়া)
+    var extra = document.createElement("div");
+    extra.innerHTML =
+      '<div class="post-like-row" role="group" aria-label="লাইক">' +
+      '<button type="button" class="post-like-btn" data-like="like">👍 <span data-like-count>০</span></button>' +
+      '<button type="button" class="post-like-btn" data-like="dislike">👎 <span data-dislike-count>০</span></button></div>' +
+      '<label class="post-comment-label">' + (lang === "en" ? "Your comment (optional)" : "আপনার মন্তব্য (ঐচ্ছিক)") +
+      '<textarea class="post-comment" data-rating-comment maxlength="500" rows="3" placeholder="' +
+      (lang === "en" ? "Write a short comment…" : "ছোট করে মন্তব্য লিখুন…") + '"></textarea></label>' +
+      '<button type="button" class="post-comment-save" data-comment-save>' +
+      (lang === "en" ? "Save rating with comment" : "মন্তব্যসহ রেটিং সেভ করুন") + '</button>';
+    box.appendChild(extra);
+    var commentEl = extra.querySelector("[data-rating-comment]");
+    var likeBtns = Array.prototype.slice.call(extra.querySelectorAll("[data-like]"));
     var currentUser = null;
     var authKnown = false;
     var loginPrompt = false; // লগইন বাটন শুধু স্টারে চাপ দিলেই আসবে
@@ -116,6 +136,52 @@
     var busy = false;
     var loadSeq = 0;
     var state = { sum: 0, count: 0, average: 0, mine: 0 };
+
+
+    // লাইক/ডিসলাইক — ডিভাইসে একবার (localStorage), অ্যাকাউন্ট লাগে না
+    var likeKey = "vrg-like-" + slug;
+    var myLike = "";
+    try { myLike = localStorage.getItem(likeKey) || ""; } catch (e) {}
+    function renderLikes(d) {
+      extra.querySelector("[data-like-count]").textContent = formatNumber(d.likes, lang, 0);
+      extra.querySelector("[data-dislike-count]").textContent = formatNumber(d.dislikes, lang, 0);
+      likeBtns.forEach(function (b) {
+        var on = b.getAttribute("data-like") === myLike;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function waitAuthLike(tries) {
+      if (window.VRGAuth && window.VRGAuth.loadPostLikes) {
+        window.VRGAuth.loadPostLikes(slug).then(renderLikes).catch(function () {});
+        return;
+      }
+      if (tries < 60) setTimeout(function () { waitAuthLike(tries + 1); }, 250);
+    }
+    waitAuthLike(0);
+    likeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var want = btn.getAttribute("data-like");
+        var next = myLike === want ? "" : want;
+        if (!window.VRGAuth || !window.VRGAuth.setPostLike) return;
+        btn.disabled = true;
+        window.VRGAuth.setPostLike(slug, myLike, next).then(function (d) {
+          myLike = next;
+          try { next ? localStorage.setItem(likeKey, next) : localStorage.removeItem(likeKey); } catch (e) {}
+          renderLikes(d);
+        }).catch(function () {}).then(function () { btn.disabled = false; });
+      });
+    });
+    var commentSave = extra.querySelector("[data-comment-save]");
+    if (commentSave) commentSave.addEventListener("click", function () {
+      if (!currentUser) { loginPrompt = true; renderStars(0); setStatus(t.loginNeeded); return; }
+      if (!state.mine) { setStatus(lang === "en" ? "Tap a star first." : "আগে স্টারে চাপ দিয়ে রেটিং দিন।"); return; }
+      if (busy || !window.VRGAuth || !window.VRGAuth.ratePost) return;
+      busy = true; setStatus(t.saving);
+      window.VRGAuth.ratePost(slug, state.mine, commentEl.value.trim()).then(function (next) {
+        busy = false; applyState(next, t.saved(formatNumber(state.mine, lang, 0)));
+      }).catch(function () { busy = false; setStatus(t.saveFailed); });
+    });
 
     stars.forEach(function (btn) {
       var value = Number(btn.getAttribute("data-rating-star")) || 0;
@@ -188,6 +254,7 @@
         };
         if (!state.average && state.count) state.average = state.sum / state.count;
       }
+      if (commentEl && next && typeof next.myComment === 'string' && document.activeElement !== commentEl) commentEl.value = next.myComment;
       renderAverage();
       renderStars(0);
       setStatus(statusText || defaultStatus());
@@ -241,7 +308,7 @@
         busy = true;
         renderStars(value);
         setStatus(t.saving);
-        window.VRGAuth.ratePost(slug, value).then(function (next) {
+        window.VRGAuth.ratePost(slug, value, commentEl ? commentEl.value.trim() : "").then(function (next) {
           busy = false;
           applyState(next, t.saved(formatNumber(value, lang, 0)));
         }).catch(function () {
