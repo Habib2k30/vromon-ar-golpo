@@ -1,9 +1,9 @@
 ---
-title: "সেন্ট মার্টিন দ্বীপ — যাওয়ার নিয়ম, জাহাজ, খরচ ও সব তথ্য"
+title: "সেন্টমার্টিন ভ্রমণ গাইড: জাহাজ, ট্রাভেল পাস, খরচ ও যাওয়ার নিয়ম"
 category: "দর্শনীয় স্থান"
 district: "কক্সবাজার"
 date: 2026-12-16
-description: "সেন্ট মার্টিন দ্বীপ: প্রবাল দ্বীপ, সরকার ঘোষিত মৌসুম, QR ট্রাভেল পাস, জাহাজের টিকিট, পরিবেশ ফি ও আনুমানিক খরচ।"
+description: "সেন্টমার্টিন ভ্রমণ গাইড: প্রবাল দ্বীপ, প্রবাল দ্বীপ, সরকার ঘোষিত মৌসুম, QR ট্রাভেল পাস, জাহাজের টিকিট, পরিবেশ ফি ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jetty_at_St._Martin_island.JPG?width=900"
 cover_credit: "সেন্ট মার্টিন দ্বীপের জেটি — ছবি: Rafio aumi, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jetty_at_St._Martin_island.JPG)"
 popular: true

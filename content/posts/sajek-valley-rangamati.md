@@ -1,9 +1,9 @@
 ---
-title: "সাজেক ভ্যালি বন্ধ — পর্যটকদের জন্য নিষেধাজ্ঞা ও সর্বশেষ অবস্থা"
+title: "সাজেক ভ্যালি কিভাবে যাবেন? এখন বন্ধ — সর্বশেষ অবস্থা ও বিকল্প"
 category: "দর্শনীয় স্থান"
 district: "রাঙ্গামাটি"
 date: 2026-12-15
-description: "সাজেক ভ্যালি ২২ অক্টোবর ২০২৬ থেকে পর্যটকদের জন্য বন্ধ: রাঙ্গামাটি জেলা প্রশাসনের নিষেধাজ্ঞা, কেন বন্ধ, কবে খুলতে পারে ও বিকল্প জায়গা।"
+description: "সাজেক ভ্যালি কিভাবে যাবেন জানতে চাইলে আগে জানুন: ২২ অক্টোবর ২০২৬ থেকে পর্যটকদের জন্য বন্ধ: রাঙ্গামাটি জেলা প্রশাসনের নিষেধাজ্ঞা, কেন বন্ধ, কবে খুলতে পারে ও বিকল্প জায়গা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sajek_Valley_Bangladesh.jpg?width=900"
 cover_credit: "সাজেক ভ্যালি (আগের ছবি) — ছবি: Zohrakeya, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sajek_Valley_Bangladesh.jpg)"
 popular: true
