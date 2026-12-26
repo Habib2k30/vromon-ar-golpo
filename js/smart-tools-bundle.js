@@ -151,7 +151,7 @@
         cb(c);
       };
       logo.onerror = function () { cb(c); };
-      logo.src = siteRoot() + "images/logo-transparent.png";
+      logo.src = siteRoot() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
     }
     if (src && sw && sh) {
       var scale = Math.max(1080 / sw, 1350 / sh);
@@ -453,7 +453,7 @@
     var sel = $("stOfflineDistrict"), slug = sel ? sel.value : "";
     var root = siteRoot();
     var urls = [root, root + "smart-tools", root + "map", root + "food-map",
-      root + "emergency", root + "css/style.min.css", root + "images/logo-transparent.png"];
+      root + "emergency", root + "css/style.min.css", root + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png")];
     if (slug) urls.push(root + "districts/" + slug);
     places.filter(function (p) { return p.districtSlug === slug; })
       .slice(0, 20).forEach(function (p) { urls.push(root + "posts/" + p.slug); });
@@ -1790,7 +1790,7 @@
           cv.toBlob(resolve, "image/png");
         };
         logo.onerror = function () { cv.toBlob(resolve, "image/png"); };
-        logo.src = root() + "images/logo-transparent.png";
+        logo.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
       };
       img.onerror = reject;
       img.src = contestImg;
@@ -5009,7 +5009,7 @@
     })();
   }
 
-  logoImg.src = root() + "images/logo-transparent.png";
+  logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
   safeInit(null, applySettings);
   renderAll();
   safeInit("bangladesh-rank", function () { loadBoard(); });
@@ -5746,7 +5746,7 @@
     })();
   }
 
-  logoImg.src = root() + "images/logo-transparent.png";
+  logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
   safeInit(null, applySettings);
   renderAll();
   safeInit("travel-quiz-league", loadLeague);
@@ -6506,7 +6506,7 @@
       });
     })();
   }
-  logoImg.src = root() + "images/logo-transparent.png";
+  logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
   safeInit(null, pullAccount);
 })();
 
@@ -7102,7 +7102,7 @@
       });
     })();
   }
-  logoImg.src = root() + "images/logo-transparent.png";
+  logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
   safeInit(null, pullAccount);
 })();
 
@@ -7733,7 +7733,7 @@
       });
     })();
   }
-  logoImg.src = root() + "images/logo-transparent.png";
+  logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
   pullAccount();
 })();
 
@@ -8381,7 +8381,7 @@
     if (window.VRGAuth && window.VRGAuth.onUser) {
       window.VRGAuth.onUser(function () { loadAccount(); applyState(); render(); });
     }
-    logoImg.src = root() + "images/logo-transparent.png";
+    logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
     $("f17Slug").addEventListener("change", function () {
       var p = BY_SLUG[$("f17Slug").value];
       if (p) { $("f17Place").value = p.name; $("f17District").value = p.district; }
@@ -8941,7 +8941,7 @@
     })();
   }
 
-  logoImg.src = root() + "images/logo-transparent.png";
+  logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
   render();
   pullAccount();
 })();
@@ -9866,7 +9866,7 @@
     })();
   }
 
-  logoImg.src = root() + "images/logo-transparent.png";
+  logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
   renderAll();
   pullAccount();
 })();
@@ -10529,7 +10529,7 @@
     })();
   }
 
-  logoImg.src = root() + "images/logo-transparent.png";
+  logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
   readIncoming();
   updateLinkButtons();
   renderVs(); renderHistory(); drawCard();

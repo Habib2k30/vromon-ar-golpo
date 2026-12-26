@@ -15,7 +15,7 @@ function dateObj(){var v=val('pcDate');var d=v?new Date(v+'T12:00:00'):new Date(
 function dateBn(){var d=dateObj();return bn(d.getDate())+' '+MONTHS[d.getMonth()]+' '+bn(d.getFullYear());}
 function monthYearBn(){var d=dateObj();return MONTHS[d.getMonth()]+' '+bn(d.getFullYear());}
 var BASE=/\/en\//.test(location.pathname)?'../':'';
-var logo=new Image(); logo.src=BASE+'images/logo-transparent.png';
+var logo=new Image(); logo.src=BASE+(document.documentElement.lang==='en'?'images/logo-english-transparent.png':'images/logo-transparent.png');
 var logoWhite=null;
 logo.onload=function(){try{var c=document.createElement('canvas');c.width=logo.naturalWidth;c.height=logo.naturalHeight;var x=c.getContext('2d');x.drawImage(logo,0,0);var im=x.getImageData(0,0,c.width,c.height),p=im.data;for(var i=0;i<p.length;i+=4){if(p[i+3]>10&&p[i]<60&&p[i+1]<60&&p[i+2]<60){p[i]=p[i+1]=p[i+2]=255;}}x.putImageData(im,0,0);logoWhite=c;}catch(e){} draw();};
 var userImg=null;

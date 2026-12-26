@@ -749,6 +749,6 @@
       });
     })();
   }
-  logoImg.src = root() + "images/logo-transparent.png";
+  logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
   safeInit(null, pullAccount);
 })();

@@ -148,7 +148,7 @@
         cb(c);
       };
       logo.onerror = function () { cb(c); };
-      logo.src = siteRoot() + "images/logo-transparent.png";
+      logo.src = siteRoot() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
     }
     if (src && sw && sh) {
       var scale = Math.max(1080 / sw, 1350 / sh);
@@ -450,7 +450,7 @@
     var sel = $("stOfflineDistrict"), slug = sel ? sel.value : "";
     var root = siteRoot();
     var urls = [root, root + "smart-tools", root + "map", root + "food-map",
-      root + "emergency", root + "css/style.min.css", root + "images/logo-transparent.png"];
+      root + "emergency", root + "css/style.min.css", root + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png")];
     if (slug) urls.push(root + "districts/" + slug);
     places.filter(function (p) { return p.districtSlug === slug; })
       .slice(0, 20).forEach(function (p) { urls.push(root + "posts/" + p.slug); });

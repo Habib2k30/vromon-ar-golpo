@@ -356,7 +356,7 @@
     return Promise.all([
       fonts,
       area.img ? loadImg(/^https?:/.test(area.img) ? area.img : BASE + area.img, /^https?:/.test(area.img)) : Promise.resolve(null),
-      loadImg(BASE + "images/logo-transparent.png", false),
+      loadImg(BASE + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png"), false),
       loadImg(BASE + "images/home-cover.jpg", false)
     ]).then(function (r) {
       if (seq !== drawSeq) return false;
@@ -695,7 +695,7 @@
     c.fillStyle="#fff";c.font='800 48px "Hind Siliguri",sans-serif';c.fillText(bnNum(m.points,1)+" পয়েন্ট",x,y+465);
     c.font='700 38px "Hind Siliguri",sans-serif';c.fillText(bn(m.visited)+" জায়গা · "+bn(m.districts)+" জেলা",x,y+525);
   }
-  function extraAssets(){return Promise.all([loadImg(BASE+"images/home-cover.jpg",false),loadImg(BASE+"images/logo-transparent.png",false)]);}
+  function extraAssets(){return Promise.all([loadImg(BASE+"images/home-cover.jpg",false),loadImg(BASE+(document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png"),false)]);}
   function drawCompareCard(){
     var canvas=$("tgCompareCanvas");if(!canvas)return Promise.resolve(false);
     var me=meSummary(),fr=friend||{name:"বন্ধু",photo:"",points:0,grade:"D",visited:0,districts:0};

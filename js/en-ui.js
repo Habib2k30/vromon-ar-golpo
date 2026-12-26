@@ -145,9 +145,65 @@
         changed = true;
       }
     }
+    PATTERNS.forEach(function (p) {
+      if (p[0].test(out)) { out = out.replace(p[0], p[1]); changed = true; }
+      p[0].lastIndex = 0;
+    });
+    if (hasBangla(out)) {
+      out = out.replace(/[\u0980-\u09ff]+/g, translitWord);
+      changed = true;
+    }
+    out = out.split("৳").join("Tk ");
     if (changed) out = latinDigits(out);
     return out;
   }
+
+
+  // শূন্য বাংলা (2026-12-26): অভিধানে না থাকা JS-তৈরি লেখা/নাম
+  // transliteration-এ English অক্ষরে — জায়গা/অপারেটরের নাম পড়া যায়।
+  var CONS = {"ক":"k","খ":"kh","গ":"g","ঘ":"gh","ঙ":"ng","চ":"ch","ছ":"chh","জ":"j","ঝ":"jh","ঞ":"n","ট":"t","ঠ":"th","ড":"d","ঢ":"dh","ণ":"n","ত":"t","থ":"th","দ":"d","ধ":"dh","ন":"n","প":"p","ফ":"f","ব":"b","ভ":"bh","ম":"m","য":"j","র":"r","ল":"l","শ":"sh","ষ":"sh","স":"s","হ":"h","ড়":"r","ঢ়":"rh","য়":"y","ৎ":"t"};
+  var VOW = {"অ":"o","আ":"a","ই":"i","ঈ":"i","উ":"u","ঊ":"u","ঋ":"ri","এ":"e","ঐ":"oi","ও":"o","ঔ":"ou"};
+  var SIGN = {"া":"a","ি":"i","ী":"i","ু":"u","ূ":"u","ৃ":"ri","ে":"e","ৈ":"oi","ো":"o","ৌ":"ou"};
+  var WORD = {"ও":"and","আর":"and","থেকে":"from","এই":"this","সব":"all","জন্য":"for","আগে":"before","পরে":"after","এখন":"now","দিন":"day","রাত":"night","সকাল":"morning","সময়":"time","ঘণ্টা":"hours","মিনিট":"minutes","প্রায়":"about","আনুমানিক":"approximate","খরচ":"cost","ভাড়া":"fare","টিকিট":"ticket","বাস":"bus","ট্রেন":"train","হোটেল":"hotel","জেলা":"district","জায়গা":"place","তথ্য":"information","নাম":"name","নম্বর":"number","ফোন":"phone","কল":"call","কাউন্টার":"counter","রুট":"route","ভ্রমণ":"travel","গাইড":"guide","ছবি":"photo","খাবার":"food","বাজার":"market","নদী":"river","পাহাড়":"hill","সমুদ্র":"sea","দ্বীপ":"island","লেক":"lake","বাগান":"garden","মসজিদ":"mosque","মন্দির":"temple","সেতু":"bridge","ঘাট":"ghat","স্টেশন":"station","পার্ক":"park","কার্ড":"card","দেশ":"country","শহর":"city","এলাকা":"area","বন্ধ":"closed","করুন":"do","নিন":"take","দেখুন":"see","যাবেন":"go","যায়":"goes","আছে":"is","নেই":"is not","হবে":"will be","হয়":"is","পারে":"can","লাগে":"takes","পাবেন":"will get","নিশ্চিত":"confirm","যাচাই":"verify","কিনা":"whether","না":"not","শুধু":"only","বেশি":"more","কম":"less","অনেক":"many","কিছু":"some","কোন":"which","কী":"what","কীভাবে":"how","কোথায়":"where","আপনার":"your","নিজের":"own","ঠিক":"right","ভালো":"good","সরাসরি":"direct","সাধারণত":"usually","ছাড়ে":"departs","পরিবহন":"Paribahan","ট্রাভেলস":"Travels","এন্টারপ্রাইজ":"Enterprise","ট্রান্সপোর্ট":"Transport","সার্ভিস":"Service","লাইন":"Line","এক্সপ্রেস":"Express","কোচ":"Coach","আমাদের":"our","আপনি":"you","এখানে":"here","সেখানে":"there","কাছে":"near","দূরে":"far","তবে":"but","কিন্তু":"but","যদি":"if","অথবা":"or","বা":"or","প্রথম":"first","পরের":"next","এক":"one","দুই":"two","তিন":"three","যোগাযোগ":"contact","বাংলা":"Bangla","ইংরেজি":"English","বাংলাদেশ":"Bangladesh","উপায়":"way","সেভ":"save","রাখুন":"keep","নিয়ম":"rules","শেষ":"end","আসন":"seat","বছর":"year","জরুরি":"emergency","ম্যাপ":"map","কাউন্টারে":"at the counter","রুটে":"on the route","জেলার":"of the district","দেখার":"to see","বুকিং":"booking","অগ্রিম":"advance","সতর্কতা":"warning","বিস্তারিত":"details","অন্য":"other","লগইন":"login","শেয়ার":"share","ডাউনলোড":"download","গ্রুপ":"group","যোগ":"add","জনপ্রতি":"per person","সাজেক":"Sajek","বান্দরবান":"Bandarban","ঢাকা":"Dhaka","কক্সবাজার":"Cox's Bazar","সেন্টমার্টিন":"Saint Martin","সুন্দরবন":"Sundarbans","শ্রীমঙ্গল":"Sreemangal","কুয়াকাটা":"Kuakata","মহাখালী":"Mohakhali","গাবতলী":"Gabtoli","সায়েদাবাদ":"Sayedabad","সদরঘাট":"Sadarghat","হানিফ":"Hanif","শ্যামলী":"Shyamoli","সৌদিয়া":"Soudia","সোহাগ":"Shohagh","এনা":"Ena","মামুন":"Mamun","নাবিল":"Nabil","স্টার":"Star","গ্রিন":"Green","এর":"","টি":"","টা":"","গুলো":""};
+  function translitWord(w) {
+    if (WORD[w]) return WORD[w];
+    var out = "", i = 0, n = w.length;
+    while (i < n) {
+      var ch = w[i];
+      if ((ch === "ড" || ch === "ঢ" || ch === "য") && w[i + 1] === "়") {
+        var base = ch === "ড" ? "r" : ch === "ঢ" ? "rh" : "y";
+        i += 2;
+        if (w[i] === "্") { out += base; i++; continue; }
+        if (SIGN[w[i]]) { out += base + SIGN[w[i]]; i++; continue; }
+        out += i >= n ? base : base + "o"; continue;
+      }
+      if (CONS[ch]) {
+        var b = CONS[ch]; i++;
+        if (w[i] === "্") { out += b; i++; continue; }
+        if (SIGN[w[i]]) { out += b + SIGN[w[i]]; i++; continue; }
+        out += i >= n ? b : b + "o"; continue;
+      }
+      if (VOW[ch]) { out += VOW[ch]; i++; continue; }
+      if (ch === "ং") { out += "ng"; i++; continue; }
+      if (ch === "ঃ") { out += "h"; i++; continue; }
+      if (ch === "ঁ") { out += "n"; i++; continue; }
+      if (SIGN[ch]) { out += SIGN[ch]; i++; continue; }
+      if (BN_DIGITS.indexOf(ch) !== -1) { out += BN_DIGITS.indexOf(ch); i++; continue; }
+      i++;
+    }
+    return out ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+  }
+  var PATTERNS = [
+    [/রুট পছন্দ করুন বা বাসের নাম লিখুন — শুধু ওই রুটের বাস দেখাবে।/g, "Choose a route or type a bus name — only buses on that route will show."],
+    [/আরও বাসের রুট দেখুন ↓/g, "See more bus routes ↓"],
+    [/টি রুট পাওয়া গেছে/g, " routes found"],
+    [/মোট /g, "Total "], [/টি রুট/g, " routes"],
+    [/\(দেখাচ্ছে /g, "(showing "], [/টি\)/g, ")"],
+    [/নম্বর লোড হয়নি — ইন্টারনেট যাচাই করে আবার খুলুন।/g, "Numbers could not load — check your internet and open again."],
+    [/এই পথে সরাসরি বাসের রুট আমাদের তালিকায় নেই।/g, "We have no direct bus route on this path in our list."],
+    [/অন্য নাম, জেলা বা বাসের নাম দিয়ে খুঁজুন \(বাংলা, English বা Banglish — যেকোনোভাবে\)।/g, "Search with another name, district or bus name."],
+    [/প্রোফাইল/g, "Profile"]
+  ];
 
   var busy = false;
   function translateNode(node) {
@@ -165,6 +221,14 @@
     }
     if (node.nodeType !== 1) return;
     if (node.closest && node.closest("script,style,.notranslate,[translate='no']")) return;
+    if (node.tagName === "IMG") {
+      var src = node.getAttribute("src") || "";
+      if (src.indexOf("logo-transparent") !== -1 &&
+          src.indexOf("logo-english") === -1) {
+        node.setAttribute("src",
+          src.replace("logo-transparent", "logo-english-transparent"));
+      }
+    }
     ["placeholder", "aria-label", "title"].forEach(function (attr) {
       var v = node.getAttribute && node.getAttribute(attr);
       if (v && hasBangla(v)) {

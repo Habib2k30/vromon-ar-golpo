@@ -1791,6 +1791,379 @@ def translate_text(s):
     return s
 
 
+
+
+# ---------- English পেজে শূন্য বাংলা (2026-12-26, user) ----------
+# English লোগো + সব দৃশ্যমান/attribute/JSON-LD লেখা English:
+# লম্বা বাক্য tools/en-long-translations.json-এ যাচাই করা অনুবাদ,
+# সাধারণ শব্দ অভিধানে, জায়গা/অপারেটর/হোটেলের নাম transliteration-এ।
+import json as _json_mod
+import urllib.parse as _urlparse
+
+try:
+    _EN_LONG = _json_mod.loads(
+        (ROOT / "tools" / "en-long-translations.json").read_text(
+            encoding="utf-8"))
+except Exception:
+    _EN_LONG = {}
+_EN_LONG_KEYS = sorted(_EN_LONG, key=len, reverse=True)
+
+_NAME_EN = dict(DISTRICTS)
+_NAME_EN.update({
+    "ভ্রমণ আর গল্প": "Vromon Ar Golpo",
+    "বাংলাদেশের দর্শনীয় জায়গা": "Places to visit in Bangladesh",
+    "কক্সবাজার সমুদ্র সৈকত": "Cox's Bazar sea beach",
+    "সেন্ট মার্টিন": "Saint Martin", "সেন্টমার্টিন": "Saint Martin",
+    "সুন্দরবন": "Sundarbans", "সাজেক": "Sajek", "শ্রীমঙ্গল": "Sreemangal",
+    "কুয়াকাটা": "Kuakata", "মহাখালী": "Mohakhali", "গাবতলী": "Gabtoli",
+    "সায়েদাবাদ": "Sayedabad", "আব্দুল্লাহপুর": "Abdullahpur",
+    "সদরঘাট": "Sadarghat", "পদ্মা": "Padma", "যমুনা": "Jamuna",
+    "মেঘনা": "Meghna", "ব্রহ্মপুত্র": "Brahmaputra", "টাঙ্গুয়ার": "Tanguar",
+    "জাফলং": "Jaflong", "বিছানাকান্দি": "Bichanakandi",
+    "রাতারগুল": "Ratargul", "নীলগিরি": "Nilgiri", "নীলাচল": "Nilachal",
+    "দেবতাখুম": "Debotakhum", "হার্ডিঞ্জ": "Hardinge", "লালন": "Lalon",
+    "উত্তরা গণভবন": "Uttara Ganabhaban", "বারোবাজার": "Barobazar",
+    "সোনারগাঁও": "Sonargaon", "পানাম": "Panam", "ময়নামতি": "Mainamati",
+    "পাহাড়পুর": "Paharpur", "মহাস্থানগড়": "Mahasthangarh",
+    "কান্তজিউ": "Kantajew", "পুঠিয়া": "Puthia", "ঢাকেশ্বরী": "Dhakeshwari",
+    "শালবন": "Shalban", "রাজবন": "Rajban", "মহামায়া": "Mohamaya",
+    "সোনাদিয়া": "Sonadia", "নিঝুম": "Nijhum", "বিরিশিরি": "Birishiri",
+    "জিন্দা": "Zinda", "মৈনট": "Moinot", "বিরুলিয়া": "Birulia",
+    "দিয়াবাড়ি": "Diabari", "জাহাঙ্গীরনগর": "Jahangirnagar",
+    "চিলাহাটি": "Chilahati", "দেওয়ানগঞ্জ": "Dewanganj",
+    "পার্বতীপুর": "Parbatipur", "দর্শনা": "Darshana",
+    "মোহনগঞ্জ": "Mohanganj", "বুড়িমারী": "Burimari",
+    "সান্তাহার": "Santahar", "ইব্রাহিমাবাদ": "Ibrahimabad",
+    "তেঁতুলিয়া": "Tetulia", "বাংলাবান্ধা": "Banglabandha",
+    "বেনাপোল": "Benapole", "হিলি": "Hili", "আখাউড়া": "Akhaura",
+    "তামাবিল": "Tamabil", "টেকনাফ": "Teknaf", "উখিয়া": "Ukhiya",
+    "চকরিয়া": "Chakaria", "লোহাগাড়া": "Lohagara",
+    "সাতকানিয়া": "Satkania", "পটিয়া": "Patia", "ফটিকছড়ি": "Fatikchhari",
+    "হাটহাজারী": "Hathazari", "রাউজান": "Raozan", "রাঙ্গুনিয়া": "Rangunia",
+    "বোয়ালখালী": "Boalkhali", "আনোয়ারা": "Anwara", "বাঁশখালী": "Banshkhali",
+    "সীতাকুণ্ড": "Sitakunda", "মিরসরাই": "Mirsarai", "সন্দ্বীপ": "Sandwip",
+    "হাতিয়া": "Hatia", "মনপুরা": "Monpura", "চরফ্যাশন": "Char Fasson",
+    "কলাপাড়া": "Kalapara", "আমতলী": "Amtali", "বেতাগী": "Betagi",
+    "মঠবাড়িয়া": "Mathbaria", "হানিফ": "Hanif", "শ্যামলী": "Shyamoli",
+    "সৌদিয়া": "Soudia", "সোহাগ": "Shohagh", "এনা": "Ena",
+    "মামুন": "Mamun", "নাবিল": "Nabil", "ঈগল": "Eagle",
+    "সাকুরা": "Sakura", "গ্রামীণ": "Grameen", "রয়্যাল": "Royal",
+    "পূর্বাশা": "Purbasha", "পার্বতী": "Parbati", "জননী": "Janani",
+    "দিগন্ত": "Diganta", "আলহামরা": "Alhamra", "ইকোনো": "Econo",
+    "তিশা": "Tisha", "স্টার": "Star", "লাবিবা": "Labiba",
+    "ক্লাসিক": "Classic", "ডিপজল": "Dipjol", "রিল্যাক্স": "Relax",
+    "এশিয়া": "Asia", "বিলাশ": "Bilash", "মানিক": "Manik",
+    "একতা": "Ekota", "টুঙ্গিপাড়া": "Tungipara", "রূপসা": "Rupsha",
+    "গড়াই": "Gorai", "লাল": "Lal", "সবুজ": "Sabuj", "ইউনিক": "Unique",
+    "গ্রিন": "Green", "দেশ": "Desh", "বিআরটিসি": "BRTC", "এনআর": "NR",
+    "এসআর": "SR", "জিআই": "GI", "আলম": "Alam", "শাহ": "Shah",
+    "গোলাপ": "Golap", "রামু": "Ramu", "হাওর": "Haor",
+    "কল করুন": "Call", "আরও দেখুন": "See more", "খুঁজুন": "Search",
+    "বেছে নিন": "Choose", "শুরু করুন": "Start", "যোগ করুন": "Add",
+    "সেভ করুন": "Save", "ডাউনলোড করুন": "Download",
+    "শেয়ার করুন": "Share", "কপি করুন": "Copy", "জানুন": "Learn more",
+})
+_NAME_RE = re.compile(
+    r"(?<!" + _BN_CHAR + r")(" +
+    "|".join(re.escape(k) for k in sorted(_NAME_EN, key=len, reverse=True)) +
+    r")(?!" + _BN_CHAR + r")")
+
+_WORD_EN = {
+    "ও": "and", "আর": "and", "এবং": "and", "থেকে": "from", "হয়ে": "via",
+    "এর": "", "টি": "", "টা": "", "গুলো": "", "নিচে": "below",
+    "এই": "this", "ওই": "that", "সব": "all", "প্রতি": "per", "জন্য": "for",
+    "সঙ্গে": "with", "সাথে": "with", "আগে": "before", "পরে": "after",
+    "এখন": "now", "আজ": "today", "কাল": "tomorrow", "দিন": "day",
+    "রাত": "night", "সকাল": "morning", "দুপুর": "noon", "বিকেল": "afternoon",
+    "সন্ধ্যা": "evening", "ভোর": "dawn", "সময়": "time", "ঘণ্টা": "hours",
+    "মিনিট": "minutes", "প্রায়": "about", "আনুমানিক": "approximate",
+    "খরচ": "cost", "ভাড়া": "fare", "টিকিট": "ticket", "বাস": "bus",
+    "ট্রেন": "train", "লঞ্চ": "launch", "নৌকা": "boat", "হোটেল": "hotel",
+    "রিসোর্ট": "resort", "জেলা": "district", "বিভাগ": "division",
+    "জায়গা": "place", "স্থান": "place", "দর্শনীয়": "sightseeing",
+    "বিখ্যাত": "famous", "জনপ্রিয়": "popular", "সেরা": "best",
+    "বড়": "big", "ছোট": "small", "নতুন": "new", "পুরোনো": "old",
+    "জাতীয়": "national", "সরকারি": "government", "অফিসিয়াল": "official",
+    "তথ্য": "information", "তালিকা": "list", "নাম": "name",
+    "নম্বর": "number", "ফোন": "phone", "কল": "call", "কাউন্টার": "counter",
+    "অপারেটর": "operator", "পরিচিত": "known", "রুট": "route",
+    "পথ": "way", "যাত্রা": "journey", "ভ্রমণ": "travel", "গাইড": "guide",
+    "বাজেট": "budget", "ইতিহাস": "history", "ছবি": "photo",
+    "খাবার": "food", "মিষ্টি": "sweets", "বাজার": "market", "নদী": "river",
+    "পাহাড়": "hill", "সমুদ্র": "sea", "সৈকত": "beach", "দ্বীপ": "island",
+    "লেক": "lake", "বন": "forest", "বাগান": "garden", "চা": "tea",
+    "মসজিদ": "mosque", "মন্দির": "temple", "জাদুঘর": "museum",
+    "সেতু": "bridge", "ঘাট": "ghat", "টার্মিনাল": "terminal",
+    "স্টেশন": "station", "পার্ক": "park", "পোস্ট": "post", "কার্ড": "card",
+    "প্ল্যান": "plan", "পরিকল্পনা": "plan", "গ্রেড": "grade",
+    "টিপস": "tips", "ভিসা": "visa", "দেশ": "country", "শহর": "city",
+    "এলাকা": "area", "তারিখ": "date", "সাপ্তাহিক": "weekly",
+    "প্রতিদিন": "daily", "বন্ধ": "closed", "সোমবার": "Monday",
+    "মঙ্গলবার": "Tuesday", "বুধবার": "Wednesday", "বৃহস্পতিবার": "Thursday",
+    "শুক্রবার": "Friday", "শনিবার": "Saturday", "রবিবার": "Sunday",
+    "জানুয়ারি": "January", "ফেব্রুয়ারি": "February", "মার্চ": "March",
+    "এপ্রিল": "April", "মে": "May", "জুন": "June", "জুলাই": "July",
+    "আগস্ট": "August", "সেপ্টেম্বর": "September", "অক্টোবর": "October",
+    "নভেম্বর": "November", "ডিসেম্বর": "December",
+    "করুন": "do", "নিন": "take", "দেখুন": "see", "যাবেন": "go",
+    "যায়": "goes", "যাবে": "will go", "যাওয়া": "going", "যেতে": "to go",
+    "আছে": "is", "নেই": "is not", "হবে": "will be", "হয়": "is",
+    "হলে": "if", "থাকলে": "if there is", "থাকে": "stays", "পারে": "can",
+    "পারবেন": "can", "লাগে": "takes", "লাগবে": "will take",
+    "পাবেন": "will get", "পাওয়া": "getting", "জানা": "known",
+    "নিশ্চিত": "confirm", "যাচাই": "verify", "বদলাতে": "change",
+    "কিনা": "whether", "না": "not", "নয়": "not", "শুধু": "only",
+    "বেশি": "more", "কম": "less", "অনেক": "many", "কিছু": "some",
+    "কোন": "which", "কী": "what", "কীভাবে": "how", "কোথায়": "where",
+    "কখন": "when", "কেন": "why", "আপনার": "your", "নিজের": "own",
+    "নিজে": "yourself", "মনে": "in mind", "ঠিক": "right", "ভালো": "good",
+    "সরাসরি": "direct", "সাধারণত": "usually", "ছাড়ে": "departs",
+    "নামা": "getting down", "ওঠা": "boarding", "মাঝপথে": "midway",
+    "পরিবহন": "Paribahan", "ট্রাভেলস": "Travels", "এন্টারপ্রাইজ": "Enterprise",
+    "ট্রান্সপোর্ট": "Transport", "সার্ভিস": "Service", "লাইন": "Line",
+    "এক্সপ্রেস": "Express", "কোচ": "Coach", "এসি": "AC", "নন": "non",
+    "স্লিপার": "sleeper", "বিজনেস": "business", "ইকোনমি": "economy",
+    "আমাদের": "our", "আমরা": "we", "আপনি": "you", "আমি": "I",
+    "এখানে": "here", "সেখানে": "there", "উপরে": "above", "ভেতরে": "inside",
+    "বাইরে": "outside", "কাছে": "near", "দূরে": "far", "মধ্যে": "among",
+    "তবে": "but", "কিন্তু": "but", "যদি": "if", "তাহলে": "then",
+    "অথবা": "or", "কিংবা": "or", "বা": "or", "দিকে": "towards",
+    "পাশে": "beside", "সামনে": "in front", "পেছনে": "behind",
+    "প্রথম": "first", "দ্বিতীয়": "second", "তৃতীয়": "third",
+    "পরের": "next", "আগের": "previous", "একই": "same", "প্রতিটি": "each",
+    "এক": "one", "দুই": "two", "তিন": "three", "চার": "four", "পাঁচ": "five",
+    "ছয়": "six", "সাত": "seven", "আট": "eight", "নয়": "nine", "দশ": "ten",
+    "যোগাযোগ": "contact", "সম্পর্কে": "about", "বাংলা": "Bangla",
+    "ইংরেজি": "English", "বাংলাদেশ": "Bangladesh", "উপায়": "way",
+    "ঘন": "frequent", "মেইল": "mail", "করা": "doing", "সেভ": "save",
+    "রাখুন": "keep", "ফি": "fee", "দেওয়া": "given", "নিয়ম": "rules",
+    "শেষ": "end", "অ্যান্ড": "and", "আবাসিক": "residential",
+    "স্বীকৃত": "recognized", "পর্যন্ত": "until", "আসন": "seat",
+    "মৌসুম": "season", "বছর": "year", "জরুরি": "emergency",
+    "ম্যাপ": "map", "ফোনে": "by phone", "কাউন্টারে": "at the counter",
+    "রুটে": "on the route", "জেলার": "of the district",
+    "জায়গায়": "at the place", "এলাকায়": "in the area",
+    "এলাকার": "of the area", "শহরের": "of the city",
+    "যাত্রার": "of the journey", "যাওয়ার": "of going",
+    "দেখার": "to see", "ছাড়ার": "of departure", "নামার": "of getting down",
+    "বন্ধের": "of closure", "ছুটির": "of holiday", "দিনের": "of the day",
+    "রাতের": "of the night", "খাবারের": "of food", "ছবির": "of the photo",
+    "বাসের": "of the bus", "বাসে": "on the bus", "ট্রেনের": "of the train",
+    "হোটেলের": "of the hotel", "ভ্রমণের": "of travel",
+    "দেশের": "of the country", "বাংলাদেশের": "of Bangladesh",
+    "নম্বরে": "on the number", "পেজে": "on the page",
+    "তালিকায়": "in the list", "মৌসুমে": "in the season",
+    "শীতে": "in winter", "দোকানে": "at the shop", "বাজারে": "in the market",
+    "খরচসহ": "with cost", "আলাদা": "separate", "থাকবে": "will stay",
+    "ডাউনলোড": "download", "গ্রুপ": "group", "যোগ": "add",
+    "জনপ্রতি": "per person", "আগাম": "advance", "অগ্রিম": "advance",
+    "প্রকাশ": "published", "সতর্কতা": "warning", "নিরাপত্তা": "safety",
+    "বিস্তারিত": "details", "অন্য": "other", "লগইন": "login",
+    "সূর্যাস্ত": "sunset", "সূর্যোদয়": "sunrise", "শিশু": "children",
+    "পূর্ণ": "full", "প্রবেশ": "entry", "ক্রমে": "in order",
+    "ছড়ানো": "spread", "পড়ে": "read", "লিংক": "link",
+    "হয়েছে": "has been", "দেখে": "seeing", "পাহাড়ি": "hilly",
+    "ইন্টারন্যাশনাল": "International", "গ্র্যান্ড": "Grand",
+    "কাছের": "nearby", "বর্তমান": "current", "পাসওয়ার্ড": "password",
+    "শেয়ার": "share", "সম্মাননা": "honour", "সার্টিফিকেট": "certificate",
+    "টিক": "tick", "ঘোরা": "visited", "পর্যটন": "tourism",
+    "সারা": "whole", "হেল্পলাইন": "helpline", "নিচে": "below",
+    "চাইলে": "if you want", "পছন্দ": "choice", "বেছে": "choosing",
+    "লিখুন": "write", "হিসাব": "calculation", "যাতায়াত": "transport",
+    "রুটভেদে": "depending on the route", "বাকিগুলোর": "of the rest",
+    "সবগুলোতে": "in all", "নামসহ": "with name", "করলেই": "once done",
+    "করে": "doing", "বলে": "saying", "নামে": "named", "ধরে": "along",
+    "মিলিয়ে": "matching", "সাজানো": "arranged", "দেখতে": "to see",
+    "দেখা": "seen", "করলে": "if done", "থাকা": "staying",
+    "কমিউটার": "commuter", "আন্তঃনগর": "intercity", "সময়সূচী": "timetable",
+    "স্টপেজ": "stops", "সাপ্তাহিক": "weekly", "অনুযায়ী": "according to",
+    "প্রতিদিনের": "daily", "সর্বশেষ": "latest", "সাধারণ": "general",
+    "বিশেষ": "special", "মূল": "main", "গুরুত্বপূর্ণ": "important",
+    "সহজ": "easy", "কঠিন": "hard", "দ্রুত": "fast", "ধীরে": "slowly",
+    "কাছাকাছি": "nearby", "দূরত্ব": "distance", "কিলোমিটার": "kilometres",
+    "মিটার": "metres", "টাকা": "taka", "টাকায়": "in taka",
+    "রুম": "room", "রুমের": "of the room", "থাকার": "to stay",
+    "খাওয়ার": "to eat", "কেনার": "to buy", "বুকিং": "booking",
+    "বুক": "book", "চেক": "check", "ইন": "in", "আউট": "out",
+    "সুবিধা": "facilities", "পরিষেবা": "service", "ঠিকানা": "address",
+    "অবস্থান": "location", "মানচিত্র": "map", "দিক": "direction",
+    "উত্তর": "north", "দক্ষিণ": "south", "পূর্ব": "east", "পশ্চিম": "west",
+    "মধ্য": "central", "উপর": "on", "নিচ": "below", "ভিতর": "inside",
+    "বাহির": "outside", "আশেপাশে": "around", "কাছেই": "nearby",
+    "সরকার": "government", "প্রশাসন": "administration",
+    "প্রশাসনের": "of the administration", "নোটিশ": "notice",
+    "নির্দেশ": "notice", "নির্দেশনা": "guideline", "পরবর্তী": "next",
+    "পর্যটক": "tourist", "পর্যটকদের": "for tourists", "জন্যে": "for",
+    "কারণে": "because of", "মাধ্যমে": "through", "দ্বারা": "by",
+    "হতে": "from", "প্রতি": "per", "অনুসারে": "according to",
+    "ভিত্তিতে": "based on", "ক্ষেত্রে": "in case", "সময়ে": "at the time",
+    "সময়ের": "of the time", "দিনে": "in the day", "রাতে": "at night",
+    "সকালে": "in the morning", "বিকেলে": "in the afternoon",
+    "সন্ধ্যায়": "in the evening", "দুপুরে": "at noon", "ভোরে": "at dawn",
+    "আগামী": "next", "গত": "last", "চলতি": "current", "আসন্ন": "upcoming",
+    "প্রতিবছর": "every year", "প্রতিমাসে": "every month",
+    "সবসময়": "always", "কখনো": "sometimes", "কখনও": "sometimes",
+    "প্রায়ই": "often", "সাধারণভাবে": "generally", "বিশেষভাবে": "especially",
+    "মূলত": "mainly", "আসলে": "actually", "সত্যি": "really",
+    "অবশ্যই": "of course", "সম্ভবত": "probably", "হয়তো": "maybe",
+    "নিশ্চয়ই": "certainly", "ধন্যবাদ": "thank you", "স্বাগতম": "welcome",
+    "শুভেচ্ছা": "greetings", "অভিনন্দন": "congratulations",
+}
+
+_CONS = {
+    "ক": "k", "খ": "kh", "গ": "g", "ঘ": "gh", "ঙ": "ng", "চ": "ch",
+    "ছ": "chh", "জ": "j", "ঝ": "jh", "ঞ": "n", "ট": "t", "ঠ": "th",
+    "ড": "d", "ঢ": "dh", "ণ": "n", "ত": "t", "থ": "th", "দ": "d",
+    "ধ": "dh", "ন": "n", "প": "p", "ফ": "f", "ব": "b", "ভ": "bh",
+    "ম": "m", "য": "j", "র": "r", "ল": "l", "শ": "sh", "ষ": "sh",
+    "স": "s", "হ": "h", "ড়": "r", "ঢ়": "rh", "য়": "y", "ৎ": "t",
+}
+_VOW = {"অ": "o", "আ": "a", "ই": "i", "ঈ": "i", "উ": "u", "ঊ": "u",
+        "ঋ": "ri", "এ": "e", "ঐ": "oi", "ও": "o", "ঔ": "ou"}
+_SIGN = {"া": "a", "ি": "i", "ী": "i", "ু": "u", "ূ": "u", "ৃ": "ri",
+         "ে": "e", "ৈ": "oi", "ো": "o", "ৌ": "ou"}
+
+
+def _translit_word(w):
+    if w in _NAME_EN:
+        return _NAME_EN[w]
+    if w in _WORD_EN:
+        return _WORD_EN[w]
+    # সাধারণ suffix খুলে stem খোঁজা (জেলার/হোটেলে/নামগুলো)
+    for suf, tail in (("গুলোর", "s"), ("গুলো", "s"), ("দের", ""),
+                      ("ের", ""), ("র", ""), ("তে", ""), ("য়", ""),
+                      ("কে", ""), ("টি", ""), ("টা", "")):
+        if w.endswith(suf) and len(w) > len(suf) + 1:
+            stem = w[:-len(suf)]
+            if stem in _NAME_EN:
+                return _NAME_EN[stem] + tail
+            if stem in _WORD_EN:
+                return _WORD_EN[stem] + tail
+    out, i, n = [], 0, len(w)
+    while i < n:
+        ch = w[i]
+        # nukta যুক্ত অক্ষর (ড়/ঢ়/য় দুই codepoint-এও আসে)
+        if ch in "ডঢয" and i + 1 < n and w[i + 1] == "়":
+            base = {"ড": "r", "ঢ": "rh", "য": "y"}[ch]
+            i += 2
+            if i < n and w[i] == "্":
+                out.append(base); i += 1; continue
+            if i < n and w[i] in _SIGN:
+                out.append(base + _SIGN[w[i]]); i += 1; continue
+            out.append(base if i >= n else base + "o")
+            continue
+        if ch in _CONS:
+            base = _CONS[ch]
+            i += 1
+            if i < n and w[i] == "্":          # virama: inherent নয়
+                out.append(base); i += 1; continue
+            if i < n and w[i] in _SIGN:
+                out.append(base + _SIGN[w[i]]); i += 1; continue
+            # শব্দের শেষে inherent 'o' পড়ে না (বাজার=bajar, হোটেল=hotel)
+            out.append(base if i >= n else base + "o")
+            continue
+        if ch in _VOW:
+            out.append(_VOW[ch]); i += 1; continue
+        if ch == "ং":
+            out.append("ng"); i += 1; continue
+        if ch == "ঃ":
+            out.append("h"); i += 1; continue
+        if ch == "ঁ":
+            out.append("n"); i += 1; continue
+        if ch in _SIGN:
+            out.append(_SIGN[ch]); i += 1; continue
+        if ch.isdigit() or "০" <= ch <= "৯":
+            out.append(ch.translate(BN_DIGITS)); i += 1; continue
+        i += 1  # virama/nukta/ZWJ ইত্যাদি বাদ
+    s = "".join(out)
+    return s[:1].upper() + s[1:] if s else s
+
+
+@functools.lru_cache(maxsize=32768)
+def scrub_en_text(s):
+    """একটা লেখার খণ্ড পুরো English (শূন্য বাংলা অক্ষর)।"""
+    if not _BN_RE.search(s):
+        return s
+    core = s.strip()
+    if core in _EN_LONG:
+        return s.replace(core, _EN_LONG[core]).replace("৳", "Tk ")
+    out = translate_text(s)
+    if not _BN_RE.search(out):
+        return out
+    if len(out) > 50:
+        for k in _EN_LONG_KEYS:
+            if k in out:
+                out = out.replace(k, _EN_LONG[k].replace("৳", "Tk "))
+        if not _BN_RE.search(out):
+            return out
+    out = _NAME_RE.sub(lambda m: _NAME_EN[m.group(1)], out)
+    out = re.sub(r"[\u0980-\u09FF]+",
+                 lambda m: _translit_word(m.group(0)), out)
+    out = out.translate(BN_DIGITS)
+    return out.replace("৳", "Tk ")
+
+
+def _encode_bn_url(url):
+    return "".join(
+        _urlparse.quote(ch) if "\u0980" <= ch <= "\u09ff" else ch
+        for ch in url)
+
+
+def scrub_en_page(txt):
+    """English পেজের পুরো HTML: English লোগো + শূন্য বাংলা।"""
+    # English লোগো (বাংলা পেজে মূল লোগোই থাকে)
+    txt = txt.replace("logo-transparent", "logo-english-transparent")
+    # JSON-LD: string মানগুলো English, URL percent-encode
+    def _ld(m):
+        try:
+            data = _json_mod.loads(m.group(2))
+        except Exception:
+            return m.group(1) + scrub_en_text(m.group(2)) + m.group(3)
+        def walk(x):
+            if isinstance(x, str):
+                if x.startswith(("http://", "https://")):
+                    return _encode_bn_url(x)
+                return scrub_en_text(x)
+            if isinstance(x, list):
+                return [walk(v) for v in x]
+            if isinstance(x, dict):
+                return {k: walk(v) for k, v in x.items()}
+            return x
+        return (m.group(1) + _json_mod.dumps(walk(data),
+                ensure_ascii=False) + m.group(3))
+    txt = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',
+                 _ld, txt, flags=re.S)
+    # inline script: শুধু বাংলা শব্দ বদল (কোড অপরিবর্তিত)
+    def _inline(m):
+        body = m.group(2)
+        if _BN_RE.search(body):
+            body = _NAME_RE.sub(lambda x: _NAME_EN[x.group(1)], body)
+            body = re.sub(r"[\u0980-\u09FF]+",
+                          lambda x: _translit_word(x.group(0)), body)
+            body = body.translate(BN_DIGITS)
+        return m.group(1) + body + m.group(3)
+    txt = re.sub(r"(<script[^>]*>)(.*?)(</script>)", _inline, txt, flags=re.S)
+    # attribute মান (href/src-এ বাংলা থাকলে encode/English খোঁজা)
+    def _attr(m):
+        name, val = m.group(1), m.group(2)
+        if not _BN_RE.search(val):
+            return m.group(0)
+        if name in ("href", "src", "action"):
+            if "?" in val and ("q=" in val or "from=" in val or "to=" in val):
+                return f'{name}="{scrub_en_text(val)}"'
+            return f'{name}="{_encode_bn_url(val)}"'
+        return f'{name}="{scrub_en_text(val)}"'
+    txt = re.sub(r'\b(href|src|action|content|alt|title|aria-label|'
+                 r'placeholder|value|data-[a-z0-9-]+)="([^"]*)"', _attr, txt)
+    # দৃশ্যমান লেখা + comment
+    txt = re.sub(r">([^<]+)<",
+                 lambda m: ">" + scrub_en_text(m.group(1)) + "<", txt)
+    txt = re.sub(r"<!--(.*?)-->",
+                 lambda m: "<!--" + scrub_en_text(m.group(1)) + "-->",
+                 txt, flags=re.S)
+    return txt.replace("৳", "Tk ")
+
+
 # অডিট ২০২৬-১২-২১: English পেজের title/description পরিষ্কার English হবে
 # (আগে বাংলা-English মিশে ভাঙা বাক্য হতো)। পোস্টের ক্ষেত্রে slug থেকে
 # অর্থবহ English শিরোনাম; মূল বাংলা H1/লেখা আগের মতোই Google Translate-এ।
@@ -2317,8 +2690,6 @@ def mirror_page(bn_rel):
                      r'(<meta property="og:description" content=")[^"]*(")',
                      r'(<meta name="twitter:description" content=")[^"]*(")'):
             txt = re.sub(_pat, r"\g<1>" + _d + r"\g<2>", txt, count=1)
-    txt = txt.replace("</head>",
-                      f'<script src="{prefix}js/en-auto.js?v=20261221en"></script>\n</head>', 1)
     # মেনুর English লিংক এখন বাংলা সংস্করণে যাবে
     txt = txt.replace("🌐 English", "🌐 বাংলা")
     # লেখা অনুবাদ — script/style বাদে
@@ -2500,33 +2871,13 @@ def mirror_page(bn_rel):
             return m.group(0)
         txt = re.sub(r'alt="([^"]*)"', _alt_clean, txt)
 
-    # machine-translation নোট (অডিট ২০২৬-১২-২৫): যেসব EN পেজের লম্বা
-    # body Google Translate-এ অনুবাদ হয়, সেখানে দৃশ্যমান নোট + স্পষ্ট
-    # Translate বোতাম (সম্মতির আগে googtrans কুকি বসে না — en-auto.js)।
-    # স্থির-English trust পেজে এই নোট লাগবে না।
-    if bn_rel not in TRUST_EN_ARTICLES and not _is_summary_page(bn_rel) and "</main>" in txt:
-        mt_note = (
-            '<div class="container" style="margin:18px auto 6px">'
-            '<p class="notranslate" translate="no" style="background:#eef4ff;'
-            'border:1px solid #c9dcff;border-radius:12px;padding:12px 16px;'
-            'font-size:.92rem;line-height:1.6;color:#274b7a">'
-            "🌐 <strong>Machine translation:</strong> parts of this English "
-            "page are translated automatically from Bangla (Google Translate) "
-            "after you accept cookies, or when you tap the button. "
-            "Prices, routes and times can change — please verify before "
-            "travelling. "
-            '<button type="button" data-vrg-translate '
-            'style="margin-left:6px;padding:6px 14px;border:0;border-radius:999px;'
-            'background:#0d47a1;color:#fff;font-weight:700;cursor:pointer">'
-            "Translate this page</button></p></div>"
-        )
-        txt = txt.replace("</main>", mt_note + "</main>", 1)
     # JS-তৈরি UI লেখা English করা (js/en-ui.js, শুধু lang=en-এ চলে)
     if "</body>" in txt and "js/en-ui." not in txt:
         txt = txt.replace(
             "</body>",
-            f'<script src="{prefix}js/en-ui.js?v=20261225enui" defer></script></body>',
+            f'<script src="{prefix}js/en-ui.js?v=20261226enlogo1" defer></script></body>',
             1)
+    txt = scrub_en_page(txt)
     out = ROOT / en_rel
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(txt, encoding="utf-8")

@@ -640,7 +640,7 @@
     if (window.VRGAuth && window.VRGAuth.onUser) {
       window.VRGAuth.onUser(function () { loadAccount(); applyState(); render(); });
     }
-    logoImg.src = root() + "images/logo-transparent.png";
+    logoImg.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
     $("f17Slug").addEventListener("change", function () {
       var p = BY_SLUG[$("f17Slug").value];
       if (p) { $("f17Place").value = p.name; $("f17District").value = p.district; }

@@ -742,7 +742,7 @@
           cv.toBlob(resolve, "image/png");
         };
         logo.onerror = function () { cv.toBlob(resolve, "image/png"); };
-        logo.src = root() + "images/logo-transparent.png";
+        logo.src = root() + (document.documentElement.lang==="en"?"images/logo-english-transparent.png":"images/logo-transparent.png");
       };
       img.onerror = reject;
       img.src = contestImg;
