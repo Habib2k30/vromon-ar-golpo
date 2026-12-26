@@ -136,6 +136,7 @@
     var busy = false;
     var loadSeq = 0;
     var state = { sum: 0, count: 0, average: 0, mine: 0 };
+    var selected = 0; // চাপ দেওয়া স্টার — সেভ না হওয়া পর্যন্ত রঙিন থাকবে
 
 
     // লাইক/ডিসলাইক — ডিভাইসে একবার (localStorage), অ্যাকাউন্ট লাগে না
@@ -175,11 +176,12 @@
     var commentSave = extra.querySelector("[data-comment-save]");
     if (commentSave) commentSave.addEventListener("click", function () {
       if (!currentUser) { loginPrompt = true; renderStars(0); setStatus(t.loginNeeded); return; }
-      if (!state.mine) { setStatus(lang === "en" ? "Tap a star first." : "আগে স্টারে চাপ দিয়ে রেটিং দিন।"); return; }
+      var want = selected || state.mine;
+      if (!want) { setStatus(lang === "en" ? "Tap a star first." : "আগে স্টারে চাপ দিয়ে রেটিং দিন।"); return; }
       if (busy || !window.VRGAuth || !window.VRGAuth.ratePost) return;
       busy = true; setStatus(t.saving);
-      window.VRGAuth.ratePost(slug, state.mine, commentEl.value.trim()).then(function (next) {
-        busy = false; applyState(next, t.saved(formatNumber(state.mine, lang, 0)));
+      window.VRGAuth.ratePost(slug, want, commentEl.value.trim(), state.mine).then(function (next) {
+        busy = false; selected = 0; applyState(next, t.saved(formatNumber(want, lang, 0)));
       }).catch(function () { busy = false; setStatus(t.saveFailed); });
     });
 
@@ -215,7 +217,7 @@
     }
 
     function renderStars(hoverValue) {
-      var shown = hoverValue || state.mine || 0;
+      var shown = hoverValue || selected || state.mine || 0;
       stars.forEach(function (btn) {
         var value = Number(btn.getAttribute("data-rating-star")) || 0;
         btn.classList.toggle("is-on", value <= shown);
@@ -241,6 +243,9 @@
       if (!authKnown) return t.checkingLogin;
       if (!currentUser) return loginPrompt ? t.loginNeeded : t.checkingLogin;
       if (state.mine) return t.mine(formatNumber(state.mine, lang, 0));
+      if (selected) return lang === "en"
+        ? "Tap the star again to save your rating."
+        : "রেটিংটা সেভ করতে স্টারে আবার চাপ দিন।";
       return t.choose;
     }
 
@@ -297,10 +302,11 @@
       });
       btn.addEventListener("click", function () {
         if (busy) return;
+        selected = value;
         if (!currentUser) {
           loginPrompt = true;
           renderStars(value);
-          setStatus(authKnown ? t.loginNeeded : t.unavailable);
+          setStatus(authKnown ? t.loginNeeded : t.checkingLogin);
           if (loginBtn && !loginBtn.hidden) loginBtn.focus();
           return;
         }
@@ -308,8 +314,8 @@
         busy = true;
         renderStars(value);
         setStatus(t.saving);
-        window.VRGAuth.ratePost(slug, value, commentEl ? commentEl.value.trim() : "").then(function (next) {
-          busy = false;
+        window.VRGAuth.ratePost(slug, value, commentEl ? commentEl.value.trim() : "", state.mine).then(function (next) {
+          busy = false; selected = 0;
           applyState(next, t.saved(formatNumber(value, lang, 0)));
         }).catch(function () {
           busy = false;

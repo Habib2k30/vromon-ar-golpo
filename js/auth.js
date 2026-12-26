@@ -597,6 +597,7 @@
       var statsP = m.fsMod.getDoc(m.fsMod.doc(db, "postRatingStats", slug));
       var mineP = uid
         ? m.fsMod.getDoc(m.fsMod.doc(db, "postRatings", slug + "__" + uid))
+            .catch(function () { return null; })
         : Promise.resolve(null);
       return Promise.all([statsP, mineP]);
     }).then(function (snaps) {
@@ -609,7 +610,7 @@
       return out;
     });
   }
-  function ratePost(slug, stars, comment) {
+  function ratePost(slug, stars, comment, oldMineHint) {
     stars = Math.floor(Number(stars) || 0);
     if (!configured || !user) return Promise.reject(new Error("login-required"));
     if (!validPostSlug(slug) || stars < 1 || stars > 5) {
@@ -620,11 +621,10 @@
       var ratingRef = m.fsMod.doc(db, "postRatings", slug + "__" + uid);
       var statsRef = m.fsMod.doc(db, "postRatingStats", slug);
       return m.fsMod.runTransaction(db, function (tx) {
-        return Promise.all([tx.get(ratingRef), tx.get(statsRef)]).then(function (snaps) {
-          var oldData = snaps[0].exists() ? snaps[0].data() : null;
-          var oldMine = oldData && !oldData.hidden
-            ? Math.max(0, Math.min(5, Math.floor(Number(oldData.stars) || 0))) : 0;
-          var old = cleanPostRating(snaps[1].exists() ? snaps[1].data() : null, oldMine);
+        return tx.get(statsRef).then(function (statsSnap) {
+          var oldMine = Math.max(0, Math.min(5,
+            Math.floor(Number(oldMineHint) || 0)));
+          var old = cleanPostRating(statsSnap.exists() ? statsSnap.data() : null, oldMine);
           var next = {
             sum: old.sum - oldMine + stars,
             count: old.count + (oldMine ? 0 : 1)
