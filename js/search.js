@@ -13,7 +13,7 @@
     try {
       var src = (document.currentScript && document.currentScript.src) || "";
       if (!src) {
-        var tags = document.querySelectorAll('script[src*="search.js"]');
+        var tags = document.querySelectorAll('script[src*="js/search."]');
         if (tags.length) src = tags[tags.length - 1].src || "";
       }
       var m = /[?&]v=([^&]+)/.exec(src);

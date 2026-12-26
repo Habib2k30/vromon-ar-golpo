@@ -44,7 +44,7 @@
   var prefix = "";
   var me = document.currentScript;
   if (me && me.getAttribute("src")) {
-    prefix = me.getAttribute("src").replace(/js\/popups\.js.*$/, "");
+    prefix = me.getAttribute("src").replace(/js\/popups(\.min)?\.js.*$/, "");
   }
 
   function esc(s) {

@@ -12,7 +12,7 @@
   if (!wraps.length) return;
   var script = document.currentScript;
   var base = "";
-  if (script && script.src) base = script.src.replace(/js\/notifications\.js.*$/, "");
+  if (script && script.src) base = script.src.replace(/js\/notifications(\.min)?\.js.*$/, "");
   // নিজের script URL-এর ?v= — HTML-এ ক্যাশ-বাস্ট বদলালেই lazy স্ক্রিপ্টও মিলবে
   var VERSION = (script && /[?&]v=([^&]+)/.exec(script.src || "")) ? decodeURIComponent(/[?&]v=([^&]+)/.exec(script.src)[1]) : "20261218audit";
   var READ_KEY = "vrg-notif-read";

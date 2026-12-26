@@ -12,8 +12,8 @@
   function loadData() {
     if (window.CARD_DATA) return Promise.resolve(window.CARD_DATA);
     if (dataPromise) return dataPromise;
-    var tag = document.querySelector('script[src*="card-lazy.js"]');
-    var src = tag ? tag.src.replace("card-lazy.js", "card-data.js")
+    var tag = document.querySelector('script[src*="card-lazy."]');
+    var src = tag ? tag.src.replace(/card-lazy(\.min)?\.js/, "card-data.js")
                   : "js/card-data.js";
     dataPromise = new Promise(function (resolve, reject) {
       var s = document.createElement("script");

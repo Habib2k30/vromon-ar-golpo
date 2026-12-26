@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var scriptSrc = (document.currentScript && document.currentScript.src) || "";
-  var base = scriptSrc.replace(/js\/extras\.js(\?.*)?$/, "");
+  var base = scriptSrc.replace(/js\/extras(\.min)?\.js(\?.*)?$/, "");
   if (base === scriptSrc) base = "";
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {

@@ -139,9 +139,27 @@ TRUST_EN_ARTICLES = {
 <h2>Information sources</h2>
 <p>Bangladesh Railway — train names, routes, times and fares on the <a href="train">train information page</a> are arranged after verifying from Bangladesh Railway's published timetable and official information (factual data). Times and fares can change — verify on the official <a href="https://eticket.railway.gov.bd" target="_blank" rel="noopener">e-ticket site</a> before buying a ticket.</p>
 <p>Hotel and resort information — names, addresses, phone numbers and approximate rates are factual data collected after verifying from hotels' official websites/Facebook pages, Bangladesh Parjatan Corporation, district administrations and established lists. Verify by phone before booking or giving advance money.</p>
-<p>Public holiday list — the 2026 and 2027 holiday dates on the <a href="public-holidays">public holidays page</a> are arranged after verifying from the sources below. 🌙-marked holiday dates depend on moon sighting — dates can change by government announcement. Where an institution's holidays run under its own law, its own rules may apply. Verify the latest government announcement before travel or ticket booking. Sources: 2026 — Ministry of Public Administration gazette no. 05.00.0000.000.175.08.0008.25-17 (9 November 2025); Bangladesh Bank's holiday circular (<a href="https://www.bb.org.bd/mediaroom/circulars/dos/nov162025dosl20e.pdf" target="_blank" rel="noopener">PDF</a>) based on that gazette; 2027 — Ministry of Public Administration gazette (5 November 2026), verified against lists in national media including Prothom Alo. Optional holidays are not in this list. If two holidays fall on the same day, both are counted in the gazette's total; the date is marked once in the calendar.</p>
+<p id="holiday-sources">Public holiday list — the 2026 and 2027 holiday dates on the <a href="public-holidays">public holidays page</a> are arranged after verifying from the sources below. 🌙-marked holiday dates depend on moon sighting — dates can change by government announcement. Where an institution's holidays run under its own law, its own rules may apply. Verify the latest government announcement before travel or ticket booking. Sources: 2026 — Ministry of Public Administration gazette no. 05.00.0000.000.175.08.0008.25-17 (9 November 2025); Bangladesh Bank's holiday circular (<a href="https://www.bb.org.bd/mediaroom/circulars/dos/nov162025dosl20e.pdf" target="_blank" rel="noopener">PDF</a>) based on that gazette; 2027 — Ministry of Public Administration gazette (5 November 2026), verified against lists in national media including Prothom Alo. Optional holidays are not in this list. If two holidays fall on the same day, both are counted in the gazette's total; the date is marked once in the calendar.</p>
 <p>If you spot a mistake in any source's credit or licence information, please let us know from our <a href="contact">contact page</a> — it will be corrected.</p>
 <p><em>Note: third-party names and links mentioned on this page are only to give credit; we have no commercial relationship with them.</em></p>
+""",
+    "editorial-policy.html": """
+<p><em>Last updated: 26 December 2026</em></p>
+<p>Vromon Ar Golpo is written by <strong>Md Ahosan Habib Emon</strong>. This page explains in simple language how we verify information, how we give costs and fares, how photo credits are kept, and how mistakes are corrected.</p>
+<h2>Verifying information</h2>
+<p>Before a guide is published, important facts are checked against more than one source where possible. Where sources disagree — for example a place's size, founding year or a count — we do not present one figure as certain; we use wording such as "about", "it is said" or "according to several sources". Folklore is written as folklore, not as proven history.</p>
+<p>For places that are closed or under a restriction, the warning is stated clearly and readers are advised not to book or pay in advance. As the situation can change, readers are asked to check the latest notice from the district administration or the responsible authority before travelling.</p>
+<h2>Costs, fares and timetables</h2>
+<p>Costs, routes, fares and timetables can change over time. Figures in our guides are therefore only a rough idea, given as approximate ranges, not as a promise of a specific price. Where no reliable figure was found, we say so and ask readers to verify, rather than inventing a number. Please check the latest information at the counter, with the hotel, or from an official source before travelling.</p>
+<h2>Hotels and phone numbers</h2>
+<p>Hotel and resort names, addresses, approximate rates and phone numbers are given for information only; we do not take any booking and do not guarantee any booking. Numbers can change or be wrong, so before sending advance money, verify yourself that it is the hotel's official number. A separate guide on this site explains how to avoid fake pages and advance-money fraud.</p>
+<h2>Photos and credits</h2>
+<p>The writing on this site is our own. Many photos are freely licensed photos from Wikimedia Commons; inside a post we try to give the photographer's name, the licence and a link to the original photo below the photo. Where a post has no cover of its own and a district photo is borrowed for its card, that photo's credit is also shown on the post page. Credit is not shown on small card photos (thumbnails) — opening the post shows the credit. Sources for maps and other free material are given on the <a href="credits">Open Source &amp; Credits</a> page. If you have an objection about any photo's credit or licence, please let us know and it will be checked and corrected.</p>
+<h2>Corrections</h2>
+<p>If any information seems wrong or has changed, let us know via the <a href="contact">contact page</a> or at <a href="mailto:info@vromonargolpo.com">info@vromonargolpo.com</a>. After verification, the writing is updated. Information sent by readers is not published directly without verification.</p>
+<h2>Advertising and independence</h2>
+<p>Advertising may be shown on this site, but which places or hotels appear in a guide is not decided by advertising. If any writing is sponsored, that will be stated clearly inside the writing itself.</p>
+<p>To know more about us, read the <a href="about">About Us</a> page.</p>
 """,
 }
 
@@ -176,6 +194,7 @@ PHRASES = {
     "সব জেলা দেখুন →": "See all districts →", "সব জনপ্রিয় গাইড →": "All popular guides →",
     "সব ছুটি দেখুন →": "See all holidays →", "সব একসাথে দেখুন →": "See everything together →",
     "আমাদের সম্পর্কে": "About Us", "গোপনীয়তা নীতি": "Privacy Policy",
+    "সম্পাদকীয় নীতি": "Editorial Policy",
     "শর্তাবলী": "Terms", "শর্তাবলি": "Terms", "কুকি সেটিংস": "Cookie settings",
     "ওপেন সোর্স ও কৃতজ্ঞতা": "Open Source & Credits",
     "ঘুরে দেখুন": "Explore", "ভ্রমণ টুলস": "Travel Tools",
@@ -1756,6 +1775,7 @@ _STATIC_EN_TITLES = {
     "calculator.html": "Travel Budget Calculator | Vromon Ar Golpo",
     "contact.html": "Contact | Vromon Ar Golpo",
     "credits.html": "Open Source & Credits | Vromon Ar Golpo",
+    "editorial-policy.html": "Editorial Policy | Vromon Ar Golpo",
     "emergency.html": "Emergency Numbers in Bangladesh — 999, Fire 102 | Vromon Ar Golpo",
     "explore.html": "Explore — All Travel Guides Together | Vromon Ar Golpo",
     "famous.html": "Famous Places to Visit in Bangladesh | Vromon Ar Golpo",
@@ -2295,7 +2315,7 @@ def mirror_page(bn_rel):
         )
         txt = txt.replace("</main>", mt_note + "</main>", 1)
     # JS-তৈরি UI লেখা English করা (js/en-ui.js, শুধু lang=en-এ চলে)
-    if "</body>" in txt and "js/en-ui.js" not in txt:
+    if "</body>" in txt and "js/en-ui." not in txt:
         txt = txt.replace(
             "</body>",
             f'<script src="{prefix}js/en-ui.js?v=20261225enui" defer></script></body>',

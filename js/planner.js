@@ -34,7 +34,7 @@
     if (dataPromise) return dataPromise;
     var base = /\/en\//.test(location.pathname) ? "../" : "";
     var ver = "";
-    var tag = document.querySelector('script[src*="planner.js"]');
+    var tag = document.querySelector('script[src*="planner."]');
     if (tag) { var m = /[?&]v=([^&]+)/.exec(tag.src); if (m) ver = "?v=" + m[1]; }
     function one(src) {
       return new Promise(function (resolve, reject) {

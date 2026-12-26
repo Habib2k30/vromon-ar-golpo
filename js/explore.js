@@ -15,8 +15,8 @@
   function materialize() {
     if (materialized) return Promise.resolve();
     if (materializing) return materializing;
-    var tag = document.querySelector('script[src*="explore.js"]');
-    var src = tag ? tag.src.replace("explore.js", "explore-data.js")
+    var tag = document.querySelector('script[src*="explore."]');
+    var src = tag ? tag.src.replace(/explore(\.min)?\.js/, "explore-data.js")
                   : "js/explore-data.js";
     materializing = new Promise(function (resolve) {
       var s = document.createElement("script");

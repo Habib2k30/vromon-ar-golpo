@@ -111,10 +111,25 @@ def district_card_image(slug):
         # অডিট ২০২৬-১২-২২: locator-map SVG কভার/OG ছবি হতে পারে না
         # (Gazipur/Gopalganj/Munshiganj/Nilphamari/Shariatpur-এ প্রথম ছবিই
         # SVG ছিল বলে হোটেল পোস্টে লোগো আসত) — প্রথম আসল ছবিটাই নেওয়া হয়।
-        imgs = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', page.read_text(encoding="utf-8"))
+        _page_html = page.read_text(encoding="utf-8")
+        imgs = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', _page_html)
                 if "logo" not in u and "avatar" not in u
                 and not u.lower().split("?")[0].endswith(".svg")]
-        if imgs: return card_img_url(imgs[0]), ""
+        if imgs:
+            # ধার করা কভারের ক্রেডিট হারাবে না (audit 2026-12-26): জেলা
+            # পেজের figcaption থেকে ওই ছবির ক্রেডিট তুলে আনা হয়, যাতে
+            # হোটেল পোস্ট/কার্ড ডেটায় ছবির পাশে ক্রেডিট দেখানো যায়।
+            _credit = ""
+            _fig = re.search(
+                r'<figure[^>]*>\s*<img[^>]+src="' + re.escape(imgs[0]) +
+                r'"[^>]*>\s*<figcaption>(.*?)</figcaption>', _page_html, re.S)
+            if _fig:
+                _span = re.search(r'<span>(.*?)</span>', _fig.group(1), re.S)
+                _raw = _span.group(1) if _span else _fig.group(1)
+                _credit = html.unescape(re.sub(r"<[^>]+>", " ", _raw))
+                _credit = re.sub(r"\s+", " ", _credit).strip()
+                _credit = re.sub(r"\s*উৎস ও লাইসেন্স\s*$", "", _credit).strip()
+            return card_img_url(imgs[0]), _credit
     if slug in CARD_IMAGE_OVERRIDE:
         fname, credit = CARD_IMAGE_OVERRIDE[slug]
         return "https://commons.wikimedia.org/wiki/Special:FilePath/" + _up.quote(fname) + "?width=480", credit
@@ -267,7 +282,7 @@ def refresh_district_post_sections():
             new = text.replace("</main>", section + "\n</main>", 1)
         new = new.replace("css/style.min.css?v=20261226inspect1",
                           "css/style.min.css?v=20261226cardlike1")
-        if "card-like.js" not in new:
+        if "card-like." not in new:
             new = new.replace("</body>",
                 '<script src="../js/card-like.js?v=20261226cardlike1" defer></script></body>', 1)
         if new != text:
@@ -555,9 +570,14 @@ GA4_SNIPPET = """<!-- Google tag (gtag.js) — কুকি সম্মতি�
 OG_FALLBACK = SITE + "/images/logo.png"
 
 def og_image_url(image):
-    """OG ছবি: আসল কভার (SVG হলে নয়), না থাকলে ক্রেডিটসহ হিরো ছবি।"""
+    """OG ছবি: আসল কভার (SVG হলে নয়), না থাকলে ক্রেডিটসহ হিরো ছবি।
+    নিজের ডোমেইনের ছবিতে ?width= যোগ হয় না (static ফাইল, audit
+    2026-12-26 smart-tools OG) — scraper পরিষ্কার URL পায়।"""
     if image and not str(image).lower().split("?")[0].endswith(".svg"):
-        return card_img_url(str(image), 1200)
+        _img = str(image)
+        if _img.startswith(SITE + "/") or _img.startswith("/images/"):
+            return SITE + "/" + _img.lstrip("/") if _img.startswith("/") else _img.split("?")[0]
+        return card_img_url(_img, 1200)
     return OG_FALLBACK
 
 def seo_tags(title, desc, url, og_type="website", jsonld=None, image=None, robots="index,follow", keywords=None):
@@ -575,6 +595,11 @@ def seo_tags(title, desc, url, og_type="website", jsonld=None, image=None, robot
         '<meta property="og:site_name" content="ভ্রমণ আর গল্প">',
         '<meta property="og:locale" content="bn_BD">',
         f'<meta property="og:image" content="{img}">',
+    ] + ([
+        '<meta property="og:image:type" content="image/jpeg">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+    ] if img.endswith("/images/home-cover.jpg") else []) + [
         f'<meta property="og:image:alt" content="{html.escape(title)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{html.escape(full)}">',
@@ -700,7 +725,7 @@ def footer(p=""):
 <div class="footer-social-icons"><a class="brand-fb" href="{FBPAGE}" target="_blank" rel="noopener" aria-label="ফেসবুক অফিসিয়াল পেজ — ভ্রমণ আর গল্প" title="ফেসবুক অফিসিয়াল পেজ — ভ্রমণ আর গল্প"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a class="brand-fb" href="{FB}" target="_blank" rel="noopener" aria-label="ফেসবুক গ্রুপ" title="ফেসবুক গ্রুপ"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a class="brand-yt" href="{YT}" target="_blank" rel="noopener" aria-label="ইউটিউব চ্যানেল" title="ইউটিউব"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9.2v5.6L15 12z"/></svg></a><a class="brand-tt" href="{TT}" target="_blank" rel="noopener" aria-label="টিকটক" title="টিকটক"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#000"/><g transform="translate(2.2 2.2) scale(.82)"><path fill="#25F4EE" transform="translate(-.8 -.6)" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/><path fill="#FE2C55" transform="translate(.8 .6)" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/><path fill="#fff" d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.9 2.9 0 1 0 2 2.7V3h2.9z"/></g></svg></a><a class="brand-play" href="{PLAY}" target="_blank" rel="noopener" aria-label="গুগল প্লে স্টোর — Imaginex Creations" title="গুগল প্লে স্টোর"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="#00A0FF" d="M4 2.8v18.4L13.2 12z"/><path fill="#00D563" d="M4 2.8 17.4 10.4 13.2 12z"/><path fill="#FFCE00" d="m17.4 10.4 3 1.6-3 1.6-4.2-1.6z"/><path fill="#FF3A44" d="M4 21.2l13.4-7.6L13.2 12z"/></svg></a></div></div>
 <nav class="footer-links" aria-label="ঘুরে দেখুন"><h3>ঘুরে দেখুন</h3><a href="{p}districts/">জেলা গাইড</a><a href="{p}world">বিশ্বভ্রমণ</a><a href="{p}posts/">ভ্রমণ পোস্ট</a><a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}map">মানচিত্র</a><a href="{p}food-map">খাবারের ম্যাপ</a><a href="{p}public-holidays">সরকারি ছুটি</a></nav>
 <nav class="footer-links" aria-label="ভ্রমণ টুলস"><h3>ভ্রমণ টুলস</h3><a href="{p}train">ট্রেনের তথ্য</a><a href="{p}bus">বাস খুঁজুন</a><a href="{p}calculator">বাজেট ক্যালকুলেটর</a><a href="{p}where-today">আজ কোথায় যাব?</a><a href="{p}quiz">ভ্রমণ কুইজ</a><a href="{p}photocard">ফটোকার্ড বানান</a><a class="nav-profile" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="{p}popular">জনপ্রিয় গাইড</a></nav>
-<nav class="footer-links" aria-label="ভ্রমণ আর গল্প"><h3>ভ্রমণ আর গল্প</h3><a href="{p}about">আমাদের সম্পর্কে</a><a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><a href="{p}contact">যোগাযোগ</a></nav>
+<nav class="footer-links" aria-label="ভ্রমণ আর গল্প"><h3>ভ্রমণ আর গল্প</h3><a href="{p}about">আমাদের সম্পর্কে</a><a href="{p}editorial-policy">সম্পাদকীয় নীতি</a><a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><a href="{p}contact">যোগাযোগ</a></nav>
 </div><div class="container footer-bottom">
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p class="footer-copy">© ভ্রমণ আর গল্প দ্বারা সর্বস্বত্ব সংরক্ষিত। এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>

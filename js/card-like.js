@@ -27,7 +27,7 @@
     if (window.VRGAuth && window.VRGAuth.setPostLike) return Promise.resolve(true);
     if (authPromise) return authPromise;
     authPromise = new Promise(function (resolve) {
-      var lazy = document.querySelector('script[data-lazy-src*="auth.js"]');
+      var lazy = document.querySelector('script[data-lazy-src*="auth."]');
       var src = lazy ? lazy.getAttribute("data-lazy-src") : "../js/auth.js";
       var s = document.createElement("script");
       s.src = src;

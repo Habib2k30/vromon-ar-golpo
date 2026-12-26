@@ -178,11 +178,18 @@
     if (!form.hidden) {
       if (!loaded) {
         loaded = true;
-        var base = form.getAttribute("data-base") || "";
-        var s = document.createElement("script");
-        s.src = base + "js/search.js?v=20261220seo";
-        s.defer = true;
-        document.body.appendChild(s);
+        // পেজে lazy search ট্যাগ থাকলে সেটার ঠিকানাই (min/version মিলবে);
+        // search আগে থেকেই defer লোড থাকলে আবার নয়
+        var lazy = document.querySelector('script[data-lazy-src*="js/search."]');
+        var already = document.querySelector('script[src*="js/search."]');
+        if (!already) {
+          var base = form.getAttribute("data-base") || "";
+          var s = document.createElement("script");
+          s.src = lazy ? lazy.getAttribute("data-lazy-src")
+                       : base + "js/search.min.js?v=20261226speed1";
+          s.defer = true;
+          document.body.appendChild(s);
+        }
       }
       var input = form.querySelector("input");
       if (input) setTimeout(function () { input.focus(); }, 50);

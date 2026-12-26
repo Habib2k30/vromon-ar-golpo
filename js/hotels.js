@@ -17,7 +17,7 @@
 
   // নিজের script URL থেকে base + ?v= (HTML-এ version বদলালেই data-ও নতুন)
   var scriptSrc = (document.currentScript && document.currentScript.src) || "";
-  var base = scriptSrc.replace(/js\/hotels\.js(\?.*)?$/, "");
+  var base = scriptSrc.replace(/js\/hotels(\.min)?\.js(\?.*)?$/, "");
   if (base === scriptSrc) base = "";
   var versionMatch = /[?&]v=([^&]+)/.exec(scriptSrc);
   var VERSION = versionMatch ? decodeURIComponent(versionMatch[1]) : "20261218audit";

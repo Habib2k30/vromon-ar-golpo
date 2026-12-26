@@ -41,8 +41,8 @@
     if (detailsDone) return Promise.resolve();
     if (detailsPromise) return detailsPromise;
     detailsPromise = new Promise(function (resolve) {
-      var self = document.querySelector('script[src*="js/bus.js"]');
-      var src = self ? self.getAttribute("src").replace("bus.js", "bus-details.js")
+      var self = document.querySelector('script[src*="js/bus."]');
+      var src = self ? self.getAttribute("src").replace(/bus(\.min)?\.js/, "bus-details.js")
                      : "js/bus-details.js";
       var s = document.createElement("script");
       s.src = src;

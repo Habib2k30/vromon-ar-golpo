@@ -56,16 +56,19 @@
   if (!tags.length) return;
   var byName = {};
   tags.forEach(function (t) {
-    var m = /\/([a-z0-9-]+\.js)/.exec(t.getAttribute("data-lazy-src") || "");
-    if (m) byName[m[1]] = t;
+    var m = /\/([a-z0-9-]+)(?:\.min)?\.js/.exec(t.getAttribute("data-lazy-src") || "");
+    if (m) byName[m[1] + ".js"] = t;
   });
   function load(tag) {
     if (!tag) return Promise.resolve();
     if (tag._vrgPromise) return tag._vrgPromise;
     tag._vrgPromise = new Promise(function (resolve) {
       function go() {
+        var src = tag.getAttribute("data-lazy-src");
+        // অন্য পথে (মেনু সার্চ বাটন) একই স্ক্রিপ্ট আগেই লোড হলে আবার নয়
+        if (document.querySelector('script[src="' + src + '"]')) { resolve(); return; }
         var s = document.createElement("script");
-        s.src = tag.getAttribute("data-lazy-src");
+        s.src = src;
         s.onload = s.onerror = function () { resolve(); };
         document.body.appendChild(s);
       }
@@ -93,7 +96,7 @@
     var src = tag.getAttribute("data-lazy-src") || "";
     var mode = tag.getAttribute("data-lazy-mode") || "view";
     var delay = parseInt(tag.getAttribute("data-lazy-delay") || "0", 10) || 0;
-    if (/\/auth\.js/.test(src) && loggedIn()) { load(tag); return; }
+    if (/\/auth(\.min)?\.js/.test(src) && loggedIn()) { load(tag); return; }
     if (mode === "idle") { idle(function () { load(tag); }, delay || 2000); return; }
     if (mode === "focus") {
       var sel = tag.getAttribute("data-lazy-target") || "input[type=search]";

@@ -16,7 +16,7 @@
   var prefix = "";
   var me = document.currentScript;
   if (me && me.getAttribute("src")) {
-    prefix = me.getAttribute("src").replace(/js\/bandarban-notice\.js.*$/, "");
+    prefix = me.getAttribute("src").replace(/js\/bandarban-notice(\.min)?\.js.*$/, "");
   }
 
   // আজকের তারিখ Asia/Dhaka দিন ধরে (YYYY-MM-DD)

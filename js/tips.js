@@ -454,7 +454,7 @@
   // src থেকেই নেওয়া হয়; English পেজে en/ যোগ হয়।
   var scriptSrc = (document.currentScript &&
     document.currentScript.getAttribute("src")) || "";
-  var basePrefix = scriptSrc.replace(/js\/tips\.js.*$/, "");
+  var basePrefix = scriptSrc.replace(/js\/tips(\.min)?\.js.*$/, "");
   var isEnPage = document.documentElement.lang === "en";
   function toolHref(tool) {
     return basePrefix + (isEnPage ? "en/" : "") + tool[0];

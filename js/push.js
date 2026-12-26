@@ -38,7 +38,7 @@
   var scriptEl = document.currentScript;
   var siteRoot = "";
   if (scriptEl && scriptEl.src) {
-    siteRoot = scriptEl.src.replace(/js\/push\.js(\?.*)?$/, "");
+    siteRoot = scriptEl.src.replace(/js\/push(\.min)?\.js(\?.*)?$/, "");
   } else {
     siteRoot = new URL(".", window.location.href).href;
   }
@@ -47,7 +47,7 @@
     if (document.querySelector('link[data-vrg-push-css]')) return;
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = siteRoot + "css/push.css?v=20261220seo";
+    l.href = siteRoot + "css/push.min.css?v=20261226speed1";
     l.setAttribute("data-vrg-push-css", "1");
     document.head.appendChild(l);
   }

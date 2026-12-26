@@ -14,7 +14,7 @@
   var prefix = "";
   var me = document.currentScript;
   if (me && me.getAttribute("src")) {
-    prefix = me.getAttribute("src").replace(/js\/cookie-consent\.js.*$/, "");
+    prefix = me.getAttribute("src").replace(/js\/cookie-consent(\.min)?\.js.*$/, "");
   }
 
   function readChoice() {

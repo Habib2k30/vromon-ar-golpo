@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # অ্যাডমিন ড্যাশবোর্ড থেকে করা পোস্ট (content/posts/*.md) থেকে HTML পেজ বানায়।
 # প্রতিটি পোস্ট তার ক্যাটাগরির পেজে নিজে নিজে বসে যায়।
-import collections, html, json, os, pathlib, re, shutil, sys, unicodedata
+import collections, hashlib, html, json, os, pathlib, re, shutil, sys, unicodedata
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url, strip_md_links, refresh_district_post_sections, toc_sidebar, district_english, district_aliases_en
 from build_hotel_posts import load_hotels, normalize_tel, english_name, hotel_anchor
@@ -932,6 +932,37 @@ def post_cover_credit(p):
         return strip_md_links(credit)
     return ""
 
+def srcset_url(u):
+    return u.replace(",", "%2C")
+
+def borrowed_cover_html(p):
+    """নিজস্ব কভার না থাকলে কার্ডে ধার করা জেলার ছবিটাই পোস্ট পেজেও
+    ক্রেডিটসহ দেখানো হয় (audit 2026-12-26) — ছবি যেখানেই দেখা যাবে,
+    ক্রেডিটও সেখানে থাকবে। লেখার ভেতরে ছবি থাকলে দ্বিতীয়বার নয়।"""
+    if p.get("cover") or "![" in p.get("body", ""):
+        return ""
+    district = _clean_district(p.get("district", ""))
+    if not district or not DISTRICT_SLUG.get(district):
+        return ""
+    img, credit = district_card_image(DISTRICT_SLUG[district])
+    if not img:
+        return ""
+    credit = strip_md_links(credit)
+    src_link = ""
+    if "Special:FilePath/" in img:
+        fname = img.split("Special:FilePath/")[-1].split("?")[0]
+        src_link = (f' <a href="https://commons.wikimedia.org/wiki/File:{fname}"'
+                    ' target="_blank" rel="noopener">উৎস ও লাইসেন্স</a>')
+    caption = (f"<figcaption><span>{html.escape(credit)}{src_link}</span></figcaption>"
+               if credit or src_link else "")
+    return (f'<figure class="guide-cover"><img src="{html.escape(card_img_url(img, 1200))}" '
+            f'srcset="{html.escape(srcset_url(card_img_url(img, 640)))} 640w, '
+            f'{html.escape(srcset_url(card_img_url(img, 1200)))} 1200w" '
+            f'sizes="(max-width:640px) 100vw, 900px" width="1200" height="675" '
+            f'alt="{html.escape(card_alt(p))}" fetchpriority="high" decoding="async" '
+            f'onerror="this.onerror=null;this.closest(\'figure\').remove()">'
+            + caption + "</figure>")
+
 def read_strip(pool, prefix, strip_no, per_strip=6):
     """'পড়ে দেখুন' অনুভূমিক স্ট্রিপ — জনপ্রিয় পোস্টের ছোট কার্ড, স্ক্রলযোগ্য।
     strip_no অনুযায়ী বাছাই ঘোরে, তাই প্রতি স্ট্রিপে আলাদা পোস্ট আসে।"""
@@ -1031,7 +1062,7 @@ def post_cards(items, prefix="", strip_pool=None, lazy_after=None):
                 + "<noscript><ul>" + noscript + "</ul></noscript>"
                 + '<div class="explore-more-wrap"><button type="button" '
                   'class="btn btn-primary" data-lazy-more>আরও দেখুন ↓</button></div>'
-                + f'<script src="{script_prefix}js/card-lazy.js?v=20261226audit2" defer></script>'
+                + f'<script src="{script_prefix}js/card-lazy.js?v=20261226speed1" defer></script>'
                 + "</div>")
     if not strip_pool:
         return '<div class="card-grid">' + "".join(out) + "</div>"
@@ -1063,7 +1094,7 @@ def ensure_district_widgets():
         widgets = train_widget(post) + bus_widget(post)
         if "</article>" in page:
             page = page.replace("</article>", widgets + "\n</article>", 1)
-            if "place-combobox.js" not in page:
+            if "place-combobox." not in page:
                 scripts = ('<script src="../js/aliases.js?v=20261221hardinge" defer></script>'
                            '<script src="../js/trilingual-search.js?v=20261221hardinge" defer></script>'
                            '<script src="../js/stations-data.js?v=20261221hardinge" defer></script>'
@@ -2202,8 +2233,8 @@ def monthly_home(posts):
     if anchor in text:
         text = text.replace(anchor, section + "\n" + anchor, 1)
     script = '<script src="js/monthly.js?v=20261221hardinge" defer></script>'
-    text = re.sub(r'<script (?:src|type="text/plain" data-lazy-src)="js/monthly\.js[^"]*"[^>]*></script>', "", text)
-    text = text.replace('<script src="js/main.js', script + '\n<script src="js/main.js', 1)
+    text = re.sub(r'<script (?:src|type="text/plain" data-lazy-src)="js/monthly(\.min)?\.js[^"]*"[^>]*></script>', "", text)
+    text = re.sub(r'<script src="js/main(\.min)?\.js', script + r'\n<script src="js/main\1.js', text, count=1)
     idx.write_text(text, encoding="utf-8")
     print(f"monthly: {sum(len(v) for v in data.values())} picks, 12 months, section+js updated")
 
@@ -2438,7 +2469,7 @@ def homepage_layout_home():
     text = re.sub(r"<!-- ===== POSTER HOME ===== -->.*?<!-- /POSTER HOME -->\s*", "", text, flags=re.S)
     text = re.sub(r"<!-- ===== GRADE HOME ===== -->.*?<!-- /GRADE HOME -->\s*", "", text, flags=re.S)
     text = re.sub(r"<!-- ===== SMART HOME ===== -->.*?<!-- /SMART HOME -->\s*", "", text, flags=re.S)
-    text = re.sub(r'<script src="js/quiz-home\.js[^>]*></script>\n?', "", text)
+    text = re.sub(r'<script src="js/quiz-home(\.min)?\.js[^>]*></script>\n?', "", text)
     toolbox = """<!-- ===== TOOLBOX ===== -->
   <section class="section section-alt toolbox-section" id="toolbox">
     <div class="container">
@@ -2481,7 +2512,7 @@ def homepage_layout_home():
     text = re.sub(r"<!-- TRIP PLAN MODAL -->.*?<!-- /TRIP PLAN MODAL -->\s*", "", text, flags=re.S)
     text = re.sub(r"<!-- FOOD MAP LOADER -->.*?<!-- /FOOD MAP LOADER -->\s*", "", text, flags=re.S)
     text = re.sub(r"<script>\n\(function\(\)\{var done=false;function load\(\)\{if\(done\)return;done=true;\[\"js/posts-index\.js.*?\}\)\(\);\n</script>\n", "", text, flags=re.S)
-    text = re.sub(r'<script src="js/holidays\.js[^>]*></script>\n?', "", text)
+    text = re.sub(r'<script src="js/holidays(\.min)?\.js[^>]*></script>\n?', "", text)
     blocks = {sid: extract(sid) for sid in
               ("popular", "divisions", "monthly", "latest", "map", "food-map")}
     blocks["map"] = blocks["food-map"] = ""  # বড় ম্যাপ হোমপেজে নয়
@@ -2728,10 +2759,10 @@ def homepage_layout_home():
         text = text.replace("</main>", ordered + "</main>", 1)
         # ফাঁকা লাইনের ভিড় কমানো
         text = re.sub(r"\n{4,}", "\n\n", text)
-        text = re.sub(r'<script (?:src|type="text/plain" data-lazy-src)="(?:\.\./)?js/quiz-home\.js[^"]*"[^>]*></script>\n?', "", text)
+        text = re.sub(r'<script (?:src|type="text/plain" data-lazy-src)="(?:\.\./)?js/quiz-home(\.min)?\.js[^"]*"[^>]*></script>\n?', "", text)
         text = text.replace("</body>", '<script src="js/quiz-home.js?v=20261221quizplay" defer></script>\n</body>', 1)
-        if "js/holidays.js" in text:
-            text = re.sub(r'js/holidays\.js\?v=[^"\']+', 'js/holidays.js?v=20261221hardinge', text, count=1)
+        if "js/holidays." in text:
+            text = re.sub(r'js/holidays(\.min)?\.js\?v=[^"\']+', r'js/holidays\1.js?v=20261221hardinge', text, count=1)
         else:
             text = text.replace("</body>", '<script src="js/holidays.js?v=20261221hardinge" defer></script>\n</body>', 1)
         idx.write_text(text, encoding="utf-8")
@@ -2873,7 +2904,7 @@ def english_post_page(p, meta):
 </div></footer>
 <script src="../../js/auth.js?v=20261221postrating" defer></script>
 <script src="../../js/post-rating.js?v=20261221postrating" defer></script>
-<script src="../../js/post-share.js?v=20261226audit2" defer></script>
+<script src="../../js/post-share.js?v=20261226speed1" defer></script>
 </body>
 </html>"""
 
@@ -6127,6 +6158,44 @@ def build_smart_tools(posts):
     return len(places)
 
 
+def build_editorial_policy():
+    """সম্পাদকীয় নীতি (/editorial-policy) — তথ্য যাচাই, খরচ/ভাড়ার
+    আনুমানিক হিসাব, ছবির ক্রেডিট ও সংশোধনের নিয়ম (audit 2026-12-26)।"""
+    article = """
+<p><em>সর্বশেষ হালনাগাদ: ২৬ ডিসেম্বর ২০২৬</em></p>
+<p>ভ্রমণ আর গল্পের লেখা তৈরি করেন <strong>মোঃ আহসান হাবিব ইমন</strong>। এই পেজে সহজ করে বলা হলো — আমরা তথ্য কীভাবে যাচাই করি, খরচ ও ভাড়ার হিসাব কীভাবে দিই, ছবির ক্রেডিট কীভাবে রাখি, আর ভুল পেলে কীভাবে সংশোধন করি।</p>
+<h2>তথ্য যাচাই</h2>
+<p>প্রতিটি গাইড প্রকাশের আগে গুরুত্বপূর্ণ তথ্য একাধিক জায়গায় মিলিয়ে দেখার চেষ্টা করা হয়। যেখানে সূত্রভেদে হিসাব আলাদা — যেমন কোনো জায়গার আয়তন, প্রতিষ্ঠার সাল বা সংখ্যা — সেখানে একটিমাত্র সংখ্যাকে নিশ্চিত বলে দাবি না করে “প্রায়”, “বলা হয়” বা “একাধিক সূত্রে আছে” ধরনের ভাষা ব্যবহার করা হয়। লোককথাকে লোককথা হিসেবেই লেখা হয়, প্রমাণিত ইতিহাস হিসেবে নয়।</p>
+<p>বন্ধ বা নিষেধাজ্ঞা চলা জায়গার ক্ষেত্রে সতর্কতা স্পষ্ট করে দেওয়া হয় এবং বুকিং বা অগ্রিম টাকা না দেওয়ার পরামর্শ থাকে। অবস্থা বদলাতে পারে বলে যাওয়ার আগে সংশ্লিষ্ট জেলা প্রশাসন বা কর্তৃপক্ষের সর্বশেষ নোটিশ যাচাই করতে বলা হয়।</p>
+<h2>খরচ, ভাড়া ও সময়সূচি</h2>
+<p>খরচ, রুট, ভাড়া ও সময়সূচি সময়ের সঙ্গে বদলাতে পারে। তাই গাইডে দেওয়া হিসাব শুধু প্রাথমিক ধারণা — আনুমানিক পরিসরে দেওয়া হয়, নির্দিষ্ট দামের প্রতিশ্রুতি হিসেবে নয়। যেখানে নির্ভরযোগ্য হিসাব পাওয়া যায়নি, সেখানে সংখ্যা বানিয়ে না দিয়ে যাচাই করে নিতে বলা হয়। ভ্রমণের আগে সর্বশেষ তথ্য কাউন্টার, হোটেল বা অফিসিয়াল সূত্র থেকে যাচাই করে নিন।</p>
+<h2>হোটেল ও ফোন নম্বর</h2>
+<p>হোটেল ও রিসোর্টের নাম, ঠিকানা, আনুমানিক ভাড়া ও ফোন নম্বর তথ্যের জন্য দেওয়া হয়; আমরা কোনো বুকিং নিই না এবং কোনো বুকিংয়ের নিশ্চয়তাও দিই না। নম্বর বদলাতে পারে বা ভুল থাকতে পারে, তাই অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিজে যাচাই করুন। ভুয়া পেজ ও অগ্রিম টাকার প্রতারণা এড়ানোর নিয়ম নিয়ে আলাদা গাইডও সাইটে আছে।</p>
+<h2>ছবি ও ক্রেডিট</h2>
+<p>সাইটের লেখা আমাদের নিজস্ব। অনেক ছবি Wikimedia Commons-এর মুক্ত লাইসেন্সের ছবি; পোস্টের ভেতরে ছবির নিচে ছবি তোলা ব্যক্তির নাম, লাইসেন্স ও মূল ছবির লিংক দেওয়ার চেষ্টা করা হয়। নিজস্ব কভার না থাকলে কার্ডে জেলার যে ছবি ধার করে দেখানো হয়, পোস্ট পেজে সেই ছবির ক্রেডিটও দেখানো হয়। ছোট কার্ডের ছবিতে (থাম্বনেইলে) ক্রেডিট দেখানো হয় না — পোস্ট খুললেই ক্রেডিট পাওয়া যায়। মানচিত্র ও অন্যান্য মুক্ত উপকরণের উৎস <a href="credits">ওপেন সোর্স ও কৃতজ্ঞতা</a> পেজে দেওয়া আছে। কোনো ছবির ক্রেডিট বা লাইসেন্স নিয়ে আপত্তি থাকলে আমাদের জানান, যাচাই করে ঠিক করা হবে।</p>
+<h2>সংশোধন</h2>
+<p>কোনো তথ্য ভুল মনে হলে বা বদলে গিয়ে থাকলে <a href="contact">যোগাযোগ</a> পেজ থেকে বা <a href="mailto:info@vromonargolpo.com">info@vromonargolpo.com</a> ঠিকানায় জানান। যাচাই করে সঠিক মনে হলে লেখা হালনাগাদ করা হয়। পাঠকের পাঠানো তথ্য যাচাই ছাড়া সরাসরি প্রকাশ করা হয় না।</p>
+<h2>বিজ্ঞাপন ও স্বাধীনতা</h2>
+<p>সাইটে বিজ্ঞাপন দেখানো হতে পারে, কিন্তু কোন জায়গা বা হোটেল গাইডে থাকবে তা বিজ্ঞাপন দিয়ে ঠিক হয় না। কোনো লেখা স্পনসর করা হলে তা লেখার ভেতরেই স্পষ্ট করে জানানো হবে।</p>
+<p>আমাদের সম্পর্কে আরও জানতে <a href="about">আমাদের সম্পর্কে</a> পেজটি পড়ুন।</p>
+"""
+    main_html = hero('<a href="./">হোম</a> › সম্পাদকীয় নীতি', "সম্পাদকীয় নীতি",
+                     "তথ্য যাচাই, আনুমানিক খরচ, ছবির ক্রেডিট ও সংশোধনের নিয়ম।") + f"""
+<section class="section"><div class="container about-wrap"><article class="guide-article about-article">{article}</article></div></section>"""
+    (ROOT / "editorial-policy.html").write_text(
+        shell("সম্পাদকীয় নীতি",
+              "ভ্রমণ আর গল্পের সম্পাদকীয় নীতি — তথ্য কীভাবে যাচাই করা হয়, খরচ ও ভাড়া কেন আনুমানিক, ছবির ক্রেডিট ও ভুল সংশোধনের নিয়ম। Editorial policy of Vromon Ar Golpo.",
+              main_html, prefix="", current="editorial-policy",
+              canonical=SITE + "/editorial-policy", og_type="website",
+              keywords=["সম্পাদকীয় নীতি", "editorial policy", "তথ্য যাচাই", "ছবির ক্রেডিট"],
+              jsonld=[{"@context": "https://schema.org", "@type": "WebPage",
+                       "name": "সম্পাদকীয় নীতি", "url": SITE + "/editorial-policy",
+                       "inLanguage": "bn", "publisher": ORG},
+                      breadcrumb_ld([("হোম", SITE + "/"),
+                                     ("সম্পাদকীয় নীতি", SITE + "/editorial-policy")])]),
+        encoding="utf-8")
+    print("editorial-policy page built")
+
 def build_feed(posts, limit=50):
     """feed.xml — সর্বশেষ `limit`টি লাইভ পোস্ট (posts আগেই নতুন->পুরোনো সাজানো)।"""
     from xml.sax.saxutils import escape as _x
@@ -6245,6 +6314,20 @@ def _add_security_meta(txt):
 
 def seo_finalize(posts):
     """canonical/hreflang/noindex/title/desc/JSON-LD SearchAction ঠিক করা।"""
+    # JS min (গতি 2026-12-26): tools/minify_js.py-এর manifest-এ সোর্সের
+    # hash মিললেই .min.js চলবে; সোর্স বদলে গেলে (বা CI-তে ডেটা JS নতুন
+    # তৈরি হলে) আসল .js-ই যাবে — পুরোনো min কখনো নয়।
+    _min_js = set()
+    try:
+        _manifest = json.loads(
+            (ROOT / "tools" / "js-min-manifest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _manifest = {}
+    for _name, _hash in _manifest.items():
+        _src = ROOT / "js" / f"{_name}.js"
+        if _src.exists() and (ROOT / "js" / f"{_name}.min.js").exists() \
+                and hashlib.sha256(_src.read_bytes()).hexdigest() == _hash:
+            _min_js.add(_name)
     latest = max(((p.get("updated") or p.get("published") or p.get("date") or "")[:10]
                   for p in posts), default="")
     changed = 0
@@ -6254,7 +6337,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261226audit2", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261226speed1", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6297,7 +6380,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261226audit2", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261226speed1", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6346,30 +6429,51 @@ def seo_finalize(posts):
             txt = txt.replace("</head>",
                 '<link rel="manifest" href="/manifest.webmanifest">\n'
                 '<link rel="apple-touch-icon" href="/images/avatar.png">\n</head>', 1)
-        # title: লম্বা হলে ব্র্যান্ড suffix বাদ; তারপরও >৭৫ হলে বিভাজকে ছাঁটা
-        # (H1/আসল শিরোনাম অপরিবর্তিত, শুধু <title> Google-এর জন্য ছোট)
+        # title: মোট >৭৫ অক্ষর হলে ব্র্যান্ড suffix রেখেই মূল অংশ শব্দের
+        # সীমানায় ছাঁটা হয় — শব্দের মাঝখানে কখনো নয়, ঝুলন্ত বন্ধনী/
+        # সংযোজকও থাকে না (audit 2026-12-26)। ব্র্যান্ড suffix না থাকলে
+        # নতুন করে যোগ করা হয় না (আগের title-নীতি অপরিবর্তিত);
+        # H1/আসল শিরোনামও অপরিবর্তিত, শুধু <title> Google-এর জন্য ছোট।
         m = re.search(r"<title>(.*?)</title>", txt, re.S)
-        if m and len(m.group(1)) > 68:
-            _title = m.group(1)
-            for _suffix in (" | ভ্রমণ আর গল্প", " | Vromon Ar Golpo"):
-                if _title.endswith(_suffix):
-                    _title = _title[:-len(_suffix)]
-                    break
-            if len(_title) > 68:
-                # " — " এর আগের অংশ রাখুন; সেটাও লম্বা হলে কমা/শব্দে ছাঁটুন
-                # যাতে "X জেলার দর্শনীয় স্থান: জায়গা" অংশটা title-এ থাকে
-                _head = _title.split(" — ")[0].strip()
-                if len(_head) > 68:
-                    _cut = _head[:68].rsplit(", ", 1)[0].strip(" —:,")
-                    if len(_cut) < 30:
-                        _cut = _head[:68].rsplit(" ", 1)[0].strip(" —:,")
-                    _head = _cut
-                if 30 <= len(_head) <= 68:
-                    _title = _head
-                else:
-                    _title = _title[:68].rsplit(" ", 1)[0].strip(" —:,")
-            if _title != m.group(1):
-                txt = txt.replace(m.group(0), "<title>" + _title + "</title>", 1)
+        if m:
+            _raw = html.unescape(m.group(1)).strip()
+            if len(_raw) > 75:
+                _suffix = ""
+                _core = _raw
+                for _s in (" | ভ্রমণ আর গল্প", " | Vromon Ar Golpo"):
+                    if _core.endswith(_s):
+                        _suffix, _core = _s, _core[:-len(_s)].rstrip()
+                        break
+                _budget = 75 - len(_suffix)
+                if len(_core) > _budget:
+                    _cut = _core[:_budget]
+                    # শেষ পূর্ণ শব্দ পর্যন্তই রাখা; একটাই লম্বা শব্দ হলে
+                    # মাঝখানে না কেটে পুরোটাই থাকে (সীমা ছাড়ালেও)
+                    if " " in _cut:
+                        _cut = _cut.rsplit(" ", 1)[0]
+                    # অসম্পূর্ণ বন্ধনীর অংশ বাদ: "(Narayanganj" নয়
+                    if _cut.count("(") > _cut.count(")"):
+                        _cut = _cut[:_cut.rfind("(")].rstrip()
+                    # " — " এর পরের খণ্ডাংশ খুব ছোট হলে পুরো খণ্ড বাদ
+                    if " — " in _cut:
+                        _head, _tail = _cut.rsplit(" — ", 1)
+                        if len(_tail.strip()) < 12:
+                            _cut = _head
+                    # ঝুলন্ত যতিচিহ্ন/সংযোজক বাদ
+                    _dangling = ("ও", "এবং", "বা", "&", "and", "or", "the",
+                                 "of", "to", "with")
+                    while True:
+                        _cut = _cut.rstrip(" —–-:,;|")
+                        _last = _cut.rsplit(" ", 1)[-1] if " " in _cut else ""
+                        if _last in _dangling:
+                            _cut = _cut[:len(_cut) - len(_last)].rstrip()
+                        else:
+                            break
+                    if len(_cut) >= 20:
+                        _title = html.escape(_cut + _suffix)
+                        if _title != m.group(1):
+                            txt = txt.replace(m.group(0),
+                                              "<title>" + _title + "</title>", 1)
         # credits: ভাঙা meta description মেরামত (পরের meta ট্যাগ গিলে ফেলেছিল)
         if path == "/credits":
             _cd = "ভ্রমণ আর গল্প ওয়েবসাইটে ব্যবহৃত ওপেন সোর্স ও মুক্ত লাইসেন্সের উপকরণ — geoBoundaries, Wikimedia Commons ছবি, মুক্ত ফন্ট ও অন্যান্য সূত্রের কৃতজ্ঞতা।"
@@ -6565,6 +6669,39 @@ def seo_finalize(posts):
                 lambda m: m.group(1)
                 + f'<a href="{m.group(2)}smart-tools">স্মার্ট ভ্রমণ টুলস</a>',
                 txt, count=1)
+        # ফুটারে সম্পাদকীয় নীতির লিংক — পুরোনো footer-ওয়ালা static
+        # পেজেও বসে (audit 2026-12-26); duplicate হয় না। EN পেজে
+        # English লেখা, লিংক /en/editorial-policy-তে।
+        if "editorial-policy" not in txt:
+            _ep_en = path.startswith("/en")
+            _ep_label = "Editorial Policy" if _ep_en else "সম্পাদকীয় নীতি"
+            def _ep_footer(m):
+                return (m.group(0)
+                        + f'<a href="{m.group(1)}editorial-policy">{_ep_label}</a>')
+            txt, _ep_n = re.subn(
+                r'<a href="([^"]*)about">(?:আমাদের সম্পর্কে|About(?: Us)?)</a>',
+                _ep_footer, txt, count=1)
+            if not _ep_n:
+                txt = re.sub(
+                    r'(<a href="([^"]*)privacy-policy">)',
+                    lambda m: (f'<a href="{m.group(2)}editorial-policy">'
+                               f'{_ep_label}</a>' + m.group(1)),
+                    txt, count=1)
+        # About পেজের লেখার ভেতরেও সম্পাদকীয় নীতির লিংক
+        if path == "/about" and 'href="editorial-policy"' not in txt.split("</main>")[0]:
+            txt = txt.replace(
+                "</article>",
+                '<p>আমরা তথ্য কীভাবে যাচাই করি, খরচ কেন আনুমানিক দিই আর '
+                'ছবির ক্রেডিট কীভাবে রাখি — বিস্তারিত '
+                '<a href="editorial-policy">সম্পাদকীয় নীতি</a> পেজে পড়ুন।</p>'
+                "</article>", 1)
+        if path == "/en/about" and 'href="editorial-policy"' not in txt.split("</main>")[0]:
+            txt = txt.replace(
+                "</article>",
+                '<p>How we verify information, why costs are approximate and '
+                'how photo credits are kept — read our '
+                '<a href="editorial-policy">Editorial Policy</a>.</p>'
+                "</article>", 1)
         if path in ("/hotels", "/en/hotels") and "hotel-noscript" not in txt:
             txt = txt.replace("</main>", '<noscript><div class="container hotel-noscript"><p>হোটেলের ফোন নম্বর দেখতে JavaScript চালু করুন, অথবা <a href="posts/category-hotel-resort">জেলাভিত্তিক হোটেল পোস্ট</a> থেকে নম্বর দেখুন।</p></div></noscript></main>', 1)
         # Menu dedupe (viewer audit): একই menuitem link একবারই
@@ -6590,9 +6727,11 @@ def seo_finalize(posts):
         def _lazy_img(m):
             tag = m.group(0)
             low = tag.lower()
-            if 'loading=' in low or 'fetchpriority="high"' in low:
-                return tag
-            if any(k in low for k in ('logo', 'avatar')) or 'id="herophoto' in low:
+            if 'loading=' in low or 'fetchpriority="high"' in low or \
+                    any(k in low for k in ('logo', 'avatar')) or \
+                    'id="herophoto' in low:
+                if 'decoding=' not in low:
+                    return tag[:-1].rstrip() + ' decoding="async">'
                 return tag
             add = ' loading="lazy"'
             if 'decoding=' not in low:
@@ -6620,7 +6759,7 @@ def seo_finalize(posts):
                      r'<link rel="preload" as="image" href="\1home-cover-640.jpg" imagesrcset="\1home-cover-640.jpg 640w, \1home-cover-960.jpg 960w, \1home-cover.jpg 1200w" imagesizes="100vw" fetchpriority="high">', txt)
         # হেডার/ফুটার/মক লোগো: 1200px মূলের বদলে 610px কপি (একই লোগো,
         # কার্ড/ক্যানভাসে JS মূল ফাইলই ব্যবহার করে — সেখানে হাত নয়)
-        txt = re.sub(r'(<img[^>]*src="(?:\.\./)?images/)logo-transparent\.png',
+        txt = re.sub(r'(<img[^>]*src="(?:\.\./)*images/)logo-transparent\.png',
                      r'\1logo-transparent-610.png', txt)
         txt = txt.replace('src="images/poster-sample-sajek.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড"',
                           'src="images/home-cover.jpg" alt="কক্সবাজারের নমুনা পোস্টার কার্ড"')
@@ -6708,9 +6847,18 @@ def seo_finalize(posts):
         def _drop_plain_font(m):
             return "" if m.group(1) in _font_hrefs else m.group(0)
         txt = re.sub(r'(?<!<noscript>)<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]*)">', _drop_plain_font, txt)
-        # হেডার লোগো মোবাইলে 320px (28KB), বড় স্ক্রিনে 610px — একই লোগো
-        txt = re.sub(r'(<img class="brand-logo" src="((?:\.\./)?images/)logo-transparent-610\.png)(\?v=[^"]*)?"',
-                     r'\1\3" srcset="\2logo-transparent-320.png 320w, \2logo-transparent-610.png 610w" sizes="170px"', txt)
+        # হেডার লোগো মোবাইলে 320px (28KB), বড় স্ক্রিনে 610px — একই লোগো।
+        # idempotent: আগের build-এ বসানো srcset/sizes (ডুপ্লিকেটসহ)
+        # আগে সরিয়ে ঠিক এক জোড়া বসানো হয়, নইলে প্রতি rebuild-এ
+        # একই attribute আবার যোগ হয়ে ডুপ্লিকেট হতো (audit 2026-12-26)।
+        def _brand_logo(m):
+            tag = re.sub(r'\s+(?:srcset|sizes)="[^"]*"', "", m.group(0))
+            return re.sub(
+                r'(src="((?:\.\./)*images/)logo-transparent-610\.png(?:\?v=[^"]*)?")',
+                r'\1 srcset="\2logo-transparent-320.png 320w, '
+                r'\2logo-transparent-610.png 610w" sizes="170px"',
+                tag, count=1)
+        txt = re.sub(r'<img class="brand-logo"[^>]*>', _brand_logo, txt)
         # favicon 512px/34KB-এর বদলে 192px/17KB
         txt = txt.replace('images/avatar.png?v=', 'images/avatar-192.png?v=')
         # quiz পেজে search-shell স্ক্রিপ্ট লাগে না (টুল পেজের মতোই বাদ)
@@ -6719,7 +6867,7 @@ def seo_finalize(posts):
                           "toc", "views", "extras", "push", "aliases",
                           "trilingual-search"):
                 txt = re.sub(r'<script src="[^"]*js/' + _drop +
-                             r'\.js\?v=[^"]*" defer></script>', "", txt)
+                             r'(\.min)?\.js\?v=[^"]*" defer></script>', "", txt)
         # টুল পেজ হালকা: generic shell স্ক্রিপ্ট যেগুলো টুলে লাগে না
         # (stations/upazilas/combobox/toc/views/extras/push/aliases/
         # trilingual) বাদ; district CSS async (audit 2026-12-25)।
@@ -6729,7 +6877,7 @@ def seo_finalize(posts):
                           "toc", "views", "extras", "push", "aliases",
                           "trilingual-search"):
                 txt = re.sub(r'<script src="[^"]*js/' + _drop +
-                             r'\.js\?v=[^"]*" defer></script>', "", txt)
+                             r'(\.min)?\.js\?v=[^"]*" defer></script>', "", txt)
             txt = re.sub(
                 r'<link rel="stylesheet" href="([^"]*css/district\.min\.css\?v=[^"]*)">',
                 r'<link rel="preload" as="style" href="\1" '
@@ -6737,7 +6885,7 @@ def seo_finalize(posts):
                 r'<noscript><link rel="stylesheet" href="\1"></noscript>', txt)
         # ফুটারের বাস অ্যানিমেশন (৮০KB) শুধু ফুটার কাছে এলেই লোড হবে —
         # js/animations.js-এর lazy loader চালায়; স্ক্রল না করলে ওজন নেই
-        txt = re.sub(r'<script src="([^"]*js/footer-bus\.js\?v=[^"]*)" defer></script>',
+        txt = re.sub(r'<script src="([^"]*js/footer-bus(\.min)?\.js\?v=[^"]*)" defer></script>',
                      r'<script type="text/plain" data-lazy-src="\1"></script>', txt)
         # ফোন অপ্টিমাইজ 2026-12-22: অপ্রয়োজনীয় JS পেজ খোলার সময় নয় —
         # js/animations.js-এর generic lazy loader (idle/view/focus) চালায়।
@@ -6749,10 +6897,10 @@ def seo_finalize(posts):
             if delay: attrs += f' data-lazy-delay="{delay}"'
             if target: attrs += f' data-lazy-target="{target}"'
             if needs_auth: attrs += ' data-needs-auth="1"'
-            txt = re.sub(r'<script src="([^"]*js/' + name + r'\.js\?v=[^"]*)" defer></script>',
+            txt = re.sub(r'<script src="([^"]*js/' + name + r'(\.min)?\.js\?v=[^"]*)" defer></script>',
                          r'<script type="text/plain" data-lazy-src="\1" ' + attrs + '></script>', txt)
         if _base not in ("/profile", "/quiz", "/photocard", "/travel-grade") \
-                and not _base.startswith("/smart-tools"):
+                and not _base.startswith("/smart-tools/"):
             _lazy("auth", "idle", 3500)
         if _base != "/search":
             _lazy("search", "focus", 8000, "input[type=search],#searchInput,.hero-search input")
@@ -6770,10 +6918,10 @@ def seo_finalize(posts):
         if not re.search(r'id="(trainFrom|trainTo|busFrom|busTo|whereFrom)"', txt):
             for _drop in ("stations-data", "upazilas-data", "place-combobox"):
                 txt = re.sub(r'<script src="[^"]*js/' + _drop +
-                             r'\.js\?v=[^"]*" defer></script>', "", txt)
+                             r'(\.min)?\.js\?v=[^"]*" defer></script>', "", txt)
         if _base not in ("/search", "/where-today", "/train", "/bus", "/route", "/planner"):
             for _nm in ("aliases", "trilingual-search"):
-                txt = re.sub(r'<script src="([^"]*js/' + _nm + r'\.js\?v=[^"]*)" defer></script>',
+                txt = re.sub(r'<script src="([^"]*js/' + _nm + r'(\.min)?\.js\?v=[^"]*)" defer></script>',
                              r'<script type="text/plain" data-lazy-src="\1" '
                              r'data-lazy-mode="focus" data-lazy-delay="9000" '
                              r'data-lazy-group="searchshell" '
@@ -6784,31 +6932,31 @@ def seo_finalize(posts):
         # টুল অন/অফ (js/tools-toggle.js): সব পেজে tips.js-এর আগে।
         # হাব/টুল পেজে defer (সঙ্গে সঙ্গে লুকাতে হবে), বাকি পেজে idle —
         # হোমপেজের শুরুর JS ওজন বাড়ে না। পেজ index-এই থাকে সবসময়।
-        if "js/tools-toggle.js" not in txt:
-            _tm = re.search(r'<script src="([^"]*?)js/tips\.js\?v=[^"]*" defer></script>', txt)
+        if "js/tools-toggle." not in txt:
+            _tm = re.search(r'<script src="([^"]*?)js/tips(\.min)?\.js\?v=[^"]*" defer></script>', txt)
             if _tm:
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261226audit2" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261226speed1" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261226audit2" defer></script></body>', 1)
+                    f'?v=20261226speed1" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
-        if not _base.startswith("/smart-tools"):
+        if not _base.startswith("/smart-tools/"):
             _lazy("tips", "idle", 1500)
         # পপআপ কার্ড (js/popups.js, অ্যাডমিন "📣 পপআপ" ট্যাব): সব পেজে
         # idle lazy — কোন পেজে দেখাবে কনফিগ ঠিক করে (homepage/post/all),
         # অ্যাডমিন প্যানেলে নয়। কনফিগ না পেলে DEFAULT সতর্কতা (fail-open)।
-        if "js/popups.js" not in txt and not _base.startswith("/admin"):
-            _pm = re.search(r'<script[^>]*?(?:src|data-lazy-src)="([^"]*?)js/tips\.js\?v=[^"]*"', txt)
+        if "js/popups." not in txt and not _base.startswith("/admin"):
+            _pm = re.search(r'<script[^>]*?(?:src|data-lazy-src)="([^"]*?)js/tips(\.min)?\.js\?v=[^"]*"', txt)
             _pp = _pm.group(1) if _pm else "../" * rel.count("/")
             _ptag = (f'<script type="text/plain" data-lazy-src="{_pp}js/popups.js'
-                     f'?v=20261226audit2" data-lazy-mode="idle" '
+                     f'?v=20261226speed1" data-lazy-mode="idle" '
                      f'data-lazy-delay="1200"></script>')
             if "</body>" in txt:
                 txt = txt.replace("</body>", _ptag + "</body>", 1)
@@ -6819,9 +6967,10 @@ def seo_finalize(posts):
         # একই lazy স্ক্রিপ্ট দুইবার থাকলে একটা রাখা (rebuild-এ ডুপ্লিকেট রোধ)
         _seen_lazy = set()
         def _dedupe_lazy(m):
-            if m.group(1) in _seen_lazy:
+            _key = m.group(1).replace(".min.js", ".js")
+            if _key in _seen_lazy:
                 return ""
-            _seen_lazy.add(m.group(1))
+            _seen_lazy.add(_key)
             return m.group(0)
         txt = re.sub(r'<script type="text/plain" data-lazy-src="([^"]+)"[^>]*></script>', _dedupe_lazy, txt)
         # হোমপেজ স্মার্ট-টুলস ব্যানার: 1200px-এর বদলে 640px কপি (মোবাইলে হালকা)
@@ -6835,6 +6984,62 @@ def seo_finalize(posts):
                 if not _c.startswith(("<script", "<style")):
                     _chunks[_i] = re.sub(r">\s*\n\s*<", "><", _c)
             txt = "".join(_chunks)
+        # গতি 2026-12-26: যেসব পেজে টার্গেটই নেই সেখানে toc/views/push/
+        # extras স্ক্রিপ্ট বাদ (ওগুলো নিজেরাও no-op হতো, শুধু ওজন যেত)।
+        # toc চায় .toc, views শুধু /posts/ গুনে, push চায় .guide-article,
+        # extras চায় hotelGrid/busGrid/trainFrom বা -hotels পোস্ট।
+        _drop_names = []
+        if not re.search(r'class="[^"]*\btoc\b', txt):
+            _drop_names.append("toc")
+        if "/posts/" not in path:
+            _drop_names.append("views")
+        if "guide-article" not in txt:
+            _drop_names.append("push")
+        if not any(k in txt for k in ("hotelGrid", "busGrid", "trainFrom")) \
+                and not path.rstrip("/").endswith("-hotels"):
+            _drop_names.append("extras")
+        for _drop in _drop_names:
+            txt = re.sub(r'<script src="[^"]*js/' + _drop +
+                         r'(\.min)?\.js\?v=[^"]*" defer></script>', "", txt)
+        # hero ছবি preload (LCP): fetchpriority=high img থাকলে head-এ
+        # একই srcset/sizes দিয়ে preload — ব্রাউজার আগেই নামাতে শুরু করে
+        if 'rel="preload" as="image"' not in txt:
+            _hero = re.search(r'<img\b[^>]*fetchpriority="high"[^>]*>', txt)
+            if _hero:
+                _htag = _hero.group(0)
+                _hsrc = re.search(r'\bsrc="([^"]+)"', _htag)
+                _hset = re.search(r'\bsrcset="([^"]+)"', _htag)
+                _hsizes = re.search(r'\bsizes="([^"]+)"', _htag)
+                if _hsrc and "</head>" in txt:
+                    _pre = (f'<link rel="preload" as="image" href="{_hsrc.group(1)}"')
+                    if _hset:
+                        _pre += f' imagesrcset="{_hset.group(1)}"'
+                    if _hsizes:
+                        _pre += f' imagesizes="{_hsizes.group(1)}"'
+                    _pre += ' fetchpriority="high">\n'
+                    txt = txt.replace("</head>", _pre + "</head>", 1)
+        # একই defer স্ক্রিপ্ট দুইবার থাকলে একটা (আগের rebuild-এর ডুপ্লিকেট)
+        _seen_defer = set()
+        def _dedupe_defer(m):
+            _key = m.group(1).replace(".min.js", ".js").split("?")[0]
+            if _key in _seen_defer:
+                return ""
+            _seen_defer.add(_key)
+            return m.group(0)
+        txt = re.sub(r'<script src="([^"]*js/[a-z0-9-]+(?:\.min)?\.js\?v=[^"]*)" defer></script>',
+                     _dedupe_defer, txt)
+        # non-min CSS রেফারেন্স min-এ (weather/gallery/planner/info-pages)
+        def _min_css(m):
+            if (ROOT / "css" / f"{m.group(2)}.min.css").exists():
+                return f"{m.group(1)}css/{m.group(2)}.min.css?v="
+            return m.group(0)
+        txt = re.sub(r'((?:\.\./|/)?)css/([a-z-]+)\.css\?v=', _min_css, txt)
+        # JS min রেফারেন্স (hash মেলা ফাইলগুলোই; উপরে _min_js)
+        if _min_js:
+            txt = re.sub(
+                r'(js/)([a-z0-9-]+)\.js\?v=',
+                lambda m: (f"{m.group(1)}{m.group(2)}.min.js?v="
+                           if m.group(2) in _min_js else m.group(0)), txt)
         if txt != orig:
             f.write_text(txt, encoding="utf-8")
             changed += 1
@@ -6950,9 +7155,11 @@ def main():
         cover_html = ""
         if p.get("cover"):
             credit = re.sub(r"\[([^\]]+)\]\((https?://[^\s]+)\)(?=[\s.,;]|$)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', html.escape(p.get("cover_credit", "")))
-            cover_html = (f'<figure class="guide-cover"><img src="{html.escape(card_img_url(p["cover"], 1200))}" srcset="{html.escape(card_img_url(p["cover"], 640))} 640w, {html.escape(card_img_url(p["cover"], 1200))} 1200w" sizes="(max-width:640px) 100vw, 900px" width="1200" height="675" alt="{html.escape(card_alt(p))}" fetchpriority="high" decoding="async" '
+            cover_html = (f'<figure class="guide-cover"><img src="{html.escape(card_img_url(p["cover"], 1200))}" srcset="{html.escape(srcset_url(card_img_url(p["cover"], 640)))} 640w, {html.escape(srcset_url(card_img_url(p["cover"], 1200)))} 1200w" sizes="(max-width:640px) 100vw, 900px" width="1200" height="675" alt="{html.escape(card_alt(p))}" fetchpriority="high" decoding="async" '
                           f'onerror="this.onerror=null;this.classList.add(\'img-broken\')">'
                           + (f"<figcaption><span>{credit}</span></figcaption>" if credit else "") + "</figure>")
+        if not cover_html:
+            cover_html = borrowed_cover_html(p)
         cat_slug = CATEGORY_SLUG.get(p["category"], "travel-tips")
         toc_html = toc_sidebar(toc, f"{SITE}/posts/{p['slug']}", p["title"])
         layout_style = "" if toc_html else ' style="grid-template-columns:1fr"'
@@ -7017,7 +7224,7 @@ def main():
         (OUT / f"{p['slug']}.html").write_text(
             shell(post_seo_title(p), post_meta_desc(p), main_html, p["slug"], jsonld=post_ld, image=_img,
                   keywords=post_keywords(p), extra_head=_hreflang,
-                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261226audit2" defer></script>\n'),
+                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261226speed1" defer></script>\n'),
             encoding="utf-8")
 
     en_count = build_english_posts(posts, en_posts)
@@ -7180,6 +7387,7 @@ def main():
     explore_count = explore_page(posts)
     submit_page()
     profile_page()
+    build_editorial_policy()
     # বিশ্বভ্রমণ পেজ — অ্যাডমিনে "বিশ্বভ্রমণ" ক্যাটাগরির পোস্ট এখানে নিজে নিজে বসে
     from build_world import build_world_page
     world_posts = sorted([p for p in posts if p["category"] == "বিশ্বভ্রমণ"],
