@@ -1575,6 +1575,32 @@ COMMON_PHRASES = {
     "রাঙামাটি": "Rangamati", "রুমা": "Ruma", "থানচি": "Thanchi",
     "রোয়াংছড়ি": "Roangchhari", "নীলগিরি": "Nilgiri",
     "চিম্বুক": "Chimbuk", "বগালেক": "Boga Lake", "দেবতাখুম": "Debotakhum",
+    # 2026-12-26 accurate-English: district/division/explore UI
+    "ঢাকা থেকে কিভাবে যাবেন": "How to get there from Dhaka",
+    "ঢাকা থেকে কীভাবে যাবেন": "How to get there from Dhaka",
+    "আশপাশের গাইড": "Nearby guides",
+    "সব ক্যাটাগরি": "All categories",
+    "ক্যাটাগরি": "Category",
+    "আরও ঘুরুন": "Explore more",
+    "অন্য বিভাগগুলো": "Other divisions",
+    "জেলায় ক্লিক করলেই সেই জেলার গাইড আর সব পোস্ট খুলবে।":
+        "Click a district to open its guide and all its posts.",
+    "এই ফিল্টারে কোনো পোস্ট পাওয়া যায়নি। অন্য জেলা বা ক্যাটাগরি বেছে দেখুন।":
+        "No posts found with this filter. Try another district or category.",
+    "সুন্দরবন ও নদীর দেশ": "Land of the Sundarbans and rivers",
+    "রাজধানী ও আশপাশের ঐতিহ্য": "The capital and nearby heritage",
+    "সমুদ্র, পাহাড় আর দ্বীপ": "Sea, hills and islands",
+    "আম, রেশম আর প্রাচীন নগরী": "Mango, silk and ancient cities",
+    "নদী-খালের ভেনিস": "Venice of rivers and canals",
+    "চা বাগান ও হাওরের দেশ": "Land of tea gardens and haors",
+    "বাংলাদেশের সব ভ্রমণ গাইড এক পেজে — দর্শনীয় স্থান, জেলা গাইড আর হোটেলের পোস্ট। নাম লিখে খুঁজুন, বিভাগ বা ক্যাটাগরি পছন্দ করুন, কিংবা এলোমেলো ঘুরে নতুন জায়গা আবিষ্কার করুন।":
+        "All Bangladesh travel guides on one page — places to visit, district guides and hotel posts. Search by name, choose a division or category, or browse to discover a new place.",
+    "২৮২টি জায়গার গাইড": "Guides to 282 places",
+    "৬৪ জেলার পূর্ণ গাইড": "Full guides to 64 districts",
+    "ফোন নম্বর ও ভাড়াসহ": "With phone numbers and rates",
+    "সময়সূচি, স্টপেজ ও ভাড়া": "Timetables, stops and fares",
+    "১১৪টি পাঠক-পছন্দের গাইড": "114 reader-favourite guides",
+    "› এক্সপ্লোর": "› Explore",
 }
 PHRASES.update(COMMON_PHRASES)
 
@@ -2141,24 +2167,96 @@ def english_summary_block(bn_rel, prefix):
     facts_html = "".join(
         f'<li><strong>{k}:</strong> {v}</li>' for k, v in facts)
     bangla_url = f"{prefix}posts/{slug}"
+    if category == "হোটেল ও রিসোর্ট" or slug.endswith("-hotels"):
+        covers = ["Hotel and resort names, addresses and phone numbers",
+                  "Approximate room rates — call to verify before booking",
+                  "How to avoid advance-money fraud"]
+    elif slug.endswith("-parks"):
+        covers = ["Parks and recreation spots", "What to do there",
+                  "How to get there and approximate costs"]
+    elif category == "বিশ্বভ্রমণ":
+        covers = ["Places to see", "How to get there from Bangladesh",
+                  "Approximate budget and rules to verify"]
+    elif category == "ভ্রমণ টিপস":
+        covers = ["Practical planning notes", "Approximate costs",
+                  "Safety and verification tips"]
+    else:
+        covers = ["Main places to visit", "How to get there",
+                  "Where to stay and what to eat",
+                  "Approximate budget and best time to visit"]
+    if bn_rel in _EN_WARNINGS:
+        covers = ["Current closure / restriction warning",
+                  "Why you should not go or book now",
+                  "Check the latest district notice before planning"]
+    covers_html = "".join(f"<li>{c}</li>" for c in covers)
     return (
-        '<section class="en-summary" lang="en" '
-        'style="border:1px solid #c9d8ee;background:#f2f7ff;border-radius:14px;'
-        'padding:18px 20px;margin:22px auto;max-width:860px">'
-        '<h2 style="margin:0 0 8px">English summary</h2>'
-        f'<p style="margin:0 0 10px">{summary} Prices, routes and opening '
+        '<section class="en-summary" lang="en">'
+        '<h2>English summary</h2>'
+        f'<p>{summary} Prices, routes and opening '
         'times can change, so please verify the latest information before '
         'you travel.</p>'
-        f'<ul style="margin:0 0 12px;padding-left:20px">{facts_html}</ul>'
-        '<p style="margin:0 0 12px">The full guide below is written in '
-        'Bangla. It can be machine-translated automatically (Google '
-        'Translate) after you accept cookies or tap "Translate this page" '
-        'below, or you can read the original:</p>'
-        f'<p style="margin:0"><a href="{bangla_url}" '
+        f'<ul>{facts_html}</ul>'
+        '<h3>What the full guide covers</h3>'
+        f'<ul>{covers_html}</ul>'
+        '<p>This English page is a checked summary. The complete, '
+        'detailed guide is written in Bangla — no half-translated text '
+        'is shown here. You can read the original, or use your '
+        'browser\'s translate feature on it:</p>'
+        f'<p><a href="{bangla_url}" '
         'style="display:inline-block;background:#0d47a1;color:#fff;'
         'padding:10px 18px;border-radius:999px;text-decoration:none;'
         'font-weight:700">Read full guide in Bangla →</a></p>'
         '</section>\n')
+
+
+
+def english_district_summary(bn_rel, prefix):
+    """জেলা/বিভাগ EN পেজে পরিষ্কার English summary (আধা-অনুবাদ নয়)।"""
+    if bn_rel.startswith("districts/") and bn_rel != "districts/index.html":
+        slug = bn_rel[len("districts/"):-5]; place = _slug_title(slug)
+        bangla_url = f"{prefix}districts/{slug}"
+        intro = (f"{place} district in Bangladesh — this page collects the "
+                 f"{place} travel guide, places to visit, hotels and "
+                 "transport information in one place.")
+        covers = [f"{place} district travel guide",
+                  "Places to visit in the district",
+                  "Hotels and resorts with phone numbers",
+                  "How to get there and approximate costs"]
+    elif bn_rel.startswith("divisions/") and bn_rel != "divisions/index.html":
+        slug = bn_rel[len("divisions/"):-5]; place = _slug_title(slug)
+        bangla_url = f"{prefix}divisions/{slug}"
+        intro = (f"{place} Division in Bangladesh — district guides, "
+                 "places to visit, hotels and transport information.")
+        covers = ["District travel guides in this division",
+                  "Places to visit", "Hotels and resorts",
+                  "Transport and approximate costs"]
+    else:
+        return ""
+    if bn_rel in _EN_WARNINGS:
+        intro = re.sub(r"<[^>]+>", "", _EN_WARNINGS[bn_rel][2])
+    covers_html = "".join(f"<li>{c}</li>" for c in covers)
+    return ('<section class="en-summary" lang="en">'
+            '<h2>English summary</h2>'
+            f'<p>{intro} Prices, routes and opening times can change, '
+            'so please verify the latest information before you travel.</p>'
+            '<h3>What you will find here</h3>'
+            f'<ul>{covers_html}</ul>'
+            '<p>This English page is a checked summary. The complete, '
+            'detailed guide is written in Bangla — no half-translated '
+            'text is shown here.</p>'
+            f'<p><a href="{bangla_url}" style="display:inline-block;'
+            'background:#0d47a1;color:#fff;padding:10px 18px;'
+            'border-radius:999px;text-decoration:none;font-weight:700">'
+            'Read full guide in Bangla →</a></p></section>\n')
+
+
+def _is_summary_page(bn_rel):
+    if bn_rel.startswith("posts/") and bn_rel.endswith(".html"):
+        slug = bn_rel[len("posts/"):-5]
+        return slug != "index" and not slug.startswith("category-")
+    if bn_rel.startswith(("districts/", "divisions/")):
+        return not bn_rel.endswith("index.html")
+    return False
 
 
 def mirror_page(bn_rel):
@@ -2285,19 +2383,128 @@ def mirror_page(bn_rel):
                               _warn + '<article class="guide-article">', 1)
         elif "</main>" in txt:
             txt = txt.replace("</main>", _warn + "</main>", 1)
-    # English পোস্টে English summary + "Read full guide in Bangla" বাটন
-    _summary = english_summary_block(bn_rel, prefix)
-    if _summary:
+    # English summary page (2026-12-26, user: accurate translation):
+    # পোস্ট/জেলা/বিভাগ EN পেজে বাংলা body-র আধা-অনুবাদ নয় — যাচাই করা
+    # English summary + key facts + বাংলা মূল গাইডের লিংক। Cover ছবি থাকে।
+    _summary = english_summary_block(bn_rel, prefix) or \
+        english_district_summary(bn_rel, prefix)
+    if _summary and _is_summary_page(bn_rel):
+        def _article_repl(m):
+            img_m = re.search(r"<img\b[^>]*>", m.group(2))
+            cover = ""
+            if img_m and _en_title:
+                import html as _html
+                img = re.sub(r'\balt="[^"]*"',
+                             'alt="' + _html.escape(
+                                 _en_title.split(" | ")[0], quote=True) + '"',
+                             img_m.group(0), count=1)
+                cover = f"<figure>{img}</figure>"
+            return m.group(1) + cover + _summary + m.group(3)
+        txt, _n = re.subn(
+            r'(<article class="guide-article">)(.*?)(</article>)',
+            _article_repl, txt, count=1, flags=re.S)
+        if not _n and "</main>" in txt:
+            txt = txt.replace("</main>", _summary + "</main>", 1)
+        # বাংলা heading-এর TOC English summary পেজে থাকবে না
+        txt = re.sub(r'<div class="toc-share">.*?</div>\s*(?=<article)',
+                     "", txt, count=1, flags=re.S)
+    elif _summary:
         if '<article class="guide-article">' in txt:
             txt = txt.replace('<article class="guide-article">',
                               _summary + '<article class="guide-article">', 1)
         elif "</main>" in txt:
             txt = txt.replace("</main>", _summary + "</main>", 1)
+
+    # Card title/excerpt: বাংলা রয়ে গেলে slug থেকে পরিষ্কার English
+    # (guide-card, related-card — সব EN পেজে, আধা-অনুবাদ নয়)
+    import html as _html2
+    def _card_title(m):
+        slug = m.group(2).rstrip("/").rsplit("/", 1)[-1]
+        if slug.endswith(".html"):
+            slug = slug[:-5]
+        title = english_title(f"posts/{slug}.html") or _slug_title(slug)
+        return m.group(1) + _html2.escape(title.split(" | ")[0]) + m.group(4)
+    txt = re.sub(r'(<h3><a href="([^"]*posts/[^"]+)">)(.*?)(</a></h3>)',
+                 _card_title, txt, flags=re.S)
+    def _related_title(m):
+        slug = m.group(2).rstrip("/").rsplit("/", 1)[-1]
+        if slug.endswith(".html"):
+            slug = slug[:-5]
+        title = english_title(f"posts/{slug}.html") or _slug_title(slug)
+        return (m.group(1) + _html2.escape(title.split(" | ")[0]) +
+                m.group(4))
+    txt = re.sub(r'(<a class="related-card" href="([^"]+)">.*?'
+                 r'<span class="related-title">)(.*?)(</span>)',
+                 _related_title, txt, flags=re.S)
+    # card excerpt-এ বাংলা থাকলে English description
+    def _card_excerpt(m):
+        if not _BN_RE.search(re.sub(r"<[^>]+>", "", m.group(3))):
+            return m.group(0)
+        slug = m.group(2).rstrip("/").rsplit("/", 1)[-1]
+        if slug.endswith(".html"):
+            slug = slug[:-5]
+        desc = english_desc(f"posts/{slug}.html",
+                            english_title(f"posts/{slug}.html") or slug)
+        return m.group(1) + _html2.escape(desc) + m.group(4)
+    txt = re.sub(r'(<h3><a href="([^"]*posts/[^"]+)">.*?</a></h3><p>)(.*?)(</p>)',
+                 _card_excerpt, txt, flags=re.S)
+
+    # guide-card (thumb link + plain h3 + excerpt) ও read-mini/latest-strip
+    def _slug_of(href):
+        slug = href.split("#")[0].split("?")[0].rstrip("/").rsplit("/", 1)[-1]
+        return slug[:-5] if slug.endswith(".html") else slug
+    def _guide_card(m):
+        slug = _slug_of(m.group(2))
+        title = english_title(f"posts/{slug}.html") or _slug_title(slug)
+        desc = english_desc(f"posts/{slug}.html", title)
+        return (m.group(1) + _html2.escape(title.split(" | ")[0]) +
+                m.group(4) + _html2.escape(desc) + m.group(6))
+    txt = re.sub(r'(<a class="guide-thumb" href="([^"]+)">.*?</a>'
+                 r'<div class="guide-body">.*?<h3>)(.*?)(</h3><p>)(.*?)(</p>)',
+                 _guide_card, txt, flags=re.S)
+    def _mini_card(m):
+        slug = _slug_of(m.group(2))
+        title = english_title(f"posts/{slug}.html") or _slug_title(slug)
+        return m.group(1) + _html2.escape(title.split(" | ")[0]) + m.group(4)
+    txt = re.sub(r'(<a class="(?:read-mini|latest-strip-card)" href="([^"]+)">.*?'
+                 r'<span class="(?:read-mini|latest-strip)-title">)(.*?)(</span>)',
+                 _mini_card, txt, flags=re.S)
+    # district/division card sub-line-এ বাংলা থাকলে English বাক্য
+    txt = re.sub(r'(<p class="district-posts-sub">)[^<]*[\u0980-\u09FF][^<]*(</p>)',
+                 r'\g<1>Places to visit, the district guide and hotel posts '
+                 r'in one place — click any card to open the full post.\g<2>',
+                 txt)
+
+    # তালিকা-লিংক: <a href="slug">বাংলা শিরোনাম</a> -> English শিরোনাম
+    _post_slugs = {f.stem for f in (ROOT / "content" / "posts").glob("*.md")}
+    def _list_link(m):
+        slug = _slug_of(m.group(2))
+        if slug not in _post_slugs or not _BN_RE.search(m.group(3)):
+            return m.group(0)
+        title = english_title(f"posts/{slug}.html") or _slug_title(slug)
+        return m.group(1) + _html2.escape(title.split(" | ")[0]) + m.group(4)
+    txt = re.sub(r'(<a href="([^"]+)">)([^<]*[\u0980-\u09FF][^<]*)(</a>)',
+                 _list_link, txt)
+    for _bn_cat, _en_cat in _CATEGORY_EN.items():
+        txt = txt.replace(f">{_bn_cat}<", f">{_en_cat}<")
+    txt = txt.replace(">⭐ জনপ্রিয়<", ">⭐ Popular<")
+    txt = txt.replace('>পড়ুন →<', '>Read →<')
+    txt = txt.replace('aria-label="এই পোস্টে লাইক দিন"',
+                      'aria-label="Like this post"')
+    # alt-এ বাংলা থাকলে পেজের English শিরোনাম (ভাঙা মিশ্র alt নয়)
+    if _en_title:
+        def _alt_clean(m):
+            if _BN_RE.search(m.group(1)):
+                return ('alt="' + _html2.escape(
+                    _en_title.split(" | ")[0], quote=True) + '"')
+            return m.group(0)
+        txt = re.sub(r'alt="([^"]*)"', _alt_clean, txt)
+
     # machine-translation নোট (অডিট ২০২৬-১২-২৫): যেসব EN পেজের লম্বা
     # body Google Translate-এ অনুবাদ হয়, সেখানে দৃশ্যমান নোট + স্পষ্ট
     # Translate বোতাম (সম্মতির আগে googtrans কুকি বসে না — en-auto.js)।
     # স্থির-English trust পেজে এই নোট লাগবে না।
-    if bn_rel not in TRUST_EN_ARTICLES and "</main>" in txt:
+    if bn_rel not in TRUST_EN_ARTICLES and not _is_summary_page(bn_rel) and "</main>" in txt:
         mt_note = (
             '<div class="container" style="margin:18px auto 6px">'
             '<p class="notranslate" translate="no" style="background:#eef4ff;'
