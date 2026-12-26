@@ -4,6 +4,8 @@ category: "জেলা গাইড"
 district: "ফেনী"
 date: 2026-11-28
 description: "ফেনী জেলার দর্শনীয় স্থান: মুহুরী প্রজেক্ট, বিজয় সিংহ দিঘি, শমসের গাজীর ইতিহাস, যাতায়াত, খরচ ও হোটেলসহ সব দরকারি তথ্য।"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Feni_Chadgaji_MG_3813.jpg?width=900"
+cover_credit: "ছাগলনাইয়ার চাঁদগাজী ভূঁইয়া মসজিদ, ফেনী — ছবি: Kazi Rashed Abdallah, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Feni_Chadgaji_MG_3813.jpg)"
 popular: false
 draft: false
 ---
