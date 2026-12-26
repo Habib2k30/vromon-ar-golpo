@@ -1038,6 +1038,19 @@
   /* ---------- ইভেন্ট ---------- */
   function init() {
     if (!$("tgList")) return;
+    // সংখ্যার ব্যাখ্যা: এই তালিকায় বন্ধ/নিষেধাজ্ঞার জায়গাও আছে (আগে ঘোরা
+    // থাকলে টিকের জন্য); 'আজ কোথায় যাব?' সাজেশনে সেগুলো বাদ — তাই সংখ্যা
+    // আলাদা। HTML-এ নোট থাকলে আবার যোগ করা হয় না।
+    if (!$("tgCountNote")) {
+      var allNote = document.querySelector(".tg-all-note p");
+      if (allNote) {
+        var span = document.createElement("span");
+        span.id = "tgCountNote";
+        span.innerHTML = "<br>বন্ধ/নিষেধাজ্ঞার জায়গা (সাজেক ও বান্দরবান) এই তালিকায় আছে শুধু আগে ঘোরা থাকলে টিক দেওয়ার জন্য — তাই " +
+          "<a href=\"where-today\">‘আজ কোথায় যাব?’</a>-এর এখন-যাওয়ার সাজেশনের সংখ্যা এর চেয়ে কম।";
+        allNote.appendChild(span);
+      }
+    }
     loadLocal();
     var input = $("tgCustomName");
     if (input) input.value = state.customName;

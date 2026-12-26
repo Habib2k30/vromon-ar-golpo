@@ -138,8 +138,6 @@ draft: false
 
 ভ্রমণ আর গল্পের এই তালিকা থেকে নিজের সময় আর বাজেট অনুযায়ী একটা বেছে নিন — শহরের ভেতরে হালকা বিকেল চাইলে দিয়াবাড়ি বা উদ্ভিদ উদ্যান, ফুল আর গ্রামের হাওয়া চাইলে গোলাপ গ্রাম-বিরুলিয়া, নদী চাইলে মৈনট ঘাট, আর সাজানো সবুজে পরিবারের পিকনিক চাইলে জিন্দা পার্ক।
 
-*English/Banglish search: Dhaka picnic spot, day out near Dhaka, picnic spot near Dhaka, Golap Gram Sadullapur, Birulia Savar, Moinot Ghat Dohar mini Cox's Bazar, Zinda Park Rupganj, National Botanical Garden Mirpur, Diabari Uttara kashful, Jahangirnagar University migratory birds, Purbachal 300 feet Balu river — Dhakar ashepashe picnic er jayga, ekdiner day out Dhaka.*
-
 ## খরচের ধারণা
 
 জনপ্রতি হিসাব, সাধারণ বাস/মেট্রোতে যাওয়া-আসা ধরে। খাবারের খরচে দুপুরের খাবার ও হালকা নাশতা ধরা হয়েছে — নিজের খাবার নিলে এই খরচ কমবে, দোকানে খেলে বাড়তে পারে।

@@ -381,6 +381,18 @@
       dateEl.value = isoDate(d);
     });
   }
+  // সংখ্যার ব্যাখ্যা: এখানে শুধু এখন যাওয়ার সাজেশন (বন্ধ সাজেক ও
+  // বান্দরবান বাদ), ভ্রমণ গ্রেডে সব জায়গা (আগে ঘোরা থাকলে টিকের জন্য) —
+  // তাই দুই পেজের সংখ্যা আলাদা। HTML-এ নোট থাকলে আবার যোগ করা হয় না।
+  if (!document.getElementById("whereCountNote")) {
+    var note = document.createElement("p");
+    note.className = "where-note";
+    note.id = "whereCountNote";
+    note.innerHTML = "ℹ️ এখানে শুধু এখন যাওয়ার সাজেশন — বন্ধ সাজেক ও নিষেধাজ্ঞার বান্দরবান বাদ দেওয়া হয়েছে। " +
+      "<a href=\"travel-grade\">ভ্রমণ গ্রেডের</a> তালিকায় ওই জায়গাগুলোসহ সব জায়গাই আছে (আগে ঘোরা থাকলে টিক দেওয়ার জন্য), তাই সেখানকার সংখ্যা এখানকার চেয়ে বেশি।";
+    var anchor = document.querySelector(".where-note") || out;
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(note, anchor.nextSibling);
+  }
   // পেজ খুললেই ডিফল্ট সাজেশন দেখাও (স্ক্রল ছাড়া)
   suggest(false);
 })();

@@ -2,5 +2,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /content/
+Disallow: /js/admin-posts.js
+Disallow: /js/admin-stats.js
 
 Sitemap: https://vromonargolpo.com/sitemap.xml

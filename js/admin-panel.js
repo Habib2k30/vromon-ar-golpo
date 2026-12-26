@@ -265,8 +265,39 @@
     }
   }
 
+  // Scheduled/draft পোস্ট public JS-এ থাকে না (leak fix 2026-12-26);
+  // token থাকলে GitHub থেকে frontmatter পড়ে তালিকায় যোগ হয়।
+  var scheduledLoaded = false;
+  function loadScheduledPosts() {
+    if (scheduledLoaded || !token()) return;
+    scheduledLoaded = true;
+    var known = {};
+    (window.ADMIN_POSTS || []).forEach(function (x) { known[x.slug] = 1; });
+    gh("content/posts?ref=" + BRANCH).then(function (items) {
+      var missing = (Array.isArray(items) ? items : [])
+        .filter(function (i) { return /\.md$/.test(i.name) && !known[i.name.replace(/\.md$/, "")]; });
+      return Promise.all(missing.map(function (i) {
+        return getFile("content/posts/" + i.name).then(function (f) {
+          var head = f.text.slice(0, 2000);
+          function fm(k) { var m = head.match(new RegExp("^" + k + ":\\s*(.+)$", "m"));
+            return m ? m[1].trim().replace(/^["']|["']$/g, "") : ""; }
+          return { slug: i.name.replace(/\.md$/, ""), title: fm("title") || i.name,
+            category: fm("category"), district: fm("district"),
+            date: fm("date").slice(0, 10), draft: fm("draft"), published: fm("published") };
+        }).catch(function () { return null; });
+      }));
+    }).then(function (extra) {
+      extra = (extra || []).filter(Boolean);
+      if (!extra.length) return;
+      window.ADMIN_POSTS = extra.concat(window.ADMIN_POSTS || [])
+        .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+      renderDash(); renderPosts();
+    }).catch(function () { scheduledLoaded = false; });
+  }
+
   // ---------- পোস্ট তালিকা ----------
   function renderPosts() {
+    loadScheduledPosts();
     var q = ($("apPostSearch").value || "").trim().toLowerCase();
     var cat = $("apPostCat").value, dist = $("apPostDist").value;
     var posts = (window.ADMIN_POSTS || []).filter(function (p) {

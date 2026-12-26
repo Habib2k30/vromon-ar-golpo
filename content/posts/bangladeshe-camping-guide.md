@@ -14,8 +14,6 @@ draft: false
 
 তাই এই গাইডে শুধু সেই জায়গাগুলোর কথাই রাখা হয়েছে, যেখানে আয়োজক বা ক্যাম্পসাইটের মাধ্যমে তাঁবুতে থাকার ব্যবস্থা আছে বলে একাধিক সূত্রে জানা গেছে। কোথায় কার অনুমতি লাগবে, আনুমানিক খরচ কেমন, কোন মৌসুম ভালো আর কী কী সাবধানতা মানতে হবে — সব একসাথে সাজিয়ে দিলাম। দামগুলো আনুমানিক; বুকিংয়ের আগে অবশ্যই যাচাই করে নিন।
 
-*English/Banglish search: Bangladesh camping guide, camping in Bangladesh, tent camping Bangladesh, Mohamaya Lake camping, Sonadia Island camping, Nijhum Dwip camping, Sreemangal tea garden camping, Bangladeshe camping kothay kora jay, tabu vara koto.*
-
 ![মহামায়া লেক, মীরসরাই](https://commons.wikimedia.org/wiki/Special:FilePath/Mohamaya_Lake1.jpg?width=900)
 *ছবি: Kishorsopnoneel, Wikimedia Commons — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mohamaya_Lake1.jpg)*
 

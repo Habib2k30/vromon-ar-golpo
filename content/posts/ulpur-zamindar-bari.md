@@ -5,7 +5,7 @@ district: "গোপালগঞ্জ"
 date: 2026-12-10
 description: "গোপালগঞ্জ সদরের উলপুর জমিদার বাড়ি: একশ শরিকের বাড়ির ইতিহাস, টিকে থাকা দোতলা ভবন ও দিঘি, কীভাবে যাবেন ও আনুমানিক খরচ।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Gopalganj_District_locator_map.svg?width=900"
-cover_credit: "বাংলাদেশের মানচিত্রে গোপালগঞ্জ জেলার অবস্থান (উলপুর জমিদার বাড়ির মুক্ত লাইসেন্সের ছবি পাওয়া যায়নি) — ছবি: Nafsadh, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gopalganj_District_locator_map.svg)"
+cover_credit: "বাংলাদেশের মানচিত্রে গোপালগঞ্জ জেলার অবস্থান — ছবি: Nafsadh, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Gopalganj_District_locator_map.svg)"
 popular: false
 draft: false
 ---

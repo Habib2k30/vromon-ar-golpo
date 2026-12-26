@@ -1031,7 +1031,7 @@ def post_cards(items, prefix="", strip_pool=None, lazy_after=None):
                 + "<noscript><ul>" + noscript + "</ul></noscript>"
                 + '<div class="explore-more-wrap"><button type="button" '
                   'class="btn btn-primary" data-lazy-more>আরও দেখুন ↓</button></div>'
-                + f'<script src="{script_prefix}js/card-lazy.js?v=20261226audit1" defer></script>'
+                + f'<script src="{script_prefix}js/card-lazy.js?v=20261226audit2" defer></script>'
                 + "</div>")
     if not strip_pool:
         return '<div class="card-grid">' + "".join(out) + "</div>"
@@ -1701,17 +1701,18 @@ def profile_page():
         encoding="utf-8")
     for x in admin_posts:
         x.pop("cover", None)
-    (ROOT / "js" / "admin-posts.js").write_text(
-        "// অ্যাডমিন প্যানেলের পোস্ট তালিকা — tools/build_posts.py দিয়ে তৈরি\n"
-        "window.ADMIN_POSTS = " + json.dumps(admin_posts, ensure_ascii=False) + ";\n",
-        encoding="utf-8")
-    # নোটিফিকেশন বেলের fallback: সর্বশেষ ১০টি লাইভ পোস্টই শুধু —
-    # scheduled/draft পোস্ট আগেভাগে বেরোবে না (audit 2026-12-26 leak fix)
+    # Public file-এ শুধু লাইভ পোস্ট (audit 2026-12-26 leak fix):
+    # scheduled/draft-এর title/slug/date public JS-এ থাকবে না;
+    # অ্যাডমিন প্যানেল token দিয়ে GitHub থেকে সেগুলো পড়ে নেয়।
     import datetime as _dt
     _now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=6))).strftime("%Y-%m-%dT%H:%M")
     _live = [x for x in admin_posts
              if str(x.get("draft", "")).lower() != "true"
              and (x.get("published") or x.get("date") or "")[:16] <= _now]
+    (ROOT / "js" / "admin-posts.js").write_text(
+        "// লাইভ পোস্ট তালিকা — tools/build_posts.py দিয়ে তৈরি\n"
+        "window.ADMIN_POSTS = " + json.dumps(_live, ensure_ascii=False) + ";\n",
+        encoding="utf-8")
     (ROOT / "js" / "latest-updates.js").write_text(
         "// সর্বশেষ পোস্ট — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
         "window.LATEST_UPDATES = " + json.dumps(_live[:10], ensure_ascii=False) + ";\n",
@@ -2872,7 +2873,7 @@ def english_post_page(p, meta):
 </div></footer>
 <script src="../../js/auth.js?v=20261221postrating" defer></script>
 <script src="../../js/post-rating.js?v=20261221postrating" defer></script>
-<script src="../../js/post-share.js?v=20261226audit1" defer></script>
+<script src="../../js/post-share.js?v=20261226audit2" defer></script>
 </body>
 </html>"""
 
@@ -6253,7 +6254,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261226audit1", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261226audit2", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6296,7 +6297,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261226audit1", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261226audit2", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6789,13 +6790,13 @@ def seo_finalize(posts):
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261226audit1" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261226audit2" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261226audit1" defer></script></body>', 1)
+                    f'?v=20261226audit2" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
         if not _base.startswith("/smart-tools"):
@@ -6807,7 +6808,7 @@ def seo_finalize(posts):
             _pm = re.search(r'<script[^>]*?(?:src|data-lazy-src)="([^"]*?)js/tips\.js\?v=[^"]*"', txt)
             _pp = _pm.group(1) if _pm else "../" * rel.count("/")
             _ptag = (f'<script type="text/plain" data-lazy-src="{_pp}js/popups.js'
-                     f'?v=20261226audit1" data-lazy-mode="idle" '
+                     f'?v=20261226audit2" data-lazy-mode="idle" '
                      f'data-lazy-delay="1200"></script>')
             if "</body>" in txt:
                 txt = txt.replace("</body>", _ptag + "</body>", 1)
@@ -6840,17 +6841,10 @@ def seo_finalize(posts):
     # robots.txt — sitemap লাইনসহ পরিষ্কার
     (ROOT / "robots.txt").write_text(
         "# ভ্রমণ আর গল্প — vromonargolpo.com\n"
-        "User-agent: *\nAllow: /\nDisallow: /admin/\n\n"
+        "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /content/\nDisallow: /js/admin-posts.js\nDisallow: /js/admin-stats.js\n\n"
         f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-    # sitemap: lastmod ছাড়া URL-এ সর্বশেষ আপডেটের তারিখ (2026-12-22 SEO
-    # ফিক্সে সব পেজ ছোঁয়া হয়েছে; নতুন পোস্ট এলে তার তারিখই বড় হবে)
-    _smf = ROOT / "sitemap.xml"
-    if _smf.exists():
-        _sm = _smf.read_text(encoding="utf-8")
-        _fill = max(latest or "", "2026-12-22")
-        _sm = re.sub(r"(<url><loc>[^<]+</loc>)(</url>)",
-                     r"\g<1><lastmod>" + _fill + r"</lastmod>\g<2>", _sm)
-        _smf.write_text(_sm, encoding="utf-8")
+    # sitemap lastmod: শুধু জানা আসল তারিখই থাকবে (audit 2026-12-26);
+    # অজানা পেজে build-date বসালে Google lastmod বিশ্বাস করে না।
     # IndexNow key ফাইল (Bing/Yandex দ্রুত জানতে পারে; Google IndexNow নেয় না)
     (ROOT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
     print(f"seo finalize: {changed} pages patched, latest post {latest}")
@@ -7023,7 +7017,7 @@ def main():
         (OUT / f"{p['slug']}.html").write_text(
             shell(post_seo_title(p), post_meta_desc(p), main_html, p["slug"], jsonld=post_ld, image=_img,
                   keywords=post_keywords(p), extra_head=_hreflang,
-                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261226audit1" defer></script>\n'),
+                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261226audit2" defer></script>\n'),
             encoding="utf-8")
 
     en_count = build_english_posts(posts, en_posts)

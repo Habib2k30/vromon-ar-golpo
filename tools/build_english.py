@@ -1379,6 +1379,186 @@ QUIZ_CONTACT_PHRASES = {
 }
 PHRASES.update(QUIZ_CONTACT_PHRASES)
 
+# অডিট ২০২৬-১২-২৬: সাধারণ heading/বাক্য পুরোপুরি English — শব্দ ধরে
+# ধরে বদলালে "Booking or অগ্রিম taka দেবেন না" / "Dhaka from How to
+# get there" জাতীয় ভাঙা মিশ্র লেখা হতো। এখানে শুধু সাইটে বারবার
+# আসা heading, হোটেলের boilerplate আর সাজেক/বান্দরবান সতর্কতা
+# হুবহু অর্থে দেওয়া; বাকি লম্বা বাংলা বাক্য নিচের guard-এ অক্ষত
+# বাংলায় থাকে (Google Translate পুরো বাক্য অনুবাদ করবে) — ভুয়া
+# আংশিক অনুবাদ নয়।
+COMMON_PHRASES = {
+    # বারবার আসা গাইড heading
+    "কাজে লাগবে এমন কিছু টিপস": "Useful tips",
+    "কিছু দরকারি টিপস": "Some useful tips",
+    "ঘুরে দেখার জায়গাগুলো": "Places to visit",
+    "জায়গাগুলো একে একে": "The places, one by one",
+    "পার্কগুলো একে একে": "The parks, one by one",
+    "পার্কগুলো বিস্তারিত": "Parks in detail",
+    "বিদায়ের আগে": "Before you leave",
+    "কোন সময়ে গেলে সবচেয়ে ভালো": "Best time to go",
+    "কখন যাবেন": "When to go",
+    "কী খাবেন": "What to eat",
+    "কোথায় কোথায় ঘুরবেন": "Where to go",
+    "কীভাবে যাবেন, কখন যাবেন": "How to get there & when to go",
+    "কী দেখবেন, কী করবেন": "What to see & do",
+    "কী দেখবেন ও করবেন:": "What to see & do:",
+    "কী দেখবেন/করবেন:": "What to see & do:",
+    "টিপস ও সতর্কতা": "Tips & warnings",
+    "ঘোরার নিয়ম ও সতর্কতা": "Rules & warnings for visiting",
+    "সবার আগে সতর্কতা": "Warning first",
+    "ব্যবহারিক সতর্কতা": "Practical warnings",
+    "ব্যবহারিক নোট:": "Practical note:",
+    "⚠️ আগে এই সতর্কতাগুলো জানুন": "⚠️ Read these warnings first",
+    "শহরের ভেতরে যাতায়াত": "Getting around the city",
+    "জেলাভিত্তিক দর্শনীয় স্থান": "Places to visit by district",
+    "জেলা অনুযায়ী যা যা দেখবেন": "What to see, by district",
+    "খরচের ধারণা (জনপ্রতি, আনুমানিক)": "Cost estimate (per person, approximate)",
+    "খরচের হিসাব (আনুমানিক)": "Cost breakdown (approximate)",
+    "খরচের হিসাব এক নজরে": "Cost breakdown at a glance",
+    "খরচের হিসাব": "Cost breakdown",
+    "খরচের খাত": "Cost item",
+    "দুই দিনের সম্ভাব্য রূপরেখা": "Possible two-day itinerary",
+    "ভিসা — যাওয়ার আগেই যা জানতে হবে": "Visa — what to know before you go",
+    "সাধারণ প্রশ্ন": "Common questions",
+    "ইতিহাস ও পরিচয়:": "History & background:",
+    "ইতিহাস ও পটভূমি:": "History & background:",
+    "বাসে (সবচেয়ে সহজ)": "By bus (easiest)",
+    "ট্রেনে (সবচেয়ে আরামদায়ক)": "By train (most comfortable)",
+    "ট্রেনে (বিকল্প পথ)": "By train (alternative route)",
+    "বাসে": "By bus", "ট্রেনে": "By train",
+    "এই এলাকার সব হোটেল →": "All hotels in this area →",
+    "হোটেল ও রিসোর্ট পেজ": "Hotels & resorts page",
+    "ফেসবুক পেজ": "Facebook Page",
+    "দাম ফোনে যাচাই করুন": "Verify the price by phone",
+    "ছাড়ার জায়গা": "Departure point",
+    "🚉 ছাড়ে:": "🚉 Departs:",
+    "বাংলাদেশের সেরা ১০টি ভ্রমণ স্থান": "Top 10 places to visit in Bangladesh",
+    "এসি ভাড়া নিশ্চিত জানা নেই": "AC fare not confirmed",
+    "এসি বার্থ": "AC berth",
+    "সাজেক ভ্যালি এখন বন্ধ": "Sajek Valley is closed now",
+    # নিষেধাজ্ঞা/নিরুৎসাহের parenthetical (heading-এর শেষে আসে)
+    "(নিষেধাজ্ঞা/নিরুৎসাহ উঠলে — এখন যাবেন না, বুকিং করবেন না)":
+        "(only if the restriction/discouragement is lifted — do not go or book now)",
+    "(নিষেধাজ্ঞা/নিরুৎসাহ উঠলে — এখন যাবেন না)":
+        "(only if the restriction/discouragement is lifted — do not go now)",
+    "(নিষেধাজ্ঞা/নিরুৎসাহ উঠলে)":
+        "(only if the restriction/discouragement is lifted)",
+    "(নিষেধাজ্ঞা/নিরুৎসাহের এলাকা ছাড়া — ওদিকে বুকিং/অগ্রিম নয়)":
+        "(except restricted/discouraged areas — do not book or pay in advance for those)",
+    "(সাজেক ছাড়া — সাজেক বন্ধ, সেখানে বুকিং/অগ্রিম নয়)":
+        "(except Sajek — Sajek is closed, do not book or pay in advance there)",
+    # সাজেক / বান্দরবান সতর্কতা — হুবহু, তারিখসহ (কমাবেন না)
+    "⚠️ সাজেক পর্যটকদের জন্য বন্ধ (পরবর্তী নির্দেশ না দেওয়া পর্যন্ত) — বুকিং বা অগ্রিম টাকা দেবেন না, যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।":
+        "⚠️ Sajek is closed to tourists (until further notice) — do not book or pay in advance; check the latest district administration notice before travelling.",
+    "⚠️ সাজেক বর্তমানে পর্যটকদের জন্য বন্ধ (২২ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত, রাঙামাটি জেলা প্রশাসন) — বুকিং/অগ্রিম পাঠাবেন না, যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন।":
+        "⚠️ Sajek is currently closed to tourists (from 22 October 2026 until further notice, Rangamati district administration) — do not book or send advance money; check the latest district administration notice before travelling.",
+    "সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।":
+        "As Sajek is closed, no phone number is given — do not book or send advance money.",
+    "মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।":
+        "Mobile:** As Sajek is closed, no phone number is given — do not book or send advance money.",
+    "বন্ধ/নিরুৎসাহ বহাল থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।":
+        "As the closure/discouragement remains in force, no phone number is given — do not book or send advance money.",
+    "মোবাইল:** বন্ধ/নিরুৎসাহ বহাল থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।":
+        "Mobile:** As the closure/discouragement remains in force, no phone number is given — do not book or send advance money.",
+    "সাজেক যাবেন না:": "Do not go to Sajek:",
+    "সাজেক যাবেন না:**": "Do not go to Sajek:**",
+    "সাজেক ভ্যালি ২২ অক্টোবর ২০২৬ থেকে পর্যটকদের জন্য বন্ধ আছে — পরবর্তী নির্দেশ না দেওয়া পর্যন্ত।":
+        "Sajek Valley has been closed to tourists since 22 October 2026 — until further notice.",
+    "সাজেক বন্ধ:** সাজেক ভ্যালি রাঙ্গামাটি জেলায়, আর ২২ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত পর্যটকদের জন্য বন্ধ আছে।":
+        "Sajek is closed:** Sajek Valley is in Rangamati district, and has been closed to tourists from 22 October 2026 until further notice.",
+    "জরুরি সতর্কতা:** সাজেক ভ্যালি ২২ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত পর্যটকদের জন্য বন্ধ আছে বলে জেলা প্রশাসনের নির্দেশনায় জানা যায়।":
+        "Urgent warning:** According to the district administration's instruction, Sajek Valley is closed to tourists from 22 October 2026 until further notice.",
+    "আর সাজেক ভ্যালি ২২ অক্টোবর ২০২৬ থেকে পর্যটকদের জন্য বন্ধ আছে — পরবর্তী নির্দেশ না দেওয়া পর্যন্ত।":
+        "And Sajek Valley has been closed to tourists since 22 October 2026 — until further notice.",
+    "এই জায়গাটি সেই এলাকার মধ্যে পড়ে — এখন যাওয়ার পরিকল্পনা, বুকিং বা অগ্রিম টাকা দেবেন না।":
+        "This place falls within that area — do not plan to go there, book, or pay any advance money now.",
+    "⛔ সতর্কতা — এখন যাবেন না, বুকিং করবেন না:** ১৯ ডিসেম্বর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত রুমা, থানচি ও রোয়াংছড়ি উপজেলায় পর্যটক ও বহিরাগতদের ভ্রমণে বান্দরবান জেলা প্রশাসনের নিষেধাজ্ঞা চলছে।":
+        "⛔ Warning — do not go or book now:** From 19 December 2026 until further notice, the Bandarban district administration's restriction on travel by tourists and outsiders to Ruma, Thanchi and Roangchhari upazilas remains in force.",
+    "⛔ সতর্কতা — এখন যাবেন না, বুকিং করবেন না:":
+        "⛔ Warning — do not go or book now:",
+    "১৯ ডিসেম্বর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত রুমা, থানচি ও রোয়াংছড়ি উপজেলায় পর্যটক ও বহিরাগতদের ভ্রমণে বান্দরবান জেলা প্রশাসনের নিষেধাজ্ঞা চলছে।":
+        "From 19 December 2026 until further notice, the Bandarban district administration's restriction on travel by tourists and outsiders to Ruma, Thanchi and Roangchhari upazilas remains in force.",
+    "রুমা, থানচি ও রোয়াংছড়িতে ১৯ ডিসেম্বর ২০২৬ থেকে পর্যটক ভ্রমণে নিষেধাজ্ঞা এবং নীলগিরি রুটে নিরুৎসাহ — এখন বুকিং করবেন না, সর্বশেষ নোটিশ যাচাই করুন।":
+        "Tourist travel to Ruma, Thanchi and Roangchhari is restricted from 19 December 2026 and the Nilgiri route is discouraged — do not book now; check the latest notice.",
+    "⚠️ এখন যাবেন না, বুকিং করবেন না:** চিম্বুক–থানচি সড়কের এই জায়গায় ১০ ডিসেম্বর ২০২৬-এর নির্দেশনায় পরবর্তী নির্দেশ না দেওয়া পর্যন্ত ভ্রমণে নিরুৎসাহিত করা হয়েছে।":
+        "⚠️ Do not go or book now:** Travel to this place on the Chimbuk–Thanchi road has been discouraged by the 10 December 2026 instruction until further notice.",
+    "⚠️ এখন যাবেন না, বুকিং করবেন না:": "⚠️ Do not go or book now:",
+    "চিম্বুক–থানচি সড়কের এই জায়গায় ১০ ডিসেম্বর ২০২৬-এর নির্দেশনায় পরবর্তী নির্দেশ না দেওয়া পর্যন্ত ভ্রমণে নিরুৎসাহিত করা হয়েছে।":
+        "Travel to this place on the Chimbuk–Thanchi road has been discouraged by the 10 December 2026 instruction until further notice.",
+    # হোটেল/খরচের বারবার আসা boilerplate বাক্য
+    "অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিশ্চিত হোন; সম্ভব হলে ফেসবুক পেজ/ওয়েবসাইটে দেওয়া নম্বরের সঙ্গে যাচাই করে নিন। ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাতে সতর্ক থাকুন, প্রতারণার ঘটনা ঘটে।":
+        "Before sending advance money, make sure it is the hotel's official number; if possible, verify it against the number given on its Facebook page/website. Be careful about sending money to a personal bKash/Nagad number — fraud does happen.",
+    "অগ্রিম টাকা পাঠানোর আগে হোটেলের অফিসিয়াল নম্বর কিনা নিশ্চিত হোন; সম্ভব হলে ফেসবুক পেজ/ওয়েবসাইটে দেওয়া নম্বরের সঙ্গে যাচাই করে নিন।":
+        "Before sending advance money, make sure it is the hotel's official number; if possible, verify it against the number given on its Facebook page/website.",
+    "অগ্রিম বুকিংয়ে সাবধান:** অচেনা নম্বরে টাকা পাঠানোর আগে হোটেলের অস্তিত্ব ও অবস্থান যাচাই করুন।":
+        "Be careful with advance booking:** Before sending money to an unknown number, verify that the hotel exists and where it is.",
+    "অগ্রিম বুকিংয়ে সাবধান:": "Be careful with advance booking:",
+    "অচেনা নম্বরে টাকা পাঠানোর আগে হোটেলের অস্তিত্ব ও অবস্থান যাচাই করুন।":
+        "Before sending money to an unknown number, verify that the hotel exists and where it is.",
+    "ভাড়াগুলো আনুমানিক — মৌসুম, সাপ্তাহিক ছুটি ও রুমের ধরন অনুযায়ী বদলাতে পারে। বুকিংয়ের আগে ফোনে ভাড়া, রুম খালি আছে কিনা ও সুবিধা যাচাই করে নিন।":
+        "Rates are approximate — they can change by season, weekend and room type. Before booking, call to verify the rate, whether a room is available, and the facilities.",
+    "বুকিংয়ের আগে ফোনে ভাড়া, রুম খালি আছে কিনা ও সুবিধা যাচাই করে নিন।":
+        "Before booking, call to verify the rate, whether a room is available, and the facilities.",
+    "শীতের মৌসুম, ঈদ ও লম্বা ছুটিতে জনপ্রিয় জায়গার হোটেল আগেই ভরে যায় এবং ভাড়াও বাড়ে — আগেভাগে বুকিং করুন।":
+        "In the winter season, at Eid and on long holidays, hotels in popular places fill up early and rates also rise — book ahead.",
+    "চেক-ইন/চেক-আউটের সময়, অতিরিক্ত বেড ও শিশুদের জন্য চার্জ আছে কিনা ফোনেই জেনে নিন।":
+        "Ask by phone about check-in/check-out times and whether there is a charge for an extra bed and for children.",
+    "ভাড়ার দিক থেকে এটি বাজেটের মধ্যে পড়ে; মৌসুম অনুযায়ী দাম বদলাতে পারে বলে বুকিংয়ের আগে ফোনে যাচাই করে নিন।":
+        "In terms of rate, this falls within budget; as prices can change by season, verify by phone before booking.",
+    "ভাড়ার দিক থেকে এটি মাঝারি বাজেটে পড়ে; মৌসুম অনুযায়ী দাম বদলাতে পারে বলে বুকিংয়ের আগে ফোনে যাচাই করে নিন।":
+        "In terms of rate, this falls in a mid-range budget; as prices can change by season, verify by phone before booking.",
+    "ভাড়ার দিক থেকে এটি আরামদায়ক থাকার জন্য পড়ে; মৌসুম অনুযায়ী দাম বদলাতে পারে বলে বুকিংয়ের আগে ফোনে যাচাই করে নিন।":
+        "In terms of rate, this is a comfortable-stay option; as prices can change by season, verify by phone before booking.",
+    "এখানে দেওয়া খরচগুলো শুধু একটা প্রাথমিক ধারণা — রওনা হওয়ার আগে সর্বশেষ তথ্য যাচাই করে নিন।":
+        "The costs given here are only a rough idea — please verify the latest information before you set out.",
+    "দেওয়া তথ্য শুধু প্রাথমিক ধারণা — বুকিং ও ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।":
+        "The information given is only a rough idea — please verify the latest information before booking and travelling.",
+    "বিঃদ্রঃ খরচ, ভাড়া ও ফোন নম্বর সময়ের সাথে বদলাতে পারে। দেওয়া তথ্য শুধু প্রাথমিক ধারণা — বুকিং ও ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।":
+        "Note: costs, fares and phone numbers can change over time. The information given is only a rough idea — please verify the latest information before booking and travelling.",
+    "খরচ, রুট, ভাড়া ও সময় বদলাতে পারে।":
+        "Costs, routes, fares and times can change.",
+    "ফোন নম্বর যাত্রার আগে যাচাই করে নিন।":
+        "Please verify the phone number before your journey.",
+    "নম্বর যাচাই করা যায়নি — লিংক থেকে যোগাযোগ করুন।":
+        "The number could not be verified — contact them via the link.",
+    # ট্রেন/বাস widget ও footer-এর বারবার আসা লেখা
+    "কোথা থেকে কোথায় যাবেন পছন্দ করুন — ওই রুটের ট্রেন, কোন কোন স্টেশনে দাঁড়ায় আর যাত্রায় কত সময় লাগে, সব ট্রেনের পেজে দেখতে পাবেন।":
+        "Choose where you will travel from and to — on the train page you can see that route's trains, which stations they stop at and how long the journey takes.",
+    "কোথা থেকে কোথায় যাবেন পছন্দ করুন — ওই রুটের বাস অপারেটর, কাউন্টার এলাকা, আনুমানিক ভাড়া, ছাড়ার সময় আর কাউন্টার ও হেল্পলাইন নম্বর বাসের পেজে দেখতে পাবেন।":
+        "Choose where you will travel from and to — on the bus page you can see that route's bus operators, counter area, approximate fares, departure times and counter & helpline numbers.",
+    "বাস, ট্রেন, লঞ্চের রুট, ভাড়া আর সময়ের বিস্তারিত জানতে":
+        "for details of bus, train and launch routes, fares and times",
+    "প্রতিটা জায়গার বিস্তারিত তথ্য, সেরা সময় আর খরচের হিসাব":
+        "detailed information, the best time and a cost breakdown for each place",
+    "আরও এলাকার হোটেল দেখতে": "to see hotels in more areas",
+    "দেখুন, আর ঘোরার পরিকল্পনার জন্য": "see, and for planning your trip",
+    # সাধারণ শব্দ (শুধু পুরো শব্দ মিললে; বাকি বাক্য guard-এ বাংলায় থাকে)
+    "পেজ": "Page", "ফোন": "phone", "ফোনে": "by phone",
+    "শহর": "city", "শহরের": "city",
+    "রিসোর্ট": "resort", "রিসোর্টের": "resorts", "রিসোর্টগুলো": "resorts",
+    "তালিকা": "list", "পার্ক": "park", "পার্কগুলো": "parks",
+    "সমুদ্র সৈকত": "sea beach", "সৈকত": "beach",
+    "জনপ্রতি": "per person", "রাত": "night", "রাতের": "night",
+    "রূপরেখা": "itinerary", "পরিকল্পনা": "plan", "সম্ভাব্য": "possible",
+    "অগ্রিম টাকা": "advance money", "অগ্রিম বুকিং": "advance booking",
+    "অগ্রিম": "advance", "বুকিংয়ের": "booking", "বুকিংয়ে": "booking",
+    "যাচাই করে নিন": "please verify",
+    "নোটিশ": "notice", "সর্বশেষ নোটিশ": "latest notice",
+    "সর্বশেষ তথ্য": "latest information",
+    "জেলা প্রশাসন": "district administration",
+    "জেলা প্রশাসনের": "district administration",
+    "প্রশাসন": "administration", "প্রশাসনের": "administration",
+    "এখন বন্ধ": "closed now", "বর্তমানে বন্ধ": "currently closed",
+    "বন্ধ": "closed",
+    "পর্যটকদের জন্য": "for tourists", "পর্যটকদের": "tourists",
+    "পর্যটক": "tourist",
+    "দূরত্ব": "distance", "ছাড়ে": "departs", "তথ্য": "information",
+    "রাঙামাটি": "Rangamati", "রুমা": "Ruma", "থানচি": "Thanchi",
+    "রোয়াংছড়ি": "Roangchhari", "নীলগিরি": "Nilgiri",
+    "চিম্বুক": "Chimbuk", "বগালেক": "Boga Lake", "দেবতাখুম": "Debotakhum",
+}
+PHRASES.update(COMMON_PHRASES)
+
 
 # পুরো-শব্দ মিল: অভিধানের লেখার আগে/পরে বাংলা অক্ষর থাকলে অনুবাদ নয়
 # (মেনু-তে "মে" -> May হবে না, হোটেলগুলো-তে "হোটেল" -> Hotels হবে না)।
@@ -1391,14 +1571,179 @@ _PHRASE_RE = re.compile(
 
 import functools
 
-@functools.lru_cache(maxsize=16384)
-def translate_text(s):
-    if not re.search(r"[\u0980-\u09FF]", s):
-        return s
+_BN_RE = re.compile(r"[\u0980-\u09FF]")
+
+def _dict_only(s):
+    """শুধু অভিধান + অঙ্ক — pattern/guard ছাড়া (ভেতরের helper)।"""
     s = _PHRASE_RE.sub(lambda m: PHRASES[m.group(1)], s)
     s = s.translate(BN_DIGITS)
     # "৫টি" -> "5" (অঙ্কের গায়ে লেগে থাকা টি/টা)
     return re.sub(r"(?<=\d)(?:টি|টা)(?![\u0980-\u09FF])", "", s)
+
+def _en_or_none(s):
+    """অভিধানে পুরোপুরি English হলে সেই রূপ, নাহলে None।"""
+    t = _dict_only(s.strip())
+    return t if t and not _BN_RE.search(t) else None
+
+# বাক্যের মাঝের সতর্কতা-খণ্ড: পুরো বাক্য English না হলে নিচের guard
+# মূল বাংলাই ফেরত দেয়, তাই এগুলো শুধু তখনই থাকে যখন বাকিটাও
+# English হয় (বা খণ্ডটা একাই text node)।
+_MID_REPLACEMENTS = [
+    ("এখন যাবেন না, বুকিং করবেন না", "do not go or book now"),
+    ("বুকিং বা অগ্রিম টাকা দেবেন না", "do not book or pay in advance"),
+    ("বুকিং/অগ্রিম পাঠাবেন না", "do not book or send advance money"),
+    ("বুকিং/অগ্রিম নয়", "do not book or pay in advance"),
+    ("অগ্রিম টাকা দেবেন না", "do not pay advance money"),
+    ("বুকিং করবেন না", "do not book"),
+    ("এখন যাবেন না", "do not go now"),
+    ("যাবেন না", "do not go"),
+    ("যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নোটিশ যাচাই করুন",
+     "check the latest district administration notice before travelling"),
+    ("পরবর্তী নির্দেশ না দেওয়া পর্যন্ত", "until further notice"),
+    ("পর্যটকদের জন্য বন্ধ", "closed to tourists"),
+]
+_MID_RES = [
+    (re.compile(r"(?<!" + _BN_CHAR + r")" + re.escape(bn) +
+                r"(?!" + _BN_CHAR + r")"), en)
+    for bn, en in _MID_REPLACEMENTS
+]
+
+_BN_NUM_WORDS = {"এক": "1", "দুই": "2", "তিন": "3", "চার": "4", "পাঁচ": "5"}
+
+def _pattern_en(core):
+    """শব্দের ক্রম বদলায় এমন সাধারণ heading/label-এর কাঠামো।
+
+    জায়গার নাম অভিধানে পুরোপুরি English না হলে None — তখন guard
+    মূল বাংলাই রাখে, "How to get there from <বাংলা নাম>" হয় না।"""
+    # ঢাকা থেকে সাজেক যাওয়ার উপায় -> How to get to Sajek from Dhaka
+    m = re.fullmatch(r"(.+?)\s+থেকে\s+(.+?)\s+(?:যাওয়ার উপায়|কীভাবে যাবেন\??)", core)
+    if m:
+        src, dst = _en_or_none(m.group(1)), _en_or_none(m.group(2))
+        if src and dst:
+            return f"How to get to {dst} from {src}"
+        return None
+    # ঢাকা থেকে যাওয়ার উপায় / কীভাবে যাবেন (+ সতর্কতার parenthetical)
+    m = re.fullmatch(
+        r"(.+?)\s+থেকে\s+(?:যাওয়ার উপায়|কীভাবে যাবেন\??)(\s*\(.*\))?", core)
+    if m:
+        src = _en_or_none(m.group(1))
+        suffix = _en_or_none(m.group(2)) if m.group(2) else ""
+        if src and suffix is not None:
+            return f"How to get there from {src}" + (f" {suffix}" if suffix else "")
+        return None
+    # ঢাকা থেকে দূরত্ব: -> Distance from Dhaka:
+    m = re.fullmatch(r"(.+?)\s+থেকে\s+দূরত্ব(:)?", core)
+    if m:
+        src = _en_or_none(m.group(1))
+        if src:
+            return f"Distance from {src}{m.group(2) or ''}"
+        return None
+    # বাসের রুট: ঢাকা থেকে কক্সবাজার, মাঝে কুমিল্লা ও ফেনী
+    m = re.fullmatch(
+        r"(বাসের রুট|ট্রেনের রুট|রুট):\s*(.+?)\s+থেকে\s+(.+?)(?:,\s*মাঝে\s+(.+))?",
+        core)
+    if m:
+        label = {"বাসের রুট": "Bus route", "ট্রেনের রুট": "Train route",
+                 "রুট": "Route"}[m.group(1)]
+        src, dst = _en_or_none(m.group(2)), _en_or_none(m.group(3))
+        via = _en_or_none(m.group(4)) if m.group(4) else ""
+        if src and dst and via is not None:
+            return f"{label}: {src} to {dst}" + (f", via {via}" if via else "")
+        return None
+    # ২ দিন ১ রাতের আনুমানিক খরচ / পরিকল্পনা / রূপরেখা
+    digits = core.translate(BN_DIGITS)
+    m = re.fullmatch(
+        r"(\d+)\s+দিন\s+(\d+)\s+রাতের\s+"
+        r"(আনুমানিক খরচ|খরচের ধারণা|সম্ভাব্য রূপরেখা|রূপরেখা|পরিকল্পনা)(\s*\(.*\))?",
+        digits)
+    if m:
+        suffix = _en_or_none(m.group(4)) if m.group(4) else ""
+        if suffix is None:
+            return None
+        nights = "night" if m.group(2) == "1" else "nights"
+        if "খরচ" in m.group(3):
+            head = (f"Approximate cost for {m.group(1)} days, "
+                    f"{m.group(2)} {nights}")
+        else:
+            head = f"{m.group(1)}-day, {m.group(2)}-{nights} itinerary"
+        return head + (f" {suffix}" if suffix else "")
+    # ২ দিনের রূপরেখা / দুই দিনের পরিকল্পনা
+    m = re.fullmatch(
+        r"(\d+|এক|দুই|তিন|চার|পাঁচ)\s+দিনের\s+"
+        r"(সম্ভাব্য রূপরেখা|রূপরেখা|পরিকল্পনা|আনুমানিক খরচ|খরচ)(\s*\(.*\))?",
+        digits)
+    if m:
+        suffix = _en_or_none(m.group(3)) if m.group(3) else ""
+        if suffix is None:
+            return None
+        n = _BN_NUM_WORDS.get(m.group(1), m.group(1))
+        if "খরচ" in m.group(2):
+            head = f"Approximate cost for {n} days"
+        elif m.group(2) == "সম্ভাব্য রূপরেখা":
+            head = f"Possible {n}-day itinerary"
+        else:
+            head = f"{n}-day itinerary"
+        return head + (f" {suffix}" if suffix else "")
+    # বাগেরহাটের হোটেল ও রিসোর্টের তালিকা / বাগেরহাটের পার্কগুলো
+    m = re.fullmatch(r"(.+?)(?:ের|র)\s+হোটেল ও রিসোর্টের তালিকা", core)
+    if m:
+        place = _en_or_none(m.group(1))
+        if place:
+            return f"Hotels & resorts in {place}"
+        return None
+    m = re.fullmatch(r"(.+?)(?:ের|র)\s+পার্কগুলো", core)
+    if m:
+        place = _en_or_none(m.group(1))
+        if place:
+            return f"Parks in {place}"
+        return None
+    # ঢাকা থেকে কক্সবাজার -> Dhaka to Cox's Bazar (শুধু জায়গার নাম
+    # দুই পাশে থাকলে; বাক্য হলে guard-এর জন্য None)
+    m = re.fullmatch(r"(.+?)\s+থেকে\s+(.+?)(?:,\s*মাঝে\s+(.+))?", core)
+    if m and "।" not in core:
+        src, dst = _en_or_none(m.group(1)), _en_or_none(m.group(2))
+        via = _en_or_none(m.group(3)) if m.group(3) else ""
+        name = r"[A-Z][A-Za-z'’]*(?:[ /&-]+[A-Z][A-Za-z'’]*)*"
+        if (src and dst and via is not None
+                and re.fullmatch(name, src) and re.fullmatch(name, dst)
+                and (not via or re.fullmatch(
+                    name + r"(?: and [A-Z][A-Za-z'’]*)*", via))):
+            return f"{src} to {dst}" + (f", via {via}" if via else "")
+    return None
+
+@functools.lru_cache(maxsize=16384)
+def translate_text(s):
+    if not _BN_RE.search(s):
+        return s
+    core = s.strip()
+    lead = s[:len(s) - len(s.lstrip())]
+    trail = s[len(s.rstrip()):]
+    # ১) শব্দের ক্রম বদলানো কাঠামো আগে — নাহলে অভিধানেই
+    # "Dhaka from How to get there" পুরো English হয়ে ফিরে যেত
+    patterned = _pattern_en(core)
+    if patterned is None and core.endswith(":"):
+        _p = _pattern_en(core[:-1].strip())
+        if _p is not None:
+            patterned = _p + ":"
+    if patterned is not None:
+        return lead + patterned + trail
+    # ২) অভিধানে পুরোপুরি English হলে সেটাই (exact বাক্য/heading/label)
+    out = _dict_only(s)
+    if not _BN_RE.search(out):
+        return out
+    # ৩) বাক্যের মাঝের সতর্কতা-খণ্ড + অভিধান
+    mid = core
+    for rx, en in _MID_RES:
+        mid = rx.sub(en, mid)
+    if mid != core:
+        out = _dict_only(mid)
+        if not _BN_RE.search(out):
+            if out[:1].islower():
+                out = out[:1].upper() + out[1:]
+            return lead + out + trail
+    # ৪) guard: আংশিক অনুবাদে বাংলা রয়ে গেলে ভাঙা মিশ্র লেখা নয় —
+    # মূল বাংলা অক্ষত থাকে, Google Translate পুরো বাক্য অনুবাদ করে।
+    return s
 
 
 # অডিট ২০২৬-১২-২১: English পেজের title/description পরিষ্কার English হবে
@@ -1759,6 +2104,10 @@ def english_summary_block(bn_rel, prefix):
     else:
         summary = (f"{place}, Bangladesh — what to see, how to get there, "
                    "the best time to visit and approximate costs.")
+    # বন্ধ/নিষেধাজ্ঞার পেজে সাধারণ "place to visit / best time"
+    # সারসংক্ষেপ নয় — সতর্কতাটাই সারসংক্ষেপ (banner/title-এর সঙ্গে মিলিয়ে)
+    if bn_rel in _EN_WARNINGS:
+        summary = re.sub(r"<[^>]+>", "", _EN_WARNINGS[bn_rel][2])
     facts = []
     if district_en:
         facts.append(("District", f"{district_en}, Bangladesh"))

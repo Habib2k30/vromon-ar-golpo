@@ -212,6 +212,35 @@ WARNINGS = {
 }
 SUNDARBANS = "> **সুন্দরবন এলাকার রিসোর্ট:** পরিবেশ অধিদপ্তরের নির্দেশে সুন্দরবন-সংলগ্ন কিছু ইকো-রিসোর্ট বন্ধের খবর এসেছে। বুকিংয়ের আগে ফোনে রিসোর্টটি চালু আছে কিনা ও বন বিভাগের অনুমতি আছে কিনা যাচাই করে নিন।"
 
+TOP_ROOM_WORDS = ("প্রেসিডেন", "রয়েল", "পেন্টহাউস", "ভিলা", "স্যুইট", "স্যুট",
+                  "ট্রিটপ", "ক্রাউন", "প্যানোরামা", "ইম্পেরিয়াল")
+
+def budget_text(slug, hotels, details):
+    """ইন্ট্রোর ভাড়ার সারাংশ — শুধু যেসব হোটেলের ভাড়া জানা আছে সেগুলোর
+    সাধারণ রুমের হিসাব; বড় স্যুইট/ভিলা/প্রেসিডেন্সিয়াল রুম (টেবিলে আলাদা
+    করে লেবেলসহ দেওয়া) এই রেঞ্জে ধরা হয় না, যাতে সারাংশ বিভ্রান্ত না করে।
+    js/hotels-data.js-এ priceMax সাধারণ রুমের সর্বোচ্চ ভাড়া।"""
+    priced = [h for h in hotels if h.get("priceMin") is not None]
+    if not priced:
+        return ""
+    lo = min(h["priceMin"] for h in priced)
+    hi = max(h.get("priceMax") or h["priceMin"] for h in priced)
+    if len(priced) < len(hotels):
+        txt = (f" যেসব হোটেল/রিসোর্টের ভাড়া পাওয়া গেছে ({bn(len(priced))}টির), "
+               f"সেগুলোর রুমের আনুমানিক ভাড়া মোটামুটি {money(lo)} থেকে {money(hi)} পর্যন্ত; "
+               "বাকিগুলোর ভাড়া ফোনে জেনে নিন।")
+    else:
+        txt = f" এখানে রুমের আনুমানিক ভাড়া মোটামুটি {money(lo)} থেকে {money(hi)} পর্যন্ত।"
+    # টেবিলে এই রেঞ্জের বাইরে বড় স্যুইট/ভিলা থাকলে আলাদা করে জানিয়ে দেওয়া
+    for h in hotels:
+        for room, rent in (details.get(f"{slug}|{h['name']}", {}).get("rooms") or []):
+            nums = [int(n.replace(",", "")) for n in
+                    re.findall(r"\d[\d,]{2,}", str(rent).translate(BN_DIGITS))]
+            if nums and max(nums) > hi and any(w in str(room) for w in TOP_ROOM_WORDS):
+                return txt + (" বড় স্যুইট/ভিলা/প্রেসিডেন্সিয়াল রুমের ভাড়া এই সাধারণ হিসাবের "
+                              "বাইরে — প্রতিটা হোটেলের রুমের টেবিলে আলাদা করে দেওয়া আছে।")
+    return txt
+
 def main():
     details = load_details()
     groups = OrderedDict()
@@ -225,12 +254,7 @@ def main():
         guide = f"../districts/{slug}"
         top_names = ", ".join(re.sub(r"\s*\([^)]*\)\s*$", "", h["name"]).strip().replace('"', "")
                               for h in hotels[:3])
-        priced = [h for h in hotels if h.get("priceMin") is not None]
-        budget_txt = ""
-        if priced:
-            lo = min(h["priceMin"] for h in priced)
-            hi = max(h.get("priceMax") or h["priceMin"] for h in priced)
-            budget_txt = f" এখানে রুমের আনুমানিক ভাড়া মোটামুটি {money(lo)} থেকে {money(hi)} পর্যন্ত — বাজেট হোটেল থেকে আরামদায়ক রিসোর্ট, সব ধরনের থাকার জায়গাই পাবেন।"
+        budget_txt = budget_text(slug, hotels, details)
         areas = [a for a, _ in Counter(h["area"].split(",")[0].strip() for h in hotels if h.get("area")).most_common(4)]
         area_txt = f" বেশিরভাগ হোটেল {', '.join(areas)} এলাকায়।" if areas else ""
         lines = [
@@ -286,7 +310,12 @@ def main():
                 intl = f" ({tel})" if tel.startswith("+880") and tel not in h["phone"] else ""
                 lines.append(f'- **মোবাইল:** <a href="tel:{tel}">{h["phone"]}</a>{intl}')
             if not h.get("phone"):
-                lines.append("- **মোবাইল:** নম্বর যাচাই করা যায়নি — লিংক থেকে যোগাযোগ করুন।")
+                if is_sajek(h):
+                    lines.append("- **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।")
+                elif is_nilgiri(h):
+                    lines.append("- **মোবাইল:** বন্ধ/নিরুৎসাহ বহাল থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।")
+                else:
+                    lines.append("- **মোবাইল:** নম্বর যাচাই করা যায়নি — লিংক থেকে যোগাযোগ করুন।")
             if detail.get("email"):
                 lines.append(f'- **ইমেইল:** <a href="mailto:{detail["email"]}">{detail["email"]}</a>')
             links = []
