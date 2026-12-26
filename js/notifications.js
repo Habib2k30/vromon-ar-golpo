@@ -210,7 +210,13 @@
       el.onerror = function () { resolve([]); };
       document.body.appendChild(el);
     }).then(function (posts) {
-      return (posts || []).map(function (p) {
+      return (posts || []).filter(function (p) {
+        // scheduled পোস্ট সময়ের আগে বেলে নয় (audit 2026-12-26)
+        if (String(p.draft) === "true") return false;
+        var when = p.published ? new Date(p.published + ":00+06:00").getTime()
+                 : (p.date ? new Date(p.date + "T23:59:59+06:00").getTime() : 0);
+        return !when || when <= Date.now();
+      }).map(function (p) {
         return {
           id: "post-" + p.slug,
           title: ("নতুন পোস্ট: " + String(p.title || "")).slice(0, 200),

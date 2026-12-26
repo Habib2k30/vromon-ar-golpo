@@ -1031,7 +1031,7 @@ def post_cards(items, prefix="", strip_pool=None, lazy_after=None):
                 + "<noscript><ul>" + noscript + "</ul></noscript>"
                 + '<div class="explore-more-wrap"><button type="button" '
                   'class="btn btn-primary" data-lazy-more>আরও দেখুন ↓</button></div>'
-                + f'<script src="{script_prefix}js/card-lazy.js?v=20261226inspect1" defer></script>'
+                + f'<script src="{script_prefix}js/card-lazy.js?v=20261226audit1" defer></script>'
                 + "</div>")
     if not strip_pool:
         return '<div class="card-grid">' + "".join(out) + "</div>"
@@ -1705,10 +1705,16 @@ def profile_page():
         "// অ্যাডমিন প্যানেলের পোস্ট তালিকা — tools/build_posts.py দিয়ে তৈরি\n"
         "window.ADMIN_POSTS = " + json.dumps(admin_posts, ensure_ascii=False) + ";\n",
         encoding="utf-8")
-    # নোটিফিকেশন বেলের fallback: সর্বশেষ ১০ পোস্ট
+    # নোটিফিকেশন বেলের fallback: সর্বশেষ ১০টি লাইভ পোস্টই শুধু —
+    # scheduled/draft পোস্ট আগেভাগে বেরোবে না (audit 2026-12-26 leak fix)
+    import datetime as _dt
+    _now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=6))).strftime("%Y-%m-%dT%H:%M")
+    _live = [x for x in admin_posts
+             if str(x.get("draft", "")).lower() != "true"
+             and (x.get("published") or x.get("date") or "")[:16] <= _now]
     (ROOT / "js" / "latest-updates.js").write_text(
         "// সর্বশেষ পোস্ট — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
-        "window.LATEST_UPDATES = " + json.dumps(admin_posts[:10], ensure_ascii=False) + ";\n",
+        "window.LATEST_UPDATES = " + json.dumps(_live[:10], ensure_ascii=False) + ";\n",
         encoding="utf-8")
     post_count_bn = str(len(admin_posts)).translate(bn)
     hotel_js = ROOT / "js" / "hotels-data.js"
@@ -2866,7 +2872,7 @@ def english_post_page(p, meta):
 </div></footer>
 <script src="../../js/auth.js?v=20261221postrating" defer></script>
 <script src="../../js/post-rating.js?v=20261221postrating" defer></script>
-<script src="../../js/post-share.js?v=20261226inspect1" defer></script>
+<script src="../../js/post-share.js?v=20261226audit1" defer></script>
 </body>
 </html>"""
 
@@ -6247,7 +6253,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261226inspect1", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261226audit1", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6290,7 +6296,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261226inspect1", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261226audit1", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6749,6 +6755,28 @@ def seo_finalize(posts):
             _lazy("auth", "idle", 3500)
         if _base != "/search":
             _lazy("search", "focus", 8000, "input[type=search],#searchInput,.hero-search input")
+        # জেলা হাব বনাম জেলা গাইড পোস্ট — একই keyword-এ নিজেদের
+        # competition কমাতে হাবের intent আলাদা: সব পোস্ট+হোটেল তালিকা।
+        # canonical/noindex বদল নয় (index-এর ক্ষতি এড়াতে, audit 2026-12-26)
+        if re.match(r"^/districts/[^/]+$", _base):
+            txt = re.sub(r"(<title>[^<]*?) জেলা গাইড \(([^)]+)\) — সব পোস্ট, হোটেল ও যাতায়াত",
+                         r"\1 জেলার সব পোস্ট ও হোটেল (\2) — যাতায়াত ও তথ্য", txt, count=1)
+            txt = re.sub(r'(content="[^"]*?) জেলা গাইড \(([^)]+)\) — সব পোস্ট, হোটেল ও যাতায়াত',
+                         r"\1 জেলার সব পোস্ট ও হোটেল (\2) — যাতায়াত ও তথ্য", txt, count=1)
+        # গতি (audit 2026-12-26): train/bus/where select না থাকলে
+        # stations/upazilas/combobox (~64KB) ওই পেজে লাগেই না — বাদ।
+        # aliases/trilingual (~27KB) search-এ চাপ দিলেই sequential load।
+        if not re.search(r'id="(trainFrom|trainTo|busFrom|busTo|whereFrom)"', txt):
+            for _drop in ("stations-data", "upazilas-data", "place-combobox"):
+                txt = re.sub(r'<script src="[^"]*js/' + _drop +
+                             r'\.js\?v=[^"]*" defer></script>', "", txt)
+        if _base not in ("/search", "/where-today", "/train", "/bus", "/route", "/planner"):
+            for _nm in ("aliases", "trilingual-search"):
+                txt = re.sub(r'<script src="([^"]*js/' + _nm + r'\.js\?v=[^"]*)" defer></script>',
+                             r'<script type="text/plain" data-lazy-src="\1" '
+                             r'data-lazy-mode="focus" data-lazy-delay="9000" '
+                             r'data-lazy-group="searchshell" '
+                             r'data-lazy-target="input[type=search],#searchInput,.hero-search input"></script>', txt)
         _lazy("notifications", "idle", 4500, needs_auth=True)
         _lazy("cookie-consent", "idle", 2500)
         _lazy("bandarban-notice", "idle", 1800)
@@ -6761,13 +6789,13 @@ def seo_finalize(posts):
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261226inspect1" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261226audit1" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261226inspect1" defer></script></body>', 1)
+                    f'?v=20261226audit1" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
         if not _base.startswith("/smart-tools"):
@@ -6779,7 +6807,7 @@ def seo_finalize(posts):
             _pm = re.search(r'<script[^>]*?(?:src|data-lazy-src)="([^"]*?)js/tips\.js\?v=[^"]*"', txt)
             _pp = _pm.group(1) if _pm else "../" * rel.count("/")
             _ptag = (f'<script type="text/plain" data-lazy-src="{_pp}js/popups.js'
-                     f'?v=20261226inspect1" data-lazy-mode="idle" '
+                     f'?v=20261226audit1" data-lazy-mode="idle" '
                      f'data-lazy-delay="1200"></script>')
             if "</body>" in txt:
                 txt = txt.replace("</body>", _ptag + "</body>", 1)
@@ -6995,7 +7023,7 @@ def main():
         (OUT / f"{p['slug']}.html").write_text(
             shell(post_seo_title(p), post_meta_desc(p), main_html, p["slug"], jsonld=post_ld, image=_img,
                   keywords=post_keywords(p), extra_head=_hreflang,
-                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261226inspect1" defer></script>\n'),
+                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261226audit1" defer></script>\n'),
             encoding="utf-8")
 
     en_count = build_english_posts(posts, en_posts)
@@ -7268,10 +7296,17 @@ def main():
     # source-only ফাইল মুছে artifact থেকে বাদ দেওয়া হয় (repo-তে থাকে,
     # পরের build-এ checkout-এ আবার আসে)। Local build-এ মোছা হয় না।
     if os.environ.get("CI") == "true":
-        for _rel in ("_headers", "README.md", ".htaccess", "firestore.rules"):
+        for _rel in ("_headers", "README.md", ".htaccess", "firestore.rules",
+                     "RESEARCH-unseenbangladesh.md", "COPYRIGHT.md",
+                     "HOTEL-SOURCES.md"):
             _f = ROOT / _rel
             if _f.exists():
                 _f.unlink()
+        # scheduled পোস্টের source (.md) deploy-এ নয় — শুধু CI checkout-এ
+        # মোছা হয়, repo-তে থাকে (audit 2026-12-26 scheduled leak fix)
+        _content = ROOT / "content"
+        if _content.exists():
+            shutil.rmtree(_content)
         _tools = ROOT / "tools"
         if _tools.exists():
             shutil.rmtree(_tools)

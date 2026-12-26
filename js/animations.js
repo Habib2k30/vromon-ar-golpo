@@ -97,12 +97,20 @@
     if (mode === "idle") { idle(function () { load(tag); }, delay || 2000); return; }
     if (mode === "focus") {
       var sel = tag.getAttribute("data-lazy-target") || "input[type=search]";
+      var group = tag.getAttribute("data-lazy-group");
+      function loadGroup() {
+        if (!group) { load(tag); return; }
+        // group-এর script DOM ক্রমে একটার পর একটা (নির্ভরতা ভাঙবে না)
+        tags.filter(function (x) { return x.getAttribute("data-lazy-group") === group; })
+          .reduce(function (pr, x) { return pr.then(function () { return load(x); }); },
+                  Promise.resolve());
+      }
       document.addEventListener("focusin", function h(e) {
         if (e.target && e.target.matches && e.target.matches(sel)) {
-          document.removeEventListener("focusin", h); load(tag);
+          document.removeEventListener("focusin", h); loadGroup();
         }
       });
-      idle(function () { load(tag); }, delay || 6000);
+      idle(loadGroup, delay || 6000);
       return;
     }
     // view: টার্গেট (বা ফুটার) কাছে এলেই; না পেলে idle fallback

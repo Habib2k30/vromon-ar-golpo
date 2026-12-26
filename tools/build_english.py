@@ -1453,7 +1453,38 @@ def _slug_title(slug):
         _SLUG_WORDS.get(w, w if (i and w in _SLUG_SMALL) else w.capitalize())
         for i, w in enumerate(words))
 
+# audit 2026-12-26: English পেজে বন্ধ/নিষেধাজ্ঞার warning title/desc/banner-এ
+# স্পষ্ট থাকবে — যাওয়ার invitation মনে হবে না। তারিখ বাংলা গাইডের সঙ্গে মিলিয়ে।
+_EN_WARNINGS = {
+    "posts/sajek-valley-rangamati.html": (
+        "Sajek Valley Is Closed Now — Do Not Go or Book",
+        "Sajek Valley is closed to tourists since 22 October 2026 until further notice. Do not go, book or pay in advance; check the Rangamati district notice before planning.",
+        "⚠️ <strong>Sajek is closed to tourists</strong> since 22 October 2026 until further notice. Do not go, book or pay in advance. Check the latest Rangamati district administration notice before planning any trip."),
+    "posts/bandarban-travel-guide.html": (
+        "Bandarban Travel Guide — Ruma, Thanchi & Roangchhari Restricted",
+        "Bandarban town guide with a restriction warning: Ruma, Thanchi and Roangchhari are restricted for tourists since 19 December 2026 until further notice. Do not book those areas.",
+        "⚠️ <strong>Restriction warning:</strong> Ruma, Thanchi and Roangchhari in Bandarban are restricted for tourists since 19 December 2026 until further notice, and the Chimbuk–Nilgiri route is discouraged. Do not go or book those areas; verify the latest district notice."),
+    "districts/bandarban.html": (
+        "Bandarban District — All Posts & Hotels (Restriction Warning)",
+        "All Bandarban posts and hotels, with a warning: Ruma, Thanchi and Roangchhari are restricted for tourists since 19 December 2026 until further notice.",
+        "⚠️ <strong>Restriction warning:</strong> Ruma, Thanchi and Roangchhari are restricted for tourists since 19 December 2026 until further notice. Do not go or book those areas."),
+    "posts/nilgiri-bandarban.html": (
+        "Nilgiri Bandarban — Route Discouraged, Do Not Book Now",
+        "Nilgiri in Bandarban: the Chimbuk–Nilgiri route is discouraged and nearby upazilas are restricted since December 2026. Do not go or book now; verify the latest notice.",
+        "⚠️ <strong>Do not go or book now:</strong> the Chimbuk–Nilgiri route is discouraged and Ruma, Thanchi and Roangchhari are restricted for tourists until further notice."),
+    "posts/bogalake-bandarban.html": (
+        "Boga Lake Bandarban — Restricted Area, Do Not Go Now",
+        "Boga Lake is in Ruma, Bandarban, restricted for tourists since 19 December 2026 until further notice. Do not go or book now.",
+        "⚠️ <strong>Restricted area:</strong> Boga Lake (Ruma) is restricted for tourists since 19 December 2026 until further notice. Do not go or book now."),
+    "posts/debotakhum-bandarban.html": (
+        "Debotakhum Bandarban — Restricted Area, Do Not Go Now",
+        "Debotakhum is in Roangchhari, Bandarban, restricted for tourists since 19 December 2026 until further notice. Do not go or book now.",
+        "⚠️ <strong>Restricted area:</strong> Debotakhum (Roangchhari) is restricted for tourists since 19 December 2026 until further notice. Do not go or book now."),
+}
+
 def english_title(bn_rel):
+    if bn_rel in _EN_WARNINGS:
+        return _EN_WARNINGS[bn_rel][0]
     if bn_rel in _STATIC_EN_TITLES:
         return _STATIC_EN_TITLES[bn_rel]
     if bn_rel.startswith("districts/") and bn_rel.endswith(".html"):
@@ -1519,6 +1550,8 @@ def _fit_desc(desc, short):
     return head.rsplit(", with ", 1)[0].rstrip(",") + ". " + tail
 
 def english_desc(bn_rel, title):
+    if bn_rel in _EN_WARNINGS:
+        return _EN_WARNINGS[bn_rel][1]
     if bn_rel.startswith("smart-tools/") and bn_rel.endswith(".html"):
         name = _slug_title(bn_rel[len("smart-tools/"):-5])
         return _fit_desc(
@@ -1871,6 +1904,18 @@ def mirror_page(bn_rel):
                      r'(<meta name="twitter:image:alt" content=")[^"]*(")'):
             txt = re.sub(_pat, r"\g<1>" + _html.escape(
                 _en_title.split(" | ")[0], quote=True) + r"\g<2>", txt, count=1)
+    # বন্ধ/নিষেধাজ্ঞার English banner সবার ওপরে (audit 2026-12-26)
+    if bn_rel in _EN_WARNINGS and "en-restriction-warning" not in txt:
+        _warn = ('<div class="container" style="margin:18px auto 6px">'
+                 '<p class="en-restriction-warning" lang="en" style="background:#fff3e0;'
+                 'border:1px solid #f0b429;border-radius:12px;padding:14px 16px;'
+                 'font-size:.98rem;line-height:1.6;color:#7a3b00">'
+                 + _EN_WARNINGS[bn_rel][2] + '</p></div>')
+        if '<article class="guide-article">' in txt:
+            txt = txt.replace('<article class="guide-article">',
+                              _warn + '<article class="guide-article">', 1)
+        elif "</main>" in txt:
+            txt = txt.replace("</main>", _warn + "</main>", 1)
     # English পোস্টে English summary + "Read full guide in Bangla" বাটন
     _summary = english_summary_block(bn_rel, prefix)
     if _summary:
