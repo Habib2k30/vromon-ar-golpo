@@ -92,6 +92,54 @@ EN = {
 CACHE = "20261220seodesc"
 
 JS = r"""
+// A4 calendar colour picker runs first and independently, so an error in the
+// larger holiday-calendar code can never leave the colour buttons dead.
+(function(){
+"use strict";
+function initCalendarColours(){
+  var buttons=document.querySelectorAll("[data-cal-theme]");
+  var img=document.getElementById("holCalPreview");
+  var png=document.getElementById("holCalPng");
+  var pdf=document.getElementById("holCalPdf");
+  var name=document.getElementById("holCalThemeName");
+  if(!buttons.length||!img||!png||!pdf)return;
+  var base=(img.getAttribute("src")||"images/calendar-2027/holiday-calendar-2027-blue-thumb.jpg").replace(/[^\/]+$/,"");
+  var english=(document.documentElement.lang||"").toLowerCase().indexOf("en")===0;
+  // Preload every preview so the chosen colour appears immediately.
+  buttons.forEach(function(b){
+    var pre=new Image();
+    pre.src=base+"holiday-calendar-2027-"+b.getAttribute("data-cal-theme")+"-thumb.jpg?v=20261226calcolor1";
+  });
+  document.addEventListener("click",function(event){
+    var button=event.target.closest?event.target.closest("[data-cal-theme]"):null;
+    if(!button)return;
+    event.preventDefault();
+    var theme=button.getAttribute("data-cal-theme");
+    var label=button.getAttribute("data-cal-label")||theme;
+    buttons.forEach(function(b){
+      var on=b===button;
+      b.classList.toggle("is-active",on);
+      b.setAttribute("aria-pressed",on?"true":"false");
+    });
+    img.removeAttribute("srcset");
+    img.loading="eager";
+    img.src=base+"holiday-calendar-2027-"+theme+"-thumb.jpg?v=20261226calcolor1";
+    img.alt=english?("2027 Bangladesh public holiday A4 calendar - "+label):("২০২৭ সালের সরকারি ছুটির A4 ক্যালেন্ডার — "+label+" রঙ");
+    png.href=base+"holiday-calendar-2027-"+theme+".png";
+    png.setAttribute("download","vromon-ar-golpo-holiday-calendar-2027-"+theme+".png");
+    png.setAttribute("data-download-card","holiday-calendar-2027-"+theme+"-png");
+    pdf.href=base+"holiday-calendar-2027-"+theme+".pdf";
+    pdf.setAttribute("download","vromon-ar-golpo-holiday-calendar-2027-"+theme+".pdf");
+    pdf.setAttribute("data-download-card","holiday-calendar-2027-"+theme+"-pdf");
+    if(name)name.textContent=english?(label+" calendar selected"):(label+" রঙের ক্যালেন্ডার বেছে নিয়েছেন");
+    var wrap=document.getElementById("holCalPreviewWrap");
+    if(wrap)wrap.setAttribute("data-view-card","holiday-calendar-2027-"+theme);
+    if(window.VRGAuth&&VRGAuth.markCardView)VRGAuth.markCardView("holiday-calendar-2027-"+theme);
+  });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initCalendarColours);
+else initCalendarColours();
+})();
 (function(){
 "use strict";
 var ALL=window.HOLIDAYS_ALL||[];var META=window.HOLIDAY_YEARS||{};
@@ -100,7 +148,7 @@ DAYS=["রবিবার","সোমবার","মঙ্গলবার","ব�
 function bn(n){return String(n).replace(/\d/g,function(d){return BN[d];});}
 function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
 function fmt(d){return bn(d.getDate())+" "+MONTHS[d.getMonth()]+" "+bn(d.getFullYear());}
-function todayDhaka(){try{var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return parse(p);}catch(e){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}}
+function todayDhaka(){try{var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),v={};parts.forEach(function(p){v[p.type]=p.value;});return new Date(+v.year,+v.month-1,+v.day);}catch(e){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}}
 var today=todayDhaka();
 function diff(d){return Math.round((d-today)/86400000);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -368,32 +416,7 @@ if(page){
  yearBtns.forEach(function(b){b.addEventListener("click",function(){renderYear(+b.getAttribute("data-hol-year"));});});
  renderYear(selectedYear);
 }
-// A4 ক্যালেন্ডার ডাউনলোড: রঙ বাছলেই প্রিভিউ + PNG/PDF লিংক বদলে যায়
-var calBtns=document.querySelectorAll("[data-cal-theme]");
-if(calBtns.length){
-  var calImg=document.getElementById("holCalPreview"),
-      calPng=document.getElementById("holCalPng"),
-      calPdf=document.getElementById("holCalPdf"),
-      calName=document.getElementById("holCalThemeName");
-  var calBase=(calImg.getAttribute("src")||"").replace(/[^\/]+$/,"");
-  calBtns.forEach(function(b){b.addEventListener("click",function(){
-    var theme=b.getAttribute("data-cal-theme"),label=b.getAttribute("data-cal-label")||"";
-    calBtns.forEach(function(x){var on=x===b;x.classList.toggle("is-active",on);x.setAttribute("aria-pressed",on?"true":"false");});
-    calImg.src=calBase+"holiday-calendar-2027-"+theme+"-thumb.jpg";
-    calImg.alt="২০২৭ সালের সরকারি ছুটির A4 ক্যালেন্ডার — "+label+" রঙ";
-    calPng.href=calBase+"holiday-calendar-2027-"+theme+".png";
-    calPng.setAttribute("download","vromon-ar-golpo-holiday-calendar-2027-"+theme+".png");
-    calPng.setAttribute("data-download-card","holiday-calendar-2027-"+theme+"-png");
-    calPdf.href=calBase+"holiday-calendar-2027-"+theme+".pdf";
-    calPdf.setAttribute("download","vromon-ar-golpo-holiday-calendar-2027-"+theme+".pdf");
-    calPdf.setAttribute("data-download-card","holiday-calendar-2027-"+theme+"-pdf");
-    if(calName)calName.textContent=label+" রঙের ক্যালেন্ডার বেছে নিয়েছেন";
-    var wrap=document.getElementById("holCalPreviewWrap");
-    if(wrap)wrap.setAttribute("data-view-card","holiday-calendar-2027-"+theme);
-    if(window.VRGAuth&&VRGAuth.markCardView)VRGAuth.markCardView("holiday-calendar-2027-"+theme);
-  });});
-}
-
+// Colour picker is initialised independently at the top of this file.
 })();
 """
 
