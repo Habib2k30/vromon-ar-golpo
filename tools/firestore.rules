@@ -20,10 +20,13 @@ service cloud.firestore {
 
     function isAdmin() {
       return request.auth != null
-        && 'email' in request.auth.token
-        && request.auth.token.email == 'habibexpress4@gmail.com'
         && 'email_verified' in request.auth.token
-        && request.auth.token.email_verified == true;
+        && request.auth.token.email_verified == true
+        && (('email' in request.auth.token
+             && request.auth.token.email == 'habibexpress4@gmail.com')
+            || (exists(/databases/$(database)/documents/siteConfig/admins)
+                && request.auth.uid in
+                   get(/databases/$(database)/documents/siteConfig/admins).data.uids));
     }
 
     // লগইন ইমেইল (ছোট হাতের) — roles ডকের আইডি এটাই
@@ -175,10 +178,11 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // পোস্ট ভিউ (আনুমানিক): যে কেউ শুধু count ঠিক +১ করতে পারবে,
-    // সংখ্যা পড়া ও মুছা শুধু মূল অ্যাডমিন।
+    // পোস্ট ভিউ (আনুমানিক): যে কেউ শুধু count ঠিক +১ করতে পারবে।
+    // সংখ্যা সবাই পড়তে পারবে (শুধু মোট count, ব্যক্তিগত তথ্য নেই) —
+    // হোমপেজের জনপ্রিয় সেকশন লাইক+ভিউ মিলিয়ে সাজাতে লাগে।
     match /views/{slug} {
-      allow read: if isAdmin();
+      allow read: if true;
       allow create: if slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
         && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
         && request.resource.data.count == 1
@@ -221,7 +225,7 @@ service cloud.firestore {
       return d.keys().hasOnly(['email', 'role', 'addedBy', 'updatedAt'])
         && d.email == email
         && d.role in ['admin', 'moderator', 'audit']
-        && d.addedBy == 'habibexpress4@gmail.com'
+        && d.addedBy == request.auth.token.email
         && (!('updatedAt' in d) || d.updatedAt is timestamp);
     }
     match /roles/{email} {
@@ -495,7 +499,7 @@ service cloud.firestore {
       let statsPath = /databases/$(database)/documents/postRatingStats/$(slug);
       let hadRating = exists(ratingPath);
       let hadStats = exists(statsPath);
-      let oldStars = hadRating ? get(ratingPath).data.stars : 0;
+      let oldStars = (hadRating && !get(ratingPath).data.get('hidden', false)) ? get(ratingPath).data.stars : 0;
       let oldSum = hadStats ? get(statsPath).data.sum : 0;
       let oldCount = hadStats ? get(statsPath).data.count : 0;
       let ratingAfter = existsAfter(ratingPath) ? getAfter(ratingPath).data : {};
@@ -505,7 +509,11 @@ service cloud.firestore {
         && slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
         && existsAfter(ratingPath)
         && existsAfter(statsPath)
-        && ratingAfter.keys().hasOnly(['slug', 'uid', 'stars', 'updatedAt'])
+        && ratingAfter.keys().hasOnly(['slug', 'uid', 'stars', 'name', 'email', 'comment', 'hidden', 'updatedAt'])
+        && ratingAfter.get('name', '') is string && ratingAfter.get('name', '').size() <= 120
+        && ratingAfter.get('email', '') is string && ratingAfter.get('email', '').size() <= 254
+        && ratingAfter.get('comment', '') is string && ratingAfter.get('comment', '').size() <= 500
+        && ratingAfter.get('hidden', false) == false
         && ratingAfter.slug == slug
         && ratingAfter.uid == request.auth.uid
         && ratingAfter.stars is int
@@ -515,7 +523,7 @@ service cloud.firestore {
         && statsAfter.slug == slug
         && statsAfter.sum is int
         && statsAfter.count is int
-        && statsAfter.count == oldCount + (hadRating ? 0 : 1)
+        && statsAfter.count == oldCount + (oldStars > 0 ? 0 : 1)
         && statsAfter.sum == oldSum - oldStars + ratingAfter.stars
         && statsAfter.count >= 1
         && statsAfter.sum >= statsAfter.count
@@ -526,7 +534,7 @@ service cloud.firestore {
       let ratingId = slug + '__' + request.auth.uid;
       let ratingPath = /databases/$(database)/documents/postRatings/$(ratingId);
       let statsPath = /databases/$(database)/documents/postRatingStats/$(slug);
-      let oldStars = exists(ratingPath) ? get(ratingPath).data.stars : 0;
+      let oldStars = (exists(ratingPath) && !get(ratingPath).data.get('hidden', false)) ? get(ratingPath).data.stars : 0;
       let oldSum = exists(statsPath) ? get(statsPath).data.sum : 0;
       let oldCount = exists(statsPath) ? get(statsPath).data.count : 0;
       let statsAfter = existsAfter(statsPath) ? getAfter(statsPath).data : {};
@@ -534,11 +542,11 @@ service cloud.firestore {
         && slug is string
         && slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
         && exists(ratingPath)
-        && exists(statsPath)
         && !existsAfter(ratingPath)
-        && oldStars is int && oldStars >= 1 && oldStars <= 5
-        && oldSum is int && oldCount is int && oldCount >= 1
-        && ((oldCount == 1 && !existsAfter(statsPath))
+        && oldStars is int && oldStars >= 0 && oldStars <= 5
+        && oldSum is int && oldCount is int
+        && ((oldStars == 0)
+            || (exists(statsPath) && oldCount >= 1 && oldCount == 1 && !existsAfter(statsPath))
             || (oldCount > 1
                 && existsAfter(statsPath)
                 && statsAfter.keys().hasOnly(['slug', 'sum', 'count', 'updatedAt'])
@@ -557,9 +565,10 @@ service cloud.firestore {
       // অ্যাকাউন্ট মোছার সময় নিজের সব রেটিং খুঁজতে (query-তে uid == নিজেরটা)
       allow list: if request.auth != null
         && (resource.data.uid == request.auth.uid || isAdmin());
-      allow create, update: if request.auth != null
+      allow create, update: if isAdmin()
+        || (request.auth != null
         && ratingId == request.resource.data.slug + '__' + request.auth.uid
-        && validPostRatingChange(request.resource.data.slug);
+        && validPostRatingChange(request.resource.data.slug));
       allow delete: if isAdmin()
         || (request.auth != null
             && resource.data.uid == request.auth.uid
@@ -568,8 +577,37 @@ service cloud.firestore {
     match /postRatingStats/{slug} {
       // গড় রেটিং সবাই দেখতে পারবে (শুধু sum/count, কারো নাম/ইমেইল নেই)
       allow read: if true;
-      allow create, update: if validPostRatingChange(slug);
+      allow create, update: if isAdmin() || validPostRatingChange(slug);
       allow delete: if isAdmin() || validPostRatingDelete(slug);
+    }
+
+
+    // লাইক/ডিসলাইক (অ্যাকাউন্ট ছাড়া): postLikeStats/{slug} শুধু মোট সংখ্যা।
+    // একবারে সর্বোচ্চ ১ করে বদলানো যায় (like<->dislike বদলে দুটোই ১ করে),
+    // ঋণাত্মক নয় — ভুয়া বড় সংখ্যা এক লাফে বসানো যায় না।
+    match /postLikeStats/{slug} {
+      allow read: if true;
+      allow create: if slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && request.resource.data.keys().hasOnly(['slug','likes','dislikes','updatedAt'])
+        && request.resource.data.slug == slug
+        && request.resource.data.likes is int && request.resource.data.dislikes is int
+        && request.resource.data.likes >= 0 && request.resource.data.likes <= 1
+        && request.resource.data.dislikes >= 0 && request.resource.data.dislikes <= 1
+        && request.resource.data.likes + request.resource.data.dislikes == 1
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if isAdmin() || (slug.matches('^[a-z0-9][a-z0-9-]{0,119}$')
+        && request.resource.data.keys().hasOnly(['slug','likes','dislikes','updatedAt'])
+        && request.resource.data.slug == slug
+        && request.resource.data.likes is int && request.resource.data.dislikes is int
+        && request.resource.data.likes >= 0 && request.resource.data.dislikes >= 0
+        && request.resource.data.likes - resource.data.likes >= -1
+        && request.resource.data.likes - resource.data.likes <= 1
+        && request.resource.data.dislikes - resource.data.dislikes >= -1
+        && request.resource.data.dislikes - resource.data.dislikes <= 1
+        && !(request.resource.data.likes > resource.data.likes
+             && request.resource.data.dislikes > resource.data.dislikes)
+        && request.resource.data.updatedAt is timestamp);
+      allow delete: if isAdmin();
     }
 
     // স্মার্ট টুলস অন/অফ (অ্যাডমিন প্যানেলের "🧰 টুলস অন/অফ" ট্যাব):
@@ -586,7 +624,46 @@ service cloud.firestore {
         && request.resource.data.disabled is list
         && request.resource.data.disabled.size() <= 53
         && request.resource.data.updatedAt is timestamp
-        && request.resource.data.updatedBy == 'habibexpress4@gmail.com';
+        && request.resource.data.updatedBy == request.auth.token.email;
+      allow delete: if isAdmin();
+    }
+
+    // পপআপ কার্ড (অ্যাডমিন প্যানেলের "📣 পপআপ" ট্যাব):
+    // siteConfig/popups ডকে {popups:[{id,title,text,link,linkText,
+    // link2,linkText2,note,button,enabled,where,trigger,repeat,
+    // repeatDays,displaySeconds,startDate,endDate}...], updatedAt,
+    // updatedBy}। এই একটি ডক সবাই পড়তে পারবে (সাইটে কোন পপআপ
+    // দেখাবে তা জানতে); লেখা/মোছা শুধু মূল অ্যাডমিন। ডক না থাকলে
+    // সাইটে DEFAULT সতর্কতা পপআপ চলে (fail-open)।
+    match /siteConfig/popups {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(
+             ['popups', 'updatedAt', 'updatedBy'])
+        && request.resource.data.popups is list
+        && request.resource.data.popups.size() <= 20
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.updatedBy == request.auth.token.email;
+      allow delete: if isAdmin();
+    }
+
+    // ঐচ্ছিক uid-ভিত্তিক মূল-অ্যাডমিন তালিকা (অডিট ২০২৬-১২-২৫):
+    // siteConfig/admins {uids: ["<Firebase uid>", ...]} — ইমেইল
+    // public কোডে না রেখে ভবিষ্যতে মালিক বদলানোর পথ। ডকটি শুধু
+    // তালিকায় থাকা uid নিজেই পড়তে পারে (নিজের uid আছে কিনা
+    // যাচাই করতে); লেখা/মোছা শুধু মূল অ্যাডমিন (isAdmin)।
+    // ডক না থাকলেও ক্ষতি নেই — ক্লায়েন্ট hash দিয়ে মালিক চেনে।
+    match /siteConfig/admins {
+      allow get: if request.auth != null
+        && 'uids' in resource.data
+        && resource.data.uids is list
+        && request.auth.uid in resource.data.uids;
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['uids'])
+        && request.resource.data.uids is list
+        && request.resource.data.uids.size() <= 5;
       allow delete: if isAdmin();
     }
 
