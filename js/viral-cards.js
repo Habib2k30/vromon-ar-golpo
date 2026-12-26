@@ -36,7 +36,7 @@ var FEST={eid:{t:'ঈদ মোবারক',c1:'#004d40',c2:'#00796b',a:'#ffd54
 /* ---- UI ---- */
 var form=document.querySelector('.pc-form');
 var sec=document.createElement('div');sec.className='pc-sec';sec.id='vcSec';
-sec.innerHTML='<div class="pc-sec-head"><span class="pc-step">★</span><div><h2>কার্ডের ধরন বেছে নিন</h2><p>পোস্টার ছাড়াও গল্প, স্ট্যাম্প, ম্যাপ, ব্যাজসহ সব ভাইরাল মোড — লোগো ও ওয়েবসাইট লক থাকবে।</p></div></div>'+
+sec.innerHTML='<div class="pc-sec-head"><span class="pc-step">★</span><div><h2>কার্ডের ধরন বেছে নিন</h2><p>পোস্টার ছাড়াও গল্প, স্ট্যাম্প, ম্যাপ, ব্যাজসহ সব ভাইরাল মোড।</p></div></div>'+
 '<div class="pc-chips" id="vcModes" role="group" aria-label="কার্ডের ধরন"></div>'+
 '<div id="vcExtra" style="margin-top:16px"></div>'+
 '<div class="pc-field" style="margin-top:16px"><span class="pc-label">💾 আমার কার্ড হিস্ট্রি</span><p class="pc-hint" id="vcHistNote">কার্ড ডাউনলোড/শেয়ার করলেই হিস্ট্রিতে সেভ হবে। লগইন থাকলে অ্যাকাউন্টে থাকবে।</p><div class="pc-chips" id="vcHistory"></div></div>';

@@ -320,6 +320,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .about-wrap{max-width:820px;margin-inline:auto}
 .about-logo{height:72px;width:auto;display:block;margin:0 auto 26px}
 .about-article{margin-inline:auto}
+.about-intro-card{position:relative;display:grid;grid-template-columns:205px minmax(0,1fr);gap:28px;align-items:start;background:linear-gradient(180deg,#fffdf7,#fff);border:1px solid #d7e5f4;border-top:5px solid #0d47a1;border-radius:20px;padding:24px;margin:0 0 32px;box-shadow:0 16px 38px rgba(13,71,161,.13);overflow:hidden}
+.about-intro-card::after{content:"";position:absolute;right:-44px;top:-44px;width:118px;height:118px;border:18px solid rgba(13,71,161,.07);border-radius:50%;pointer-events:none}
+.about-photo-card{position:relative;margin:2px 0 0;text-align:center}
+.about-photo-frame{position:relative;display:block}.about-photo-frame::before{content:"";position:absolute;z-index:2;inset:-7px auto auto -7px;width:54px;height:54px;border-top:4px solid #ff8f00;border-left:4px solid #ff8f00;border-radius:22px 0 0 0;pointer-events:none}
+.about-photo-frame::after{content:"";position:absolute;z-index:2;right:-7px;bottom:-7px;width:54px;height:54px;border-right:4px solid #42a5f5;border-bottom:4px solid #42a5f5;border-radius:0 0 22px 0;pointer-events:none}
+.about-photo-card img{position:relative;z-index:1;width:100%;height:auto;display:block;padding:6px;background:linear-gradient(145deg,#0d47a1 0%,#1976d2 48%,#42a5f5 78%,#ff8f00 130%);border-radius:20px;border:1px solid rgba(255,255,255,.9);box-shadow:12px 12px 0 rgba(220,236,251,.95),0 20px 38px rgba(13,71,161,.30),0 4px 12px rgba(255,143,0,.18);outline:1px solid #bcd7f5;filter:saturate(1.08) contrast(1.04) brightness(1.02);transform:rotate(-.6deg)}
+.about-photo-card figcaption{margin-top:17px;display:flex;flex-direction:column;gap:2px}
+.about-photo-card figcaption strong{display:block;font-family:"Galada","Noto Serif Bengali",cursive;font-size:1.9rem;font-weight:400;line-height:1.38;color:#043168;letter-spacing:.012em;-webkit-text-stroke:0;text-shadow:.008em .012em 0 rgba(13,71,161,.14);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-synthesis:none;transform:rotate(-2.4deg) skewX(-7deg);transform-origin:left center}
+.about-photo-card figcaption span{color:var(--muted);font-size:.9rem;font-weight:600}
+.about-photo-card img.about-signature{width:104%;max-width:none;margin:-4px -2% 2px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;outline:0;filter:none;transform:rotate(-1.6deg)}
+.about-intro-text{position:relative;z-index:1}
+.about-intro-text p{margin-top:0}
+.about-intro-eyebrow{display:inline-block;margin:0 0 14px!important;padding:4px 11px;border:1px solid #bcd7f5;border-radius:999px;background:#eef5fe;color:#0d47a1;font-size:.82rem;font-weight:800;letter-spacing:.02em}
+.about-intro-sign{margin:18px 0 0!important;padding-top:14px;border-top:1px dashed #bcd7f5;color:#0d47a1;font-family:"Noto Serif Bengali",serif;font-weight:800}
+@media(max-width:620px){.about-intro-card{grid-template-columns:118px minmax(0,1fr);gap:17px;padding:17px;border-radius:17px}.about-photo-frame::before{inset:-5px auto auto -5px;width:38px;height:38px;border-width:3px}.about-photo-frame::after{right:-5px;bottom:-5px;width:38px;height:38px;border-width:3px}.about-photo-card img{padding:4px;border-radius:16px;box-shadow:7px 7px 0 rgba(220,236,251,.95),0 14px 26px rgba(13,71,161,.28)}.about-photo-card figcaption{margin-top:13px}.about-photo-card figcaption strong{font-size:1.48rem;-webkit-text-stroke:0}.about-photo-card figcaption span{font-size:.76rem;line-height:1.35}
+.about-intro-text{font-size:.96rem;line-height:1.68}.about-intro-eyebrow{font-size:.74rem;margin-bottom:10px!important}.about-intro-sign{font-size:.9rem}}
 @media(max-width:820px){
   .brand-logo{height:40px}
   .topbar-text{font-size:.82rem}
@@ -5872,3 +5888,17 @@ color:#0d47a1;font-weight:700;text-decoration:none}
     font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(13,71,161,.35)}
   .post-share-btn:active{transform:scale(.98)}
 }
+
+/* About পরিচিতি: প্রতিষ্ঠাতা/সহ-প্রতিষ্ঠাতা আলাদা বক্সে (2026-12-26) */
+.about-photo-card figcaption{gap:7px}
+.about-photo-card figcaption .about-role-item{display:block;text-align:left;background:#eef5fe;border:1px solid #cfe3f8;border-left:4px solid #0d47a1;border-radius:10px;padding:7px 11px 8px}
+.about-photo-card figcaption .about-role-title{display:block;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#1565c0;font-size:.78rem;font-weight:600;line-height:1.35;letter-spacing:.03em}
+.about-photo-card figcaption .about-role-org{display:block;font-family:"Noto Serif Bengali",Georgia,serif;color:#12365f;font-size:1rem;font-weight:700;line-height:1.45}
+@media(max-width:640px){
+  .about-photo-card figcaption .about-role-item{padding:5px 8px 6px;border-left-width:3px;border-radius:8px}
+  .about-photo-card figcaption .about-role-title{font-size:.68rem}
+  .about-photo-card figcaption .about-role-org{font-size:.84rem}
+}
+
+/* Keep mixed Bengali/English brigade name in correct order */
+.about-ecb{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
