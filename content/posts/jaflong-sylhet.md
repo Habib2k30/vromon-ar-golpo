@@ -1,9 +1,9 @@
 ---
-title: "জাফলং, সিলেট — কীভাবে যাবেন, খরচ ও দেখার সব তথ্য"
+title: "জাফলং কিভাবে যাবেন: নৌকা ভাড়া, খরচ ও সেরা সময়"
 category: "দর্শনীয় স্থান"
 district: "সিলেট"
 date: 2026-12-16
-description: "জাফলং সিলেট: পিয়াইন নদী, জিরো পয়েন্ট, মায়াবী ঝরনা, খাসিয়া পল্লি, কীভাবে যাবেন, নৌকা ভাড়া, আনুমানিক খরচ ও সেরা সময়।"
+description: "সিলেট থেকে জাফলং যাওয়ার উপায়, পিয়াইন নদী ও জিরো পয়েন্ট, নৌকা ভাড়া, আনুমানিক খরচ এবং যাওয়ার সেরা সময় একসাথে জেনে নিন।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong_Sylhet_Bangladesh_(5).JPG?width=900"
 cover_credit: "জাফলং, সিলেট — ছবি: Shahnoor Habib Munmun, Wikimedia Commons (CC BY 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Jaflong_Sylhet_Bangladesh_(5).JPG)"
 popular: true
