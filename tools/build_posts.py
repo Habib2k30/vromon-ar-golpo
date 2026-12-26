@@ -1062,7 +1062,7 @@ def post_cards(items, prefix="", strip_pool=None, lazy_after=None):
                 + "<noscript><ul>" + noscript + "</ul></noscript>"
                 + '<div class="explore-more-wrap"><button type="button" '
                   'class="btn btn-primary" data-lazy-more>আরও দেখুন ↓</button></div>'
-                + f'<script src="{script_prefix}js/card-lazy.js?v=20261226footer1" defer></script>'
+                + f'<script src="{script_prefix}js/card-lazy.js?v=20261226ticker1" defer></script>'
                 + "</div>")
     if not strip_pool:
         return '<div class="card-grid">' + "".join(out) + "</div>"
@@ -2905,7 +2905,7 @@ def english_post_page(p, meta):
 </div></footer>
 <script src="../../js/auth.js?v=20261221postrating" defer></script>
 <script src="../../js/post-rating.js?v=20261221postrating" defer></script>
-<script src="../../js/post-share.js?v=20261226footer1" defer></script>
+<script src="../../js/post-share.js?v=20261226ticker1" defer></script>
 </body>
 </html>"""
 
@@ -6338,7 +6338,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261226footer1", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261226ticker1", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6381,7 +6381,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261226footer1", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261226ticker1", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6954,13 +6954,13 @@ def seo_finalize(posts):
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261226footer1" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261226ticker1" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261226footer1" defer></script></body>', 1)
+                    f'?v=20261226ticker1" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
         if not _base.startswith("/smart-tools/"):
@@ -6972,7 +6972,7 @@ def seo_finalize(posts):
             _pm = re.search(r'<script[^>]*?(?:src|data-lazy-src)="([^"]*?)js/tips(\.min)?\.js\?v=[^"]*"', txt)
             _pp = _pm.group(1) if _pm else "../" * rel.count("/")
             _ptag = (f'<script type="text/plain" data-lazy-src="{_pp}js/popups.js'
-                     f'?v=20261226footer1" data-lazy-mode="idle" '
+                     f'?v=20261226ticker1" data-lazy-mode="idle" '
                      f'data-lazy-delay="1200"></script>')
             if "</body>" in txt:
                 txt = txt.replace("</body>", _ptag + "</body>", 1)
@@ -7245,7 +7245,7 @@ def main():
         (OUT / f"{p['slug']}.html").write_text(
             shell(post_seo_title(p), post_meta_desc(p), main_html, p["slug"], jsonld=post_ld, image=_img,
                   keywords=post_keywords(p), extra_head=_hreflang,
-                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261226footer1" defer></script>\n'),
+                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261226ticker1" defer></script>\n'),
             encoding="utf-8")
 
     en_count = build_english_posts(posts, en_posts)

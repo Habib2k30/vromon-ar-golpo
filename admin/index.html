@@ -174,7 +174,7 @@ body{background:radial-gradient(700px 320px at 90% -80px,rgba(251,140,0,.18),tra
 .ap-head .ap-note,.ap-head p{color:#d6e7fb}
 .ap-head img{background:#fff;border-radius:14px;padding:4px}
 .ap-card,.ap-step{border-radius:18px;box-shadow:0 12px 30px rgba(13,71,161,.10)}
-.ap-tabs{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-shadow:0 8px 20px rgba(13,71,161,.08)}
+.ap-tabs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:5px;overflow:visible;flex-wrap:wrap;box-shadow:0 8px 20px rgba(13,71,161,.08)}
 .ap-tabs::-webkit-scrollbar{display:none}
 .ap-tab{border:none;background:transparent;white-space:nowrap;padding:10px 18px}
 .ap-tab:hover{background:#eef5fe}
@@ -259,6 +259,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
       <button type="button" class="ap-tab ap-tab-on" data-ap-tab="dash">📊 ড্যাশবোর্ড</button>
       <button type="button" class="ap-tab" data-ap-tab="posts">📝 পোস্ট</button>
       <button type="button" class="ap-tab" data-ap-tab="editor">✍️ নতুন পোস্ট</button>
+      <button type="button" class="ap-tab" data-ap-tab="ratings">⭐ রেটিং/মন্তব্য</button>
+      <button type="button" class="ap-tab" data-ap-tab="popups">📣 নোটিশ/পপআপ</button>
       <button type="button" class="ap-tab" data-ap-tab="hotel">🏨 হোটেল যোগ</button>
       <button type="button" class="ap-tab" data-ap-tab="counter">🚌 কাউন্টার/রুট</button>
       <button type="button" class="ap-tab" data-ap-tab="station">🚆 ট্রেন স্টেশন</button>
@@ -267,8 +269,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
       <button type="button" class="ap-tab" data-ap-tab="trash">🗑️ ট্র্যাশ</button>
       <button type="button" class="ap-tab" data-ap-tab="tools">🧰 টুলস অন/অফ</button>
       <button type="button" class="ap-tab" data-ap-tab="roles">👥 রোল/টিম</button>
-      <button type="button" class="ap-tab" data-ap-tab="ratings">⭐ রেটিং/মন্তব্য</button>
-      <button type="button" class="ap-tab" data-ap-tab="popups">📣 পপআপ</button>
     </nav>
     <p id="apStatus" class="ap-status" role="status"></p>
 
@@ -289,6 +289,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
         </div>
         <div class="ap-btn-row">
           <button type="button" class="ap-btn" id="apNewPostBtn">✍️ নতুন পোস্ট লিখুন</button>
+          <button type="button" class="ap-btn ap-btn-ghost" data-ap-goto="ratings">⭐ রেটিং/মন্তব্য দেখুন</button>
+          <button type="button" class="ap-btn ap-btn-ghost" data-ap-goto="popups">📣 নোটিশ/পপআপ সাজান</button>
           <a class="ap-btn ap-btn-ghost" href="https://analytics.google.com/" target="_blank" rel="noopener">👁️ GA4-তে সঠিক ভিউ</a>
         </div>
       </div>
@@ -746,14 +748,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
 
     <section data-ap-page="popups" hidden>
       <div class="ap-card">
-        <h2>📣 পপআপ কার্ড</h2>
+        <h2>📣 নোটিশ/পপআপ কার্ড — কোথায়, কখন, কতদিন দেখাবে</h2>
         <p class="ap-note">সাইটে যে পপআপ দেখাবে, এখান থেকে বানান/বদলান। কোথায় দেখাবে, কীভাবে আসবে, কতদিন পর আবার আসবে, কত সেকেন্ড থাকবে আর কোন তারিখ থেকে কোন তারিখ পর্যন্ত চলবে — সব এখানেই ঠিক করা যায়। সেভ করলেই সাইটে চলবে, নতুন করে আপলোড লাগবে না (দেখাতে সর্বোচ্চ কয়েক মিনিট)।</p>
         <p class="ap-note">⚠️ প্রথমবার সেভ করতে Firebase Console-এ নতুন <b>firestore.rules</b> Publish করা থাকতে হবে।</p>
         <div id="apPopupsList"><p class="ap-empty">ট্যাব খুললেই লোড হবে…</p></div>
         <div class="ap-btn-row">
-          <button type="button" class="ap-btn ap-btn-ghost" id="apPopupNew">➕ নতুন পপআপ</button>
+          <button type="button" class="ap-btn ap-btn-ghost" id="apPopupNew">➕ নতুন নোটিশ/পপআপ</button>
         </div>
-        <h3 id="apPopupFormTitle">✏️ পপআপ এডিট</h3>
+        <h3 id="apPopupFormTitle">✏️ নোটিশ/পপআপ এডিট</h3>
         <form id="apPopupForm">
           <label for="apPopupTitle">শিরোনাম *</label>
           <input id="apPopupTitle" type="text" maxlength="120" placeholder="যেমন: একটু সতর্কতা">
@@ -825,14 +827,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
   </div>
 </div>
 <div id="apPrintReport" aria-hidden="true"></div>
-<script src="../js/admin-posts.js?v=20261226footer1"></script>
-<script src="../js/post-editor.js?v=20261226footer1"></script>
-<script src="../js/auth.js?v=20261226footer1"></script>
-<script src="../js/admin-stats.js?v=20261226footer1"></script>
-<script src="../js/smart-tools-list.js?v=20261226footer1"></script>
-<script src="../js/admin-ratings.js?v=20261226footer1"></script>
-<script src="../js/admin-tools.js?v=20261226footer1"></script>
-<script src="../js/admin-popups.js?v=20261226footer1"></script>
-<script src="../js/admin-panel.js?v=20261226footer1"></script>
+<script src="../js/admin-posts.js?v=20261226ticker1"></script>
+<script src="../js/post-editor.js?v=20261226ticker1"></script>
+<script src="../js/auth.js?v=20261226ticker1"></script>
+<script src="../js/admin-stats.js?v=20261226ticker1"></script>
+<script src="../js/smart-tools-list.js?v=20261226ticker1"></script>
+<script src="../js/admin-ratings.js?v=20261226ticker1"></script>
+<script src="../js/admin-tools.js?v=20261226ticker1"></script>
+<script src="../js/admin-popups.js?v=20261226ticker1"></script>
+<script src="../js/admin-panel.js?v=20261226ticker1"></script>
 </body>
 </html>

@@ -123,7 +123,7 @@
 
   // English ticker (audit 2026-12-25): EN pages showed Bangla tool
   // names in the topbar ticker. Same order as TOOLS/TIPS above.
-  var IS_EN = document.documentElement.lang === "en";
+  var IS_EN = /(^|\/)en(\/|$)/.test(location.pathname); // ভাষা URL অনুযায়ী: বাংলা পেজে cookie/lang বদলালেও ticker বাংলাই, /en/ পেজে English
   var TOOL_LABELS_EN = [
     "🧰 53 smart tools — plans, costs, photos and games, all free",
     "🖼️ Photocard — make a beautiful travel poster with your own photo",
@@ -439,7 +439,7 @@
   var openPill = document.createElement("span");
   openPill.className = "tip-open-pill";
   openPill.setAttribute("aria-hidden", "true");
-  openPill.textContent = (document.documentElement.lang === "en" ? "Open" : "খুলুন") + " ›";
+  openPill.textContent = (IS_EN ? "Open" : "খুলুন") + " ›";
   linkEl.appendChild(openPill);
   el.classList.remove("tip-fade-out");
 
@@ -455,7 +455,7 @@
   var scriptSrc = (document.currentScript &&
     document.currentScript.getAttribute("src")) || "";
   var basePrefix = scriptSrc.replace(/js\/tips(\.min)?\.js.*$/, "");
-  var isEnPage = document.documentElement.lang === "en";
+  var isEnPage = IS_EN;
   function toolHref(tool) {
     return basePrefix + (isEnPage ? "en/" : "") + tool[0];
   }
