@@ -5902,3 +5902,9 @@ color:#0d47a1;font-weight:700;text-decoration:none}
 
 /* Keep mixed Bengali/English brigade name in correct order */
 .about-ecb{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+
+/* পোস্ট কার্ডে লাইক বাটন (2026-12-26) */
+.guide-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.card-like-btn{font:inherit;font-weight:700;padding:5px 16px;border-radius:999px;border:1.5px solid #c9dcf2;background:#fff;color:#0a3a85;cursor:pointer;min-height:36px}
+.card-like-btn.is-on{background:#0d47a1;color:#fff;border-color:#0d47a1}
+.card-like-btn:disabled{opacity:.6;cursor:wait}

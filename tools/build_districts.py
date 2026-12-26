@@ -2,7 +2,8 @@
 # ভ্রমণ আর গল্প — ৬৪ জেলার পেজ তৈরি
 # তৈরি ড্রাফট (~/workspace/<district>-travel-guide-draft.md) থেকে HTML পেজ বানায়।
 # এডিটরের নোট (যাচাই নোট, ছবির পরিকল্পনা) পেজে যায় না।
-import html, pathlib, re, sys
+import datetime, html, pathlib, re, sys
+from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent      # vromon-ar-golpo-site/
 WS = ROOT.parent                                            # ~/workspace
@@ -155,6 +156,17 @@ def load_district_posts():
                     meta[m.group(1)] = m.group(2).strip().strip('"').strip("'")
         if meta.get("draft", "false").lower() == "true":
             continue
+        # শিডিউল করা (ভবিষ্যৎ published) পোস্টের কার্ড আগেভাগে নয়
+        pub = (meta.get("published") or "").strip()
+        if pub:
+            try:
+                when = datetime.datetime.fromisoformat(pub)
+                if when.tzinfo is None:
+                    when = when.replace(tzinfo=ZoneInfo("Asia/Dhaka"))
+                if when > datetime.datetime.now(ZoneInfo("Asia/Dhaka")):
+                    continue
+            except ValueError:
+                pass
         district = _norm_district(meta.get("district", ""))
         if not district:
             continue
@@ -172,12 +184,25 @@ def load_district_posts():
                                   x.get("date", "")), reverse=True)
     return groups
 
+
+def _genitive(name):
+    """বাংলা ষষ্ঠী: খুলনা->খুলনার, গাজীপুর->গাজীপুরের, ঠাকুরগাঁও->ঠাকুরগাঁওয়ের।
+    স্বরচিহ্নে শেষ হলে শুধু 'র' (আগে 'খুলনাের' ভাঙা অক্ষর হতো)।"""
+    if not name:
+        return name
+    last = name[-1]
+    if last == "ও":
+        return name + "য়ের"
+    if last in "ািীুূৃেৈোৌংঃঁঅআইঈউঊঋএঐ":
+        return name + "র"
+    return name + "ের"
+
 def district_posts_section(slug, name, posts_by_district=None):
     if posts_by_district is None:
         posts_by_district = load_district_posts()
     items = posts_by_district.get(name, [])
     head = (f'<div class="section-head"><div><p class="kicker">ভ্রমণ পোস্ট</p>'
-            f'<h2>{html.escape(name)}ের সব ভ্রমণ পোস্ট</h2></div>'
+            f'<h2>{html.escape(_genitive(name))} সব ভ্রমণ পোস্ট</h2></div>'
             f'<span class="district-posts-count">{_bn(len(items))}টি পোস্ট</span></div>')
     if not items:
         body = f'<p class="empty-note">{html.escape(name)} জেলার কোনো পোস্ট এখনো যোগ হয়নি। শীঘ্রই আসছে।</p>'
@@ -210,7 +235,9 @@ def district_posts_section(slug, name, posts_by_district=None):
             f'<div class="guide-meta">{chips}</div>'
             f'<h3><a href="../posts/{post["slug"]}">{html.escape(post["title"])}</a></h3>'
             f'<p>{html.escape(desc)}</p>'
-            f'<a class="guide-link" href="../posts/{post["slug"]}">পড়ুন →</a>'
+            f'<div class="guide-card-foot"><a class="guide-link" href="../posts/{post["slug"]}">পড়ুন →</a>'
+            f'<button type="button" class="card-like-btn" data-card-like="{post["slug"]}" '
+            f'aria-pressed="false" aria-label="এই পোস্টে লাইক দিন">👍 <span data-card-like-count>০</span></button></div>'
             f'</div></article>')
     return (DISTRICT_POSTS_START
             + '<section class="section district-posts" id="district-posts"><div class="container">'
@@ -238,6 +265,11 @@ def refresh_district_post_sections():
                                section + '\n<section class="section section-alt">', 1)
         else:
             new = text.replace("</main>", section + "\n</main>", 1)
+        new = new.replace("css/style.min.css?v=20261226inspect1",
+                          "css/style.min.css?v=20261226cardlike1")
+        if "card-like.js" not in new:
+            new = new.replace("</body>",
+                '<script src="../js/card-like.js?v=20261226cardlike1" defer></script></body>', 1)
         if new != text:
             page_path.write_text(new, encoding="utf-8")
             updated += 1
