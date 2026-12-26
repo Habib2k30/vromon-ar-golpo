@@ -5747,7 +5747,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   body:has(.home-hero) .site-footer nav.footer-links a:hover{background:#e5f0fd;transform:translateX(4px);text-decoration:none}
   body:has(.home-hero) .footer-social-icons a{width:44px;height:44px;border-radius:50%;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
   body:has(.home-hero) .footer-social-icons a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(13,71,161,.24)}
-  body:has(.home-hero) .footer-bottom{width:min(1240px,94%);margin-inline:auto;padding:24px 0 30px}
+  body:has(.home-hero) .footer-bottom{width:100%;max-width:none;margin-inline:0;padding:30px 20px 34px}
 }
 @media(prefers-reduced-motion:reduce){
   body:has(.home-hero) .toolbox-card,body:has(.home-hero) .latest-strip-card,body:has(.home-hero) .map-preview-card,body:has(.home-hero) .footer-social-icons a{transition:none}
@@ -5908,3 +5908,9 @@ color:#0d47a1;font-weight:700;text-decoration:none}
 .card-like-btn{font:inherit;font-weight:700;padding:5px 16px;border-radius:999px;border:1.5px solid #c9dcf2;background:#fff;color:#0a3a85;cursor:pointer;min-height:36px}
 .card-like-btn.is-on{background:#0d47a1;color:#fff;border-color:#0d47a1}
 .card-like-btn:disabled{opacity:.6;cursor:wait}
+
+/* footer full-width fix (2026-12-26): নিচের dark বার দুই পাশে gap ছাড়া
+   পুরো প্রস্থে যাবে — container/homepage width রুল যেন আটকাতে না পারে */
+.site-footer{width:100%;margin-inline:0}
+.site-footer .footer-bottom{width:100%;max-width:none;margin:0}
+body:has(.home-hero) .site-footer .footer-bottom{width:100%;max-width:none;margin-inline:0}

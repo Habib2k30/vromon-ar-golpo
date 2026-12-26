@@ -726,7 +726,7 @@ def footer(p=""):
 <nav class="footer-links" aria-label="ঘুরে দেখুন"><h3>ঘুরে দেখুন</h3><a href="{p}districts/">জেলা গাইড</a><a href="{p}world">বিশ্বভ্রমণ</a><a href="{p}posts/">ভ্রমণ পোস্ট</a><a href="{p}hotels">হোটেল ও রিসোর্ট</a><a href="{p}map">মানচিত্র</a><a href="{p}food-map">খাবারের ম্যাপ</a><a href="{p}public-holidays">সরকারি ছুটি</a></nav>
 <nav class="footer-links" aria-label="ভ্রমণ টুলস"><h3>ভ্রমণ টুলস</h3><a href="{p}train">ট্রেনের তথ্য</a><a href="{p}bus">বাস খুঁজুন</a><a href="{p}calculator">বাজেট ক্যালকুলেটর</a><a href="{p}where-today">আজ কোথায় যাব?</a><a href="{p}quiz">ভ্রমণ কুইজ</a><a href="{p}photocard">ফটোকার্ড বানান</a><a class="nav-profile" href="{p}profile"><span class="nav-profile-avatar" aria-hidden="true"><span class="nav-profile-ico">👤</span></span><span class="nav-profile-label">আমার প্রোফাইল</span></a><a href="{p}popular">জনপ্রিয় গাইড</a></nav>
 <nav class="footer-links" aria-label="ভ্রমণ আর গল্প"><h3>ভ্রমণ আর গল্প</h3><a href="{p}about">আমাদের সম্পর্কে</a><a href="{p}editorial-policy">সম্পাদকীয় নীতি</a><a href="{p}privacy-policy">গোপনীয়তা নীতি</a><a href="{p}terms">শর্তাবলি</a><a href="{p}credits">ওপেন সোর্স ও কৃতজ্ঞতা</a><a href="{p}contact">যোগাযোগ</a></nav>
-</div><div class="container footer-bottom">
+</div><div class="footer-bottom">
 <p>খরচ, রুট ও ভাড়া বদলাতে পারে; দেওয়া হিসাব শুধু প্রাথমিক ধারণা। ভ্রমণের আগে সর্বশেষ তথ্য যাচাই করে নিন।</p>
 <p class="footer-copy">© ভ্রমণ আর গল্প দ্বারা সর্বস্বত্ব সংরক্ষিত। এই ওয়েবসাইটের কোনো লেখা অনুমতি ছাড়া ব্যবহার বেআইনি।</p>
 <p class="footer-powered">ভ্রমণ আর গল্প — Powered by <a href="https://imaginexcreation.com" target="_blank" rel="noopener">Imaginex Creations</a></p>

@@ -195,7 +195,8 @@
     var cats = {};
     posts.forEach(function (p) { cats[p.category] = (cats[p.category] || 0) + 1; });
     $("apStatCats").textContent = Object.keys(cats).map(function (c) {
-      return c + " " + bnNum(cats[c]);
+      var n = (c === "জেলা গাইড" && st.districtGuides != null) ? st.districtGuides : cats[c];
+      return c + " " + bnNum(n);
     }).join(" · ");
     // সর্বশেষ ৫ পোস্ট (ADMIN_POSTS তারিখ অনুযায়ী সাজানো)
     $("apLatestPosts").innerHTML = posts.slice(0, 5).map(function (p) {
