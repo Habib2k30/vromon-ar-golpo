@@ -176,7 +176,6 @@ draft: false
 
 - **ঠিকানা:** রুইলুই পাড়া, সাজেক, বাঘাইছড়ি, রাঙ্গামাটি (Sajek)
 - **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
-- **ইমেইল:** <a href="mailto:meghpolliresort@gmail.com">meghpolliresort@gmail.com</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%AA%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A7%80%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ১০. মেঘপুঞ্জি রিসোর্ট (Meghpunji Resort) {#meghpunji-resort}
@@ -193,7 +192,6 @@ draft: false
 
 - **ঠিকানা:** রুইলুই পাড়া, সাজেক, বাঘাইছড়ি, রাঙ্গামাটি (Sajek)
 - **মোবাইল:** সাজেক বন্ধ থাকায় ফোন নম্বর দেওয়া হলো না — বুকিং/অগ্রিম পাঠাবেন না।
-- **ইমেইল:** <a href="mailto:meghpunjiresort@gmail.com">meghpunjiresort@gmail.com</a>
 - **লিংক:** [Google Maps-এ দেখুন](https://www.google.com/maps/search/?api=1&query=%E0%A6%AE%E0%A7%87%E0%A6%98%E0%A6%AA%E0%A7%81%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%BF%20%E0%A6%B0%E0%A6%BF%E0%A6%B8%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%95%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%20Bangladesh)
 
 ## ১১. রানময় রিসোর্ট (Runmoy Resort) {#runmoy-resort}

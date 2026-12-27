@@ -3,14 +3,12 @@ title: "কুষ্টিয়ার বিখ্যাত তিলের খ
 category: "ভ্রমণ টিপস"
 district: "কুষ্টিয়া"
 date: 2026-12-26
-published: 2026-12-26T17:06
 description: "কুষ্টিয়ার GI পণ্য তিলের খাজা আর বিখ্যাত কুলফি মালাই — কী দিয়ে তৈরি, কোথায় পাবেন, আসল চেনার উপায় ও বাসায় নেওয়ার টিপস।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tiler_Khaja,_sweetmeat_of_Bangladesh_4.jpg?width=900"
 cover_credit: "কুষ্টিয়ার তিলের খাজা — ছবি: Great Hero32, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tiler_Khaja,_sweetmeat_of_Bangladesh_4.jpg)"
 popular: false
 draft: false
 ---
-
 কুষ্টিয়ায় গিয়ে তিলের খাজা না খেলে ভ্রমণটা যেন অসম্পূর্ণ থেকে যায়। বাসস্ট্যান্ড, রেলস্টেশন আর বাজারে হকারের হাঁক — "খাজা, খাজা! কুষ্টিয়ার বিখ্যাত তিলের খাজা" — এই ডাক সারা দেশের মানুষের কাছেই পরিচিত। তার সঙ্গে গরমের দিনে ঠান্ডা কুলফি মালাই হলে তো কথাই নেই। এই লেখায় দুটো বিখ্যাত খাবারের গল্প, তৈরির কৌশল আর কোথায় পাবেন — সব সাজিয়ে দিলাম।
 
 ## তিলের খাজা: কুষ্টিয়ার GI পণ্য
@@ -80,9 +78,3 @@ draft: false
 সকালে কুষ্টিয়া শহরে পৌঁছে টাটকা তিলের খাজা কিনুন, তারপর [লালন আখড়া](lalon-akhra) ঘুরে আসুন। দুপুরের পর শিলাইদহের দিকে গিয়ে [রবীন্দ্র কুঠিবাড়ি](shilaidaha-kuthibari) দেখুন, ফেরার পথে কুলফি মালাই খান। পুরো জেলা ঘোরার পরিকল্পনা চাইলে আমাদের [কুষ্টিয়া জেলা ভ্রমণ গাইড](kushtia-travel-guide) পড়ুন, আর সারা দেশের বিখ্যাত খাবারের তালিকা পাবেন [বিখ্যাত খাবারের পেজে](../food)।
 
 বিঃদ্রঃ দাম, প্রাপ্যতা ও আনুষঙ্গিক তথ্য সময়ের সঙ্গে বদলে যেতে পারে। এখানে দেওয়া তথ্য শুধু প্রাথমিক ধারণা — কেনা বা খাওয়ার আগে সর্বশেষ তথ্য যাচাই করে নিন।
-
-**আমাদের সাথে যুক্ত থাকুন**
-
-- আমাদের ফেসবুক অফিসিয়াল পেজ — <a href="https://www.facebook.com/Vromonargolpo" style="color: #1155cc; text-decoration: underline; font-weight: bold;">ভ্রমণ আর গল্প</a>
-- আমাদের ফেসবুক গ্রুপ — <a href="https://www.facebook.com/groups/985112460059912" style="color: #1155cc; text-decoration: underline; font-weight: bold;">ভ্রমণ আর গল্প</a>
-- আমাদের ইউটিউব চ্যানেল — <a href="https://www.youtube.com/@HabibTheBangladeshiTraveler" style="color: #1155cc; text-decoration: underline; font-weight: bold;">Habib - The Bangladeshi Traveler</a>

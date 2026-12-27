@@ -12,6 +12,8 @@ OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site-upload.zi
 EXCLUDE_DIRS = {".git", ".github", "_site", "__pycache__"}
 # tools/ zip-এ থাকে (CI builder লাগে); শুধু firestore.rules বাদ
 EXCLUDE_FILES = {"_headers", "README.md", ".htaccess", "firestore.rules",
+                 "HOTEL-SOURCES.md", "RESEARCH-unseenbangladesh.md",
+                 "COPYRIGHT.md",
                  "tools/firestore.rules",
                  "site-upload.zip", "vromon-ar-golpo-website.zip"}
 
