@@ -18,7 +18,8 @@
   var READ_KEY = "vrg-notif-read";
   var SHOWN_KEY = "vrg-notif-shown";
   var BN = "০১২৩৪৫৬৭৮৯";
-  function bn(n) { return String(n).replace(/\d/g, function (d) { return BN[d]; }); }
+  var IS_EN = document.documentElement.lang === "en" || /(^|\/)en(\/|$)/.test(location.pathname);
+  function bn(n) { return IS_EN ? String(n) : String(n).replace(/\d/g, function (d) { return BN[d]; }); }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -48,10 +49,10 @@
     var d = new Date(time), now = new Date();
     var days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) -
       new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
-    if (days <= 0) return "আজ";
-    if (days === 1) return "গতকাল";
-    if (days < 30) return bn(days) + " দিন আগে";
-    try { return d.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }); }
+    if (days <= 0) return IS_EN ? "Today" : "আজ";
+    if (days === 1) return IS_EN ? "Yesterday" : "গতকাল";
+    if (days < 30) return IS_EN ? days + (days === 1 ? " day ago" : " days ago") : bn(days) + " দিন আগে";
+    try { return d.toLocaleDateString(IS_EN ? "en-GB" : "bn-BD", { day: "numeric", month: "long", year: "numeric" }); }
     catch (e) { return ""; }
   }
   // লিংক শুধু এই সাইটের: আপেক্ষিক পথ, #অ্যাংকর, বা এই সাইটের https ঠিকানা।
@@ -73,9 +74,9 @@
   function panelHtml() {
     var list;
     if (!loaded) {
-      list = '<p class="nav-bell-empty">লোড হচ্ছে…</p>';
+      list = '<p class="nav-bell-empty">' + (IS_EN ? "Loading…" : "লোড হচ্ছে…") + '</p>';
     } else if (!items.length) {
-      list = '<p class="nav-bell-empty">এখনো কোনো নোটিফিকেশন নেই। নতুন পোস্ট বা আপডেট এলে এখানে দেখা যাবে।</p>';
+      list = '<p class="nav-bell-empty">' + (IS_EN ? "No notifications yet. New posts and updates will appear here." : "এখনো কোনো নোটিফিকেশন নেই। নতুন পোস্ট বা আপডেট এলে এখানে দেখা যাবে।") + '</p>';
     } else {
       list = '<div class="nav-bell-list">' + items.map(function (x) {
         var href = itemHref(x);
@@ -92,12 +93,12 @@
     }
     var permBtn = "";
     if ("Notification" in window && Notification.permission === "default") {
-      permBtn = '<button type="button" class="nav-bell-perm" data-bell-perm>🔔 ব্রাউজারে নোটিফিকেশন চালু করুন</button>';
+      permBtn = '<button type="button" class="nav-bell-perm" data-bell-perm>🔔 ' + (IS_EN ? "Turn on browser notifications" : "ব্রাউজারে নোটিফিকেশন চালু করুন") + '</button>';
     }
-    return '<div class="nav-bell-head"><strong>🔔 নোটিফিকেশন</strong>' +
-      (unreadCount() ? '<button type="button" class="nav-bell-allread" data-bell-allread>সব পড়া হয়েছে</button>' : "") +
+    return '<div class="nav-bell-head"><strong>🔔 ' + (IS_EN ? "Notifications" : "নোটিফিকেশন") + '</strong>' +
+      (unreadCount() ? '<button type="button" class="nav-bell-allread" data-bell-allread>' + (IS_EN ? "Mark all as read" : "সব পড়া হয়েছে") + '</button>' : "") +
       "</div>" + list + permBtn +
-      '<p class="nav-bell-note">নতুন আপডেট বেল খুললেই এখানে দেখা যাবে। সাইট বন্ধ থাকলেও ফোনে পুশ পাঠাতে পরে আলাদা সেটআপ (FCM) লাগবে।</p>';
+      '<p class="nav-bell-note">' + (IS_EN ? "New updates will appear here when you open the bell." : "নতুন আপডেট বেল খুললেই এখানে দেখা যাবে। সাইট বন্ধ থাকলেও ফোনে পুশ পাঠাতে পরে আলাদা সেটআপ (FCM) লাগবে।") + '</p>';
   }
   function render() {
     var n = unreadCount();
@@ -108,7 +109,7 @@
         badge.textContent = n > 9 ? bn(9) + "+" : bn(n);
       }
       var btn = w.querySelector(".nav-bell");
-      if (btn) btn.setAttribute("aria-label", n ? "নোটিফিকেশন — " + bn(n) + "টি নতুন" : "নোটিফিকেশন");
+      if (btn) btn.setAttribute("aria-label", IS_EN ? (n ? "Notifications — " + n + " new" : "Notifications") : (n ? "নোটিফিকেশন — " + bn(n) + "টি নতুন" : "নোটিফিকেশন"));
       var panel = w.querySelector(".nav-bell-panel");
       if (panel) panel.innerHTML = panelHtml();
     });
@@ -179,7 +180,7 @@
     fresh.forEach(function (x) {
       try {
         var n = new Notification(x.title, {
-          body: x.body || "ভ্রমণ আর গল্পে নতুন আপডেট",
+          body: x.body || (IS_EN ? "A new update on Vromon Ar Golpo" : "ভ্রমণ আর গল্পে নতুন আপডেট"),
           icon: base + "images/logo.png"
         });
         var href = itemHref(x);
@@ -219,9 +220,9 @@
       }).map(function (p) {
         return {
           id: "post-" + p.slug,
-          title: ("নতুন পোস্ট: " + String(p.title || "")).slice(0, 200),
-          body: [p.category, p.district].filter(Boolean).join(" · ").slice(0, 500),
-          link: "posts/" + p.slug,
+          title: ((IS_EN ? "New post: " : "নতুন পোস্ট: ") + String((IS_EN && p.title_en) || p.title || "")).slice(0, 200),
+          body: (IS_EN ? [p.category_en || p.category, p.district_en || p.district] : [p.category, p.district]).filter(Boolean).join(" · ").slice(0, 500),
+          link: (IS_EN ? "en/posts/" : "posts/") + p.slug,
           time: p.date ? new Date(p.date + "T12:00:00").getTime() : 0
         };
       });

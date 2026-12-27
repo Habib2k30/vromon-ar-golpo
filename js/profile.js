@@ -7,6 +7,7 @@
   // নিজের script URL-এর ?v= — HTML-এ ক্যাশ-বাস্ট বদলালেই lazy স্ক্রিপ্টও মিলবে
   var VERSION = (function () { var s = document.currentScript; var m = s && /[?&]v=([^&]+)/.exec(s.src || ""); return m ? decodeURIComponent(m[1]) : "20261218audit"; })();
   var BN = "০১২৩৪৫৬৭৮৯";
+  var IS_EN = document.documentElement.lang === "en";
   function num(n) { return String(n).replace(/\d/g, function (d) { return BN[d]; }); }
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, function (c) {
@@ -325,7 +326,7 @@
       box.addEventListener("click", function (e) {
         var del = e.target.getAttribute && e.target.getAttribute("data-photo-del");
         if (del) {
-          if (!window.confirm(districtName(del) + " জেলার ছবি মুছে ফেলবেন?")) return;
+          if (!window.confirm(IS_EN ? "Delete this district photo?" : districtName(del) + " জেলার ছবি মুছে ফেলবেন?")) return;
           delete visitedPhotos[del]; if (user) dirtyBeforeLoad = true;
           lsSet("vrg-visited-photos", visitedPhotos);
           saveCloud(); renderAll();
@@ -599,7 +600,7 @@
       c.fillStyle = "#141414"; c.font = "800 44px 'Noto Serif Bengali',serif";
       c.textAlign = "left"; c.fillText("ভ্রমণ আর গল্প", 104, 142);
       c.fillStyle = "#0d47a1"; c.font = "700 25px 'Hind Siliguri',sans-serif";
-      c.fillText("ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি", 106, 182);
+      c.fillText(IS_EN ? "Travel • Write stories • Make memories" : "ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি", 106, 182);
       c.textAlign = "right"; c.fillStyle = "#141414";
       c.font = "800 40px 'Noto Serif Bengali',serif";
       c.fillText("খোঁজদাতা কার্ড", W - 104, 142);
@@ -750,7 +751,7 @@
         }
         return;
       }
-      if (!window.confirm("সত্যিই আপনার অ্যাকাউন্ট ও সেভ করা সব তথ্য (ট্রিপ প্ল্যান, ঘোরা জেলা) মুছে ফেলবেন? এটা ফিরিয়ে আনা যাবে না।")) return;
+      if (!window.confirm(IS_EN ? "Really delete your account and all saved data (trip plans, visited districts)? This cannot be undone." : "সত্যিই আপনার অ্যাকাউন্ট ও সেভ করা সব তথ্য (ট্রিপ প্ল্যান, ঘোরা জেলা) মুছে ফেলবেন? এটা ফিরিয়ে আনা যাবে না।")) return;
       if (!window.confirm("আবার নিশ্চিত করুন — অ্যাকাউন্ট মুছে ফেলা হবে।")) return;
       btn.disabled = true;
       window.VRGAuth.deleteAccount().then(function () {

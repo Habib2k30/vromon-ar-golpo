@@ -14,19 +14,32 @@ const latestGuides = [
   { place: "ঝিনাইদহ", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Jor_Bangla_Mosque.jpg?width=640", credit: "ছবি: Moon Taha Noor Jui, CC BY-SA 4.0", emoji: "🏛️", title: "ঝিনাইদহ ভ্রমণ গাইড: বারো বাজারের ইতিহাস", desc: "প্রাচীন বারো বাজার ও ঐতিহাসিক স্থানগুলো ঘুরে দেখার পূর্ণাঙ্গ গাইড।", tags: ["ইতিহাস", "৳৩,৭০০–৭,১০০"], grad: "linear-gradient(150deg,#1a1a1a,#333333)", url: "posts/jhenaidah-travel-guide" }
 ];
 
-const guideCardHTML = g => `
+const GUIDE_EN = {
+  "কক্সবাজার ভ্রমণ গাইড: বিশ্বের দীর্ঘতম সমুদ্র সৈকত": ["Cox's Bazar", "Cox's Bazar Travel Guide: The World's Longest Sea Beach", "The beach, Marine Drive, Himchhari and Inani — a complete guide with transport and costs.", ["Sea", "2–3 days"]],
+  "শ্রীমঙ্গল ভ্রমণ গাইড: চা বাগান ও লাউয়াছড়া": ["Sreemangal", "Sreemangal Travel Guide: Tea Gardens and Lawachara", "Tea gardens, Lawachara National Park and seven-layer tea in the tea capital.", ["Tea gardens", "Nature"]],
+  "সুন্দরবন ভ্রমণ গাইড: ম্যানগ্রোভ বনের অভিযান": ["Sundarbans", "Sundarbans Travel Guide: Into the Mangrove Forest", "To the Sundarbans by launch from Khulna — routes, costs and safety notes in detail.", ["Forest", "Adventure"]],
+  "কুয়াকাটা ভ্রমণ গাইড: সূর্যোদয় ও সূর্যাস্ত একসাথে": ["Kuakata", "Kuakata Travel Guide: Sunrise and Sunset Together", "Sunrise and sunset on the same beach at Kuakata, with transport and cost estimates.", ["Sea", "Tk 3,900–6,600"]],
+  "বান্দরবান ভ্রমণ গাইড: মেঘের পাহাড়ে": ["Bandarban", "Bandarban Travel Guide: Hills in the Clouds", "Nilgiri, Nilachal and Meghla — hill roads, stays, food and costs.", ["Hills", "Clouds"]],
+  "সিলেট ভ্রমণ গাইড: জাফলং, রাতারগুল ও বিছনাকান্দি": ["Sylhet", "Sylhet Travel Guide: Jaflong, Ratargul and Bichanakandi", "Clear-water Jaflong and the Ratargul swamp forest — with a one-day plan.", ["Waterfalls", "Haor"]],
+  "খুলনা ভ্রমণ গাইড: রূপসা সেতু ও বিভাগীয় জাদুঘর": ["Khulna", "Khulna Travel Guide: Rupsha Bridge and the Divisional Museum", "Shaheed Hadis Park and the Gallamari Memorial, with a 2-day, 1-night cost estimate.", ["New", "Tk 3,400–6,600"]],
+  "কুয়াকাটা ভ্রমণ গাইড: সাগরকন্যার গল্প": ["Kuakata", "Kuakata Travel Guide: Daughter of the Sea", "The beach, Mishripara temple and the Rakhine village — with transport and costs.", ["Sea", "Tk 3,900–6,600"]],
+  "ঝিনাইদহ ভ্রমণ গাইড: বারো বাজারের ইতিহাস": ["Jhenaidah", "Jhenaidah Travel Guide: The History of Barobazar", "A complete guide to ancient Barobazar and other historic places.", ["History", "Tk 3,700–7,100"]]
+};
+const GUIDE_IS_EN = document.documentElement.lang === "en" || /(^|\/)en(\/|$)/.test(location.pathname);
+
+const guideCardHTML = g => { const e = GUIDE_IS_EN ? GUIDE_EN[g.title] : null; const place = e ? e[0] : g.place; const title = e ? e[1] : g.title; const desc = e ? e[2] : g.desc; const tags = e ? e[3] : g.tags; return `
 
   <article class="guide-card">
     <a class="guide-thumb" style="background:${g.grad}" href="${g.url}">
-      ${g.img ? `<img src="${g.img}" alt="${g.place}" width="640" height="360" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
-      <span class="emoji">${g.emoji}</span><span class="place">${g.place}</span>
+      ${g.img ? `<img src="${g.img}" alt="${place}" width="640" height="360" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+      <span class="emoji">${g.emoji}</span><span class="place">${place}</span>
     </a>
     <div class="guide-body">
-      <h3>${g.title}</h3><p>${g.desc}</p>
-      <div class="guide-meta">${g.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
-      <a class="guide-link" href="${g.url}">গাইড পড়ুন →</a>
+      <h3>${title}</h3><p>${desc}</p>
+      <div class="guide-meta">${tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+      <a class="guide-link" href="${g.url}">${GUIDE_IS_EN ? "Read the guide →" : "গাইড পড়ুন →"}</a>
     </div>
-  </article>`;
+  </article>`; };
 
 // এলোমেলো সাজানো (প্রতিবার নতুন ক্রম)
 const shuffleGuides = arr => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };

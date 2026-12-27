@@ -2,13 +2,19 @@
 // ড্রপডাউন JS দিয়ে তৈরি হয় যাতে প্রতিটা পেজে ৬৪ লিংক বসাতে না হয়;
 // JS না থাকলেও "সমগ্র বাংলাদেশ" লিংক districts/ পেজে নিয়ে যায়।
 (function () {
+  var IS_EN = document.documentElement.lang === "en" || /(^|\/)en(\/|$)/.test(location.pathname);
+  function enName(slug) {
+    var special = {"coxs-bazar":"Cox's Bazar","chattogram":"Chattogram"};
+    if (special[slug]) return special[slug];
+    return slug.split("-").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+  }
   var btn = document.getElementById("menuBtn");
   var nav = document.getElementById("mainNav");
   if (btn && nav) {
     var setOpen = function (open) {
       nav.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", open);
-      btn.setAttribute("aria-label", open ? "মেনু বন্ধ করুন" : "মেনু খুলুন");
+      btn.setAttribute("aria-label", IS_EN ? (open ? "Close menu" : "Open menu") : (open ? "মেনু বন্ধ করুন" : "মেনু খুলুন"));
     };
     btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
     document.addEventListener("click", function (e) {
@@ -99,20 +105,20 @@
   var toggle = wrap.querySelector(".nav-drop-toggle");
   if (!toggle) return;
   // লিংক থেকে পেজের আপেক্ষিক পথ বের করা ("" বা "../")
-  var base = toggle.getAttribute("href").replace(/districts\/$/, "");
+  var base = toggle.getAttribute("href").replace(/districts\/?$/, ""); if (base && base.slice(-1) !== "/") base += "/";
 
   var DIVISIONS = [["ঢাকা", "dhaka", [["ঢাকা", "dhaka"], ["গাজীপুর", "gazipur"], ["নারায়ণগঞ্জ", "narayanganj"], ["টাঙ্গাইল", "tangail"], ["কিশোরগঞ্জ", "kishoreganj"], ["মানিকগঞ্জ", "manikganj"], ["মুন্সীগঞ্জ", "munshiganj"], ["নরসিংদী", "narsingdi"], ["ফরিদপুর", "faridpur"], ["গোপালগঞ্জ", "gopalganj"], ["মাদারীপুর", "madaripur"], ["রাজবাড়ী", "rajbari"], ["শরীয়তপুর", "shariatpur"]]], ["চট্টগ্রাম", "chattogram", [["চট্টগ্রাম", "chattogram"], ["কক্সবাজার", "coxs-bazar"], ["বান্দরবান", "bandarban"], ["রাঙ্গামাটি", "rangamati"], ["খাগড়াছড়ি", "khagrachhari"], ["কুমিল্লা", "cumilla"], ["চাঁদপুর", "chandpur"], ["ব্রাহ্মণবাড়িয়া", "brahmanbaria"], ["ফেনী", "feni"], ["নোয়াখালী", "noakhali"], ["লক্ষ্মীপুর", "lakshmipur"]]], ["খুলনা", "khulna", [["খুলনা", "khulna"], ["যশোর", "jashore"], ["কুষ্টিয়া", "kushtia"], ["সাতক্ষীরা", "satkhira"], ["বাগেরহাট", "bagerhat"], ["ঝিনাইদহ", "jhenaidah"], ["মাগুরা", "magura"], ["নড়াইল", "narail"], ["চুয়াডাঙ্গা", "chuadanga"], ["মেহেরপুর", "meherpur"]]], ["রাজশাহী", "rajshahi", [["রাজশাহী", "rajshahi"], ["বগুড়া", "bogura"], ["পাবনা", "pabna"], ["সিরাজগঞ্জ", "sirajganj"], ["নওগাঁ", "naogaon"], ["নাটোর", "natore"], ["চাঁপাইনবাবগঞ্জ", "chapainawabganj"], ["জয়পুরহাট", "joypurhat"]]], ["বরিশাল", "barishal", [["বরিশাল", "barishal"], ["পটুয়াখালী", "patuakhali"], ["ভোলা", "bhola"], ["বরগুনা", "barguna"], ["পিরোজপুর", "pirojpur"], ["ঝালকাঠি", "jhalokathi"]]], ["সিলেট", "sylhet", [["সিলেট", "sylhet"], ["মৌলভীবাজার", "moulvibazar"], ["হবিগঞ্জ", "habiganj"], ["সুনামগঞ্জ", "sunamganj"]]], ["রংপুর", "rangpur", [["রংপুর", "rangpur"], ["দিনাজপুর", "dinajpur"], ["কুড়িগ্রাম", "kurigram"], ["গাইবান্ধা", "gaibandha"], ["লালমনিরহাট", "lalmonirhat"], ["নীলফামারী", "nilphamari"], ["পঞ্চগড়", "panchagarh"], ["ঠাকুরগাঁও", "thakurgaon"]]], ["ময়মনসিংহ", "mymensingh", [["ময়মনসিংহ", "mymensingh"], ["জামালপুর", "jamalpur"], ["নেত্রকোণা", "netrokona"], ["শেরপুর", "sherpur"]]]];
 
   var panel = document.createElement("div");
   panel.className = "drop-panel";
-  var html = '<a class="drop-all" href="' + base + 'districts/">সব জেলা দেখুন →</a>';
+  var html = '<a class="drop-all" href="' + base + 'districts/">' + (IS_EN ? "See all districts →" : "সব জেলা দেখুন →") + '</a>';
   DIVISIONS.forEach(function (div) {
     // বিভাগের নামে ক্লিক -> বিভাগ পেজ (জেলা + সব পোস্ট); hover/মোবাইল ট্যাপে জেলার সাবমেনু
     html += '<div class="drop-div"><a class="drop-div-link" href="' + base + "divisions/" + div[1] + '" aria-haspopup="true" aria-expanded="false">' +
-      div[0] + ' বিভাগ <span class="drop-arrow" aria-hidden="true">›</span></a><div class="drop-sub">' +
-      '<a class="drop-div-all" href="' + base + "divisions/" + div[1] + '">' + div[0] + ' বিভাগের সব পোস্ট →</a>';
+      (IS_EN ? enName(div[1]) + ' Division' : div[0] + ' বিভাগ') + ' <span class="drop-arrow" aria-hidden="true">›</span></a><div class="drop-sub">' +
+      '<a class="drop-div-all" href="' + base + "divisions/" + div[1] + '">' + (IS_EN ? 'All posts in ' + enName(div[1]) + ' Division →' : div[0] + ' বিভাগের সব পোস্ট →') + '</a>';
     div[2].forEach(function (d) {
-      html += '<a href="' + base + "districts/" + d[1] + '">' + d[0] + "</a>";
+      html += '<a href="' + base + "districts/" + d[1] + '">' + (IS_EN ? enName(d[1]) : d[0]) + "</a>";
     });
     html += "</div></div>";
   });

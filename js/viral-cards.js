@@ -15,6 +15,7 @@ function dateObj(){var v=val('pcDate');var d=v?new Date(v+'T12:00:00'):new Date(
 function dateBn(){var d=dateObj();return bn(d.getDate())+' '+MONTHS[d.getMonth()]+' '+bn(d.getFullYear());}
 function monthYearBn(){var d=dateObj();return MONTHS[d.getMonth()]+' '+bn(d.getFullYear());}
 var BASE=/\/en\//.test(location.pathname)?'../':'';
+var IS_EN=document.documentElement.lang==='en';
 var logo=new Image(); logo.src=BASE+(document.documentElement.lang==='en'?'images/logo-english-transparent.png':'images/logo-transparent.png');
 var logoWhite=null;
 logo.onload=function(){try{var c=document.createElement('canvas');c.width=logo.naturalWidth;c.height=logo.naturalHeight;var x=c.getContext('2d');x.drawImage(logo,0,0);var im=x.getImageData(0,0,c.width,c.height),p=im.data;for(var i=0;i<p.length;i+=4){if(p[i+3]>10&&p[i]<60&&p[i+1]<60&&p[i+2]<60){p[i]=p[i+1]=p[i+2]=255;}}x.putImageData(im,0,0);logoWhite=c;}catch(e){} draw();};
@@ -174,7 +175,7 @@ function draw(){
  }else if(mode==='stamp'){
   ctx.fillStyle='#fdf6e3';ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(13,71,161,.08)';for(var j=0;j<W;j+=46){ctx.beginPath();ctx.moveTo(j,0);ctx.lineTo(j,H);ctx.stroke();}
-  topBar(W,false);text('আমার ট্রাভেল পাসপোর্ট',W/2,200,62,800,'#0b2547','center',true);
+  topBar(W,false);text(IS_EN?'My Travel Passport':'আমার ট্রাভেল পাসপোর্ট',W/2,200,62,800,'#0b2547','center',true);
   var sel=STAMPS[stampSel],custom=title&&title!==sel[0];
   function stamp(cx,cy,r,s,rot,main){
    ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);ctx.globalAlpha=.92;ctx.strokeStyle=s[3];ctx.fillStyle=s[3];ctx.lineWidth=main?9:6;
@@ -216,7 +217,7 @@ function draw(){
   ctx.fillStyle='rgba(255,255,255,.08)';ctx.fill();ctx.restore();
   drawMap(W/2-150,H*0.42-215,300,v2,'#ffb74d','rgba(187,222,251,.35)');
   text(bn(v2.length),W/2,H*0.42+300,120,800,'#ffd54f','center',true);
-  text(done?'৬৪ জেলা সম্পূর্ণ! 🏆':'৬৪ জেলার পথে',W/2,H-330,64,800,'#fff','center',true);
+  text(done?(IS_EN?'All 64 districts complete! 🏆':'৬৪ জেলা সম্পূর্ণ! 🏆'):(IS_EN?'On the way to 64 districts':'৬৪ জেলার পথে'),W/2,H-330,64,800,'#fff','center',true);
   text(bn(v2.length)+' / ৬৪ জেলা · '+bn(Math.round(v2.length/64*100))+'% সম্পূর্ণ',W/2,H-250,44,700,'#dcecfb');
   text(val('pcAuthor','ইমন'),W/2,H-165,40,700,'#ffd180');brand(W,H,true);
  }else if(mode==='rank'){

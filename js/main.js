@@ -1,5 +1,6 @@
 // ভ্রমণ আর গল্প — হোমপেজের JavaScript
-const bn = n => Math.round(n).toLocaleString("bn-BD");
+const IS_EN = document.documentElement.lang === "en" || location.pathname.indexOf("/en/") !== -1;
+const bn = n => Math.round(n).toLocaleString(IS_EN ? "en-US" : "bn-BD");
 
 const divisions = [
   { name: "ঢাকা", slug: "dhaka", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahsan%20Manzil-Front%20View.jpg?width=640", credit: "ছবি: Mahbub Hossain Shaheed, CC BY-SA 4.0", emoji: "🏙️", tagline: "রাজধানী ও আশপাশের ঐতিহ্য", color: "linear-gradient(150deg,#1a1a1a,#333333)" },
@@ -11,6 +12,18 @@ const divisions = [
   { name: "রংপুর", slug: "rangpur", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tajhat_Jamidar_Palace.jpg?width=640", credit: "ছবি: Davidbstanley, CC BY-SA 4.0", emoji: "🌾", tagline: "উত্তরের শান্ত জনপদ", color: "linear-gradient(150deg,#1f2937,#374151)" },
   { name: "ময়মনসিংহ", slug: "mymensingh", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Birishiri_Durgapur_Netrokona.jpg?width=640", credit: "ছবি: Habibullah Anan, CC BY-SA 4.0", emoji: "🏞️", tagline: "ব্রহ্মপুত্র ও গারো পাহাড়", color: "linear-gradient(150deg,#12437c,#0e59af)" }
 ];
+
+const DIV_EN = {
+  "ঢাকা": ["Dhaka", "The capital and its heritage"],
+  "চট্টগ্রাম": ["Chattogram", "Sea, hills and islands"],
+  "খুলনা": ["Khulna", "The Sundarbans and rivers"],
+  "রাজশাহী": ["Rajshahi", "Mangoes, silk and ancient cities"],
+  "বরিশাল": ["Barishal", "A land of rivers and canals"],
+  "সিলেট": ["Sylhet", "Tea gardens and haors"],
+  "রংপুর": ["Rangpur", "Quiet towns of the north"],
+  "ময়মনসিংহ": ["Mymensingh", "The Brahmaputra and Garo Hills"]
+};
+const DISTRICT_EN = {"ঢাকা":"Dhaka","গাজীপুর":"Gazipur","নারায়ণগঞ্জ":"Narayanganj","টাঙ্গাইল":"Tangail","কিশোরগঞ্জ":"Kishoreganj","মানিকগঞ্জ":"Manikganj","মুন্সীগঞ্জ":"Munshiganj","নরসিংদী":"Narsingdi","ফরিদপুর":"Faridpur","গোপালগঞ্জ":"Gopalganj","মাদারীপুর":"Madaripur","রাজবাড়ী":"Rajbari","শরীয়তপুর":"Shariatpur","চট্টগ্রাম":"Chattogram","কক্সবাজার":"Cox's Bazar","বান্দরবান":"Bandarban","রাঙ্গামাটি":"Rangamati","খাগড়াছড়ি":"Khagrachhari","কুমিল্লা":"Cumilla","চাঁদপুর":"Chandpur","ব্রাহ্মণবাড়িয়া":"Brahmanbaria","ফেনী":"Feni","নোয়াখালী":"Noakhali","লক্ষ্মীপুর":"Lakshmipur","খুলনা":"Khulna","যশোর":"Jashore","কুষ্টিয়া":"Kushtia","সাতক্ষীরা":"Satkhira","বাগেরহাট":"Bagerhat","ঝিনাইদহ":"Jhenaidah","মাগুরা":"Magura","নড়াইল":"Narail","চুয়াডাঙ্গা":"Chuadanga","মেহেরপুর":"Meherpur","রাজশাহী":"Rajshahi","বগুড়া":"Bogura","পাবনা":"Pabna","সিরাজগঞ্জ":"Sirajganj","নওগাঁ":"Naogaon","নাটোর":"Natore","চাঁপাইনবাবগঞ্জ":"Chapainawabganj","জয়পুরহাট":"Joypurhat","বরিশাল":"Barishal","পটুয়াখালী":"Patuakhali","ভোলা":"Bhola","বরগুনা":"Barguna","পিরোজপুর":"Pirojpur","ঝালকাঠি":"Jhalokathi","সিলেট":"Sylhet","মৌলভীবাজার":"Moulvibazar","হবিগঞ্জ":"Habiganj","সুনামগঞ্জ":"Sunamganj","রংপুর":"Rangpur","দিনাজপুর":"Dinajpur","কুড়িগ্রাম":"Kurigram","গাইবান্ধা":"Gaibandha","লালমনিরহাট":"Lalmonirhat","নীলফামারী":"Nilphamari","পঞ্চগড়":"Panchagarh","ঠাকুরগাঁও":"Thakurgaon","ময়মনসিংহ":"Mymensingh","জামালপুর":"Jamalpur","নেত্রকোণা":"Netrokona","শেরপুর":"Sherpur"};
 
 const districts = {
   "ঢাকা": ["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","মানিকগঞ্জ","মুন্সীগঞ্জ","নরসিংদী","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর"],
@@ -96,19 +109,19 @@ const districtUrl = name => `districts/${slugMap[name]}`;
 // --- Division cards: বড় কার্ড + সরু কার্ড (জনপ্রিয় সেকশনের ধরন, নিজের সাজ) ---
 const divisionGridEl = document.getElementById("divisionGrid");
 if (divisionGridEl) {
-  const total = bn(divisions.length).padStart(2, "০");
+  const total = bn(divisions.length).padStart(2, IS_EN ? "0" : "০");
   divisionGridEl.innerHTML = divisions.map((d, i) => `
-  <article class="pop-card div-card${i === 0 ? " open" : ""}" tabindex="0" aria-label="${d.name} বিভাগ" style="background:${d.color}">
-    ${d.img ? `<img class="pop-photo" src="${d.img}" alt="${d.name} বিভাগ" width="640" height="520" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+  <article class="pop-card div-card${i === 0 ? " open" : ""}" tabindex="0" aria-label="${IS_EN ? DIV_EN[d.name][0] + " Division" : d.name + " বিভাগ"}" style="background:${d.color}">
+    ${d.img ? `<img class="pop-photo" src="${d.img}" alt="${IS_EN ? DIV_EN[d.name][0] + " Division" : d.name + " বিভাগ"}" width="640" height="520" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
     <span class="pop-shade" aria-hidden="true"></span>
-    <span class="pop-num" aria-hidden="true">${bn(i + 1).padStart(2, "০")}/${total}</span>
-    <span class="pop-vertical" aria-hidden="true">${d.name} বিভাগ</span>
+    <span class="pop-num" aria-hidden="true">${bn(i + 1).padStart(2, IS_EN ? "0" : "০")}/${total}</span>
+    <span class="pop-vertical" aria-hidden="true">${IS_EN ? DIV_EN[d.name][0] + " Division" : d.name + " বিভাগ"}</span>
     <div class="pop-body">
-      <span class="pop-place">${d.emoji} ${bn(districts[d.name].length)}টি জেলা</span>
-      <h3>${d.name} বিভাগ</h3>
-      <p>${d.tagline}</p>
-      <div class="pop-meta">${districts[d.name].slice(0, 5).map(x => `<span>${x}</span>`).join("")}${districts[d.name].length > 5 ? `<span>+${bn(districts[d.name].length - 5)}</span>` : ""}</div>
-      <a class="pop-link" href="divisions/${d.slug}">${bn(districts[d.name].length)}টি জেলার গাইড ও সব পোস্ট →</a>
+      <span class="pop-place">${d.emoji} ${bn(districts[d.name].length)}${IS_EN ? " districts" : "টি জেলা"}</span>
+      <h3>${IS_EN ? DIV_EN[d.name][0] + " Division" : d.name + " বিভাগ"}</h3>
+      <p>${IS_EN ? DIV_EN[d.name][1] : d.tagline}</p>
+      <div class="pop-meta">${districts[d.name].slice(0, 5).map(x => `<span>${IS_EN ? (DISTRICT_EN[x] || x) : x}</span>`).join("")}${districts[d.name].length > 5 ? `<span>+${bn(districts[d.name].length - 5)}</span>` : ""}</div>
+      <a class="pop-link" href="divisions/${d.slug}">${IS_EN ? "Guides and all posts for " + bn(districts[d.name].length) + " districts →" : bn(districts[d.name].length) + "টি জেলার গাইড ও সব পোস্ট →"}</a>
     </div>
   </article>`).join("");
   const divCards = [...divisionGridEl.querySelectorAll(".div-card")];
@@ -159,12 +172,12 @@ if (divisionGridEl) {
 (function(){
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const photos = [
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=WIDTH","কক্সবাজার সমুদ্র সৈকত — ছবি: Md Faysal Ahmed, CC0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=WIDTH","শ্রীমঙ্গলের চা বাগান — ছবি: Kritzolina, CC BY-SA 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=WIDTH","সুন্দরবন — ছবি: Kingshuk Mondal, CC BY 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Hill%20Resort%2C%20Nilgiri%2C%20Bandarban%20%289812%29.jpg?width=WIDTH","নীলগিরি, বান্দরবান — ছবি: মোহীন রিয়াদ, CC BY-SA 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong%20Sylhet.jpg?width=WIDTH","জাফলং, সিলেট — ছবি: Abdul Momin, CC BY-SA 4.0"],
-    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=WIDTH","কুয়াকাটায় সূর্যাস্ত"]
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Cox%27s%20Bazar%20beach%20%283991311%29.jpg?width=WIDTH",IS_EN ? "Cox's Bazar beach — Photo: Md Faysal Ahmed, CC0" : "কক্সবাজার সমুদ্র সৈকত — ছবি: Md Faysal Ahmed, CC0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20gardens%20in%20Sreemangal%2011.jpg?width=WIDTH",IS_EN ? "Tea gardens in Sreemangal — Photo: Kritzolina, CC BY-SA 4.0" : "শ্রীমঙ্গলের চা বাগান — ছবি: Kritzolina, CC BY-SA 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Landscape%20during%20monsoon%2017.jpg?width=WIDTH",IS_EN ? "The Sundarbans — Photo: Kingshuk Mondal, CC BY 4.0" : "সুন্দরবন — ছবি: Kingshuk Mondal, CC BY 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Hill%20Resort%2C%20Nilgiri%2C%20Bandarban%20%289812%29.jpg?width=WIDTH",IS_EN ? "Nilgiri, Bandarban — Photo: Mohin Riyad, CC BY-SA 4.0" : "নীলগিরি, বান্দরবান — ছবি: মোহীন রিয়াদ, CC BY-SA 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Jaflong%20Sylhet.jpg?width=WIDTH",IS_EN ? "Jaflong, Sylhet — Photo: Abdul Momin, CC BY-SA 4.0" : "জাফলং, সিলেট — ছবি: Abdul Momin, CC BY-SA 4.0"],
+    ["https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=WIDTH",IS_EN ? "Sunset at Kuakata" : "কুয়াকাটায় সূর্যাস্ত"]
   ];
   const layers=[document.getElementById("heroPhotoA"),document.getElementById("heroPhotoB")];
   if(layers[0]){layers[0].fetchPriority="high";layers[0].decoding="async";} if(layers[1])layers[1].decoding="async";
@@ -191,10 +204,15 @@ if (divisionGridEl) {
   const h1=document.getElementById("heroTitle");
   if(h1){
     const parts=[...h1.querySelectorAll("[data-type]")];
-    const seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter("bn",{granularity:"grapheme"}) : null;
+    const seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter(IS_EN ? "en" : "bn",{granularity:"grapheme"}) : null;
     const graphemes=t=> seg?[...seg.segment(t)].map(x=>x.segment):[...t];
-    const firstLine = parts[0] ? parts[0].textContent : "কোথায় ঘুরতে যাবেন?";
-    const phrases = [
+    const firstLine = parts[0] ? parts[0].textContent : (IS_EN ? "Where shall we travel next?" : "কোথায় ঘুরতে যাবেন?");
+    const phrases = IS_EN ? [
+      "Let the story begin here.",
+      "Stories from all 64 districts, in one place.",
+      "The road calls, stories follow.",
+      "Travel stories from Bangladesh and beyond."
+    ] : [
       "গল্পটা শুরু হোক এখান থেকে।",
       "৬৪ জেলার গল্প এক জায়গায়।",
       "পথ ডাকে, গল্প বলে।",
@@ -299,7 +317,7 @@ if (divisionGridEl) {
   var el=document.querySelector("[data-ticket-date]");
   if(!el) return;
   try{
-    el.textContent=new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+    el.textContent=new Intl.DateTimeFormat(document.documentElement.lang==="en"?"en-GB":"bn-BD",{timeZone:"Asia/Dhaka",day:"numeric",month:"long",year:"numeric"}).format(new Date());
   }catch(e){ el.textContent=""; }
 })();
 
@@ -311,8 +329,17 @@ if (divisionGridEl) {
   var input=document.getElementById("searchInput");
   if(!input) return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var STATIC=input.getAttribute("placeholder")||"কোথায় যেতে চান?";
-  var phrases=[
+  var STATIC=input.getAttribute("placeholder")||(document.documentElement.lang==="en"?"Where do you want to go?":"কোথায় যেতে চান?");
+  var IS_EN=document.documentElement.lang==="en"||location.pathname.indexOf("/en/")!==-1;
+  var phrases=IS_EN?[
+    "Where do you want to go?",
+    "Which district do you want to visit?",
+    "What are you looking for?",
+    "Looking for a hotel?",
+    "Looking for a bus counter number?",
+    "Looking for train times?",
+    "Find it all on Vromon Ar Golpo"
+  ]:[
     "কোথায় যেতে চান?",
     "কোন জেলায় যেতে চান?",
     "কী খুঁজতে চান?",
@@ -321,7 +348,7 @@ if (divisionGridEl) {
     "ট্রেনের সময়সূচি খুঁজছেন?",
     "সব পাবেন ভ্রমণ আর গল্পে"
   ];
-  var seg=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter("bn",{granularity:"grapheme"}):null;
+  var seg=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter(IS_EN?"en":"bn",{granularity:"grapheme"}):null;
   var graphemes=function(t){return seg?Array.from(seg.segment(t),function(x){return x.segment;}):Array.from(t);};
   var parts=phrases.map(graphemes);
   var phrase=0, chars=parts[0].length, deleting=true, timer=null, visible=true;

@@ -442,9 +442,22 @@ def build_search_index(posts):
             if seen[w] <= 1:
                 out.append(enc_id(ids[w]))
         return "".join(out)
+    from build_english import english_title as _en_title, english_desc as _en_desc, scrub_en_text as _en_text
+    def _doc_en(d):
+        url = d[1]
+        bn_rel = url + ".html" if url else ""
+        title_en = _en_title(bn_rel) if bn_rel else None
+        title_en = (title_en or _en_text(d[0])).split(" | ")[0]
+        try:
+            desc_en = _en_desc(bn_rel, title_en) if bn_rel else ""
+        except Exception:
+            desc_en = ""
+        return [title_en, _en_text(d[2]), _en_text(d[3]),
+                desc_en or _en_text(d[4])]
     index = {"f": 2, "v": " ".join(words),
              # d[10] = কভার ক্রেডিট (শুধু ডেটায়; thumbnail-এ দেখানো হয় না)
-             "d": [[d[0], d[1], d[2], d[3], d[4], d[6], d[7], d[8], d[9], d[10], d[11]] for d in docs],
+             # d[11:15] = English title/district/category/desc (EN search)
+             "d": [[d[0], d[1], d[2], d[3], d[4], d[6], d[7], d[8], d[9], d[10], d[11]] + _doc_en(d) for d in docs],
              "b": [_enc_body(d[5]) for d in docs]}
     (ROOT / "js" / "search-index.js").write_text(
         "// ফুল-টেক্সট সার্চ ইনডেক্স — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না" + chr(10)
@@ -1062,7 +1075,7 @@ def post_cards(items, prefix="", strip_pool=None, lazy_after=None):
                 + "<noscript><ul>" + noscript + "</ul></noscript>"
                 + '<div class="explore-more-wrap"><button type="button" '
                   'class="btn btn-primary" data-lazy-more>আরও দেখুন ↓</button></div>'
-                + f'<script src="{script_prefix}js/card-lazy.js?v=20261227enpopup1" defer></script>'
+                + f'<script src="{script_prefix}js/card-lazy.js?v=20261227enproper2" defer></script>'
                 + "</div>")
     if not strip_pool:
         return '<div class="card-grid">' + "".join(out) + "</div>"
@@ -1745,9 +1758,17 @@ def profile_page():
         "// লাইভ পোস্ট তালিকা — tools/build_posts.py দিয়ে তৈরি\n"
         "window.ADMIN_POSTS = " + json.dumps(_live, ensure_ascii=False) + ";\n",
         encoding="utf-8")
+    from build_english import english_title as _en_title, scrub_en_text as _en_text
+    _latest = []
+    for _x in _live[:10]:
+        _y = dict(_x)
+        _y["title_en"] = (_en_title(f"posts/{_x['slug']}.html") or _en_text(_x.get("title", ""))).split(" — ")[0]
+        _y["category_en"] = _en_text(_x.get("category", ""))
+        _y["district_en"] = _en_text(_x.get("district", ""))
+        _latest.append(_y)
     (ROOT / "js" / "latest-updates.js").write_text(
         "// সর্বশেষ পোস্ট — tools/build_posts.py দিয়ে তৈরি, হাতে বদলাবেন না\n"
-        "window.LATEST_UPDATES = " + json.dumps(_live[:10], ensure_ascii=False) + ";\n",
+        "window.LATEST_UPDATES = " + json.dumps(_latest, ensure_ascii=False) + ";\n",
         encoding="utf-8")
     post_count_bn = str(len(admin_posts)).translate(bn)
     hotel_js = ROOT / "js" / "hotels-data.js"
@@ -2149,7 +2170,8 @@ MONTHLY_JS_LOGIC = r"""
 (function(){
   var grid=document.getElementById('monthlyGrid');
   if(!grid||!window.MONTHLY_PICKS)return;
-  var names=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  var IS_EN=document.documentElement.lang==='en'||/(^|\/)en(\/|$)/.test(location.pathname);
+  var names=IS_EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
   var loc=['জানুয়ারিতে','ফেব্রুয়ারিতে','মার্চে','এপ্রিলে','মে মাসে','জুনে','জুলাইয়ে','আগস্টে','সেপ্টেম্বরে','অক্টোবরে','নভেম্বরে','ডিসেম্বরে'];
   var title=document.getElementById('monthlyTitle');
   var sub=document.getElementById('monthlySub');
@@ -2160,16 +2182,16 @@ MONTHLY_JS_LOGIC = r"""
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function render(m){
     shown=((m%12)+12)%12;
-    if(title)title.textContent='🗓️ '+loc[shown]+' কোথায় ঘুরবেন?';
-    if(sub)sub.textContent=shown===cur?'এই মাসের আবহাওয়া ও মৌসুম অনুযায়ী বাছাই করা জায়গা':'আগে থেকে পরিকল্পনা করুন — '+names[shown]+' মাসের সাজেশন';
+    if(title)title.textContent=IS_EN?'🗓️ Where to go in '+names[shown]+'?':'🗓️ '+loc[shown]+' কোথায় ঘুরবেন?';
+    if(sub)sub.textContent=IS_EN?(shown===cur?'Places picked for this month\'s weather and season':'Plan ahead — suggestions for '+names[shown]):(shown===cur?'এই মাসের আবহাওয়া ও মৌসুম অনুযায়ী বাছাই করা জায়গা':'আগে থেকে পরিকল্পনা করুন — '+names[shown]+' মাসের সাজেশন');
     var picks=window.MONTHLY_PICKS[shown+1]||[];
     grid.innerHTML=picks.map(function(p){
-      var img=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.alt||p.name)+'" width="480" height="270" loading="lazy" decoding="async" onerror="this.remove()">':'';
+      var img=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(IS_EN?(p.alt_en||p.name_en||p.name):(p.alt||p.name))+'" width="480" height="270" loading="lazy" decoding="async" onerror="this.remove()">':'';
       return '<a class="guide-card monthly-card" href="'+esc(p.url)+'">'
         +'<span class="monthly-thumb">'+img+'<span class="monthly-month">'+esc(names[shown])+'</span></span>'
         +'<span class="guide-body"><span class="guide-meta"><span class="chip">📍 '+esc(p.district)+'</span></span>'
-        +'<h3>'+esc(p.name)+'</h3><p>'+esc(p.why)+'</p>'
-        +'<span class="guide-link">বিস্তারিত পড়ুন →</span></span></a>';
+        +'<h3>'+esc(IS_EN?(p.name_en||p.name):p.name)+'</h3><p>'+esc(IS_EN?(p.why_en||p.why):p.why)+'</p>'
+        +'<span class="guide-link">'+(IS_EN?'Read details →':'বিস্তারিত পড়ুন →')+'</span></span></a>';
     }).join('');
   }
   var prev=document.getElementById('monthlyPrev'),next=document.getElementById('monthlyNext'),now=document.getElementById('monthlyNow');
@@ -2194,9 +2216,14 @@ def monthly_home(posts):
             if not p:
                 missing.append(slug); continue
             img, _ = post_card_image(p)
+            from build_english import scrub_en_text as _en
             items.append({"name": name, "why": why, "url": f"posts/{slug}",
                           "district": _clean_district(p.get("district", "")), "img": img,
-                          "alt": card_alt(p), "credit": post_cover_credit(p)})
+                          "alt": card_alt(p), "credit": post_cover_credit(p),
+                          "name_en": _en(name), "why_en": _en(why),
+                          "district_en": _en(_clean_district(p.get("district", ""))),
+                          "alt_en": _en(card_alt(p)),
+                          "credit_en": _en(post_cover_credit(p))})
         data[month] = items
     if missing:
         print("monthly: missing posts skipped:", ", ".join(sorted(set(missing))))
@@ -2905,7 +2932,7 @@ def english_post_page(p, meta):
 </div></footer>
 <script src="../../js/auth.js?v=20261221postrating" defer></script>
 <script src="../../js/post-rating.js?v=20261221postrating" defer></script>
-<script src="../../js/post-share.js?v=20261227enpopup1" defer></script>
+<script src="../../js/post-share.js?v=20261227enproper2" defer></script>
 </body>
 </html>"""
 
@@ -6338,7 +6365,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261227enpopup1", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261227enproper2", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")
@@ -6381,7 +6408,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261227enpopup1", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261227enproper2", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6954,13 +6981,13 @@ def seo_finalize(posts):
                 txt = txt.replace(
                     _tm.group(0),
                     f'<script src="{_tm.group(1)}js/tools-toggle.js'
-                    f'?v=20261227enpopup1" defer></script>' + _tm.group(0), 1)
+                    f'?v=20261227enproper2" defer></script>' + _tm.group(0), 1)
             elif "</body>" in txt:
                 _tp = "../" * rel.count("/")
                 txt = txt.replace(
                     "</body>",
                     f'<script src="{_tp}js/tools-toggle.js'
-                    f'?v=20261227enpopup1" defer></script></body>', 1)
+                    f'?v=20261227enproper2" defer></script></body>', 1)
         if not _base.startswith("/smart-tools"):
             _lazy("tools-toggle", "idle", 700)
         if not _base.startswith("/smart-tools/"):
@@ -6972,7 +6999,7 @@ def seo_finalize(posts):
             _pm = re.search(r'<script[^>]*?(?:src|data-lazy-src)="([^"]*?)js/tips(\.min)?\.js\?v=[^"]*"', txt)
             _pp = _pm.group(1) if _pm else "../" * rel.count("/")
             _ptag = (f'<script type="text/plain" data-lazy-src="{_pp}js/popups.js'
-                     f'?v=20261227enpopup1" data-lazy-mode="idle" '
+                     f'?v=20261227enproper2" data-lazy-mode="idle" '
                      f'data-lazy-delay="1200"></script>')
             if "</body>" in txt:
                 txt = txt.replace("</body>", _ptag + "</body>", 1)
@@ -7245,7 +7272,7 @@ def main():
         (OUT / f"{p['slug']}.html").write_text(
             shell(post_seo_title(p), post_meta_desc(p), main_html, p["slug"], jsonld=post_ld, image=_img,
                   keywords=post_keywords(p), extra_head=_hreflang,
-                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261227enpopup1" defer></script>\n'),
+                  extra_tail='<script src="../js/post-rating.js?v=20261221postrating" defer></script><script src="../js/post-share.js?v=20261227enproper2" defer></script>\n'),
             encoding="utf-8")
 
     en_count = build_english_posts(posts, en_posts)

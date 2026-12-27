@@ -31,6 +31,7 @@
   var SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
   var TOKEN_KEY = "vrg-push-token";
 
+  var IS_EN = document.documentElement.lang === "en" || /(^|\/)en(\/|$)/.test(location.pathname);
   var vapidReady = /^[A-Za-z0-9_-]{80,}$/.test(VAPID_PUBLIC_KEY);
 
   // সাইটের রুট URL এই স্ক্রিপ্টের ঠিকানা থেকে — GitHub Pages subpath
@@ -86,12 +87,12 @@
     box = document.createElement("div");
     box.className = "vrg-push-box";
     box.innerHTML =
-      "<h3>🔔 নতুন গাইডের খবর পান</h3>" +
-      "<p>নতুন জেলা গাইড বা ভ্রমণ পোস্ট এলেই ব্রাউজারে ছোট্ট নোটিফিকেশন পাবেন। " +
-      "স্প্যাম নয় — শুধু নতুন পোস্টের খবর, যেকোনো সময় বন্ধ করা যাবে।</p>" +
+      "<h3>🔔 " + (IS_EN ? "Get new guide updates" : "নতুন গাইডের খবর পান") + "</h3>" +
+      (IS_EN ? "<p>Get a short browser notification whenever a new district guide or travel post is published. No spam — only new posts, and you can turn it off any time.</p>"
+        : "<p>নতুন জেলা গাইড বা ভ্রমণ পোস্ট এলেই ব্রাউজারে ছোট্ট নোটিফিকেশন পাবেন। স্প্যাম নয় — শুধু নতুন পোস্টের খবর, যেকোনো সময় বন্ধ করা যাবে।</p>") +
       '<div class="vrg-push-row">' +
       '<button type="button" class="vrg-push-btn"></button>' +
-      '<button type="button" class="vrg-push-btn vrg-push-off" hidden>বন্ধ করুন</button>' +
+      '<button type="button" class="vrg-push-btn vrg-push-off" hidden>' + (IS_EN ? "Turn off" : "বন্ধ করুন") + '</button>' +
       '<span class="vrg-push-status" role="status" aria-live="polite"></span>' +
       "</div>";
     btn = box.querySelector(".vrg-push-btn:not(.vrg-push-off)");
@@ -123,33 +124,33 @@
     offBtn.hidden = true;
     btn.disabled = false;
     if (!vapidReady) {
-      btn.textContent = "🔔 নোটিফিকেশন শীঘ্রই আসছে";
+      btn.textContent = IS_EN ? "🔔 Notifications coming soon" : "🔔 নোটিফিকেশন শীঘ্রই আসছে";
       btn.disabled = true;
       statusEl.textContent = msg || "";
       return;
     }
     if (!supported()) {
-      btn.textContent = "🔔 এই ব্রাউজারে নোটিফিকেশন চলবে না";
+      btn.textContent = IS_EN ? "🔔 Notifications are not supported in this browser" : "🔔 এই ব্রাউজারে নোটিফিকেশন চলবে না";
       btn.disabled = true;
       statusEl.textContent = msg ||
-        "Chrome/Edge/Firefox-এ খুললে চালু করা যাবে। iPhone-এ সাইটটি হোম স্ক্রিনে যোগ করে সেখান থেকে খুলতে হয়।";
+        IS_EN ? "Open the site in Chrome, Edge or Firefox to turn this on. On iPhone, add the site to your Home Screen and open it from there." : "Chrome/Edge/Firefox-এ খুললে চালু করা যাবে। iPhone-এ সাইটটি হোম স্ক্রিনে যোগ করে সেখান থেকে খুলতে হয়।";
       return;
     }
     if (Notification.permission === "denied") {
-      btn.textContent = "🔕 নোটিফিকেশন বন্ধ করা আছে";
+      btn.textContent = IS_EN ? "🔕 Notifications are turned off" : "🔕 নোটিফিকেশন বন্ধ করা আছে";
       btn.disabled = true;
       statusEl.textContent = msg ||
-        "ব্রাউজারের সেটিংসে এই সাইটের নোটিফিকেশন Allow করলে আবার চালু করা যাবে।";
+        IS_EN ? "Allow notifications for this site in your browser settings to turn them on again." : "ব্রাউজারের সেটিংসে এই সাইটের নোটিফিকেশন Allow করলে আবার চালু করা যাবে।";
       return;
     }
     if (savedToken() && Notification.permission === "granted") {
-      btn.textContent = "✅ নোটিফিকেশন চালু আছে";
+      btn.textContent = IS_EN ? "✅ Notifications are on" : "✅ নোটিফিকেশন চালু আছে";
       btn.disabled = true;
       offBtn.hidden = false;
       statusEl.textContent = msg || "";
       return;
     }
-    btn.textContent = "🔔 নোটিফিকেশন চালু করুন";
+    btn.textContent = IS_EN ? "🔔 Turn on notifications" : "🔔 নোটিফিকেশন চালু করুন";
     statusEl.textContent = msg || "";
   }
 
@@ -223,7 +224,7 @@
           // সাবস্ক্রিপশন নিজে কাজ করে — তাই error চাপা দেওয়া হয়।
           return saveToken(fb, token).catch(function () {}).then(function () {
             listenForeground(fb);
-            render("ধন্যবাদ! নতুন পোস্ট এলেই খবর পাবেন।");
+            render(IS_EN ? "Thank you! We will let you know when a new post arrives." : "ধন্যবাদ! নতুন পোস্ট এলেই খবর পাবেন।");
             return token;
           });
         });
@@ -237,7 +238,7 @@
     foregroundListening = true;
     fb.msgMod.onMessage(fb.messaging, function (payload) {
       var n = (payload && payload.notification) || {};
-      var title = n.title || "ভ্রমণ আর গল্প";
+      var title = n.title || (IS_EN ? "Vromon Ar Golpo" : "ভ্রমণ আর গল্প");
       if (statusEl) statusEl.textContent = "🔔 " + title + (n.body ? " — " + n.body : "");
     });
   }
@@ -245,9 +246,9 @@
   function onSubscribeClick() {
     if (!vapidReady || !supported()) { render(); return; }
     btn.disabled = true;
-    btn.textContent = "একটু অপেক্ষা করুন…";
+    btn.textContent = IS_EN ? "Please wait…" : "একটু অপেক্ষা করুন…";
     subscribe().catch(function () {
-      render("দুঃখিত, এখন চালু করা গেল না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।");
+      render(IS_EN ? "Sorry, it could not be turned on. Check your internet connection and try again." : "দুঃখিত, এখন চালু করা গেল না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।");
     });
   }
 
@@ -266,7 +267,7 @@
     }).catch(function () {}).then(function () {
       try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
       offBtn.disabled = false;
-      render("নোটিফিকেশন বন্ধ করা হয়েছে।");
+      render(IS_EN ? "Notifications have been turned off." : "নোটিফিকেশন বন্ধ করা হয়েছে।");
     });
   }
 

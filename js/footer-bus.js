@@ -2,6 +2,10 @@
 // প্রতিটি রুটে ৮–১০টি স্টপেজ জনপ্রিয় জায়গায়; বাস প্রতিটি স্টপেজে থামে,
 // থামা স্টেশনের নাম পপ-আপ হয়। JS না থাকলে ফুটারে ডিফল্ট ৪-স্ট্যান্ড রুট দেখায়।
 (function () {
+  var IS_EN = document.documentElement.lang === "en" || /(^|\/)en(\/|$)/.test(location.pathname);
+  var STOP_EN = {"ঢাকা": "Dhaka", "সোনারগাঁও": "Sonargaon", "কুমিল্লা": "Cumilla", "ফেনী": "Feni", "চট্টগ্রাম": "Chattogram", "চকরিয়া": "Chakaria", "কক্সবাজার": "Cox's Bazar", "ইনানী": "Inani", "সেন্ট মার্টিন": "Saint Martin", "রাঙ্গামাটি": "Rangamati", "কাপ্তাই লেক": "Kaptai Lake", "খাগড়াছড়ি": "Khagrachhari", "আলুটিলা": "Alutila", "বান্দরবান": "Bandarban", "মেঘলা": "Meghla", "নীলাচল": "Nilachal", "স্বর্ণমন্দির": "Golden Temple", "নরসিংদী": "Narsingdi", "ব্রাহ্মণবাড়িয়া": "Brahmanbaria", "হবিগঞ্জ": "Habiganj", "শ্রীমঙ্গল": "Sreemangal", "মৌলভীবাজার": "Moulvibazar", "সিলেট": "Sylhet", "জাফলং": "Jaflong", "রাতারগুল": "Ratargul", "ছাতক": "Chhatak", "সুনামগঞ্জ": "Sunamganj", "টাঙ্গুয়ার হাওর": "Tanguar Haor", "গাজীপুর": "Gazipur", "টাঙ্গাইল": "Tangail", "সিরাজগঞ্জ": "Sirajganj", "নাটোর": "Natore", "রাজশাহী": "Rajshahi", "পুঠিয়া": "Puthia", "চাঁপাইনবাবগঞ্জ": "Chapainawabganj", "ফরিদপুর": "Faridpur", "মাগুরা": "Magura", "যশোর": "Jashore", "খুলনা": "Khulna", "বাগেরহাট": "Bagerhat", "মোংলা": "Mongla", "সুন্দরবন": "Sundarbans", "মাদারীপুর": "Madaripur", "বরিশাল": "Barishal", "পটুয়াখালী": "Patuakhali", "আমতলী": "Amtali", "কলাপাড়া": "Kalapara", "কুয়াকাটা": "Kuakata", "বগুড়া": "Bogura", "রংপুর": "Rangpur", "দিনাজপুর": "Dinajpur", "ঠাকুরগাঁও": "Thakurgaon", "পঞ্চগড়": "Panchagarh", "তেঁতুলিয়া": "Tetulia", "বাংলাবান্ধা": "Banglabandha", "ভালুকা": "Bhaluka", "ত্রিশাল": "Trishal", "ময়মনসিংহ": "Mymensingh", "নেত্রকোণা": "Netrokona", "দুর্গাপুর": "Durgapur", "বিরিশিরি": "Birishiri", "পটিয়া": "Patiya", "রামু": "Ramu", "হিমছড়ি": "Himchhari", "টেকনাফ": "Teknaf", "গাইবান্ধা": "Gaibandha", "লালমনিরহাট": "Lalmonirhat", "কুড়িগ্রাম": "Kurigram", "চিলমারী": "Chilmari", "ঝিনাইদহ": "Jhenaidah", "বেনাপোল": "Benapole", "সাতক্ষীরা": "Satkhira", "শ্যামনগর": "Shyamnagar", "মুন্সীগঞ্জ": "Munshiganj", "ঝালকাঠি": "Jhalokathi", "পিরোজপুর": "Pirojpur", "মহাস্থানগড়": "Mahasthangarh", "জয়পুরহাট": "Joypurhat", "নওগাঁ": "Naogaon", "পাহাড়পুর": "Paharpur", "চাঁদপুর": "Chandpur", "লক্ষ্মীপুর": "Lakshmipur", "নোয়াখালী": "Noakhali", "রিসাং ঝর্ণা": "Risang Waterfall"};
+  function disp(name){ return IS_EN ? (STOP_EN[name] || name) : name; }
+  function slugName(slug){ var sp={"coxs-bazar":"Cox's Bazar"}; if(sp[slug])return sp[slug]; return slug.split("-").map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join(" "); }
   var ROUTES = [
     ["ঢাকা", "সোনারগাঁও", "কুমিল্লা", "ফেনী", "চট্টগ্রাম", "চকরিয়া", "কক্সবাজার", "ইনানী", "সেন্ট মার্টিন"],
     ["ঢাকা", "কুমিল্লা", "ফেনী", "চট্টগ্রাম", "রাঙ্গামাটি", "কাপ্তাই লেক", "খাগড়াছড়ি", "আলুটিলা"],
@@ -49,18 +53,18 @@
     backdrop.addEventListener("click", closePopup);
     popup = document.createElement("div"); popup.className = "route-stop-popup";
     popup.setAttribute("role", "dialog"); popup.setAttribute("aria-modal", "false");
-    popup.setAttribute("aria-label", name + " স্টপেজে নামলে কী কী দেখবেন");
+    popup.setAttribute("aria-label", IS_EN ? "What to see if you get off at " + disp(name) : name + " স্টপেজে নামলে কী কী দেখবেন");
     var places = info.p.map(function (pl) {
-      return '<li><a href="' + SITE_BASE + 'posts/' + pl[1] + '">📍 ' + esc(pl[0]) + '</a></li>';
+      return '<li><a href="' + SITE_BASE + (IS_EN ? 'en/posts/' : 'posts/') + pl[1] + '">📍 ' + esc(IS_EN ? slugName(pl[1]) : pl[0]) + '</a></li>';
     }).join("");
     popup.innerHTML =
-      '<button type="button" class="route-stop-popup-close" aria-label="বন্ধ করুন">✕</button>' +
-      '<p class="route-stop-popup-kicker">🚏 ' + esc(name) + ' স্টপেজে নামলে</p>' +
-      '<h3>কী কী দেখবেন</h3>' +
+       '<button type="button" class="route-stop-popup-close" aria-label="' + (IS_EN ? 'Close' : 'বন্ধ করুন') + '">✕</button>' +
+       '<p class="route-stop-popup-kicker">🚏 ' + (IS_EN ? 'If you get off at ' + esc(disp(name)) : esc(name) + ' স্টপেজে নামলে') + '</p>' +
+       '<h3>' + (IS_EN ? 'What to see' : 'কী কী দেখবেন') + '</h3>' +
       (places ? '<ul>' + places + '</ul>' : '') +
       '<p class="route-stop-popup-links">' +
-      '<a href="' + SITE_BASE + 'districts/' + info.s + '">🧭 ' + esc(info.d) + ' জেলা গাইড</a>' +
-      '<a href="' + SITE_BASE + 'posts/' + info.s + '-hotels">🏨 হোটেল ও রিসোর্ট</a></p>';
+       '<a href="' + SITE_BASE + (IS_EN ? 'en/districts/' : 'districts/') + info.s + '">🧭 ' + (IS_EN ? esc(slugName(info.s)) + ' District Guide' : esc(info.d) + ' জেলা গাইড') + '</a>' +
+       '<a href="' + SITE_BASE + (IS_EN ? 'en/posts/' : 'posts/') + info.s + '-hotels">🏨 ' + (IS_EN ? 'Hotels & Resorts' : 'হোটেল ও রিসোর্ট') + '</a></p>';
     document.body.appendChild(backdrop); document.body.appendChild(popup);
     popup.querySelector(".route-stop-popup-close").addEventListener("click", closePopup);
     document.addEventListener("keydown", onPopupKey);
@@ -551,14 +555,14 @@
       route.forEach(function (name, i) {
         var stop = document.createElement("button");
         stop.type = "button";
-        stop.setAttribute("aria-label", name + " স্টপেজে নামলে কী কী দেখবেন");
-        stop.title = name + " — ক্লিক করে দেখুন কী কী দেখার আছে";
+        stop.setAttribute("aria-label", IS_EN ? "What to see if you get off at " + disp(name) : name + " স্টপেজে নামলে কী কী দেখবেন");
+        stop.title = IS_EN ? disp(name) + " — click to see what is here" : name + " — ক্লিক করে দেখুন কী কী দেখার আছে";
         stop.addEventListener("click", function () { openPopup(name); });
         stop.className = "route-stop" + (i % 2 ? " alt" : "") + (i === 0 ? " is-first" : "") + (i === route.length - 1 ? " is-last" : "");
         stop.style.setProperty("--x", STOPS[i].toFixed(3) + "%");
         var label = document.createElement("span");
         label.className = "route-stop-name";
-        label.textContent = name;
+        label.textContent = disp(name);
         var sign = document.createElement("span");
         sign.className = "route-stop-sign";
         sign.textContent = "🚏";
@@ -567,9 +571,9 @@
         track.appendChild(stop);
       });
     }
-    strip.setAttribute("aria-label",
-      "বাসের রুট: " + route[0] + " থেকে " + route[N - 1] +
-      ", মাঝে " + route.slice(1, -1).join(", "));
+    strip.setAttribute("aria-label", IS_EN
+      ? "Bus route: " + disp(route[0]) + " to " + disp(route[N - 1]) + ", via " + route.slice(1, -1).map(disp).join(", ")
+      : "বাসের রুট: " + route[0] + " থেকে " + route[N - 1] + ", মাঝে " + route.slice(1, -1).join(", "));
   });
 
   buildPanorama();

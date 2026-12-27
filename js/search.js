@@ -40,7 +40,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
-  function bnNum(n) { return n.toLocaleString("bn-BD"); }
+  function bnNum(n) { return n.toLocaleString(document.documentElement.lang === "en" ? "en-US" : "bn-BD"); }
 
   // বাংলিশ শব্দ -> বাংলা শব্দ (narsindhi hotel / sylhet cha bagan লিখলেও ফল আসবে)
   var BANGLISH_WORDS = {
@@ -346,6 +346,7 @@
           title: d[0], url: d[1], district: d[2], category: d[3], desc: d[4],
           aliases: d[5] || "", extra: d[6] || "",
           cover: (d[7] || "").replace(/^~w\//, "https://commons.wikimedia.org/wiki/Special:FilePath/").replace(/^~\//, "https://vromonargolpo.com/"), date: d[8] || "", minutes: d[9] || 1, credit: d[10] || "",
+          titleEn: d[11] || "", districtEn: d[12] || "", categoryEn: d[13] || "", descEn: d[14] || "",
           body: decodeBody(idx.b[i] || "")
         };
       });
@@ -800,6 +801,7 @@
   }
 
   function snippet(d, tokens) {
+    if (document.documentElement.lang === "en" && d.descEn) return d.descEn;
     var src = d.body, pos = -1;
     for (var i = 0; i < tokens.length; i++) {
       pos = src.indexOf(tokens[i]);
@@ -987,7 +989,7 @@
           if (dn && !seenD[dn] && chips.length < 12) {
             seenD[dn] = true;
             chips.push('<a class="search-district-chip" href="' + esc(base + "search?q=" +
-              encodeURIComponent(dn + " হোটেল")) + '">📍 ' + esc(dn) + "</a>");
+              encodeURIComponent(dn + " হোটেল")) + '">📍 ' + esc(document.documentElement.lang === "en" && r.doc.districtEn || dn) + "</a>");
           }
         });
         vagueHtml = '<p class="search-vague-note">কোন জেলার হোটেল খুঁজছেন?</p>' +
@@ -998,11 +1000,12 @@
         '<div role="listbox" id="' + listId + '" aria-label="সার্চের ফলাফল">' +
         show.map(function (r, i) {
           var d = r.doc;
-          var meta = [d.district ? "📍 " + d.district : "", d.category].filter(Boolean).join(" · ");
+          var _en = document.documentElement.lang === "en";
+          var meta = [(_en && d.districtEn || d.district) ? "📍 " + (_en && d.districtEn || d.district) : "", _en && d.categoryEn || d.category].filter(Boolean).join(" · ");
           var phones = matchedPhones(d, query);
           return '<div class="search-hit" role="option" id="' + listId + "-opt-" + i +
             '" aria-selected="false"><a class="search-hit-main" href="' + esc(resultUrl(d, base, query)) + '">' +
-            '<span class="search-hit-title">' + highlight(d.title, tokens) + '</span>' +
+            '<span class="search-hit-title">' + highlight(_en && d.titleEn || d.title, tokens) + '</span>' +
             (meta ? '<small class="search-hit-meta">' + esc(meta) + '</small>' : '') +
             '<span class="search-hit-snippet">' + highlight(snippet(d, tokens), tokens) + '</span></a>' +
             (phones.length
@@ -1018,9 +1021,10 @@
           return '<p class="search-related-title">📍 এই এলাকায় আরও দেখুন — দর্শনীয় স্থান ও সম্পর্কিত পোস্ট</p>' +
             rel.map(function (r) {
               var d = r.doc;
-              var meta = [d.district ? "📍 " + d.district : "", d.category].filter(Boolean).join(" · ");
+              var _en2 = document.documentElement.lang === "en";
+              var meta = [(_en2 && d.districtEn || d.district) ? "📍 " + (_en2 && d.districtEn || d.district) : "", _en2 && d.categoryEn || d.category].filter(Boolean).join(" · ");
               return '<a class="search-related" href="' + esc(base + d.url) + '">' +
-                '<span>' + esc(d.title) + '</span><small>' + esc(meta) + '</small></a>';
+                '<span>' + esc(_en2 && d.titleEn || d.title) + '</span><small>' + esc(meta) + '</small></a>';
             }).join("");
         })();
       openBox();

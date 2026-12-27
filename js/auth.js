@@ -6,6 +6,8 @@
 // Email/Password দুটোই চালু রাখতে হবে। সবই Firebase ফ্রি (Spark) প্ল্যানে চলে।
 (function () {
   "use strict";
+  var IS_EN = document.documentElement.lang === "en";
+  function tr(bn, en) { return IS_EN ? en : bn; }
   var FIREBASE_CONFIG = {
     apiKey: "AIzaSyDX_UWS8aS9phkb_imMA9Je026JWcT98cM",            // ← এখানে বসান
     authDomain: "vromon-ar-golpo.firebaseapp.com",        // ← যেমন: your-project.firebaseapp.com
@@ -301,7 +303,7 @@
 
   // ---------- মেনুর প্রোফাইল পিলে ছবি ----------
   // লগইন থাকলে সব .nav-profile (ডেস্কটপ মেনু, মোবাইল হ্যামবার্গার, ⋮ মেনু,
-  // ফুটার, বটম ন্যাভ) — গোল ছবি + "প্রোফাইল"; লগআউটে 👤 + আগের লেখা।
+  // ফুটার, বটম ন্যাভ) — গোল ছবি + tr("প্রোফাইল", "Profile"); লগআউটে 👤 + আগের লেখা।
   // ছবি লোড না হলে (Google ছবি মাঝে মাঝে আটকায়) 👤-তেই ফিরে যায়।
   function updateNavProfile(u) {
     if (!document.querySelectorAll) return;
@@ -318,7 +320,7 @@
       var label = a.querySelector(".nav-profile-label");
       if (!avatar || !label) {
         // পুরনো মার্কআপ (শুধু 👤 লেখা) হলেও নিজে গুছিয়ে নেয়
-        var oldLabel = (a.textContent || "").replace("👤", "").trim() || "আমার প্রোফাইল";
+        var oldLabel = (a.textContent || "").replace("👤", "").trim() || tr("আমার প্রোফাইল", "My Profile");
         a.textContent = "";
         avatar = document.createElement("span");
         avatar.className = "nav-profile-avatar";
@@ -332,8 +334,8 @@
       if (!a.dataset.profileLabel) a.dataset.profileLabel = label.textContent.trim();
       var inMain = !!(a.closest && a.closest(".main-nav"));
       a.classList.toggle("is-logged-in", !!u);
-      label.textContent = (u && inMain) ? "প্রোফাইল" : a.dataset.profileLabel;
-      var tip = u ? ((name ? name + " — " : "") + "আমার প্রোফাইল") : "আমার প্রোফাইল";
+      label.textContent = (u && inMain) ? tr("প্রোফাইল", "Profile") : a.dataset.profileLabel;
+      var tip = u ? ((name ? name + " — " : "") + tr("আমার প্রোফাইল", "My Profile")) : tr("আমার প্রোফাইল", "My Profile");
       a.title = tip;
       a.setAttribute("aria-label", tip);
       var img = avatar.querySelector("img");
@@ -379,18 +381,18 @@
   function googleErrorMessage(e) {
     var code = (e && e.code) || "";
     var msg;
-    if (code === "auth/popup-blocked") msg = "ব্রাউজার Google লগইনের popup আটকে দিয়েছে।";
-    else if (code === "auth/popup-closed-by-user") msg = "Google লগইনের জানালা বন্ধ হয়ে গেছে বা ব্রাউজার সেটি আটকে দিয়েছে।";
-    else if (code === "auth/cancelled-popup-request") msg = "আগের Google লগইনের চেষ্টা বাতিল হয়ে গেছে।";
-    else if (code === "auth/unauthorized-domain") msg = "এই ডোমেইন থেকে Google লগইনের অনুমতি নেই — ওয়েবসাইটের মালিককে Firebase Console-এ Authentication → Settings → Authorized domains-এ এই ডোমেইন যোগ করতে হবে।";
-    else if (code === "auth/operation-not-allowed") msg = "Google লগইন এখনো চালু হয়নি — ওয়েবসাইটের মালিককে Firebase-এ Google sign-in চালু করতে হবে।";
-    else if (code === "auth/account-exists-with-different-credential") msg = "এই ইমেইলে আগেই অন্য উপায়ে (ইমেইল+পাসওয়ার্ড) অ্যাকাউন্ট আছে — সেই উপায়ে লগইন করুন, অথবা নিচে “পাসওয়ার্ড ভুলে গেছেন / পাসওয়ার্ড সেট করুন” থেকে পাসওয়ার্ড বসান।";
-    else if (code === "auth/network-request-failed") msg = "ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না — সংযোগ দেখে আবার চেষ্টা করুন।";
-    else if (code === "auth/too-many-requests") msg = "অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।";
-    else if (code === "auth/user-disabled") msg = "এই অ্যাকাউন্টটি বন্ধ করা আছে।";
-    else if (code === "auth/web-storage-unsupported") msg = "এই ব্রাউজারে লগইনের তথ্য রাখা যাচ্ছে না — অন্য ব্রাউজারে চেষ্টা করুন, অথবা ব্রাউজারের cookie/storage অনুমতি চালু করুন।";
-    else if (code === "auth/internal-error") msg = "Google লগইনে ভেতরের ত্রুটি হয়েছে — আবার চেষ্টা করুন।";
-    else msg = "Google লগইন হয়নি — আবার চেষ্টা করুন।";
+    if (code === "auth/popup-blocked") msg = tr("ব্রাউজার Google লগইনের popup আটকে দিয়েছে।", "The browser blocked the Google sign-in popup.");
+    else if (code === "auth/popup-closed-by-user") msg = tr("Google লগইনের জানালা বন্ধ হয়ে গেছে বা ব্রাউজার সেটি আটকে দিয়েছে।", "The Google sign-in window was closed or blocked by the browser.");
+    else if (code === "auth/cancelled-popup-request") msg = tr("আগের Google লগইনের চেষ্টা বাতিল হয়ে গেছে।", "The previous Google sign-in attempt was cancelled.");
+    else if (code === "auth/unauthorized-domain") msg = tr("এই ডোমেইন থেকে Google লগইনের অনুমতি নেই — ওয়েবসাইটের মালিককে Firebase Console-এ Authentication → Settings → Authorized domains-এ এই ডোমেইন যোগ করতে হবে।", "Google sign-in isn't allowed from this domain — the site owner must add this domain in Firebase Console → Authentication → Settings → Authorized domains.");
+    else if (code === "auth/operation-not-allowed") msg = tr("Google লগইন এখনো চালু হয়নি — ওয়েবসাইটের মালিককে Firebase-এ Google sign-in চালু করতে হবে।", "Google sign-in isn't enabled yet — the site owner must enable Google sign-in in Firebase.");
+    else if (code === "auth/account-exists-with-different-credential") msg = tr("এই ইমেইলে আগেই অন্য উপায়ে (ইমেইল+পাসওয়ার্ড) অ্যাকাউন্ট আছে — সেই উপায়ে লগইন করুন, অথবা নিচে “পাসওয়ার্ড ভুলে গেছেন / পাসওয়ার্ড সেট করুন” থেকে পাসওয়ার্ড বসান।", "An account already exists with this email using another method (email + password) — sign in that way, or set a password via ‘Forgot password / Set password’ below.");
+    else if (code === "auth/network-request-failed") msg = tr("ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না — সংযোগ দেখে আবার চেষ্টা করুন।", "No internet connection — check your connection and try again.");
+    else if (code === "auth/too-many-requests") msg = tr("অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।", "Too many attempts — wait a while and try again.");
+    else if (code === "auth/user-disabled") msg = tr("এই অ্যাকাউন্টটি বন্ধ করা আছে।", "This account is disabled.");
+    else if (code === "auth/web-storage-unsupported") msg = tr("এই ব্রাউজারে লগইনের তথ্য রাখা যাচ্ছে না — অন্য ব্রাউজারে চেষ্টা করুন, অথবা ব্রাউজারের cookie/storage অনুমতি চালু করুন।", "Sign-in data can't be stored in this browser — try another browser, or allow cookies/storage.");
+    else if (code === "auth/internal-error") msg = tr("Google লগইনে ভেতরের ত্রুটি হয়েছে — আবার চেষ্টা করুন।", "Something went wrong with Google sign-in — please try again.");
+    else msg = tr("Google লগইন হয়নি — আবার চেষ্টা করুন।", "Google sign-in didn't work — please try again.");
     return code ? msg + " (" + code + ")" : msg;
   }
   function reportAuthError(e) {
@@ -410,7 +412,7 @@
       bar.textContent = "⚠️ " + lastAuthError.message;
       var close = document.createElement("button");
       close.type = "button"; close.textContent = "✕";
-      close.setAttribute("aria-label", "বন্ধ করুন");
+      close.setAttribute("aria-label", tr("বন্ধ করুন", "Close"));
       close.style.cssText = "position:absolute;right:8px;top:8px;border:0;background:none;" +
         "font-size:16px;cursor:pointer;color:#7a1010";
       close.addEventListener("click", function () { bar.remove(); });
@@ -977,7 +979,7 @@
           link2: String(p.link2 || "").trim().slice(0, 300),
           linkText2: String(p.linkText2 || "").trim().slice(0, 120),
           note: String(p.note || "").trim().slice(0, 300),
-          button: String(p.button || "বুঝেছি").trim().slice(0, 60) || "বুঝেছি",
+          button: String(p.button || tr("বুঝেছি", "Got it")).trim().slice(0, 60) || tr("বুঝেছি", "Got it"),
           enabled: p.enabled !== false,
           where: ["homepage", "post", "all"].indexOf(p.where) !== -1
             ? p.where : "post",
@@ -1324,15 +1326,15 @@
     },
     passwordErrorMessage: function (e) {
       var code = (e && e.code) || "";
-      if (code === "auth/weak-password") return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।";
+      if (code === "auth/weak-password") return tr("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।", "Password must be at least 6 characters.");
       if (code === "auth/wrong-password" || code === "auth/invalid-credential" ||
-          code === "auth/invalid-login-credentials") return "বর্তমান পাসওয়ার্ড মেলেনি — ঠিক করে আবার লিখুন। পাসওয়ার্ড মনে না থাকলে ইমেইলে লিংক পাঠিয়ে নতুন পাসওয়ার্ড বসান।";
-      if (code === "auth/requires-recent-login") return "নিরাপত্তার জন্য আবার লগইন করে তারপর পাসওয়ার্ড বদলান।";
-      if (code === "auth/credential-already-in-use" || code === "auth/email-already-in-use") return "এই ইমেইলে আগেই পাসওয়ার্ড দেওয়া আছে — বর্তমান পাসওয়ার্ড দিয়ে বদলান, অথবা ইমেইলে লিংক পাঠিয়ে নতুন পাসওয়ার্ড বসান।";
-      if (code === "auth/provider-already-linked") return "এই অ্যাকাউন্টে আগেই পাসওয়ার্ড যোগ করা আছে — বর্তমান পাসওয়ার্ড দিয়ে বদলান।";
-      if (code === "auth/network-request-failed") return "ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না — সংযোগ দেখে আবার চেষ্টা করুন।";
-      if (code === "auth/too-many-requests") return "অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।";
-      return "পাসওয়ার্ড বসানো যায়নি — আবার চেষ্টা করুন।" + (code ? " (" + code + ")" : "");
+          code === "auth/invalid-login-credentials") return tr("বর্তমান পাসওয়ার্ড মেলেনি — ঠিক করে আবার লিখুন। পাসওয়ার্ড মনে না থাকলে ইমেইলে লিংক পাঠিয়ে নতুন পাসওয়ার্ড বসান।", "Current password doesn't match — check and retype it. If you've forgotten it, set a new password via an email link.");
+      if (code === "auth/requires-recent-login") return tr("নিরাপত্তার জন্য আবার লগইন করে তারপর পাসওয়ার্ড বদলান।", "For security, sign in again, then change your password.");
+      if (code === "auth/credential-already-in-use" || code === "auth/email-already-in-use") return tr("এই ইমেইলে আগেই পাসওয়ার্ড দেওয়া আছে — বর্তমান পাসওয়ার্ড দিয়ে বদলান, অথবা ইমেইলে লিংক পাঠিয়ে নতুন পাসওয়ার্ড বসান।", "This email already has a password — change it with the current password, or set a new one via an email link.");
+      if (code === "auth/provider-already-linked") return tr("এই অ্যাকাউন্টে আগেই পাসওয়ার্ড যোগ করা আছে — বর্তমান পাসওয়ার্ড দিয়ে বদলান।", "This account already has a password added — change it with the current password.");
+      if (code === "auth/network-request-failed") return tr("ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না — সংযোগ দেখে আবার চেষ্টা করুন।", "No internet connection — check your connection and try again.");
+      if (code === "auth/too-many-requests") return tr("অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।", "Too many attempts — wait a while and try again.");
+      return tr("পাসওয়ার্ড বসানো যায়নি — আবার চেষ্টা করুন।", "The password couldn't be set — please try again.") + (code ? " (" + code + ")" : "");
     },
     // ইমেইল + পাসওয়ার্ডে নতুন অ্যাকাউন্ট
     registerEmail: function (name, email, password) {
@@ -1502,7 +1504,7 @@
             var q = cleanQuiz(v);
             if (!q.totalGames) return;
             rows.push({ uid: doc.id,
-                        name: String(v.name || "ভ্রমণপ্রেমী").slice(0, 100),
+                        name: String(v.name || tr("ভ্রমণপ্রেমী", "Travel Lover")).slice(0, 100),
                         photo: /^https:\/\//.test(v.photo || "") ? String(v.photo).slice(0, 500) : "",
                         best: q.best, totalGames: q.totalGames, totalScore: q.totalScore,
                         weekKey: /^\d{4}-\d{2}-\d{2}$/.test(v.weekKey || "") ? v.weekKey : "",
@@ -1531,7 +1533,7 @@
         return Promise.reject(new Error("bad-score"));
       }
       var uid = user.uid;
-      var cleanName = String(name || user.displayName || "ভ্রমণপ্রেমী").trim().slice(0, 100) || "ভ্রমণপ্রেমী";
+      var cleanName = String(name || user.displayName || tr("ভ্রমণপ্রেমী", "Travel Lover")).trim().slice(0, 100) || tr("ভ্রমণপ্রেমী", "Travel Lover");
       return loadSdk().then(function (m) {
         var userRef = m.fsMod.doc(db, "users", uid);
         var boardRef = m.fsMod.doc(db, "quizScores", uid);
@@ -1910,7 +1912,7 @@
       }).then(function (m) {
         return m.fsMod.setDoc(m.fsMod.doc(db, "locationRooms", room, "shares", user.uid), {
           uid: user.uid,
-          name: String(user.displayName || "ভ্রমণপ্রেমী").slice(0, 100),
+          name: String(user.displayName || tr("ভ্রমণপ্রেমী", "Travel Lover")).slice(0, 100),
           photo: photo, lat: lat, lng: lng, expiresAt: Math.round(expiresAt),
           updatedAt: m.fsMod.serverTimestamp() });
       }).then(function () { return true; }).catch(function () { return false; });
@@ -1961,7 +1963,7 @@
       data=data||{};
       var photo=String(data.photo||"");
       if(!/^https:\/\/[A-Za-z0-9.-]+\//.test(photo)||photo.length>500) photo="";
-      var clean={name:String(data.name||user.displayName||"ভ্রমণপ্রেমী").slice(0,100),
+      var clean={name:String(data.name||user.displayName||tr("ভ্রমণপ্রেমী", "Travel Lover")).slice(0,100),
         photo:photo,district:String(data.district||"").slice(0,60),
         points:Math.max(0,Math.min(100,Math.round((Number(data.points)||0)*100)/100)),
         grade:["A+","A","A-","B","C","D"].indexOf(data.grade)!==-1?data.grade:"D",
@@ -2011,7 +2013,7 @@
       }).then(function (m) {
         return m.fsMod.addDoc(m.fsMod.collection(db, "groupRooms", room, "messages"), {
           uid: user.uid,
-          name: String(user.displayName || "ভ্রমণপ্রেমী").slice(0, 100),
+          name: String(user.displayName || tr("ভ্রমণপ্রেমী", "Travel Lover")).slice(0, 100),
           photo: photo, text: text, createdAt: m.fsMod.serverTimestamp() });
       }).then(function () { return true; }).catch(function () { return false; });
     },
@@ -2184,10 +2186,10 @@
       emailMode = mode;
       var reg = mode === "register";
       if (nameRow) nameRow.hidden = !reg;
-      if (emailSubmit) emailSubmit.textContent = reg ? "অ্যাকাউন্ট খুলুন" : "লগইন করুন";
-      if (emailTitle) emailTitle.textContent = reg ? "ইমেইলে নতুন অ্যাকাউন্ট" : "ইমেইলে লগইন";
+      if (emailSubmit) emailSubmit.textContent = reg ? tr("অ্যাকাউন্ট খুলুন", "Create account") : tr("লগইন করুন", "Log in");
+      if (emailTitle) emailTitle.textContent = reg ? tr("ইমেইলে নতুন অ্যাকাউন্ট", "New account with email") : tr("ইমেইলে লগইন", "Log in with email");
       if (emailToggle) emailToggle.textContent = reg
-        ? "আগেই অ্যাকাউন্ট আছে? লগইন করুন" : "অ্যাকাউন্ট নেই? নতুন অ্যাকাউন্ট খুলুন";
+        ? tr("আগেই অ্যাকাউন্ট আছে? লগইন করুন", "Already have an account? Log in") : tr("অ্যাকাউন্ট নেই? নতুন অ্যাকাউন্ট খুলুন", "No account yet? Create one");
       var pw = document.getElementById("emailPassword");
       if (pw) pw.setAttribute("autocomplete", reg ? "new-password" : "current-password");
     }
@@ -2211,7 +2213,7 @@
       if (note) note.hidden = false;
       var notReady = function (ev) {
         if (ev) ev.preventDefault();
-        say("লগইন এখনো চালু হয়নি — ওয়েবসাইটের মালিককে Firebase সেটআপ শেষ করতে হবে। ততদিন ট্রিপ প্ল্যান এই ব্রাউজারেই সেভ থাকবে।");
+        say(tr("লগইন এখনো চালু হয়নি — ওয়েবসাইটের মালিককে Firebase সেটআপ শেষ করতে হবে। ততদিন ট্রিপ প্ল্যান এই ব্রাউজারেই সেভ থাকবে।", "Login isn't enabled yet — the site owner must finish the Firebase setup. Until then your trip plan stays saved in this browser."));
         if (note) note.scrollIntoView({ behavior: "smooth", block: "center" });
       };
       btn.addEventListener("click", notReady);
@@ -2221,13 +2223,13 @@
       return;
     }
     loadAuthSdk().catch(function () {
-      say("লগইন সার্ভিস লোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।");
+      say(tr("লগইন সার্ভিস লোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", "The login service didn't load — check your internet connection and try again."));
     });
     btn.addEventListener("click", function () {
       btn.disabled = true;
-      say("Google লগইন খুলছে…");
+      say(tr("Google লগইন খুলছে…", "Opening Google sign-in…"));
       window.VRGAuth.signIn(function () {
-        say("popup আটকে গেছে — Google-এর পেজে নিয়ে যাচ্ছি, সেখানে অ্যাকাউন্ট বেছে নিলেই এখানে ফিরে আসবেন…");
+        say(tr("popup আটকে গেছে — Google-এর পেজে নিয়ে যাচ্ছি, সেখানে অ্যাকাউন্ট বেছে নিলেই এখানে ফিরে আসবেন…", "The popup was blocked — taking you to Google's page; pick your account there and you'll come back here…"));
       }).then(function () {
         btn.disabled = false;
       }).catch(function (e) {
@@ -2242,17 +2244,17 @@
     function authError(e, mode) {
       var code = (e && e.code) || "";
       if (code === "auth/email-already-in-use") {
-        return "এই ইমেইলে আগেই অ্যাকাউন্ট আছে — লগইন করুন। Google দিয়ে খুলে থাকলে Google ট্যাব থেকে সাইন ইন করুন।";
+        return tr("এই ইমেইলে আগেই অ্যাকাউন্ট আছে — লগইন করুন। Google দিয়ে খুলে থাকলে Google ট্যাব থেকে সাইন ইন করুন।", "An account already exists with this email — log in. If you created it with Google, sign in from the Google tab.");
       }
       if (code === "auth/invalid-credential" || code === "auth/wrong-password" ||
           code === "auth/user-not-found" || code === "auth/invalid-login-credentials") {
-        return "ইমেইল বা পাসওয়ার্ড মেলেনি। পাসওয়ার্ড মনে না থাকলে নিচে “পাসওয়ার্ড ভুলে গেছেন?” থেকে নতুন পাসওয়ার্ডের লিংক পাঠান।";
+        return tr("ইমেইল বা পাসওয়ার্ড মেলেনি। পাসওয়ার্ড মনে না থাকলে নিচে “পাসওয়ার্ড ভুলে গেছেন?” থেকে নতুন পাসওয়ার্ডের লিংক পাঠান।", "Email or password didn't match. If you've forgotten your password, send yourself a reset link from ‘Forgot password?’ below.");
       }
-      if (code === "auth/weak-password") return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।";
-      if (code === "auth/invalid-email") return "ইমেইল ঠিকানাটি ঠিকমতো লিখুন।";
-      if (code === "auth/too-many-requests") return "অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।";
-      if (code === "auth/network-request-failed") return "ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না — সংযোগ দেখে আবার চেষ্টা করুন।";
-      if (code === "auth/operation-not-allowed") return "ইমেইল লগইন এখনো চালু হয়নি — ওয়েবসাইটের মালিককে Firebase-এ Email/Password চালু করতে হবে।";
+      if (code === "auth/weak-password") return tr("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।", "Password must be at least 6 characters.");
+      if (code === "auth/invalid-email") return tr("ইমেইল ঠিকানাটি ঠিকমতো লিখুন।", "Please write the email address correctly.");
+      if (code === "auth/too-many-requests") return tr("অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।", "Too many attempts — wait a while and try again.");
+      if (code === "auth/network-request-failed") return tr("ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না — সংযোগ দেখে আবার চেষ্টা করুন।", "No internet connection — check your connection and try again.");
+      if (code === "auth/operation-not-allowed") return tr("ইমেইল লগইন এখনো চালু হয়নি — ওয়েবসাইটের মালিককে Firebase-এ Email/Password চালু করতে হবে।", "Email login isn't enabled yet — the site owner must enable Email/Password in Firebase.");
       return "হয়নি — আবার চেষ্টা করুন। (" + (code || (e && e.message) || "") + ")";
     }
 
@@ -2281,9 +2283,9 @@
       var name = (document.getElementById("emailName") || {}).value || "";
       var email = (document.getElementById("emailAddress") || {}).value || "";
       var password = (document.getElementById("emailPassword") || {}).value || "";
-      if (emailMode === "register" && !name.trim()) { say("আপনার নাম লিখুন।"); return; }
-      if (!validEmail(email)) { say("সঠিক ইমেইল ঠিকানা লিখুন।"); return; }
-      if (!password || password.length < 6) { say("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।"); return; }
+      if (emailMode === "register" && !name.trim()) { say(tr("আপনার নাম লিখুন।", "Please enter your name.")); return; }
+      if (!validEmail(email)) { say(tr("সঠিক ইমেইল ঠিকানা লিখুন।", "Please enter a correct email address.")); return; }
+      if (!password || password.length < 6) { say(tr("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।", "Password must be at least 6 characters.")); return; }
       var guard = loginGuard("vrg-login-guard", 5, 5 * 60 * 1000);
       if (emailMode === "login" && guard.waitMinutes()) {
         say("অনেকবার ভুল পাসওয়ার্ড দেওয়া হয়েছে — নিরাপত্তার জন্য প্রায় " + guard.waitMinutes() + " মিনিট পরে আবার চেষ্টা করুন। পাসওয়ার্ড মনে না থাকলে নিচে “পাসওয়ার্ড ভুলে গেছেন?” থেকে নতুন লিংক পাঠান।");
@@ -2298,10 +2300,10 @@
         guard.clear();
         if (emailMode === "register") {
           say(cred && cred.verificationSent
-            ? "অ্যাকাউন্ট খোলা হয়েছে — স্বাগতম! আপনার ইমেইলে যাচাইকরণ (verification) লিংক পাঠানো হয়েছে, ইনবক্স (ও স্প্যাম ফোল্ডার) দেখে লিংকে ক্লিক করে ইমেইল যাচাই করুন।"
-            : "অ্যাকাউন্ট খোলা হয়েছে — স্বাগতম! ইমেইল যাচাইকরণ লিংক পাঠানো যায়নি, পরে আবার চেষ্টা করুন।");
+            ? tr("অ্যাকাউন্ট খোলা হয়েছে — স্বাগতম! আপনার ইমেইলে যাচাইকরণ (verification) লিংক পাঠানো হয়েছে, ইনবক্স (ও স্প্যাম ফোল্ডার) দেখে লিংকে ক্লিক করে ইমেইল যাচাই করুন।", "Account created — welcome! A verification link has been sent to your email; check your inbox (and spam folder) and click it to verify.")
+            : tr("অ্যাকাউন্ট খোলা হয়েছে — স্বাগতম! ইমেইল যাচাইকরণ লিংক পাঠানো যায়নি, পরে আবার চেষ্টা করুন।", "Account created — welcome! The verification link couldn't be sent; please try again later."));
         } else {
-          say("লগইন হয়েছে — স্বাগতম!");
+          say(tr("লগইন হয়েছে — স্বাগতম!", "Logged in — welcome!"));
         }
       }).catch(function (e) {
         if (emailMode === "login") guard.fail();
@@ -2323,11 +2325,11 @@
         var submit = document.getElementById("changePasswordBtn");
         var hasPw = window.VRGAuth.hasPasswordProvider();
         if (curRow) curRow.hidden = !hasPw;
-        if (title) title.textContent = hasPw ? "🔑 পাসওয়ার্ড বদলান" : "🔑 পাসওয়ার্ড সেট করুন";
-        if (submit) submit.textContent = hasPw ? "নতুন পাসওয়ার্ড বসান" : "পাসওয়ার্ড যোগ করুন";
+        if (title) title.textContent = hasPw ? tr("🔑 পাসওয়ার্ড বদলান", "🔑 Change password") : tr("🔑 পাসওয়ার্ড সেট করুন", "🔑 Set a password");
+        if (submit) submit.textContent = hasPw ? tr("নতুন পাসওয়ার্ড বসান", "Set new password") : tr("পাসওয়ার্ড যোগ করুন", "Add a password");
         if (noteEl) noteEl.textContent = hasPw
-          ? "বর্তমান পাসওয়ার্ড দিয়ে যাচাই করে নতুন পাসওয়ার্ড বসবে। বর্তমান পাসওয়ার্ড মনে না থাকলে নিচে ইমেইলে লিংক পাঠান — লিংক থেকে নিজে নতুন পাসওয়ার্ড বসাতে পারবেন।"
-          : "আপনি Google দিয়ে ঢুকেছেন, এই অ্যাকাউন্টে এখনো পাসওয়ার্ড নেই। এখানে পাসওয়ার্ড বসালে পরে একই ইমেইল ও এই পাসওয়ার্ড দিয়েও লগইন করতে পারবেন।";
+          ? tr("বর্তমান পাসওয়ার্ড দিয়ে যাচাই করে নতুন পাসওয়ার্ড বসবে। বর্তমান পাসওয়ার্ড মনে না থাকলে নিচে ইমেইলে লিংক পাঠান — লিংক থেকে নিজে নতুন পাসওয়ার্ড বসাতে পারবেন।", "Verify with your current password, then set a new one. If you've forgotten it, send yourself an email link below.")
+          : tr("আপনি Google দিয়ে ঢুকেছেন, এই অ্যাকাউন্টে এখনো পাসওয়ার্ড নেই। এখানে পাসওয়ার্ড বসালে পরে একই ইমেইল ও এই পাসওয়ার্ড দিয়েও লগইন করতে পারবেন।", "You signed in with Google and this account has no password yet. Set one here and you'll also be able to log in with this email and password.");
       };
       window.VRGAuth.onUser(refreshPwForm);
       pwForm.addEventListener("submit", function (ev) {
@@ -2335,13 +2337,13 @@
         var cur = (document.getElementById("currentPassword") || {}).value || "";
         var np = (document.getElementById("newPassword") || {}).value || "";
         var np2 = (document.getElementById("newPassword2") || {}).value || "";
-        if (window.VRGAuth.hasPasswordProvider() && !cur) { pwSay("বর্তমান পাসওয়ার্ড লিখুন।"); return; }
-        if (np.length < 6) { pwSay("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।"); return; }
-        if (np !== np2) { pwSay("দুইবার লেখা নতুন পাসওয়ার্ড মেলেনি — আবার লিখুন।"); return; }
+        if (window.VRGAuth.hasPasswordProvider() && !cur) { pwSay(tr("বর্তমান পাসওয়ার্ড লিখুন।", "Please enter your current password.")); return; }
+        if (np.length < 6) { pwSay(tr("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।", "New password must be at least 6 characters.")); return; }
+        if (np !== np2) { pwSay(tr("দুইবার লেখা নতুন পাসওয়ার্ড মেলেনি — আবার লিখুন।", "The two new passwords don't match — please retype.")); return; }
         var submit = document.getElementById("changePasswordBtn");
         if (submit) submit.disabled = true;
         window.VRGAuth.changePassword(cur, np).then(function () {
-          pwSay("✅ পাসওয়ার্ড বসানো হয়েছে — এখন থেকে এই ইমেইল ও নতুন পাসওয়ার্ড দিয়েও লগইন করতে পারবেন।");
+          pwSay(tr("✅ পাসওয়ার্ড বসানো হয়েছে — এখন থেকে এই ইমেইল ও নতুন পাসওয়ার্ড দিয়েও লগইন করতে পারবেন।", "✅ Password set — from now on you can also log in with this email and the new password."));
           pwForm.reset(); refreshPwForm(window.VRGAuth.user());
         }).catch(function (e) {
           pwSay(window.VRGAuth.passwordErrorMessage(e));
@@ -2350,7 +2352,7 @@
       var pwLinkBtn = document.getElementById("passwordLinkBtn");
       if (pwLinkBtn) pwLinkBtn.addEventListener("click", function () {
         var u = window.VRGAuth.user();
-        if (!u || !u.email) { pwSay("আগে লগইন করুন।"); return; }
+        if (!u || !u.email) { pwSay(tr("আগে লগইন করুন।", "Please log in first.")); return; }
         pwLinkBtn.disabled = true;
         window.VRGAuth.resetPassword(u.email).then(function () {
           pwSay("✅ পাসওয়ার্ড বসানোর লিংক আপনার ইমেইলে (" + u.email + ") পাঠানো হয়েছে — ইনবক্স (ও স্প্যাম ফোল্ডার) দেখে লিংকে ক্লিক করে নতুন পাসওয়ার্ড বসান।");
@@ -2362,7 +2364,7 @@
     var resetBtn = document.getElementById("resetBtn");
     if (resetBtn) resetBtn.addEventListener("click", function () {
       var em = (document.getElementById("resetEmail") || {}).value || "";
-      if (!validEmail(em)) { say("যে ইমেইল দিয়ে অ্যাকাউন্ট খুলেছিলেন, সেটি লিখুন।"); return; }
+      if (!validEmail(em)) { say(tr("যে ইমেইল দিয়ে অ্যাকাউন্ট খুলেছিলেন, সেটি লিখুন।", "Please enter the email you created the account with.")); return; }
       var resetGuard = loginGuard("vrg-reset-guard", 3, 10 * 60 * 1000);
       if (resetGuard.waitMinutes()) {
         say("অনেকবার লিংক পাঠানো হয়েছে — প্রায় " + resetGuard.waitMinutes() + " মিনিট পরে আবার চেষ্টা করুন। আগের মেইলটি ইনবক্স ও স্প্যাম ফোল্ডারে দেখুন।");
@@ -2371,7 +2373,7 @@
       resetGuard.fail();
       resetBtn.disabled = true;
       window.VRGAuth.resetPassword(em).then(function () {
-        say("পাসওয়ার্ড বদলানোর লিংক আপনার ইমেইলে পাঠানো হয়েছে — ইনবক্স (ও স্প্যাম ফোল্ডার) দেখুন। মেইলটি “ভ্রমণ আর গল্প” নাম থেকে আসবে।");
+        say(tr("পাসওয়ার্ড বদলানোর লিংক আপনার ইমেইলে পাঠানো হয়েছে — ইনবক্স (ও স্প্যাম ফোল্ডার) দেখুন। মেইলটি “ভ্রমণ আর গল্প” নাম থেকে আসবে।", "A password-reset link has been sent to your email — check your inbox (and spam folder). The mail will come from ‘Vromon Ar Golpo’."));
       }).catch(function (e) { say(authError(e, "reset")); })
         .then(function () { resetBtn.disabled = false; });
     });
@@ -2380,9 +2382,9 @@
       outBtn.disabled=true;
       window.VRGAuth.signOut().then(function(){
         var tok=document.getElementById("peToken"); if(tok) tok.value="";
-        say("সাইন আউট হয়েছে। এই ব্রাউজারের প্রোফাইল, প্ল্যান, ইতিহাস, ঘোরা জেলা ও ছবি মুছে দেওয়া হয়েছে।");
+        say(tr("সাইন আউট হয়েছে। এই ব্রাউজারের প্রোফাইল, প্ল্যান, ইতিহাস, ঘোরা জেলা ও ছবি মুছে দেওয়া হয়েছে।", "Signed out. This browser's profile, plans, history, visited districts and photos have been deleted."));
       })
-        .catch(function(){say("সাইন আউট হয়নি — আবার চেষ্টা করুন।");})
+        .catch(function(){say(tr("সাইন আউট হয়নি — আবার চেষ্টা করুন।", "Sign-out didn't work — please try again."));})
         .then(function(){outBtn.disabled=false;});
     });
     window.VRGAuth.onUser(function (u) {
@@ -2396,15 +2398,15 @@
         var pUrl = safePhotoUrl(u.photoURL);
         if (pUrl) { img.src = pUrl; img.hidden = false; } else img.hidden = true; }
       if (isAdminEmail(u) && !u.emailVerified) {
-        say("⚠️ অ্যাডমিন সুবিধা ব্যবহার করতে ইমেইল যাচাই (verification) সম্পূর্ণ করতে হবে — ইমেইলে পাঠানো যাচাইকরণ লিংকে ক্লিক করে আবার সাইন ইন করুন।");
+        say(tr("⚠️ অ্যাডমিন সুবিধা ব্যবহার করতে ইমেইল যাচাই (verification) সম্পূর্ণ করতে হবে — ইমেইলে পাঠানো যাচাইকরণ লিংকে ক্লিক করে আবার সাইন ইন করুন।", "⚠️ To use admin features you must complete email verification — click the verification link sent to your email, then sign in again."));
       }
       var savedName=""; try{var tg=localUidTag(); if(!tg||tg===u.uid) savedName=(JSON.parse(localStorage.getItem("vrg-profile")||"{}").displayName)||"";}catch(e){}
-      if (name) name.textContent = savedName || u.displayName || (u.email?u.email.split("@")[0]:"ভ্রমণকারী");
+      if (name) name.textContent = savedName || u.displayName || (u.email?u.email.split("@")[0]:tr("ভ্রমণকারী", "Traveller"));
       if (email) email.textContent = u.email || "";
       var planEl = document.getElementById("profilePlanCount");
       if (planEl) {
         var BN = "০১২৩৪৫৬৭৮৯";
-        planEl.textContent = String(localPlan().length).replace(/\d/g, function (d) { return BN[d]; });
+        planEl.textContent = IS_EN ? String(localPlan().length) : String(localPlan().length).replace(/\d/g, function (d) { return BN[d]; });
       }
     });
   }

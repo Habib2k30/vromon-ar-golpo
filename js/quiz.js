@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   var BN = "০১২৩৪৫৬৭৮৯";
+  var IS_EN = document.documentElement.lang === "en";
   function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return BN[d]; }); }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -248,8 +249,10 @@
   function finish() {
     playing = false;
     el("qzGame").hidden = true;
-    var msg = "আমি ভ্রমণ আর গল্পের কুইজে " + bn(QS.length) + "টির মধ্যে " + bn(score)
-      + "টি ঠিক করেছি! প্রতিবার নতুন প্রশ্ন — আপনি কয়টি পারবেন?";
+    var msg = IS_EN
+      ? "I got " + score + " out of " + QS.length + " right in the Vromon Ar Golpo quiz! New questions every time — how many can you get?"
+      : "আমি ভ্রমণ আর গল্পের কুইজে " + bn(QS.length) + "টির মধ্যে " + bn(score)
+        + "টি ঠিক করেছি! প্রতিবার নতুন প্রশ্ন — আপনি কয়টি পারবেন?";
     var r = el("qzResult");
     r.hidden = false;
     r.innerHTML = '<div class="qz-result-box"><div class="qz-trophy">🏆</div>'

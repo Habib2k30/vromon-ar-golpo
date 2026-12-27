@@ -2010,6 +2010,709 @@ _WORD_EN = {
     "শুভেচ্ছা": "greetings", "অভিনন্দন": "congratulations",
 }
 
+_WORD_EN.update({'অক্টোবর': 'October', 'অগ্রিম': 'advance', 'অটোরিকশা': 'auto-rickshaw', 'অথবা': 'or', 'অনুমতি': 'permission', 'অনুযায়ী': 'by', 'অনুসারে': 'according to', 'অনেক': 'many', 'অন্য': 'other', 'অপারেটর': 'operator', 'অফিসিয়াল': 'official', 'অবশ্যই': 'of course', 'অবস্থান': 'location', 'অভিনন্দন': 'congratulations', 'অ্যাকাউন্ট': 'account', 'অ্যান্ড': 'and', 'আউট': 'out', 'আগস্ট': 'August', 'আগাম': 'advance', 'আগামী': 'next', 'আগামীকাল': 'tomorrow', 'আগে': 'before', 'আগের': 'previous', 'আছে': 'is', 'আজ': 'today', 'আট': 'eight', 'আনুমানিক': 'approximate', 'আন্তঃনগর': 'intercity', 'আপডেট': 'update', 'আপনার': 'your', 'আপনি': 'you', 'আবহাওয়া': 'weather', 'আবাসিক': 'residential', 'আমরা': 'we', 'আমাদের': 'our', 'আমার': 'my', 'আমি': 'I', 'আর': 'and', 'আরও': 'more', 'আলাদা': 'separate', 'আশেপাশে': 'around', 'আসন': 'seat', 'আসন্ন': 'upcoming', 'আসবেন': 'will come', 'আসলে': 'actually', 'আসা': 'coming', 'ইংরেজি': 'English', 'ইকোনমি': 'economy', 'ইতিহাস': 'history', 'ইন': 'in', 'ইন্টারন্যাশনাল': 'International', 'উচিত': 'should', 'উত্তর': 'north', 'উপজেলা': 'upazila', 'উপর': 'on', 'উপরে': 'above', 'উপায়': 'way', 'এই': 'this', 'এক': 'one', 'একই': 'same', 'একজন': 'one person', 'এক্সপ্রেস': 'Express', 'এখন': 'now', 'এখানে': 'here', 'এন্টারপ্রাইজ': 'Enterprise', 'এপ্রিল': 'April', 'এবং': 'and', 'এলাকা': 'area', 'এলাকায়': 'in the area', 'এলাকার': 'of the area', 'এসি': 'AC', 'ও': 'and', 'ওই': 'that', 'ওঠা': 'boarding', 'কক্সবাজার': "Cox's Bazar", 'কখন': 'when', 'কখনও': 'sometimes', 'কখনো': 'sometimes', 'কঠিন': 'difficult', 'কত': 'how much', 'কপি': 'copy', 'কম': 'less', 'কমিউটার': 'commuter', 'করতে': 'to do', 'করবেন': 'will do', 'করলে': 'if you do', 'করলেই': 'once done', 'করা': 'doing', 'করার': 'of doing', 'করুন': 'do', 'করে': 'by doing', 'কল': 'call', 'কাউন্টার': 'counter', 'কাউন্টারে': 'at the counter', 'কাছাকাছি': 'nearby', 'কাছে': 'near', 'কাছেই': 'nearby', 'কাছের': 'nearby', 'কার': 'whose', 'কারণ': 'because', 'কারণে': 'because of', 'কার্ড': 'card', 'কাল': 'tomorrow', 'কিংবা': 'or', 'কিছু': 'some', 'কিনা': 'whether', 'কিন্তু': 'but', 'কিলোমিটার': 'kilometres', 'কিশোরগঞ্জ': 'Kishoreganj', 'কী': 'what', 'কীভাবে': 'how', 'কুইজ': 'quiz', 'কুড়িগ্রাম': 'Kurigram', 'কুমিল্লা': 'Cumilla', 'কুষ্টিয়া': 'Kushtia', 'কৃতজ্ঞতা': 'credit', 'কেন': 'why', 'কেনা': 'buying', 'কেনার': 'to buy', 'কোচ': 'Coach', 'কোথায়': 'where', 'কোন': 'which', 'ক্যালকুলেটর': 'calculator', 'ক্রমে': 'in order', 'ক্ষেত্রে': 'in case', 'খবর': 'news', 'খরচ': 'cost', 'খরচসহ': 'with cost', 'খাওয়া': 'eating', 'খাওয়ার': 'of eating', 'খাগড়াছড়ি': 'Khagrachhari', 'খাবার': 'food', 'খাবারের': 'of food', 'খারাপ': 'bad', 'খুঁজছেন': 'are looking for', 'খুঁজতে': 'to look for', 'খুব': 'very', 'খুলনা': 'Khulna', 'খেলা': 'game', 'খোলা': 'open', 'গত': 'last', 'গতকাল': 'yesterday', 'গরম': 'hot', 'গল্প': 'story', 'গাইড': 'guide', 'গাইবান্ধা': 'Gaibandha', 'গাজীপুর': 'Gazipur', 'গাড়ি': 'car', 'গুরুত্বপূর্ণ': 'important', 'গেলে': 'if you go', 'গোপালগঞ্জ': 'Gopalganj', 'গ্রাম': 'village', 'গ্রামে': 'in the village', 'গ্রুপ': 'group', 'গ্রেড': 'grade', 'গ্র্যান্ড': 'Grand', 'ঘণ্টা': 'hours', 'ঘন': 'frequent', 'ঘাট': 'ghat', 'ঘোরা': 'visited', 'চট্টগ্রাম': 'Chattogram', 'চলতি': 'current', 'চলা': 'running', 'চা': 'tea', 'চাঁদপুর': 'Chandpur', 'চাঁপাইনবাবগঞ্জ': 'Chapainawabganj', 'চাইলে': 'if you want', 'চাওয়া': 'wanting', 'চান': 'want', 'চার': 'four', 'চুয়াডাঙ্গা': 'Chuadanga', 'চেক': 'check', 'ছড়ানো': 'spread', 'ছবি': 'photo', 'ছবি:': 'Photo:', 'ছবির': 'of the photo', 'ছয়': 'six', 'ছাড়া': 'without', 'ছাড়ার': 'of departure', 'ছাড়ে': 'departs', 'ছুটি': 'holiday', 'ছুটির': 'of holiday', 'ছোট': 'small', 'জনপ্রতি': 'per person', 'জনপ্রিয়': 'popular', 'জন্য': 'for', 'জন্যে': 'for', 'জয়পুরহাট': 'Joypurhat', 'জরুরি': 'emergency', 'জাতীয়': 'national', 'জাদুঘর': 'museum', 'জানা': 'knowing', 'জানুন': 'know', 'জানুয়ারি': 'January', 'জামালপুর': 'Jamalpur', 'জায়গা': 'place', 'জায়গায়': 'at the place', 'জায়গার': 'of the place', 'জুন': 'June', 'জুলাই': 'July', 'জেলা': 'district', 'জেলায়': 'in the district', 'জেলার': 'of the district', 'ঝালকাঠি': 'Jhalokathi', 'ঝিনাইদহ': 'Jhenaidah', 'টাকা': 'taka', 'টাকা।': 'taka.', 'টাকায়': 'in taka', 'টাঙ্গাইল': 'Tangail', 'টার্মিনাল': 'terminal', 'টিক': 'tick', 'টিকিট': 'ticket', 'টিপস': 'tips', 'টুল': 'tool', 'ট্রান্সপোর্ট': 'Transport', 'ট্রাভেলস': 'Travels', 'ট্রেন': 'train', 'ট্রেনে': 'on the train', 'ট্রেনের': 'of the train', 'ঠাকুরগাঁও': 'Thakurgaon', 'ঠান্ডা': 'cold', 'ঠিক': 'right', 'ঠিকানা': 'address', 'ডাউনলোড': 'download', 'ডিসেম্বর': 'December', 'ঢাকা': 'Dhaka', 'ঢাকায়': 'in Dhaka', 'তথ্য': 'information', 'তবে': 'but', 'তাদের': 'their', 'তারা': 'they', 'তারিখ': 'date', 'তালিকা': 'list', 'তালিকায়': 'in the list', 'তাহলে': 'then', 'তিন': 'three', 'তৃতীয়': 'third', 'থাকবে': 'will stay', 'থাকলে': 'if there is', 'থাকা': 'staying', 'থাকার': 'of staying', 'থাকে': 'stays', 'থামা': 'stopping', 'থেকে': 'from', 'দক্ষিণ': 'south', 'দরকার': 'needed', 'দর্শনীয়': 'sightseeing', 'দশ': 'ten', 'দাম': 'price', 'দিক': 'direction', 'দিকে': 'towards', 'দিন': 'day', 'দিনাজপুর': 'Dinajpur', 'দিনে': 'in the day', 'দিনের': 'of the day', 'দুই': 'two', 'দুজন': 'two people', 'দুপুর': 'noon', 'দুপুরে': 'at noon', 'দূরত্ব': 'distance', 'দূরে': 'far', 'দেওয়া': 'giving', 'দেখতে': 'to see', 'দেখবেন': 'will see', 'দেখা': 'seen', 'দেখার': 'to see', 'দেখুন': 'see', 'দেখে': 'seeing', 'দেশ': 'country', 'দেশের': 'of the country', 'দোকানে': 'at the shop', 'দ্বারা': 'by', 'দ্বিতীয়': 'second', 'দ্বীপ': 'island', 'দ্রুত': 'fast', 'ধন্যবাদ': 'thank you', 'ধরে': 'along', 'ধীরে': 'slowly', 'নওগাঁ': 'Naogaon', 'নড়াইল': 'Narail', 'নতুন': 'new', 'নদী': 'river', 'নদীতে': 'in the river', 'নন': 'non', 'নভেম্বর': 'November', 'নম্বর': 'number', 'নম্বরে': 'on the number', 'নয়': 'nine', 'নরসিংদী': 'Narsingdi', 'না': 'not', 'নাটোর': 'Natore', 'নাম': 'name', 'নামসহ': 'with name', 'নামা': 'getting down', 'নামার': 'of getting down', 'নামে': 'named', 'নারায়ণগঞ্জ': 'Narayanganj', 'নিচ': 'below', 'নিচে': 'below', 'নিজে': 'yourself', 'নিজের': 'own', 'নিন': 'take', 'নিয়ম': 'rules', 'নিরাপত্তা': 'safety', 'নির্দেশ': 'notice', 'নির্দেশনা': 'instructions', 'নিশ্চয়ই': 'certainly', 'নিশ্চিত': 'confirm', 'নিষেধাজ্ঞা': 'restriction', 'নীলফামারী': 'Nilphamari', 'নেই': 'is not', 'নেওয়া': 'taking', 'নেত্রকোণা': 'Netrokona', 'নেত্রকোনা': 'Netrokona', 'নোটিফিকেশন': 'notification', 'নোটিশ': 'notice', 'নোয়াখালী': 'Noakhali', 'নৌকা': 'boat', 'নৌকায়': 'on the boat', 'পছন্দ': 'choice', 'পঞ্চগড়': 'Panchagarh', 'পটুয়াখালী': 'Patuakhali', 'পড়া': 'reading', 'পড়ুন': 'read', 'পড়ে': 'read', 'পথ': 'way', 'পথে': 'on the way', 'পয়েন্ট': 'points', 'পরবর্তী': 'next', 'পরিকল্পনা': 'plan', 'পরিচিত': 'known', 'পরিবহন': 'Paribahan', 'পরিবার': 'family', 'পরিষেবা': 'service', 'পরে': 'after', 'পরের': 'next', 'পর্যটক': 'tourist', 'পর্যটকদের': 'for tourists', 'পর্যটন': 'tourism', 'পর্যন্ত': 'to', 'পশ্চিম': 'west', 'পাঁচ': 'five', 'পাওয়া': 'getting', 'পানি': 'water', 'পাবনা': 'Pabna', 'পাবেন': 'will get', 'পারবেন': 'can', 'পারা': 'can', 'পারে': 'can', 'পারেন': 'can', 'পার্ক': 'park', 'পাশে': 'beside', 'পাসওয়ার্ড': 'password', 'পাহাড়': 'hill', 'পাহাড়ি': 'hilly', 'পাহাড়ে': 'in the hills', 'পিরোজপুর': 'Pirojpur', 'পুরোনো': 'old', 'পূর্ণ': 'full', 'পূর্ব': 'east', 'পেছনে': 'behind', 'পেজে': 'on the page', 'পোস্ট': 'post', 'প্রকাশ': 'published', 'প্রতি': 'per', 'প্রতিজন': 'per person', 'প্রতিটি': 'each', 'প্রতিদিন': 'daily', 'প্রতিদিনের': 'daily', 'প্রতিবছর': 'every year', 'প্রতিমাসে': 'every month', 'প্রথম': 'first', 'প্রবেশ': 'entry', 'প্রয়োজন': 'necessary', 'প্রশাসন': 'administration', 'প্রশাসনের': 'of the administration', 'প্রায়': 'about', 'প্রায়ই': 'often', 'প্রোফাইল': 'profile', 'প্ল্যান': 'plan', 'ফরিদপুর': 'Faridpur', 'ফি': 'fee', 'ফেনী': 'Feni', 'ফেব্রুয়ারি': 'February', 'ফোন': 'phone', 'ফোনে': 'by phone', 'বগুড়া': 'Bogura', 'বছর': 'year', 'বড়': 'big', 'বদলাতে': 'change', 'বদলাতে পারে': 'may change', 'বন': 'forest', 'বনে': 'in the forest', 'বন্ধ': 'close', 'বন্ধু': 'friend', 'বন্ধের': 'of closure', 'বরগুনা': 'Barguna', 'বরিশাল': 'Barishal', 'বর্তমান': 'current', 'বর্ষা': 'monsoon', 'বলা': 'saying', 'বলে': 'saying', 'বা': 'or', 'বাংলা': 'Bangla', 'বাংলাদেশ': 'Bangladesh', 'বাংলাদেশে': 'in Bangladesh', 'বাংলাদেশের': 'of Bangladesh', 'বাইরে': 'outside', 'বাকিগুলোর': 'of the rest', 'বাগান': 'garden', 'বাগেরহাট': 'Bagerhat', 'বাছুন': 'choose', 'বাজার': 'market', 'বাজারে': 'in the market', 'বাজেট': 'budget', 'বান্দরবান': 'Bandarban', 'বার্ষিক': 'annual', 'বাস': 'bus', 'বাসে': 'on the bus', 'বাসের': 'of the bus', 'বাহির': 'outside', 'বিকেল': 'afternoon', 'বিকেলে': 'in the afternoon', 'বিখ্যাত': 'famous', 'বিজনেস': 'business', 'বিপদ': 'danger', 'বিভাগ': 'division', 'বিমানবন্দর': 'airport', 'বিশেষ': 'special', 'বিশেষভাবে': 'especially', 'বিস্তারিত': 'details', 'বুক': 'book', 'বুকিং': 'booking', 'বুধবার': 'Wednesday', 'বৃষ্টি': 'rain', 'বৃহস্পতিবার': 'Thursday', 'বেচা': 'selling', 'বেছে': 'choose', 'বেশি': 'more', 'ব্যবহার': 'use', 'ব্যবহার করুন': 'use', 'ব্যাজ': 'badge', 'ব্রাহ্মণবাড়িয়া': 'Brahmanbaria', 'ভাড়া': 'rent', 'ভালো': 'good', 'ভিতর': 'inside', 'ভিত্তিতে': 'based on', 'ভিসা': 'visa', 'ভেতরে': 'inside', 'ভোর': 'dawn', 'ভোরে': 'at dawn', 'ভোলা': 'Bhola', 'ভ্রমণ': 'travel', 'ভ্রমণ আর গল্প': 'Vromon Ar Golpo', 'ভ্রমণ আর গল্পে': 'on Vromon Ar Golpo', 'ভ্রমণের': 'of travel', 'মঙ্গলবার': 'Tuesday', 'মধ্য': 'central', 'মধ্যে': 'among', 'মনে': 'in mind', 'মন্দির': 'temple', 'ময়মনসিংহ': 'Mymensingh', 'মসজিদ': 'mosque', 'মাগুরা': 'Magura', 'মাঝপথে': 'midway', 'মাদারীপুর': 'Madaripur', 'মাধ্যমে': 'through', 'মানচিত্র': 'map', 'মানিকগঞ্জ': 'Manikganj', 'মানুষ': 'people', 'মার্চ': 'March', 'মাস': 'month', 'মিটার': 'metres', 'মিনিট': 'minutes', 'মিলিয়ে': 'matching', 'মিষ্টি': 'sweets', 'মুন্সীগঞ্জ': 'Munshiganj', 'মূল': 'main', 'মূলত': 'mainly', 'মে': 'May', 'মেইল': 'mail', 'মেলা': 'fair', 'মেহেরপুর': 'Meherpur', 'মৌলভীবাজার': 'Moulvibazar', 'মৌসুম': 'season', 'মৌসুমে': 'in the season', 'ম্যাপ': 'map', 'যদি': 'if', 'যশোর': 'Jashore', 'যাওয়া': 'going', 'যাওয়ার': 'of going', 'যাচাই': 'verify', 'যাতায়াত': 'transport', 'যাত্রা': 'journey', 'যাত্রার': 'of the journey', 'যাবে': 'will go', 'যাবেন': 'will go', 'যায়': 'goes', 'যেতে': 'to go', 'যোগ': 'add', 'যোগাযোগ': 'contact', 'রংপুর': 'Rangpur', 'রবিবার': 'Sunday', 'রাখুন': 'keep', 'রাঙ্গামাটি': 'Rangamati', 'রাজধানী': 'capital', 'রাজবাড়ী': 'Rajbari', 'রাজশাহী': 'Rajshahi', 'রাত': 'night', 'রাতে': 'at night', 'রাতের': 'of the night', 'রাস্তা': 'road', 'রাস্তায়': 'on the road', 'রিকশা': 'rickshaw', 'রিসোর্ট': 'resort', 'রুট': 'route', 'রুটভেদে': 'depending on the route', 'রুটে': 'on the route', 'রুম': 'room', 'রুমের': 'of the room', 'রোদ': 'sunshine', 'লক্ষ্মীপুর': 'Lakshmipur', 'লগইন': 'login', 'লঞ্চ': 'launch', 'লঞ্চে': 'on the launch', 'লাইন': 'Line', 'লাইসেন্স': 'licence', 'লাগবে': 'will take', 'লাগা': 'taking', 'লাগে': 'takes', 'লালমনিরহাট': 'Lalmonirhat', 'লিংক': 'link', 'লিখুন': 'write', 'লেক': 'lake', 'লেখা': 'writing', 'শনিবার': 'Saturday', 'শরীয়তপুর': 'Shariatpur', 'শহর': 'city', 'শহরে': 'in the city', 'শহরের': 'of the city', 'শিখুন': 'learn', 'শিশু': 'children', 'শীত': 'winter', 'শীতে': 'in winter', 'শুক্রবার': 'Friday', 'শুধু': 'only', 'শুভেচ্ছা': 'greetings', 'শুরু': 'start', 'শেয়ার': 'share', 'শেরপুর': 'Sherpur', 'শেষ': 'end', 'শোনা': 'listening', 'সকাল': 'morning', 'সকালে': 'in the morning', 'সঙ্গে': 'with', 'সতর্কতা': 'warning', 'সত্যি': 'really', 'সন্ধ্যা': 'evening', 'সন্ধ্যায়': 'in the evening', 'সপ্তাহ': 'week', 'সব': 'all', 'সবগুলোতে': 'in all', 'সবসময়': 'always', 'সময়': 'time', 'সময়সূচী': 'timetable', 'সময়ে': 'at the time', 'সময়ের': 'of the time', 'সমুদ্র': 'sea', 'সমুদ্রে': 'in the sea', 'সম্পর্কে': 'about', 'সম্ভব': 'possible', 'সম্ভবত': 'probably', 'সম্মাননা': 'honour', 'সরকার': 'government', 'সরকারি': 'government', 'সরাসরি': 'direct', 'সর্বশেষ': 'latest', 'সহজ': 'easy', 'সাজানো': 'arranged', 'সাত': 'seven', 'সাতক্ষীরা': 'Satkhira', 'সাথে': 'with', 'সাধারণ': 'general', 'সাধারণত': 'usually', 'সাধারণভাবে': 'generally', 'সাপ্তাহিক': 'weekly', 'সাবধান': 'careful', 'সামনে': 'in front', 'সারা': 'whole', 'সার্টিফিকেট': 'certificate', 'সার্ভিস': 'Service', 'সিএনজি': 'CNG', 'সিরাজগঞ্জ': 'Sirajganj', 'সিলেট': 'Sylhet', 'সুনামগঞ্জ': 'Sunamganj', 'সুন্দর': 'beautiful', 'সুবিধা': 'facilities', 'সূত্র': 'source', 'সূর্যাস্ত': 'sunset', 'সূর্যোদয়': 'sunrise', 'সে': 'he/she', 'সেকেন্ড': 'seconds', 'সেখানে': 'there', 'সেতু': 'bridge', 'সেপ্টেম্বর': 'September', 'সেভ': 'save', 'সেরা': 'best', 'সৈকত': 'beach', 'সোমবার': 'Monday', 'স্কোর': 'score', 'স্টপেজ': 'stops', 'স্টেশন': 'station', 'স্টেশনে': 'at the station', 'স্থান': 'place', 'স্বাগতম': 'welcome', 'স্বীকৃত': 'recognized', 'স্লিপার': 'sleeper', 'হওয়া': 'being', 'হওয়ার': 'of being', 'হতে': 'from', 'হতে পারে': 'may be', 'হবিগঞ্জ': 'Habiganj', 'হবে': 'will be', 'হয়': 'is', 'হয়তো': 'maybe', 'হয়ে': 'via', 'হয়েছে': 'has been', 'হলে': 'if', 'হাওর': 'haor', 'হাট': 'market', 'হিসাব': 'calculation', 'হেল্পলাইন': 'helpline', 'হোটেল': 'hotel', 'হোটেলে': 'at the hotel', 'হোটেলের': 'of the hotel', 'কতদিন': 'how many days', 'কেমন': 'how', 'হাজার': 'thousand', 'প্রান্ত': 'end', 'দিনভিত্তিক': 'day-by-day', 'নিরাপদ': 'safe', 'একবার': 'once', 'বের': 'out', 'ঘুরে': 'touring', 'বাইকে': 'by bike', 'বাইক': 'bike', 'প্রিভিউ': 'preview', 'ইউজার': 'user', 'ইউজারের': 'of the user', 'টাইমজোন': 'timezone', 'লোড': 'loading', 'হচ্ছে': 'is happening', 'সাম্প্রতিক': 'recent', 'আগেই': 'beforehand', 'যা': 'what', 'জানতে': 'to know', 'কিভাবে': 'how', 'ঘুরবেন': 'will travel', 'বরাবর': 'along', 'টেকনাফ': 'Teknaf', 'তেঁতুলিয়া': 'Tetulia', 'মাঝখানে': 'in the middle', 'সঠিক': 'correct', 'বানান': 'spelling', 'পাঠান': 'send', 'সবাই': 'everyone', 'প্রথমবার': 'first time'})
+PHRASES.update({
+    "টেকনাফ থেকে তেঁতুলিয়া কিভাবে ঘুরবেন: কতদিন লাগবে, কেমন খরচ হবে": "Teknaf to Tetulia: How to Travel, How Long It Takes and What It Costs",
+    "দেশের দক্ষিণ প্রান্ত টেকনাফ থেকে উত্তর প্রান্ত তেঁতুলিয়া—প্রায় এক হাজার কিলোমিটার পথ। রুট, দিনভিত্তিক পরিকল্পনা, আনুমানিক খরচ ও নিরাপত্তা টিপসসহ বিস্তারিত গাইড।": "From Teknaf in the far south to Tetulia in the far north — about a thousand kilometres. A detailed guide with the route, a day-by-day plan, approximate costs and safety tips.",
+    "একবার বের হয়ে ৬৪ জেলা ঘুরে আসবেন কিভাবে": "How to Tour All 64 Districts in One Trip",
+    "বাইকে বা বাসে একবার বের হয়ে বাংলাদেশের ৬৪ জেলা ঘুরে বাসায় ফেরার বিস্তারিত রুট, বিভাগ ধরে পরিকল্পনা, কতদিন লাগবে আর আনুমানিক খরচ।": "A detailed route for touring all 64 districts of Bangladesh by bike or bus in one trip — division-by-division plan, how long it takes and approximate costs.",
+    "যাওয়ার আগে যা জানতে হবে": "What to Know Before You Go",
+})
+
+# --- Proper English pass 2026-12-27: loanwords/native words that were
+# transliterated (Filtar/Kjalendar/Fesobuk...) + verb phrases whose
+# word-by-word rendering was Banglish (verify do / choice do / details see).
+_WORD_EN.update({
+    "ফিল্টার": "filter", "ক্যাটাগরি": "category", "ক্যালেন্ডার": "calendar",
+    "ক্যালেন্ডারের": "calendar", "ফেসবুক": "Facebook", "ফেসবুকে": "on Facebook",
+    "ফেসবুকের": "Facebook", "পরদিন": "next day", "যেমন": "e.g.",
+    "ঐচ্ছিক": "optional", "শান্ত": "peaceful", "জনপদ": "region",
+    "ধরন": "type", "ঋতু": "season", "শ্রেণি": "class", "শ্রেণী": "class",
+    "হটলাইন": "hotline", "স্টাইল": "style", "কাস্টম": "custom",
+    "থিম": "theme", "লেআউট": "layout", "চ্যালেঞ্জ": "challenge",
+    "ম্যাপে": "on the map", "অনলাইন": "online", "অনলাইনে": "online",
+    "পাসপোর্ট": "passport", "প্ল্যানার": "planner", "প্ল্যানারে": "in the planner",
+    "স্ট্যাম্প": "stamp", "ইমেইল": "email", "ইমেইলে": "by email",
+    "ওয়েবসাইট": "website", "ওয়েবসাইটে": "on the website",
+    "ওয়েবসাইটের": "website", "ক্যাফে": "café", "হোমপেজ": "Homepage",
+    "সার্চ": "Search", "অনুসন্ধান": "Search", "পোস্টার": "poster",
+    "টাইটেল": "title", "লোকেশন": "location", "ডিজাইন": "design",
+    "কম্পিউটারে": "on your computer", "সার্ভারে": "to a server",
+    "আপলোড": "uploaded", "লাইভ": "Live", "কপিরাইটমুক্ত": "copyright-free",
+    "ক্রেডিট": "credit", "ড্রাফট": "draft", "সেটআপ": "setup",
+    "সিলেক্ট": "select", "লিডারবোর্ড": "leaderboard", "রিমাইন্ডার": "reminder",
+    "ডায়েরি": "diary", "সিঙ্গেল": "single", "ডাবল": "double",
+    "কেবিন": "cabin", "কেবিনের": "cabin", "ফ্লাইট": "flight",
+    "এজেন্ট": "agent", "পারমিট": "permit", "অন-অ্যারাইভাল": "on-arrival",
+    "ট্রিপ": "trip", "ট্রিপে": "on the trip", "রেলওয়ে": "Railway",
+    "রেলওয়ের": "Railway", "রেজিস্টার": "register", "রিফান্ড": "refund",
+    "চেয়ার": "chair", "বার্থ": "berth", "স্যাটেলাইট": "satellite",
+    "ট্যুরিস্ট": "Tourist", "পুলিশ": "Police", "ফায়ার": "Fire",
+    "সিভিল": "Civil", "ডিফেন্স": "Defence", "কোস্ট": "Coast",
+    "গার্ড": "Guard", "চাইল্ড": "Child", "প্রিমিয়াম": "premium",
+    "বোর্ডিং": "boarding", "এয়ারকন্ডিশন্ড": "air-conditioned",
+    "ডিলাক্স": "Deluxe", "সুপার": "Super", "ইম্পেরিয়াল": "Imperial",
+    "ন্যাশনাল": "National", "প্যারাডাইস": "Paradise", "হেরিটেজ": "Heritage",
+    "সেভেন": "Seven", "সিটি": "City", "বন্ধন": "Bondhon", "ভিআইপি": "VIP",
+    "এক্সক্লুসিভ": "Exclusive", "মেঘালয়": "Meghalaya", "লাক্সারি": "Luxury",
+    "কমফোর্ট": "Comfort", "সেঞ্চুরি": "Century", "স্পেশাল": "Special",
+    "মিয়ামি": "Miami", "এসপি": "SP", "বিআইডব্লিউটিএ": "BIWTA",
+    "দুদক": "Anti-Corruption Commission", "অ্যাডমিন": "Admin",
+    "প্যানেল": "Panel", "ফর্ম": "form", "ফর্মটি": "the form",
+    "পূরণ": "fill in", "মাছ": "fish", "মাংস": "meat", "ফল": "fruit",
+    "ফলের": "fruit", "দোকান": "shop", "রেস্টুরেন্ট": "restaurant",
+    "রেস্টুরেন্টে": "in restaurants", "হাট": "haat", "হাটে": "in the haat",
+    "চায়ের": "tea", "খেজুরের": "date-palm", "গুড়": "jaggery",
+    "গরুর": "beef", "গরু": "cow", "সাতকরা": "satkara", "চুইঝাল": "chuijhal",
+    "গলদা": "giant freshwater", "চিংড়ি": "prawn", "মধু": "honey",
+    "আম": "mango", "তরমুজ": "watermelon", "আমড়া": "hog plum",
+    "লটকন": "lotkon", "বাঁশকরল": "bamboo shoots", "পাজন": "pajon",
+    "শুঁটকি": "dried fish", "সামুদ্রিক": "sea", "হ্রদের": "lake",
+    "নারকেল": "coconut", "নাড়ু": "naru", "মহিষের": "buffalo-milk",
+    "দই": "curd", "কাঁচা": "raw", "দুধের": "milk", "স্বাদ": "taste",
+    "শীতকাল": "winter", "শীতকালে": "in winter", "গ্রীষ্ম": "summer",
+    "গ্রীষ্মে": "in summer", "বর্ষায়": "in the monsoon", "বর্ষাকাল": "monsoon",
+    "বসন্ত": "spring", "শরৎ": "autumn", "শরতে": "in autumn",
+    "পনির": "cheese", "প্যারা": "pera", "মণ্ডা": "monda", "সন্দেশ": "sondesh",
+    "পেয়ারা": "guava", "ছানা": "chhana", "রসগোল্লা": "rosogolla",
+    "চমচম": "chomchom", "পোড়াবাড়ির": "Porabari", "অষ্টগ্রামের": "Ashtagram",
+    "বিক্রমপুরের": "Bikrampur", "মুক্তাগাছার": "Muktagachha",
+    "ডোমারের": "Domar", "ভীমরুলির": "Bhimruli", "স্বরূপকাঠির": "Swarupkathi",
+    "খন্দলের": "Khondol", "বালিশের": "pillow-shaped", "আকারের": "sized",
+    "রসের": "syrup", "রঙের": "coloured", "সমতলের": "plain-land",
+    "গৌরনদীর": "Gouranadi", "ভারত": "India", "থাইল্যান্ড": "Thailand",
+    "মালয়েশিয়া": "Malaysia", "ইন্দোনেশিয়া": "Indonesia",
+    "মালদ্বীপ": "Maldives", "শ্রীলঙ্কা": "Sri Lanka", "তুরস্ক": "Türkiye",
+    "ভিয়েতনাম": "Vietnam", "চীন": "China", "মিশর": "Egypt",
+    "সিঙ্গাপুর": "Singapore", "ব্যাংকক": "Bangkok", "পাতায়া": "Pattaya",
+    "ফুকেট": "Phuket", "কুয়ালালামপুর": "Kuala Lumpur", "কলম্বো": "Colombo",
+    "ইস্তাম্বুল": "Istanbul", "কাঠমান্ডু": "Kathmandu", "নাগরকোট": "Nagarkot",
+    "চিতওয়ান": "Chitwan", "দেনপাসার": "Denpasar", "মক্কা": "Makkah",
+    "মদিনা": "Madinah", "জেদ্দা": "Jeddah", "রিয়াদ": "Riyadh",
+    "আলউলা": "AlUla", "থিম্পু": "Thimphu", "টাইগার্স": "Tiger's",
+    "নেস্ট": "Nest", "পাস": "Pass", "অন্যান্য": "Other", "অঞ্চল": "region",
+    "কম্বো": "combo", "বিশ্ব": "world", "শুষ্ক": "dry",
+    "অনুমোদিত": "authorised", "ওমরাহ": "Umrah", "শর্তসাপেক্ষ": "conditional",
+    "শর্তে": "conditionally", "অনুমোদন": "approval", "ভুটান": "Bhutan",
+    "নেপাল": "Nepal", "পাকিস্তান": "Pakistan", "জাপান": "Japan",
+    "যুক্তরাজ্য": "United Kingdom", "যুক্তরাষ্ট্র": "United States",
+    "কানাডা": "Canada", "অস্ট্রেলিয়া": "Australia", "স্বাস্থ্য": "Health",
+    "বাতায়ন": "Portal", "দুর্যোগ": "disaster", "দুর্যোগের": "disaster",
+    "বার্তা": "warning", "নারী": "women", "নির্যাতন": "violence",
+    "প্রতিরোধ": "prevention", "সহায়তা": "help", "নৌপথ": "waterways",
+    "আইনি": "legal", "সেবা": "service", "সেবার": "service",
+    "আক্রান্ত": "affected", "আহত": "injured", "অবস্থা": "condition",
+    "ফিরতি": "return", "চার্জ": "charge", "প্রাণঘাতী": "life-threatening",
+    "বিপদে": "in danger", "পাঠানোর": "sending", "প্রকাশে": "in publication",
+    "কৃতিত্ব": "credit", "দেব": "will give", "অন্যের": "someone else's",
+    "গ্রুপে": "in the group", "যাচাইয়ের": "verification",
+    "সম্পাদনার": "editing", "তোলা": "taken", "খালি": "blank",
+    "রাখলে": "if left blank", "কমপক্ষে": "at least", "অক্ষর": "characters",
+    "ভুলে": "forgotten", "গেছেন": "have", "সম্পূর্ণ": "complete",
+    "মোট": "total", "লড়াই": "battle", "কতজন": "how many people",
+    "কবে": "when", "কতটা": "how much", "কয়টি": "how many",
+    "কয়টা": "how many", "দিয়ে": "with", "এমন": "such", "মতো": "like",
+    "সবার": "everyone's", "পুরো": "whole", "বাকি": "remaining",
+    "একসাথে": "together", "নজরে": "at a glance", "তুলনা": "comparison",
+    "তুলনার": "comparison", "শিরোনাম": "title", "রঙ": "colour",
+    "রঙের": "colour", "ছায়া": "shadow", "ছায়ার": "shadow", "মেজাজ": "mood",
+    "বসান": "add", "বসালে": "when added", "মুছে": "delete",
+    "ফেলুন": "", "খুলবে": "will open", "পাঠানো": "sending",
+    "রাখবেন": "keep", "নেবেন": "take", "ঘুরেছেন": "have visited",
+    "চিহ্ন": "symbol", "মাসের": "month", "বামে": "left", "ডানে": "right",
+    "সোয়াইপ": "swipe", "চাঁদ": "moon", "ওপর": "on",
+    "নির্ভরশীল": "dependent", "পরিসংখ্যান": "statistics",
+    "দিনপঞ্জি": "calendar", "গ্রেডিং": "grading", "সিস্টেম": "system",
+    "ব্যাকগ্রাউন্ড": "background", "মাসিক": "monthly", "র‍্যাংক": "rank",
+    "ফন্ট": "font", "লেখার": "writing", "বদলান": "change",
+    "নমুনা": "sample", "স্বাভাবিক": "usual", "সাময়িক": "temporarily",
+    "পূর্বাঞ্চল": "Eastern region", "পশ্চিমাঞ্চল": "Western region",
+    "ফার্স্ট": "First", "সিট": "Seat", "সাড়ে": "half past",
+    "লম্বা": "long", "কাটব": "buy", "কাটা": "buying", "পেজ": "page",
+    "উল্টে": "swap", "পেমেন্ট": "payment", "হস্তান্তরযোগ্য": "non-transferable",
+    "ক্যাম্পিং": "camping", "সবচেয়ে": "most", "উপযুক্ত": "suitable",
+    "কতক্ষণ": "how long", "বিঃদ্রঃ": "Note:", "আনুষঙ্গিক": "related",
+    "সবকিছু": "everything", "বদলে": "change", "পরিবর্তিত": "changed",
+    "বেলা": "daytime", "নরম": "soft", "আলোয়": "in the light",
+    "ভারসাম্যপূর্ণ": "balanced", "ভিড়": "crowd", "সহনীয়": "bearable",
+    "আবার": "again", "মিটিয়ে": "settle", "অটো": "auto",
+    "কেল্লা": "Fort", "মঞ্জিল": "Manzil", "গম্বুজ": "Dome",
+    "মাজার": "shrine", "স্বর্ণমন্দির": "Golden Temple", "মেঘলা": "Meghla",
+    "খুঁজলে": "if you search", "খুঁজলেও": "even if you search",
+    "গাইডেই": "in this guide", "হাতিরঝিল": "Hatirjheel",
+    "সৈকতে": "on the beach", "কুয়াশায়": "in fog", "মোড়া": "wrapped",
+    "স্বচ্ছ": "clear", "শীতেই": "in winter", "ফুলের": "flower",
+    "রাজ্য": "kingdom", "কাজের": "useful", "তাঁবু": "tent",
+    "ভাড়া": "fare", "কিনবেন": "will buy", "নাকি": "or",
+    "গিয়ার": "gear", "দল": "group", "নারীদের": "women's",
+    "একদম": "absolutely", "করবেন": "will do", "খাজা": "khaja",
+    "তিলের": "sesame", "পণ্য": "product", "তৈরি": "made",
+    "গঠন": "texture", "আসল": "real", "চেনার": "recognising",
+    "কুলফি": "kulfi", "মালাই": "malai", "গরমে": "in the heat",
+    "ঠান্ডা": "cold", "দিনভিত্তিক": "day-by-day", "ব্যবহারিক": "practical",
+    "মন্দির": "temple", "বৌদ্ধ": "Buddhist", "বিহার": "monastery",
+    "ঐতিহাসিক": "historic", "তাজমহল": "Taj Mahal", "বাংলার": "Bengal's",
+    "কুষ্টিয়ার": "Kushtia's", "ঢাকার": "Dhaka", "আশেপাশে": "near",
+    "পিকনিক": "picnic", "স্পট": "spots", "একবারে": "in one trip",
+    "জেলা": "district", "ঘুরে": "touring", "আসা": "coming",
+    "ভ্যালি": "Valley", "বিকল্প": "alternatives", "কোথায়": "where",
+    "খাওয়া-দাওয়া": "Food and drink", "আন্তর্জাতিক": "International",
+    "বিমানবন্দর": "airport", "বিমানবন্দরে": "at the airport",
+    "অভ্যন্তরীণ": "domestic", "নিয়মিত": "regular", "মানে": "means",
+    "গিয়ে": "going", "কাগজপত্র": "documents", "গোপনীয়তা": "privacy",
+    "ব্রিজ": "Bridge", "সংখ্যায়": "in numbers", "জনপ্রিয়": "popular",
+    "ট্রেকগুলো": "treks", "চেকপোস্ট": "checkpoint", "প্রস্তুতি": "preparation",
+    "জেলাভিত্তিক": "district-wise", "আদব": "etiquette",
+    "দর্শনার্থী": "visitors", "ঢুকতে": "enter", "মেরিন": "Marine",
+    "ড্রাইভে": "Drive", "নৌভ্রমণের": "boat trip", "হিজরি": "Hijri",
+    "আষাঢ়": "Asharh", "ভাদ্র": "Bhadra", "আশ্বিন": "Ashwin",
+    "কার্তিক": "Kartik", "অগ্রহায়ণ": "Agrahayan", "পৌষ": "Poush",
+    "মাঘ": "Magh", "চৈত্র": "Chaitra", "হুইল": "wheel", "জুম": "zoom",
+    "ড্র্যাগে": "drag", "সরান": "move", "ক্লিক": "click",
+    "করলেই": "when clicked", "দাম": "price", "জায়গাভেদে": "by place",
+    "বদলায়": "varies", "কেনার": "buying", "দোকানে": "at the shop",
+    "মানচিত্রে": "on the map", "দেখুন": "see", "খাবার": "food",
+    "মানচিত্র": "map", "উত্তরের": "northern", "হোস্ট": "host", "কলা": "banana", "তুলনামূলক": "comparatively",
+    "নবগঙ্গা": "Nabaganga", "সিদ্ধেশ্বরী": "Siddheshwari", "মঠ": "Math",
+    "প্রাণকেন্দ্রে": "in the centre", "রোড": "Road", "পিঠালি": "pithali",
+    "জমে": "is at its best", "গুড়েরটা": "the jaggery one",
+    "ভালো": "good", "বেশি": "more", "কাছে": "near",
+})
+PHRASES.update({
+    "আপনার GitHub অ্যাকাউন্টে লগইন থাকতে হবে": "you must be logged in to your GitHub account",
+    "অ্যাকাউন্টে লগইন থাকতে হবে": "you must be logged in to your account",
+    "জেলা অনুযায়ী ফিল্টার": "Filter by district",
+    "ক্যাটাগরি অনুযায়ী ফিল্টার": "Filter by category",
+    "ধরন অনুযায়ী ফিল্টার": "Filter by type",
+    "ঋতু অনুযায়ী": "Seasonal", "শ্রেণি অনুযায়ী": "by class",
+    "কাউন্টারে যাচাই করুন": "verify at the counter",
+    "কাউন্টারে যাচাই করে নিন": "verify at the counter",
+    "যাচাই করুন": "verify", "যাচাই করে নিন": "please verify",
+    "বিস্তারিত দেখুন": "See details", "পছন্দ করুন": "Choose",
+    "বেছে নিন": "Choose", "রঙ পছন্দ করুন": "Choose a colour",
+    "সাল পছন্দ করুন": "Choose a year", "অঞ্চল পছন্দ করুন": "Choose a region",
+    "ভিসার ধরন পছন্দ করুন": "Choose a visa type",
+    "বাস ও আসন পছন্দ করুন": "Choose a bus and seat",
+    "ছবি পছন্দ করুন": "Choose a photo", "উল্টে দিন": "Swap",
+    "পেমেন্ট করুন": "Make payment", "মনে রাখবেন": "Keep in mind",
+    "মনে রাখুন": "Keep in mind", "টিক দিন": "tick", "যোগ দিন": "add",
+    "লিখে দিন": "write", "কপি করবেন না": "do not copy",
+    "হস্তান্তরযোগ্য নয়": "non-transferable",
+    "সারা বছর": "all year round", "সারা বছরে": "all year round",
+    "আরও গাইড দেখুন": "See more guides", "আরও আবিষ্কার করুন": "Discover more",
+    "আরও ফলাফল দেখুন": "See more results", "এক নজরে তুলনা": "Comparison at a glance",
+    "উত্তরের শান্ত জনপদ": "the peaceful north",
+    "সৌদি আরব": "Saudi Arabia",
+    "সংযুক্ত আরব আমিরাত": "United Arab Emirates",
+    "চিয়াং মাই": "Chiang Mai", "টাইগার্স নেস্ট": "Tiger's Nest",
+    "দেশ খুঁজুন": "Search countries", "বিশ্ব দেখুন": "See the world",
+    "বিশ্বভ্রমণের পোস্ট": "World travel posts",
+    "ঢাকা থেকে ফ্লাইট": "Flights from Dhaka",
+    "ফায়ার সার্ভিস ও সিভিল ডিফেন্স": "Fire Service and Civil Defence",
+    "ট্যুরিস্ট পুলিশ হেল্পলাইন": "Tourist Police helpline",
+    "স্বাস্থ্য বাতায়ন": "Health Portal",
+    "দুর্যোগের আগাম বার্তা": "Disaster early warning",
+    "নারী ও শিশু নির্যাতন প্রতিরোধ": "Prevention of violence against women and children",
+    "চাইল্ড হেল্পলাইন": "Child helpline",
+    "কোস্ট গার্ড জরুরি সেবা": "Coast Guard emergency service",
+    "দুদক হটলাইন": "Anti-Corruption Commission hotline",
+    "সরকারি আইনি সহায়তা": "Government legal aid",
+    "সেবার ধরন": "Type of service",
+    "ফর্মটি পূরণ করুন": "Fill in the form",
+    "পাঠানোর উপায় পছন্দ করুন": "Choose how to send",
+    "যাচাইয়ের পর প্রকাশ": "Published after verification",
+    "প্রকাশে যে নামে কৃতিত্ব দেব": "Name to credit in publication",
+    "বিস্তারিত লেখা": "Write the details",
+    "নিজের লেখা ও নিজের তোলা ছবি": "your own writing and photos taken by you",
+    "পাঠানোর আগে জেনে নিন": "Know before sending",
+    "অ্যাকাউন্ট খুলুন": "Create account", "অ্যাকাউন্ট নেই?": "No account?",
+    "পাসওয়ার্ড ভুলে গেছেন": "Forgot your password",
+    "প্রোফাইল সম্পূর্ণ": "Profile complete",
+    "কুইজের স্কোর": "Quiz score",
+    "বন্ধুর সঙ্গে স্কোরের লড়াই": "Score battle with a friend",
+    "অ্যাডমিন প্যানেল": "Admin Panel", "মোট ইউজার": "Total users",
+    "সাম্প্রতিক ইউজার": "Recent users",
+    "ইউজারের তথ্য লোড হচ্ছে…": "Loading user information…",
+    "লগইন এখনো চালু হয়নি।": "Login is not enabled yet.",
+    "লাইভ প্রিভিউ": "Live preview", "নমুনা ছবি": "Sample photo",
+    "সার্ভারে আপলোড হয়নি": "It is not uploaded to a server",
+    "গ্রেডিং সিস্টেম": "Grading system", "মাসিক চ্যালেঞ্জ": "Monthly challenge",
+    "ফেসবুকে শেয়ার করার কার্ড": "Card for sharing on Facebook",
+    "কার্ড ব্যাকগ্রাউন্ড": "Card background",
+    "দিনপঞ্জি": "Calendar", "পরিসংখ্যান": "Statistics",
+    "ক্যালেন্ডারের চিহ্ন": "Calendar marks",
+    "মাসের ক্যালেন্ডার, বামে ডানে সোয়াইপ করুন": "Monthly calendar — swipe left or right",
+    "চাঁদ দেখার ওপর নির্ভরশীল": "Subject to moon sighting",
+    "টানা ছুটি": "long break", "খাবারের ধরন": "Food type",
+    "ম্যাপের ধরন": "Map type", "ম্যাপে দেখুন": "See on map",
+    "মানচিত্রে জেলা ও দর্শনীয় স্থান দেখুন": "See districts and sights on the map",
+    "জেলায় ক্লিক করলেই বিস্তারিত খুলবে": "Click a district to open details",
+    "হুইল জুম · ড্র্যাগে সরান": "Scroll to zoom · drag to move",
+    "দাম জায়গাভেদে বদলায় — কেনার আগে যাচাই করে নিন": "Prices vary by place — verify before buying",
+    "৬৪ জেলার স্বাদ": "Tastes of the 64 districts",
+    "কুষ্টিয়ার বিখ্যাত তিলের খাজা আর কুলফি মালাই": "Kushtia's Famous Sesame Khaja and Kulfi Malai",
+    "একদিনের ছুটিতে ঢাকার কাছের সেরা ৬টি জায়গা: খরচ আর যাওয়ার উপায়সহ": "6 Best Places near Dhaka for a One-Day Break: Costs and How to Get There",
+    "ঢাকার আশেপাশে একদিনের ডে-আউট ও পিকনিক স্পট: গোলাপ গ্রাম, জিন্দা পার্ক, মৈনট ঘাটসহ ৮ জায়গা": "One-Day Outings and Picnic Spots near Dhaka: 8 Places including Golap Gram, Zinda Park and Moinot Ghat",
+    "বাংলাদেশের ঐতিহাসিক মন্দির ও বৌদ্ধ বিহার ভ্রমণ — কোথায় যাবেন, কী দেখবেন": "Historic Temples and Buddhist Monasteries in Bangladesh — Where to Go and What to See",
+    "বাংলাদেশে ক্যাম্পিং গাইড — কোথায় তাঁবুতে থাকা যায়, অনুমতি ও খরচ": "Camping in Bangladesh — Where to Pitch a Tent, Permission and Costs",
+    "বাংলার তাজমহল, সোনারগাঁও — কীভাবে যাবেন, খরচ ও দেখার সব তথ্য": "Bengal's Taj Mahal, Sonargaon — How to Get There, Costs and What to See",
+    "কুষ্টিয়ার তিলের খাজা আর কুলফি মালাই": "Kushtia's Sesame Khaja and Kulfi Malai",
+    "ঢাকা থেকে একদিনের ভ্রমণ": "One-Day Trips from Dhaka",
+    "ঢাকার আশেপাশে পিকনিক স্পট": "Picnic Spots near Dhaka",
+    "একবারে ৬৪ জেলা ঘুরে আসার গাইড": "Visiting All 64 Districts in One Trip",
+    "টেকনাফ থেকে তেঁতুলিয়া গাইড": "Teknaf to Tetulia Guide",
+    "ঐতিহাসিক মন্দির ও বৌদ্ধ বিহার বাংলাদেশ": "Historic Temples and Buddhist Monasteries in Bangladesh",
+    "বাংলাদেশে ক্যাম্পিং গাইড": "Camping in Bangladesh",
+    "বাংলার তাজমহল": "Bengal's Taj Mahal",
+    "সাজেক ভ্যালি এখন বন্ধ: কবে খুলবে, বিকল্প কোথায়?": "Sajek Valley is now closed: when will it reopen, and what are the alternatives?",
+    "জাফলং কীভাবে যাবেন": "How to get to Jaflong",
+    "খাওয়া-দাওয়া": "Food and drink",
+    "যেখানে এখন যাবেন না": "Where not to go now",
+    "যা একদম করবেন না": "What not to do",
+    "দল, পরিবার ও নারীদের নিরাপত্তা": "Safety for groups, families and women",
+    "সঙ্গে যা নেবেন (গিয়ার লিস্ট)": "What to take with you (gear list)",
+    "তাঁবু ভাড়া নেবেন, নাকি কিনবেন?": "Rent a tent, or buy one?",
+    "কোথায় ক্যাম্পিং করা যায়": "Where you can camp",
+    "তিলের খাজা: কুষ্টিয়ার GI পণ্য": "Sesame khaja: Kushtia's GI product",
+    "কী দিয়ে তৈরি, কীভাবে তৈরি": "What it is made of and how",
+    "স্বাদ ও গঠন কেমন": "Taste and texture",
+    "আসল খাজা চেনার টিপস": "Tips for recognising real khaja",
+    "কুলফি মালাই: গরমে ঠান্ডা স্বাদ": "Kulfi malai: a cold treat in the heat",
+    "কতদিন লাগবে": "How long it takes", "খরচ কেমন হবে": "What it will cost",
+    "নিরাপত্তা ও ব্যবহারিক টিপস": "Safety and practical tips",
+    "শীতে সমুদ্র সবচেয়ে শান্ত": "The sea is calmest in winter",
+    "একই সৈকতে সূর্যোদয় ও সূর্যাস্ত": "Sunrise and sunset on the same beach",
+    "কুয়াশায় মোড়া চা বাগান": "Tea gardens wrapped in fog",
+    "স্বচ্ছ পানি": "Clear water", "শীতেই ফুলের রাজ্য": "A kingdom of flowers in winter",
+    "কিছু কাজের টিপস": "Some useful tips",
+    "সবচেয়ে উপযুক্ত সময়": "Best time to go",
+    "সবচেয়ে উপযুক্ত সময় ও কতক্ষণ": "Best time and how long to allow",
+    "জেলার ভেতরে যাতায়াত": "Getting around the district",
+    "দিনের বেলা": "Daytime", "সকাল বা বিকেল": "Morning or afternoon",
+    "বিকেল থেকে সন্ধ্যা": "Afternoon to evening",
+    "সকালের দিকে": "In the morning",
+    "বাসের ধরন": "Bus type", "ট্রেনের ধরন": "Train type",
+})
+
+
+
+_NAME_EN.update({
+    "মোঃ": "Md", "আহসান": "Ahosan", "হাবিব": "Habib", "ইমন": "Emon",
+    "মোঃ আহসান হাবিব ইমন": "Md Ahosan Habib Emon",
+})
+
+try:
+    _EN_EXACT = _json_mod.loads(
+        (ROOT / "tools" / "en-exact-translations.json").read_text(
+            encoding="utf-8"))
+except Exception:
+    _EN_EXACT = {}
+PHRASES.update(_EN_EXACT)
+_EN_LONG.update(_EN_EXACT)
+_EN_LONG_KEYS = sorted(_EN_LONG, key=len, reverse=True)
+# PHRASES/_NAME_EN grew above after their regexes were compiled; rebuild.
+_PHRASE_RE = re.compile(
+    r"(?<!" + _BN_CHAR + r")(" +
+    "|".join(re.escape(k) for k in sorted(PHRASES, key=len, reverse=True)) +
+    r")(?!" + _BN_CHAR + r")")
+_NAME_RE = re.compile(
+    r"(?<!" + _BN_CHAR + r")(" +
+    "|".join(re.escape(k) for k in sorted(_NAME_EN, key=len, reverse=True)) +
+    r")(?!" + _BN_CHAR + r")")
+
+# --- Proper English cleanup 2026-12-27: fix Banglish grammar patterns
+# that survive word-by-word translation (classifiers, imperatives,
+# postpositions, danda, transliterated loanwords).
+_EN_CLEAN_TOKENS = {
+    "Filtar": "filter", "Kjatagori": "category", "Kjalendar": "calendar",
+    "Kjalendarer": "calendar", "Ojakaunt": "account", "Ojadomin": "Admin",
+    "Pjanel": "Panel", "Bjaj": "badge", "Hotolain": "hotline",
+    "Pribhiu": "preview", "Stail": "style", "Kastom": "custom",
+    "Fesobuk": "Facebook", "Fesobuke": "on Facebook", "Fesobuker": "Facebook",
+    "Thim": "theme", "Leaut": "layout", "Profail": "profile",
+    "Chjalenj": "challenge", "Poyent": "points", "Mjape": "on the map",
+    "Onolaine": "online", "Onolain": "online", "Kjalokuletor": "calculator",
+    "Kjamping": "camping", "Pasoport": "passport", "Pljane": "plan",
+    "Pljanar": "planner", "Pljanare": "in the planner", "Kuij": "quiz",
+    "Kuijer": "quiz", "Skor": "score", "Skorer": "score", "Stjamp": "stamp",
+    "Imeil": "email", "Imeile": "by email", "Oyebosait": "website",
+    "Oyebosaite": "on the website", "Oyebosaiter": "website",
+    "Kjafe": "café", "Homopej": "Homepage", "Sarch": "Search",
+    "Onusondhan": "Search", "Gaide": "guide", "Postar": "poster",
+    "Taitel": "title", "Lokeshon": "location", "Dijain": "design",
+    "Kompiutarei": "on your computer", "Sarbhare": "to a server",
+    "Apolod": "uploaded", "Laibh": "Live", "Kopiraitomukt": "copyright-free",
+    "Kredit": "credit", "Laisens": "licence", "Drafot": "draft",
+    "Setoap": "setup", "Silekt": "select", "Apodet": "update",
+    "Lidarobord": "leaderboard", "Rimaindar": "reminder", "Dayeri": "diary",
+    "Singgel": "single", "Dabol": "double", "Kebin": "cabin",
+    "Kebiner": "cabin", "Lonche": "on the launch", "Flait": "flight",
+    "Ejent": "agent", "Paromit": "permit", "On-Ojaraibhal": "on-arrival",
+    "Tripe": "trip", "Relooye": "Railway", "Relooyer": "Railway",
+    "Rejistar": "register", "Rifand": "refund", "Cheyar": "chair",
+    "Barther": "berth", "Sjatelait": "satellite", "Tjurist": "Tourist",
+    "Pulish": "Police", "Fayar": "Fire", "Sibhil": "Civil",
+    "Difens": "Defence", "Kost": "Coast", "Gard": "Guard",
+    "Biaidobliutie": "BIWTA", "Chaild": "Child", "Primiyam": "premium",
+    "Esopi": "SP", "Bording": "boarding", "Eyarokon": "air-conditioned",
+    "Dilaks": "Deluxe", "Supar": "Super", "Royel": "Royal",
+    "Imperiyal": "Imperial", "Njashonal": "National", "Pjaradais": "Paradise",
+    "Heritej": "Heritage", "Sebhen": "Seven", "Siti": "City",
+    "Bhiaipi": "VIP", "Eksoklusibh": "Exclusive", "Meghaloy": "Meghalaya",
+    "Laksari": "Luxury", "Komofort": "Comfort", "Senchuri": "Century",
+    "Speshal": "Special", "Miyami": "Miami", "Jemon": "e.g.",
+    "Oichchhik": "optional", "Porodin": "next day", "Aroo": "More",
+    "Kibhabe": "How", "Kotodin": "How many days", "Kotojon": "How many people",
+    "Kemon": "How", "Kobe": "When", "Kotota": "How much",
+    "Koyoti": "How many", "Koyota": "How many", "Theke": "from",
+    "Diye": "with", "Moto": "like", "Sobar": "everyone's",
+    "Puro": "whole", "Baki": "remaining", "Ekosathe": "together",
+    "Nojore": "at a glance", "Tulona": "comparison", "Tulonar": "comparison",
+    "Lekha": "writing", "Shironam": "title", "Rong": "colour",
+    "Ronger": "colour", "Chhaya": "shadow", "Chhayar": "shadow",
+    "Mejaj": "mood", "Bosan": "add", "Bosalei": "when added",
+    "Bosobe": "will sit", "Muchhun": "delete", "Khulun": "open",
+    "Khulobe": "will open", "Pathan": "send", "Pathano": "sending",
+    "Pathanor": "sending", "Rakhoben": "keep", "Neben": "take",
+    "Ghurechhen": "have visited", "Dhoron": "type", "Ritu": "season",
+    "Shreni": "class", "Shant": "peaceful", "Jonopod": "region",
+    "Machh": "fish", "Mangs": "meat", "Fol": "fruit", "Foler": "fruit",
+    "Dokan": "shop", "Restoran": "restaurant", "Hat": "haat",
+    "Hate": "in the haat", "Chayer": "tea", "Khejurer": "date-palm",
+    "Gorur": "beef", "Satokora": "satkara",
+    "Chuijhal": "chuijhal", "Goloda": "giant freshwater", "Chingri": "prawn",
+    "Modhu": "honey", "Toromuj": "watermelon", "Amora": "hog plum",
+    "Lotokon": "lotkon", "Banshokorol": "bamboo shoots", "Pajon": "pajon",
+    "Shuntoki": "dried fish", "Samudrik": "sea", "Hroder": "lake",
+    "Narokel": "coconut", "Mohisher": "buffalo-milk",
+    "Kancha": "raw", "Dudher": "milk", "Sbad": "taste",
+    "Shitokal": "winter", "Shitokale": "in winter", "Grishm": "summer",
+    "Grishme": "in summer", "Borsha": "monsoon", "Borshay": "in the monsoon",
+    "Borshakal": "monsoon", "Bosont": "spring", "Shorote": "in autumn",
+    "Bharot": "India", "Thailjand": "Thailand", "Maloyeshiya": "Malaysia",
+    "Indoneshiya": "Indonesia", "Malodbip": "Maldives",
+    "Shrilongka": "Sri Lanka", "Turosk": "Türkiye", "Bhiyetonam": "Vietnam",
+    "Chin": "China", "Mishor": "Egypt", "Singgapur": "Singapore",
+    "Bjangkok": "Bangkok", "Pataya": "Pattaya", "Fuket": "Phuket",
+    "Kolombo": "Colombo", "Istambul": "Istanbul", "Kathomandu": "Kathmandu",
+    "Nagorokot": "Nagarkot", "Chitooyan": "Chitwan", "Denopasar": "Denpasar",
+    "Mokka": "Makkah", "Modina": "Madinah", "Jedda": "Jeddah",
+    "Riyad": "Riyadh", "Aloula": "AlUla", "Thimpu": "Thimphu",
+    "Taigars": "Tiger's", "Onjanj": "Other", "Sbasthj": "health",
+    "Durjog": "disaster", "Durjoger": "disaster",
+    "Nirjaton": "violence", "Protirodh": "prevention", "Sohayota": "help",
+    "Noupoth": "waterways", "Dudok": "Anti-Corruption Commission",
+    "Aini": "legal", "Sebar": "service", "Seba": "service",
+    "Akrant": "affected", "Ahot": "injured", "Obostha": "condition",
+    "Firoti": "return", "Charj": "charge", "Pranoghati": "life-threatening",
+    "Bipode": "in danger", "Formoti": "form", "Puron": "fill in",
+    "Jachaiyer": "verification", "Prokashe": "in publication",
+    "Krititb": "credit", "Deb": "will give", "Namei": "in that name",
+    "Grupe": "in the group", "Sompadonar": "editing", "Tola": "taken",
+    "Khali": "blank", "Rakhole": "if left blank", "Namoi": "name",
+    "Komopokshe": "at least", "Okshor": "characters", "Bhule": "forgotten",
+    "Ge-chhen": "have", "Sompurn": "complete", "Mot": "total",
+    "Samprotik": "recent", "Iujar": "user", "Iujarer": "user",
+    "Lod": "loading", "Hochchhe": "is loading", "Bondhur": "friend's",
+    "Loraj": "battle", "Sbabhabik": "usual", "Pothe": "route",
+    "Samoyik": "temporarily", "Purbanchol": "Eastern region",
+    "Poshchimanchol": "Western region", "Farst": "First", "Sit": "Seat",
+    "Sare": "half past", "Lomba": "long", "Katob": "buy", "Kata": "buying",
+    "Ulte": "swap", "Pement": "payment", "Hostantorojogj": "non-transferable",
+    "Kopi": "copy", "Sobocheye": "most", "Upojukt": "suitable",
+    "Kotokshon": "how long", "Bihdroh": "Note:", "Anushonggik": "related",
+    "Sobokichhu": "everything", "Bodole": "change", "Poribortit": "changed",
+    "Bela": "daytime", "Norom": "soft", "Aloy": "in the light",
+    "Bharosamjopurn": "balanced", "Bhiroo": "crowd", "Sohoniy": "bearable",
+    "Mitiye": "settle", "Oto": "auto", "Kella": "Fort", "Monjil": "Manzil",
+    "Gombuj": "Dome", "Majar": "shrine", "Sbornomondir": "Golden Temple",
+    "Meghola": "Meghla", "Likhe": "writing", "Khunjoleo": "if you search",
+    "Gaidei": "in this guide", "Hatirojhil": "Hatirjheel",
+    "Soikote": "on the beach", "Kuyashay": "in fog", "Mora": "wrapped",
+    "Sbochchh": "clear", "Shitei": "in winter", "Fuler": "flower",
+    "Rajj": "kingdom", "Kajer": "useful", "Tanbu": "tent",
+    "Kinoben": "will buy", "Naki": "or", "Giyar": "gear", "Dol": "group",
+    "Narider": "women's", "Ekodom": "absolutely", "Koroben": "will do",
+    "Khaja": "khaja", "Ponj": "product",
+    "Toiri": "made", "Gothon": "texture", "Asol": "real",
+    "Chenar": "recognising", "Kulofi": "kulfi", "Gorome": "in the heat",
+    "Thanda": "cold", "Dinobhittik": "day-by-day", "Bjoboharik": "practical",
+    "Mandir": "temple", "Bouddho": "Buddhist", "Bihar": "monastery",
+    "Oitihasik": "historic", "Tajmahal": "Taj Mahal", "Banglar": "Bengal's",
+    "Kushtiar": "Kushtia's", "Dhakar": "Dhaka", "Ashepashe": "near",
+    "Pikonik": "picnic", "Ekbare": "in one trip", "Jela": "district",
+    "Ghure": "touring", "Bhromone": "while travelling", "Bhromon": "travel",
+    "Bhjali": "Valley", "Bikolp": "alternatives", "Khaoya": "food",
+    "Daoya": "drink", "Antorjatik": "International", "Bimanobondor": "airport",
+    "Bimanobondore": "at the airport", "Obhjontorin": "domestic",
+    "Niyomit": "regular", "Mane": "means", "Giye": "going",
+    "Kagojopotr": "documents", "Goponiyota": "privacy", "Brij": "Bridge",
+    "Songkhjay": "in numbers", "Trekogulo": "treks", "Chekopost": "checkpoint",
+    "Prostuti": "preparation", "Jelabhittik": "district-wise",
+    "Adob": "etiquette", "Dorshonarthi": "visitors", "Dhukote": "enter",
+    "Merin": "Marine", "Draibhe": "Drive", "Noubhromoner": "boat trip",
+    "Hijori": "Hijri", "Asharh": "Asharh", "Bhadr": "Bhadra",
+    "Ashbin": "Ashwin", "Ogrohayon": "Agrahayan", "Choitr": "Chaitra",
+    "Huile": "wheel", "Jum": "zoom", "Drjage": "drag", "Soran": "move",
+    "Klik": "click", "Jayogabhede": "by place", "Bodolay": "varies",
+    "Manochitre": "on the map", "Dinoponji": "calendar",
+    "Porisongkhjan": "statistics", "Chihn": "marks", "Maser": "month",
+    "Bame": "left", "Dane": "right", "Soyaip": "swipe", "Chand": "moon",
+    "Opor": "on", "Nirbhoroshil": "dependent", "Greding": "grading",
+    "Sistem": "system", "Bjakograund": "background", "Masik": "monthly",
+    "Lekhar": "writing", "Bodolan": "change",
+    "Nomuna": "sample", "Grupe": "in the group",
+}
+_EN_CLEAN_PHRASES = [
+    ("Kushtiar Tiler Khaja Kulfi", "Kushtia's Sesame Khaja and Kulfi"),
+    ("Dhaka Theke Ekdiner Vromon", "One-Day Trips from Dhaka"),
+    ("Dhakar Ashepashe Picnic Spot", "Picnic Spots near Dhaka"),
+    ("Ekbare 64 Jela Ghure Asa Guide", "Visiting All 64 Districts in One Trip"),
+    ("Teknaf Theke Tetulia Guide", "Teknaf to Tetulia Guide"),
+    ("Oitihasik Mandir Bouddho Bihar Bangladesh",
+     "Historic Temples and Buddhist Monasteries in Bangladesh"),
+    ("Bangladeshe Camping Guide", "Camping in Bangladesh"),
+    ("Banglar Tajmahal", "Bengal's Taj Mahal"),
+    ("north Shant Jonopod", "the peaceful north"),
+    ("north peaceful region", "the peaceful north"),
+    ("district by filter", "Filter by district"),
+    ("category by filter", "Filter by category"),
+    ("type by filter", "Filter by type"),
+    ("district according to Filtar", "Filter by district"),
+    ("Kjatagori according to Filtar", "Filter by category"),
+    ("Dhoron according to Filtar", "Filter by type"),
+    ("at the counter verify do", "verify at the counter"),
+    ("at the counter verify", "verify at the counter"),
+    ("verify do", "verify"), ("in mind Rakhoben", "Keep in mind"),
+    ("in mind keep", "Keep in mind"), ("Ulte given", "Swap"),
+    ("Ulte day", "Swap"), ("tick day", "tick"), ("add day", "add"),
+    ("Pement do", "Make payment"),
+    ("Silekt do", "Select"), ("Pej is", "Page"),
+    ("Sarbhare Apolod is not", "It is not uploaded to a server"),
+    ("Nomuna photo", "Sample photo"),
+    ("login Ekhono Chalu Hoyoni", "Login is not enabled yet"),
+    ("Ojakaunt is not?", "No account?"),
+    ("Rifand is not", "No refund"),
+    ("Ja Ekodom Koroben not", "What not to do"),
+    ("Jekhane now go not", "Where not to go now"),
+    ("Bhromone Kaje will take", "Useful while travelling"),
+    ("Pikonike Kaje will take Emon some tips", "Some useful picnic tips"),
+    ("Kotodin will take, Kemon cost will be",
+     "How long it takes and what it costs"),
+    ("plan Jesob Pej Kaje will take", "Pages useful for planning"),
+    ("Haore boat staying Kjamping nine", "camp on a houseboat"),
+    ("Hostantorojogj nine", "non-transferable"),
+    ("Kopi doing nine", "do not copy"),
+    ("Shurur and Gontobj place Ulte day", "Swap start and destination"),
+    ("Gontobj write", "Destination"),
+    ("Kastom name write", "Custom name"),
+    ("your name write", "Write your name"),
+    ("post name write", "Write the post name"),
+    ("sightseeing place Pin", "sightseeing place pins"),
+    ("GI Ponjer Sompurn list", "complete list of GI products"),
+    ("national Udjan", "national parks"),
+    ("Tana Chhuti", "long-weekend breaks"),
+    ("Sbabhabik Pothe", "via the usual route"),
+    ("Samoyik closed", "temporarily suspended"),
+    ("Farst Sit", "First Seat"),
+    ("Hijori Kjalendar according to", "by the Hijri calendar"),
+    ("Songbad according to", "according to news reports"),
+    ("Shreni according to", "Varies by class"),
+    ("Ritu according to", "Seasonal"),
+    ("of the bus ticket Onolaine how Katob?",
+     "How do I buy a bus ticket online?"),
+    ("of the train ticket Kot day before Kata goes?",
+     "How many days in advance can train tickets be bought?"),
+    ("mainly of the night bus", "mainly night buses"),
+    ("Lomba of the night journey", "long overnight journey"),
+    ("1 of the night", "1 night"),
+    ("visited of the district Stjamp/photo", "visited-district stamp/photo"),
+    ("Kobhar of the photo link", "cover photo link"),
+    ("of the photo Kredit and Laisens", "photo credit and licence"),
+    ("district Klik if done details Khulobe",
+     "Click a district to open details"),
+    ("login if done grade Ojakaunte save will stay",
+     "If you log in, your grade is saved to your account"),
+    ("Aroo guide see", "See more guides"),
+    ("Aroo Abishkar do", "Discover more"),
+    ("Aroo Folafol see", "See more results"),
+    ("one Nojore Tulona", "comparison at a glance"),
+    ("which bus Neben?", "Which bus should you take?"),
+    ("which which district Ghurechhen, choice do",
+     "Tick the districts you have visited"),
+    ("64 of the district Sbad", "Tastes of the 64 districts"),
+    ("Bos Kebiner tea-Nashota", "tea and snacks at the bus cabin"),
+    ("seven Ronger tea", "seven-colour tea"),
+    ("Somotoler tea", "plain-land tea"),
+    ("seven colour tea", "seven-colour tea"),
+    ("plain-land of tea", "plain-land tea"),
+    ("Huile Jum · Drjage Soran", "Scroll to zoom · drag to move"),
+    ("Dam Jayogabhede Bodolay — to buy before verify doing take",
+     "Prices vary by place — verify before buying"),
+    ("Mjape see", "See on map"),
+    ("Manochitre district and sightseeing place see",
+     "See districts and sights on the map"),
+    ("food to see Dhoron", "Food type"), ("map Dhoron", "Map type"),
+    ("Desh Search", "Search countries"), ("Onchol choice do", "Choose a region"),
+    ("visa Dhoron choice do", "Choose a visa type"),
+    ("Kombo Trip route", "Combo trip route"),
+    ("Bishb see", "See the world"), ("Bishbobhromoner post", "World travel posts"),
+    ("Dhaka from Flait", "Flights from Dhaka"),
+    ("Shushk season", "dry season"), ("Gorom less stays", "less hot"),
+    ("Onumodit Ejent", "authorised agent"),
+    ("Omorah/Shortosapeksh", "Umrah/conditional"),
+    ("Shorte I-visa", "conditional e-visa"),
+    ("Onolain Onumodon", "online approval"),
+    ("Fayar Service and Sibhil Difens", "Fire Service and Civil Defence"),
+    ("Tjurist Pulish helpline", "Tourist Police helpline"),
+    ("Sbasthj Batayon", "Health Portal"),
+    ("Durjoger advance Barta", "disaster early warning"),
+    ("Nari and children Nirjaton Protirodh",
+     "prevention of violence against women and children"),
+    ("Chaild helpline (children Sohayota)", "Child helpline"),
+    ("Biaidobliutie Hotolain (Noupoth)", "BIWTA hotline (waterways)"),
+    ("Kost Gard emergency Seba", "Coast Guard emergency service"),
+    ("Dudok Hotolain", "Anti-Corruption Commission hotline"),
+    ("government Aini Sohayota", "government legal aid"),
+    ("Sebar Dhoron", "Type of service"),
+    ("Pranoghati Bipode before 999", "In a life-threatening emergency, call 999 first"),
+    ("Jelabhittik number where will get?", "Where to get district-wise numbers?"),
+    ("call doing time Ja Boloben", "What to say when you call"),
+    ("where Achhen", "where you are"),
+    ("Kotojon Akrant", "how many people are affected"),
+    ("Formoti Puron do", "Fill in the form"),
+    ("Pathanor way choice do", "Choose how to send"),
+    ("Jachaiyer Por published", "Published after verification"),
+    ("Prokashe Je named Krititb Deb", "Name to credit in publication"),
+    ("details Lekha", "Write the details"),
+    ("I confirm Korochhi — this Lekha and photo",
+     "I confirm — this writing and photo are my own"),
+    ("Amar own", "my own"), ("Fesobuk Grupe post do", "Post in the Facebook group"),
+    ("Imeile Pathan", "Send by email"), ("Lekha Copy", "Copy the text"),
+    ("Pathanor before Jene take", "Know before sending"),
+    ("verify and Sompadonar Por", "after verification and editing"),
+    ("own Lekha and own Tola photo", "your own writing and photos taken by you"),
+    ("Khali Rakhole your Namoi will stay", "Leave blank to keep your name"),
+    ("Komopokshe 6 Okshor", "At least 6 characters"),
+    ("Ojakaunt Khulun", "Create account"),
+    ("password Bhule Gechhen", "Forgot your password"),
+    ("Profail 0% Sompurn", "Profile 0% complete"),
+    ("Kuijer Skor", "Quiz score"),
+    ("Bondhur with Skorer Lorai", "Score battle with a friend"),
+    ("Ojadomin Pjanel", "Admin Panel"), ("Mot Iujar", "Total users"),
+    ("Samprotik Iujar", "Recent users"),
+    ("Iujarer information Lod Hochchhe", "Loading user information"),
+    ("Font Stail, Lekhar Rong and Chhayar Rong yourself Bodolan",
+     "Change the font style, text colour and shadow colour yourself"),
+    ("Mejaj according to Thim choosing Fesobuker Map right do",
+     "Choose a theme by mood and set the Facebook size"),
+    ("Laibh Pribhiu", "Live preview"),
+    ("Greding Sistem", "Grading system"),
+    ("Fesobuke share doing card", "Card for sharing on Facebook"),
+    ("card Bjakograund", "card background"),
+    ("Masik Chjalenj", "Monthly challenge"), ("Lidarobord", "Leaderboard"),
+    ("Dinoponji", "Calendar"), ("Porisongkhjan", "Statistics"),
+    ("Kjalendarer Chihn", "Calendar marks"),
+    ("Maser Kjalendar, Bame Dane Soyaip do",
+     "Monthly calendar — swipe left or right"),
+    ("Chand to see Opor Nirbhoroshil", "Subject to moon sighting"),
+    ("Sajek Bhjali now closed: Kobe Khulobe, Bikolp where?",
+     "Sajek Valley is now closed: when will it reopen, and what are the alternatives?"),
+    ("Jaflong Kibhabe go", "How to get to Jaflong"),
+    ("Ekobar Ber via 64 district Ghure Asoben Kibhabe",
+     "How to tour all 64 districts in one trip"),
+    ("Teknaf from Tetulia Kibhabe Ghuroben: Kotodin will take, Kemon cost will be",
+     "Teknaf to Tetulia: how to travel, how long it takes and what it costs"),
+    ("Sundarbans: Khulna from Ekodiner Baroti plan",
+     "Sundarbans: one-day plan from Khulna"),
+    ("Khaoya-Daoya", "Food and drink"),
+    ("Antorjatik Bimanobondor", "International airports"),
+    ("Obhjontorin route — Dhaka from where", "Domestic routes — from Dhaka to where"),
+    ("Jesob Bimanobondore Niyomit Flait is not",
+     "Airports without regular flights"),
+    ("GI Ponj Mane what", "What GI product means"),
+    ("Bhromone Giye where will get", "Where to get it while travelling"),
+    ("visa and SDF fee — of going Agei Ja Janote will be",
+     "Visa and SDF fee — what to know before you go"),
+    ("cost Banchanor Asol Koushol", "Real ways to save on costs"),
+    ("Kagojopotr, Goponiyota and safety", "Documents, privacy and safety"),
+    ("Hardinge Brij where", "Where Hardinge Bridge is"),
+    ("bridge Kot big — Songkhjay", "How big the bridge is — in numbers"),
+    ("popular Trekogulo", "Popular treks"),
+    ("Onumoti, guide and Chekopost", "Permission, guides and checkpoints"),
+    ("Prostuti and safety", "Preparation and safety"),
+    ("Jelabhittik list", "District-wise list"),
+    ("to see time Adob", "Etiquette when visiting"),
+    ("Dorshonarthi Dhukote can whether", "Can visitors enter?"),
+    ("Merin Draibhe of going way", "How to get to Marine Drive"),
+    ("Noubhromoner best place", "Best places for a boat trip"),
+    ("in winter sea Sobocheye Shant", "The sea is calmest in winter"),
+    ("same Soikote sunrise and sunset", "Sunrise and sunset on the same beach"),
+    ("Kuyashay Mora tea garden", "Tea gardens wrapped in fog"),
+    ("Sbochchh Pani", "Clear water"),
+    ("Shitei Fuler Rajj", "A kingdom of flowers in winter"),
+    ("some Kajer tips", "Some useful tips"),
+    ("Jekhane now go not", "Where not to go now"),
+    ("where Kjamping doing goes", "Where you can camp"),
+    ("Tanbu fare Neben, Naki Kinoben?", "Rent a tent, or buy one?"),
+    ("with Ja Neben (Giyar List)", "What to take with you (gear list)"),
+    ("Dol, Poribar and Narider safety", "Safety for groups, families and women"),
+    ("Tiler Khaja: Kushtia GI Ponj", "Sesame khaja: Kushtia's GI product"),
+    ("what Diye Toiri, how Toiri", "What it is made of and how"),
+    ("Sbad and Gothon Kemon", "Taste and texture"),
+    ("Asol Khaja Chenar tips", "Tips for recognising real khaja"),
+    ("Kulofi Malai: Gorome Thanda Sbad", "Kulfi malai: a cold treat in the heat"),
+    ("Dinobhittik plan (5–6 of the day Nomuna)", "Day-by-day plan (5–6 day sample)"),
+    ("cost Kemon will be", "What it will cost"),
+    ("safety and Bjoboharik tips", "Safety and practical tips"),
+]
+_EN_TOKEN_RE = re.compile(
+    r"\b(" + "|".join(re.escape(k) for k in sorted(_EN_CLEAN_TOKENS, key=len, reverse=True)) + r")\b")
+
+def _proper_en_cleanup(s):
+    if not s:
+        return s
+    out = s.replace("।", ".")
+    for bn, en in _EN_CLEAN_PHRASES:
+        if bn in out:
+            out = out.replace(bn, en)
+    # aria-labels: "X — details see" -> "See details: X"
+    out = re.sub(r"^(.+?)\s+—\s+details see\.?$", r"See details: \1", out)
+    out = out.replace("— details see", "— see details")
+    # imperatives: "colour choice do" -> "Choose colour"
+    out = re.sub(r"^([A-Za-z][A-Za-z /&'-]*?)\s+choice do\.?$",
+                 lambda m: "Choose " + m.group(1)[0].lower() + m.group(1)[1:], out)
+    out = re.sub(r"\b([A-Za-z][A-Za-z /&'-]*?)\s+choice do\b",
+                 lambda m: "choose " + m.group(1), out)
+    # placeholders: "place name, district write…" -> "Type a place name, district…"
+    out = re.sub(r"^(🔍\s*)(.+?)\s+write…$", r"\1Type \2…", out)
+    out = re.sub(r"^(.+?)\s+write…$", r"Type \1…", out)
+    # train/bus classifiers and times
+    out = re.sub(r"\b0ti daily, of the rest weekly closed is\b",
+                 "No train runs daily; each has a weekly off day", out)
+    out = re.sub(r"\b(\d+)ti daily, of the rest weekly closed is\b",
+                 r"\1 trains run daily; the others have a weekly off day", out)
+    out = re.sub(r"\b(\d+)ti train\b", r"\1 trains", out)
+    out = re.sub(r"\b(\d+)ti\b", r"\1", out)
+    out = re.sub(r"\bSare (\d+)ta\b", r"\1:30", out)
+    out = re.sub(r"\bSare (\d+)–(\d+) hours\b", r"\1.5–\2 hours", out)
+    out = re.sub(r"\bhalf past (\d+)ta\b", r"\1:30", out)
+    out = re.sub(r"\babout (\d+)ta\b", r"about \1:00", out)
+    out = re.sub(r"\b(\d+)ta–", r"\1:00–", out)
+    out = re.sub(r"\b(\d+)ta\b", r"\1", out)
+    out = re.sub(r"\(Porodin\)", "(next day)", out)
+    # call-number sentences: "… 102 on the number Call" -> "… Call 102"
+    out = re.sub(r"(\d[\d/]*)\s+on the number Call\b", r"Call \1", out)
+    out = _EN_TOKEN_RE.sub(lambda m: _EN_CLEAN_TOKENS[m.group(1)], out)
+    out = out.replace("Jemon:", "e.g.").replace("Jemon", "e.g.")
+    out = re.sub(r"\bverify do\b", "verify", out)
+    out = re.sub(r"\bchoice do\b", "choose", out)
+    out = re.sub(r"\s+([.,;:!?])", r"\1", out)
+    out = re.sub(r"\.\.+", ".", out)
+    out = re.sub(r"\s{2,}", " ", out)
+    return out
+
+
 _CONS = {
     "ক": "k", "খ": "kh", "গ": "g", "ঘ": "gh", "ঙ": "ng", "চ": "ch",
     "ছ": "chh", "জ": "j", "ঝ": "jh", "ঞ": "n", "ট": "t", "ঠ": "th",
@@ -2086,21 +2789,25 @@ def scrub_en_text(s):
         return s
     core = s.strip()
     if core in _EN_LONG:
-        return s.replace(core, _EN_LONG[core]).replace("৳", "Tk ")
+        return s.replace(core, _EN_LONG[core]).replace("৳", "Tk ").replace("।", ".")
     out = translate_text(s)
     if not _BN_RE.search(out):
-        return out
+        return _proper_en_cleanup(out)
     if len(out) > 50:
         for k in _EN_LONG_KEYS:
             if k in out:
                 out = out.replace(k, _EN_LONG[k].replace("৳", "Tk "))
         if not _BN_RE.search(out):
-            return out
+            return _proper_en_cleanup(out)
+    # Keep phrase translations even when other words remain Bangla;
+    # otherwise dict_only's work was discarded by the guard above and
+    # known phrases (সারা বছর, কাউন্টারে যাচাই করুন) became Banglish.
+    out = _PHRASE_RE.sub(lambda m: PHRASES[m.group(1)], out)
     out = _NAME_RE.sub(lambda m: _NAME_EN[m.group(1)], out)
     out = re.sub(r"[\u0980-\u09FF]+",
                  lambda m: _translit_word(m.group(0)), out)
     out = out.translate(BN_DIGITS)
-    return out.replace("৳", "Tk ")
+    return _proper_en_cleanup(out.replace("৳", "Tk "))
 
 
 def _encode_bn_url(url):
@@ -2137,6 +2844,7 @@ def scrub_en_page(txt):
     def _inline(m):
         body = m.group(2)
         if _BN_RE.search(body):
+            body = _PHRASE_RE.sub(lambda x: PHRASES[x.group(1)], body)
             body = _NAME_RE.sub(lambda x: _NAME_EN[x.group(1)], body)
             body = re.sub(r"[\u0980-\u09FF]+",
                           lambda x: _translit_word(x.group(0)), body)
@@ -2161,7 +2869,7 @@ def scrub_en_page(txt):
     txt = re.sub(r"<!--(.*?)-->",
                  lambda m: "<!--" + scrub_en_text(m.group(1)) + "-->",
                  txt, flags=re.S)
-    return txt.replace("৳", "Tk ")
+    return txt.replace("৳", "Tk ").replace("।", ".")
 
 
 # অডিট ২০২৬-১২-২১: English পেজের title/description পরিষ্কার English হবে
@@ -2205,7 +2913,7 @@ _STATIC_EN_TITLES = {
     "divisions/index.html": "Travel Guides by Division in Bangladesh | Vromon Ar Golpo",
     "posts/index.html": "All Travel Posts & Guides | Vromon Ar Golpo",
 }
-_SLUG_WORDS = {"coxs": "Cox's", "st": "St.", "bd": "Bangladesh", "gi": "GI",
+_SLUG_WORDS = {"coxs": "Cox's", "st": "St.", "bd": "Bangladesh", "gi": "GI", "theke": "to", "vromon": "Travel", "jela": "Districts", "stholbondor": "Land Port", "nodir": "River", "mohona": "Confluence", "bihar": "Vihara", "mandir": "Temple", "bangladeshe": "in Bangladesh", "banglar": "Bengal's",
                "saint": "Saint", "martin": "Martin", "ai": "AI", "ar": "AR",
                "qr": "QR", "pdf": "PDF", "hd": "HD"}
 
@@ -2246,6 +2954,23 @@ _EN_WARNINGS = {
         "⚠️ <strong>Restricted area:</strong> Debotakhum (Roangchhari) is restricted for tourists since 19 December 2026 until further notice. Do not go or book now."),
 }
 
+_POST_EN_TITLES = {
+    "kushtiar-tiler-khaja-kulfi": "Kushtia's Sesame Khaja and Kulfi Malai — How to Get There, Costs & What to See",
+    "dhaka-theke-ekdiner-vromon": "One-Day Trips from Dhaka — How to Get There, Costs & What to See",
+    "dhakar-ashepashe-picnic-spot": "Picnic Spots near Dhaka — How to Get There, Costs & What to See",
+    "ekbare-64-jela-ghure-asa-guide": "Visiting All 64 Districts in One Trip — Route, Time & Costs",
+    "teknaf-theke-tetulia-guide": "Teknaf to Tetulia Guide — Route, Time & Costs",
+    "oitihasik-mandir-bouddho-bihar-bangladesh": "Historic Temples and Buddhist Monasteries in Bangladesh — Travel Guide & Costs",
+    "bangladeshe-camping-guide": "Camping in Bangladesh — Where, Costs & Safety",
+    "banglar-tajmahal": "Bengal's Taj Mahal — How to Get There, Costs & What to See",
+    "akhaura-stholbondor": "Akhaura Land Port — How to Get There, Costs & What to See",
+    "boro-station-molhead-chandpur": "Boro Station Molhead, Chandpur — How to Get There, Costs & What to See",
+    "choto-sona-mosque-chapai": "Chhoto Sona Mosque, Chapainawabganj — How to Get There, Costs & What to See",
+    "jamuna-nodir-par-jamalpur": "Jamuna Riverbank, Jamalpur — How to Get There, Costs & What to See",
+    "rajban-bihar-rangamati": "Rajban Vihara, Rangamati — How to Get There, Costs & What to See",
+    "tin-nodir-mohona-chandpur": "Confluence of Three Rivers, Chandpur — How to Get There, Costs & What to See",
+}
+
 def english_title(bn_rel):
     if bn_rel in _EN_WARNINGS:
         return _EN_WARNINGS[bn_rel][0]
@@ -2262,6 +2987,8 @@ def english_title(bn_rel):
         return f"{name} — Smart Travel Tools | Vromon Ar Golpo"
     if bn_rel.startswith("posts/") and bn_rel.endswith(".html"):
         slug = bn_rel[len("posts/"):-5]
+        if slug in _POST_EN_TITLES:
+            return _POST_EN_TITLES[slug]
         if slug.endswith("-travel-guide"):
             return f"{_slug_title(slug[:-13])} Travel Guide — Places, Hotels & Costs"
         if slug.endswith("-hotels"):
@@ -2331,7 +3058,7 @@ def english_desc(bn_rel, title):
         meta = _post_frontmatter(slug)
         category = meta.get("category", "")
         district_en = DISTRICTS.get(re.sub(r"\s*\(.*?\)\s*$", "", meta.get("district", "")).strip(), "")
-        name = _DESC_NAME_OVERRIDE.get(slug) or _slug_title(slug)
+        name = _DESC_NAME_OVERRIDE.get(slug) or _POST_EN_TITLES.get(slug, "").split(" — ")[0] or scrub_en_text(meta.get("title", "")) or _slug_title(slug)
         if category == "হোটেল ও রিসোর্ট" or slug.endswith("-hotels"):
             place = district_en or _slug_title(slug[:-7])
             count_m = re.search(r"\((\d+)টি\)", (meta.get("title", "")).translate(BN_DIGITS))
@@ -2488,10 +3215,13 @@ def english_summary_block(bn_rel, prefix):
     category = meta.get("category", "")
     district_bn = re.sub(r"\s*\(.*?\)\s*$", "", meta.get("district", "")).strip()
     district_en = DISTRICTS.get(district_bn, "")
-    place = _DESC_NAME_OVERRIDE.get(slug) or _slug_title(
+    place = (_DESC_NAME_OVERRIDE.get(slug)
+             or _POST_EN_TITLES.get(slug, "").split(" — ")[0]
+             or scrub_en_text(meta.get("title", ""))
+             or _slug_title(
         slug[:-13] if slug.endswith("-travel-guide") else
         slug[:-7] if slug.endswith("-hotels") else
-        slug[:-6] if slug.endswith("-parks") else slug)
+        slug[:-6] if slug.endswith("-parks") else slug))
     if category == "হোটেল ও রিসোর্ট" or slug.endswith("-hotels"):
         count_m = re.search(r"\((\d+)টি\)", (meta.get("title", "")).translate(BN_DIGITS))
         count = f"{count_m.group(1)} places with " if count_m else ""

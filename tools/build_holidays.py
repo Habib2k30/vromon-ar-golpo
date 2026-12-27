@@ -143,9 +143,12 @@ else initCalendarColours();
 (function(){
 "use strict";
 var ALL=window.HOLIDAYS_ALL||[];var META=window.HOLIDAY_YEARS||{};
-var BN="০১২৩৪৫৬৭৮৯",MONTHS=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],
-DAYS=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
-function bn(n){return String(n).replace(/\d/g,function(d){return BN[d];});}
+var HOL_IS_EN=document.documentElement.lang==="en"||/(^|\/)en(\/|$)/.test(location.pathname);
+var BN="০১২৩৪৫৬৭৮৯",MONTHS=HOL_IS_EN?["January","February","March","April","May","June","July","August","September","October","November","December"]:["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],
+DAYS=HOL_IS_EN?["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]:["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+function bn(n){return HOL_IS_EN?String(n):String(n).replace(/\d/g,function(d){return BN[d];});}
+function holName(h){return HOL_IS_EN?(h.en||h.name):h.name;}
+function holType(h){return HOL_IS_EN?(h.type==="সাধারণ ছুটি"?"General holiday":"Holiday by executive order"):h.type;}
 function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
 function fmt(d){return bn(d.getDate())+" "+MONTHS[d.getMonth()]+" "+bn(d.getFullYear());}
 function todayDhaka(){try{var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),v={};parts.forEach(function(p){v[p.type]=p.value;});return new Date(+v.year,+v.month-1,+v.day);}catch(e){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}}
@@ -164,7 +167,7 @@ function longBreaks(includePast,list,year){var minLen=LONG_BREAK_MIN_DAYS;list=l
     if(isOff(d,set)){if(!start)start=new Date(d);}
     else{if(start){var end=new Date(d.getTime()-86400000),len=Math.round((end-start)/86400000)+1;
       var hasH=false,names=[];for(var j=0;j<len;j++){var dd=new Date(start.getTime()+j*86400000);if(set[dd.toDateString()])hasH=true;
-        list.forEach(function(h){if(parse(h.date).toDateString()===dd.toDateString()&&names.indexOf(h.name)<0)names.push(h.name);});}
+        list.forEach(function(h){if(parse(h.date).toDateString()===dd.toDateString()&&names.indexOf(holName(h))<0)names.push(holName(h));});}
       if(len>=minLen&&(includePast||end>=today))runs.push({start:start,end:end,len:len,hasHoliday:hasH,names:names});start=null;}}}
   return runs;
 }
@@ -189,8 +192,8 @@ function card(x,i){var dd=diff(x.d);
   return '<article class="holiday-card'+(i===0?" is-next":"")+(dd===0?" is-today":"")+'">'+
   (i===0?'<span class="holiday-next-tag">পরের ছুটি</span>':"")+
   '<div class="holiday-date"><span class="holiday-date-month">'+MONTHS[x.d.getMonth()]+'</span><strong>'+bn(x.d.getDate())+'</strong><span>'+bn(x.d.getFullYear())+'</span></div>'+
-  '<div class="holiday-info"><h3>'+esc(x.h.name)+(x.h.moon?' <span class="holiday-moon" title="চাঁদ দেখা সাপেক্ষে">🌙</span>':"")+'</h3>'+
-  '<p>'+DAYS[x.d.getDay()]+' · '+esc(x.h.type)+(x.h.note?' · '+esc(x.h.note):"")+'</p>'+
+  '<div class="holiday-info"><h3>'+esc(holName(x.h))+(x.h.moon?' <span class="holiday-moon" title="চাঁদ দেখা সাপেক্ষে">🌙</span>':"")+'</h3>'+
+  '<p>'+DAYS[x.d.getDay()]+' · '+esc(holType(x.h))+(x.h.note?' · '+esc(x.h.note):"")+'</p>'+
   '<p class="holiday-count"><span aria-hidden="true">◷</span> '+(dd===0?"🎉 আজই ছুটি!":dd===1?"আগামীকাল":"আর "+bn(dd)+" দিন বাকি")+'</p></div></article>';}
 // হোমপেজ ছোট সেকশন
 var home=document.getElementById("homeHolidays");
@@ -232,8 +235,8 @@ if(page){
   if(hang){hang.innerHTML=n1?
     '<div class="hol-hang-top"><span>পরের সরকারি ছুটি</span><strong>'+MONTHS[n1.d.getMonth()]+' '+bn(n1.d.getFullYear())+'</strong></div>'+
     '<div class="hol-hang-body"><span class="hol-hang-day">'+DAYS[n1.d.getDay()]+'</span><strong class="hol-hang-date">'+bn(n1.d.getDate())+'</strong>'+
-    '<h2>'+esc(n1.h.name)+(n1.h.moon?' <span title="চাঁদ দেখা সাপেক্ষে">🌙</span>':"")+'</h2>'+
-    '<p>'+esc(n1.h.type)+(n1.h.note?' · '+esc(n1.h.note):"")+'</p>'+
+    '<h2>'+esc(holName(n1.h))+(n1.h.moon?' <span title="চাঁদ দেখা সাপেক্ষে">🌙</span>':"")+'</h2>'+
+    '<p>'+esc(holType(n1.h))+(n1.h.note?' · '+esc(n1.h.note):"")+'</p>'+
     '<span class="hol-count-pill">'+(diff(n1.d)===0?"🎉 আজই ছুটি!":diff(n1.d)===1?"আগামীকালই ছুটি":"আর "+bn(diff(n1.d))+" দিন বাকি")+'</span></div>'
     :'<div class="hol-hang-top"><span>সরকারি ছুটি</span><strong>'+bn(2026)+'</strong></div><div class="hol-hang-body"><strong class="hol-hang-date">✓</strong><h2>এ বছরের ছুটি শেষ</h2><p>নতুন বছরের সরকারি তালিকা এলে এখানে দেখা যাবে।</p></div>';}
   var lbEl=document.getElementById("holidayLongBreaks");
@@ -344,7 +347,7 @@ if(page){
     var sticky="";
     if(today.getFullYear()===year&&today.getMonth()===m&&n1){var dd=diff(n1.d);
       sticky='<aside class="hol-sticky-note" aria-label="পরের সরকারি ছুটির কাউন্টডাউন"><span>📌 পরের ছুটি</span><strong>'+
-        (dd===0?"আজই ছুটি!":dd===1?"আগামীকাল":bn(dd)+" দিন পরে")+'</strong><small>'+esc(n1.h.name)+'<br>'+bn(n1.d.getDate())+' '+MONTHS[n1.d.getMonth()]+' '+bn(n1.d.getFullYear())+'</small></aside>';}
+        (dd===0?"আজই ছুটি!":dd===1?"আগামীকাল":bn(dd)+" দিন পরে")+'</strong><small>'+esc(holName(n1.h))+'<br>'+bn(n1.d.getDate())+' '+MONTHS[n1.d.getMonth()]+' '+bn(n1.d.getFullYear())+'</small></aside>';}
     html+='<section class="hol-month'+(today.getFullYear()===year&&today.getMonth()===m?' is-current':'')+'" aria-label="'+MONTHS[m]+' '+bn(year)+' ক্যালেন্ডার">'+
        '<div class="hol-spiral" aria-hidden="true">'+Array(14).join('<i></i>')+'</div>'+monthArt(m)+sticky+
       '<header><h3>'+MONTHS[m]+' <small>'+bn(year)+'</small></h3><span>'+(dayCount?bn(dayCount)+' দিন ছুটি':'ছুটি নেই')+'</span></header><div class="hol-month-body">'+

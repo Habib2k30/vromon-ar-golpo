@@ -123,7 +123,7 @@
 
   // English ticker (audit 2026-12-25): EN pages showed Bangla tool
   // names in the topbar ticker. Same order as TOOLS/TIPS above.
-  var IS_EN = /(^|\/)en(\/|$)/.test(location.pathname); // ভাষা URL অনুযায়ী: বাংলা পেজে cookie/lang বদলালেও ticker বাংলাই, /en/ পেজে English
+  var IS_EN = /(^|\/)en(\/|$)/.test(location.pathname) || document.documentElement.lang === "en"; // ভাষা URL অনুযায়ী: বাংলা পেজে cookie/lang বদলালেও ticker বাংলাই, /en/ পেজে English
   var TOOL_LABELS_EN = [
     "🧰 53 smart tools — plans, costs, photos and games, all free",
     "🖼️ Photocard — make a beautiful travel poster with your own photo",
@@ -367,11 +367,11 @@
       var bnEn = banglaDate(parts);
       var wd = EN_WEEKDAYS[new Date(Date.UTC(parts.year, parts.month - 1, parts.day)).getUTCDay()];
       var h12 = parts.hour % 12 || 12;
-      var ampm = parts.hour < 12 ? "am" : "pm";
+      var ampm = parts.hour < 12 ? "AM" : "PM";
       var enTexts = [
-        "📅 Bangla year: " + bnEn.day + " " + BN_MONTH_NAMES_EN[bnEn.month] + " " +
+        "📅 Bengali calendar: " + bnEn.day + " " + BN_MONTH_NAMES_EN[bnEn.month] + " " +
           bnEn.year + " Bangabda · now " + SEASONS_EN[bnEn.month],
-        "📅 English year: " + wd + ", " + parts.day + " " +
+        "📅 Gregorian calendar: " + wd + ", " + parts.day + " " +
           EN_MONTH_NAMES[parts.month - 1] + " " + parts.year + " · " +
           h12 + ":" + pad2(parts.minute) + ":" + pad2(parts.second) + " " + ampm + " (Dhaka)"
       ];
