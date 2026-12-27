@@ -82,6 +82,14 @@
     "✅ নোটিফিকেশন চালু — কাছের ছুটি/ট্রিপ এলে জানাব।": "✅ Notifications on — we will let you know when a holiday/trip is near.",
     "✅ অ্যাকাউন্ট থেকে সেভ করা গ্রেড আনা হয়েছে।": "✅ Your saved grade was loaded from your account.",
     "✅ ক্যাপশন কপি হয়েছে — পোস্টে পেস্ট করুন।": "✅ Caption copied — paste it in your post.",
+    "ভ্রমণ সতর্কতা": "Travel warning",
+    "বান্দরবানের কিছু এলাকায় এখন প্রশাসনের বাধ্যবাধকতা রয়েছে এবং সেসব জায়গায় পর্যটকদের যেতে নিরুৎসাহিত করা হচ্ছে। যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নির্দেশনা অবশ্যই যাচাই করে নিন।": "Travel to some areas of Bandarban is currently restricted by the administration, and tourists are discouraged from going there. Before you travel, please check the latest instructions from the district administration.",
+    "বিস্তারিত জানতে পড়ুন:": "Read the details:",
+    "বান্দরবান ভ্রমণ গাইড →": "Bandarban travel guide →",
+    "বুঝেছি": "Understood",
+    "এই নোটিশ দিনে একবারই দেখানো হয়।": "This notice is shown only once a day.",
+    "বন্ধ করুন": "Close",
+    "একটু সতর্কতা": "A quick warning",
     "লোড হচ্ছে…": "Loading…",
     "লগইন করুন": "Log in",
     "সেভ করুন": "Save",
@@ -241,6 +249,17 @@
     while (walker.nextNode()) texts.push(walker.currentNode);
     texts.forEach(translateNode);
     if (node.querySelectorAll) {
+      // Nested logo (popup overlay added as one div) — swap to English logo
+      node.querySelectorAll("img").forEach(function (img) {
+        var s = img.getAttribute("src") || "";
+        if (s.indexOf("logo-transparent") !== -1 &&
+            s.indexOf("logo-english") === -1) {
+          img.setAttribute("src",
+            s.replace("logo-transparent", "logo-english-transparent"));
+        }
+        var a = img.getAttribute("alt");
+        if (a && hasBangla(a)) img.setAttribute("alt", translate(a));
+      });
       node.querySelectorAll("[placeholder],[aria-label],[title]").forEach(function (el) {
         ["placeholder", "aria-label", "title"].forEach(function (attr) {
           var v = el.getAttribute(attr);

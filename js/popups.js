@@ -19,7 +19,30 @@
   var CACHE_KEY = "vrg-popups-v1";
   var TTL = 5 * 60 * 1000;
 
-  var DEFAULT_POPUP = {
+  var IS_EN = document.documentElement.lang === "en" ||
+    /(^|\/)en(\/|$)/.test(location.pathname);
+
+  var DEFAULT_POPUP = IS_EN ? {
+    id: "default-warning",
+    title: "A quick warning",
+    text: "Our site is new. Some information may still be inaccurate — " +
+      "we are fixing it. Please verify important details before you " +
+      "travel.\n\nIf you find wrong information, let us know:",
+    link: "mailto:info@vromonargolpo.com",
+    linkText: "info@vromonargolpo.com",
+    link2: "en/contact",
+    linkText2: "or on the contact page",
+    note: "Your help will take us much further.",
+    button: "Understood",
+    enabled: true,
+    where: "post",
+    trigger: "scroll-middle",
+    repeat: "session",
+    repeatDays: 7,
+    displaySeconds: 10,
+    startDate: "",
+    endDate: ""
+  } : {
     id: "default-warning",
     title: "একটু সতর্কতা",
     text: "আমাদের সাইটটি নতুন। কিছু তথ্যে গরমিল থাকতে পারে — ঠিক করার " +
@@ -262,11 +285,14 @@
       '<div class="vrg-pw-card" role="dialog" aria-modal="true" ' +
       'aria-label="' + esc(p.title) + '" aria-labelledby="vrgPwTitle" ' +
       'aria-describedby="vrgPwText">' +
-        '<button type="button" class="vrg-pw-x" aria-label="বন্ধ করুন">' +
+        '<button type="button" class="vrg-pw-x" aria-label="' +
+        (IS_EN ? "Close" : "বন্ধ করুন") + '">' +
         '<span aria-hidden="true">✕</span></button>' +
         '<div class="vrg-pw-head">' +
           '<img class="vrg-pw-logo" src="' + prefix +
-          'images/logo-transparent.png" alt="ভ্রমণ আর গল্প" ' +
+          (IS_EN ? 'images/logo-english-transparent.png'
+                 : 'images/logo-transparent.png') +
+          '" alt="' + (IS_EN ? "Vromon Ar Golpo" : "ভ্রমণ আর গল্প") + '" ' +
           'width="305" height="75">' +
         '</div>' +
         '<div class="vrg-pw-body">' +

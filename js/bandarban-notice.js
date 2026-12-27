@@ -19,6 +19,41 @@
     prefix = me.getAttribute("src").replace(/js\/bandarban-notice(\.min)?\.js.*$/, "");
   }
 
+  // English পেজে proper English লেখা + English logo (2026-12-27:
+  // আগে Bangla লেখা en-ui transliteration করে দিচ্ছিল, logo-ও Bangla থাকত)
+  var isEn = document.documentElement.lang === "en" ||
+    /(^|\/)en(\/|$)/.test(location.pathname);
+  var T = isEn ? {
+    aria: "Travel warning: Bandarban",
+    close: "Close",
+    logo: "images/logo-english-transparent.png",
+    logoAlt: "Vromon Ar Golpo",
+    title: "Travel warning",
+    text: "Travel to some areas of Bandarban is currently restricted " +
+      "by the administration, and tourists are discouraged from going " +
+      "there. Before you travel, please check the latest instructions " +
+      "from the district administration.",
+    linkLead: "Read the details: ",
+    link: "en/posts/bandarban-travel-guide",
+    linkText: "Bandarban travel guide →",
+    button: "Understood",
+    note: "This notice is shown only once a day."
+  } : {
+    aria: "ভ্রমণ সতর্কতা: বান্দরবান",
+    close: "বন্ধ করুন",
+    logo: "images/logo-transparent.png?v=20261218fix4logo",
+    logoAlt: "ভ্রমণ আর গল্প",
+    title: "ভ্রমণ সতর্কতা",
+    text: "বান্দরবানের কিছু এলাকায় এখন প্রশাসনের বাধ্যবাধকতা রয়েছে " +
+      "এবং সেসব জায়গায় পর্যটকদের যেতে নিরুৎসাহিত করা হচ্ছে। " +
+      "যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ নির্দেশনা অবশ্যই যাচাই করে নিন।",
+    linkLead: "বিস্তারিত জানতে পড়ুন: ",
+    link: "posts/bandarban-travel-guide",
+    linkText: "বান্দরবান ভ্রমণ গাইড →",
+    button: "বুঝেছি",
+    note: "এই নোটিশ দিনে একবারই দেখানো হয়।"
+  };
+
   // আজকের তারিখ Asia/Dhaka দিন ধরে (YYYY-MM-DD)
   function dhakaToday() {
     try {
@@ -115,14 +150,13 @@
     overlay.className = "vrg-bn";
     overlay.innerHTML =
       '<div class="vrg-bn-card" role="dialog" aria-modal="true" ' +
-      'aria-label="ভ্রমণ সতর্কতা: বান্দরবান" aria-labelledby="vrgBnTitle" ' +
+      'aria-label="' + T.aria + '" aria-labelledby="vrgBnTitle" ' +
       'aria-describedby="vrgBnText">' +
-        '<button type="button" class="vrg-bn-x" aria-label="বন্ধ করুন">' +
+        '<button type="button" class="vrg-bn-x" aria-label="' + T.close + '">' +
         '<span aria-hidden="true">✕</span></button>' +
         '<div class="vrg-bn-head">' +
-          '<img class="vrg-bn-logo" src="' + prefix +
-          'images/logo-transparent.png?v=20261218fix4logo" alt="ভ্রমণ আর গল্প" ' +
-          'width="305" height="75">' +
+          '<img class="vrg-bn-logo" src="' + prefix + T.logo +
+          '" alt="' + T.logoAlt + '" width="305" height="75">' +
         '</div>' +
         '<div class="vrg-bn-body">' +
           '<h2 class="vrg-bn-title" id="vrgBnTitle">' +
@@ -131,16 +165,12 @@
             '<path d="M12 3.5 22 20H2Z" fill="#fdecea"/>' +
             '<path d="M12 9.5v5" stroke-linecap="round"/>' +
             '<circle cx="12" cy="17.2" r="0.6" fill="#c62828" stroke="none"/></svg>' +
-            'ভ্রমণ সতর্কতা</h2>' +
-          '<p class="vrg-bn-text" id="vrgBnText">বান্দরবানের কিছু এলাকায় এখন ' +
-          'প্রশাসনের বাধ্যবাধকতা রয়েছে এবং সেসব জায়গায় পর্যটকদের যেতে ' +
-          'নিরুৎসাহিত করা হচ্ছে। যাওয়ার আগে জেলা প্রশাসনের সর্বশেষ ' +
-          'নির্দেশনা অবশ্যই যাচাই করে নিন।</p>' +
-          '<p class="vrg-bn-link">বিস্তারিত জানতে পড়ুন: ' +
-          '<a href="' + prefix + 'posts/bandarban-travel-guide">' +
-          'বান্দরবান ভ্রমণ গাইড →</a></p>' +
-          '<button type="button" class="vrg-bn-ok">বুঝেছি</button>' +
-          '<p class="vrg-bn-note">এই নোটিশ দিনে একবারই দেখানো হয়।</p>' +
+            T.title + '</h2>' +
+          '<p class="vrg-bn-text" id="vrgBnText">' + T.text + '</p>' +
+          '<p class="vrg-bn-link">' + T.linkLead +
+          '<a href="' + prefix + T.link + '">' + T.linkText + '</a></p>' +
+          '<button type="button" class="vrg-bn-ok">' + T.button + '</button>' +
+          '<p class="vrg-bn-note">' + T.note + '</p>' +
         '</div>' +
       '</div>';
     document.body.appendChild(overlay);
