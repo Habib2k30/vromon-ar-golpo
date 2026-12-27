@@ -2956,6 +2956,8 @@ _EN_WARNINGS = {
 
 _POST_EN_TITLES = {
     "bangladesher-lobon-math-bhromon": "Bangladesh's Salt Fields, Cox's Bazar — How to Get There, Costs & What to See",
+    "paner-boroj-bhromon-bangladesh": "Betel Leaf Gardens in Bangladesh — Rajshahi, Barishal & Maheshkhali",
+    "nouka-toiri-gram-bangladesh": "Boat-Building Villages in Bangladesh — Dubi, Maijbari & Sampans",
     "kushtiar-tiler-khaja-kulfi": "Kushtia's Sesame Khaja and Kulfi Malai — How to Get There, Costs & What to See",
     "dhaka-theke-ekdiner-vromon": "One-Day Trips from Dhaka — How to Get There, Costs & What to See",
     "dhakar-ashepashe-picnic-spot": "Picnic Spots near Dhaka — How to Get There, Costs & What to See",
