@@ -64,7 +64,6 @@
     } catch (e) { /* ignore */ }
     if (choice === "accepted") {
       if (typeof window.__vrgLoadGA === "function") window.__vrgLoadGA();
-      if (typeof window.__vrgLoadPixel === "function") window.__vrgLoadPixel();
     }
     if (choice === "declined" && typeof window.gtag === "function") {
       // আগে মেনে নিয়ে পরে বদলালে Analytics-এর সম্মতি বন্ধ করে দিই
@@ -96,7 +95,7 @@
           '<p class="vrg-cc-text">We use cookies to run the website well and to ' +
           'understand our readership (Google Analytics and Meta Pixel). Essential information ' +
           'such as login, language and trip plans stays in your browser. ' +
-          'Analytics and Meta Pixel only start if you accept. Details are on the ' +
+          'Meta Pixel starts when the page loads; Analytics only starts if you accept. Details are on the ' +
           '<a href="' + prefix + 'en/privacy-policy">Privacy Policy</a> page.</p>' +
           '<div class="vrg-cc-btns">' +
             '<button type="button" class="vrg-cc-accept">Accept all</button>' +
@@ -107,7 +106,7 @@
           '<p class="vrg-cc-title"><span aria-hidden="true">🍪</span> কুকি ব্যবহারের অনুমতি</p>' +
           '<p class="vrg-cc-text">আমরা ওয়েবসাইট ভালোভাবে চালাতে ও পাঠকসংখ্যা বুঝতে ' +
           '(Google Analytics ও Meta Pixel) কুকি ব্যবহার করি। লগইন, ভাষা আর ট্রিপ প্ল্যানের মতো ' +
-          'প্রয়োজনীয় তথ্য আপনার ব্রাউজারেই থাকে। আপনি মেনে নিলেই কেবল ' +
+          'প্রয়োজনীয় তথ্য আপনার ব্রাউজারেই থাকে। Meta Pixel পেজ খুললেই চালু হয়; ' +
           'Analytics চালু হবে। বিস্তারিত <a href="' + prefix + 'privacy-policy">গোপনীয়তা নীতি</a> পেজে।</p>' +
           '<div class="vrg-cc-btns">' +
             '<button type="button" class="vrg-cc-accept">সব মেনে নিচ্ছি</button>' +

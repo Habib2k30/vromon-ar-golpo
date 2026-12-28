@@ -567,28 +567,24 @@ GA4_SNIPPET = """<!-- Google tag (gtag.js) — কুকি সম্মতি�
   } catch (e) {}
 </script>"""
 
-# Meta Pixel: GA4-এর মতোই কুকি সম্মতি মেনে নিলেই লোড হয়
-# (js/cookie-consent.js)। আগে মেনে নেওয়া থাকলে সঙ্গে সঙ্গে লোড হয়।
-# fbevents.js async, render-blocking নয়।
+# Meta Pixel: standard install — পেজ খুললেই unconditional load হয়
+# (ব্যবহারকারীর সিদ্ধান্ত 2026-12-28; consent-gated থাকায় Events
+# Manager-এ activity আসছিল না)। fbevents.js async, render-blocking নয়।
+# GA4 আগের মতোই কুকি সম্মতির পরেই লোড হয়।
 META_PIXEL_ID = "3035443193460767"
-META_PIXEL_SNIPPET = """<!-- Meta Pixel — কুকি সম্মতির পরেই লোড হয় -->
+META_PIXEL_SNIPPET = """<!-- Meta Pixel -->
 <script>
-  window.__vrgLoadPixel = function(){
-    if (window.__vrgPixelLoaded) return;
-    window.__vrgPixelLoaded = true;
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-    (window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '3035443193460767');
-    fbq('track', 'PageView');
-  };
-  try {
-    var __vrgConsentPx = JSON.parse(localStorage.getItem('vrg-cookie-consent') || 'null');
-    if (__vrgConsentPx && __vrgConsentPx.choice === 'accepted') window.__vrgLoadPixel();
-  } catch (e) {}
-</script>"""
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3035443193460767');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3035443193460767&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->"""
 
 OG_FALLBACK = SITE + "/images/logo.png"
 
