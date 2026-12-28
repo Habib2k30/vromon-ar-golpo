@@ -1383,7 +1383,13 @@
     $("apPostSearch").addEventListener("input", renderPosts);
     $("apPostCat").addEventListener("change", renderPosts);
     $("apPostDist").addEventListener("change", renderPosts);
-    if ($("apPostStatus")) $("apPostStatus").addEventListener("change", renderPosts);
+    if ($("apPostStatus")) {
+      $("apPostStatus").addEventListener("change", renderPosts);
+      $("apPostStatus").addEventListener("input", renderPosts);
+    }
+    document.addEventListener("change", function (ev) {
+      if (ev.target && ev.target.id === "apPostStatus") renderPosts();
+    });
     $("apNewPostBtn").addEventListener("click", function () {
       fillEditor({ category: "ভ্রমণ টিপস", body: PE.STARTER_BODY }, "", "");
       showTab("editor"); $("apTitle").focus();
