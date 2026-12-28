@@ -6397,6 +6397,34 @@ _HREFLANG_PAIRS = {
     "/posts/": (SITE + "/posts/", SITE + "/en/posts/"),
 }
 _NOINDEX_PATHS = {"/profile", "/search"}
+# English profile/search Google-এ index হবে (user 2026-12-28) —
+# বাংলা সংস্করণ থেকে কপি হওয়া noindex এখানে index করে দেওয়া হয়।
+_INDEX_PATHS = {"/en/profile", "/en/search"}
+# Bangladesh থেকে English পেজ খুললে বাংলা সংস্করণে যাবে (user
+# 2026-12-28)। Static site — server geo নেই, তাই browser timezone
+# Asia/Dhaka (timezone না পেলে browser language bn) দেখা হয়।
+# Search bot/headless কখনো redirect নয় (index ঠিক থাকবে), আর
+# নিজে English বেছে নেওয়া থাকলে (vag-lang=en) redirect নয়।
+_BD_TO_BN_SNIPPET = (
+    '<script>/* bd-to-bn */(function(){try{'
+    'if(!/^\\/en(\\/|$)/.test(location.pathname))return;'
+    'var ua=navigator.userAgent||"";'
+    'if(/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|'
+    'whatsapp|telegram|twitterbot|linkedinbot|pinterest|googleother|'
+    'google-inspectiontool|chrome-lighthouse|headless/i.test(ua))return;'
+    'if(navigator.webdriver)return;'
+    'var pref=null;try{pref=localStorage.getItem("vag-lang");}catch(e){}'
+    'if(pref==="en")return;'
+    'var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}'
+    'var langs=navigator.languages||[navigator.language||""];'
+    'var bnLang=false;for(var i=0;i<langs.length;i++){'
+    'if(/^bn\\b/i.test(langs[i]||"")){bnLang=true;break;}}'
+    'if(tz!=="Asia/Dhaka"&&!(!tz&&bnLang))return;'
+    'var p=location.pathname.replace(/^\\/en(?=\\/|$)/,"")||"/";'
+    'if(p===location.pathname)return;'
+    'location.replace(p+location.search+location.hash);'
+    '}catch(e){}})();</script>\n'
+)
 
 def _trim_desc(d, limit=160):
     d = re.sub(r"\s+", " ", d or "").strip()
@@ -6544,10 +6572,24 @@ def seo_finalize(posts):
             txt = txt.replace("</head>",
                 '<meta name="application-name" content="ভ্রমণ আর গল্প">\n'
                 '<meta name="apple-mobile-web-app-title" content="ভ্রমণ আর গল্প">\n</head>', 1)
-        # profile/search: Google-এ index নয় (ব্যক্তিগত/সার্চ রেজাল্ট পেজ)
+        # বাংলা profile/search: Google-এ index নয় (ব্যক্তিগত/সার্চ পেজ)।
+        # English profile/search index হবে (user 2026-12-28)।
         if path in _NOINDEX_PATHS:
             txt = re.sub(r'<meta name="robots" content="[^"]*">',
                          '<meta name="robots" content="noindex,follow">', txt, count=1)
+        elif path in _INDEX_PATHS:
+            txt = re.sub(r'<meta name="robots" content="[^"]*">',
+                         '<meta name="robots" content="index,follow,'
+                         'max-image-preview:large,max-snippet:-1">', txt, count=1)
+            if 'name="robots"' not in txt and "</head>" in txt:
+                txt = txt.replace("</head>",
+                    '<meta name="robots" content="index,follow,'
+                    'max-image-preview:large,max-snippet:-1">\n</head>', 1)
+        # Bangladesh থেকে English পেজ খুললে বাংলা (শুধু /en/ পেজে,
+        # bot ও নিজে-English-বেছে-নেওয়া বাদে — _BD_TO_BN_SNIPPET)
+        txt = re.sub(r"<script>/\* bd-to-bn \*/.*?</script>\n?", "", txt, flags=re.S)
+        if (path == "/en" or path.startswith("/en/")) and "<head>" in txt:
+            txt = txt.replace("<head>", "<head>\n" + _BD_TO_BN_SNIPPET, 1)
         # Google search result-এ বড় ছবি (thumbnail) আসার অনুমতি
         elif 'name="robots"' in txt and "max-image-preview" not in txt:
             txt = re.sub(r'<meta name="robots" content="index,follow">',
@@ -6919,12 +6961,17 @@ def seo_finalize(posts):
         # প্রথম থেকেই (JS fade-এর অপেক্ষায় opacity:0 থাকলে LCP দেরি হয়;
         # চূড়ান্ত design একই, শুধু প্রাথমিক fade-in নেই)
         _webp = (r'\2home-cover-480.webp 480w, \2home-cover-640.webp 640w, '
-                 r'\2home-cover-960.webp 960w, \2home-cover-1200.webp 1200w')
+                 r'\2home-cover-768.webp 768w, \2home-cover-960.webp 960w, '
+                 r'\2home-cover-1200.webp 1200w')
+        # Mobile LCP (2026-12-28, PSI LCP 5.3s): sizes মোবাইলে 300px
+        # ধরলে DPR-সহ ~768w variant নামে (25KB), 1200w (58KB) নয় —
+        # 412px স্ক্রিনে 768px ছবি 1.86x density, চোখে পার্থক্য নেই।
         txt = re.sub(r'(<img id="heroPhotoA" src="((?:\.\./)?images/)home-cover\.jpg")'
                      r'(?:\s+(?:class="on"|srcset="[^"]*"|sizes="[^"]*"))*',
-                     r'\1 class="on" srcset="' + _webp + r'" sizes="100vw"', txt)
-        txt = re.sub(r'<link rel="preload" as="image" href="((?:\.\./)?images/)home-cover(?:-640)?\.(?:jpg|webp)"[^>]*>',
-                     r'<link rel="preload" as="image" type="image/webp" href="\1home-cover-640.webp" imagesrcset="\1home-cover-480.webp 480w, \1home-cover-640.webp 640w, \1home-cover-960.webp 960w, \1home-cover-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">', txt)
+                     r'\1 class="on" srcset="' + _webp +
+                     r'" sizes="(max-width: 768px) 300px, 100vw"', txt)
+        txt = re.sub(r'<link rel="preload" as="image"(?:\s+type="image/webp")? href="((?:\.\./)?images/)home-cover(?:-\d+)?\.(?:jpg|webp)"[^>]*>',
+                     r'<link rel="preload" as="image" type="image/webp" href="\1home-cover-768.webp" imagesrcset="\1home-cover-480.webp 480w, \1home-cover-640.webp 640w, \1home-cover-768.webp 768w, \1home-cover-960.webp 960w, \1home-cover-1200.webp 1200w" imagesizes="(max-width: 768px) 300px, 100vw" fetchpriority="high">', txt)
         # hero preload head-এর শুরুতে (CSS/font-এর আগে আবিষ্কার)
         _pm = re.search(r'<link rel="preload" as="image"[^>]*home-cover[^>]*>', txt)
         if _pm and '<head' in txt:
@@ -6941,7 +6988,34 @@ def seo_finalize(posts):
         txt = txt.replace('src="images/poster-sample-sajek.jpg" alt="সাজেক ভ্যালির নমুনা পোস্টার কার্ড"',
                           'src="images/home-cover.jpg" alt="কক্সবাজারের নমুনা পোস্টার কার্ড"')
         txt = txt.replace('<img class="grade-mock-photo" src="images/home-cover.jpg"',
-                          '<img class="grade-mock-photo" src="images/home-cover-640.jpg"')
+                          '<img class="grade-mock-photo" src="images/home-cover-640.webp"')
+        # Image delivery (PSI 2026-12-28): ভারী local ছবির WebP variant —
+        # design/ছবি একই, শুধু ফাইল ছোট। ?width=480 local ফাইলে কাজ
+        # করে না (পুরো 303KB নামত), তাই আসল ছোট variant বসানো হলো।
+        txt = txt.replace('<img class="poster-mock-photo" src="images/home-cover.jpg"',
+                          '<img class="poster-mock-photo" src="images/home-cover-640.webp"')
+        txt = txt.replace('src="images/home-cover-640.jpg"',
+                          'src="images/home-cover-640.webp"')
+        txt = txt.replace('src="../images/home-cover-640.jpg"',
+                          'src="../images/home-cover-640.webp"')
+        txt = re.sub(r'(<img[^>]*src=")(?:\.\./|/)?images/habib-brand-blue-bg\.jpg\?width=480"',
+                     r'\g<1>/images/habib-brand-blue-bg-480.webp"', txt)
+        txt = re.sub(r'(<img[^>]*src=")(?:\.\./|/)?images/habib-brand-blue-bg\.jpg"',
+                     r'\g<1>/images/habib-brand-blue-bg-768.webp"', txt)
+        txt = re.sub(r'(<img[^>]*src=")(?:\.\./|/)?images/covers/simanto-zero-point-stholbondor\.jpg\?width=480"',
+                     r'\g<1>/images/covers/simanto-zero-point-stholbondor-480.webp"', txt)
+        # সব local cover কার্ড: ?width=480 local ফাইলে কাজ করে না, তাই
+        # তৈরি 480w WebP variant (53টা cover, গড়ে ~70KB -> ~8KB)
+        txt = re.sub(r'(<img[^>]*src=")(?:\.\./|/)?(images/covers/[A-Za-z0-9_-]+)\.jpg\?width=480"',
+                     r'\g<1>/\g<2>-480.webp"', txt)
+        # মক/ফুটার লোগো PNG-এর বদলে WebP (একই লোগো, 61KB -> 16/36KB)
+        txt = re.sub(r'(<img class="(?:poster|grade)-mock-logo" src="(?:\.\./)?images/)logo-transparent-610\.png"',
+                     r'\g<1>logo-transparent-320.webp"', txt)
+        txt = re.sub(r'<img src="((?:\.\./)?images/)logo-transparent-610\.png\?v=[^"]*"'
+                     r'(?=[^>]*width="305"[^>]*loading="lazy")',
+                     r'<img src="\g<1>logo-transparent-610.webp" '
+                     r'srcset="\g<1>logo-transparent-320.webp 320w, '
+                     r'\g<1>logo-transparent-610.webp 610w" sizes="170px"', txt)
         # স্কোর ফিক্স 2026-12-22: ভারী তালিকা-পেজে JS চালু হওয়ার আগেই
         # বাড়তি কার্ড লুকানো — নইলে explore-এ ৪৩৮, train/bus-এ সব কার্ড
         # একবার রেন্ডার হয়ে তারপর JS লুকায় (মোবাইলে ধীর + লেআউট লাফ)।
@@ -7152,7 +7226,7 @@ def seo_finalize(posts):
         txt = re.sub(r'<script type="text/plain" data-lazy-src="([^"]+)"[^>]*></script>', _dedupe_lazy, txt)
         # হোমপেজ স্মার্ট-টুলস ব্যানার: 1200px-এর বদলে 640px কপি (মোবাইলে হালকা)
         txt = txt.replace('<img src="images/home-cover.jpg" alt="কক্সবাজার সমুদ্র সৈকত — স্মার্ট ভ্রমণ টুলস"',
-                          '<img src="images/home-cover-640.jpg" alt="কক্সবাজার সমুদ্র সৈকত — স্মার্ট ভ্রমণ টুলস"')
+                          '<img src="images/home-cover-640.webp" alt="কক্সবাজার সমুদ্র সৈকত — স্মার্ট ভ্রমণ টুলস"')
         # ভারী পেজ হালকা: ট্যাগের মাঝের newline/indent বাদ (script/style/
         # pre/textarea-র ভেতরে হাত নয়; লেখার মাঝের space অপরিবর্তিত)
         if "<pre" not in txt and "<textarea" not in txt:
@@ -7633,8 +7707,10 @@ def main():
         urls += [f"{base}/divisions/{f.stem}" for f in sorted((ROOT / "divisions").glob("*.html")) if f.name != "index.html"]
     if (ROOT / "en").exists():
         urls.append(f"{base}/en/")
+        # English profile/search sitemap-এ থাকবে (index হবে, user
+        # 2026-12-28); বাংলা profile/search আগের মতোই বাইরে।
         urls += [f"{base}/en/{f.stem}" for f in sorted((ROOT / "en").glob("*.html"))
-                 if f.name not in ("index.html", "404.html", "profile.html", "search.html")]
+                 if f.name not in ("index.html", "404.html")]
     if (ROOT / "smart-tools").exists():
         urls += [f"{base}/smart-tools/{f.stem}" for f in sorted((ROOT / "smart-tools").glob("*.html")) if f.name != "index.html"]
     urls.append(f"{base}/posts/")

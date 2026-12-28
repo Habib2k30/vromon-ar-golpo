@@ -35,6 +35,13 @@
   function setLang(lang) {
     try { localStorage.setItem(KEY, lang); } catch (e) {}
     if (lang === "en") setCookie("/bn/en"); else { clearCookie(); setCookie("/bn/bn"); }
+    /* English পেজে বাংলা বেছে নিলে একই পেজের বাংলা সংস্করণে যাও
+       (শুধু reload করলে static English পেজই থেকে যেত) */
+    if (lang === "bn" && /^\/en(\/|$)/.test(location.pathname)) {
+      var p = location.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+      location.href = p + location.search + location.hash;
+      return;
+    }
     location.reload();
   }
   function mark() {
@@ -86,6 +93,18 @@
         if (lang !== current()) setLang(lang);
       });
     });
+    /* মেনুর "🌐 English" জাতীয় /en/ লিংকে নিজে click করা মানেই
+       স্পষ্ট English পছন্দ — vag-lang=en বসে, যাতে বাংলাদেশ থেকে
+       খুললেও বাংলা redirect তাকে ফেরত না পাঠায় (2026-12-28)। */
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.getAttribute("href"), location.href);
+        if (u.origin === location.origin && /^\/en(\/|$)/.test(u.pathname))
+          localStorage.setItem(KEY, "en");
+      } catch (e) {}
+    }, true);
     /* শুধু English বেছে নেওয়া থাকলেই Google Translate লোড হবে — বাংলায় পেজ হালকা থাকে।
        অডিট ২০২৬-১২-২৫: googtrans কুকি সম্মতির আগে বসে না — /en/ পেজে
        en-auto.js সম্মতি (accepted) বা স্পষ্ট "Translate this page" চাপের

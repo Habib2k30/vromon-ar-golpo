@@ -114,6 +114,7 @@ def district_card_image(slug):
         _page_html = page.read_text(encoding="utf-8")
         imgs = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', _page_html)
                 if "logo" not in u and "avatar" not in u
+                and "facebook.com/tr" not in u and not u.startswith("data:")
                 and not u.lower().split("?")[0].endswith(".svg")]
         if imgs:
             # ধার করা কভারের ক্রেডিট হারাবে না (audit 2026-12-26): জেলা
