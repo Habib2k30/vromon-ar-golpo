@@ -407,6 +407,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
           <input id="apPostSearch" type="search" placeholder="পোস্ট খুঁজুন (নাম/জেলা/slug)…">
           <select id="apPostCat" aria-label="ক্যাটাগরি"></select>
           <select id="apPostDist" aria-label="জেলা"></select>
+          <select id="apPostStatus" aria-label="অবস্থা">
+            <option value="">সব অবস্থা</option>
+            <option value="live">🚀 লাইভ</option>
+            <option value="draft">📝 ড্রাফট</option>
+            <option value="schedule">🕐 শিডিউল</option>
+          </select>
         </div>
         <p class="ap-note" id="apPostCount"></p>
         <div id="apPostList"></div>
@@ -835,6 +841,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
 <script src="../js/admin-ratings.js?v=20261227enproper2"></script>
 <script src="../js/admin-tools.js?v=20261227enproper2"></script>
 <script src="../js/admin-popups.js?v=20261227enproper2"></script>
-<script src="../js/admin-panel.js?v=20261227enproper2"></script>
+<script src="../js/admin-panel.js?v=20261228statusfilter"></script>
 </body>
 </html>

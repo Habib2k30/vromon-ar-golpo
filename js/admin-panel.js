@@ -301,7 +301,12 @@
     loadScheduledPosts();
     var q = ($("apPostSearch").value || "").trim().toLowerCase();
     var cat = $("apPostCat").value, dist = $("apPostDist").value;
+    var status = ($("apPostStatus") || {}).value || "";
+    var nowF = PE.nowDhaka();
     var posts = (window.ADMIN_POSTS || []).filter(function (p) {
+      var st = String(p.draft) === "true" ? "draft"
+        : (p.published && p.published.slice(0, 16) > nowF ? "schedule" : "live");
+      if (status && st !== status) return false;
       if (cat && p.category !== cat) return false;
       if (dist && p.district !== dist) return false;
       if (q && (p.title + " " + p.slug + " " + (p.district || "")).toLowerCase().indexOf(q) === -1) return false;
@@ -1375,6 +1380,7 @@
     $("apPostSearch").addEventListener("input", renderPosts);
     $("apPostCat").addEventListener("change", renderPosts);
     $("apPostDist").addEventListener("change", renderPosts);
+    if ($("apPostStatus")) $("apPostStatus").addEventListener("change", renderPosts);
     $("apNewPostBtn").addEventListener("click", function () {
       fillEditor({ category: "ভ্রমণ টিপস", body: PE.STARTER_BODY }, "", "");
       showTab("editor"); $("apTitle").focus();
