@@ -6408,7 +6408,7 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261227enproper2", txt)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261228pixel1", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -6526,6 +6526,12 @@ def seo_finalize(posts):
                 _key = _tag.split('"')[1] if 'property=' not in _tag else _tag.split('"')[1]
                 if not re.search(r'<meta (?:name|property)="' + re.escape(_key) + r'" content="[^"]*">', txt):
                     txt = txt.replace("</head>", _tag + "\n</head>", 1)
+        # Meta Pixel: সব পেজে (admin/login বাদে), GA4-এর মতোই
+        # কুকি সম্মতি মেনে নিলেই fbevents.js async লোড হয়
+        if (path not in ("/admin", "/en/admin", "/login", "/en/login")
+                and "3035443193460767" not in txt and "</head>" in txt):
+            _px = """<script>window.__vrgLoadPixel=function(){if(window.__vrgPixelLoaded)return;window.__vrgPixelLoaded=true;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','3035443193460767');fbq('track','PageView');};try{var __vrgConsentPx=JSON.parse(localStorage.getItem('vrg-cookie-consent')||'null');if(__vrgConsentPx&&__vrgConsentPx.choice==='accepted')window.__vrgLoadPixel();}catch(e){}</script>\n"""
+            txt = txt.replace("</head>", _px + "</head>", 1)
         # English পেজে GA4 (বাংলা পেজের মতোই কুকি সম্মতির পর)
         if path.startswith("/en") and "G-2X0JY0Y4BD" not in txt:
             _ga = """<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});window.__vrgLoadGA=function(){if(window.__vrgGALoaded)return;window.__vrgGALoaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2X0JY0Y4BD';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-2X0JY0Y4BD');};try{var __vrgConsent=JSON.parse(localStorage.getItem('vrg-cookie-consent')||'null');if(__vrgConsent&&__vrgConsent.choice==='accepted')window.__vrgLoadGA();}catch(e){}</script>\n"""

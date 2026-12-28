@@ -567,6 +567,29 @@ GA4_SNIPPET = """<!-- Google tag (gtag.js) — কুকি সম্মতি�
   } catch (e) {}
 </script>"""
 
+# Meta Pixel: GA4-এর মতোই কুকি সম্মতি মেনে নিলেই লোড হয়
+# (js/cookie-consent.js)। আগে মেনে নেওয়া থাকলে সঙ্গে সঙ্গে লোড হয়।
+# fbevents.js async, render-blocking নয়।
+META_PIXEL_ID = "3035443193460767"
+META_PIXEL_SNIPPET = """<!-- Meta Pixel — কুকি সম্মতির পরেই লোড হয় -->
+<script>
+  window.__vrgLoadPixel = function(){
+    if (window.__vrgPixelLoaded) return;
+    window.__vrgPixelLoaded = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+    (window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '3035443193460767');
+    fbq('track', 'PageView');
+  };
+  try {
+    var __vrgConsentPx = JSON.parse(localStorage.getItem('vrg-cookie-consent') || 'null');
+    if (__vrgConsentPx && __vrgConsentPx.choice === 'accepted') window.__vrgLoadPixel();
+  } catch (e) {}
+</script>"""
+
 OG_FALLBACK = SITE + "/images/logo.png"
 
 def og_image_url(image):
@@ -610,6 +633,7 @@ def seo_tags(title, desc, url, og_type="website", jsonld=None, image=None, robot
         tags.append('<script type="application/ld+json">'
                     + _json.dumps(jsonld, ensure_ascii=False) + "</script>")
     tags.append(GA4_SNIPPET)
+    tags.append(META_PIXEL_SNIPPET)
     return "\n".join(tags)
 
 def breadcrumb_ld(items):
