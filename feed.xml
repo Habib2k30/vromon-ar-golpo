@@ -11,7 +11,18 @@
     <title>ভ্রমণ আর গল্প</title>
     <link>https://vromonargolpo.com/</link>
   </image>
-  <lastBuildDate>Mon, 28 Dec 2026 04:00:00 +0600</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0600</lastBuildDate>
+  <item>
+    <title>সীমান্ত জিরো পয়েন্ট ও স্থলবন্দর ভ্রমণ: কোথায় যাবেন, কী নিয়ম মানবেন</title>
+    <link>https://vromonargolpo.com/posts/simanto-zero-point-stholbondor</link>
+    <guid isPermaLink="true">https://vromonargolpo.com/posts/simanto-zero-point-stholbondor</guid>
+    <pubDate>Mon, 28 Dec 2026 12:00:00 +0600</pubDate>
+    <dc:creator>মোঃ আহসান হাবিব ইমন</dc:creator>
+    <category>ভ্রমণ টিপস</category>
+    <description>বাংলাবান্ধা, তামাবিল, বেনাপোল, হিলি ও আখাউড়া—জিরো পয়েন্ট দেখার নিয়ম, পরিচয়পত্র ও বিজিবির নির্দেশনা।</description>
+    <enclosure url="https://vromonargolpo.com/images/covers/simanto-zero-point-stholbondor.jpg?width=480" type="image/jpeg"/>
+    <media:content url="https://vromonargolpo.com/images/covers/simanto-zero-point-stholbondor.jpg?width=480" medium="image" type="image/jpeg"/>
+  </item>
   <item>
     <title>ঐতিহাসিক রেলস্টেশন ও রেলপথ: দর্শনা–জগতি থেকে হার্ডিঞ্জ ব্রিজ</title>
     <link>https://vromonargolpo.com/posts/oithihasik-rail-station-railpath</link>
@@ -583,18 +594,6 @@
     <description>মেহেরপুরের পার্ক: শহরের শিশু পার্ক, মুজিবনগর অনন্যা পার্ক ও আম্রকাননের স্মৃতিসৌধ এলাকা — কী দেখবেন, সেরা সময়, কীভাবে যাবেন ও আনুমানিক খরচ।</description>
     <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Mujibnagar_Memorial_march_2023.jpg?width=480" type="image/jpeg"/>
     <media:content url="https://commons.wikimedia.org/wiki/Special:FilePath/Mujibnagar_Memorial_march_2023.jpg?width=480" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>চুয়াডাঙ্গার পার্ক ও বিনোদনকেন্দ্র — পুলিশ পার্কসহ: যাতায়াত ও খরচ</title>
-    <link>https://vromonargolpo.com/posts/chuadanga-parks</link>
-    <guid isPermaLink="true">https://vromonargolpo.com/posts/chuadanga-parks</guid>
-    <pubDate>Wed, 16 Dec 2026 19:44:00 +0600</pubDate>
-    <dc:creator>মোঃ আহসান হাবিব ইমন</dc:creator>
-    <category>দর্শনীয় স্থান</category>
-    <category>চুয়াডাঙ্গা</category>
-    <description>চুয়াডাঙ্গার পার্ক: মাথাভাঙ্গা নদীর পাড়ে পুলিশ পার্ক, ফেরিঘাট রোডের শিশু স্বর্গ ও দামুড়হুদার ডিসি ইকো পার্ক — কী দেখবেন, সেরা সময়, কীভাবে যাবেন ও আনুমানিক খরচ।</description>
-    <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Mathabhanga_Bridge_(cropped).jpg?width=480" type="image/jpeg"/>
-    <media:content url="https://commons.wikimedia.org/wiki/Special:FilePath/Mathabhanga_Bridge_(cropped).jpg?width=480" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

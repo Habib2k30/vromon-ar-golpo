@@ -41,6 +41,33 @@
     if (__vrgConsent && __vrgConsent.choice === 'accepted') window.__vrgLoadGA();
   } catch (e) {}
 </script>
+<!-- Auto UTM: share link-e utm jog + facebook/instagram theke ele source chena (2026-12-28) -->
+<script>
+(function(){try{
+var u=new URL(location.href);
+if(!u.searchParams.get('utm_source')){
+  var src='',med='referral',r=document.referrer||'';
+  if(u.searchParams.get('fbclid')){src='facebook';med='paid_social';}
+  else if(/facebook\.com|fb\.com|fb\.watch/.test(r))src='facebook';
+  else if(/instagram\.com/.test(r))src='instagram';
+  else if(/whatsapp\.com|wa\.me/.test(r))src='whatsapp';
+  else if(/youtube\.com|youtu\.be/.test(r))src='youtube';
+  else if(/tiktok\.com/.test(r))src='tiktok';
+  else if(/t\.me|telegram\.org/.test(r))src='telegram';
+  if(src){u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium',med);
+    history.replaceState(null,'',u.pathname+'?'+u.searchParams.toString()+u.hash);}
+}
+function addUtm(href,source){try{var x=new URL(href);if(!x.searchParams.get('utm_source')){x.searchParams.set('utm_source',source);x.searchParams.set('utm_medium','share');}return x.toString();}catch(e){return href;}}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('a[href*="facebook.com/sharer"]').forEach(function(a){
+    try{var x=new URL(a.href);var t=x.searchParams.get('u');if(t){x.searchParams.set('u',addUtm(t,'facebook'));a.href=x.toString();}}catch(e){}});
+  document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com"]').forEach(function(a){
+    try{var x=new URL(a.href);var t=x.searchParams.get('text')||'';
+      t=t.replace(/https?:\/\/[^\s]+/g,function(m){return addUtm(m,'whatsapp');});
+      x.searchParams.set('text',t);a.href=x.toString();}catch(e){}});
+});
+}catch(e){}})();
+</script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?

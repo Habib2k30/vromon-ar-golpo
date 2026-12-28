@@ -3,7 +3,7 @@
 # প্রতিটি পোস্ট তার ক্যাটাগরির পেজে নিজে নিজে বসে যায়।
 import collections, hashlib, html, json, os, pathlib, re, shutil, sys, unicodedata
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url, strip_md_links, refresh_district_post_sections, toc_sidebar, district_english, district_aliases_en
+from build_districts import ROOT, SITE, ORG, header, footer, md_to_html, seo_tags, breadcrumb_ld, district_card_image, card_img_url, strip_md_links, refresh_district_post_sections, toc_sidebar, district_english, district_aliases_en, UTM_AUTO_SNIPPET
 from build_hotel_posts import load_hotels, normalize_tel, english_name, hotel_anchor
 from build_divisions import refresh_division_pages
 
@@ -6539,6 +6539,9 @@ def seo_finalize(posts):
                                  _px, txt, count=1, flags=re.S)
             elif "3035443193460767" not in txt:
                 txt = txt.replace("</head>", _px + "</head>", 1)
+        # Auto UTM (2026-12-28): share link + social referrer chena
+        if "Auto UTM" not in txt and "</head>" in txt:
+            txt = txt.replace("</head>", UTM_AUTO_SNIPPET + "\n</head>", 1)
         # English পেজে GA4 (বাংলা পেজের মতোই কুকি সম্মতির পর)
         if path.startswith("/en") and "G-2X0JY0Y4BD" not in txt:
             _ga = """<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});window.__vrgLoadGA=function(){if(window.__vrgGALoaded)return;window.__vrgGALoaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2X0JY0Y4BD';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-2X0JY0Y4BD');};try{var __vrgConsent=JSON.parse(localStorage.getItem('vrg-cookie-consent')||'null');if(__vrgConsent&&__vrgConsent.choice==='accepted')window.__vrgLoadGA();}catch(e){}</script>\n"""

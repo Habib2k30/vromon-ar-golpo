@@ -82,6 +82,7 @@
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
       var url = window.location.href.split("#")[0];
+      try { var _u = new URL(url); if (!_u.searchParams.get("utm_source")) { _u.searchParams.set("utm_source", "copy"); _u.searchParams.set("utm_medium", "share"); url = _u.toString(); } } catch (e) {}
       var done = function () {
         var old = copyBtn.textContent;
         copyBtn.textContent = "✓";
