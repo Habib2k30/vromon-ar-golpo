@@ -7111,6 +7111,9 @@ def seo_finalize(posts):
 REDIRECT_PAGES = {
     "en/smart-tools/index.html": "/en/smart-tools",
     "en/districtsdistricts/munshiganj.html": "/en/districts/munshiganj",
+    # GSC 404 (2026-12-28): একই পুরোনো ভুল-relative-link প্যাটার্ন
+    "en/districtsdistricts/bandarban.html": "/en/districts/bandarban",
+    "en/districts/.districts/rajbari.html": "/en/districts/rajbari",
     # trailing-slash ঠিকানা (audit 2026-12-25): /smart-tools/ ইত্যাদি
     # 404 না হয়ে canonical পেজে যাবে
     "smart-tools/index.html": "/smart-tools",
@@ -7467,10 +7470,20 @@ def main():
 <a class="btn" href="{SITE}/train">🚆 ট্রেনের তথ্য</a>
 <a class="btn" href="{SITE}/bus">🚌 বাস খুঁজুন</a></p>
 </div></section>"""
+    # পুরোনো ভুল ঠিকানা (GSC 404, 2026-12-28) 404 পেজ থেকেই সঠিক
+    # পেজে পাঠানো — .districts-এর মতো hidden-path redirect ফাইল
+    # deploy artifact-এ বাদ পড়লেও এটি কাজ করবে
+    _nf_redirect = ("<script>(function(){var p=location.pathname,"
+                    "m=p.match(/^\\/en\\/districtsdistricts\\/([a-z-]+)\\/?$/)"
+                    "||p.match(/^\\/en\\/districts\\/\\.districts\\/([a-z-]+)\\/?$/);"
+                    "if(m){location.replace('/en/districts/'+m[1]+location.search+location.hash);return;}"
+                    "if(p==='/en/smart-tools/'){location.replace('/en/smart-tools'+location.search+location.hash);}"
+                    "})();</script>")
     (ROOT / "404.html").write_text(
         shell("পেজটি পাওয়া যায়নি (404)", "এই ঠিকানায় কোনো পেজ নেই — ভ্রমণ আর গল্পের হোমপেজ, জেলা গাইড ও জনপ্রিয় পোস্ট দেখুন।",
               _nf, prefix=SITE + "/", current="", canonical=SITE + "/404",
-              og_type="website", robots="noindex,follow"), encoding="utf-8")
+              og_type="website", robots="noindex,follow",
+              extra_head=_nf_redirect), encoding="utf-8")
 
     # sitemap — সব পেজ, clean URL
     base = SITE
