@@ -5,7 +5,7 @@ district: ""
 date: 2026-12-28
 published: "2026-12-28T12:20"
 description: "মোঃ আহসান হাবিব ইমন — ২০১২ সাল থেকে ভ্রমণ, বাংলাদেশের সব ৬৪ জেলা ও ভারত ভ্রমণ, আর ভ্রমণ আর গল্প ওয়েবসাইটের প্রতিষ্ঠাতা।"
-cover: "images/habib-brand-blue-bg.jpg"
+cover: "/images/habib-brand-blue-bg.jpg"
 cover_credit: "মোঃ আহসান হাবিব ইমন — নিজস্ব ছবি"
 popular: false
 draft: false

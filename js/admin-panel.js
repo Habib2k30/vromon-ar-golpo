@@ -301,7 +301,7 @@
     loadScheduledPosts();
     var q = ($("apPostSearch").value || "").trim().toLowerCase();
     var cat = $("apPostCat").value, dist = $("apPostDist").value;
-    var status = ($("apPostStatus") || {}).value || "";
+    var status = window.__apStatus || "";
     if (/ড্রাফট/.test(status)) status = "draft";
     else if (/শিডিউল/.test(status)) status = "schedule";
     else if (/লাইভ/.test(status)) status = "live";
@@ -1383,12 +1383,14 @@
     $("apPostSearch").addEventListener("input", renderPosts);
     $("apPostCat").addEventListener("change", renderPosts);
     $("apPostDist").addEventListener("change", renderPosts);
-    if ($("apPostStatus")) {
-      $("apPostStatus").addEventListener("change", renderPosts);
-      $("apPostStatus").addEventListener("input", renderPosts);
-    }
-    document.addEventListener("change", function (ev) {
-      if (ev.target && ev.target.id === "apPostStatus") renderPosts();
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("[data-ap-status]");
+      if (!b) return;
+      window.__apStatus = b.getAttribute("data-ap-status") || "";
+      document.querySelectorAll("[data-ap-status]").forEach(function (x) {
+        x.classList.toggle("ap-btn-ghost", x !== b);
+      });
+      renderPosts();
     });
     $("apNewPostBtn").addEventListener("click", function () {
       fillEditor({ category: "ভ্রমণ টিপস", body: PE.STARTER_BODY }, "", "");
