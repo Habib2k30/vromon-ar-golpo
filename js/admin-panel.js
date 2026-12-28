@@ -302,6 +302,9 @@
     var q = ($("apPostSearch").value || "").trim().toLowerCase();
     var cat = $("apPostCat").value, dist = $("apPostDist").value;
     var status = ($("apPostStatus") || {}).value || "";
+    if (/ড্রাফট/.test(status)) status = "draft";
+    else if (/শিডিউল/.test(status)) status = "schedule";
+    else if (/লাইভ/.test(status)) status = "live";
     var nowF = PE.nowDhaka();
     var posts = (window.ADMIN_POSTS || []).filter(function (p) {
       var st = String(p.draft) === "true" ? "draft"
