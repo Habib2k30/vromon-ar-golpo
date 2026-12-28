@@ -6317,12 +6317,12 @@ SECURITY_META = (
     '<meta name="referrer" content="strict-origin-when-cross-origin">\n'
     '<meta http-equiv="Content-Security-Policy" content="'
     "default-src 'self' https: data: blob:; "
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; "
-    "style-src 'self' 'unsafe-inline' https:; "
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://www.gstatic.com https://translate.google.com https://www.google.com; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "img-src 'self' https: data: blob:; "
-    "font-src 'self' https: data:; "
+    "font-src 'self' https://fonts.gstatic.com data:; "
     "connect-src 'self' https: wss:; "
-    "frame-src 'self' https:; "
+    "frame-src 'self' https://www.google.com https://www.youtube.com https://www.facebook.com https://translate.google.com; "
     "media-src 'self' https: data: blob:; "
     "worker-src 'self' blob:; "
     "manifest-src 'self'; "
@@ -6530,7 +6530,7 @@ def seo_finalize(posts):
         # (admin/login বাদে)। পুরোনো consent-gated snippet থাকলে
         # বদলে দিই, না থাকলে বসাই। GA4 consent আচরণ অপরিবর্তিত।
         if path not in ("/admin", "/en/admin", "/login", "/en/login") and "</head>" in txt:
-            _px = """<!-- Meta Pixel --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','3035443193460767');fbq('track','PageView');</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3035443193460767&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel -->\n"""
+            _px = """<!-- Meta Pixel --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','3035443193460767');fbq('track','PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" aria-hidden="true" src="https://www.facebook.com/tr?id=3035443193460767&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel -->\n"""
             if "__vrgLoadPixel" in txt:
                 txt = re.sub(r"<!-- Meta Pixel[^>]*-->\s*<script>.*?__vrgLoadPixel.*?</script>\s*",
                              _px, txt, count=1, flags=re.S)
@@ -6542,6 +6542,11 @@ def seo_finalize(posts):
         # Auto UTM (2026-12-28): share link + social referrer chena
         if "Auto UTM" not in txt and "</head>" in txt:
             txt = txt.replace("</head>", UTM_AUTO_SNIPPET + "\n</head>", 1)
+        # Pixel noscript img alt (audit 2026-12-28): decorative
+        txt = txt.replace('<noscript><img height="1" width="1" style="display:none"\nsrc="https://www.facebook.com/tr?',
+                          '<noscript><img height="1" width="1" style="display:none" alt="" aria-hidden="true"\nsrc="https://www.facebook.com/tr?')
+        txt = txt.replace('<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?',
+                          '<noscript><img height="1" width="1" style="display:none" alt="" aria-hidden="true" src="https://www.facebook.com/tr?')
         # English পেজে GA4 (বাংলা পেজের মতোই কুকি সম্মতির পর)
         if path.startswith("/en") and "G-2X0JY0Y4BD" not in txt:
             _ga = """<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});window.__vrgLoadGA=function(){if(window.__vrgGALoaded)return;window.__vrgGALoaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2X0JY0Y4BD';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-2X0JY0Y4BD');};try{var __vrgConsent=JSON.parse(localStorage.getItem('vrg-cookie-consent')||'null');if(__vrgConsent&&__vrgConsent.choice==='accepted')window.__vrgLoadGA();}catch(e){}</script>\n"""

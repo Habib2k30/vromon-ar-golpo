@@ -582,7 +582,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
 fbq('init', '3035443193460767');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
+<noscript><img height="1" width="1" style="display:none" alt="" aria-hidden="true"
 src="https://www.facebook.com/tr?id=3035443193460767&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->"""
 

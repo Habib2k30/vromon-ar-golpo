@@ -1662,6 +1662,12 @@ def _pattern_en(core):
 
     জায়গার নাম অভিধানে পুরোপুরি English না হলে None — তখন guard
     মূল বাংলাই রাখে, "How to get there from <বাংলা নাম>" হয় না।"""
+    # ৪৮৫টি প্রশ্নের ব্যাংক (সংখ্যা বদলায়) -> 485-question bank
+    m = re.fullmatch(r"([\d০-৯]+)টি প্রশ্নের ব্যাংক", core)
+    if m:
+        return f"{m.group(1).translate(BN_DIGITS)}-question bank"
+    if core in ("ক", "খ", "গ", "ঘ"):
+        return {"ক": "A", "খ": "B", "গ": "C", "ঘ": "D"}[core]
     # ঢাকা থেকে সাজেক যাওয়ার উপায় -> How to get to Sajek from Dhaka
     m = re.fullmatch(r"(.+?)\s+থেকে\s+(.+?)\s+(?:যাওয়ার উপায়|কীভাবে যাবেন\??)", core)
     if m:
@@ -2706,6 +2712,7 @@ def _proper_en_cleanup(s):
     # call-number sentences: "… 102 on the number Call" -> "… Call 102"
     out = re.sub(r"(\d[\d/]*)\s+on the number Call\b", r"Call \1", out)
     out = _EN_TOKEN_RE.sub(lambda m: _EN_CLEAN_TOKENS[m.group(1)], out)
+    out = re.sub(r"\b(\d+) Proshner Bjangk\b", r"\1-question bank", out)
     out = out.replace("Jemon:", "e.g.").replace("Jemon", "e.g.")
     out = re.sub(r"\bverify do\b", "verify", out)
     out = re.sub(r"\bchoice do\b", "choose", out)
@@ -2891,7 +2898,7 @@ _STATIC_EN_TITLES = {
     "food-map.html": "Food Map — Famous Food of 64 Districts | Vromon Ar Golpo",
     "food.html": "Famous Food of Bangladesh by District | Vromon Ar Golpo",
     "gallery.html": "Photo Gallery | Vromon Ar Golpo",
-    "hotels.html": "Hotels & Resorts in 64 Districts — Phone & Rates | Vromon Ar Golpo",
+    "hotels.html": "Hotels in 64 Districts — Phone & Rates | Vromon Ar Golpo",
     "launch.html": "Launch Routes from Dhaka — Fares & Times | Vromon Ar Golpo",
     "map.html": "Map of Bangladesh — Districts & Places | Vromon Ar Golpo",
     "photocard.html": "Travel Poster Card Maker — Your Photo, HD PNG | Vromon Ar Golpo",
@@ -2983,7 +2990,8 @@ def english_title(bn_rel):
         return _STATIC_EN_TITLES[bn_rel]
     if bn_rel.startswith("districts/") and bn_rel.endswith(".html"):
         name = _slug_title(bn_rel[len("districts/"):-5])
-        return f"{name} District Travel Guide — Places, Hotels & Transport"
+        t = f"{name} District Travel Guide — Places, Hotels & Transport"
+        return t if len(t) <= 68 else f"{name} District Guide — Places & Hotels"
     if bn_rel.startswith("divisions/") and bn_rel.endswith(".html"):
         name = _slug_title(bn_rel[len("divisions/"):-5])
         return f"{name} Division Travel Guide — Districts & Places"
@@ -2993,7 +3001,10 @@ def english_title(bn_rel):
     if bn_rel.startswith("posts/") and bn_rel.endswith(".html"):
         slug = bn_rel[len("posts/"):-5]
         if slug in _POST_EN_TITLES:
-            return _POST_EN_TITLES[slug]
+            t = _POST_EN_TITLES[slug]
+            if len(t) > 68 and " — " in t:
+                t = t.split(" — ")[0] + " — Travel Guide & Costs"
+            return t
         if slug.endswith("-travel-guide"):
             return f"{_slug_title(slug[:-13])} Travel Guide — Places, Hotels & Costs"
         if slug.endswith("-hotels"):
@@ -3001,7 +3012,7 @@ def english_title(bn_rel):
         if slug.endswith("-parks"):
             return f"{_slug_title(slug[:-6])} Parks & Recreation — Where to Go & Costs"
         title = f"{_slug_title(slug)} — How to Get There, Costs & What to See"
-        return title if len(title) <= 72 else f"{_slug_title(slug)} — Travel Guide & Costs"
+        return title if len(title) <= 68 else f"{_slug_title(slug)} — Travel Guide & Costs"
     # তালিকার বাইরের যেকোনো পেজেও title/meta পরিষ্কার English হবে,
     # বাংলা-English মেশানো ভাঙা বাক্য নয়
     if bn_rel.endswith(".html"):
