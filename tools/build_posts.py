@@ -1390,6 +1390,107 @@ def search_page():
         encoding="utf-8")
     print("search page: /search?q=")
 
+# বাংলাদেশের ট্রাভেলার hub (2026-12-28): ক্রম আনুমানিক জনপ্রিয়তা অনুযায়ী,
+# আসল ক্রম reaction count দিয়ে js/travelers.js সাজায়।
+TRAVELERS = [
+    ("salahuddin-sumon", "Salahuddin Sumon", "সাংবাদিক থেকে অ্যান্টার্কটিকার গল্পকার"),
+    ("nadir-on-the-go", "Nadir On The Go", "সিনেমাটিক গল্পে দেশ-বিদেশ"),
+    ("mr-mixers-world", "Mr. Mixer's World", "সংস্কৃতি, ইতিহাস আর অজানা তথ্য"),
+    ("md-fizz", "MD Fizz", "সহজ ভঙ্গিতে গ্রাম আর প্রকৃতি"),
+    ("rk-sohan", "RK Sohan", "বিশ্বভ্রমণ আর মানুষের জীবন"),
+    ("petuk-couple", "Petuk Couple", "খাবার আর ভ্রমণ একসাথে"),
+    ("travel-with-shishir-deb", "Travel With Shishir Deb", "অ্যাডভেঞ্চার ভ্রমণ"),
+    ("bd-travellers", "BD Travellers", "বাংলাদেশ ঘোরার গাইড"),
+    ("jannat-lunatic-traveler", "Jannat The Lunatic Traveler", "একা ঘোরার সাহসী গল্প"),
+    ("mohsin-ul-hakim", "Mohsin ul Hakim", "সুন্দরবন আর উপকূলের গল্প"),
+    ("tiham-traveler", "Tiham Traveler", "দেশ-বিদেশের ভ্রমণ ভ্লগ"),
+    ("labib-hossain-joy", "Labib Hossain Joy", "ভ্রমণ আর জীবনযাপনের ভ্লগ"),
+    ("on-the-way-traveler", "On The Way", "পথে পথে বাংলাদেশ"),
+    ("travel-with-naimur", "Travel with Naimur", "বাজেটে দেশ ঘোরা"),
+    ("gowild-traveler", "GoWild", "প্রকৃতি আর বন্যপ্রাণীর খোঁজে"),
+    ("nomadic-bangladesh", "Nomadic Bangladesh", "অচেনা বাংলাদেশের খোঁজে"),
+    ("the-bd-traveller", "The BD Traveller", "জেলা ধরে ধরে ঘোরা"),
+    ("boni-amin-traveler", "Boni Amin", "গ্রামবাংলার পথে পথে"),
+    ("mr-mrs-world", "Mr & Mrs World", "দুজনে মিলে বিশ্বভ্রমণ"),
+    ("munshi-on-the-spot", "Munshi On The Spot", "মাঠে-ঘাটে সরাসরি গল্প"),
+    ("habib-bangladeshi-traveler", "Habib - The Bangladeshi Traveler", "৬৪ জেলার গাইড নিয়ে ভ্রমণ আর গল্প"),
+]
+
+
+def travelers_page():
+    """বাংলাদেশের ট্রাভেলার hub (/travelers) — কার্ডে ছবি, ৫ রকম
+    reaction (লগইন লাগবে), মোট reaction অনুযায়ী ক্রম বদলায়।"""
+    reactions = [("love", "❤️", "ভালোবাসা"), ("like", "👍", "পছন্দ"),
+                 ("wow", "😮", "অবাক"), ("fire", "🔥", "সেরা"),
+                 ("clap", "👏", "প্রশংসা")]
+    cards = []
+    for i, (slug, name, line) in enumerate(TRAVELERS):
+        cover = ""
+        md = ROOT / "content" / "posts" / f"{slug}.md"
+        if md.exists():
+            head = md.read_text(encoding="utf-8", errors="ignore")[:3000]
+            m = re.search(r'^cover:\s*"?([^"\n]+)"?\s*$', head, re.M)
+            if m:
+                cover = m.group(1).strip()
+        if cover and not cover.startswith(("http://", "https://")):
+            cover = cover.lstrip("./")
+        img = (f'<img src="{html.escape(cover)}" alt="{html.escape(name)}" '
+               f'width="480" height="270" loading="lazy" decoding="async">'
+               if cover else "")
+        btns = "".join(
+            f'<button type="button" class="traveler-react-btn" data-react="{t}" '
+            f'aria-pressed="false" aria-label="{label}">{emoji} '
+            f'<span class="tr-count">০</span></button>'
+            for t, emoji, label in reactions)
+        cards.append(f"""
+<article class="guide-card post-card traveler-card" data-slug="{slug}" data-search="{html.escape((name + ' ' + line).lower())}">
+<a class="guide-thumb traveler-thumb" href="posts/{slug}">{img}<span class="traveler-rank">{bn_num(i + 1)}</span></a>
+<div class="guide-body"><h3>{html.escape(name)}</h3><p>{html.escape(line)}</p>
+<a class="guide-link" href="posts/{slug}">পোস্ট পড়ুন →</a>
+<div class="traveler-reactions"><span class="traveler-all-pill">সব <span data-all-count>০</span></span>{btns}</div>
+</div></article>""")
+    main_html = f"""
+<section class="travelers-hero"><div class="container">
+<p class="breadcrumb"><a href="./">হোম</a> › বাংলাদেশের ট্রাভেলার</p>
+<h1>বাংলাদেশের ট্রাভেলার</h1>
+<p class="travelers-hero-sub">দেশ-বিদেশ ঘুরে গল্প বলা বাংলাদেশের পরিচিত ট্রাভেলাররা এক পেজে — কার্ডে ক্লিক করলেই তাঁর বিস্তারিত পোস্ট খুলবে।</p>
+<span class="travelers-hero-float f1" aria-hidden="true">📍</span>
+<span class="travelers-hero-float f2" aria-hidden="true">🧭</span>
+<span class="travelers-hero-float f3" aria-hidden="true">🗺️</span>
+</div><svg class="travelers-wave" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0,36 C240,4 480,4 720,20 C960,36 1200,30 1440,8 L1440,36 Z" fill="#ffffff"/></svg></section>
+<section class="section"><div class="container">
+<div class="filter-search"><label class="sr-only" for="travelersSearch">ট্রাভেলার খুঁজুন</label>
+<input id="travelersSearch" type="search" placeholder="🔍 ট্রাভেলারের নাম লিখুন…" autocomplete="off"></div>
+<div class="card-grid" id="travelersGrid" style="margin-top:22px">{''.join(cards)}</div>
+</div></section>
+<script src="js/travelers.js?v=20261228travelers1" defer></script>"""
+    desc = ("বাংলাদেশের ট্রাভেলার — Salahuddin Sumon, Nadir On The Go, "
+            "Mr. Mixer's Worldসহ দেশের পরিচিত ট্রাভেল কনটেন্ট ক্রিয়েটরদের "
+            "পরিচিতি, ভ্রমণ আর গল্প এক পেজে।")
+    (ROOT / "travelers.html").write_text(
+        shell("বাংলাদেশের ট্রাভেলার", desc, main_html,
+              prefix="", current="travelers", canonical=SITE + "/travelers",
+              og_type="website",
+              keywords=["Bangladeshi travellers", "travel vloggers Bangladesh",
+                        "বাংলাদেশের ট্রাভেলার", "Salahuddin Sumon", "Nadir On The Go"],
+              jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
+                       "name": "বাংলাদেশের ট্রাভেলার",
+                       "description": desc, "url": SITE + "/travelers",
+                       "inLanguage": "bn", "publisher": ORG,
+                       "mainEntity": {"@type": "ItemList",
+                                      "name": "বাংলাদেশের ট্রাভেলার",
+                                      "numberOfItems": len(TRAVELERS),
+                                      "itemListElement": [
+                                          {"@type": "ListItem", "position": i + 1,
+                                           "name": name,
+                                           "url": f"{SITE}/posts/{slug}"}
+                                          for i, (slug, name, _l) in enumerate(TRAVELERS)]}},
+                      breadcrumb_ld([("হোম", SITE + "/"),
+                                     ("বাংলাদেশের ট্রাভেলার", SITE + "/travelers")])]),
+        encoding="utf-8")
+    return len(TRAVELERS)
+
+
 def famous_page(posts):
     """বিখ্যাত দর্শনীয় স্থান পেজ (/famous) — জনপ্রিয় চিহ্নিত দর্শনীয় স্থান
     পোস্ট থেকে নিজে নিজে তৈরি; অ্যাডমিনে নতুন জনপ্রিয় দর্শনীয় পোস্ট
@@ -7467,6 +7568,7 @@ def main():
                       breadcrumb_ld([("হোম", SITE + "/"), ("জনপ্রিয় গাইড", SITE + "/popular")])]),
         encoding="utf-8")
 
+    travelers_count = travelers_page()
     famous_count = famous_page(posts)
     explore_count = explore_page(posts)
     submit_page()

@@ -37,7 +37,7 @@ MINIFY = [
     "quiz-data", "quiz-home", "read-strip", "route", "route-data",
     "search", "search-page", "smart-tools", "smart-tools-core",
     "smart-tools-hotels", "smart-tools-voice", "stations-data", "submit",
-    "tips", "toc", "tools-toggle", "train", "travel-grade",
+    "tips", "toc", "travelers", "tools-toggle", "train", "travel-grade",
     "travel-grade-data", "trilingual-search", "upazilas-data",
     "viral-cards", "views", "weather", "where-today", "where-today-data",
 ] + [f"future{n}-tools" for n in

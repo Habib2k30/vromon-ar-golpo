@@ -2904,6 +2904,7 @@ _STATIC_EN_TITLES = {
     "photocard.html": "Travel Poster Card Maker — Your Photo, HD PNG | Vromon Ar Golpo",
     "planner.html": "Trip Planner | Vromon Ar Golpo",
     "popular.html": "Popular Travel Guides | Vromon Ar Golpo",
+    "travelers.html": "Travellers of Bangladesh | Vromon Ar Golpo",
     "privacy-policy.html": "Privacy Policy | Vromon Ar Golpo",
     "profile.html": "My Profile — Sign In | Vromon Ar Golpo",
     "public-holidays.html": "Public Holidays in Bangladesh 2026–2027 | Vromon Ar Golpo",

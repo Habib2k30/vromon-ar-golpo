@@ -809,6 +809,78 @@
     });
   }
 
+  // ----- ট্রাভেলার reaction (লগইন লাগবে, একজন একজনের জন্য একটাই) -----
+  // নিজেরটা: travelerReactions/{uid}_{slug} {uid, slug, type}
+  // সবার হিসাব: travelerReactionStats/{slug} {love,like,wow,fire,clap,total}
+  var REACTION_TYPES = ["love", "like", "wow", "fire", "clap"];
+  function cleanReactions(d) {
+    var out = { total: 0 };
+    REACTION_TYPES.forEach(function (t) {
+      out[t] = Math.max(0, Math.floor(Number(d && d[t]) || 0));
+      out.total += out[t];
+    });
+    return out;
+  }
+  function loadTravelerReactions(slugs) {
+    if (!configured || !Array.isArray(slugs)) return Promise.reject(new Error("bad"));
+    var uid = user ? user.uid : null;
+    return loadSdk().then(function (m) {
+      var statsP = Promise.all(slugs.map(function (slug) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "travelerReactionStats", slug))
+          .then(function (s) { return [slug, cleanReactions(s.exists() ? s.data() : null)]; })
+          .catch(function () { return [slug, cleanReactions(null)]; });
+      }));
+      var mineP = uid ? Promise.all(slugs.map(function (slug) {
+        return m.fsMod.getDoc(m.fsMod.doc(db, "travelerReactions", uid + "_" + slug))
+          .then(function (s) {
+            var t = s.exists() ? String(s.data().type || "") : "";
+            return [slug, REACTION_TYPES.indexOf(t) !== -1 ? t : ""];
+          }).catch(function () { return [slug, ""]; });
+      })) : Promise.resolve([]);
+      return Promise.all([statsP, mineP]);
+    }).then(function (r) {
+      var stats = {}, mine = {};
+      r[0].forEach(function (x) { stats[x[0]] = x[1]; });
+      r[1].forEach(function (x) { if (x[1]) mine[x[0]] = x[1]; });
+      return { stats: stats, mine: mine };
+    });
+  }
+  function setTravelerReaction(slug, type) {
+    // type: "" (তুলে নেওয়া) | love/like/wow/fire/clap; লগইন ছাড়া নয়
+    if (!configured || !user) return Promise.reject(new Error("login-required"));
+    if (!validPostSlug(slug) || (type && REACTION_TYPES.indexOf(type) === -1)) {
+      return Promise.reject(new Error("bad-reaction"));
+    }
+    var uid = user.uid;
+    return loadSdk().then(function (m) {
+      var myRef = m.fsMod.doc(db, "travelerReactions", uid + "_" + slug);
+      var statsRef = m.fsMod.doc(db, "travelerReactionStats", slug);
+      return m.fsMod.runTransaction(db, function (tx) {
+        return Promise.all([tx.get(myRef), tx.get(statsRef)]).then(function (snaps) {
+          var oldType = snaps[0].exists() ? String(snaps[0].data().type || "") : "";
+          if (REACTION_TYPES.indexOf(oldType) === -1) oldType = "";
+          var cur = cleanReactions(snaps[1].exists() ? snaps[1].data() : null);
+          if (oldType === type) return { stats: cur, mine: type };
+          if (oldType) cur[oldType] = Math.max(0, cur[oldType] - 1);
+          if (type) cur[type] += 1;
+          cur.total = REACTION_TYPES.reduce(function (a, t) { return a + cur[t]; }, 0);
+          if (type) {
+            tx.set(myRef, { uid: uid, slug: slug, type: type,
+              updatedAt: m.fsMod.serverTimestamp() });
+          } else if (snaps[0].exists()) {
+            tx.delete(myRef);
+          }
+          var doc = { slug: slug, total: cur.total,
+            updatedAt: m.fsMod.serverTimestamp() };
+          REACTION_TYPES.forEach(function (t) { doc[t] = cur[t]; });
+          if (cur.total > 0) tx.set(statsRef, doc);
+          else if (snaps[1].exists()) tx.delete(statsRef);
+          return { stats: cur, mine: type };
+        });
+      });
+    });
+  }
+
   window.VRGAuth = {
     configured: configured,
     // মূল অ্যাডমিনের ইমেইল public কোডে নেই — সাইন-ইন থাকলে
@@ -1270,6 +1342,8 @@
     ratePost: ratePost,
     removePostRating: removePostRating,
     loadPostLikes: loadPostLikes,
+    loadTravelerReactions: loadTravelerReactions,
+    setTravelerReaction: setTravelerReaction,
     setPostLike: setPostLike,
     loadTopLiked: loadTopLiked,
     loadAllRatings: loadAllRatings,
