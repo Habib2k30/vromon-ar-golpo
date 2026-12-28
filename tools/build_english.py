@@ -1197,6 +1197,7 @@ TOOL_TEXT_PHRASES = {
     'সাইটের আসল জায়গার ছবি দেখে বলুন — এটি কোন জেলায়? ১০ প্রশ্নের রাউন্ড, ধারা 🔥 আর সেরা স্কোর সেভ থাকবে। উত্তরের পর জায়গার গাইডের লিংকও পাবেন। সাজেক ও বান্দরবান কুইজে রাখা হয়নি।': 'Look at a real place photo from this site and say — which district is it in? A 10-question round, a 🔥 streak and your best score are saved. After answering, you also get a link to the place guide. Sajek and Bandarban are not kept in the quiz.',
     '🔐 স্কোর অ্যাকাউন্টে সেভ (লগইন থাকলে)': '🔐 Score saved to your account (when logged in)',
     '💾 উইশলিস্ট, ক্যাপশনের সেটিং ও জেলা কুইজের স্কোর এই ব্রাউজারে সেভ থাকে — লগইন করলে অ্যাকাউন্টেও সেভ হবে।': '💾 Your wishlist, caption settings and district quiz score are saved in this browser — log in and they are saved to your account too.',
+    'বিপদে এক চাপে ৯৯৯-এ কল করুন, নিজের লোকেশন পাঠান আর কাছের হাসপাতাল খুঁজুন — জরুরি মুহূর্তে দ্রুত সাহায্যের জন্য।': 'In an emergency, call 999 in one tap, send your location and find a nearby hospital — for fast help when it matters.',
     'বিপদে এক চাপে কল করুন, নিজের লোকেশন পাঠান, কাছের হাসপাতাল খুঁজুন।': 'In an emergency, call in one tap, send your location, find a nearby hospital.',
     'লোকেশন শুধু আপনি পাঠালেই যাবে — আমরা সেভ রাখি না। সব জরুরি নম্বর দেখতে': 'Your location only goes when you send it — we do not save it. To see all emergency numbers, visit the',
     'কে কত টাকা দিয়েছেন লিখুন — মোট খরচ, জনপ্রতি ভাগ আর কে কাকে কত দেবেন, হিসাব নিজে নিজে হবে।': 'Write who paid how much — total cost, per-person share and who pays whom, worked out automatically.',

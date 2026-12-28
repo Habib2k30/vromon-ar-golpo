@@ -5215,7 +5215,7 @@ def build_smart_tools(posts):
 
 <div class="st-card st-card-sos" id="emergency-sos">
 <h2>🆘 জরুরি SOS</h2>
-<p>বিপদে এক চাপে কল করুন, নিজের লোকেশন পাঠান, কাছের হাসপাতাল খুঁজুন।</p>
+<p>বিপদে এক চাপে ৯৯৯-এ কল করুন, নিজের লোকেশন পাঠান আর কাছের হাসপাতাল খুঁজুন — জরুরি মুহূর্তে দ্রুত সাহায্যের জন্য।</p>
 <div class="f5-sos-grid">
 <a class="f5-sos-main" href="tel:999">📞 ৯৯৯<br><small>পুলিশ · ফায়ার · অ্যাম্বুলেন্স</small></a>
 <a class="f5-sos-btn" href="tel:102">🚒 ফায়ার ১০২</a>
@@ -6457,51 +6457,63 @@ def seo_finalize(posts):
             txt = txt.replace("</head>",
                 '<link rel="manifest" href="/manifest.webmanifest">\n'
                 '<link rel="apple-touch-icon" href="/images/avatar.png">\n</head>', 1)
-        # title: মোট >৭৫ অক্ষর হলে ব্র্যান্ড suffix রেখেই মূল অংশ শব্দের
-        # সীমানায় ছাঁটা হয় — শব্দের মাঝখানে কখনো নয়, ঝুলন্ত বন্ধনী/
-        # সংযোজকও থাকে না (audit 2026-12-26)। ব্র্যান্ড suffix না থাকলে
-        # নতুন করে যোগ করা হয় না (আগের title-নীতি অপরিবর্তিত);
-        # H1/আসল শিরোনামও অপরিবর্তিত, শুধু <title> Google-এর জন্য ছোট।
+        # planner: শুধু "ট্রিপ প্ল্যানার" title খুব ছোট/অস্পষ্ট ছিল —
+        # কী পাওয়া যাবে তা title-এই (SEO pass 2026-12-28)
+        _planner_title = {"/planner": "ট্রিপ প্ল্যানার — দিন অনুযায়ী পরিকল্পনা ও বাজেট | ভ্রমণ আর গল্প",
+                          "/en/planner": "Trip Planner — Day-by-Day Itinerary & Budget | Vromon Ar Golpo"}.get(path)
+        if _planner_title:
+            txt = re.sub(r"<title>.*?</title>",
+                         "<title>" + html.escape(_planner_title) + "</title>", txt, count=1, flags=re.S)
+            for _pat in (r'(<meta property="og:title" content=")[^"]*(")',
+                         r'(<meta name="twitter:title" content=")[^"]*(")'):
+                txt = re.sub(_pat, r"\g<1>" + html.escape(_planner_title) + r"\g<2>", txt, count=1)
+        # title: মোট >৬৮ অক্ষর হলে ব্র্যান্ড suffix বাদ দিয়ে মূল অংশ
+        # ৬২ অক্ষরে শব্দের সীমানায় ছাঁটা হয় (Google নিজে site name
+        # দেখায়; keyword-ওয়ালা মূল অংশটাই আগে) — শব্দের মাঝখানে
+        # কখনো নয়, ঝুলন্ত বন্ধনী/সংযোজকও থাকে না (SEO pass
+        # 2026-12-28; আগের ৭৫-সীমা বদলে)। H1/আসল শিরোনাম
+        # অপরিবর্তিত, শুধু <title> Google-এর জন্য ছোট।
         m = re.search(r"<title>(.*?)</title>", txt, re.S)
         if m:
             _raw = html.unescape(m.group(1)).strip()
-            if len(_raw) > 75:
+            if len(_raw) > 68:
                 _suffix = ""
                 _core = _raw
                 for _s in (" | ভ্রমণ আর গল্প", " | Vromon Ar Golpo"):
                     if _core.endswith(_s):
-                        _suffix, _core = _s, _core[:-len(_s)].rstrip()
+                        _core = _core[:-len(_s)].rstrip()
                         break
-                _budget = 75 - len(_suffix)
+                _budget = 62
+                _cut = _core
                 if len(_core) > _budget:
                     _cut = _core[:_budget]
-                    # শেষ পূর্ণ শব্দ পর্যন্তই রাখা; একটাই লম্বা শব্দ হলে
-                    # মাঝখানে না কেটে পুরোটাই থাকে (সীমা ছাড়ালেও)
-                    if " " in _cut:
-                        _cut = _cut.rsplit(" ", 1)[0]
-                    # অসম্পূর্ণ বন্ধনীর অংশ বাদ: "(Narayanganj" নয়
-                    if _cut.count("(") > _cut.count(")"):
-                        _cut = _cut[:_cut.rfind("(")].rstrip()
-                    # " — " এর পরের খণ্ডাংশ খুব ছোট হলে পুরো খণ্ড বাদ
-                    if " — " in _cut:
-                        _head, _tail = _cut.rsplit(" — ", 1)
-                        if len(_tail.strip()) < 12:
-                            _cut = _head
-                    # ঝুলন্ত যতিচিহ্ন/সংযোজক বাদ
-                    _dangling = ("ও", "এবং", "বা", "&", "and", "or", "the",
-                                 "of", "to", "with")
-                    while True:
-                        _cut = _cut.rstrip(" —–-:,;|")
-                        _last = _cut.rsplit(" ", 1)[-1] if " " in _cut else ""
-                        if _last in _dangling:
-                            _cut = _cut[:len(_cut) - len(_last)].rstrip()
-                        else:
-                            break
-                    if len(_cut) >= 20:
-                        _title = html.escape(_cut + _suffix)
-                        if _title != m.group(1):
-                            txt = txt.replace(m.group(0),
-                                              "<title>" + _title + "</title>", 1)
+                # শেষ পূর্ণ শব্দ পর্যন্তই রাখা; একটাই লম্বা শব্দ হলে
+                # মাঝখানে না কেটে পুরোটাই থাকে (সীমা ছাড়ালেও)
+                if len(_core) > _budget and " " in _cut:
+                    _cut = _cut.rsplit(" ", 1)[0]
+                # অসম্পূর্ণ বন্ধনীর অংশ বাদ: "(Narayanganj" নয়
+                if _cut.count("(") > _cut.count(")"):
+                    _cut = _cut[:_cut.rfind("(")].rstrip()
+                # " — " এর পরের খণ্ডাংশ খুব ছোট হলে পুরো খণ্ড বাদ
+                if " — " in _cut:
+                    _head, _tail = _cut.rsplit(" — ", 1)
+                    if len(_tail.strip()) < 12:
+                        _cut = _head
+                # ঝুলন্ত যতিচিহ্ন/সংযোজক বাদ
+                _dangling = ("ও", "এবং", "বা", "&", "and", "or", "the",
+                             "of", "to", "with")
+                while True:
+                    _cut = _cut.rstrip(" —–-:,;|")
+                    _last = _cut.rsplit(" ", 1)[-1] if " " in _cut else ""
+                    if _last in _dangling:
+                        _cut = _cut[:len(_cut) - len(_last)].rstrip()
+                    else:
+                        break
+                if len(_cut) >= 20:
+                    _title = html.escape(_cut + _suffix)
+                    if _title != m.group(1):
+                        txt = txt.replace(m.group(0),
+                                          "<title>" + _title + "</title>", 1)
         # credits: ভাঙা meta description মেরামত (পরের meta ট্যাগ গিলে ফেলেছিল)
         if path == "/credits":
             _cd = "ভ্রমণ আর গল্প ওয়েবসাইটে ব্যবহৃত ওপেন সোর্স ও মুক্ত লাইসেন্সের উপকরণ — geoBoundaries, Wikimedia Commons ছবি, মুক্ত ফন্ট ও অন্যান্য সূত্রের কৃতজ্ঞতা।"
