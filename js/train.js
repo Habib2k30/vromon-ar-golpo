@@ -9,7 +9,7 @@
   var reset = document.getElementById("trainReset");
   var swap = document.getElementById("trainSwap");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".train-route-chips button"));
-  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-train]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".train-card"));
   var sections = Array.prototype.slice.call(document.querySelectorAll("[data-route-section]"));
   if (!search || !fromSel || !toSel || !countEl || !cards.length) return;
   var bnDigits = function (s) {
@@ -18,12 +18,20 @@
   };
   var norm = function (s) { return bnDigits(String(s || "")).toLowerCase().trim(); };
   var toBn = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[+d]; }); };
-  // prep শুধু প্রথম খোঁজার সময়; DOM তালিকা একবারই ধরা
+  // prep শুধু প্রথম খোঁজার সময়; DOM তালিকা একবারই ধরা।
+  // hay = কার্ডের নিজের লেখা (নাম/নম্বর/সময়/শ্রেণি) + স্টেশন তালিকা
+  // — HTML-এ duplicate data-train নেই (ভারী পেজ হালকা, 2026-12-29);
+  // TriSearch বাংলা নাম থেকে English/Banglish বাড়িয়ে নেয়।
+  function cardHay(el) {
+    return "train ট্রেন " + (el.textContent || "") + " " +
+      (el.getAttribute("data-stations") || "").replace(/\|/g, " ") + " " +
+      (el.getAttribute("data-route") || "");
+  }
   var prepDone = false;
   function ensurePrep() {
     if (prepDone || !window.TriSearch) return;
     prepDone = true;
-    cards.forEach(function (el) { el._prep = TriSearch.prepare("train ট্রেন " + (el.getAttribute("data-train") || "") + " " + (el.getAttribute("data-stations") || "").replace(/\|/g, " ") + " " + (el.getAttribute("data-route") || "")); });
+    cards.forEach(function (el) { el._prep = TriSearch.prepare(cardHay(el)); });
   }
   var extras = Array.prototype.slice.call(document.querySelectorAll(".train-extra"));
   var promptEl = document.getElementById("trainPrompt");
@@ -132,7 +140,7 @@
     cards.forEach(function (el) {
       var route = el.getAttribute("data-route") || "";
       var ok = (!q || (window.TriSearch ? TriSearch.matches(search.value, el._prep)
-                        : norm(el.getAttribute("data-train")).indexOf(q) !== -1)) &&
+                        : norm(cardHay(el)).indexOf(q) !== -1)) &&
                servesRoute(el, from, to) &&
                (!activeRoute || route === activeRoute);
       if (ok) matched++;

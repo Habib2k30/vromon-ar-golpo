@@ -1373,7 +1373,6 @@ QUIZ_CONTACT_PHRASES = {
     'সব টুল আপনার ব্রাউজারেই চলে — ক্যামেরা বা আপলোড করা ছবি সার্ভারে পাঠানো হয় না। পরিকল্পনা, আবহাওয়া, হোটেল ও খরচের হিসাব, ছবির কার্ড, ভ্রমণ গ্রেড আর বন্ধুদের সঙ্গে চ্যালেঞ্জ — দরকার অনুযায়ী ওপরের তালিকা থেকে টুল বেছে নিন। কিছু টুলে লগইন করলে গ্রেড, স্কোর ও কার্ডের হিস্ট্রি অ্যাকাউন্টে সেভ থাকে; লোকেশন শেয়ার শুধু আপনার অনুমতি ও আমন্ত্রিত বন্ধুদের সঙ্গেই হয়। আনুমানিক তথ্য যাত্রার আগে যাচাই করে নিন। ভ্রমণ কুইজ চ্যালেঞ্জে সাইটের ৪৭৯ প্রশ্ন থেকে ১০ প্রশ্নে ২ মিনিটে খেলে বন্ধুকে চ্যালেঞ্জ পাঠানো যায়।':
         "All tools run in your browser — camera or uploaded photos are not sent to a server. Choose a tool above for planning, weather, hotels and costs, photo cards, travel grade or challenges with friends. With login, your grade, scores and card history can be saved to your account; location sharing happens only with your permission and invited friends. Please verify approximate information before travelling. In the Travel Quiz Challenge you play 10 questions in 2 minutes from this site's 479 questions and can challenge a friend.",
     'যতবার খুশি খেলুন — প্রতিবার নতুন নতুন প্রশ্ন আসবে আমাদের সাইটের গাইড থেকেই। কোন জায়গা কোন জেলায়, কোন জেলা কোন বিভাগে — পারবেন তো?': 'Play as many times as you like — new questions each time, all from our site guides. Which place is in which district, which district is in which division — can you tell?',
-    '৪৭৯টি প্রশ্নের ব্যাংক': '479-question bank',
     'প্রতি খেলায় ১০টি': '10 per game',
     'যতবার খুশি': 'Play unlimited times',
     'নমুনা প্রশ্ন': 'Sample question',
@@ -1662,7 +1661,7 @@ def _pattern_en(core):
 
     জায়গার নাম অভিধানে পুরোপুরি English না হলে None — তখন guard
     মূল বাংলাই রাখে, "How to get there from <বাংলা নাম>" হয় না।"""
-    # ৪৮৫টি প্রশ্নের ব্যাংক (সংখ্যা বদলায়) -> 485-question bank
+    # <সংখ্যা>টি প্রশ্নের ব্যাংক (সংখ্যা বদলায়) -> <number>-question bank
     m = re.fullmatch(r"([\d০-৯]+)টি প্রশ্নের ব্যাংক", core)
     if m:
         return f"{m.group(1).translate(BN_DIGITS)}-question bank"
@@ -1780,6 +1779,16 @@ def translate_text(s):
             patterned = _p + ":"
     if patterned is not None:
         return lead + patterned + trail
+    # ১খ) কুইজ প্রশ্নের সংখ্যা বদলায় — যাচাই করা বাক্যের template-এ
+    # পুরোনো সংখ্যা (৪৭৯) বসিয়ে exact অনুবাদ খুঁজে আসল সংখ্যা ফেরত দেওয়া,
+    # নাহলে সংখ্যা বদলালেই বাক্য stale/আধা-অনুবাদ হয়ে যেত।
+    _qz = re.search(r"সাইটের (?:নিজের )?([০-৯]+)(?:টি)? প্রশ্ন", core)
+    if _qz and _qz.group(1) != "৪৭৯":
+        _normalised = core.replace(_qz.group(1), "৪৭৯", 1)
+        _out = _dict_only(_normalised)
+        if not _BN_RE.search(_out) and "479" in _out:
+            return (lead + _out.replace(
+                "479", _qz.group(1).translate(BN_DIGITS), 1) + trail)
     # ২) অভিধানে পুরোপুরি English হলে সেটাই (exact বাক্য/heading/label)
     out = _dict_only(s)
     if not _BN_RE.search(out):
@@ -2964,6 +2973,193 @@ _EN_WARNINGS = {
         "⚠️ <strong>Restricted area:</strong> Debotakhum (Roangchhari) is restricted for tourists since 19 December 2026 until further notice. Do not go or book now."),
 }
 
+# শীর্ষ ৫ গাইডের যাচাই করা লম্বা English সারসংক্ষেপ (2026-12-29)।
+# তথ্য শুধু বাংলা গাইডের নিজের লেখা থেকে — বানানো দাম/ফোন নয়,
+# যাতায়াতের সময় আনুমানিক। সাজেক/বান্দরবানে সতর্কতাই প্রথমে।
+_EN_GUIDE_SUMMARIES = {
+    "coxs-bazar-travel-guide": {
+        "paragraphs": [
+            "Cox's Bazar is Bangladesh's best-known seaside destination, "
+            "with a long sandy beach along the Bay of Bengal. The main "
+            "beach points in town are Laboni, Sugandha and Kolatoli, "
+            "best enjoyed for an early-morning walk and for sunset. "
+            "Beyond the town beach, the guide covers Himchhari National "
+            "Park, the quieter Inani Beach, the coastal Marine Drive, "
+            "Maheshkhali Island and the Buddhist monasteries of Ramu. "
+            "Teknaf and Saint Martin Island need separate planning and "
+            "seasonal rules, so check those pages before combining them "
+            "with a Cox's Bazar trip.",
+            "From Dhaka you can travel by bus, train or air. The bus "
+            "journey usually takes roughly 9 to 12 hours and can take "
+            "longer in traffic; the direct intercity train takes about "
+            "8 to 9 hours, and the flight about 1 hour. From Chattogram, "
+            "the bus takes roughly 4 to 5 hours. In town, auto-rickshaws "
+            "are the usual way to get around, and many hotels are within "
+            "walking distance of the beach. For Himchhari and Inani along "
+            "Marine Drive, agree the route, stops and fare with the "
+            "driver before setting out.",
+            "The most comfortable season is roughly November to March, "
+            "when the weather is dry and cooler, but this is also the "
+            "busiest time, so book transport and hotels early in holiday "
+            "periods. In the monsoon, roughly June to September, the sea "
+            "can be rough and rain may disrupt sightseeing; take extra "
+            "care if swimming and always follow official weather warnings "
+            "in cyclone season. Schedules and fares change, so verify "
+            "them through official sources before buying tickets.",
+        ],
+        "covers": [
+            "Laboni, Sugandha and Kolatoli beach points",
+            "Himchhari, Inani Beach and Marine Drive",
+            "Maheshkhali Island and Ramu monasteries",
+            "Bus, train and flight options from Dhaka, with approximate times",
+            "Where to stay, what to eat and the best season to visit",
+        ],
+    },
+    "sylhet-travel-guide": {
+        "paragraphs": [
+            "Sylhet combines a historic city with green hills, tea "
+            "gardens and clear rivers near the Meghalaya border. In the "
+            "city, the guide covers the shrines of Hazrat Shah Jalal and "
+            "Shah Paran, the Malnicherra and Lakkatura tea gardens, and "
+            "the Keane Bridge over the Surma River. Day trips from the "
+            "city reach Jaflong and the Tamabil border area, the "
+            "blue-green water of Lalakhal, the Ratargul swamp forest, "
+            "Bichanakandi and the white stones of Bholaganj Sada Pathor.",
+            "From Dhaka, intercity trains take roughly six and a half to "
+            "eight hours, buses usually about 5 to 6 hours (longer when "
+            "the Dhaka-Sylhet highway is congested or under repair), and "
+            "flights to Osmani International Airport about 45 to 60 "
+            "minutes, with a short transfer into the city. Rickshaws and "
+            "CNG auto-rickshaws serve the city; for Jaflong, Ratargul, "
+            "Bichanakandi or Sada Pathor, most visitors hire a car or CNG "
+            "for the day and, where needed, a boat, agreeing the fare "
+            "and stops in advance.",
+            "There is no single best season for Sylhet. In the monsoon, "
+            "roughly June to September, Ratargul is flooded, the stone "
+            "rivers carry more water and the hills are at their greenest, "
+            "but heavy rain, strong currents and flooding can close roads "
+            "or boat trips. In the dry season, roughly November to "
+            "February, the weather is comfortable and Lalakhal's water "
+            "colour is at its best, while Ratargul and the rivers hold "
+            "less water. Late September to October is often a good "
+            "balance. Check the weather and local notices before travelling.",
+        ],
+        "covers": [
+            "Shah Jalal and Shah Paran shrines, tea gardens and Keane Bridge",
+            "Jaflong, Lalakhal, Ratargul, Bichanakandi and Sada Pathor",
+            "Train, bus and flight options from Dhaka, with approximate times",
+            "Best season for each place, and monsoon cautions",
+            "Where to stay and what to eat",
+        ],
+    },
+    "sajek-valley-rangamati": {
+        "paragraphs": [
+            "Warning: Sajek Valley is closed to tourists. Since "
+            "22 October 2026, the Rangamati district administration has "
+            "suspended tourist travel to Sajek until further notice, and "
+            "no reopening date has been announced. Do not plan a trip "
+            "there, and do not book or pay anyone in advance for Sajek. "
+            "If anyone offers to take you there or to arrange a booking "
+            "while the closure is in force, treat the offer with caution.",
+            "Sajek is in Baghaichhari upazila of Rangamati district. In "
+            "normal times, visitors travelled via Khagrachhari and "
+            "Dighinala, registering at the Baghaihat checkpoint and "
+            "continuing by local jeep, but tourist movement on that route "
+            "is currently stopped. The season does not change this: "
+            "October to March is usually the comfortable season and the "
+            "monsoon brings more cloud, yet no season makes Sajek "
+            "visitable while the restriction remains.",
+            "Until Sajek reopens, the guide suggests alternatives such "
+            "as Rangamati town, Kaptai Lake, the hanging bridge and "
+            "Shuvolong waterfall, or the Alutila cave and Risang "
+            "waterfall near Khagrachhari. Check the current status of "
+            "those places before travelling as well, and follow the "
+            "latest Rangamati district administration notice for any "
+            "change to the Sajek closure.",
+        ],
+        "covers": [
+            "Current closure warning: closed since 22 October 2026",
+            "Why you must not go, book or pay in advance now",
+            "The normal route via Khagrachhari, for when it reopens",
+            "Alternative places: Kaptai Lake, Rangamati and Khagrachhari",
+            "Check the latest district notice before planning",
+        ],
+    },
+    "saint-martin-island": {
+        "paragraphs": [
+            "Saint Martin is Bangladesh's only coral island and the "
+            "country's southernmost land, lying in the Bay of Bengal "
+            "south of the Teknaf peninsula. It is known for clear blue "
+            "water, coral stones, rows of coconut trees and quiet island "
+            "life, and it is a declared ecologically critical area, so "
+            "visitors must follow the official rules strictly.",
+            "Tourists may visit only in the government-declared season. "
+            "For the 2026-27 season, permission was reported for "
+            "1 November 2026 to 15 March 2027, but the rules can change "
+            "every season, including whether overnight stays are allowed, "
+            "so verify the latest government notice before booking or "
+            "paying anything in advance. Travel is by authorised ship; "
+            "for that season, ships were reported to run from the Nuniar "
+            "Chhara jetty in Cox's Bazar, with a QR-coded travel pass "
+            "issued with the ticket, a daily visitor limit and an "
+            "environmental fee. A ticket without the QR pass was "
+            "reported to be invalid, so buy only through authorised "
+            "channels.",
+            "Most visitors first reach Cox's Bazar from Dhaka by bus "
+            "(roughly 9 to 12 hours), train (about 8 to 9 hours) or air "
+            "(about 1 hour), then take the ship, which takes several "
+            "hours each way. Do not attempt to travel outside the "
+            "declared season. Plan tickets and accommodation only after "
+            "checking the season dates, travel pass, daily limit and "
+            "overnight rules in the current official notice.",
+        ],
+        "covers": [
+            "Coral island sights: clear water, coral stones and coconut trees",
+            "Government-declared season only, with reported 2026-27 dates",
+            "Authorised ship, QR travel pass and daily visitor limit",
+            "How to reach Cox's Bazar first, with approximate times",
+            "Rules to verify before booking or paying in advance",
+        ],
+    },
+    "bandarban-travel-guide": {
+        "paragraphs": [
+            "Warning: parts of Bandarban are restricted. Since "
+            "19 December 2026, Ruma, Thanchi and Roangchhari upazilas "
+            "have been restricted for tourists until further notice, and "
+            "travel on the Chimbuk-Nilgiri route is discouraged. Do not "
+            "go to or book those areas, including Boga Lake, Keokradong, "
+            "Debotakhum and Nafakhum, while the restriction remains. "
+            "Verify the latest district administration notice before "
+            "planning any Bandarban trip.",
+            "Bandarban is a hill district in Chattogram Division, known "
+            "for green ridges, bends of the Sangu River and the life of "
+            "its hill communities. Places near the town, such as "
+            "Nilachal at sunset, Meghla and the Buddha Dhatu Jadi "
+            "(Golden Temple), form the town-centred part of this guide; "
+            "even for these, check the current situation before going. "
+            "The distant sights are described only for when the "
+            "restrictions are lifted, when registered-guide, identity "
+            "document and permission rules may apply on the Ruma and "
+            "Thanchi routes.",
+            "From Dhaka, direct buses to Bandarban town take roughly "
+            "7 to 9 hours and mostly run overnight. There is no direct "
+            "train; the alternative is a train to Chattogram and then a "
+            "bus of about two and a half hours to Bandarban. November to "
+            "February usually brings the clearest skies, while the "
+            "monsoon carries landslide and road-closure risks. Whatever "
+            "the season, the current restriction overrides travel plans "
+            "for the affected areas, so do not book them now.",
+        ],
+        "covers": [
+            "Restriction warning: Ruma, Thanchi and Roangchhari restricted",
+            "Chimbuk-Nilgiri route discouraged: do not go or book now",
+            "Town-centred places: Nilachal, Meghla and the Golden Temple",
+            "Direct bus from Dhaka and the train-plus-bus alternative",
+            "Best season, monsoon risks and notices to verify",
+        ],
+    },
+}
+
 _POST_EN_TITLES = {
     "bangladesher-lobon-math-bhromon": "Bangladesh's Salt Fields, Cox's Bazar — How to Get There, Costs & What to See",
     "paner-boroj-bhromon-bangladesh": "Betel Leaf Gardens in Bangladesh — Rajshahi, Barishal & Maheshkhali",
@@ -3274,6 +3470,10 @@ def english_summary_block(bn_rel, prefix):
     # সারসংক্ষেপ নয় — সতর্কতাটাই সারসংক্ষেপ (banner/title-এর সঙ্গে মিলিয়ে)
     if bn_rel in _EN_WARNINGS:
         summary = re.sub(r"<[^>]+>", "", _EN_WARNINGS[bn_rel][2])
+    # শীর্ষ গাইডে যাচাই করা লম্বা সারসংক্ষেপ (সতর্কতা থাকলে সেটাই প্রথমে)
+    _curated = _EN_GUIDE_SUMMARIES.get(slug)
+    if _curated:
+        summary = "</p><p>".join(_curated["paragraphs"])
     facts = []
     if district_en:
         facts.append(("District", f"{district_en}, Bangladesh"))
@@ -3308,6 +3508,8 @@ def english_summary_block(bn_rel, prefix):
         covers = ["Current closure / restriction warning",
                   "Why you should not go or book now",
                   "Check the latest district notice before planning"]
+    if _curated:
+        covers = _curated["covers"]
     covers_html = "".join(f"<li>{c}</li>" for c in covers)
     return (
         '<section class="en-summary" lang="en">'

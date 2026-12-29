@@ -3455,7 +3455,7 @@ label.photo-btn:focus-visible,.visited-photo-img:focus-visible{outline:2px solid
 .search-map-chip-b{right:0;top:60%}
 .search-map-chip-c{left:2%;bottom:5%}
 @media(max-width:560px){.search-magnifier{left:2%;width:64px;height:64px}.search-magnifier-glass{width:48px;height:48px}}
-.search-map-outline path{fill:rgba(236,244,253,.72);stroke:#0d47a1;stroke-width:1.35;opacity:.9}
+.search-map-outline path,.search-map-outline use{fill:rgba(236,244,253,.72);stroke:#0d47a1;stroke-width:1.35;stroke-linejoin:round;opacity:.9}
 .search-map-district-dots circle{fill:#0a3a85;stroke:#fff;stroke-width:.8;opacity:.85}
 .search-map-pins circle{fill:#0d47a1;stroke:#fff;stroke-width:2.4}
 .search-map-pins text{font-size:18px;font-weight:800;fill:#12437c;stroke:#fff;stroke-width:5px}

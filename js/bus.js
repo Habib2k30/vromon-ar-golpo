@@ -15,11 +15,19 @@
       return c >= "0" && c <= "9" ? BN[+c] : c;
     }).join("");
   }
-  // prep শুধু প্রথম খোঁজার সময়; DOM তালিকা একবারই ধরা
+  // prep শুধু প্রথম খোঁজার সময়; DOM তালিকা একবারই ধরা।
+  // hay = কার্ডের নিজের লেখা (রুট/স্টপ/অপারেটর/কাউন্টার) + data-en
+  // (English অপারেটর নাম) — HTML-এ duplicate data-search নেই
+  // (ভারী পেজ হালকা, 2026-12-29); TriSearch বাংলা থেকে
+  // English/Banglish বাড়িয়ে নেয়।
+  function cardHay(c) {
+    return (c.textContent || "") + " " + (c.getAttribute("data-en") || "") +
+      " " + (c.getAttribute("data-stops") || "").replace(/\|/g, " ");
+  }
   var prep = null;
   function ensurePrep() {
     if (prep || !window.TriSearch) return;
-    prep = cards.map(function (c) { return TriSearch.prepare(c.getAttribute("data-search") || ""); });
+    prep = cards.map(function (c) { return TriSearch.prepare(cardHay(c)); });
   }
   var extras = Array.prototype.slice.call(document.querySelectorAll(".bus-extra"));
   var promptEl = document.getElementById("busPrompt");
@@ -260,7 +268,7 @@
       if (ok && q) {
         ok = (window.TriSearch && prep)
           ? TriSearch.matches(q, prep[i])
-          : (card.getAttribute("data-search") || "").indexOf(q) !== -1;
+          : cardHay(card).toLowerCase().indexOf(q.toLowerCase()) !== -1;
         if (!ok) {
           var dists = upazilaDistrictsForQuery(q);
           ok = dists.some(function (d) { return seq.indexOf(d) !== -1; });

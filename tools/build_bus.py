@@ -1004,7 +1004,12 @@ def suggestion(route):
 def route_card(route, idx):
     frm, to, ops, counters, nonac, ac, hours, depart, note = route
     stops = ROUTE_STOPS.get((frm, to), [])
-    search = f"{frm} {to} " + " ".join(stops) + " " + " ".join(op_name(o) + " " + op_en(o) for o in ops) + f" {counters} বাস bus"
+    # ভারী পেজ হালকা (2026-12-29): আগে data-search-এ রুট/স্টপ/অপারেটর/
+    # কাউন্টার সব আবার বসত (~৫৫KB duplicate)। বাংলা লেখা কার্ডেই আছে —
+    # js/bus.js textContent থেকে hay বানায় (TriSearch বাংলা নাম থেকে
+    # English/Banglish নিজেই বাড়ায়)। HTML-এ থাকে শুধু কার্ডে না-থাকা
+    # English অপারেটর নাম (data-en)।
+    search_en = " ".join(op_en(o) for o in ops) + " bus"
     op_chips = "".join(f'<span class="bus-op-chip">{esc(op_name(o))}</span>' for o in ops)
     # অপারেটরভিত্তিক হেল্পলাইন + কাউন্টার নম্বর
     contact_rows = []
@@ -1036,7 +1041,7 @@ def route_card(route, idx):
                    if depart else
                    '<p class="bus-depart">🕐 <strong>ছাড়ার সময়</strong> অপারেটর ও তারিখভেদে বদলায় — কাউন্টার বা অনলাইনে যাচাই করুন।</p>')
     stops_html = (f'<p class="bus-stops">🛣️ <strong>পথে পড়ে:</strong> {esc(" → ".join([frm] + stops + [to]))} <small>(রুটভেদে পথ বদলাতে পারে — মাঝপথে ওঠা-নামা যাবে কিনা কাউন্টারে নিশ্চিত হয়ে নিন)</small></p>' if stops else "")
-    return f'''<article class="bus-card" data-from="{esc(frm)}" data-to="{esc(to)}" data-stops="{esc("|".join(stops))}" data-search="{esc(search)}">
+    return f'''<article class="bus-card" data-from="{esc(frm)}" data-to="{esc(to)}" data-stops="{esc("|".join(stops))}" data-en="{esc(search_en)}">
 <div class="bus-card-head"><span class="bus-card-ico">🚌</span>
 <h3>{esc(frm)} <span class="bus-arrow">→</span> {esc(to)}</h3>
 <span class="bus-hours">⏱️ {esc(hours)}</span></div>
@@ -1098,12 +1103,11 @@ def main():
         {"@context": "https://schema.org", "@type": "WebPage", "name": title,
          "url": url, "inLanguage": "bn", "publisher": ORG},
         breadcrumb_ld([("হোম", SITE + "/"), ("বাস খুঁজুন", url)]),
+        # ভারী পেজ হালকা (2026-12-29): ItemList-এর ১২৩টি item কার্ডের
+        # শিরোনামেরই duplicate (~১৪KB) — নাম+সংখ্যা থাকল, রুটের
+        # আসল তালিকা HTML কার্ডেই আছে (FAQ schema অপরিবর্তিত)
         {"@context": "https://schema.org", "@type": "ItemList",
-         "name": "বাংলাদেশের বাস রুটের তালিকা", "numberOfItems": len(ROUTES),
-         "itemListElement": [
-             {"@type": "ListItem", "position": i + 1,
-              "name": f"{r[0]} থেকে {r[1]} বাস"}
-             for i, r in enumerate(ROUTES)]},
+         "name": "বাংলাদেশের বাস রুটের তালিকা", "numberOfItems": len(ROUTES)},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q,
                          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},

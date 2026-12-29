@@ -263,7 +263,11 @@ def build_search_index(posts):
         stations = sorted({s for s in re.findall(r'<option(?: value="[^"]*")?>([^<]+)</option>', page) if s.strip()})
         _td = ROOT / "js" / "train-details.js"
         if _td.exists(): text += " " + html.unescape(re.sub(r"<[^>]+>", " ", _td.read_text(encoding='utf-8', errors='ignore')))
-        trains = " ".join(html.unescape(x) for x in re.findall(r'data-train="([^"]*)"', page))
+        # ট্রেনের নাম/নম্বর কার্ডের h3 থেকেই (আগে data-train attribute
+        # ছিল — ভারী পেজ হালকা করতে 2026-12-29 বাদ, লেখা HTML-এই আছে)
+        trains = " ".join(re.sub(r"<[^>]+>", " ", html.unescape(x)) for x in
+                          re.findall(r'<article class="train-card"[^>]*>.*?<h3>(.*?)</h3>',
+                                     page, re.S))
         docs.append(["ট্রেনের তথ্য — স্টেশন, সময়সূচী, ভাড়া ও টিকিট কাটার নিয়ম", "train", "",
                      "ট্রেনের তথ্য",
                      "আন্তঃনগর ট্রেনের সময়সূচী, স্টেশন, ভাড়া ও অনলাইন টিকিট — কমলাপুর, বিমানবন্দর, চট্টগ্রাম, কক্সবাজার, সিলেট, পঞ্চগড়সহ সব রুট।",
@@ -1183,8 +1187,12 @@ def update_hero_stats(posts):
     """হোমপেজের হিরো সংখ্যা পোস্ট থেকে নিজে নিজে বসে — নতুন পোস্টে বাড়ে।"""
     idx = ROOT / "index.html"
     if not idx.exists(): return
-    districts = {re.sub(r"\s*\(.*?\)\s*$", "", p["district"]).strip() for p in posts if p.get("district")}
-    divisions = {DISTRICT_DIVISION[d] for d in districts if d in DISTRICT_DIVISION}
+    _district_names = {re.sub(r"\s*\(.*?\)\s*$", "", p["district"]).strip() for p in posts if p.get("district")}
+    # একই জেলার দুই বানান (নেত্রকোনা/নেত্রকোণা) একটাই জেলা — slug ধরে গোনা;
+    # posts এখানে শুধু লাইভ (draft/ভবিষ্যৎ শিডিউল main()-এ বাদ), তাই
+    # পোস্ট সংখ্যা = লাইভ পোস্ট সংখ্যা, build-এ নিজে নিজে ঠিক হয়।
+    districts = {DISTRICT_SLUG.get(d, d) for d in _district_names}
+    divisions = {DISTRICT_DIVISION[d] for d in _district_names if d in DISTRICT_DIVISION}
     hotels = 0
     data = ROOT / "js" / "hotels-data.js"
     if data.exists(): hotels = data.read_text(encoding="utf-8").count('"slug":')
@@ -1291,7 +1299,14 @@ def search_page():
     # আসল জেলা-সীমানা (geoBoundaries, js/map.js) থেকেই রূপরেখা — আকৃতি নির্ভুল
     _map_js = (ROOT / "js" / "map.js").read_text(encoding="utf-8")
     _paths = re.findall(r'^    "?[a-z-]+"?:"(M[^"]+)"', _map_js, re.M)
-    bd_paths = "".join(f'<path d="{d}"/>' for d in _paths)
+    # ভারী পেজ হালকা (2026-12-29): ৬৪ জেলার path আগে clipPath ও
+    # outline-এ দুইবার বসত (~২৩৫KB); এখন defs-এ একবার রেখে দুই
+    # জায়গায় <use>। সাজের ম্যাপ (aria-hidden) বলে coordinate পূর্ণ
+    # সংখ্যায় গোল করা — 460x652 viewBox-এ চোখে ধরা পড়ে না।
+    def _round_path(d):
+        return re.sub(r"-?\d+\.\d+",
+                      lambda m: str(round(float(m.group(0)))), d)
+    bd_paths = "".join(f'<path d="{_round_path(d)}"/>' for d in _paths)
     _dists = re.findall(r'lat:([0-9.]+),lng:([0-9.]+)', _map_js)
     _dist_rows = re.findall(r'\{name:"([^"]+)",slug:"([^"]+)",div:"[^"]+",lat:([0-9.]+),lng:([0-9.]+)\}', _map_js)
     bd_districts = json.dumps([
@@ -1299,7 +1314,8 @@ def search_page():
          "x": round((float(lng)-87.95)*0.9157*105.76, 1),
          "y": round((26.72-float(lat))*105.76, 1),
          "aliases": PLACE_ALIASES.get(n, [])}
-        for n, sl, lat, lng in _dist_rows[:64]], ensure_ascii=False)
+        for n, sl, lat, lng in _dist_rows[:64]], ensure_ascii=False,
+        separators=(",", ":"))
     bd_dots = "".join(
         f'<circle cx="{(float(lng)-87.95)*0.9157*105.76:.1f}" cy="{(26.72-float(lat))*105.76:.1f}" r="2.6"/>'
         for lat, lng in _dists[:64])
@@ -1323,14 +1339,15 @@ def search_page():
 <defs>
 <pattern id="searchDots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.7" fill="#a6b6c9"/></pattern>
 <pattern id="searchDotsWarm" width="45" height="45" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="3" fill="#3d90ef"/></pattern>
-<clipPath id="searchBdClip">__BD_PATHS__</clipPath>
+<g id="searchBdPaths">__BD_PATHS__</g>
+<clipPath id="searchBdClip"><use href="#searchBdPaths"/></clipPath>
 </defs>
 <g clip-path="url(#searchBdClip)">
 <rect width="460" height="652" fill="#f0f7fe"/>
 <rect width="460" height="652" fill="url(#searchDots)"/>
 <rect width="460" height="652" fill="url(#searchDotsWarm)" opacity=".55"/>
 </g>
-<g class="search-map-outline">__BD_PATHS__</g>
+<g class="search-map-outline"><use href="#searchBdPaths"/></g>
 <g class="search-map-district-dots">__BD_DOTS__</g>
 <g class="search-map-pins">
 <circle cx="124.9" cy="103.6" r="6"/><text x="137" y="109">রংপুর</text>
@@ -2650,9 +2667,9 @@ def homepage_layout_home():
     bn_digits = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
     real_map_defs = _real_bd_map_defs()
 
-    _qz_data = ROOT / "js" / "quiz-data.js"
-    _qz_m = re.search(r'"total":(\d+)', _qz_data.read_text(encoding="utf-8")) if _qz_data.exists() else None
-    _qz_total_bn = (_qz_m.group(1) if _qz_m else "500").translate(bn_digits)
+    # প্রশ্নের আসল সংখ্যা quiz-data-র questions তালিকা থেকে (total ফিল্ড
+    # বা বানানো fallback নয়) — quiz পেজ/JS-এর সঙ্গে সবসময় মিলবে।
+    _qz_total_bn = bn_num(_quiz_bank_total())
     quiz_home = f"""<!-- ===== QUIZ HOME ===== -->
   <section class="section quiz-home-section" id="quiz-home">
     <div class="container">
@@ -3337,6 +3354,22 @@ def _quiz_place_name(title):
     name = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
     return name
 
+def _quiz_bank_total():
+    """কুইজ প্রশ্নের আসল সংখ্যা — js/quiz-data.js-এর questions তালিকার
+    দৈর্ঘ্য (total ফিল্ড stale হলেও ঠিক সংখ্যা)। হোমপেজ/স্মার্ট টুলসের
+    লেখা এই সংখ্যাই ব্যবহার করে, hardcoded নয়।"""
+    f = ROOT / "js" / "quiz-data.js"
+    if not f.exists():
+        return 0
+    t = f.read_text(encoding="utf-8", errors="ignore")
+    try:
+        data = json.loads(t[t.index("{"):t.rindex("}") + 1])
+        return len(data.get("questions") or []) or int(data.get("total") or 0)
+    except Exception:
+        m = re.search(r'"total":(\d+)', t)
+        return int(m.group(1)) if m else 0
+
+
 def build_quiz_data(posts):
     """কুইজের প্রশ্ন-ব্যাংক (js/quiz-data.js) — সাইটের নিজের কনটেন্ট থেকে:
     দর্শনীয় স্থান কোন জেলায়, কোনটি কোন জেলার জায়গা, জেলা কোন বিভাগে,
@@ -3387,7 +3420,13 @@ def build_quiz_data(posts):
             "o": opts, "a": ans, "tag": "জেলার জায়গা চিনুন",
             "why": f"{pl['name']} {pl['district']} জেলার দর্শনীয় স্থান।",
             "url": pl["url"], "img": ""})
+    _seen_district_slugs = set()
     for district, division in DISTRICT_DIVISION.items():
+        # নেত্রকোনা/নেত্রকোণা একই জেলার দুই বানান (একই slug) — বিভাগের
+        # প্রশ্ন একটাই হবে, নাহলে একই প্রশ্ন দুবার গুনে সংখ্যা বাড়ে।
+        if DISTRICT_SLUG[district] in _seen_district_slugs:
+            continue
+        _seen_district_slugs.add(DISTRICT_SLUG[district])
         rng = _random.Random(_zlib.crc32(("v:" + district).encode()))
         opts, ans = _opts(rng, division, divisions)
         questions.append({
@@ -3399,6 +3438,15 @@ def build_quiz_data(posts):
     for idx, (q, opts, ans, why, url) in enumerate(_QUIZ_CURATED):
         questions.append({"id": f"curated:{idx}", "q": q, "o": opts, "a": ans,
                           "tag": "সাধারণ ভ্রমণ জ্ঞান", "why": why, "url": url, "img": ""})
+    # শেষ সুরক্ষা: একই id-র প্রশ্ন দুবার থাকলে একটা রাখা — total সবসময়
+    # আসল অনন্য প্রশ্নের সংখ্যা।
+    _seen_qids, _unique_questions = set(), []
+    for _q in questions:
+        if _q["id"] in _seen_qids:
+            continue
+        _seen_qids.add(_q["id"])
+        _unique_questions.append(_q)
+    questions = _unique_questions
     data = {"total": len(questions), "perGame": 10, "questions": questions}
     (ROOT / "js" / "quiz-data.js").write_text(
         "// ভ্রমণ কুইজের প্রশ্ন-ব্যাংক — tools/build_posts.py দিয়ে সাইটের পোস্ট থেকে তৈরি, হাতে বদলাবেন না\n"
@@ -6216,6 +6264,11 @@ def build_smart_tools(posts):
 </div>
 </div></section>
 """
+    # কুইজ প্রশ্নের সংখ্যা quiz-data থেকে বসে (আগে ৪৭৯ hardcoded ছিল,
+    # ব্যাংক বাড়লেই stale হয়ে যেত — হোমপেজ/quiz পেজের সঙ্গে মিলবে)।
+    _qz_bn = bn_num(_quiz_bank_total())
+    main_html = (main_html.replace("৪৭৯টি প্রশ্ন", f"{_qz_bn}টি প্রশ্ন")
+                          .replace("৪৭৯ প্রশ্ন", f"{_qz_bn} প্রশ্ন"))
     _raw_main_html = main_html
     main_html = _organize_smart_tools(main_html)
     _st_scripts = ('<script src="js/food-data.js?v=20261222tokenkeep" defer></script>'
@@ -6536,8 +6589,9 @@ def seo_finalize(posts):
                      r"\g<1>" + url + r"\g<2>", txt, count=1)
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
-        # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261228pixel2", txt)
+        # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট;
+        # 2026-12-29 CSS হালকা করায় css1 — নতুন .min.css ক্যাশ ভাঙতে)
+        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261229css1", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -7343,6 +7397,45 @@ REDIRECT_PAGES = {
     "en/hotels/index.html": "/en/hotels",
     "en/planner/index.html": "/en/planner",
     "en/quiz/index.html": "/en/quiz",
+    # hub পেজের trailing-slash ঠিকানা (2026-12-29): /travelers/ ইত্যাদি
+    # 404 না হয়ে canonical পেজে যাবে। districts/divisions এখানে নয় —
+    # ওদের index.html আসল হাব পেজ (64 জেলা/8 বিভাগ), redirect নয়।
+    "travelers/index.html": "/travelers",
+    "popular/index.html": "/popular",
+    "famous/index.html": "/famous",
+    "food/index.html": "/food",
+    "gallery/index.html": "/gallery",
+    "map/index.html": "/map",
+    "world/index.html": "/world",
+    "about/index.html": "/about",
+    "emergency/index.html": "/emergency",
+    "photocard/index.html": "/photocard",
+    "travel-grade/index.html": "/travel-grade",
+    "where-today/index.html": "/where-today",
+    "launch/index.html": "/launch",
+    "calculator/index.html": "/calculator",
+    "route/index.html": "/route",
+    "public-holidays/index.html": "/public-holidays",
+    "credits/index.html": "/credits",
+    "submit/index.html": "/submit",
+    "en/travelers/index.html": "/en/travelers",
+    "en/popular/index.html": "/en/popular",
+    "en/famous/index.html": "/en/famous",
+    "en/food/index.html": "/en/food",
+    "en/gallery/index.html": "/en/gallery",
+    "en/map/index.html": "/en/map",
+    "en/world/index.html": "/en/world",
+    "en/about/index.html": "/en/about",
+    "en/emergency/index.html": "/en/emergency",
+    "en/photocard/index.html": "/en/photocard",
+    "en/travel-grade/index.html": "/en/travel-grade",
+    "en/where-today/index.html": "/en/where-today",
+    "en/launch/index.html": "/en/launch",
+    "en/calculator/index.html": "/en/calculator",
+    "en/route/index.html": "/en/route",
+    "en/public-holidays/index.html": "/en/public-holidays",
+    "en/credits/index.html": "/en/credits",
+    "en/submit/index.html": "/en/submit",
 }
 
 
@@ -7365,6 +7458,13 @@ def build_redirect_pages():
 </html>
 """
         out = ROOT / rel
+        # আসল পেজ থাকলে কখনো overwrite নয় (যেমন districts/index.html
+        # আসল হাব) — ভুল করে তালিকায় এলেও পেজ বেঁচে যাবে
+        if out.exists():
+            _old = out.read_text(encoding="utf-8", errors="ignore")
+            if "Redirecting" not in _old and len(_old) > 2000:
+                print(f"redirect skip (real page): {rel}")
+                continue
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
     print(f"redirect pages: {len(REDIRECT_PAGES)}")
@@ -7605,14 +7705,12 @@ def main():
                        "name": "হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
                        "description": "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়া।",
                        "url": SITE + "/hotels", "inLanguage": "bn", "publisher": ORG,
+                       # ভারী পেজ হালকা (2026-12-29): ItemList-এর ৬৪টি
+                       # item কার্ডের লিংক/শিরোনামেরই duplicate (~১৬KB)
+                       # — নাম+সংখ্যা থাকল, আসল তালিকা HTML কার্ডেই আছে
                        "mainEntity": {"@type": "ItemList",
                                       "name": "জেলা অনুযায়ী হোটেল ও রিসোর্টের তালিকা",
-                                      "numberOfItems": len(hotel_posts),
-                                      "itemListElement": [
-                                          {"@type": "ListItem", "position": i + 1,
-                                           "name": hp["title"],
-                                           "url": f"{SITE}/posts/{hp['slug']}"}
-                                          for i, hp in enumerate(hotel_posts)]}},
+                                      "numberOfItems": len(hotel_posts)}},
                       breadcrumb_ld([("হোম", SITE + "/"), ("হোটেল ও রিসোর্ট", SITE + "/hotels")])]),
         encoding="utf-8")
 

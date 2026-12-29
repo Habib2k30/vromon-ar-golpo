@@ -432,11 +432,12 @@ def train_cards(route):
     cards = []
     for name, num, go, back, off, fare in route["trains"]:
         dest, stns = stations_of(route, name, go, back)
-        # সার্চের hay-তে শুধু নাম/নম্বর/রুট — স্টেশন data-stations-এই
-        # আছে (js/train.js দুটো মিলিয়ে prep করে); data-from/to কেউ পড়ে না
-        hay = f"{name} {num} {route['title']}"
-        attrs = (f'data-train="{esc(hay)}" '
-                 f'data-stations="{esc("|".join(stns))}" data-route="{route["slug"]}"')
+        # ভারী পেজ হালকা (2026-12-29): নাম/নম্বর/রুট কার্ডের h3 ও
+        # section শিরোনামেই আছে — duplicate data-train attribute বাদ;
+        # js/train.js textContent + data-stations মিলিয়ে prep করে।
+        # স্টেশন তালিকা (data-stations) ফিল্টারের জন্য HTML-এই থাকে।
+        attrs = (f'data-stations="{esc("|".join(stns))}" '
+                 f'data-route="{route["slug"]}"')
         dur = duration(go)
         fr = fare_rows(fare)
         fare_table = ""
@@ -530,13 +531,12 @@ def main():
         {"@context": "https://schema.org", "@type": "WebPage", "name": title,
          "url": url, "inLanguage": "bn", "publisher": ORG},
         breadcrumb_ld([("হোম", SITE + "/"), ("ট্রেনের তথ্য", url)]),
+        # ভারী পেজ হালকা (2026-12-29): ItemList-এর item-গুলো কার্ডের
+        # নাম/নম্বরেরই duplicate (~১৭KB) — নাম+সংখ্যা থাকল, ট্রেনের
+        # আসল তালিকা HTML কার্ডেই আছে (FAQ schema অপরিবর্তিত)
         {"@context": "https://schema.org", "@type": "ItemList",
          "name": "বাংলাদেশের ট্রেনের তালিকা",
-         "numberOfItems": total,
-         "itemListElement": [
-             {"@type": "ListItem", "position": i + 1,
-              "name": f'{t[0]} ({t[1]}) — {r["title"]}'}
-             for i, (r, t) in enumerate((r, t) for r in ROUTES for t in r["trains"])]},
+         "numberOfItems": total},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q,
                          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},

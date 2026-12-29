@@ -124,8 +124,20 @@ def main():
             all_hotels.append(h)
     all_hotels.sort(key=lambda h: (h["division"], h["district"], h["priceMin"] or 999999))
     out = ROOT / "js" / "hotels-data.js"
+    # সুরক্ষা (2026-12-29): বর্তমান js/hotels-data.js সূত্র যাচাই করে
+    # হাতে সাজানো (HOTEL-SOURCES.md; address/page/maps/star-সহ) —
+    # এই স্ক্রিপ্টের draft-ভিত্তিক extraction তার চেয়ে অনেক কম হোটেল
+    # পেলে overwrite করা যাবে না, নইলে যাচাই করা ডেটা হারিয়ে যাবে।
+    if out.exists():
+        existing = out.read_text(encoding="utf-8").count('"name":')
+        if existing and len(all_hotels) < existing * 0.5:
+            print(f"ABORT: extraction পেয়েছে {len(all_hotels)}টি, কিন্তু "
+                  f"বর্তমান hotels-data.js-এ {existing}টি যাচাই করা হোটেল — "
+                  f"overwrite করা হলো না।")
+            return
     out.write_text("// হোটেল ও রিসোর্টের তালিকা — tools/build_hotels.py দিয়ে তৈরি\nconst HOTELS = " +
-                   json.dumps(all_hotels, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+                   json.dumps(all_hotels, ensure_ascii=False,
+                              separators=(",", ":")) + ";\n", encoding="utf-8")
     districts = sorted({h["district"] for h in all_hotels})
     print(f"hotels: {len(all_hotels)}, districts covered: {len(districts)}")
     print("with phone:", sum(1 for h in all_hotels if h["tel"]),

@@ -656,7 +656,8 @@ def seo_tags(title, desc, url, og_type="website", jsonld=None, image=None, robot
     ]
     if jsonld:
         tags.append('<script type="application/ld+json">'
-                    + _json.dumps(jsonld, ensure_ascii=False) + "</script>")
+                    + _json.dumps(jsonld, ensure_ascii=False,
+                                  separators=(",", ":")) + "</script>")
     tags.append(GA4_SNIPPET)
     tags.append(UTM_AUTO_SNIPPET)
     tags.append(META_PIXEL_SNIPPET)
@@ -853,7 +854,9 @@ def page(slug, name, division, title, desc, article, toc, cover, related):
                            title)
     hotel_btn = ""
     data_js = ROOT / "js" / "hotels-data.js"
-    if data_js.exists() and f'"slug": "{slug}"' in data_js.read_text(encoding="utf-8"):
+    # hotels-data.js minified হলেও ("slug":"x") যেন মেলে — space ধরে নয়
+    if data_js.exists() and re.search(r'"slug":\s*"' + re.escape(slug) + '"',
+                                      data_js.read_text(encoding="utf-8")):
         hotel_btn = f'<a class="btn btn-primary" href="../posts/{slug}-hotels">🏨 {name} জেলার হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা দেখুন</a>'
     rel = "".join(district_card(s, n, division) for s, n in related)
     return f"""<!DOCTYPE html>
