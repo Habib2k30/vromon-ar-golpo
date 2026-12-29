@@ -6727,7 +6727,7 @@ def seo_finalize(posts):
         # হোমপেজ: meta/og/twitter description নির্দিষ্ট সুন্দর বাংলা
         # (Google snippet-এ মেনুর অদ্ভুত লেখা যাতে না আসে)
         if path == "/":
-            _home_desc = "বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড, হোটেল ও রিসোর্ট, ট্রেন-বাসের তথ্য, জরুরি নম্বর আর ভ্রমণ টিপস — সব এক জায়গায়, ভ্রমণ আর গল্পে।"
+            _home_desc = "কক্সবাজার, সিলেট, সেন্টমার্টিনসহ বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড — দর্শনীয় স্থান, যাতায়াত, হোটেল ও আনুমানিক খরচ এক জায়গায়, ভ্রমণ আর গল্পে।"
             for pat in (r'(<meta name="description" content=")[^"]*(")',
                         r'(<meta property="og:description" content=")[^"]*(")',
                         r'(<meta name="twitter:description" content=")[^"]*(")'):
