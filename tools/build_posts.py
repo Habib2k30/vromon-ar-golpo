@@ -2568,7 +2568,7 @@ def place_map_home(posts):
         s = sm.read_text(encoding="utf-8")
         for u in (SITE + "/map", SITE + "/food-map"):
             if f"<loc>{u}</loc>" not in s:
-                s = s.replace("</urlset>", f"  <url><loc>{u}</loc></url>\n</urlset>", 1)
+                s = s.replace("</urlset>", f"  <url><loc>{u}</loc><lastmod>2026-12-30</lastmod></url>\n</urlset>", 1)
         sm.write_text(s, encoding="utf-8")
     print(f"map.html built; place pins: {len(pins)} pins, " +
           ", ".join(f"{c} {counts[c]}" for c, _i, _k in PLACE_CATEGORIES))
@@ -6541,6 +6541,60 @@ def seo_finalize(posts):
     latest = max(((p.get("updated") or p.get("published") or p.get("date") or "")[:10]
                   for p in posts), default="")
     changed = 0
+    # OG image unique (audit 2026-12-30): একই og:image অনেক পেজে থাকলে
+    # পেজের নিজের যাচাই করা body ছবি, না থাকলে images/covers-এর
+    # যাচাই করা cover থেকে আলাদা ছবি। BN/EN জোড়া একই ছবি পায়।
+    _og_assign = {}
+    try:
+        _files = [f for f in sorted(ROOT.rglob("*.html"))
+                  if not f.relative_to(ROOT).as_posix().startswith(("admin/", "content/", "tools/"))
+                  and "preview" not in f.relative_to(ROOT).as_posix()]
+        def _topic(rel):
+            return rel[3:] if rel.startswith("en/") else rel
+        _info = {}
+        for f in _files:
+            rel = f.relative_to(ROOT).as_posix()
+            txt0 = f.read_text(encoding="utf-8", errors="ignore")
+            m0 = re.search(r'<meta property="og:image" content="([^"]+)"', txt0)
+            imgs = []
+            for src in re.findall(r'<img[^>]+src="([^"]+)"', txt0):
+                src = html.unescape(src)
+                if any(x in src for x in ("logo", "avatar", "home-cover", "facebook.com/tr", "signature")):
+                    continue
+                if src.startswith("http"):
+                    u = src
+                elif "images/" in src:
+                    u = SITE + "/images/" + src.split("images/", 1)[1]
+                else:
+                    continue
+                u = re.sub(r"-\d+\.webp$", ".jpg", u)
+                u = u.replace("width=480", "width=1200")
+                if u not in imgs:
+                    imgs.append(u)
+            _info.setdefault(_topic(rel), {"og": m0.group(1) if m0 else "", "imgs": imgs})
+        _used = set()
+        _pool = [f"{SITE}/images/covers/{c.name}" for c in sorted((ROOT / "images" / "covers").glob("*.jpg"))]
+        _pool += sorted({u for v in _info.values() for u in v["imgs"] if "commons.wikimedia.org" in u})
+        # homepage home-cover রাখে, বাকি generic বদলায়
+        for topic in sorted(_info, key=lambda x: (x != "index.html", x)):
+            og0 = _info[topic]["og"]
+            generic = og0.split("?")[0] in (f"{SITE}/images/home-cover.jpg", f"{SITE}/images/logo.png", "")
+            if og0 and not generic and og0 not in _used:
+                _og_assign[topic] = og0; _used.add(og0); continue
+            if topic == "index.html":
+                _og_assign[topic] = f"{SITE}/images/home-cover.jpg"; _used.add(_og_assign[topic]); continue
+            cand = [u for u in _info[topic]["imgs"] if u not in _used]
+            if not cand:
+                slug = topic.replace("/", "-")
+                cand = [u for u in _pool if u not in _used and any(w in u.lower() for w in slug.split("-") if len(w) > 4)]
+            if not cand:
+                cand = [u for u in _pool if u not in _used]
+            if cand:
+                _og_assign[topic] = cand[0]; _used.add(cand[0])
+            elif og0:
+                _og_assign[topic] = og0
+    except Exception:
+        _og_assign = {}
     for f in sorted(ROOT.rglob("*.html")):
         rel = f.relative_to(ROOT).as_posix()
         if rel.startswith("admin/"):
@@ -6587,6 +6641,16 @@ def seo_finalize(posts):
         # og:url canonical-এর সঙ্গে মিলিয়ে
         txt = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
                      r"\g<1>" + url + r"\g<2>", txt, count=1)
+        _og_new = _og_assign.get(rel[3:] if rel.startswith("en/") else rel)
+        if _og_new:
+            if 'property="og:image"' in txt:
+                txt = re.sub(r'(<meta property="og:image" content=")[^"]*(")',
+                             r"\g<1>" + _og_new + r"\g<2>", txt, count=1)
+            elif "</head>" in txt:
+                txt = txt.replace("</head>", f'<meta property="og:image" content="{_og_new}">\n</head>', 1)
+            if 'name="twitter:image"' in txt:
+                txt = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")',
+                             r"\g<1>" + _og_new + r"\g<2>", txt, count=1)
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট;
@@ -7372,10 +7436,7 @@ def seo_finalize(posts):
 # প্রতি rebuild-এ (CI-তেও) আবার তৈরি হয়ে টিকে থাকে। sitemap/search-এ যায় না।
 REDIRECT_PAGES = {
     "en/smart-tools/index.html": "/en/smart-tools",
-    "en/districtsdistricts/munshiganj.html": "/en/districts/munshiganj",
     # GSC 404 (2026-12-28): একই পুরোনো ভুল-relative-link প্যাটার্ন
-    "en/districtsdistricts/bandarban.html": "/en/districts/bandarban",
-    "en/districts/.districts/rajbari.html": "/en/districts/rajbari",
     # trailing-slash ঠিকানা (audit 2026-12-25): /smart-tools/ ইত্যাদি
     # 404 না হয়ে canonical পেজে যাবে
     "smart-tools/index.html": "/smart-tools",
@@ -7820,7 +7881,9 @@ def main():
     post_dates = {f"{base}/posts/{p['slug']}": (p.get("updated") or p.get("published") or p.get("date") or "")[:10] for p in posts}
     for _slug, _meta in en_posts.items():
         post_dates[f"{base}/en/posts/{_slug}"] = (_meta.get("date") or "")[:10]
-    page_dates = {f"{base}/train": "2026-12-16", f"{base}/bus": "2026-12-16",
+    # Non-post পেজের lastmod: 2026-12-30 SEO pass-এ OG/meta বদলেছে,
+    # সেটাই আসল পরিবর্তনের তারিখ (ভবিষ্যৎ build-এ বদলালে হালনাগাদ করতে হবে)
+    page_dates = {f"{base}/train": "2026-12-30", f"{base}/bus": "2026-12-30",
                   base + "/": max((d for d in post_dates.values() if d), default=""),
                   f"{base}/posts/": max((d for d in post_dates.values() if d), default="")}
     # sitemap-এ শুধু canonical URL: duplicate ও /en/districts
@@ -7832,7 +7895,7 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        d = post_dates.get(u) or page_dates.get(u) or ""
+        d = post_dates.get(u) or page_dates.get(u) or "2026-12-30"
         sm.append(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if re.match(r"^\d{4}-\d{2}-\d{2}$", d) else "") + "</url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")

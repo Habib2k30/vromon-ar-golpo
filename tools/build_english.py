@@ -3158,6 +3158,164 @@ _EN_GUIDE_SUMMARIES = {
             "Best season, monsoon risks and notices to verify",
         ],
     },
+    "kuakata-travel-guide": {
+        "paragraphs": [
+            "Kuakata, in Kalapara upazila of Patuakhali district, is "
+            "known as the beach where both sunrise and sunset can be "
+            "seen over the sea from the same shore. The beach is about "
+            "18 kilometres long. Around it are the Gangamati mangrove "
+            "forest to the east, Lebur Char and Fatrar Char to the west, "
+            "and Rakhine villages and a Buddhist monastery in the town, "
+            "so Kuakata is more than just a beach.",
+            "From Dhaka, direct buses now take roughly 6 to 8 hours via "
+            "the Padma Bridge, with no ferry on the way. The alternative "
+            "is an evening launch from Sadarghat to Patuakhali, then "
+            "about 2 hours by bus. There is no direct train or nearby "
+            "airport for Kuakata. Verify fares and schedules at the "
+            "counter before travelling.",
+            "The best season is roughly November to March, when the sea "
+            "is calmer and sunrise and sunset are clearest; migratory "
+            "birds visit the chars in winter. In the monsoon, roughly "
+            "June to September, the sea can be rough and boat trips to "
+            "the chars may stop. Kuakata is a cyclone-prone coast, so "
+            "check the official weather forecast and sea signals before "
+            "going, and do not swim far out.",
+        ],
+        "covers": [
+            "Sunrise and sunset over the sea from the same beach",
+            "Gangamati forest, Lebur Char and Fatrar Char",
+            "Rakhine villages and the Buddhist monastery",
+            "Direct bus from Dhaka via the Padma Bridge, approximate times",
+            "Best season, monsoon and cyclone cautions",
+        ],
+    },
+    "sonargaon-travel-guide": {
+        "paragraphs": [
+            "Sonargaon was once a capital of Bengal. Today its sights "
+            "fit into one day from Dhaka: the abandoned merchant town of "
+            "Panam Nagar, the Folk Arts and Crafts Museum with the Boro "
+            "Sardar Bari, the roughly 500-year-old Goaldi Mosque, the "
+            "tomb of Sultan Ghiyasuddin Azam Shah, and the Bengal Taj "
+            "Mahal at Perab village if time allows.",
+            "Sonargaon is about 27 kilometres from Dhaka along the "
+            "Dhaka-Chattogram highway. Buses from Gulistan, Jatrabari "
+            "and Sayedabad take roughly 1 to 1.5 hours to Mograpara "
+            "intersection, longer in traffic; tell the conductor "
+            "Mograpara, not Sonargaon, to avoid confusion with the "
+            "Dhaka hotel of that name. A local train from Kamalapur to "
+            "Narayanganj takes about 1 hour, then a rickshaw or CNG "
+            "continues to Sonargaon.",
+            "The comfortable season is roughly October to March, best "
+            "from November to February. Panam Nagar is closed on "
+            "Sundays and the museum on Thursdays, and opening hours and "
+            "ticket prices vary by source, so verify them before going. "
+            "Entering the Panam houses is not allowed; view the "
+            "facades from the street. Dress modestly at the mosque and "
+            "tombs, and ask before taking photographs there.",
+        ],
+        "covers": [
+            "Panam Nagar merchant town and its facades",
+            "Folk Arts and Crafts Museum and Boro Sardar Bari",
+            "Goaldi Mosque and the Sultan's tomb",
+            "Bus and train options from Dhaka, approximate times",
+            "Closing days and tickets to verify before going",
+        ],
+    },
+    "rangamati-travel-guide": {
+        "paragraphs": [
+            "Rangamati is a lake town in the hills, built around Kaptai "
+            "Lake. The guide covers a boat trip on the lake, the "
+            "hanging bridge, Rajban Vihara Buddhist monastery and "
+            "Shuvolong waterfall. Note that Sajek is currently closed "
+            "to tourists, but Rangamati town and Kaptai Lake are open; "
+            "still check the latest notices before travelling.",
+            "Direct buses from Dhaka take roughly 7 to 9 hours, mostly "
+            "overnight. There is no direct train to Rangamati; the "
+            "alternative is a train or bus to Chattogram, then about "
+            "2.5 to 3 hours by bus on the hill road. On the lake, agree "
+            "the boat route, stops, time and fare in advance, wear a "
+            "life jacket, and do not travel by boat after dark.",
+            "November to February is usually the most comfortable "
+            "season, with calm water and clear skies, and September to "
+            "March is generally good. Shuvolong waterfall is fullest in "
+            "the monsoon, roughly June to October, but high lake water "
+            "can submerge and close the hanging bridge in that season, "
+            "so check its status before a monsoon trip. Book hotels "
+            "early in winter, when visitor numbers are higher.",
+        ],
+        "covers": [
+            "Kaptai Lake boat trips and the hanging bridge",
+            "Rajban Vihara and Shuvolong waterfall",
+            "Sajek closure note: Rangamati town remains open",
+            "Direct bus from Dhaka and the Chattogram alternative",
+            "Best season and monsoon bridge-closure caution",
+        ],
+    },
+    "tanguar-haor-sunamganj": {
+        "paragraphs": [
+            "Warning: strict administration rules and restrictions apply "
+            "to houseboats on Tanguar Haor. Before boarding any boat, "
+            "verify that it is registered with the administration and "
+            "that your route is currently permitted. If a restriction "
+            "is in force, do not go or pay in advance, whatever package "
+            "is offered.",
+            "Tanguar Haor is a vast wetland of roughly 100 square "
+            "kilometres across Tahirpur and Dharmapasha in Sunamganj "
+            "district, declared an ecologically critical area in 1999 "
+            "and a Ramsar site in 2000. From Dhaka, buses to Sunamganj "
+            "take roughly 6 to 7 hours; from Sunamganj town, Tahirpur "
+            "takes about 1 to 1.5 hours by local transport, and boats "
+            "usually leave from Tahirpur ghat. Verify fares, schedules "
+            "and permits before travelling.",
+            "The haor has two faces. In the monsoon, roughly June to "
+            "September, it fills with water, villages become islands "
+            "and the hijol-koroch swamp forest stands in the flood. In "
+            "winter, roughly December to February, the water falls into "
+            "smaller beels and migratory birds arrive, but large-boat "
+            "movement is then limited. Weather over open water can "
+            "change suddenly, so follow local advice and official "
+            "notices.",
+        ],
+        "covers": [
+            "Houseboat restriction warning: verify registration and route",
+            "Monsoon flood, swamp forest and Meghalaya hills",
+            "Winter migratory birds in the beels",
+            "Dhaka to Sunamganj to Tahirpur, approximate times",
+            "Best season for water and for birds",
+        ],
+    },
+    "sreemangal-tea-garden": {
+        "paragraphs": [
+            "Sreemangal, in Moulvibazar district, is Bangladesh's tea "
+            "capital. The guide covers the tea gardens along Bhanugach "
+            "Road, the Bangladesh Tea Research Institute area, the "
+            "seven-layer tea at Nilkantha Tea Cabin, and the life "
+            "around the gardens, including the Manipuri neighbourhood. "
+            "Lawachara National Park nearby needs separate planning.",
+            "Sreemangal can be reached from Dhaka by bus or by "
+            "Sylhet-bound intercity train, which stops at Sreemangal; "
+            "from Moulvibazar town, buses and CNG auto-rickshaws "
+            "continue to Sreemangal. Verify fares and schedules before "
+            "travelling. Tea gardens are private property and there is "
+            "no general ticket system, so entry permission and rules "
+            "vary by garden; check locally and do not enter without "
+            "permission.",
+            "October to March, in the early morning or late afternoon, "
+            "is the most comfortable time, while the gardens are at "
+            "their greenest in the monsoon. Morning mist over the "
+            "gardens and the late light are the best moments for "
+            "walking Bhanugach Road and taking photographs. Respect "
+            "the workers and residents, and ask before photographing "
+            "people.",
+        ],
+        "covers": [
+            "Tea gardens along Bhanugach Road",
+            "Tea Research Institute area and seven-layer tea",
+            "Manipuri neighbourhood and garden life",
+            "Bus and train from Dhaka; gardens are private property",
+            "Best season and permission to verify locally",
+        ],
+    },
 }
 
 _POST_EN_TITLES = {
@@ -3869,7 +4027,12 @@ def build_english():
                 continue
             if url in have or rel in ("en/404.html", "en/profile.html", "en/search.html"):
                 continue
-            add.append(f"  <url><loc>{url}</loc></url>")
+            # lastmod: বাংলা জোড়া পেজের তারিখই, না থাকলে SEO pass-এর তারিখ
+            bn_url = url.replace(SITE + "/en/", SITE + "/", 1)
+            if url == SITE + "/en/":
+                bn_url = SITE + "/"
+            lm = re.search(r"<loc>" + re.escape(bn_url) + r"</loc><lastmod>([^<]+)</lastmod>", sm)
+            add.append(f"  <url><loc>{url}</loc><lastmod>{lm.group(1) if lm else '2026-12-30'}</lastmod></url>")
         if add:
             sm = sm.replace("</urlset>", "\n".join(add) + "\n</urlset>")
             sm_file.write_text(sm, encoding="utf-8")
