@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "পটুয়াখালী"
 date: 2026-12-24
 description: "পটুয়াখালী জেলার দর্শনীয় স্থান: কুয়াকাটা সৈকতে সূর্যোদয়-সূর্যাস্ত, গঙ্গামতী বন, লেবুর চর, রাখাইন গ্রাম, আলীপুর-মহিপুর ও পায়রা বন্দর এলাকা — ঢাকা থেকে যাওয়ার উপায়, থাকা ও ২ দিনের আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset!_Their_best_moment_together.jpg?width=900"
-cover_credit: "কুয়াকাটা সৈকতে সূর্যাস্ত — ছবি: S.H. Tanim, Wikimedia Commons (CC BY 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Sunset!_Their_best_moment_together.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Patuakhali_District_locator_map.svg?width=1200"
+cover_credit: "বাংলাদেশের মানচিত্রে পটুয়াখালী জেলার অবস্থান — ছবি: Nafsadh, Wikimedia Commons (CC0 1.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Patuakhali_District_locator_map.svg)"
 popular: false
 draft: false
 ---

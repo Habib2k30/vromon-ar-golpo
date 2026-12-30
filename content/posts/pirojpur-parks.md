@@ -5,7 +5,7 @@ district: "পিরোজপুর"
 date: 2026-12-16
 published: 2026-12-16T19:51
 description: "পিরোজপুরের পার্ক: বলেশ্বর নদীর পাড়ে রিভারভিউ ইকোপার্ক বা ডিসি পার্ক, ভান্ডারিয়া শিশু পার্ক ও থানা ইকো পার্ক, আর অসম্পূর্ণ শহর শিশু পার্কের বর্তমান অবস্থা — কী দেখবেন, সেরা সময়, কীভাবে যাবেন ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_beautiful_village_called_Kuriana_in_Pirojpur%2C_Barisal.jpg?width=900"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/A_beautiful_village_called_Kuriana_in_Pirojpur%2C_Barisal.jpg?width=1200"
 cover_credit: "কুড়িয়ানা গ্রাম, পিরোজপুর — ছবি: Lonely Explorer, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:A_beautiful_village_called_Kuriana_in_Pirojpur%2C_Barisal.jpg)"
 popular: false
 draft: false

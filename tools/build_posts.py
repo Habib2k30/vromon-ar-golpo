@@ -759,15 +759,87 @@ def bus_widget(p):
 <p class="train-widget-note">ভাড়া ও সময় আনুমানিক — টিকিট কাটার আগে কাউন্টারে কল করে বা অনলাইনে যাচাই করে নিন। <a href="../route?from=ঢাকা&to={to_place}">🧭 ম্যাপে রুট দেখুন →</a></p>
 {sajek_note}</div>"""
 
+_COVER_OWNERS = None
+def _cover_owners():
+    """cover ছবি -> মালিক slug। একই ছবি দুই পোস্টের cover হলে
+    build-এ সতর্কতা; অন্য পোস্টের cover কার্ড fallback হিসেবে নয়।"""
+    global _COVER_OWNERS
+    if _COVER_OWNERS is None:
+        _COVER_OWNERS = {}
+        for f in sorted((ROOT / "content" / "posts").glob("*.md")):
+            head = f.read_text(encoding="utf-8", errors="ignore")[:4000]
+            m = re.search(r'^cover:\s*"?([^"\n]+)"?', head, re.M)
+            if not m:
+                continue
+            key = m.group(1).split("?")[0]
+            if key in _COVER_OWNERS:
+                print(f"WARNING duplicate cover: {key} "
+                      f"({_COVER_OWNERS[key]}, {f.stem})")
+            else:
+                _COVER_OWNERS[key] = f.stem
+    return _COVER_OWNERS
+
+
+def district_borrowed_image(district_slug, own_slug=""):
+    """ধার করা জেলার ছবি: অন্য পোস্টের cover নয় এমন প্রথম ছবি
+    (guide/hotel/park কার্ডে একই ছবি ৩ বার নয় — user 2026-12-30)।
+    না পেলে জেলার দ্বিতীয় ছবি, তাও না হলে প্রথমটি।"""
+    page = ROOT / "districts" / f"{district_slug}.html"
+    if page.exists():
+        txt = page.read_text(encoding="utf-8", errors="ignore")
+        imgs = []
+        for m in re.finditer(r'<figure[^>]*>\s*<img[^>]+src="([^"]+)"[^>]*>'
+                             r'(?:\s*<figcaption>(.*?)</figcaption>)?', txt, re.S):
+            u = html.unescape(m.group(1))
+            if ("logo" in u or "avatar" in u or u.startswith("data:")
+                    or u.lower().split("?")[0].endswith(".svg")):
+                continue
+            credit = ""
+            if m.group(2):
+                span = re.search(r"<span>(.*?)</span>", m.group(2), re.S)
+                raw = span.group(1) if span else m.group(2)
+                credit = re.sub(r"\s+", " ",
+                                html.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()
+                credit = re.sub(r"\s*উৎস ও লাইসেন্স\s*$", "", credit).strip()
+            imgs.append((u, credit))
+        owners = _cover_owners()
+        free = [(u, c) for u, c in imgs
+                if not owners.get(u.split("?")[0])
+                or owners.get(u.split("?")[0]) == own_slug]
+        # প্রথম free ছবি district guide কার্ডে যায়; ধার করা (hotel) কার্ডে
+        # দ্বিতীয়টি, যাতে guide/hotel একই ছবি না দেখায়
+        if len(free) > 1:
+            u, credit = free[1]
+            return card_img_url(u), credit
+        if free:
+            u, credit = free[0]
+            return card_img_url(u), credit
+        if len(imgs) > 1:
+            u, credit = imgs[1]
+            return card_img_url(u), credit
+        if imgs:
+            u, credit = imgs[0]
+            return card_img_url(u), credit
+    return district_card_image(district_slug)
+
+
 def post_card_image(p):
-    """কার্ডের ছবি + ভাঙা হলে জেলার ছবি (fallback)। ক্রেডিট কার্ডে দেখানো হয় না।"""
+    """কার্ডের ছবি + ভাঙা হলে জেলার ছবি (fallback)। ক্রেডিট কার্ডে দেখানো হয় না।
+    অন্য পোস্টের cover ছবি fallback হিসেবে reuse হয় না (duplicate রোধ)।"""
     img = card_img_url(p["cover"]) if p.get("cover") and not p["cover"].lower().split("?")[0].endswith(".svg") else ""
     if not img:
+        owners = _cover_owners()
         for m in re.finditer(r'!\[[^\]]*\]\((https?://.+)\)\s*$', p["body"], re.M):
-            if not m.group(1).lower().split("?")[0].endswith(".svg"):
-                img = card_img_url(m.group(1)); break
+            cand = m.group(1).split("?")[0]
+            if cand.lower().endswith(".svg"):
+                continue
+            owner = owners.get(cand)
+            if owner and owner != p.get("slug"):
+                continue
+            img = card_img_url(m.group(1)); break
     if not img and p.get("district") and DISTRICT_SLUG.get(p["district"]):
-        img, _ = district_card_image(DISTRICT_SLUG[p["district"]])
+        img, _ = district_borrowed_image(DISTRICT_SLUG[p["district"]],
+                                         p.get("slug", ""))
     # ভাঙা/নেই ছবিতে অন্য জায়গার ছবি নয় — কার্ডে জায়গার নামসহ নিরপেক্ষ প্লেসহোল্ডার
     onerror = "this.onerror=null;this.remove()"
     return img, onerror
@@ -961,7 +1033,8 @@ def borrowed_cover_html(p):
     district = _clean_district(p.get("district", ""))
     if not district or not DISTRICT_SLUG.get(district):
         return ""
-    img, credit = district_card_image(DISTRICT_SLUG[district])
+    img, credit = district_borrowed_image(DISTRICT_SLUG[district],
+                                          p.get("slug", ""))
     if not img:
         return ""
     credit = strip_md_links(credit)
@@ -1410,6 +1483,7 @@ def search_page():
 # বাংলাদেশের ট্রাভেলার hub (2026-12-28): ক্রম আনুমানিক জনপ্রিয়তা অনুযায়ী,
 # আসল ক্রম reaction count দিয়ে js/travelers.js সাজায়।
 TRAVELERS = [
+    ("habib-bangladeshi-traveler", "Habib - The Bangladeshi Traveler", "৬৪ জেলার গাইড নিয়ে ভ্রমণ আর গল্প"),
     ("salahuddin-sumon", "Salahuddin Sumon", "সাংবাদিক থেকে অ্যান্টার্কটিকার গল্পকার"),
     ("nadir-on-the-go", "Nadir On The Go", "সিনেমাটিক গল্পে দেশ-বিদেশ"),
     ("mr-mixers-world", "Mr. Mixer's World", "সংস্কৃতি, ইতিহাস আর অজানা তথ্য"),
@@ -1430,8 +1504,41 @@ TRAVELERS = [
     ("boni-amin-traveler", "Boni Amin", "গ্রামবাংলার পথে পথে"),
     ("mr-mrs-world", "Mr & Mrs World", "দুজনে মিলে বিশ্বভ্রমণ"),
     ("munshi-on-the-spot", "Munshi On The Spot", "মাঠে-ঘাটে সরাসরি গল্প"),
-    ("habib-bangladeshi-traveler", "Habib - The Bangladeshi Traveler", "৬৪ জেলার গাইড নিয়ে ভ্রমণ আর গল্প"),
+    ("tinku-chowdhury", "Tinku Chowdhury", "বাংলার পথে টিভি ভ্রমণের পথিকৃৎ"),
+    ("sabira-mehrin-wander-woman", "Sabira Mehrin — Wander Woman", "নারী ট্রাভেলারদের জন্য Wander Woman"),
+    ("sakia-haque-travelettes", "Dr Sakia Haque — Travelettes", "নারীদের নিরাপদ ভ্রমণের পথে"),
+    ("panorama-documentary", "Panorama Documentary", "গ্রাম, নদী আর ঐতিহ্যের তথ্যচিত্র"),
+    ("bengal-discovery", "Bengal Discovery", "ঐতিহাসিক স্থানের ইতিহাস ও ভ্রমণ"),
+    ("rafsan-thechotobhai", "Rafsan TheChotoBhai", "খাবার আর ভ্রমণের ভ্লগ"),
+    ("bangladeshi-food-reviewer", "Bangladeshi Food Reviewer", "জেলায় জেলায় খাবারের খোঁজে"),
+    ("khudalagse-faiza", "Khudalagse — Faiza", "খাবার, হালাল খোঁজ আর ভ্রমণ"),
+    ("md-waqif-travels", "Md Waqif Travels", "গল্পে গল্পে দেশ-বিদেশ"),
+    ("extreme-launch-lover", "Extreme Launch Lover", "লঞ্চ, ফেরি আর নদীপথের গল্প"),
 ]
+
+
+def _travelers_list():
+    """Admin panel থেকে বদলানো তালিকা content/travelers.json-এ থাকে;
+    না থাকলে ওপরের TRAVELERS। Habib সবসময় প্রথমে pinned।"""
+    try:
+        data = json.loads((ROOT / "content" / "travelers.json").read_text(encoding="utf-8"))
+        out = []
+        for x in data:
+            if isinstance(x, dict) and x.get("slug") and x.get("name"):
+                out.append((str(x["slug"]), str(x["name"]), str(x.get("line", "")),
+                            str(x.get("picture", "")), str(x.get("link", "")),
+                            bool(x.get("pinned"))))
+        if out:
+            habib = [x for x in out if x[0] == "habib-bangladeshi-traveler"]
+            rest = [x for x in out if x[0] != "habib-bangladeshi-traveler"]
+            if habib:
+                h = habib[0]
+                habib = [(h[0], h[1], h[2], h[3], h[4], True)]
+            return habib + rest
+    except Exception:
+        pass
+    return [(a, b, c, "", "", a == "habib-bangladeshi-traveler")
+            for a, b, c in TRAVELERS]
 
 
 def travelers_page():
@@ -1440,11 +1547,12 @@ def travelers_page():
     reactions = [("love", "❤️", "ভালোবাসা"), ("like", "👍", "পছন্দ"),
                  ("wow", "😮", "অবাক"), ("fire", "🔥", "সেরা"),
                  ("clap", "👏", "প্রশংসা")]
+    travelers = _travelers_list()
     cards = []
-    for i, (slug, name, line) in enumerate(TRAVELERS):
-        cover = ""
+    for i, (slug, name, line, picture, link, pinned) in enumerate(travelers):
+        cover = picture or ""
         md = ROOT / "content" / "posts" / f"{slug}.md"
-        if md.exists():
+        if not cover and md.exists():
             head = md.read_text(encoding="utf-8", errors="ignore")[:3000]
             m = re.search(r'^cover:\s*"?([^"\n]+)"?\s*$', head, re.M)
             if m:
@@ -1460,10 +1568,10 @@ def travelers_page():
             f'<span class="tr-count">০</span></button>'
             for t, emoji, label in reactions)
         cards.append(f"""
-<article class="guide-card post-card traveler-card" data-slug="{slug}" data-search="{html.escape((name + ' ' + line).lower())}">
-<a class="guide-thumb traveler-thumb" href="posts/{slug}">{img}<span class="traveler-rank">{bn_num(i + 1)}</span></a>
+<article class="guide-card post-card traveler-card" data-slug="{slug}" data-pinned="{"2" if slug == "habib-bangladeshi-traveler" else ("1" if pinned else "0")}" data-search="{html.escape((name + ' ' + line).lower())}">
+<a class="guide-thumb traveler-thumb" href="{html.escape(link or ("posts/" + slug))}">{img}<span class="traveler-rank">{bn_num(i + 1)}</span></a>
 <div class="guide-body"><h3>{html.escape(name)}</h3><p>{html.escape(line)}</p>
-<a class="guide-link" href="posts/{slug}">পোস্ট পড়ুন →</a>
+<a class="guide-link" href="{html.escape(link or ("posts/" + slug))}">পোস্ট পড়ুন →</a>
 <div class="traveler-reactions"><span class="traveler-all-pill">সব <span data-all-count>০</span></span>{btns}</div>
 </div></article>""")
     main_html = f"""
@@ -1480,7 +1588,7 @@ def travelers_page():
 <input id="travelersSearch" type="search" placeholder="🔍 ট্রাভেলারের নাম লিখুন…" autocomplete="off"></div>
 <div class="card-grid" id="travelersGrid" style="margin-top:22px">{''.join(cards)}</div>
 </div></section>
-<script src="js/travelers.js?v=20261228travelers1" defer></script>"""
+<script src="js/travelers.js?v=20261230travelers2" defer></script>"""
     desc = ("বাংলাদেশের ট্রাভেলার — Salahuddin Sumon, Nadir On The Go, "
             "Mr. Mixer's Worldসহ দেশের পরিচিত ট্রাভেল কনটেন্ট ক্রিয়েটরদের "
             "পরিচিতি, ভ্রমণ আর গল্প এক পেজে।")
@@ -1496,16 +1604,16 @@ def travelers_page():
                        "inLanguage": "bn", "publisher": ORG,
                        "mainEntity": {"@type": "ItemList",
                                       "name": "বাংলাদেশের ট্রাভেলার",
-                                      "numberOfItems": len(TRAVELERS),
+                                      "numberOfItems": len(travelers),
                                       "itemListElement": [
                                           {"@type": "ListItem", "position": i + 1,
                                            "name": name,
                                            "url": f"{SITE}/posts/{slug}"}
-                                          for i, (slug, name, _l) in enumerate(TRAVELERS)]}},
+                                          for i, (slug, name, _l, _p, _k, _pin) in enumerate(travelers)]}},
                       breadcrumb_ld([("হোম", SITE + "/"),
                                      ("বাংলাদেশের ট্রাভেলার", SITE + "/travelers")])]),
         encoding="utf-8")
-    return len(TRAVELERS)
+    return len(travelers)
 
 
 def famous_page(posts):
@@ -6601,7 +6709,7 @@ def seo_finalize(posts):
             # অ্যাডমিনে SEO নয়, শুধু cache version হালনাগাদ —
             # না হলে পুরোনো auth.js/admin JS ক্যাশ থেকে চলতে থাকে
             _atxt = f.read_text(encoding="utf-8", errors="ignore")
-            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261228adminbtn1", _atxt)
+            _anew = re.sub(r"v=2026[0-9a-z]+", "v=20261230admintravelers1", _atxt)
             _anew = _add_security_meta(_anew)
             if _anew != _atxt:
                 f.write_text(_anew, encoding="utf-8")

@@ -4,8 +4,8 @@ category: "ভ্রমণ টিপস"
 date: 2027-01-14
 published: 2027-01-14T20:00
 description: "সিলেটের শাহজালাল ও শাহ পরাণ, বাগেরহাটের খান জাহান আলী, চট্টগ্রামের বায়েজিদ বোস্তামী ও শাহ আমানত, রাজশাহীর শাহ মখদূম ও ঢাকার শাহ আলী বাগদাদী মাজার — ইতিহাস, কী দেখবেন, সেরা সময় ও শ্রদ্ধা রেখে ঘোরার নিয়ম।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_of_Tomb_of_Khan_Jahan.jpg?width=900"
-cover_credit: "বাগেরহাটে খান জাহান আলীর সমাধি — ছবি: শাওন সরকার, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Front_View_of_Tomb_of_Khan_Jahan.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Burial_Complex_of_Khan_Jahan_Ali.jpg?width=1200"
+cover_credit: "খান জাহান আলীর মাজার কমপ্লেক্স, বাগেরহাট — ছবি: Sufe, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Burial_Complex_of_Khan_Jahan_Ali.jpg)"
 popular: false
 draft: false
 ---

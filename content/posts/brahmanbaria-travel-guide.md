@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "ব্রাহ্মণবাড়িয়া"
 date: 2026-11-29
 description: "ব্রাহ্মণবাড়িয়া জেলার দর্শনীয় স্থান: কালভৈরব মন্দির, তিতাস নদী, হরিপুর জমিদার বাড়ি, আখাউড়া, যাতায়াত ও খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/হরিপুর বড়বাড়ি 02.jpg"
-cover_credit: "হরিপুর বড়বাড়ির সামনের দৃশ্য — ছবি: Mohammad Hedayet Sarker (Wikimedia Commons (CC BY-SA 4.0)) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%AC%E0%A6%A1%E0%A6%BC%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF_02.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Kal_Bhairab_in_Brahmanbaria,_Bangladesh-2.jpg?width=1200"
+cover_credit: "কালভৈরব মন্দিরের প্রধান ফটক, ব্রাহ্মণবাড়িয়া — ছবি: Subrata Roy, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Kal_Bhairab_in_Brahmanbaria,_Bangladesh-2.jpg)"
 popular: false
 draft: false
 ---

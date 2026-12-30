@@ -5,8 +5,8 @@ district: ""
 date: 2026-12-28
 published: "2026-12-28T09:50"
 description: "রাসিফ শাফিক ও রিদিমা খান ইপশার Petuk Couple — ঢাকার রেস্তোরাঁ থেকে জেলা শহরের খাবার, বালি সিরিজ, Mark Wiens-কে বাংলাদেশ ঘোরানো আর Best Food Vlog পুরস্কার।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Bakarkhani_001.jpg?width=1200"
-cover_credit: "পুরান ঢাকার বাকরখানি — খাবারের ছবি, Petuk Couple-এর ছবি নয়। ছবি: Mak, Wikimedia Commons (CC BY-SA 3.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Bakarkhani_001.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Patenga_sea_beach_(36).jpg?width=1200"
+cover_credit: "চট্টগ্রামের পতেঙ্গা সমুদ্রসৈকত — জায়গার ছবি, Petuk Couple-এর তোলা নয়। ছবি: Moheen Reeyad, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Patenga_sea_beach_(36).jpg)"
 popular: true
 draft: false
 ---

@@ -5,8 +5,8 @@ district: ""
 date: 2026-12-28
 published: "2026-12-28T12:00"
 description: "Mr & Mrs World নামে দম্পতির ভ্রমণ কনটেন্ট খুঁজছেন? একই ধরনের নামের ভিড়ে সঠিক চ্যানেল চেনা, দম্পতি হিসেবে ভ্রমণ পরিকল্পনা ও নিরাপত্তার নিয়ম জেনে নিন।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_terraces_on_Bali_-_Tegalalang_Rice_Terrace_-_Indonesia_04.jpg?width=1200"
-cover_credit: "বালির তেগালালাং ধানক্ষেতের ধাপ, ইন্দোনেশিয়া — জায়গার ছবি। ছবি: Thomas Fuhrmann, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Rice_terraces_on_Bali_-_Tegalalang_Rice_Terrace_-_Indonesia_04.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Inani_sea_beach_at_Cox%27s_Bazar.jpg?width=1200"
+cover_credit: "ইনানী সমুদ্র সৈকত, কক্সবাজার — জায়গার ছবি, কোনো নির্দিষ্ট দম্পতির ছবি নয়। ছবি: Syed Sajidul Islam, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Inani_sea_beach_at_Cox%27s_Bazar.jpg)"
 popular: false
 draft: false
 ---

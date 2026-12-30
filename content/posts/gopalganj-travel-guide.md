@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "গোপালগঞ্জ"
 date: 2026-11-06
 description: "গোপালগঞ্জ জেলার দর্শনীয় স্থান: টুঙ্গিপাড়া, ওড়াকান্দি, মধুমতী নদী, যাতায়াত, হোটেল ও ২ দিনের খরচসহ সব দরকারি তথ্য।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Sheikh_Mujibur_Rahman%2C_Tungipara.jpg"
-cover_credit: "টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের সমাধিসৌধ — ছবি: Shek Hasan, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tomb_of_Sheikh_Mujibur_Rahman,_Tungipara.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Orakandi_Mela_Gopalganj_Bangladesh_(DSC00369).jpg?width=1200"
+cover_credit: "ওড়াকান্দি বারুণী মেলা, কাশিয়ানী, গোপালগঞ্জ — ছবি: NIslamPhoto, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Orakandi_Mela_Gopalganj_Bangladesh_(DSC00369).jpg)"
 popular: false
 draft: false
 ---

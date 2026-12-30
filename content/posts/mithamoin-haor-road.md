@@ -4,8 +4,8 @@ category: "দর্শনীয় স্থান"
 district: "কিশোরগঞ্জ"
 date: 2026-12-09
 description: "ইটনা-মিঠামইন-অষ্টগ্রাম হাওর সড়ক: দুই পাশে পানি নিয়ে ২৯.৭৩ কিলোমিটার সড়ক, কীভাবে যাবেন, সেরা সময় ও আনুমানিক খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mithamoin_Austagram_Road.jpg?width=900"
-cover_credit: "মিঠামইন–অষ্টগ্রাম সড়ক, কিশোরগঞ্জ — ছবি: ArifHossainFC, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mithamoin_Austagram_Road.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mithamoin_Austagram_Road.jpg?width=1200"
+cover_credit: "মিঠামইন–অষ্টগ্রাম সড়ক, হাওর এলাকা — ছবি: ArifHossainFC, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Mithamoin_Austagram_Road.jpg)"
 popular: false
 draft: false
 ---

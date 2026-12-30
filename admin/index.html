@@ -269,6 +269,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
       <button type="button" class="ap-tab" data-ap-tab="trash">🗑️ ট্র্যাশ</button>
       <button type="button" class="ap-tab" data-ap-tab="tools">🧰 টুলস অন/অফ</button>
       <button type="button" class="ap-tab" data-ap-tab="roles">👥 রোল/টিম</button>
+      <button type="button" class="ap-tab" data-ap-tab="travelers">🧭 ট্রাভেলার</button>
     </nav>
     <p id="apStatus" class="ap-status" role="status"></p>
 
@@ -822,6 +823,45 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
       </div>
     </section>
 
+    <section data-ap-page="travelers" hidden>
+      <div class="ap-card">
+        <h2>🧭 ট্রাভেলার তালিকা — যোগ / এডিট / সরান</h2>
+        <p class="ap-note">/travelers পেজের কার্ড এখান থেকে বদলান। সেভ করলে GitHub-এ <b>content/travelers.json</b> হালনাগাদ হয়ে অটো build-এ সাইটে দেখাবে (কয়েক মিনিট)। <b>Habib সবসময় সবার ওপরে pinned</b> — সরানো বা নামানো যাবে না। নতুন ট্রাভেলারের পোস্ট আগে “নতুন পোস্ট” থেকে বানিয়ে তার slug এখানে বসান, অথবা সরাসরি লিংক দিন। ছবি URL দিতে পারেন, অথবা ছবি আপলোড করতে পারেন।</p>
+        <p class="ap-note" id="apTravelersMeta">লোড হচ্ছে…</p>
+        <div class="ap-btn-row">
+          <button type="button" class="ap-btn ap-btn-ghost" id="apTravelerNew">➕ নতুন ট্রাভেলার</button>
+          <button type="button" class="ap-btn ap-btn-ghost" id="apTravelersReload">🔄 তালিকা রিফ্রেশ</button>
+          <button type="button" class="ap-btn" id="apTravelersSave">💾 সেভ করুন</button>
+        </div>
+        <p id="apTravelersStatus" class="ap-status" role="status"></p>
+        <div id="apTravelersList"><p class="ap-empty">ট্যাব খুললেই লোড হবে…</p></div>
+        <h3 id="apTrFormTitle">➕ নতুন ট্রাভেলার</h3>
+        <form id="apTravelerForm">
+          <label for="apTrName">নাম *</label>
+          <input id="apTrName" type="text" maxlength="120" placeholder="যেমন: Travel With Example">
+          <div class="ap-grid2">
+            <div><label for="apTrSlug">Slug (পোস্টের ঠিকানা) *</label>
+            <input id="apTrSlug" type="text" maxlength="80" placeholder="travel-with-example"></div>
+            <div><label for="apTrLink">লিংক (ফাঁকা = posts/slug)</label>
+            <input id="apTrLink" type="text" maxlength="300" placeholder="posts/travel-with-example বা https://…"></div>
+          </div>
+          <label for="apTrLine">এক লাইনের পরিচিতি</label>
+          <input id="apTrLine" type="text" maxlength="160" placeholder="যেমন: বাজেটে দেশ ঘোরা">
+          <label for="apTrPicture">ছবির URL (ফাঁকা = পোস্টের cover)</label>
+          <input id="apTrPicture" type="text" maxlength="500" placeholder="https://… বা /images/…">
+          <label for="apTrPictureFile">অথবা ছবি আপলোড করুন</label>
+          <input id="apTrPictureFile" type="file" accept="image/*">
+          <div class="ap-check-inline">
+            <label><input type="checkbox" id="apTrPinned"> 📌 Pinned (Habib-এর পরে, reaction-এর আগে থাকবে)</label>
+          </div>
+          <div class="ap-btn-row">
+            <button type="submit" class="ap-btn">তালিকায় বসান</button>
+            <button type="button" class="ap-btn" id="apTravelersSave2">💾 সেভ করুন</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <section data-ap-page="trash" hidden>
       <div class="ap-card">
         <h2>🗑️ ট্র্যাশ</h2>
@@ -833,14 +873,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid #42a5f5;outline-offset
   </div>
 </div>
 <div id="apPrintReport" aria-hidden="true"></div>
-<script src="../js/admin-posts.js?v=20261228adminbtn1"></script>
-<script src="../js/post-editor.js?v=20261228adminbtn1"></script>
-<script src="../js/auth.js?v=20261228adminbtn1"></script>
-<script src="../js/admin-stats.js?v=20261228adminbtn1"></script>
-<script src="../js/smart-tools-list.js?v=20261228adminbtn1"></script>
-<script src="../js/admin-ratings.js?v=20261228adminbtn1"></script>
-<script src="../js/admin-tools.js?v=20261228adminbtn1"></script>
-<script src="../js/admin-popups.js?v=20261228adminbtn1"></script>
-<script src="../js/admin-panel.js?v=20261228adminbtn1"></script>
+<script src="../js/admin-posts.js?v=20261230admintravelers1"></script>
+<script src="../js/post-editor.js?v=20261230admintravelers1"></script>
+<script src="../js/auth.js?v=20261230admintravelers1"></script>
+<script src="../js/admin-stats.js?v=20261230admintravelers1"></script>
+<script src="../js/smart-tools-list.js?v=20261230admintravelers1"></script>
+<script src="../js/admin-ratings.js?v=20261230admintravelers1"></script>
+<script src="../js/admin-tools.js?v=20261230admintravelers1"></script>
+<script src="../js/admin-popups.js?v=20261230admintravelers1"></script>
+<script src="../js/admin-travelers.js?v=20261230admintravelers1"></script>
+<script src="../js/admin-panel.js?v=20261230admintravelers1"></script>
 </body>
 </html>

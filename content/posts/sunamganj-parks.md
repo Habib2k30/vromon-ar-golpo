@@ -5,8 +5,8 @@ district: "সুনামগঞ্জ"
 date: 2026-12-16
 published: 2026-12-16T19:02
 description: "সুনামগঞ্জের পার্ক: সুরমা ভ্যালি ডিসি পার্ক, রিভার ভিউ, শিমুল বাগান ও টাঙ্গুয়ার হাওর — কীভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Tanguar_Haor_2.jpg?width=900"
-cover_credit: "টাঙ্গুয়ার হাওর, সুনামগঞ্জ — ছবি: Abdul Momin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Tanguar_Haor_2.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Surma_1.jpg?width=1200"
+cover_credit: "সুরমা নদী, সুনামগঞ্জ — ছবি: P.K.Niyogi, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Surma_1.jpg)"
 popular: false
 draft: false
 ---

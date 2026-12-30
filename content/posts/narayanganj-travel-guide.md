@@ -4,8 +4,8 @@ category: "জেলা গাইড"
 district: "নারায়ণগঞ্জ"
 date: 2026-12-24
 description: "নারায়ণগঞ্জের দর্শনীয় স্থান: সোনারগাঁও, পানাম নগর, লোকশিল্প জাদুঘর, গোয়ালদী মসজিদ, হাজীগঞ্জ ও সোনাকান্দা কেল্লা, ঢাকা থেকে যাওয়ার উপায় ও ১ দিনের খরচ।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Panam_Nagar_street,_Bangladesh.jpg?width=900"
-cover_credit: "পানাম নগরের বণিক বাড়ির সারি, সোনারগাঁও — ছবি: Tanvir Rahat, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Panam_Nagar_street,_Bangladesh.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Elegance_of_Panam_City.jpg?width=1200"
+cover_credit: "ছবি: Kmmontasir, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Elegance_of_Panam_City.jpg)"
 popular: false
 draft: false
 ---

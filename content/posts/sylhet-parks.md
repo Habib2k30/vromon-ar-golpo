@@ -5,8 +5,8 @@ district: "সিলেট"
 date: 2026-12-16
 published: 2026-12-16T19:03
 description: "সিলেটের পার্ক: ওসমানী শিশু উদ্যান, অ্যাডভেঞ্চার ওয়ার্ল্ড, ড্রিমল্যান্ড ও টিলাগড় ইকো পার্ক — কীভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও টিপস।"
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Malnicherra_Tea_Estate_02.jpg?width=900"
-cover_credit: "মালনীছড়া চা বাগান, সিলেট — ছবি: Redmin, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Malnicherra_Tea_Estate_02.jpg)"
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Keane_Bridge_and_Ali_Amjad%27s_Clock,_Sylhet.jpg?width=1200"
+cover_credit: "ছবি: Shafqat Rabbi, Wikimedia Commons (CC BY 2.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Keane_Bridge_and_Ali_Amjad%27s_Clock,_Sylhet.jpg)"
 popular: false
 draft: false
 ---

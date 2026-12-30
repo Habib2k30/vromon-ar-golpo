@@ -5958,3 +5958,7 @@ body:has(.home-hero) .site-footer .footer-bottom{width:100%;max-width:none;margi
 .traveler-card{opacity:1;transform:none;transition:none}
 .traveler-thumb img,.traveler-react-btn{transition:none}
 }
+
+/* Traveler cards: মুখ/জায়গা পরিষ্কার, মাথা কাটা নয় */
+.traveler-thumb img{object-fit:cover;object-position:center 28%}
+.traveler-card[data-slug="habib-bangladeshi-traveler"] .traveler-thumb img{object-position:center 18%}

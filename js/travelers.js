@@ -67,6 +67,9 @@
     var first = {};
     cards.forEach(function (c) { first[c.getAttribute("data-slug")] = c.getBoundingClientRect(); });
     var sorted = cards.slice().sort(function (a, b) {
+      var pa = Number(a.getAttribute("data-pinned") || 0);
+      var pb = Number(b.getAttribute("data-pinned") || 0);
+      if (pa !== pb) return pb - pa;
       var ta = (stats[a.getAttribute("data-slug")] || {}).total || 0;
       var tb = (stats[b.getAttribute("data-slug")] || {}).total || 0;
       if (tb !== ta) return tb - ta;
