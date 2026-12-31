@@ -5200,7 +5200,12 @@ def build_tool_pages(main_html, extra_tail):
 </div></section>
 """
         meta_desc = desc if len(desc) <= 155 else desc[:152].rsplit(" ", 1)[0] + "…"
-        page = shell(f"{name} — স্মার্ট ভ্রমণ টুলস", meta_desc, main,
+        _seo_overrides = {
+            "local-weather-report": ("বাংলাদেশের আবহাওয়া: জেলা অনুযায়ী বৃষ্টি ও তাপমাত্রা", "যাওয়ার আগে জেলা অনুযায়ী তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাস ও সূর্যোদয়-সূর্যাস্ত দেখুন — আগামী ১৫ দিনের পূর্বাভাস, বের হওয়ার আগে আবার যাচাই করুন।"),
+            "weather-alert": ("বাংলাদেশের আবহাওয়া সতর্কতা: বৃষ্টি ও ঝড়ের খবর", "ভ্রমণের আগে জেলা অনুযায়ী বৃষ্টি, ঝড় ও তাপমাত্রার সতর্কতা দেখুন — পূর্বাভাস বদলাতে পারে, বের হওয়ার আগে সর্বশেষ খবর যাচাই করুন।"),
+        }
+        _seo_title, meta_desc = _seo_overrides.get(cid, (f"{name} — স্মার্ট ভ্রমণ টুলস", meta_desc))
+        page = shell(_seo_title, meta_desc, main,
                      prefix="../", current="smart-tools",
                      canonical=f"{SITE}/smart-tools/{cid}", og_type="website",
                      image=f"{SITE}/images/home-cover.jpg",

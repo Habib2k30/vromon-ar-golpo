@@ -2924,7 +2924,7 @@ _STATIC_EN_TITLES = {
     "submit.html": "Send Info About Your Area | Vromon Ar Golpo",
     "terms.html": "Terms of Use | Vromon Ar Golpo",
     "train.html": "Train Information — Timetables, Fares & Tickets | Vromon Ar Golpo",
-    "bus.html": "Find a Bus — Routes, Fares & Counters | Vromon Ar Golpo",
+    "bus.html": "Bangladesh Bus Routes: Fares, Times & Counters | Vromon Ar Golpo",
     "travel-grade.html": "My Travel Grade — Points for Every Place in Bangladesh | Vromon Ar Golpo",
     "where-today.html": "Where Shall I Go Today? Places by Budget & Time | Vromon Ar Golpo",
     "world.html": "World Travel from Bangladesh — Visa & Budget Guides | Vromon Ar Golpo",
@@ -3319,6 +3319,8 @@ _EN_GUIDE_SUMMARIES = {
 }
 
 _POST_EN_TITLES = {
+    "ramna-park": "Ramna Park Dhaka: Lake, Botomul, Entry & Costs",
+    "bangladesh-gi-products-list": "Bangladesh GI Products: Full List of 67 & Areas",
     "bangladesher-lobon-math-bhromon": "Bangladesh's Salt Fields, Cox's Bazar — How to Get There, Costs & What to See",
     "paner-boroj-bhromon-bangladesh": "Betel Leaf Gardens in Bangladesh — Rajshahi, Barishal & Maheshkhali",
     "nouka-toiri-gram-bangladesh": "Boat-Building Villages in Bangladesh — Dubi, Maijbari & Sampans",
@@ -3350,6 +3352,10 @@ def english_title(bn_rel):
     if bn_rel.startswith("divisions/") and bn_rel.endswith(".html"):
         name = _slug_title(bn_rel[len("divisions/"):-5])
         return f"{name} Division Travel Guide — Districts & Places"
+    if bn_rel == "smart-tools/local-weather-report.html":
+        return "Bangladesh Weather by District: Rain & Temperature"
+    if bn_rel == "smart-tools/weather-alert.html":
+        return "Bangladesh Weather Alert: Rain & Storm Warnings"
     if bn_rel.startswith("smart-tools/") and bn_rel.endswith(".html"):
         name = _slug_title(bn_rel[len("smart-tools/"):-5])
         return f"{name} — Smart Travel Tools | Vromon Ar Golpo"
@@ -3412,6 +3418,15 @@ def _fit_desc(desc, short):
     return head.rsplit(", with ", 1)[0].rstrip(",") + ". " + tail
 
 def english_desc(bn_rel, title):
+    _desc_overrides = {
+        "bus.html": "Dhaka–Cox's Bazar, Sylhet and Chattogram bus routes: operators, approximate fares, times and counter numbers. Verify before travelling.",
+        "smart-tools/local-weather-report.html": "Bangladesh district weather: temperature, rain chance, wind and sunrise-sunset for 15 days. Forecasts change — check before leaving.",
+        "smart-tools/weather-alert.html": "Bangladesh weather alerts for travel: rain, storm and temperature warnings by district. Check the latest forecast before you leave.",
+        "posts/ramna-park.html": "Ramna Park, Dhaka, near Shahbagh: lake, Botomul, history, entry, approximate costs and best time. Verify gate times before going.",
+        "posts/bangladesh-gi-products-list.html": "All 67 registered GI products of Bangladesh, from Jamdani and Hilsa to Bogura curd and Sundarbans honey, with their areas. Check the official list for updates.",
+    }
+    if bn_rel in _desc_overrides:
+        return _desc_overrides[bn_rel]
     if bn_rel in _EN_WARNINGS:
         return _EN_WARNINGS[bn_rel][1]
     if bn_rel.startswith("smart-tools/") and bn_rel.endswith(".html"):

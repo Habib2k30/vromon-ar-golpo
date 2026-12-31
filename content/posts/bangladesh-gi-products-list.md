@@ -1,9 +1,9 @@
 ---
-title: "বাংলাদেশের GI পণ্য — ৬৭টি পণ্যের সম্পূর্ণ তালিকা ও কোথায় পাবেন"
+title: "বাংলাদেশের GI পণ্যের তালিকা: ৬৭টি পণ্য ও এলাকা"
 category: "ভ্রমণ টিপস"
 date: 2026-12-20
 published: 2026-12-20T16:30
-description: "জামদানি থেকে ইলিশ, বগুড়ার দই থেকে সুন্দরবনের মধু — বাংলাদেশের ৬৭টি নিবন্ধিত GI পণ্যের সম্পূর্ণ তালিকা, সরকারি তথ্যে যাচাই করা।"
+description: "Bangladesh GI products: জামদানি, ইলিশ, বগুড়ার দইসহ ৬৭টি নিবন্ধিত GI পণ্যের তালিকা ও এলাকা — সরকারি তথ্যে যাচাই করা।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Dhaka_Sari_Fabric_1.jpg?width=900"
 cover_credit: "জামদানি ও অন্যান্য কাপড়, ঢাকা — ছবি: Bikrampur, Wikimedia Commons (CC0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Dhaka_Sari_Fabric_1.jpg)"
 popular: false
