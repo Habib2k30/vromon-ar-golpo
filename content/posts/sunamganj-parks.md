@@ -1,10 +1,10 @@
 ---
-title: "সুনামগঞ্জের পার্ক ও বিনোদন — ডিসি পার্ক, রিভার ভিউ, শিমুল বাগান ও হাওর"
+title: "সুনামগঞ্জের পার্ক: ডিসি পার্ক, রিভার ভিউ ও শিমুল বাগান"
 category: "দর্শনীয় স্থান"
 district: "সুনামগঞ্জ"
 date: 2026-12-16
 published: 2026-12-16T19:02
-description: "সুনামগঞ্জের পার্ক: সুরমা ভ্যালি ডিসি পার্ক, রিভার ভিউ, শিমুল বাগান ও টাঙ্গুয়ার হাওর — কীভাবে যাবেন, আনুমানিক খরচ, সেরা সময় ও টিপস।"
+description: "সুনামগঞ্জের সুরমা ভ্যালি ডিসি পার্ক, রিভার ভিউ ও শিমুল বাগান — কীভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/BD_Surma_1.jpg?width=1200"
 cover_credit: "সুরমা নদী, সুনামগঞ্জ — ছবি: P.K.Niyogi, Wikimedia Commons (Public domain) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:BD_Surma_1.jpg)"
 popular: false

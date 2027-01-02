@@ -5201,7 +5201,7 @@ def build_tool_pages(main_html, extra_tail):
 """
         meta_desc = desc if len(desc) <= 155 else desc[:152].rsplit(" ", 1)[0] + "…"
         _seo_overrides = {
-            "local-weather-report": ("বাংলাদেশের আবহাওয়া: জেলা অনুযায়ী বৃষ্টি ও তাপমাত্রা", "যাওয়ার আগে জেলা অনুযায়ী তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাস ও সূর্যোদয়-সূর্যাস্ত দেখুন — আগামী ১৫ দিনের পূর্বাভাস, বের হওয়ার আগে আবার যাচাই করুন।"),
+            "local-weather-report": ("আজকের আবহাওয়া: ৬৪ জেলার বৃষ্টি, তাপমাত্রা, পূর্বাভাস", "আজ ও আগামী ১৫ দিনের আবহাওয়া — ৬৪ জেলার তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাস ও সূর্যোদয়-সূর্যাস্ত। পূর্বাভাস বদলাতে পারে, বের হওয়ার আগে যাচাই করুন।"),
             "weather-alert": ("বাংলাদেশের আবহাওয়া সতর্কতা: বৃষ্টি ও ঝড়ের খবর", "ভ্রমণের আগে জেলা অনুযায়ী বৃষ্টি, ঝড় ও তাপমাত্রার সতর্কতা দেখুন — পূর্বাভাস বদলাতে পারে, বের হওয়ার আগে সর্বশেষ খবর যাচাই করুন।"),
         }
         _seo_title, meta_desc = _seo_overrides.get(cid, (f"{name} — স্মার্ট ভ্রমণ টুলস", meta_desc))
@@ -6686,12 +6686,26 @@ def seo_finalize(posts):
                     imgs.append(u)
             _info.setdefault(_topic(rel), {"og": m0.group(1) if m0 else "", "imgs": imgs})
         _used = set()
-        _pool = [f"{SITE}/images/covers/{c.name}" for c in sorted((ROOT / "images" / "covers").glob("*.jpg"))]
+        # scheduled/draft পোস্টের cover OG pool-এ নয় — না হলে অন্য পেজের
+        # og:image-এ লুকানো পোস্টের slug/ছবি আগেই বেরিয়ে যায়
+        import datetime as _dt2
+        _now2 = _dt2.datetime.now(_dt2.timezone(_dt2.timedelta(hours=6))).strftime("%Y-%m-%dT%H:%M")
+        _hidden_covers = set()
+        for _md in (ROOT / "content" / "posts").glob("*.md"):
+            _fm = _md.read_text(encoding="utf-8", errors="ignore")[:2000]
+            def _f(k, _fm=_fm):
+                _m = re.search(rf"^{k}:\s*\"?([^\"\n]+)", _fm, re.M)
+                return _m.group(1).strip() if _m else ""
+            if _f("draft").lower() == "true" or (_f("published") or _f("date"))[:16] > _now2:
+                if _f("cover"):
+                    _hidden_covers.add(SITE + _f("cover"))
+        _pool = [f"{SITE}/images/covers/{c.name}" for c in sorted((ROOT / "images" / "covers").glob("*.jpg"))
+                 if f"{SITE}/images/covers/{c.name}" not in _hidden_covers]
         _pool += sorted({u for v in _info.values() for u in v["imgs"] if "commons.wikimedia.org" in u})
         # homepage home-cover রাখে, বাকি generic বদলায়
         for topic in sorted(_info, key=lambda x: (x != "index.html", x)):
             og0 = _info[topic]["og"]
-            generic = og0.split("?")[0] in (f"{SITE}/images/home-cover.jpg", f"{SITE}/images/logo.png", "")
+            generic = og0.split("?")[0] in (f"{SITE}/images/home-cover.jpg", f"{SITE}/images/logo.png", "") or og0.split("?")[0] in _hidden_covers
             if og0 and not generic and og0 not in _used:
                 _og_assign[topic] = og0; _used.add(og0); continue
             if topic == "index.html":
@@ -6958,7 +6972,7 @@ def seo_finalize(posts):
         # হোমপেজ: meta/og/twitter description নির্দিষ্ট সুন্দর বাংলা
         # (Google snippet-এ মেনুর অদ্ভুত লেখা যাতে না আসে)
         if path == "/":
-            _home_desc = "কক্সবাজার, সিলেট, সেন্টমার্টিনসহ বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড — দর্শনীয় স্থান, যাতায়াত, হোটেল ও আনুমানিক খরচ এক জায়গায়, ভ্রমণ আর গল্পে।"
+            _home_desc = "কক্সবাজার, সিলেট, সেন্টমার্টিনসহ ৬৪ জেলার দর্শনীয় স্থান, হোটেলের ফোন নম্বর, ট্রেন-বাস ও আনুমানিক খরচ এক জায়গায়।"
             for pat in (r'(<meta name="description" content=")[^"]*(")',
                         r'(<meta property="og:description" content=")[^"]*(")',
                         r'(<meta name="twitter:description" content=")[^"]*(")'):
@@ -7684,7 +7698,9 @@ def main():
     en_posts = load_english_posts(posts)
 
     for p in posts:
-        article, toc, cover = md_to_html(p["body"].splitlines())
+        _first_img = re.search(r"!\[[^\]]*\]\(([^)]+)\)", p["body"])
+        _keep_first = bool(p.get("cover") and _first_img and _first_img.group(1).split("?")[0] != p["cover"].split("?")[0])
+        article, toc, cover = md_to_html(p["body"].splitlines(), keep_first_image=_keep_first)
         cover_html = ""
         if p.get("cover"):
             credit = re.sub(r"\[([^\]]+)\]\((https?://[^\s]+)\)(?=[\s.,;]|$)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', html.escape(p.get("cover_credit", "")))
@@ -7868,15 +7884,15 @@ def main():
 <script src="js/aliases.js?v=20261221hardinge" defer></script><script src="js/trilingual-search.js?v=20261221hardinge" defer></script>
 <script src="js/extras.js?v=20261221stops" defer></script><script src="js/hotels.js?v=20261221hardinge" defer></script>"""
     (ROOT / "hotels.html").write_text(
-        shell("হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
-              "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর (phone number) ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেট, শ্রীমঙ্গল, বান্দরবানসহ সব এলাকা। হোটেলের নাম লিখে খুঁজুন।",
+        shell("৬৪ জেলার হোটেল: ফোন নম্বর, ঠিকানা ও আনুমানিক ভাড়া",
+              "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের ফোন নম্বর, ঠিকানা ও আনুমানিক ভাড়া — কক্সবাজার, সেন্ট মার্টিন, সিলেটসহ। বুকিংয়ের আগে ফোনে যাচাই করুন।",
               main_html, prefix="", current="hotels",
               canonical=SITE + "/hotels",
               keywords=["Bangladesh hotels", "hotel phone number Bangladesh", "Cox's Bazar hotels", "Sylhet hotels", "হোটেল ফোন নম্বর", "হোটেল ও রিসোর্ট"],
               extra_css='<link rel="stylesheet" href="css/hotels.min.css?v=20261221hardinge">', og_type="website",
               image=(post_card_image(hotel_posts[0])[0] if hotel_posts else None),
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage",
-                       "name": "হোটেল ও রিসোর্টের ফোন নম্বর ও ঠিকানা — ৬৪ জেলা",
+                       "name": "৬৪ জেলার হোটেল: ফোন নম্বর, ঠিকানা ও আনুমানিক ভাড়া",
                        "description": "বাংলাদেশের ৬৪ জেলার হোটেল ও রিসোর্টের নাম, ঠিকানা, ফোন নম্বর ও আনুমানিক ভাড়া।",
                        "url": SITE + "/hotels", "inLanguage": "bn", "publisher": ORG,
                        # ভারী পেজ হালকা (2026-12-29): ItemList-এর ৬৪টি

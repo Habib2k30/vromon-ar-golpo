@@ -1,10 +1,10 @@
 ---
-title: "কিশোরগঞ্জ জেলার পার্ক ও বিনোদন কেন্দ্র — নরসুন্দা লেক সিটি, নিকলী হাওর ও খরচ"
+title: "কিশোরগঞ্জের পার্ক: নরসুন্দা লেক সিটি ও নিকলী হাওর"
 category: "দর্শনীয় স্থান"
 district: "কিশোরগঞ্জ"
 date: 2026-12-16
 published: 2026-12-16T19:55
-description: "কিশোরগঞ্জের পার্ক: নরসুন্দা লেক সিটি, উল্লাস ডিসি পার্ক, শোলাকিয়া ঈদগাহ ময়দান ও নিকলী হাওরের বাঁধ — কীভাবে যাবেন, আনুমানিক খরচ ও টিপস।"
+description: "কিশোরগঞ্জের নরসুন্দা লেক সিটি, উল্লাস ডিসি পার্ক ও নিকলী হাওর — কীভাবে যাবেন, আনুমানিক খরচ ও সেরা সময়।"
 cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Nikli_haor_transportation.jpg?width=900"
 cover_credit: "নিকলী হাওর, কিশোরগঞ্জ — ছবি: Aashaa, Wikimedia Commons (CC BY-SA 4.0) — [ছবির উৎস](https://commons.wikimedia.org/wiki/File:Nikli_haor_transportation.jpg)"
 popular: false

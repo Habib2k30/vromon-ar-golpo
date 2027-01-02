@@ -382,7 +382,9 @@ def inline(text):
     return text
 
 def figure(url, alt, credit):
-    src = url + ("&" if "?" in url else "?") + "width=900"
+    # Localised post images live under /images/...; a ?width= query does
+    # nothing on static hosting, so keep the clean local path.
+    src = url if url.startswith(("/", "../", "images/")) else url + ("&" if "?" in url else "?") + "width=900"
     fname = url.rstrip("/").split("/")[-1]
     src_link = f' <a href="https://commons.wikimedia.org/wiki/File:{fname}" target="_blank" rel="noopener">উৎস ও লাইসেন্স</a>' if "Special:FilePath" in url else ""
     cap = f"<figcaption>{html.escape(alt)}" + (f"<span>{html.escape(strip_md_links(credit))}{src_link}</span>" if credit or src_link else "") + "</figcaption>"
@@ -428,7 +430,7 @@ def parse_draft(path):
         body.pop()
     return title, desc, body
 
-def md_to_html(lines):
+def md_to_html(lines, keep_first_image=False):
     out, toc, cover = [], [], None
     i, n = 0, len(lines)
     def clean_credit(c):
@@ -450,17 +452,17 @@ def md_to_html(lines):
             j = i + 1
             while j < n and j <= i + 6:
                 t = lines[j].strip()
-                mm = re.match(r'!\[([^\]]*)\]\((https?://.+)\)$', t)
+                mm = re.match(r'!\[([^\]]*)\]\((https?://.+|(?:\.\./|/)?images/.+)\)$', t)
                 if mm: alt, url = mm.group(1), mm.group(2).replace(" ", "%20")
                 elif t.startswith("http"): url = t.replace(" ", "%20")
                 elif t.lower().startswith("alt:"): alt = t[4:].strip().strip('"')
                 elif t.startswith("ক্রেডিট:"): credit = clean_credit(t[8:].strip())
                 j += 1
             if url:
-                if cover is None: cover = (url, alt, credit)
-                else: out.append(figure(url, alt, credit))
+                if cover is None and not keep_first_image: cover = (url, alt, credit)
+                else: cover = cover or (url, alt, credit); out.append(figure(url, alt, credit))
             i = j; continue
-        m = re.match(r'!\[([^\]]*)\]\((https?://.+)\)$', s)
+        m = re.match(r'!\[([^\]]*)\]\((https?://.+|(?:\.\./|/)?images/.+)\)$', s)
         if m:
             alt, url, credit = m.group(1), m.group(2).replace(" ", "%20"), ""
             for k in (1, 2):
@@ -468,8 +470,8 @@ def md_to_html(lines):
                     credit = clean_credit(lines[i+k].strip().strip("*")); i += k; break
                 if i + k < n and lines[i+k].strip():
                     break
-            if cover is None: cover = (url, alt, credit)
-            else: out.append(figure(url, alt, credit))
+            if cover is None and not keep_first_image: cover = (url, alt, credit)
+            else: cover = cover or (url, alt, credit); out.append(figure(url, alt, credit))
             i += 1; continue
         if s.startswith("[") and "লিংক" in s and "http" in s:   # এডিটরের লিংক-নোট
             i += 1; continue

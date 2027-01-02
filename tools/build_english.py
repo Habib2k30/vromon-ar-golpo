@@ -167,6 +167,7 @@ TRUST_EN_ARTICLES = {
 PHRASES = {
     # ব্র্যান্ড / সাধারণ
     "ভ্রমণ আর গল্প — বাংলাদেশের ৬৪ জেলার ভ্রমণ গাইড": "Vromon Ar Golpo — Travel Guides to All 64 Districts of Bangladesh",
+    "বাংলাদেশের ৬৪ জেলার দর্শনীয় স্থান, হোটেল ও খরচ | ভ্রমণ আর গল্প": "Bangladesh Tourist Places: All 64 Districts, Hotels & Costs",
     "ভ্রমণ আর গল্প": "Vromon Ar Golpo",
     "মোঃ আহসান হাবিব ইমন": "Md Ahosan Habib Emon",
     "ভ্রমণ করি • গল্প লিখি • স্মৃতি গড়ি": "Travel • Write the story • Keep the memory",
@@ -2894,7 +2895,7 @@ def scrub_en_page(txt):
 # (আগে বাংলা-English মিশে ভাঙা বাক্য হতো)। পোস্টের ক্ষেত্রে slug থেকে
 # অর্থবহ English শিরোনাম; মূল বাংলা H1/লেখা আগের মতোই Google Translate-এ।
 _STATIC_EN_TITLES = {
-    "index.html": "Vromon Ar Golpo — Travel Guides to All 64 Districts of Bangladesh",
+    "index.html": "Bangladesh Tourist Places: All 64 Districts, Hotels & Costs",
     "404.html": "Page Not Found (404) | Vromon Ar Golpo",
     "about.html": "About Us | Vromon Ar Golpo",
     "calculator.html": "Travel Budget Calculator | Vromon Ar Golpo",
@@ -2907,7 +2908,7 @@ _STATIC_EN_TITLES = {
     "food-map.html": "Food Map — Famous Food of 64 Districts | Vromon Ar Golpo",
     "food.html": "Famous Food of Bangladesh by District | Vromon Ar Golpo",
     "gallery.html": "Photo Gallery | Vromon Ar Golpo",
-    "hotels.html": "Hotels in 64 Districts — Phone & Rates | Vromon Ar Golpo",
+    "hotels.html": "Bangladesh Hotels in 64 Districts: Phone Numbers & Rates",
     "launch.html": "Launch Routes from Dhaka — Fares & Times | Vromon Ar Golpo",
     "map.html": "Map of Bangladesh — Districts & Places | Vromon Ar Golpo",
     "photocard.html": "Travel Poster Card Maker — Your Photo, HD PNG | Vromon Ar Golpo",
@@ -2923,7 +2924,7 @@ _STATIC_EN_TITLES = {
     "smart-tools.html": "Smart Travel Tools — 53 Free Tools | Vromon Ar Golpo",
     "submit.html": "Send Info About Your Area | Vromon Ar Golpo",
     "terms.html": "Terms of Use | Vromon Ar Golpo",
-    "train.html": "Train Information — Timetables, Fares & Tickets | Vromon Ar Golpo",
+    "train.html": "Bangladesh Train Times: Timetables, Fares & Weekly Off Days",
     "bus.html": "Bangladesh Bus Routes: Fares, Times & Counters | Vromon Ar Golpo",
     "travel-grade.html": "My Travel Grade — Points for Every Place in Bangladesh | Vromon Ar Golpo",
     "where-today.html": "Where Shall I Go Today? Places by Budget & Time | Vromon Ar Golpo",
@@ -3320,6 +3321,15 @@ _EN_GUIDE_SUMMARIES = {
 
 _POST_EN_TITLES = {
     "ramna-park": "Ramna Park Dhaka: Lake, Botomul, Entry & Costs",
+    "habiganj-travel-guide": "Habiganj Tourist Places: Satchari, Rema-Kalenga, Hotels & Costs",
+    "kurigram-parks": "Kurigram Parks: Dharla Park, Shishu Park & How to Go",
+    "sunamganj-parks": "Sunamganj Parks: DC Park, River View & Shimul Bagan",
+    "coxs-bazar-hotels": "Cox's Bazar Hotels: 75 Phone Numbers, Addresses & Room Rates",
+    "tanguar-haor-sunamganj": "Tanguar Haor: Houseboat Rules, Costs & How to Go",
+    "satkhira-parks": "Satkhira Parks: Abdur Razzak Park & Mozaffar Garden",
+    "saint-martin-island": "Saint Martin Island: Ship, Travel Pass, Hotels & Costs",
+    "sunamganj-travel-guide": "Sunamganj Tourist Places: Tanguar Haor, Niladri Lake & Shimul Bagan",
+    "kishoreganj-parks": "Kishoreganj Parks: Narsunda Lake City & Nikli Haor",
     "bangladesh-gi-products-list": "Bangladesh GI Products: Full List of 67 & Areas",
     "bangladesher-lobon-math-bhromon": "Bangladesh's Salt Fields, Cox's Bazar — How to Get There, Costs & What to See",
     "paner-boroj-bhromon-bangladesh": "Betel Leaf Gardens in Bangladesh — Rajshahi, Barishal & Maheshkhali",
@@ -3353,7 +3363,7 @@ def english_title(bn_rel):
         name = _slug_title(bn_rel[len("divisions/"):-5])
         return f"{name} Division Travel Guide — Districts & Places"
     if bn_rel == "smart-tools/local-weather-report.html":
-        return "Bangladesh Weather by District: Rain & Temperature"
+        return "Bangladesh Weather Today: 64 Districts, Rain & 15-Day Forecast"
     if bn_rel == "smart-tools/weather-alert.html":
         return "Bangladesh Weather Alert: Rain & Storm Warnings"
     if bn_rel.startswith("smart-tools/") and bn_rel.endswith(".html"):
@@ -3420,8 +3430,19 @@ def _fit_desc(desc, short):
 def english_desc(bn_rel, title):
     _desc_overrides = {
         "bus.html": "Dhaka–Cox's Bazar, Sylhet and Chattogram bus routes: operators, approximate fares, times and counter numbers. Verify before travelling.",
-        "smart-tools/local-weather-report.html": "Bangladesh district weather: temperature, rain chance, wind and sunrise-sunset for 15 days. Forecasts change — check before leaving.",
+        "smart-tools/local-weather-report.html": "Bangladesh weather today and next 15 days — temperature, rain chance, wind and sunrise-sunset in all 64 districts. Forecasts change; check before leaving.",
         "smart-tools/weather-alert.html": "Bangladesh weather alerts for travel: rain, storm and temperature warnings by district. Check the latest forecast before you leave.",
+        "posts/habiganj-travel-guide.html": "Habiganj tourist places in Bangladesh — Satchari forest, Rema-Kalenga, Teliapara and Shankarpasha Mosque, with transport, hotels and approximate costs.",
+        "posts/kurigram-parks.html": "Kurigram parks in Bangladesh — Zila Parishad Shishu Park, Dharla Park by the Dharla bridge and Kurigram Eco Park, with directions and approximate costs.",
+        "posts/sunamganj-parks.html": "Sunamganj parks in Bangladesh — Surma Valley DC Park, River View and Shimul Bagan, with directions, best time and approximate costs.",
+        "posts/coxs-bazar-hotels.html": "Cox's Bazar hotels and resorts — 75 places with phone numbers, addresses and approximate room rates. Call to verify before booking.",
+        "posts/tanguar-haor-sunamganj.html": "Tanguar Haor in Sunamganj — the current houseboat restriction and rules, how to get there, best time and approximate costs. Check the latest rules before going.",
+        "posts/satkhira-parks.html": "Satkhira parks in Bangladesh — Shahid Abdur Razzak Park in town and Mozaffar Garden and Resort, with directions, best time and approximate costs.",
+        "posts/saint-martin-island.html": "Saint Martin Island in Bangladesh — the government-declared season, QR travel pass, ship tickets, hotels, environment fee and approximate costs.",
+        "posts/sunamganj-travel-guide.html": "Sunamganj tourist places in Bangladesh — Tanguar Haor, Niladri Lake, Shimul Bagan and Barikka Tila, with transport, hotels and approximate costs.",
+        "posts/kishoreganj-parks.html": "Kishoreganj parks in Bangladesh — Narsunda Lake City, Ullas DC Park and the Nikli Haor embankment, with directions, best time and approximate costs.",
+        "hotels.html": "Hotels in all 64 districts of Bangladesh, including Cox's Bazar and Saint Martin — phone numbers and approximate rates. Call to verify before booking.",
+        "train.html": "Bangladesh train times and timetables — stoppages, weekly off days and approximate fares for Dhaka-Cox's Bazar, Chattogram and Sylhet. Verify times first.",
         "posts/ramna-park.html": "Ramna Park, Dhaka, near Shahbagh: lake, Botomul, history, entry, approximate costs and best time. Verify gate times before going.",
         "posts/bangladesh-gi-products-list.html": "All 67 registered GI products of Bangladesh, from Jamdani and Hilsa to Bogura curd and Sundarbans honey, with their areas. Check the official list for updates.",
     }
@@ -3516,9 +3537,9 @@ def english_desc(bn_rel, title):
         return ("Contact Vromon Ar Golpo — email info@vromonargolpo.com, "
                 "Facebook group, YouTube channel and TikTok.")
     if bn_rel == "index.html":
-        return ("Travel guides to all 64 districts of Bangladesh — places to "
-                "see, hotels, train & bus information and approximate costs, "
-                "all in one place at Vromon Ar Golpo.")
+        return ("Tourist places in all 64 districts of Bangladesh — Cox's "
+                "Bazar, Sylhet and Saint Martin, with hotel phone numbers, "
+                "trains, buses and approximate costs.")
     return (f"{title.split(' | ')[0]} — travel guides to all 64 districts of "
             "Bangladesh: places, hotels, transport and costs in one place.")
 
