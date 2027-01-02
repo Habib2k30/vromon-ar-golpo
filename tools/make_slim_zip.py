@@ -26,12 +26,25 @@ def excluded(rel: pathlib.Path) -> bool:
     # generated HTML — CI-এর Build and deploy আবার বানায়
     if rel.parts[0] in ("posts", "en") and rel.suffix == ".html":
         return True
+    # CI-তে build_posts.py আবার বানায় এমন generated ফাইল zip-এ নয়
+    # (2027-01-02 zip সাইজ: 24.2MB -> সীমার নিচে নিরাপদ জায়গা)।
+    # সতর্কতা: unzip-এর পর Build and deploy চালাতেই হবে (আগের নিয়মই)।
+    if rel.parts[0] == "smart-tools" and rel.suffix == ".html":
+        return True
+    if rel.as_posix() in {
+            "smart-tools.html",
+            "js/search-index.js", "js/card-data.js", "js/explore-data.js",
+            "js/smart-tools-data.js", "js/smart-tools-bundle.js",
+            "js/smart-tools-list.js", "js/admin-posts.js",
+            "js/admin-stats.js", "js/latest-updates.js",
+            "js/posts-index.js", "js/place-pins-data.js"}:
+        return True
     return False
 
 
 def main():
     n = 0
-    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for f in sorted(ROOT.rglob("*")):
             if not f.is_file():
                 continue

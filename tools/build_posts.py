@@ -905,6 +905,18 @@ def post_meta_desc(p):
     else:
         place = "" if eng == "Bangladesh" else " in Bangladesh"
         suffix = f" {eng} travel guide{place} — places to visit, how to go and cost."
+    # SEO 2027-01-02: English tail যেন 160 অক্ষরে কেটে না যায় —
+    # বাংলা অংশ ছোট করে পুরো tail রাখা হয় (ellipsis ছাড়া)।
+    if len(desc) + len(suffix) > 160:
+        room = 160 - len(suffix)
+        cut = desc[:room].rsplit(" ", 1)[0].rstrip(" ,;—–-")
+        # বাক্য শেষ থাকলে সেখানেই থামা (পরিষ্কার snippet)
+        for sep in ("। ", ". "):
+            idx = cut.rfind(sep)
+            if idx >= 70:
+                cut = cut[:idx + 1]
+                break
+        desc = cut
     return desc + suffix
 
 def post_seo_title(p):
@@ -6594,9 +6606,23 @@ _BD_TO_BN_SNIPPET = (
 
 def _trim_desc(d, limit=160):
     d = re.sub(r"\s+", " ", d or "").strip()
-    if len(d) <= limit:
+    if len(d) <= limit and not d.endswith("…"):
         return d
+    if d.endswith("…"):
+        # আগের builder-এর কাটা description: বাক্য শেষে থামা যায় কিনা
+        core = d[:-1].rstrip()
+        for sep in ("। ", ". "):
+            idx = core.rfind(sep)
+            if idx >= 90:
+                return core[:idx + 1]
+        if len(d) <= limit:
+            return d
     cut = d[:limit].rsplit(" ", 1)[0].rstrip(" ,;—–-")
+    # বাক্য শেষে থামলে ellipsis লাগে না (পরিষ্কার snippet, SEO 2027-01-02)
+    for sep in ("। ", ". "):
+        idx = cut.rfind(sep)
+        if idx >= 90:
+            return cut[:idx + 1]
     return cut + "…"
 
 
@@ -6781,8 +6807,8 @@ def seo_finalize(posts):
         # Google search result-এ লিংকের উপরে ডোমেইনের বদলে সাইটের নাম
         # "ভ্রমণ আর গল্প" — সব পেজে একই og:site_name/application-name
         # সব পুরোনো cache এক নতুন সংস্করণে (2026-12-21 SEO অডিট;
-        # 2026-12-29 CSS হালকা করায় css1 — নতুন .min.css ক্যাশ ভাঙতে)
-        txt = re.sub(r"v=2026[0-9a-z]+", "v=20261229css1", txt)
+        # 2027-01-02 font CSS বদলায় css2 — নতুন .min.css ক্যাশ ভাঙতে)
+        txt = re.sub(r"v=202[0-9][0-9a-z]+", "v=20270102css2", txt)
         # hreflang: প্রতিটি পেজের বাংলা/English জোড়া (en mirror আছে সব পেজের)
         if path not in ("/404", "/en/404"):  # profile/search-এও hreflang (audit 2026-12-25)
             txt = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", txt)
@@ -7191,10 +7217,21 @@ def seo_finalize(posts):
         # preload+onload-এ async, JS বন্ধ থাকলে noscript-এ আগের মতোই।
         # ওজনও কমানো (Hind 500 / Noto Sans 600 / Serif 600 বাদ)।
         def _async_fonts(m):
-            href = (m.group(1)
-                    .replace("Hind+Siliguri:wght@400;500;600;700", "Hind+Siliguri:wght@400;600;700")
-                    .replace("Noto+Sans+Bengali:wght@400;600;700;800", "Noto+Sans+Bengali:wght@400;700;800")
-                    .replace("Noto+Serif+Bengali:wght@600;700;800", "Noto+Serif+Bengali:wght@700;800"))
+            # Font audit 2027-01-02: CSS-এ weight 900 ও Galada ব্যবহৃত হয়
+            # কিন্তু load হতো না — এখন load হয় (শুধু ব্যবহৃত subset নামে)।
+            # English পেজে বাংলা font পরিবার বাদ (Hind+Serif Latin-ই যথেষ্ট)।
+            if path.startswith("/en"):
+                href = ("https://fonts.googleapis.com/css2?"
+                        "family=Hind+Siliguri:wght@400;600;700"
+                        "&family=Noto+Serif+Bengali:wght@700;800;900"
+                        "&display=swap")
+            else:
+                href = (m.group(1)
+                        .replace("Hind+Siliguri:wght@400;500;600;700", "Hind+Siliguri:wght@400;600;700")
+                        .replace("Noto+Sans+Bengali:wght@400;600;700;800", "Noto+Sans+Bengali:wght@400;700;800;900")
+                        .replace("Noto+Serif+Bengali:wght@600;700;800", "Noto+Serif+Bengali:wght@700;800;900"))
+                if "family=Galada" not in href:
+                    href = href.replace("&display=swap", "&family=Galada&display=swap")
             return (f'<link rel="preload" as="style" href="{href}" '
                     f'onload="this.onload=null;this.rel=\'stylesheet\'">'
                     f'<noscript><link rel="stylesheet" href="{href}"></noscript>')
@@ -7327,6 +7364,22 @@ def seo_finalize(posts):
             return m.group(1) + inner + "</nav>"
         txt = re.sub(r'(<nav class="main-nav"[^>]*>)(.*?)</nav>',
                      _dedupe_nav, txt, flags=re.S)
+        # Font audit 2027-01-02: আগের build-এর preload/noscript font
+        # href-ও নতুন সেটে normalize (900/Galada, English হালকা)।
+        # Photocard-এর বাড়তি font পরিবার (Atma ইত্যাদি) ছোঁয়া হয় না।
+        _want_font = ("https://fonts.googleapis.com/css2?"
+                      "family=Hind+Siliguri:wght@400;600;700"
+                      "&family=Noto+Serif+Bengali:wght@700;800;900&display=swap"
+                      if path.startswith("/en") else
+                      "https://fonts.googleapis.com/css2?"
+                      "family=Hind+Siliguri:wght@400;600;700"
+                      "&family=Noto+Sans+Bengali:wght@400;700;800;900"
+                      "&family=Noto+Serif+Bengali:wght@700;800;900"
+                      "&family=Galada&display=swap")
+        def _norm_font(m):
+            return m.group(1) + _want_font + m.group(3)
+        txt = re.sub(r'(href=")(https://fonts\.googleapis\.com/css2\?family=(?:Galada&family=)?Hind\+Siliguri[^"]*)(")',
+                     _norm_font, txt)
         # duplicate Google Fonts preload একটাই
         _seen_font = set()
         def _dedupe_font(m):
@@ -8010,9 +8063,9 @@ def main():
     post_dates = {f"{base}/posts/{p['slug']}": (p.get("updated") or p.get("published") or p.get("date") or "")[:10] for p in posts}
     for _slug, _meta in en_posts.items():
         post_dates[f"{base}/en/posts/{_slug}"] = (_meta.get("date") or "")[:10]
-    # Non-post পেজের lastmod: 2026-12-30 SEO pass-এ OG/meta বদলেছে,
+    # Non-post পেজের lastmod: 2027-01-02 font/meta SEO pass-এ সব পেজ বদলেছে,
     # সেটাই আসল পরিবর্তনের তারিখ (ভবিষ্যৎ build-এ বদলালে হালনাগাদ করতে হবে)
-    page_dates = {f"{base}/train": "2026-12-30", f"{base}/bus": "2026-12-30",
+    page_dates = {f"{base}/train": "2027-01-02", f"{base}/bus": "2027-01-02",
                   base + "/": max((d for d in post_dates.values() if d), default=""),
                   f"{base}/posts/": max((d for d in post_dates.values() if d), default="")}
     # sitemap-এ শুধু canonical URL: duplicate ও /en/districts
@@ -8024,7 +8077,7 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        d = post_dates.get(u) or page_dates.get(u) or "2026-12-30"
+        d = post_dates.get(u) or page_dates.get(u) or "2027-01-02"
         sm.append(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if re.match(r"^\d{4}-\d{2}-\d{2}$", d) else "") + "</url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")

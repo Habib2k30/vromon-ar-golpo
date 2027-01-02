@@ -6,6 +6,7 @@
 @font-face{font-family:"BnDigits";font-style:normal;font-weight:600;font-display:swap;src:local("Noto Sans Bengali"),url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-SJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mcSPVFpVEqE-6KmsldMudA.ttf) format("truetype");unicode-range:U+09E6-09EF}
 @font-face{font-family:"BnDigits";font-style:normal;font-weight:700;font-display:swap;src:local("Noto Sans Bengali"),url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-SJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mcSPVFpVEqE-6Kmsm5MudA.ttf) format("truetype");unicode-range:U+09E6-09EF}
 @font-face{font-family:"BnDigits";font-style:normal;font-weight:800;font-display:swap;src:local("Noto Sans Bengali"),url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-SJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mcSPVFpVEqE-6KmsglMudA.ttf) format("truetype");unicode-range:U+09E6-09EF}
+@font-face{font-family:"BnDigits";font-style:normal;font-weight:900;font-display:swap;src:local("Noto Sans Bengali");unicode-range:U+09E6-09EF}
 
 :root{
   --green-900:#061220; --green-800:#141414; --green-700:#1c1c1c; --green-600:#1064c3; --green-500:#2381ed;

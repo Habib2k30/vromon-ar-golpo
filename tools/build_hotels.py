@@ -48,6 +48,11 @@ def extract(slug, name, division, draft):
     if not draft:
         return hotels
     path = WS / f"{draft}-travel-guide-draft.md"
+    if not path.exists():
+        # Draft ফাইল না থাকলে crash নয় — ওই জেলা বাদ (audit 2027-01-02)।
+        # বর্তমান যাচাই করা hotels-data.js main()-এর সুরক্ষায় overwrite হয় না।
+        print(f"skip (draft নেই): {path.name}")
+        return hotels
     lines = section_lines(path.read_text(encoding="utf-8"))
     i = 0
     while i < len(lines):
