@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://vromonargolpo.com/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://vromonargolpo.com/about</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://vromonargolpo.com/bus</loc><lastmod>2027-01-02</lastmod></url>
@@ -196,12 +196,12 @@
   <url><loc>https://vromonargolpo.com/posts/akhaura-stholbondor</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/alutila-cave-khagrachhari</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/amjhupi-nil-kuthi</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladeshe-kotogulo-dweep</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladeshe-kotogulo-jadughar</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladeshe-kotogulo-jatiyo-udyan</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladesher-sobcheye-boro-haor</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladesher-sobcheye-lomba-setu</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladesher-sobcheye-uchu-pahar</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladeshe-kotogulo-dweep</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/apni-ki-janen-bangladeshe-kotogulo-dweep.jpg</image:loc></image:image></url>
+  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladeshe-kotogulo-jadughar</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/apni-ki-janen-bangladeshe-kotogulo-jadughar.jpg</image:loc></image:image></url>
+  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladeshe-kotogulo-jatiyo-udyan</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/apni-ki-janen-bangladeshe-kotogulo-jatiyo-udyan.jpg</image:loc></image:image></url>
+  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladesher-sobcheye-boro-haor</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/apni-ki-janen-bangladesher-sobcheye-boro-haor.jpg</image:loc></image:image></url>
+  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladesher-sobcheye-lomba-setu</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/apni-ki-janen-bangladesher-sobcheye-lomba-setu.jpg</image:loc></image:image></url>
+  <url><loc>https://vromonargolpo.com/posts/apni-ki-janen-bangladesher-sobcheye-uchu-pahar</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/apni-ki-janen-bangladesher-sobcheye-uchu-pahar.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/arial-khan-charmuguria</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/aricha-ghat</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/atia-mosque</loc><lastmod>2026-12-02</lastmod></url>
@@ -223,9 +223,9 @@
   <url><loc>https://vromonargolpo.com/posts/bangladesh-airports-routes</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/bangladesh-gi-products-list</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/bangladeshe-camping-guide</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/bangladeshe-koto-nodi-ache</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/bangladesher-lobon-math-bhromon</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/bangladesher-shob-stholbondor-talika</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/bangladeshe-koto-nodi-ache</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/bangladeshe-koto-nodi-ache.jpg</image:loc></image:image></url>
+  <url><loc>https://vromonargolpo.com/posts/bangladesher-lobon-math-bhromon</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/bangladesher-lobon-math-bhromon.jpg</image:loc></image:image></url>
+  <url><loc>https://vromonargolpo.com/posts/bangladesher-shob-stholbondor-talika</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/bangladesher-shob-stholbondor-talika.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/bangladeshi-food-reviewer</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/banglar-tajmahal</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/banshkhali-sea-beach</loc><lastmod>2026-12-16</lastmod></url>
@@ -254,9 +254,9 @@
   <url><loc>https://vromonargolpo.com/posts/bibichini-mosque-barguna</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/bibir-pukur-barishal</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/bijoy-singh-dighi-feni</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/bikhyato-bazar-haat-bangladesh</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/bikhyato-mela-bangladesh-guide</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/binodia-family-park-jashore</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/bikhyato-bazar-haat-bangladesh</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/bikhyato-bazar-haat-bangladesh.jpg</image:loc></image:image></url>
+  <url><loc>https://vromonargolpo.com/posts/bikhyato-mela-bangladesh-guide</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/bikhyato-mela-bangladesh-guide.jpg</image:loc></image:image></url>
+  <url><loc>https://vromonargolpo.com/posts/binodia-family-park-jashore</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/binodia-family-park-jashore.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/birishiri-china-clay-hills</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/birishiri-travel-guide</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/bisnakandi-sylhet</loc><lastmod>2026-12-16</lastmod></url>
@@ -265,7 +265,7 @@
   <url><loc>https://vromonargolpo.com/posts/bogura-parks</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/bogura-travel-guide</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/boni-amin-traveler</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/boro-dighi-ramsagar-komlarani-dharmasagar</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/boro-dighi-ramsagar-komlarani-dharmasagar</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/boro-dighi-ramsagar-komlarani-dharmasagar.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/boro-station-molhead-chandpur</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/brahmanbaria-hotels</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/brahmanbaria-parks</loc><lastmod>2026-12-16</lastmod></url>
@@ -276,8 +276,8 @@
   <url><loc>https://vromonargolpo.com/posts/carmichael-college-rangpur</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/category-district-guide</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/category-hotel-resort</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/category-sightseeing-place</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/category-travel-tips</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/category-sightseeing-place</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/binodia-family-park-jashore.jpg</image:loc></image:image></url>
+  <url><loc>https://vromonargolpo.com/posts/category-travel-tips</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/apni-ki-janen-bangladesher-sobcheye-lomba-setu.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/category-world</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/chalan-bil-natore</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/chanchra-shiva-temple</loc><lastmod>2026-12-15</lastmod></url>
@@ -330,7 +330,7 @@
   <url><loc>https://vromonargolpo.com/posts/dubai-travel-guide</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/durgasagar-dighi</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/egypt-travel-guide</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/ekbare-64-jela-ghure-asa-guide</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/ekbare-64-jela-ghure-asa-guide</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/ekbare-64-jela-ghure-asa-guide.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/extreme-launch-lover</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/famous-fairs-festivals-bangladesh-by-month</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/faridpur-hotels</loc><lastmod>2026-12-16</lastmod></url>
@@ -362,7 +362,7 @@
   <url><loc>https://vromonargolpo.com/posts/gopalganj-travel-guide</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/gowild-traveler</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/guthia-mosque</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/habib-bangladeshi-traveler</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/habib-bangladeshi-traveler</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://vromonargolpo.com/images/habib-brand-blue-bg.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/habiganj-hotels</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/habiganj-parks</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/habiganj-travel-guide</loc><lastmod>2026-12-09</lastmod></url>
@@ -378,7 +378,7 @@
   <url><loc>https://vromonargolpo.com/posts/hill-trekking-safety-preparation-bangladesh</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/himchhari</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/historic-mosques-bangladesh-district-wise</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/hotel-booking-vua-facebook-page-protarona</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/hotel-booking-vua-facebook-page-protarona</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/hotel-booking-vua-facebook-page-protarona.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/hularhat</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/idrakpur-fort</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/inani-beach</loc><lastmod>2026-12-16</lastmod></url>
@@ -432,7 +432,7 @@
   <url><loc>https://vromonargolpo.com/posts/kishoreganj-hotels</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/kishoreganj-parks</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/kishoreganj-travel-guide</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/kobi-golam-mostofa-bari</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/kobi-golam-mostofa-bari</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://vromonargolpo.com/images/map-kobi-golam-mostofa-bari.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/kodla-moth</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/kuakata-sea-beach</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/kuakata-travel-guide</loc><lastmod>2026-12-15</lastmod></url>
@@ -481,7 +481,7 @@
   <url><loc>https://vromonargolpo.com/posts/marine-drive-coxs-bazar</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/mathurapur-deul</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/mawa-padma-bridge</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/mayabini-lake-khagrachhari</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/mayabini-lake-khagrachhari</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://vromonargolpo.com/images/map-mayabini-lake.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/md-fizz</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/md-waqif-travels</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/meghla-bandarban</loc><lastmod>2026-12-16</lastmod></url>
@@ -490,7 +490,7 @@
   <url><loc>https://vromonargolpo.com/posts/meherpur-parks</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/meherpur-travel-guide</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/miar-dalan</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/mir-mosharraf-hossain-smritikendra</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/mir-mosharraf-hossain-smritikendra</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://vromonargolpo.com/images/map-mir-mosharraf-smritikendra.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/mishripara-buddhist-monastery</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/mithamoin-haor-road</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/mohora-zamindar-bari</loc><lastmod>2026-12-03</lastmod></url>
@@ -505,7 +505,7 @@
   <url><loc>https://vromonargolpo.com/posts/mr-mrs-world</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/muhuri-project-feni</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/mujibnagar</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/muktijuddher-smritibijorito-sthan</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/muktijuddher-smritibijorito-sthan</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/muktijuddher-smritibijorito-sthan.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/munshi-on-the-spot</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/munshiganj-hotels</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/munshiganj-parks</loc><lastmod>2026-12-16</lastmod></url>
@@ -554,10 +554,10 @@
   <url><loc>https://vromonargolpo.com/posts/noakhali-hotels</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/noakhali-parks</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/noakhali-travel-guide</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/nodir-ghat-ferighat-bangladesh</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/nodir-ghat-ferighat-bangladesh</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/nodir-ghat-ferighat-bangladesh.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/noliya-jor-bangla-mondir</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/nomadic-bangladesh</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/nouka-toiri-gram-bangladesh</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/nouka-toiri-gram-bangladesh</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/nouka-toiri-gram-bangladesh.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/nuhash-polli</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/oithihasik-rail-station-railpath</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/oitihasik-mandir-bouddho-bihar-bangladesh</loc><lastmod>2026-12-26</lastmod></url>
@@ -572,7 +572,7 @@
   <url><loc>https://vromonargolpo.com/posts/panchagarh-hotels</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/panchagarh-parks</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/panchagarh-travel-guide</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/paner-boroj-bhromon-bangladesh</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/paner-boroj-bhromon-bangladesh</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/paner-boroj-bhromon-bangladesh.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/panorama-documentary</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/patenga-sea-beach</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/patharghata-joypurhat</loc><lastmod>2026-12-16</lastmod></url>
@@ -642,7 +642,7 @@
   <url><loc>https://vromonargolpo.com/posts/shimul-bagan-sunamganj</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/shutki-polli-kuakata</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/shuvolong-waterfall-rangamati</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/simanto-zero-point-stholbondor</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/simanto-zero-point-stholbondor</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/simanto-zero-point-stholbondor.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/singapore-travel-guide</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/sirajganj-hotels</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/sirajganj-parks</loc><lastmod>2026-12-16</lastmod></url>
@@ -669,11 +669,11 @@
   <url><loc>https://vromonargolpo.com/posts/tangail-parks</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/tangail-travel-guide</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/tanguar-haor-sunamganj</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/tantpolli-jamdani-tangail-shari</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/tantpolli-jamdani-tangail-shari</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/tantpolli-jamdani-tangail-shari.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/tara-mosque</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/tarua-sea-beach-bhola</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/teesta-barrage-lalmonirhat</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/teknaf-theke-tetulia-guide</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/teknaf-theke-tetulia-guide</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://vromonargolpo.com/images/covers/teknaf-theke-tetulia-guide.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/teliapara-habiganj</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/teota-zamindar-bari</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/tetulia-panchagarh</loc><lastmod>2026-12-16</lastmod></url>
@@ -691,7 +691,7 @@
   <url><loc>https://vromonargolpo.com/posts/tungipara-bangabandhu-mausoleum</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/turkey-travel-guide</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/ulpur-zamindar-bari</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://vromonargolpo.com/posts/uttara-ganabhaban-natore</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://vromonargolpo.com/posts/uttara-ganabhaban-natore</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://vromonargolpo.com/images/uploads/uttara-ganabhaban-prasad.jpg</image:loc></image:image></url>
   <url><loc>https://vromonargolpo.com/posts/varendra-museum-rajshahi</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/vietnam-travel-guide</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://vromonargolpo.com/posts/wari-bateshwar</loc><lastmod>2026-12-08</lastmod></url>

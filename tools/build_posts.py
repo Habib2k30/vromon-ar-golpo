@@ -6605,25 +6605,26 @@ _BD_TO_BN_SNIPPET = (
 )
 
 def _trim_desc(d, limit=160):
+    """Meta description পরিষ্কার বাক্যে শেষ (SEO safe 2027-01-02):
+    ellipsis দিয়ে কাটা নয় — বাক্য, না হলে শেষ কমা/ড্যাশে থেমে
+    দাঁড়ি/period। তালিকা-ধরনের description-ও snippet-এ পরিষ্কার দেখায়।"""
     d = re.sub(r"\s+", " ", d or "").strip()
+    core = d[:-1].rstrip() if d.endswith("…") else d
+    if len(core) <= limit and core.endswith(("।", ".")):
+        return core
     if len(d) <= limit and not d.endswith("…"):
         return d
-    if d.endswith("…"):
-        # আগের builder-এর কাটা description: বাক্য শেষে থামা যায় কিনা
-        core = d[:-1].rstrip()
-        for sep in ("। ", ". "):
-            idx = core.rfind(sep)
-            if idx >= 90:
-                return core[:idx + 1]
-        if len(d) <= limit:
-            return d
-    cut = d[:limit].rsplit(" ", 1)[0].rstrip(" ,;—–-")
-    # বাক্য শেষে থামলে ellipsis লাগে না (পরিষ্কার snippet, SEO 2027-01-02)
+    cut = core[:limit].rsplit(" ", 1)[0]
     for sep in ("। ", ". "):
         idx = cut.rfind(sep)
         if idx >= 90:
             return cut[:idx + 1]
-    return cut + "…"
+    # তালিকা: শেষ কমায় থামা (নাম অর্ধেক কাটা নয়)
+    idx = cut.rfind(",")
+    if idx >= 90:
+        cut = cut[:idx]
+    cut = cut.rstrip(" ,;—–-")
+    return cut + ("।" if re.search(r"[\u0980-\u09FF]", cut) else ".")
 
 
 # সিকিউরিটি মেটা (২০২৬-১২-২২): GitHub Pages-এ HTTP হেডার বসানো যায় না,
@@ -7162,6 +7163,19 @@ def seo_finalize(posts):
                     lambda m: (f'<a href="{m.group(2)}editorial-policy">'
                                f'{_ep_label}</a>' + m.group(1)),
                     txt, count=1)
+        # ফুটারে বিভাগ গাইডের লিংক (SEO safe 2027-01-02): divisions
+        # hub-এ internal link কম ছিল; পুরোনো footer-ওয়ালা static
+        # পেজেও বসে, duplicate হয় না।
+        if "বিভাগ গাইড</a>" not in txt and "Division Guides</a>" not in txt:
+            _dv_en = path.startswith("/en")
+            _dv_label = "Division Guides" if _dv_en else "বিভাগ গাইড"
+            def _dv_footer(m):
+                _slash = "/" if m.group(2) else ""
+                return (m.group(0)
+                        + f'<a href="{m.group(1)}divisions{_slash}">{_dv_label}</a>')
+            txt = re.sub(
+                r'<a href="([^"]*)districts(/)?">(?:জেলা গাইড|District Guide)</a>',
+                _dv_footer, txt, count=1)
         # About পেজের লেখার ভেতরেও সম্পাদকীয় নীতির লিংক
         if path == "/about" and 'href="editorial-policy"' not in txt.split("</main>")[0]:
             txt = txt.replace(
@@ -8075,10 +8089,22 @@ def main():
     if f"{base}/en/districts/" not in urls:
         urls.append(f"{base}/en/districts/")
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+          'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for u in urls:
         d = post_dates.get(u) or page_dates.get(u) or "2027-01-02"
-        sm.append(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if re.match(r"^\d{4}-\d{2}-\d{2}$", d) else "") + "</url>")
+        _img = ""
+        _m = re.match(re.escape(base) + r"/posts/([a-z0-9-]+)$", u)
+        if _m:
+            _pf = OUT / f"{_m.group(1)}.html"
+            if _pf.exists():
+                _om = re.search(r'<meta property="og:image" content="([^"]+)"',
+                                _pf.read_text(encoding="utf-8", errors="ignore"))
+                if _om and _om.group(1).startswith(base + "/images/"):
+                    _img = ("<image:image><image:loc>"
+                            + html.escape(_om.group(1).split("?")[0])
+                            + "</image:loc></image:image>")
+        sm.append(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if re.match(r"^\d{4}-\d{2}-\d{2}$", d) else "") + _img + "</url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
     feed_count = build_feed(posts)

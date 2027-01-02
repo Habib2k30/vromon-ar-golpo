@@ -180,7 +180,7 @@ PHRASES = {
     "ভ্রমণ আর গল্পের সাথে যোগাযোগের সবচেয়ে সহজ উপায় ইমেইল ও আমাদের সামাজিক মাধ্যমগুলো।": "The easiest way to contact Vromon Ar Golpo is by email and our social media.",
     "আমাদের ইমেইল —": "Our email —",
     "। প্রশ্ন, পরামর্শ, তথ্য সংশোধনের অনুরোধ কিংবা ব্যবসায়িক যোগাযোগের জন্য সরাসরি ইমেইল পাঠাতে পারেন। উত্তর পেতে কিছুটা সময় লাগতে পারে।": ". For questions, suggestions, correction requests or business enquiries, email us directly. A reply may take some time.",
-    "ইমেইল": "Email", "জেলা গাইড": "District Guide", "জেলা": "District",
+    "ইমেইল": "Email", "জেলা গাইড": "District Guide", "বিভাগ গাইড": "Division Guides", "জেলা": "District",
     "বিভাগ": "Division", "প্রোফাইল": "Profile", "মানচিত্র": "Map",
     "খুঁজুন": "Search", "সাইটে খুঁজুন": "Search the site", "🔍 সার্চ": "🔍 Search",
     "পড়ুন →": "Read →", "পড়ুন": "Read", "বিস্তারিত পড়ুন →": "Read details →",
@@ -3283,6 +3283,97 @@ _EN_GUIDE_SUMMARIES = {
             "Winter migratory birds in the beels",
             "Dhaka to Sunamganj to Tahirpur, approximate times",
             "Best season for water and for birds",
+        ],
+    },
+# SEO safe 2027-01-02: GSC শীর্ষ পেজের curated summary
+    # (শুধু যাচাই করা desc-এর জায়গার নাম, বানানো দাম/সময় নয়)
+    "habiganj-travel-guide": {
+        "paragraphs": [
+            "Habiganj district in Sylhet Division is known for its "
+            "forests, tea gardens and haor wetlands. The guide covers "
+            "Satchari National Park, the Rema-Kalenga Wildlife "
+            "Sanctuary, Teliapara and the Shankarpasha Mosque, with "
+            "how to reach each place from Habiganj town.",
+            "The full guide gives transport options, where to stay, "
+            "what to eat and an approximate budget. Forest entry "
+            "rules and opening times can change, so verify the "
+            "latest information before you travel.",
+        ],
+        "covers": [
+            "Satchari National Park and Rema-Kalenga forest",
+            "Teliapara and Shankarpasha Mosque",
+            "How to get there, hotels and approximate costs",
+        ],
+    },
+    "sunamganj-travel-guide": {
+        "paragraphs": [
+            "Sunamganj in Sylhet Division is Bangladesh's haor "
+            "district, famous for Tanguar Haor, Niladri Lake, the "
+            "Shimul Bagan cotton-tree garden and Barikka Tila. "
+            "Water levels change with the season, so the same place "
+            "looks very different in the monsoon and in winter.",
+            "For Tanguar Haor, check the current houseboat rules "
+            "before planning, as restrictions have been in place. "
+            "The full guide covers transport, where to stay and "
+            "approximate costs; verify the latest rules and weather "
+            "before you go.",
+        ],
+        "covers": [
+            "Tanguar Haor and its current houseboat rules",
+            "Niladri Lake, Shimul Bagan and Barikka Tila",
+            "Season, transport, hotels and approximate costs",
+        ],
+    },
+    "coxs-bazar-hotels": {
+        "paragraphs": [
+            "This page lists 75 hotels and resorts in Cox's Bazar "
+            "with phone numbers, addresses and approximate room "
+            "rates, covering the Kolatoli, Sugandha, Laboni, "
+            "Inani and Marine Drive areas.",
+            "Rates change with the season and holidays, so call the "
+            "hotel to verify the rate and availability before you "
+            "book. Be careful with advance payments to personal "
+            "mobile-banking numbers; confirm the hotel's official "
+            "number first. For Saint Martin, check the seasonal "
+            "ship and travel-pass rules separately before paying.",
+        ],
+        "covers": [
+            "75 hotels and resorts with phone numbers and addresses",
+            "Approximate room rates — call to verify before booking",
+            "How to avoid advance-money fraud",
+        ],
+    },
+    "kurigram-parks": {
+        "paragraphs": [
+            "Kurigram's parks and recreation spots include the Zila "
+            "Parishad Shishu Park in town, Dharla Park by the "
+            "Dharla bridge and Kurigram Eco Park. The guide "
+            "explains where each park is and how to reach it.",
+            "Opening times and entry fees can change, so verify "
+            "before visiting. The full guide also gives approximate "
+            "costs and nearby places to combine with a park visit.",
+        ],
+        "covers": [
+            "Zila Parishad Shishu Park and Dharla Park",
+            "Kurigram Eco Park and how to get there",
+            "Approximate costs and visiting tips",
+        ],
+    },
+    "sunamganj-parks": {
+        "paragraphs": [
+            "Sunamganj's parks and recreation spots include the "
+            "Surma Valley DC Park, River View and the Shimul Bagan "
+            "cotton-tree garden, which is at its best when the "
+            "shimul flowers bloom in late winter.",
+            "The guide covers how to reach each spot, the best "
+            "time to visit and approximate costs. River and haor "
+            "water levels vary by season, so check local conditions "
+            "before you go.",
+        ],
+        "covers": [
+            "Surma Valley DC Park and River View",
+            "Shimul Bagan and its flowering season",
+            "How to get there and approximate costs",
         ],
     },
     "sreemangal-tea-garden": {
